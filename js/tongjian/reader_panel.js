@@ -589,6 +589,19 @@
       for (let i = 0; i < chips.length; i++) {
         chips[i].classList.toggle('is-active', i === clamped);
       }
+      const activeChip = chips[clamped];
+      if (activeChip && typeof activeChip.scrollIntoView === 'function') {
+        const scrollChip = () => {
+          try {
+            activeChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          } catch (_) {}
+        };
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(scrollChip);
+        } else {
+          scrollChip();
+        }
+      }
     }
 
     updateYearDisplay(beat.year, beat.eraLabel);
@@ -1202,7 +1215,7 @@
 
     const url = options.demoUrl || DEFAULT_DEMO_URL;
     if (typeof fetch === 'function') {
-      fetch(url)
+      fetch(url, { cache: 'no-cache' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();

@@ -364,6 +364,7 @@ body.tj-studio-active #grp-milestones {
   color: #26211c;
   letter-spacing: 0.02em;
   text-align: justify;
+  white-space: pre-line;
 }
 
 /* Place Tag inside Classical Text */
@@ -418,12 +419,11 @@ body.tj-studio-active #grp-milestones {
   border: 1px solid rgba(181, 69, 47, 0.34);
   border-radius: 4px;
   cursor: pointer;
-  transition: background-color 0.12s ease, color 0.12s ease;
 }
 
 .tj-hu-badge:hover,
 .tj-hu-badge[aria-expanded='true'] {
-  background: var(--vermilion, #b5452f);
+  background-color: var(--vermilion, #b5452f);
   color: #fffaf3;
   border-color: var(--vermilion, #b5452f);
 }
@@ -456,6 +456,7 @@ body.tj-studio-active #grp-milestones {
   font-size: 13.5px;
   line-height: 1.75;
   color: #4a433b;
+  white-space: pre-line;
 }
 
 .tj-translation-text.is-hidden {

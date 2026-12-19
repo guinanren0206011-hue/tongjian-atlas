@@ -26,7 +26,7 @@
   'use strict';
 
   const BUILTIN_VOLUMES = Object.freeze([
-    { id: 'vol_001', label: '卷一 · 周纪一（5节）', url: 'data/tongjian/vol_001.json' },
+    { id: 'vol_001', label: '卷一 · 周纪一（30年全卷）', url: 'data/tongjian/vol_001.json' },
     { id: 'vol_002', label: '卷二 · 战国样本（4节）', url: 'data/tongjian/vol_002_demo.json' },
   ]);
 
@@ -519,7 +519,7 @@
   function loadBuiltinVolume(url, label) {
     if (typeof fetch !== 'function') return;
     setStatus(`正在载入 ${label}…`);
-    fetch(url)
+    fetch(url, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -625,7 +625,7 @@
       '  <div class="tj-imp-section">',
       '    <div class="tj-imp-sec-title"><span>内置卷切换</span></div>',
       '    <div class="tj-imp-btn-row">',
-      '      <button id="tj-btn-load-vol1" class="tj-imp-btn" type="button">载入卷一 · 周纪一（5节）</button>',
+      '      <button id="tj-btn-load-vol1" class="tj-imp-btn" type="button">载入卷一 · 周纪一（30年全卷）</button>',
       '      <button id="tj-btn-load-vol2" class="tj-imp-btn" type="button">载入卷二 · 战国样本（4节）</button>',
       '    </div>',
       '  </div>',

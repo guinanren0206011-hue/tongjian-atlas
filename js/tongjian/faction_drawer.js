@@ -308,13 +308,14 @@
     },
   });
 
-  // Built-in beat directory so cross-volume relatedBeatIds jump seamlessly
   const BUILTIN_BEAT_DIRECTORY = Object.freeze({
     tj_v001_b01: { volumeUrl: 'data/tongjian/vol_001.json', year: -403, title: '三家分晋：初命韩赵魏为诸侯' },
-    tj_v001_b02: { volumeUrl: 'data/tongjian/vol_001.json', year: -400, title: '吴起守西河与魏霸中原' },
-    tj_v001_b03: { volumeUrl: 'data/tongjian/vol_001.json', year: -386, title: '田氏代齐：初命田和为诸侯' },
-    tj_v001_b04: { volumeUrl: 'data/tongjian/vol_001.json', year: -381, title: '吴起奔楚变法与楚势北张' },
-    tj_v001_b05: { volumeUrl: 'data/tongjian/vol_001.json', year: -375, title: '韩哀侯灭郑徙都新郑' },
+    tj_v001_b04: { volumeUrl: 'data/tongjian/vol_001.json', year: -400, title: '三晋伐楚、郑围阳翟与三君易位' },
+    tj_v001_b14: { volumeUrl: 'data/tongjian/vol_001.json', year: -387, title: '秦取南郑、魏文侯薨与吴起奔楚' },
+    tj_v001_b15: { volumeUrl: 'data/tongjian/vol_001.json', year: -386, title: '田氏代齐：初命田和为诸侯' },
+    tj_v001_b19: { volumeUrl: 'data/tongjian/vol_001.json', year: -381, title: '楚悼王薨与吴起变法遇害' },
+    tj_v001_b25: { volumeUrl: 'data/tongjian/vol_001.json', year: -375, title: '韩哀侯灭郑徙都新郑' },
+    tj_v001_b27: { volumeUrl: 'data/tongjian/vol_001.json', year: -372, title: '赵伐卫取都鄙七十三与魏败赵于北蔺' },
     tj_v002_b01: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -338, title: '商鞅河西之战与魏徙大梁' },
     tj_v002_b02: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -332, title: '赵伐卫取都鄙七十三' },
     tj_v002_b03: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -316, title: '秦司马错伐灭巴蜀' },
@@ -1080,7 +1081,7 @@
 
   function loadFactionsData(url) {
     if (typeof fetch !== 'function') return Promise.resolve(false);
-    return fetch(url || DEFAULT_FACTIONS_URL)
+    return fetch(url || DEFAULT_FACTIONS_URL, { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -1745,7 +1746,7 @@
     // 3. Fallback: fetch built-in volume URL for origin beat
     const dir = BUILTIN_BEAT_DIRECTORY[origin.beatId];
     if (dir && dir.volumeUrl && typeof fetch === 'function') {
-      fetch(dir.volumeUrl)
+      fetch(dir.volumeUrl, { cache: 'no-cache' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
@@ -1805,7 +1806,7 @@
     // 2. Load the matching built-in volume (Vol 1 or Vol 2) seamlessly
     const dir = BUILTIN_BEAT_DIRECTORY[beatId];
     if (dir && dir.volumeUrl && typeof fetch === 'function') {
-      fetch(dir.volumeUrl)
+      fetch(dir.volumeUrl, { cache: 'no-cache' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
