@@ -38,7 +38,7 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MAX_MERCATOR_LAT = 85;
   const KM_PER_DEG_LAT = 111.32;
-  const DEFAULT_DEMO_URL = 'data/tongjian/vol_002_demo.json';
+  const DEFAULT_DEMO_URL = 'data/tongjian/vol_001.json';
   const SPOILER_WINDOW_YEARS = 20;
   const SETTLED_WINDOW_YEARS = 40;
   const CUTOUT_WORLD_RECT = 'M-2000 -2000 H4000 V4000 H-2000 Z';
@@ -186,9 +186,6 @@
     const cx = (sx + ex) * 0.5 + nx * offset;
     const cy = (sy + ey) * 0.5 + ny * offset;
 
-    const midX = 0.25 * sx + 0.5 * cx + 0.25 * ex;
-    const midY = 0.25 * sy + 0.5 * cy + 0.25 * ey;
-
     const tdx = ex - cx;
     const tdy = ey - cy;
     const tLen = Math.hypot(tdx, tdy) || 1;
@@ -203,6 +200,36 @@
     const lineEndX = ex - tux * (headLen * 0.65);
     const lineEndY = ey - tuy * (headLen * 0.65);
 
+    const start = [sx, sy];
+    const ctrl = [cx, cy];
+    const end = [lineEndX, lineEndY];
+
+    function samplePoint(t) {
+      const u = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0.5));
+      const inv = 1 - u;
+      return [
+        inv * inv * start[0] + 2 * inv * u * ctrl[0] + u * u * end[0],
+        inv * inv * start[1] + 2 * inv * u * ctrl[1] + u * u * end[1],
+      ];
+    }
+
+    function sampleNormal(t) {
+      const u = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0.5));
+      const dtx = 2 * (1 - u) * (ctrl[0] - start[0]) + 2 * u * (end[0] - ctrl[0]);
+      const dty = 2 * (1 - u) * (ctrl[1] - start[1]) + 2 * u * (end[1] - ctrl[1]);
+      const len = Math.hypot(dtx, dty);
+      if (len < 1e-6) return [nx, ny];
+      let onx = (-dty / len) * bendSign;
+      let ony = (dtx / len) * bendSign;
+      if (onx * nx + ony * ny < 0) {
+        onx = -onx;
+        ony = -ony;
+      }
+      return [onx, ony];
+    }
+
+    const midPt = samplePoint(0.5);
+
     const tip = [ex, ey];
     const wingL = [ex - tux * headLen + pnx * headHalfW, ey - tuy * headLen + pny * headHalfW];
     const wingR = [ex - tux * headLen - pnx * headHalfW, ey - tuy * headLen - pny * headHalfW];
@@ -216,7 +243,13 @@
       pathD: `M ${sx.toFixed(2)} ${sy.toFixed(2)} Q ${cx.toFixed(2)} ${cy.toFixed(2)} ${lineEndX.toFixed(2)} ${lineEndY.toFixed(2)}`,
       headPoints,
       tip,
-      labelPos: [midX, midY],
+      start,
+      ctrl,
+      end,
+      normal: [nx, ny],
+      samplePoint,
+      sampleNormal,
+      labelPos: midPt,
       length: dist,
     };
   }
@@ -475,6 +508,299 @@
     return g;
   }
 
+  function makeBox(cx, cy, w, h, pad = 0) {
+    const p = Number.isFinite(pad) ? pad : 0;
+    const hw = Math.max(0, w) * 0.5 + p;
+    const hh = Math.max(0, h) * 0.5 + p;
+    return {
+      minX: cx - hw,
+      minY: cy - hh,
+      maxX: cx + hw,
+      maxY: cy + hh,
+    };
+  }
+
+  function boxesOverlap(a, b) {
+    if (!a || !b) return false;
+    return a.minX < b.maxX && a.maxX > b.minX && a.minY < b.maxY && a.maxY > b.minY;
+  }
+
+  function boxOverlapArea(a, b) {
+    if (!a || !b) return 0;
+    const ox = Math.min(a.maxX, b.maxX) - Math.max(a.minX, b.minX);
+    if (ox <= 0) return 0;
+    const oy = Math.min(a.maxY, b.maxY) - Math.max(a.minY, b.minY);
+    if (oy <= 0) return 0;
+    return ox * oy;
+  }
+
+  function computeLeaderTargetOnBoxEdge(anchorX, anchorY, cx, cy, boxW, boxH) {
+    const dx = anchorX - cx;
+    const dy = anchorY - cy;
+    const hw = Math.max(0.5, boxW * 0.5);
+    const hh = Math.max(0.5, boxH * 0.5);
+    if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) {
+      return [cx, cy];
+    }
+    const scaleX = Math.abs(dx) > 1e-6 ? hw / Math.abs(dx) : Infinity;
+    const scaleY = Math.abs(dy) > 1e-6 ? hh / Math.abs(dy) : Infinity;
+    const s = Math.min(1, Math.min(scaleX, scaleY));
+    return [cx + dx * s, cy + dy * s];
+  }
+
+  function appendLabelLeader(doc, parent, anchorX, anchorY, cx, cy, boxW, boxH, strokeColor) {
+    const [tx, ty] = computeLeaderTargetOnBoxEdge(anchorX, anchorY, cx, cy, boxW, boxH);
+    return createSvgEl(doc, 'line', {
+      class: 'tj-ov-label-leader',
+      x1: anchorX.toFixed(2),
+      y1: anchorY.toFixed(2),
+      x2: tx.toFixed(2),
+      y2: ty.toFixed(2),
+      stroke: strokeColor || '#6b645c',
+      'stroke-width': '0.9',
+      'stroke-dasharray': '2 1.6',
+      'stroke-opacity': '0.6',
+      'stroke-linecap': 'round',
+      'vector-effect': 'non-scaling-stroke',
+    }, parent);
+  }
+
+  function defaultTangentialOffsetsFor(normalDist) {
+    if (normalDist <= 0) return [0];
+    if (normalDist <= 5) return [0, 6, -6];
+    if (normalDist <= 10) return [0, 7, -7, 14, -14];
+    if (normalDist <= 15) return [0, 8, -8, 16, -16];
+    if (normalDist <= 20) return [0, 10, -10, 20, -20];
+    if (normalDist <= 25) return [0, 12, -12, 24, -24];
+    return [0, 14, -14, 28, -28];
+  }
+
+  /**
+   * Pure, deterministic bounding-box collision resolver for map label pills.
+   * Evaluates candidate offsets along outward/inward normals (plus slight tangential nudges)
+   * across one or more anchor points, selecting the closest zero-overlap placement to the
+   * primary anchor or the minimum-overlap fallback when completely surrounded.
+   */
+  function resolveLabelBoxPosition(anchors, boxW, boxH, occupiedBoxes, options = {}) {
+    const rawList = Array.isArray(anchors) ? anchors : anchors ? [anchors] : [];
+    const normAnchors = [];
+    for (let i = 0; i < rawList.length; i++) {
+      const a = rawList[i];
+      if (!a) continue;
+      let ax;
+      let ay;
+      let rawNx;
+      let rawNy;
+      if (Array.isArray(a)) {
+        ax = a[0];
+        ay = a[1];
+        rawNx = a[2];
+        rawNy = a[3];
+      } else {
+        ax = Number.isFinite(a.anchorX) ? a.anchorX : a.x;
+        ay = Number.isFinite(a.anchorY) ? a.anchorY : a.y;
+        rawNx = a.nx;
+        rawNy = a.ny;
+      }
+      if (!Number.isFinite(ax) || !Number.isFinite(ay)) continue;
+      let nx = Number.isFinite(rawNx) ? rawNx : 0;
+      let ny = Number.isFinite(rawNy) ? rawNy : -1;
+      const nLen = Math.hypot(nx, ny);
+      if (nLen < 1e-6) {
+        nx = 0;
+        ny = -1;
+      } else {
+        nx /= nLen;
+        ny /= nLen;
+      }
+      normAnchors.push({
+        anchorX: ax,
+        anchorY: ay,
+        nx,
+        ny,
+        tx: -ny,
+        ty: nx,
+      });
+    }
+
+    if (normAnchors.length === 0) {
+      return {
+        x: 0,
+        y: 0,
+        anchorX: 0,
+        anchorY: 0,
+        distFromAnchor: 0,
+        box: makeBox(0, 0, boxW, boxH, 0),
+      };
+    }
+
+    const obstacles = Array.isArray(occupiedBoxes) ? occupiedBoxes : [];
+    const primary = normAnchors[0];
+    const normalOffsets = Array.isArray(options.normalOffsets) && options.normalOffsets.length > 0
+      ? options.normalOffsets
+      : [4.5, 8.5, 13, 18, 23, 29, 36];
+    const signs = Array.isArray(options.signs) && options.signs.length > 0 ? options.signs : [1, -1];
+    const includeZeroOffset = Boolean(options.includeZeroOffset);
+    const pad = Number.isFinite(options.pad) ? options.pad : 0;
+    const customTangents = Array.isArray(options.tangentialOffsets) ? options.tangentialOffsets : null;
+
+    const candidates = [];
+    let order = 0;
+
+    if (includeZeroOffset) {
+      for (let ai = 0; ai < normAnchors.length; ai++) {
+        const anc = normAnchors[ai];
+        const distFromPrimary = Math.hypot(anc.anchorX - primary.anchorX, anc.anchorY - primary.anchorY);
+        candidates.push({
+          x: anc.anchorX,
+          y: anc.anchorY,
+          anchorX: anc.anchorX,
+          anchorY: anc.anchorY,
+          distFromAnchor: 0,
+          score: 0.35 * distFromPrimary + ai * 0.05,
+          order: order++,
+        });
+      }
+    }
+
+    for (let di = 0; di < normalOffsets.length; di++) {
+      const d = normalOffsets[di];
+      const tangs = customTangents || defaultTangentialOffsetsFor(d);
+      for (let ai = 0; ai < normAnchors.length; ai++) {
+        const anc = normAnchors[ai];
+        for (let si = 0; si < signs.length; si++) {
+          const sign = signs[si];
+          const outwardPenalty = sign > 0 ? 0 : 0.35;
+          for (let ti = 0; ti < tangs.length; ti++) {
+            const tang = tangs[ti];
+            const x = anc.anchorX + anc.nx * sign * d + anc.tx * tang;
+            const y = anc.anchorY + anc.ny * sign * d + anc.ty * tang;
+            const distFromAnchor = Math.hypot(x - anc.anchorX, y - anc.anchorY);
+            const distFromPrimary = Math.hypot(x - primary.anchorX, y - primary.anchorY);
+            const tangPenalty = tang === 0 ? 0 : 0.45;
+            candidates.push({
+              x,
+              y,
+              anchorX: anc.anchorX,
+              anchorY: anc.anchorY,
+              distFromAnchor,
+              score: distFromAnchor + 0.35 * distFromPrimary + outwardPenalty + tangPenalty + ai * 0.05,
+              order: order++,
+            });
+          }
+        }
+      }
+    }
+
+    candidates.sort((a, b) => (a.score !== b.score ? a.score - b.score : a.order - b.order));
+
+    let bestFallback = null;
+    let bestFallbackMetric = Infinity;
+
+    for (let i = 0; i < candidates.length; i++) {
+      const c = candidates[i];
+      const testBox = makeBox(c.x, c.y, boxW, boxH, pad);
+      let hasOverlap = false;
+      let totalArea = 0;
+      for (let j = 0; j < obstacles.length; j++) {
+        const obs = obstacles[j];
+        if (boxesOverlap(testBox, obs)) {
+          hasOverlap = true;
+          totalArea += boxOverlapArea(testBox, obs);
+        }
+      }
+      if (!hasOverlap) {
+        return {
+          x: c.x,
+          y: c.y,
+          anchorX: c.anchorX,
+          anchorY: c.anchorY,
+          distFromAnchor: c.distFromAnchor,
+          box: makeBox(c.x, c.y, boxW, boxH, 0),
+        };
+      }
+      const metric = totalArea * 1000 + c.score;
+      if (metric < bestFallbackMetric) {
+        bestFallbackMetric = metric;
+        bestFallback = c;
+      }
+    }
+
+    const chosen = bestFallback || {
+      x: primary.anchorX,
+      y: primary.anchorY,
+      anchorX: primary.anchorX,
+      anchorY: primary.anchorY,
+      distFromAnchor: 0,
+    };
+    return {
+      x: chosen.x,
+      y: chosen.y,
+      anchorX: chosen.anchorX,
+      anchorY: chosen.anchorY,
+      distFromAnchor: chosen.distFromAnchor,
+      box: makeBox(chosen.x, chosen.y, boxW, boxH, 0),
+    };
+  }
+
+  function resolvePlaceLabelOffset(pt, pillW, pillH, otherRingBoxes, placedLabelBoxes) {
+    const hw = pillW * 0.5;
+    const candidates = [
+      [0, -6.8],
+      [0, 6.8],
+      [hw + 5.6, 0],
+      [-(hw + 5.6), 0],
+      [hw + 4.4, -6.4],
+      [-(hw + 4.4), -6.4],
+      [hw + 4.4, 6.4],
+      [-(hw + 4.4), 6.4],
+      [0, -12.6],
+      [0, 12.6],
+      [hw + 9.6, -6.8],
+      [-(hw + 9.6), -6.8],
+      [hw + 9.6, 6.8],
+      [-(hw + 9.6), 6.8],
+      [0, -18.5],
+      [0, 18.5],
+    ];
+
+    let bestCand = candidates[0];
+    let bestMetric = Infinity;
+
+    for (let i = 0; i < candidates.length; i++) {
+      const [dx, dy] = candidates[i];
+      const cx = pt[0] + dx;
+      const cy = pt[1] + dy;
+      const testBox = makeBox(cx, cy, pillW, pillH, 0);
+      let hasOverlap = false;
+      let totalArea = 0;
+
+      for (let j = 0; j < otherRingBoxes.length; j++) {
+        if (boxesOverlap(testBox, otherRingBoxes[j])) {
+          hasOverlap = true;
+          totalArea += boxOverlapArea(testBox, otherRingBoxes[j]);
+        }
+      }
+      for (let j = 0; j < placedLabelBoxes.length; j++) {
+        if (boxesOverlap(testBox, placedLabelBoxes[j])) {
+          hasOverlap = true;
+          totalArea += boxOverlapArea(testBox, placedLabelBoxes[j]);
+        }
+      }
+
+      if (!hasOverlap) {
+        return [dx, dy];
+      }
+      const metric = totalArea * 1000 + Math.hypot(dx, dy) + i * 0.1;
+      if (metric < bestMetric) {
+        bestMetric = metric;
+        bestCand = [dx, dy];
+      }
+    }
+
+    return bestCand;
+  }
+
   function nudgeAwayFromPoints(pos, avoidPts, minDist = 11) {
     let [x, y] = pos;
     if (!Array.isArray(avoidPts) || !avoidPts.length) return [x, y];
@@ -559,16 +885,54 @@
     const beatYear = beat.year;
     const baseHost = baseTerritoryGroup || patchesGroup;
 
-    // Pre-collect resolved place screen points so labels avoid covering city circles
-    const occupiedPts = [];
+    // Pre-resolve beat places and populate bounding-box obstacles (rings + place label pills)
+    const occupiedBoxes = [];
+    const resolvedPlaceLayout = new Map();
+    const validPlaces = [];
     for (let i = 0; i < beatPlaces.length; i++) {
       const p = beatPlaces[i];
       if (!p || !p.name) continue;
       const r = resolvePlaceCoordSync(p.name, beatPlaces, beatYear, resolvePlaceFn);
       if (r.coord) {
         const pt = projectCoordSafe(projector, r.coord);
-        if (pt) occupiedPts.push(pt);
+        if (pt) {
+          const pillW = estimatePillWidth(p.name, 3.25);
+          const pillH = 3.25 * 1.72;
+          validPlaces.push({ index: i, place: p, pt, pillW, pillH });
+          occupiedBoxes.push(makeBox(pt[0], pt[1], 11, 11, 1.0));
+        }
       }
+    }
+
+    const placedPlaceLabelBoxes = [];
+    for (let i = 0; i < validPlaces.length; i++) {
+      const vp = validPlaces[i];
+      const otherRingBoxes = [];
+      for (let j = 0; j < validPlaces.length; j++) {
+        if (j === i) continue;
+        const other = validPlaces[j];
+        otherRingBoxes.push(makeBox(other.pt[0], other.pt[1], 8.8, 8.8, 0.5));
+      }
+      const [relX, relY] = resolvePlaceLabelOffset(
+        vp.pt,
+        vp.pillW,
+        vp.pillH,
+        otherRingBoxes,
+        placedPlaceLabelBoxes
+      );
+      const labelX = vp.pt[0] + relX;
+      const labelY = vp.pt[1] + relY;
+      const paddedLabelBox = makeBox(labelX, labelY, vp.pillW, vp.pillH, 1.2);
+      placedPlaceLabelBoxes.push(paddedLabelBox);
+      occupiedBoxes.push(paddedLabelBox);
+      resolvedPlaceLayout.set(vp.index, {
+        relX,
+        relY,
+        labelX,
+        labelY,
+        pillW: vp.pillW,
+        pillH: vp.pillH,
+      });
     }
 
     // 0A. Event-Driven Base Map: Settled past conquests (pure native base-map fill, ZERO highlight!)
@@ -680,16 +1044,38 @@
         }, g);
 
         if (patch.label) {
-          const [lx, ly] = nudgeAwayFromPoints([geom.centroid[0], geom.centroid[1] + 7.5], occupiedPts, 17);
-          occupiedPts.push([lx, ly]);
-          appendLabelBadge(doc, g, lx, ly, patch.label, {
+          const fontSize = 3.05;
+          const boxW = estimatePillWidth(patch.label, fontSize);
+          const boxH = fontSize * 1.72;
+          const resolvedLabel = resolveLabelBoxPosition(
+            [{ anchorX: geom.centroid[0], anchorY: geom.centroid[1], nx: 0, ny: 1 }],
+            boxW,
+            boxH,
+            occupiedBoxes,
+            { includeZeroOffset: true }
+          );
+          if (resolvedLabel.distFromAnchor > 7.5) {
+            appendLabelLeader(
+              doc,
+              g,
+              resolvedLabel.anchorX,
+              resolvedLabel.anchorY,
+              resolvedLabel.x,
+              resolvedLabel.y,
+              boxW,
+              boxH,
+              '#b5452f'
+            );
+          }
+          appendLabelBadge(doc, g, resolvedLabel.x, resolvedLabel.y, patch.label, {
             className: 'tj-ov-patch-label',
-            fontSize: 3.05,
+            fontSize,
             bg: 'rgba(255, 252, 245, 0.94)',
             stroke: '#b5452f',
             color: '#2b2622',
             strokeWidth: 0.95,
           });
+          occupiedBoxes.push(makeBox(resolvedLabel.x, resolvedLabel.y, boxW, boxH, 1.4));
         }
         summary.patchCount++;
       } else if (patch.mode === 'halo' && patch.centerPlace) {
@@ -743,13 +1129,43 @@
         }, g);
 
         if (patch.label) {
-          appendLabelBadge(doc, g, pt[0], pt[1] + radius + 4.2, patch.label, {
+          const fontSize = 3.3;
+          const boxW = estimatePillWidth(patch.label, fontSize);
+          const boxH = fontSize * 1.72;
+          const haloAnchors = [
+            { anchorX: pt[0], anchorY: pt[1] + radius + 4.2, nx: 0, ny: 1 },
+            { anchorX: pt[0], anchorY: pt[1] - radius - 4.2, nx: 0, ny: -1 },
+            { anchorX: pt[0] + radius + 4.2, anchorY: pt[1], nx: 1, ny: 0 },
+            { anchorX: pt[0] - radius - 4.2, anchorY: pt[1], nx: -1, ny: 0 },
+          ];
+          const resolvedLabel = resolveLabelBoxPosition(
+            haloAnchors,
+            boxW,
+            boxH,
+            occupiedBoxes,
+            { includeZeroOffset: true }
+          );
+          if (resolvedLabel.distFromAnchor > 7.5) {
+            appendLabelLeader(
+              doc,
+              g,
+              resolvedLabel.anchorX,
+              resolvedLabel.anchorY,
+              resolvedLabel.x,
+              resolvedLabel.y,
+              boxW,
+              boxH,
+              toTint
+            );
+          }
+          appendLabelBadge(doc, g, resolvedLabel.x, resolvedLabel.y, patch.label, {
             className: 'tj-ov-halo-label',
-            fontSize: 3.3,
+            fontSize,
             stroke: toTint,
             color: toTint,
             strokeWidth: 1.0,
           });
+          occupiedBoxes.push(makeBox(resolvedLabel.x, resolvedLabel.y, boxW, boxH, 1.4));
         }
         summary.patchCount++;
       }
@@ -830,15 +1246,39 @@
       }, g);
 
       if (arrow.label) {
-        const [lx, ly] = nudgeAwayFromPoints([geom.labelPos[0], geom.labelPos[1] - 3.2], occupiedPts, 10);
-        occupiedPts.push([lx, ly]);
-        appendLabelBadge(doc, g, lx, ly, arrow.label, {
+        const fontSize = 3.15;
+        const boxW = estimatePillWidth(arrow.label, fontSize);
+        const boxH = fontSize * 1.72;
+        const sampleTs = [0.5, 0.36, 0.64, 0.28, 0.72];
+        const arrowAnchors = [];
+        for (let si = 0; si < sampleTs.length; si++) {
+          const t = sampleTs[si];
+          const [ax, ay] = geom.samplePoint(t);
+          const [anx, any] = geom.sampleNormal(t);
+          arrowAnchors.push({ anchorX: ax, anchorY: ay, nx: anx, ny: any });
+        }
+        const resolvedLabel = resolveLabelBoxPosition(arrowAnchors, boxW, boxH, occupiedBoxes);
+        if (resolvedLabel.distFromAnchor > 7.5) {
+          appendLabelLeader(
+            doc,
+            g,
+            resolvedLabel.anchorX,
+            resolvedLabel.anchorY,
+            resolvedLabel.x,
+            resolvedLabel.y,
+            boxW,
+            boxH,
+            tint
+          );
+        }
+        appendLabelBadge(doc, g, resolvedLabel.x, resolvedLabel.y, arrow.label, {
           className: 'tj-ov-arrow-label',
-          fontSize: 3.15,
+          fontSize,
           stroke: tint,
           color: '#2b2622',
           strokeWidth: 0.9,
         });
+        occupiedBoxes.push(makeBox(resolvedLabel.x, resolvedLabel.y, boxW, boxH, 1.4));
       }
       summary.arrowCount++;
     }
@@ -905,7 +1345,35 @@
         'vector-effect': 'non-scaling-stroke',
       }, g);
 
-      appendLabelBadge(doc, g, 0, -6.8, place.name, {
+      const placeLayout = resolvedPlaceLayout.get(i) || {
+        relX: 0,
+        relY: -6.8,
+        pillW: estimatePillWidth(place.name, 3.25),
+        pillH: 3.25 * 1.72,
+      };
+      const [edgeX, edgeY] = computeLeaderTargetOnBoxEdge(
+        0,
+        0,
+        placeLayout.relX,
+        placeLayout.relY,
+        placeLayout.pillW,
+        placeLayout.pillH
+      );
+      if (Math.hypot(edgeX, edgeY) > 6.5) {
+        appendLabelLeader(
+          doc,
+          g,
+          0,
+          0,
+          placeLayout.relX,
+          placeLayout.relY,
+          placeLayout.pillW,
+          placeLayout.pillH,
+          status === 'ambiguous' ? '#c6952b' : '#2b4c5e'
+        );
+      }
+
+      appendLabelBadge(doc, g, placeLayout.relX, placeLayout.relY, place.name, {
         className: 'tj-ov-place-label',
         fontSize: 3.25,
         stroke: status === 'ambiguous' ? '#c6952b' : '#2b4c5e',
@@ -991,19 +1459,22 @@
       '#tongjian-overlay .tj-ov-patch-border,',
       '#tongjian-overlay .tj-ov-patch-label,',
       '#tongjian-overlay .tj-ov-halo-label,',
+      '#tongjian-overlay .tj-ov-label-leader,',
       '#tongjian-overlay .tj-ov-arrow {',
       '  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1);',
       '}',
       '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-after,',
       '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-border,',
       '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-label,',
-      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-halo-label {',
+      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-halo-label,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-label-leader {',
       '  opacity: 0;',
       '}',
       '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-patch-after,',
       '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-patch-border,',
       '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-patch-label,',
-      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-halo-label {',
+      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-halo-label,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-label-leader {',
       '  opacity: 1;',
       '}',
       '#tongjian-overlay .tj-ov-arrow.is-phase-before {',
@@ -1125,6 +1596,7 @@
       '  #tongjian-overlay .tj-ov-patch-border,',
       '  #tongjian-overlay .tj-ov-patch-label,',
       '  #tongjian-overlay .tj-ov-halo-label,',
+      '  #tongjian-overlay .tj-ov-label-leader,',
       '  #tongjian-overlay .tj-ov-arrow { transition: none; }',
       '  #tongjian-overlay .tj-ov-place.is-hovered .tj-ov-place-pulse,',
       '  #tongjian-overlay .tj-ov-place.is-selected .tj-ov-place-pulse {',
@@ -1801,11 +2273,11 @@
     ensureConquestHudDom();
 
     if (typeof fetch === 'function') {
-      fetch(DEFAULT_DEMO_URL)
+      fetch(DEFAULT_DEMO_URL, { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
-          if (beats.length) setVolumeBeats(beats);
+          if (beats.length && state.volumeBeats.length === 0) setVolumeBeats(beats);
         })
         .catch(() => {});
     }
@@ -1874,6 +2346,12 @@
     computeSettledPatches,
     computePreConquestMasks,
     buildPolityCutoutPath,
+    estimatePillWidth,
+    makeBox,
+    boxesOverlap,
+    boxOverlapArea,
+    resolveLabelBoxPosition,
+    nudgeAwayFromPoints,
     renderBeatIntoGroups,
 
     // Runtime API
