@@ -600,9 +600,9 @@
     activeSubtab: 'jishibenmo', // 'jishibenmo' | 'genealogy'
     activeRecord: null,
     activePolityDesc: null,
-    currentYear: -338,
-    currentVolumeNumber: 2,
-    currentVolumeTitle: '资治通鉴 · 卷二',
+    currentYear: -403,
+    currentVolumeNumber: 1,
+    currentVolumeTitle: '资治通鉴 · 卷1 · 周纪一',
     currentBeats: [],
     currentBeatId: null,
     currentBeatIndex: 0,
@@ -1673,7 +1673,7 @@
           ? readerScroll.scrollTop
           : 0;
 
-    const volumeNumber = (rs && rs.volumeNumber) || state.currentVolumeNumber || curBeat.volume || 2;
+    const volumeNumber = (rs && rs.volumeNumber) || state.currentVolumeNumber || curBeat.volume || 1;
     const volumeTitle = (rs && rs.volumeTitle) || state.currentVolumeTitle || `资治通鉴 · 卷${volumeNumber}`;
     const volumeData =
       Array.isArray(state.currentBeats) && state.currentBeats.length
@@ -2098,13 +2098,15 @@
           renderFactionView(state.activeRecord);
         }
       } else {
-        // Default to Qin (or active beat's primary territory faction) if user clicks the tab directly
+        // Default to active beat's primary territory/arrow faction (falling back to Qin)
         let defaultFaction = '秦';
         const curBeat = Array.isArray(state.currentBeats)
           ? state.currentBeats.find((b) => b && b.id === state.currentBeatId)
           : null;
         if (curBeat && Array.isArray(curBeat.territoryPatches) && curBeat.territoryPatches.length) {
           defaultFaction = curBeat.territoryPatches[0].toFaction || defaultFaction;
+        } else if (curBeat && Array.isArray(curBeat.arrows) && curBeat.arrows.length) {
+          defaultFaction = curBeat.arrows[0].faction || defaultFaction;
         }
         openFaction(defaultFaction);
       }
@@ -2280,6 +2282,22 @@
           const rs = reader.getState();
           if (Number.isInteger(rs.currentYear) && rs.currentYear !== 0) {
             state.currentYear = rs.currentYear;
+          }
+          if (Number.isInteger(rs.volumeNumber)) {
+            state.currentVolumeNumber = rs.volumeNumber;
+          }
+          if (rs.volumeTitle) {
+            state.currentVolumeTitle = rs.volumeTitle;
+          }
+          if (rs.currentBeat && rs.currentBeat.id) {
+            state.currentBeatId = rs.currentBeat.id;
+            state.currentBeatIndex = Number.isInteger(rs.currentIndex) ? rs.currentIndex : 0;
+          }
+          if (typeof reader.getBeats === 'function') {
+            const existingBeats = reader.getBeats();
+            if (Array.isArray(existingBeats) && existingBeats.length) {
+              state.currentBeats = existingBeats;
+            }
           }
         }
         bindEvents();

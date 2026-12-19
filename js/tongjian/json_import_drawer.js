@@ -2,7 +2,6 @@
  * Tongjian Atlas Studio — JSON Live Import / Export Drawer & Map Coordinate Picker (PR-04)
  * Adds a self-contained "积木 / JSON" button & drawer to the floating reader window:
  *   - Paste TongjianBeat / TongjianBeat[] / Volume JSON -> validate -> live preview on map
- *   - Switch built-in volumes (Vol 1 周纪一 / Vol 2 战国样本)
  *   - Click-to-correct coordinates for ambiguous/any ancient place directly on #atlas-svg
  *   - One-click export & copy of updated volume JSON
  *
@@ -24,11 +23,6 @@
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-
-  const BUILTIN_VOLUMES = Object.freeze([
-    { id: 'vol_001', label: '卷一 · 周纪一（30年全卷）', url: 'data/tongjian/vol_001.json' },
-    { id: 'vol_002', label: '卷二 · 战国样本（4节）', url: 'data/tongjian/vol_002_demo.json' },
-  ]);
 
   /* --------------------------------------------------------------------------
      Pure Helpers (unit-testable in Node)
@@ -467,7 +461,7 @@
     state.els.textarea.value = formatted;
   }
 
-  function applyVolumeToApp(volumeObj, initialIndex = 0) {
+  function applyVolumeToApp(volumeObj, initialIndex = 0, options = {}) {
     state.currentVolume = volumeObj;
     state.currentBeatIndex = initialIndex;
     state.currentBeatId = volumeObj.beats[initialIndex] ? volumeObj.beats[initialIndex].id : null;
@@ -476,7 +470,11 @@
       window.TongjianOverlay.setVolumeBeats(volumeObj.beats);
     }
     if (window.TongjianReader && typeof window.TongjianReader.loadVolume === 'function') {
-      window.TongjianReader.loadVolume(volumeObj, { initialIndex, syncMap: true });
+      window.TongjianReader.loadVolume(volumeObj, {
+        initialIndex,
+        syncMap: true,
+        custom: Boolean(options.custom),
+      });
     }
     renderCoordList();
     syncTextareaFromCurrent();
@@ -508,32 +506,12 @@
       return false;
     }
 
-    applyVolumeToApp(normalized, 0);
+    applyVolumeToApp(normalized, 0, { custom: true });
     setStatus(`已载入并实时渲染 ${check.beatCount} 个节点（已通过契约校验）。`, 'ok');
     if (state.els.drawer) {
       state.els.drawer.setAttribute('data-last-import-count', String(check.beatCount));
     }
     return true;
-  }
-
-  function loadBuiltinVolume(url, label) {
-    if (typeof fetch !== 'function') return;
-    setStatus(`正在载入 ${label}…`);
-    fetch(url, { cache: 'no-cache' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
-        const normalized = normalizeVolumeInput(data);
-        const check = validateVolumePayload(normalized);
-        if (!check.valid) throw new Error(check.errors.join('; '));
-        applyVolumeToApp(normalized, 0);
-        setStatus(`已切换至 ${label}（${check.beatCount} 节，校验通过）。`, 'ok');
-      })
-      .catch((err) => {
-        setStatus(`载入 ${label} 失败：${err.message}`, 'err');
-      });
   }
 
   function exportCurrentJson() {
@@ -623,13 +601,6 @@
       '</div>',
       '<div class="tj-imp-body">',
       '  <div class="tj-imp-section">',
-      '    <div class="tj-imp-sec-title"><span>内置卷切换</span></div>',
-      '    <div class="tj-imp-btn-row">',
-      '      <button id="tj-btn-load-vol1" class="tj-imp-btn" type="button">载入卷一 · 周纪一（30年全卷）</button>',
-      '      <button id="tj-btn-load-vol2" class="tj-imp-btn" type="button">载入卷二 · 战国样本（4节）</button>',
-      '    </div>',
-      '  </div>',
-      '  <div class="tj-imp-section">',
       '    <div class="tj-imp-sec-title"><span>当前事件古地名点图定标</span><span style="font-weight:400;color:#8d847a">修正歧义坐标</span></div>',
       '    <div id="tj-coord-place-list" class="tj-coord-list"></div>',
       '  </div>',
@@ -661,8 +632,6 @@
     state.els = {
       drawer,
       btnClose: drawer.querySelector('#tj-btn-close-import'),
-      btnLoadVol1: drawer.querySelector('#tj-btn-load-vol1'),
-      btnLoadVol2: drawer.querySelector('#tj-btn-load-vol2'),
       coordList: drawer.querySelector('#tj-coord-place-list'),
       textarea: drawer.querySelector('#tj-json-textarea'),
       btnApply: drawer.querySelector('#tj-btn-apply-json'),
@@ -694,8 +663,6 @@
   function bindEvents() {
     const {
       btnClose,
-      btnLoadVol1,
-      btnLoadVol2,
       coordList,
       btnApply,
       btnFillCurrent,
@@ -705,8 +672,6 @@
     } = state.els;
 
     btnClose.addEventListener('click', () => setOpen(false));
-    btnLoadVol1.addEventListener('click', () => loadBuiltinVolume(BUILTIN_VOLUMES[0].url, BUILTIN_VOLUMES[0].label));
-    btnLoadVol2.addEventListener('click', () => loadBuiltinVolume(BUILTIN_VOLUMES[1].url, BUILTIN_VOLUMES[1].label));
     btnApply.addEventListener('click', () => applyPastedJson());
     btnFillCurrent.addEventListener('click', () => {
       syncTextareaFromCurrent();
@@ -815,13 +780,22 @@
       if (rs && rs.currentBeat && !state.currentVolume) {
         state.currentBeatId = rs.currentBeat.id;
         state.currentBeatIndex = rs.currentIndex || 0;
+        if (typeof window.TongjianReader.getBeats === 'function') {
+          const beats = window.TongjianReader.getBeats();
+          if (Array.isArray(beats) && beats.length) {
+            state.currentVolume = {
+              volume: rs.volumeNumber || rs.currentBeat.volume || 1,
+              title: rs.volumeTitle || `资治通鉴 · 卷${rs.volumeNumber || 1}`,
+              beats,
+            };
+          }
+        }
       }
     }
   }
 
   return {
     // Pure helpers (unit-testable in Node)
-    BUILTIN_VOLUMES,
     normalizeVolumeInput,
     validateVolumePayload,
     clientPointToGeo,
@@ -831,7 +805,6 @@
     mount,
     setOpen,
     applyPastedJson,
-    loadBuiltinVolume,
     exportCurrentJson,
     startCoordPick,
     stopCoordPick,

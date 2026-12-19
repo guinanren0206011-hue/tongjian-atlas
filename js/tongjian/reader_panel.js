@@ -23,7 +23,11 @@
 
   const DEFAULT_MIN_YEAR = -403;
   const DEFAULT_MAX_YEAR = 2026;
-  const DEFAULT_DEMO_URL = 'data/tongjian/vol_002_demo.json';
+  const VOLUMES_CATALOG = Object.freeze([
+    { id: 'vol_001', volume: 1, label: '卷一 · 周纪一（30年）', url: 'data/tongjian/vol_001.json' },
+    { id: 'vol_002', volume: 2, label: '卷二 · 周纪二（战国样本）', url: 'data/tongjian/vol_002_demo.json' },
+  ]);
+  const DEFAULT_DEMO_URL = VOLUMES_CATALOG[0].url;
 
   /* --------------------------------------------------------------------------
      Pure Helper Functions (strictly deterministic & unit-testable in Node)
@@ -212,17 +216,167 @@
     return { html, notes };
   }
 
+  /**
+   * Split TongjianBeat segments into classical paragraphs at `\n\n` boundaries
+   * (preserving every hu_note in its exact paragraph, including leading/trailing notes)
+   * and pair 1-to-1 with `\n\n`-delimited translation paragraphs when aligned.
+   * When paragraph counts differ, falls back cleanly without losing any translation text.
+   */
+  function buildInterleavedParagraphs(segments, translation) {
+    const segs = Array.isArray(segments) ? segments : [];
+    const paraSegs = [];
+    let curSegs = [];
+
+    function flushParagraph() {
+      if (!curSegs.length) return;
+      const hasContent = curSegs.some(
+        (s) => s.type === 'hu_note' || (typeof s.content === 'string' && s.content.trim().length > 0)
+      );
+      if (hasContent) {
+        paraSegs.push(curSegs);
+      }
+      curSegs = [];
+    }
+
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i];
+      if (!seg || typeof seg.content !== 'string') continue;
+      if (seg.type === 'text') {
+        const parts = seg.content.split(/\r?\n[ \t]*\r?\n+/);
+        for (let k = 0; k < parts.length; k++) {
+          if (k > 0) {
+            flushParagraph();
+          }
+          const chunk = parts[k];
+          if (chunk.length > 0) {
+            curSegs.push({ type: 'text', content: chunk });
+          }
+        }
+      } else if (seg.type === 'hu_note') {
+        curSegs.push({ type: 'hu_note', content: seg.content });
+      }
+    }
+    flushParagraph();
+
+    const rawTrans = typeof translation === 'string' ? translation.trim() : '';
+    const transParas = rawTrans
+      ? rawTrans
+          .split(/\r?\n[ \t]*\r?\n+/)
+          .map((p) => p.trim())
+          .filter(Boolean)
+      : [];
+
+    const hasTranslation = transParas.length > 0;
+    const aligned = hasTranslation && paraSegs.length > 0 && transParas.length === paraSegs.length;
+    const fallbackTranslation = hasTranslation && !aligned ? transParas.join('\n\n') : '';
+
+    const paragraphs = paraSegs.map((pSegs, idx) => ({
+      index: idx,
+      segments: pSegs,
+      translation: aligned
+        ? transParas[idx]
+        : hasTranslation && idx === paraSegs.length - 1
+          ? fallbackTranslation
+          : '',
+    }));
+
+    return {
+      paragraphs,
+      aligned,
+      hasTranslation,
+      fallbackTranslation,
+    };
+  }
+
+  /**
+   * Render interleaved classical paragraphs + inline [译] pills + per-paragraph translation blocks.
+   * All classical text, place names, Hu notes, and translations are strictly HTML-escaped (XSS-safe).
+   */
+  function renderInterleavedBodyHtml(segments, places, translation, options = {}) {
+    const expandAll = Boolean(options && options.expandAll);
+    const built = buildInterleavedParagraphs(segments, translation);
+    const notes = [];
+    const blocks = [];
+
+    for (let i = 0; i < built.paragraphs.length; i++) {
+      const para = built.paragraphs[i];
+      let classicalHtml = '';
+
+      for (let j = 0; j < para.segments.length; j++) {
+        const seg = para.segments[j];
+        if (!seg || typeof seg.content !== 'string') continue;
+        if (seg.type === 'text') {
+          classicalHtml += highlightPlacesInText(seg.content, places);
+        } else if (seg.type === 'hu_note') {
+          const noteIdx = notes.length;
+          notes.push(seg.content);
+          classicalHtml += `<button type="button" class="tj-hu-badge" data-note-idx="${noteIdx}" aria-expanded="false" aria-label="展开胡三省注">[胡注]</button>`;
+        }
+      }
+
+      const hasParaTrans = typeof para.translation === 'string' && para.translation.trim().length > 0;
+      const isFallback = hasParaTrans && !built.aligned;
+      const btnCls = expandAll ? 'tj-para-trans-btn is-open' : 'tj-para-trans-btn';
+      const transCls = expandAll
+        ? `tj-para-trans is-open${isFallback ? ' tj-para-trans-fallback' : ''}`
+        : `tj-para-trans is-hidden${isFallback ? ' tj-para-trans-fallback' : ''}`;
+      const ariaExp = expandAll ? 'true' : 'false';
+      const btnAriaLabel = expandAll
+        ? isFallback
+          ? '收起本节白话今译'
+          : '收起本段白话今译'
+        : isFallback
+          ? '展开本节白话今译'
+          : '展开本段白话今译';
+      const tagLabel = isFallback ? '全译' : '译';
+
+      const transBtnHtml = hasParaTrans
+        ? `<button type="button" class="${btnCls}" data-para-idx="${i}" aria-expanded="${ariaExp}" aria-label="${btnAriaLabel}">[译]</button>`
+        : '';
+      const transDivHtml = hasParaTrans
+        ? `<div class="${transCls}" data-para-idx="${i}"><span class="tj-trans-tag">${tagLabel}</span><span class="tj-para-trans-body">${escapeHtml(para.translation)}</span></div>`
+        : '';
+
+      blocks.push(
+        `<section class="tj-para-block${expandAll && hasParaTrans ? ' is-open' : ''}" data-para-idx="${i}">` +
+          `<p class="tj-para-classical">${classicalHtml}${transBtnHtml}</p>` +
+          `${transDivHtml}` +
+          '</section>'
+      );
+    }
+
+    if (built.paragraphs.length === 0 && built.fallbackTranslation) {
+      const transCls = expandAll
+        ? 'tj-para-trans is-open tj-para-trans-fallback'
+        : 'tj-para-trans is-hidden tj-para-trans-fallback';
+      blocks.push(
+        `<div class="${transCls}" data-para-idx="0"><span class="tj-trans-tag">全译</span><span class="tj-para-trans-body">${escapeHtml(built.fallbackTranslation)}</span></div>`
+      );
+    }
+
+    return {
+      html: blocks.join('\n'),
+      notes,
+      paraCount: built.paragraphs.length,
+      hasTranslation: built.hasTranslation,
+      aligned: built.aligned,
+    };
+  }
+
   /* --------------------------------------------------------------------------
      Browser Runtime Controller
      -------------------------------------------------------------------------- */
 
   const state = {
     mounted: false,
-    volumeTitle: '资治通鉴 · 伴读沙盘',
-    volumeNumber: 2,
+    volumeTitle: '资治通鉴 · 卷1 · 周纪一',
+    volumeNumber: 1,
+    volumeUrl: DEFAULT_DEMO_URL,
+    isCustomVolume: false,
+    volumeFetchSeq: 0,
     beats: [],
     currentIndex: 0,
-    currentYear: -338,
+    currentYear: -403,
     currentNotes: [],
     activeNoteIdx: -1,
     activeNoteAnchor: null,
@@ -544,6 +698,112 @@
     return rows.join('');
   }
 
+  function syncTranslationToolbarUi(expandedVisual) {
+    const toggle = state.els.translationToggle;
+    const caret = state.els.translationCaret;
+    if (!toggle || !caret) return;
+    const open = Boolean(expandedVisual);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.classList.toggle('is-open', open);
+    caret.textContent = open ? '收起全部 ▴' : '展开全部 ▾';
+  }
+
+  function applyAllParagraphTranslations(expanded) {
+    const body = state.els.classicalBody;
+    if (body) {
+      const blocks = body.querySelectorAll('.tj-para-block');
+      for (let i = 0; i < blocks.length; i++) {
+        const hasTrans = Boolean(blocks[i].querySelector('.tj-para-trans'));
+        blocks[i].classList.toggle('is-open', Boolean(expanded && hasTrans));
+      }
+      const transEls = body.querySelectorAll('.tj-para-trans');
+      for (let i = 0; i < transEls.length; i++) {
+        transEls[i].classList.toggle('is-hidden', !expanded);
+        transEls[i].classList.toggle('is-open', Boolean(expanded));
+      }
+      const btns = body.querySelectorAll('.tj-para-trans-btn');
+      for (let i = 0; i < btns.length; i++) {
+        const isFallback = Boolean(
+          body.querySelector(`.tj-para-trans-fallback[data-para-idx="${btns[i].getAttribute('data-para-idx')}"]`)
+        );
+        btns[i].setAttribute('aria-expanded', String(Boolean(expanded)));
+        btns[i].classList.toggle('is-open', Boolean(expanded));
+        btns[i].setAttribute(
+          'aria-label',
+          expanded
+            ? isFallback
+              ? '收起本节白话今译'
+              : '收起本段白话今译'
+            : isFallback
+              ? '展开本节白话今译'
+              : '展开本段白话今译'
+        );
+      }
+    }
+    syncTranslationToolbarUi(expanded);
+  }
+
+  function toggleSingleParagraphTranslation(transBtn) {
+    const body = state.els.classicalBody;
+    if (!body || !transBtn) return;
+    const paraIdx = transBtn.getAttribute('data-para-idx');
+    const block = transBtn.closest('.tj-para-block');
+    const transEl =
+      (block && block.querySelector('.tj-para-trans')) ||
+      (paraIdx !== null ? body.querySelector(`.tj-para-trans[data-para-idx="${paraIdx}"]`) : null);
+    if (!transEl) return;
+
+    const nextOpen = transEl.classList.contains('is-hidden');
+    const isFallback = transEl.classList.contains('tj-para-trans-fallback');
+    transEl.classList.toggle('is-hidden', !nextOpen);
+    transEl.classList.toggle('is-open', nextOpen);
+    transBtn.setAttribute('aria-expanded', String(nextOpen));
+    transBtn.classList.toggle('is-open', nextOpen);
+    transBtn.setAttribute(
+      'aria-label',
+      nextOpen
+        ? isFallback
+          ? '收起本节白话今译'
+          : '收起本段白话今译'
+        : isFallback
+          ? '展开本节白话今译'
+          : '展开本段白话今译'
+    );
+    if (block) block.classList.toggle('is-open', nextOpen);
+
+    // Reflect aggregate state on toolbar toggle without clobbering persisted cross-beat preference
+    const allTrans = body.querySelectorAll('.tj-para-trans');
+    const allOpen =
+      allTrans.length > 0 && Array.prototype.every.call(allTrans, (el) => !el.classList.contains('is-hidden'));
+    syncTranslationToolbarUi(allOpen);
+  }
+
+  function syncVolumeSelectUi() {
+    const select = state.els.volumeSelect;
+    if (!select) return;
+
+    const existingCustom = select.querySelector('option[value="__custom__"]');
+    const matched = !state.isCustomVolume
+      ? VOLUMES_CATALOG.find((item) => item.url === state.volumeUrl || item.volume === state.volumeNumber)
+      : null;
+
+    if (matched) {
+      if (existingCustom) existingCustom.remove();
+      select.value = matched.url;
+      select.title = matched.label;
+    } else {
+      let customOpt = existingCustom;
+      if (!customOpt) {
+        customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        select.appendChild(customOpt);
+      }
+      customOpt.textContent = state.volumeTitle || `资治通鉴 · 卷${state.volumeNumber}`;
+      select.value = '__custom__';
+      select.title = customOpt.textContent;
+    }
+  }
+
   function selectBeat(index, { syncMap = true, emitEvent = true } = {}) {
     if (!state.beats.length) return null;
     const clamped = clampBeatIndex(index, state.beats.length);
@@ -562,20 +822,20 @@
     }
     state.currentIndex = clamped;
 
-    const rendered = renderSegmentsHtml(beat.segments, beat.places);
+    const rendered = renderInterleavedBodyHtml(beat.segments, beat.places, beat.translation, {
+      expandAll: state.translationExpanded,
+    });
     state.currentNotes = rendered.notes;
 
     // Targeted DOM updates (no layout reads before writes -> avoids forced reflow)
     if (state.els.beatTitle) state.els.beatTitle.textContent = beat.title;
-    if (state.els.classicalBody) state.els.classicalBody.innerHTML = rendered.html;
-    if (state.els.translationBox && state.els.translationText) {
-      if (beat.translation) {
-        state.els.translationBox.style.display = '';
-        state.els.translationText.textContent = beat.translation;
-      } else {
-        state.els.translationBox.style.display = 'none';
-      }
+    if (state.els.readingToolbar) {
+      state.els.readingToolbar.style.display = rendered.hasTranslation ? '' : 'none';
     }
+    if (rendered.hasTranslation) {
+      syncTranslationToolbarUi(state.translationExpanded);
+    }
+    if (state.els.classicalBody) state.els.classicalBody.innerHTML = rendered.html;
     if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat);
     if (state.els.beatCounter) {
       state.els.beatCounter.textContent = `第 ${clamped + 1} / ${state.beats.length} 节 · 卷${beat.volume}`;
@@ -633,7 +893,7 @@
     return beat;
   }
 
-  function loadVolume(volumeData, { initialIndex = 0, syncMap = true } = {}) {
+  function loadVolume(volumeData, { initialIndex = 0, syncMap = true, sourceUrl = '', custom = false } = {}) {
     const beats = Array.isArray(volumeData)
       ? volumeData
       : volumeData && Array.isArray(volumeData.beats)
@@ -648,12 +908,61 @@
         : `资治通鉴 · 卷${beats[0].volume}`;
     state.volumeNumber = (volumeData && volumeData.volume) || beats[0].volume || 1;
 
-    if (state.els.volumeLabel) {
-      state.els.volumeLabel.textContent = state.volumeTitle;
+    const matchedCatalog = !custom
+      ? VOLUMES_CATALOG.find((item) => (sourceUrl && item.url === sourceUrl) || item.volume === state.volumeNumber)
+      : null;
+    state.isCustomVolume = Boolean(custom || !matchedCatalog);
+    state.volumeUrl = matchedCatalog ? matchedCatalog.url : sourceUrl || '';
+
+    syncVolumeSelectUi();
+
+    if (
+      typeof window !== 'undefined' &&
+      window.TongjianOverlay &&
+      typeof window.TongjianOverlay.setVolumeBeats === 'function'
+    ) {
+      window.TongjianOverlay.setVolumeBeats(beats);
     }
+
     renderBeatChips();
     selectBeat(initialIndex, { syncMap, emitEvent: true });
     return true;
+  }
+
+  function loadVolumeByUrl(url, options = {}) {
+    if (!url || url === '__custom__' || typeof fetch !== 'function') {
+      return Promise.resolve(false);
+    }
+    const initialIndex = Number.isInteger(options.initialIndex) ? options.initialIndex : 0;
+    const syncMap = options.syncMap !== undefined ? Boolean(options.syncMap) : true;
+    const seq = ++state.volumeFetchSeq;
+    const selectEl = state.els.volumeSelect;
+    if (selectEl) selectEl.disabled = true;
+
+    return fetch(url, { cache: 'no-cache' })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (seq !== state.volumeFetchSeq) return false;
+        return loadVolume(data, { initialIndex, syncMap, sourceUrl: url, custom: false });
+      })
+      .catch((err) => {
+        if (seq !== state.volumeFetchSeq) return false;
+        if (typeof options.onError === 'function') {
+          options.onError(err);
+        } else if (state.els.yearFeedback) {
+          state.els.yearFeedback.textContent = `切换卷次失败（${err.message}）`;
+        }
+        syncVolumeSelectUi();
+        return false;
+      })
+      .finally(() => {
+        if (selectEl && seq === state.volumeFetchSeq) {
+          selectEl.disabled = false;
+        }
+      });
   }
 
   function setCollapsed(collapsed) {
@@ -695,7 +1004,7 @@
     // Dragging floating panel across viewport (right <-> left)
     header.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
-      if (e.target && e.target.closest('button, input, a')) return;
+      if (e.target && e.target.closest('button, input, select, a')) return;
 
       const rect = panel.getBoundingClientRect();
       const offsetX = e.clientX - rect.left;
@@ -881,13 +1190,18 @@
     panel.setAttribute('role', 'complementary');
     panel.setAttribute('aria-label', '资治通鉴伴读浮窗');
 
+    const volumeOptionsHtml = VOLUMES_CATALOG.map(
+      (item, idx) =>
+        `<option value="${escapeHtml(item.url)}"${idx === 0 ? ' selected' : ''}>${escapeHtml(item.label)}</option>`
+    ).join('');
+
     panel.innerHTML = [
       '<div id="tj-resize-left" class="tj-resize-handle tj-resize-left" title="拖拽调整宽度"></div>',
       '<div id="tj-resize-right" class="tj-resize-handle tj-resize-right" title="拖拽调整宽度"></div>',
       '<header id="tj-drag-handle" class="tj-panel-header" title="按住拖动浮窗位置">',
       '  <div class="tj-header-title-wrap">',
       '    <span class="tj-seal-badge">通鉴伴读</span>',
-      '    <span id="tj-volume-label" class="tj-volume-label">资治通鉴 · 卷二</span>',
+      `    <select id="tj-volume-select" class="tj-volume-select" aria-label="选择《资治通鉴》卷次">${volumeOptionsHtml}</select>`,
       '  </div>',
       '  <div class="tj-header-actions">',
       '    <button id="tj-btn-dock-toggle" class="tj-icon-btn" type="button" title="切换停靠左右侧">靠左</button>',
@@ -898,37 +1212,37 @@
       '  <div class="tj-year-row">',
       '    <button id="tj-year-dec" class="tj-step-btn" type="button" title="年份减一年">-1 年</button>',
       '    <div class="tj-year-input-wrap">',
-      '      <input id="tj-year-input" class="tj-year-input" type="text" inputmode="text" autocomplete="off" value="-338" aria-label="精确年份输入（负数为公元前）" title="输入精确年份后回车，如 -312 或 前312" />',
+      '      <input id="tj-year-input" class="tj-year-input" type="text" inputmode="text" autocomplete="off" value="-403" aria-label="精确年份输入（负数为公元前）" title="输入精确年份后回车，如 -403 或 前403" />',
       '      <span class="tj-year-hint">↵</span>',
       '    </div>',
       '    <button id="tj-year-inc" class="tj-step-btn" type="button" title="年份加一年">+1 年</button>',
       '  </div>',
       '  <div class="tj-year-status">',
-      '    <span id="tj-era-readout" class="tj-era-readout">公元前 338 年</span>',
+      '    <span id="tj-era-readout" class="tj-era-readout">公元前 403 年</span>',
       '    <span id="tj-year-feedback" class="tj-year-feedback" aria-live="polite"></span>',
       '  </div>',
       '  <div class="tj-beat-nav-row">',
       '    <button id="tj-beat-prev" class="tj-beat-nav-btn" type="button" title="上一事件（←）">‹ 上一事件</button>',
-      '    <span id="tj-beat-counter" class="tj-beat-counter">第 1 / 4 节</span>',
+      '    <span id="tj-beat-counter" class="tj-beat-counter">第 1 / 30 节</span>',
       '    <button id="tj-beat-next" class="tj-beat-nav-btn" type="button" title="下一事件（→）">下一事件 ›</button>',
       '  </div>',
       '</section>',
       '<nav id="tj-beat-strip" class="tj-beat-strip" aria-label="本卷编年节点目录"></nav>',
       '<div id="tj-reader-scroll" class="tj-reader-scroll">',
-      '  <h2 id="tj-beat-title" class="tj-beat-heading">正在载入《资治通鉴》卷二样本…</h2>',
-      '  <article id="tj-classical-body" class="tj-classical-body"></article>',
-      '  <div id="tj-translation-box" class="tj-translation-box">',
-      '    <button id="tj-translation-toggle" class="tj-translation-toggle" type="button" aria-expanded="false">',
-      '      <span>白话今译</span>',
-      '      <span id="tj-translation-caret">展开 ▾</span>',
+      '  <h2 id="tj-beat-title" class="tj-beat-heading">正在载入《资治通鉴》卷一…</h2>',
+      '  <div id="tj-reading-toolbar" class="tj-reading-toolbar">',
+      '    <button id="tj-translation-toggle" class="tj-translation-toggle-pill" type="button" aria-expanded="false">',
+      '      <span>逐段白话对照</span>',
+      '      <span id="tj-translation-caret">展开全部 ▾</span>',
       '    </button>',
-      '    <p id="tj-translation-text" class="tj-translation-text is-hidden"></p>',
+      '    <span class="tj-reading-hint">点击段末 [译] 可单段展开</span>',
       '  </div>',
+      '  <article id="tj-classical-body" class="tj-classical-body"></article>',
       '  <div id="tj-meta-section" class="tj-meta-section"></div>',
       '</div>',
       '<footer class="tj-panel-footer">',
       '  <span>快捷键：<span class="tj-kbd">←</span> / <span class="tj-kbd">→</span> 切换事件</span>',
-      '  <span>点击 <strong style="color:#b5452f">[胡注]</strong> 浮层展注</span>',
+      '  <span>点击 <strong style="color:#b5452f">[胡注]</strong> 展注 · <strong style="color:#2b7270">[译]</strong> 逐段译文</span>',
       '</footer>',
     ].join('\n');
 
@@ -961,7 +1275,7 @@
       header: panel.querySelector('#tj-drag-handle'),
       resizeLeft: panel.querySelector('#tj-resize-left'),
       resizeRight: panel.querySelector('#tj-resize-right'),
-      volumeLabel: panel.querySelector('#tj-volume-label'),
+      volumeSelect: panel.querySelector('#tj-volume-select'),
       btnDockToggle: panel.querySelector('#tj-btn-dock-toggle'),
       btnCollapse: panel.querySelector('#tj-btn-collapse'),
       btnYearDec: panel.querySelector('#tj-year-dec'),
@@ -975,11 +1289,10 @@
       beatStrip: panel.querySelector('#tj-beat-strip'),
       readerScroll: panel.querySelector('#tj-reader-scroll'),
       beatTitle: panel.querySelector('#tj-beat-title'),
-      classicalBody: panel.querySelector('#tj-classical-body'),
-      translationBox: panel.querySelector('#tj-translation-box'),
+      readingToolbar: panel.querySelector('#tj-reading-toolbar'),
       translationToggle: panel.querySelector('#tj-translation-toggle'),
       translationCaret: panel.querySelector('#tj-translation-caret'),
-      translationText: panel.querySelector('#tj-translation-text'),
+      classicalBody: panel.querySelector('#tj-classical-body'),
       metaSection: panel.querySelector('#tj-meta-section'),
       huPopover,
       huPopoverBody: huPopover.querySelector('#tj-hu-popover-body'),
@@ -991,6 +1304,7 @@
   function bindEvents() {
     const {
       panel,
+      volumeSelect,
       btnDockToggle,
       btnCollapse,
       btnYearDec,
@@ -1001,14 +1315,21 @@
       beatStrip,
       readerScroll,
       translationToggle,
-      translationCaret,
-      translationText,
       huPopover,
       huPopoverClose,
       bookmark,
     } = state.els;
 
     bindDragAndResize();
+
+    if (volumeSelect) {
+      volumeSelect.addEventListener('change', () => {
+        const nextUrl = volumeSelect.value;
+        volumeSelect.blur();
+        if (!nextUrl || nextUrl === '__custom__') return;
+        loadVolumeByUrl(nextUrl, { initialIndex: 0, syncMap: true });
+      });
+    }
 
     btnDockToggle.addEventListener('click', () => {
       dockPanel(state.dockSide === 'right' ? 'left' : 'right');
@@ -1062,14 +1383,25 @@
     });
 
     translationToggle.addEventListener('click', () => {
-      state.translationExpanded = !state.translationExpanded;
-      translationText.classList.toggle('is-hidden', !state.translationExpanded);
-      translationToggle.setAttribute('aria-expanded', String(state.translationExpanded));
-      translationCaret.textContent = state.translationExpanded ? '收起 ▴' : '展开 ▾';
+      const body = state.els.classicalBody;
+      const transEls = body ? body.querySelectorAll('.tj-para-trans') : [];
+      const allOpenNow =
+        transEls.length > 0 && Array.prototype.every.call(transEls, (el) => !el.classList.contains('is-hidden'));
+      const nextExpanded = transEls.length > 0 ? !allOpenNow : !state.translationExpanded;
+      state.translationExpanded = nextExpanded;
+      applyAllParagraphTranslations(nextExpanded);
     });
 
-    // Delegate click & hover inside readerScroll (Hu-note badges & place tags)
+    // Delegate click & hover inside readerScroll (Hu-note badges, [译] pills, place tags & patch tags)
     readerScroll.addEventListener('click', (e) => {
+      const transBtn = e.target && e.target.closest('.tj-para-trans-btn');
+      if (transBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleSingleParagraphTranslation(transBtn);
+        return;
+      }
+
       const huBtn = e.target && e.target.closest('.tj-hu-badge');
       if (huBtn) {
         e.preventDefault();
@@ -1170,6 +1502,7 @@
           target &&
           (target.tagName === 'INPUT' ||
             target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
             target.isContentEditable)
         ) {
           return;
@@ -1215,22 +1548,18 @@
 
     const url = options.demoUrl || DEFAULT_DEMO_URL;
     if (typeof fetch === 'function') {
-      fetch(url, { cache: 'no-cache' })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .then((data) => {
-          loadVolume(data, { initialIndex: 0, syncMap: true });
-        })
-        .catch((err) => {
+      loadVolumeByUrl(url, {
+        initialIndex: 0,
+        syncMap: true,
+        onError: (err) => {
           if (state.els.beatTitle) {
-            state.els.beatTitle.textContent = '未能自动载入《资治通鉴》卷二样本';
+            state.els.beatTitle.textContent = '未能自动载入《资治通鉴》卷一';
           }
           if (state.els.classicalBody) {
             state.els.classicalBody.textContent = `加载 ${url} 失败（${err.message}）。请通过本地 HTTP 服务打开本页。`;
           }
-        });
+        },
+      });
     }
   }
 
@@ -1238,6 +1567,8 @@
     // Pure helpers (unit-testable in Node)
     DEFAULT_MIN_YEAR,
     DEFAULT_MAX_YEAR,
+    VOLUMES_CATALOG,
+    DEFAULT_DEMO_URL,
     escapeHtml,
     parseYearInput,
     stepYear,
@@ -1247,10 +1578,13 @@
     resolveKeyboardBeatStep,
     highlightPlacesInText,
     renderSegmentsHtml,
+    buildInterleavedParagraphs,
+    renderInterleavedBodyHtml,
 
     // Runtime API
     mount,
     loadVolume,
+    loadVolumeByUrl,
     selectBeat,
     selectPlace,
     selectPatch,
@@ -1261,14 +1595,17 @@
     setCollapsed,
     dockPanel,
     closeHuPopover,
+    getBeats: () => state.beats.slice(),
     getState: () => ({
       mounted: state.mounted,
       volumeTitle: state.volumeTitle,
       volumeNumber: state.volumeNumber,
+      volumeUrl: state.volumeUrl,
       currentIndex: state.currentIndex,
       beatCount: state.beats.length,
       currentBeat: state.beats[state.currentIndex] || null,
       currentYear: state.currentYear,
+      translationExpanded: state.translationExpanded,
       collapsed: state.collapsed,
       dockSide: state.dockSide,
       lastRenderMs: state.lastRenderMs,
