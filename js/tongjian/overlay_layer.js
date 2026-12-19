@@ -1,14 +1,20 @@
 /**
- * Tongjian Atlas Studio — SVG Dynamic Tactical Overlay Layer (PR-03)
- * Mounts an independent <g id="tongjian-overlay"> inside #camera-rig in #atlas-svg
- * using jiangshan-map's exact MercatorProjector coordinate space for zero-drift zoom/pan.
+ * Tongjian Atlas Studio — Event-Driven Base Territory & Transient Tactical Overlay (PR-03)
  *
- * Features:
- * - Animated conquest territory flip (fromFaction color -> toFaction color + diagonal conquest hatch + luminous dashed frontier)
- * - Automatic anti-spoiler pre-conquest masking for future annexations within the same coarse upstream snapshot window
- * - Floating compact Replay / Compare-Before HUD (#tj-conquest-hud)
- * - Curved Bezier campaign arrows with sweep draw-in animation and tangent-aligned arrowheads
- * - Interactive place highlight rings with hover/click pulse & bidirectional reader linkage
+ * Dual-layer SVG architecture (ZERO modifications to data/atlas/ snapshots):
+ *   1. Event-Driven Native Base Territory Layer (<g id="tongjian-base-territory">):
+ *      - Inserted directly after <g id="grp-polities"> (BELOW rivers, prefectures, polity labels, and cities)
+ *      - Uses an even-odd <clipPath id="tj-polity-cutout-clip"> on upstream .polity-shape paths so
+ *        overridden territories reveal pristine terrain relief underneath without double-multiply artifacts
+ *      - Paints settled past conquests, active flipping territories, and future un-annexed territories
+ *        using upstream's exact native `.polity-shape` fill/multiply styling so the BASE MAP ITSELF
+ *        evolves per event instead of per coarse upstream multi-year phase
+ *   2. Transient Tactical Overlay Layer (<g id="tongjian-overlay">):
+ *      - Mounted at top of #camera-rig; appears ONLY for the active event and vanishes completely
+ *        once the event passes
+ *      - Renders translucent highlight cues for active beat's territoryPatches (pulse-flashing 3x when
+ *        clicking a 【疆域变动】 pill in the reader panel), curved Bezier campaign arrows, and
+ *        interactive place highlight rings
  *
  * Pure zero-dependency UMD module (Browser: window.TongjianOverlay; Node: CommonJS exports).
  */
@@ -33,10 +39,11 @@
   const MAX_MERCATOR_LAT = 85;
   const KM_PER_DEG_LAT = 111.32;
   const DEFAULT_DEMO_URL = 'data/tongjian/vol_002_demo.json';
-  const SPOILER_WINDOW_YEARS = 15;
-  const SETTLED_WINDOW_YEARS = 30;
+  const SPOILER_WINDOW_YEARS = 20;
+  const SETTLED_WINDOW_YEARS = 40;
+  const CUTOUT_WORLD_RECT = 'M-2000 -2000 H4000 V4000 H-2000 Z';
 
-  // Canonical faction palette aligned with jiangshan-map's atlas_boot.js
+  // Canonical faction palette aligned verbatim with jiangshan-map's atlas_boot.js
   const FACTION_TINTS = Object.freeze({
     秦: '#3d3934',
     魏: '#7a4988',
@@ -74,8 +81,13 @@
     return String(color || 'default').replace(/[^a-zA-Z0-9]/g, '');
   }
 
+  function formatYearShort(year) {
+    if (!Number.isInteger(year) || year === 0) return '—';
+    return year < 0 ? `公元前 ${-year} 年` : `公元 ${year} 年`;
+  }
+
   /* --------------------------------------------------------------------------
-     Pure Geometry, Coordinate & Anti-Spoiler Helpers (unit-testable in Node)
+     Pure Geometry, Coordinate & Event-Driven Base-Map Helpers (unit-testable)
      -------------------------------------------------------------------------- */
 
   function isValidCoordTuple(coord) {
@@ -89,9 +101,6 @@
     );
   }
 
-  /**
-   * Project [lng, lat] via projector.toScreen with strict boundary clamping and no uncaught throws.
-   */
   function projectCoordSafe(projector, coord) {
     if (!projector || typeof projector.toScreen !== 'function' || !isValidCoordTuple(coord)) {
       return null;
@@ -109,9 +118,6 @@
     }
   }
 
-  /**
-   * Convert a ground radius in kilometers at (lng, lat) to SVG coordinate units.
-   */
   function kmToSvgRadius(projector, lng, lat, radiusKm) {
     const km = typeof radiusKm === 'number' && Number.isFinite(radiusKm) && radiusKm > 0 ? radiusKm : 55;
     const center = projectCoordSafe(projector, [lng, lat]);
@@ -125,9 +131,6 @@
     return Math.max(4, Math.min(180, dist));
   }
 
-  /**
-   * Build closed SVG path and centroid [cx, cy] for a polygon of [lng, lat] points.
-   */
   function buildPolygonGeometry(projector, polygon) {
     if (!Array.isArray(polygon) || polygon.length < 3) return null;
     const pts = [];
@@ -154,9 +157,6 @@
     };
   }
 
-  /**
-   * Compute curved quadratic Bezier campaign arrow geometry between two SVG points.
-   */
   function buildCurvedArrowGeometry(fromPt, toPt, options = {}) {
     if (!isValidCoordTuple(fromPt) || !isValidCoordTuple(toPt)) return null;
     const [x1, y1] = fromPt;
@@ -221,10 +221,6 @@
     };
   }
 
-  /**
-   * Synchronously resolve a place name to [lng, lat], preferring beat.places resolvedCoord,
-   * then falling back to resolverFn (e.g. atlasApp.resolvePlace). Never throws.
-   */
   function resolvePlaceCoordSync(placeName, beatPlaces, year, resolverFn) {
     if (!placeName || typeof placeName !== 'string') {
       return { coord: null, source: 'missing', warning: 'Empty place name' };
@@ -269,9 +265,7 @@
   }
 
   /**
-   * Compute event-driven settled polygon fills from EARLIER beats within the recent window
-   * so already-conquered territories never revert when stepping to subsequent beats
-   * inside the same coarse upstream phase (e.g. Hexi stays Qin at -332 after -338).
+   * Compute settled past conquests (baked natively into base map, no highlight cue).
    */
   function computeSettledPatches(referenceYear, currentBeat, volumeBeats, windowYears = SETTLED_WINDOW_YEARS) {
     if (!Number.isInteger(referenceYear) || !Array.isArray(volumeBeats)) {
@@ -315,9 +309,8 @@
   }
 
   /**
-   * Compute anti-spoiler pre-conquest polygon masks for territories that will only be annexed
-   * in a LATER beat within the same coarse upstream phase window (e.g. Hanzhong is still Chu in -316
-   * even though upstream s_zhanguo_b0 paints -316..-307 together as Qin).
+   * Compute anti-spoiler pre-conquest native base-map regions (territories not yet conquered
+   * at referenceYear, painted cleanly in original owner's base color with ZERO stickers).
    */
   function computePreConquestMasks(currentBeat, volumeBeats, windowYears = SPOILER_WINDOW_YEARS, referenceYearOverride = null) {
     const refYear = Number.isInteger(referenceYearOverride)
@@ -348,19 +341,26 @@
         if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
         if (currentPatchIds.has(p.id) || seenIds.has(p.id)) continue;
         seenIds.add(p.id);
-        const regionShort = String(p.label || '').replace(/(?:归|入).*$/, '').trim() || '原境';
         masks.push({
           id: `prespoiler_${p.id}`,
           sourcePatchId: p.id,
           futureYear: futureBeat.year,
           faction: p.fromFaction,
           tint: getFactionTint(p.fromFaction),
-          label: `${regionShort}（仍属${p.fromFaction}）`,
           polygon: p.polygon,
         });
       }
     }
     return masks;
+  }
+
+  /**
+   * Build the combined even-odd SVG cutout path string for <clipPath id="tj-polity-cutout-clip">.
+   * Returns empty string when there are no polygon cutouts (so upstream polities stay unclipped).
+   */
+  function buildPolityCutoutPath(pathDList) {
+    if (!Array.isArray(pathDList) || pathDList.length === 0) return '';
+    return `${CUTOUT_WORLD_RECT} ${pathDList.join(' ')}`;
   }
 
   /* --------------------------------------------------------------------------
@@ -395,17 +395,17 @@
     if (typeof doc.getElementById === 'function' && doc.getElementById(patId)) {
       return patId;
     }
-    // Also check children for Node mock DOM
     if (Array.isArray(defsGroup.children)) {
       for (let i = 0; i < defsGroup.children.length; i++) {
         if (defsGroup.children[i].getAttribute('id') === patId) return patId;
       }
     }
 
+    // Subtle translucent shimmer hatch for transient event highlight cue (never obscures terrain)
     const pat = createSvgEl(doc, 'pattern', {
       id: patId,
-      width: '5.5',
-      height: '5.5',
+      width: '6',
+      height: '6',
       patternUnits: 'userSpaceOnUse',
       patternTransform: 'rotate(38)',
     }, defsGroup);
@@ -413,20 +413,20 @@
     createSvgEl(doc, 'rect', {
       x: '0',
       y: '0',
-      width: '5.5',
-      height: '5.5',
-      fill: tint,
-      'fill-opacity': '0.68',
+      width: '6',
+      height: '6',
+      fill: '#f7d996',
+      'fill-opacity': '0.16',
     }, pat);
 
     createSvgEl(doc, 'line', {
       x1: '0',
       y1: '0',
       x2: '0',
-      y2: '5.5',
-      stroke: '#f7e6c4',
-      'stroke-opacity': '0.52',
-      'stroke-width': '1.25',
+      y2: '6',
+      stroke: '#ffe8b3',
+      'stroke-opacity': '0.62',
+      'stroke-width': '1.2',
     }, pat);
 
     return patId;
@@ -442,7 +442,7 @@
   }
 
   function appendLabelBadge(doc, parent, x, y, text, opts = {}) {
-    const fontSize = opts.fontSize || 3.3;
+    const fontSize = opts.fontSize || 3.2;
     const padY = fontSize * 0.36;
     const boxW = estimatePillWidth(text, fontSize);
     const boxH = fontSize + padY * 2;
@@ -502,14 +502,18 @@
   }
 
   /**
-   * Core renderer that clears previous overlay nodes and renders a TongjianBeat
-   * (plus optional anti-spoiler pre-conquest masks from future beats) into SVG groups.
-   * Never throws on missing places.
+   * Core dual-layer renderer:
+   * - baseTerritoryGroup (below rivers & cities): native `.polity-shape` polygons for past settled,
+   *   future pre-conquest, and active flipping territories
+   * - patchesGroup (transient highlight layer inside #tongjian-overlay): ONLY active beat's
+   *   highlight contours/halos (completely absent for past/future events!)
+   * - arrowsGroup & placesGroup: active beat's arrows and city circles
    */
   function renderBeatIntoGroups(beat, ctx) {
     const {
       doc,
       overlayRoot,
+      baseTerritoryGroup,
       defsGroup,
       patchesGroup,
       arrowsGroup,
@@ -520,6 +524,7 @@
       initialPhase = 'after',
     } = ctx;
 
+    clearGroup(baseTerritoryGroup);
     clearGroup(patchesGroup);
     clearGroup(arrowsGroup);
     clearGroup(placesGroup);
@@ -532,6 +537,7 @@
       preSpoilerCount: 0,
       arrowCount: 0,
       placeCount: 0,
+      cutoutPaths: [],
       warnings: [],
       placeNodesByName: new Map(),
       asyncPendingPlaces: [],
@@ -551,8 +557,9 @@
 
     const beatPlaces = Array.isArray(beat.places) ? beat.places : [];
     const beatYear = beat.year;
+    const baseHost = baseTerritoryGroup || patchesGroup;
 
-    // Pre-collect resolved place screen points so patch & arrow badges avoid covering city circles
+    // Pre-collect resolved place screen points so labels avoid covering city circles
     const occupiedPts = [];
     for (let i = 0; i < beatPlaces.length; i++) {
       const p = beatPlaces[i];
@@ -564,70 +571,49 @@
       }
     }
 
-    // 0A. Render settled past-event territories (solid fill blending into base map, never reverting)
+    // 0A. Event-Driven Base Map: Settled past conquests (pure native base-map fill, ZERO highlight!)
     const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
     for (let i = 0; i < settledList.length; i++) {
       const item = settledList[i];
       const geom = buildPolygonGeometry(projector, item.polygon);
       if (!geom) continue;
-      const g = createSvgEl(doc, 'g', {
-        class: 'tj-ov-settled',
+      summary.cutoutPaths.push(geom.pathD);
+      createSvgEl(doc, 'path', {
+        d: geom.pathD,
+        class: 'polity-shape rival tj-base-settled',
         'data-settled-id': item.id,
         'data-source-patch-id': item.sourcePatchId,
         'data-faction': item.faction,
         'data-conquered-year': String(item.conqueredYear),
-      }, patchesGroup);
-
-      createSvgEl(doc, 'path', {
-        d: geom.pathD,
         fill: item.tint,
-        'fill-opacity': '0.72',
-        stroke: 'rgba(255, 250, 240, 0.55)',
-        'stroke-width': '1.0',
-        'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke',
-      }, g);
+        stroke: item.tint,
+      }, baseHost);
       summary.settledCount++;
     }
 
-    // 0B. Render anti-spoiler pre-conquest masks (territories not yet annexed in currentBeat.year)
+    // 0B. Event-Driven Base Map: Future un-annexed territories restored to original owner natively (ZERO stickers!)
     const preMasks = computePreConquestMasks(beat, volumeBeats);
     for (let i = 0; i < preMasks.length; i++) {
       const mask = preMasks[i];
       const geom = buildPolygonGeometry(projector, mask.polygon);
       if (!geom) continue;
-
-      const g = createSvgEl(doc, 'g', {
-        class: 'tj-ov-prespoiler',
-        'data-prespoiler-id': mask.id,
-        'data-faction': mask.faction,
-        'data-future-year': String(mask.futureYear),
-      }, patchesGroup);
-
+      summary.cutoutPaths.push(geom.pathD);
       createSvgEl(doc, 'path', {
         d: geom.pathD,
+        class: 'polity-shape rival tj-base-prespoiler',
+        'data-prespoiler-id': mask.id,
+        'data-source-patch-id': mask.sourcePatchId,
+        'data-faction': mask.faction,
+        'data-future-year': String(mask.futureYear),
         fill: mask.tint,
-        'fill-opacity': '0.72',
-        stroke: 'rgba(255, 250, 240, 0.7)',
-        'stroke-width': '1.2',
-        'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke',
-      }, g);
-
-      const [lx, ly] = nudgeAwayFromPoints([geom.centroid[0], geom.centroid[1]], occupiedPts, 12);
-      occupiedPts.push([lx, ly]);
-      appendLabelBadge(doc, g, lx, ly, mask.label, {
-        className: 'tj-ov-prespoiler-label',
-        fontSize: 2.9,
-        bg: 'rgba(255, 252, 245, 0.82)',
         stroke: mask.tint,
-        color: mask.tint,
-        strokeWidth: 0.7,
-      });
+      }, baseHost);
       summary.preSpoilerCount++;
     }
 
-    // 1. Render territoryPatches (polygon flip stack & halo modes)
+    // 1. Active Event Territory Changes:
+    //    - Native base-map polygon inside #tongjian-base-territory flips fromFaction -> toFaction
+    //    - Transient highlight cue inside #tj-overlay-patches ONLY exists while on this event
     const patches = Array.isArray(beat.territoryPatches) ? beat.territoryPatches : [];
     for (let i = 0; i < patches.length; i++) {
       const patch = patches[i];
@@ -641,9 +627,25 @@
           summary.warnings.push(`Patch "${patch.id}" has invalid polygon coordinates`);
           continue;
         }
+        summary.cutoutPaths.push(geom.pathD);
 
+        // 1a. Native base-map territory polygon (transitions fill directly from fromTint -> toTint!)
+        const activeBaseFill = initialPhase === 'before' ? fromTint : toTint;
+        createSvgEl(doc, 'path', {
+          d: geom.pathD,
+          class: `polity-shape rival tj-base-active is-phase-${initialPhase}`,
+          'data-patch-id': patch.id || `patch_${i}`,
+          'data-from-tint': fromTint,
+          'data-to-tint': toTint,
+          'data-from': patch.fromFaction || '',
+          'data-to': patch.toFaction || '',
+          fill: activeBaseFill,
+          stroke: activeBaseFill,
+        }, baseHost);
+
+        // 1b. Transient highlight cue on top (subtle luminous shimmer + dashed border + pulse-flash target)
         const patId = ensureHatchPattern(doc, defsGroup, toTint);
-        const afterFill = patId ? `url(#${patId})` : toTint;
+        const hiFill = patId ? `url(#${patId})` : 'rgba(247, 217, 150, 0.22)';
 
         const g = createSvgEl(doc, 'g', {
           class: `tj-ov-patch tj-ov-patch-polygon is-phase-${initialPhase}`,
@@ -655,37 +657,23 @@
           'data-to-tint': toTint,
         }, patchesGroup);
 
-        // Layer A: Before-conquest plate in original owner's color (masks premature base snapshot)
-        createSvgEl(doc, 'path', {
-          d: geom.pathD,
-          class: 'tj-ov-patch-before',
-          fill: fromTint,
-          'fill-opacity': '0.76',
-          stroke: 'rgba(255, 250, 240, 0.85)',
-          'stroke-width': '1.6',
-          'stroke-linejoin': 'round',
-          'vector-effect': 'non-scaling-stroke',
-        }, g);
-
-        // Layer B: After-conquest hatched conquest fill (fades smoothly from 0 -> 1 during flip)
         createSvgEl(doc, 'path', {
           d: geom.pathD,
           class: 'tj-ov-patch-after',
-          fill: afterFill,
-          'fill-opacity': '1',
+          fill: hiFill,
+          'fill-opacity': '0.92',
           stroke: '#fffaf0',
-          'stroke-width': '2.8',
+          'stroke-width': '2.4',
           'stroke-linejoin': 'round',
           'vector-effect': 'non-scaling-stroke',
         }, g);
 
-        // Layer C: Crisp high-contrast dashed new-frontier border (warm gold + vermilion accent)
         createSvgEl(doc, 'path', {
           d: geom.pathD,
           class: 'tj-ov-patch-border',
           fill: 'none',
           stroke: '#d89b32',
-          'stroke-width': '2.1',
+          'stroke-width': '2.0',
           'stroke-dasharray': '5.5 3',
           'stroke-linejoin': 'round',
           'vector-effect': 'non-scaling-stroke',
@@ -728,41 +716,26 @@
           'data-sy': pt[1].toFixed(2),
         }, patchesGroup);
 
-        // Before-state subtle native ring
-        createSvgEl(doc, 'circle', {
-          cx: pt[0].toFixed(2),
-          cy: pt[1].toFixed(2),
-          r: (radius * 0.72).toFixed(2),
-          class: 'tj-ov-patch-before',
-          fill: fromTint,
-          'fill-opacity': '0.28',
-          stroke: fromTint,
-          'stroke-width': '1.2',
-          'vector-effect': 'non-scaling-stroke',
-        }, g);
-
-        // Outer translucent encroachment aura (after-state)
         createSvgEl(doc, 'circle', {
           cx: pt[0].toFixed(2),
           cy: pt[1].toFixed(2),
           r: radius.toFixed(2),
           class: 'tj-ov-patch-after',
           fill: toTint,
-          'fill-opacity': '0.24',
+          'fill-opacity': '0.20',
           stroke: toTint,
           'stroke-width': '1.9',
           'stroke-dasharray': '4.5 3',
           'vector-effect': 'non-scaling-stroke',
         }, g);
 
-        // Inner concentrated encroachment ring
         createSvgEl(doc, 'circle', {
           cx: pt[0].toFixed(2),
           cy: pt[1].toFixed(2),
           r: (radius * 0.56).toFixed(2),
           class: 'tj-ov-patch-after',
           fill: toTint,
-          'fill-opacity': '0.18',
+          'fill-opacity': '0.16',
           stroke: '#d89b32',
           'stroke-opacity': '0.78',
           'stroke-width': '1.1',
@@ -782,7 +755,7 @@
       }
     }
 
-    // 2. Render battle arrows (curved Bezier arcs + tangent arrowheads + campaign labels)
+    // 2. Render battle arrows (transient per event)
     const arrows = Array.isArray(beat.arrows) ? beat.arrows : [];
     for (let i = 0; i < arrows.length; i++) {
       const arrow = arrows[i];
@@ -826,7 +799,6 @@
         'data-to-sy': toPt[1].toFixed(2),
       }, arrowsGroup);
 
-      // Contrast halo casing beneath arrow shaft
       createSvgEl(doc, 'path', {
         d: geom.pathD,
         class: 'tj-ov-arrow-casing',
@@ -837,7 +809,6 @@
         'vector-effect': 'non-scaling-stroke',
       }, g);
 
-      // Main colored arrow shaft
       createSvgEl(doc, 'path', {
         d: geom.pathD,
         class: 'tj-ov-arrow-shaft',
@@ -848,7 +819,6 @@
         'vector-effect': 'non-scaling-stroke',
       }, g);
 
-      // Tangent-aligned arrowhead
       createSvgEl(doc, 'polygon', {
         points: geom.headPoints,
         class: 'tj-ov-arrow-head',
@@ -901,7 +871,6 @@
         transform: `translate(${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})`,
       }, placesGroup);
 
-      // Pulse ring (animated only when hovered or selected)
       createSvgEl(doc, 'circle', {
         cx: '0',
         cy: '0',
@@ -913,7 +882,6 @@
         'vector-effect': 'non-scaling-stroke',
       }, g);
 
-      // Permanent outer circle highlight
       createSvgEl(doc, 'circle', {
         cx: '0',
         cy: '0',
@@ -926,7 +894,6 @@
         'vector-effect': 'non-scaling-stroke',
       }, g);
 
-      // Center anchor dot
       createSvgEl(doc, 'circle', {
         cx: '0',
         cy: '0',
@@ -938,7 +905,6 @@
         'vector-effect': 'non-scaling-stroke',
       }, g);
 
-      // Compact city name pill slightly above the ring
       appendLabelBadge(doc, g, 0, -6.8, place.name, {
         className: 'tj-ov-place-label',
         fontSize: 3.25,
@@ -978,6 +944,8 @@
   const state = {
     mounted: false,
     overlayRoot: null,
+    baseTerritoryGroup: null,
+    cutoutClipPathEl: null,
     defsGroup: null,
     patchesGroup: null,
     arrowsGroup: null,
@@ -989,7 +957,9 @@
     btnCompare: null,
     volumeBeats: [],
     currentBeat: null,
-    flipPhase: 'after', // 'before' | 'after'
+    currentYear: null,
+    activeCutoutD: '',
+    flipPhase: 'after',
     flipTimer: null,
     flashTimer: null,
     flashCount: 0,
@@ -1000,6 +970,7 @@
     lastSummary: null,
     asyncResolvedCoords: new Map(),
     warnings: [],
+    observersBound: false,
   };
 
   function injectStyles() {
@@ -1007,15 +978,21 @@
     const style = document.createElement('style');
     style.id = 'tj-overlay-styles';
     style.textContent = [
+      '#tongjian-base-territory { pointer-events: none; }',
+      '#tongjian-base-territory .tj-base-settled,',
+      '#tongjian-base-territory .tj-base-prespoiler { stroke-opacity: 0.25; }',
+      '#tongjian-base-territory .tj-base-active {',
+      '  transition: fill 0.68s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.68s cubic-bezier(0.22, 1, 0.36, 1);',
+      '}',
       '#tongjian-overlay { pointer-events: none; }',
       '#tongjian-overlay .tj-ov-place { pointer-events: auto; cursor: pointer; }',
-      /* Before / After Conquest Flip Transitions (static at rest -> zero drag FPS cost) */
+      /* Transient event highlight transitions */
       '#tongjian-overlay .tj-ov-patch-after,',
       '#tongjian-overlay .tj-ov-patch-border,',
       '#tongjian-overlay .tj-ov-patch-label,',
       '#tongjian-overlay .tj-ov-halo-label,',
       '#tongjian-overlay .tj-ov-arrow {',
-      '  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);',
+      '  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1);',
       '}',
       '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-after,',
       '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-border,',
@@ -1063,7 +1040,7 @@
       '  0% { transform: scale(0.85); opacity: 0.92; }',
       '  100% { transform: scale(2.15); opacity: 0; }',
       '}',
-      /* Patch highlight pulse-flash on clicking reader territory-change pill */
+      /* Patch highlight pulse-flash when clicking 【疆域变动】 tag */
       '#tongjian-overlay .tj-ov-patch.is-flashing .tj-ov-patch-after {',
       '  animation: tjPatchFillFlash 0.55s ease-in-out 3;',
       '}',
@@ -1078,8 +1055,8 @@
       '  animation: tjPatchFillFlash 0.55s ease-in-out 3;',
       '}',
       '@keyframes tjPatchFillFlash {',
-      '  0%, 100% { opacity: 1; filter: brightness(1); }',
-      '  50% { opacity: 0.42; filter: brightness(1.45); }',
+      '  0%, 100% { opacity: 1; }',
+      '  50% { opacity: 0.35; }',
       '}',
       '@keyframes tjPatchBorderFlash {',
       '  0%, 100% { stroke: #d89b32; stroke-width: 2.3; }',
@@ -1143,6 +1120,7 @@
       '  color: #fffaf3;',
       '}',
       '@media (prefers-reduced-motion: reduce) {',
+      '  #tongjian-base-territory .tj-base-active,',
       '  #tongjian-overlay .tj-ov-patch-after,',
       '  #tongjian-overlay .tj-ov-patch-border,',
       '  #tongjian-overlay .tj-ov-patch-label,',
@@ -1174,6 +1152,98 @@
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     );
+  }
+
+  /**
+   * Apply even-odd clipPath cutout directly onto leaf `.polity-shape` paths inside #grp-polities
+   * so mix-blend-mode: multiply with #grp-terrain remains 100% intact (no group isolation!).
+   */
+  function applyPolityCutoutClip(cutoutD) {
+    state.activeCutoutD = cutoutD || '';
+    if (typeof document === 'undefined') return;
+
+    if (state.cutoutClipPathEl) {
+      state.cutoutClipPathEl.setAttribute('d', state.activeCutoutD);
+    }
+
+    const grpPolities = document.getElementById('grp-polities');
+    if (!grpPolities) return;
+
+    const shapes = grpPolities.querySelectorAll('.polity-shape');
+    for (let i = 0; i < shapes.length; i++) {
+      if (state.activeCutoutD) {
+        shapes[i].setAttribute('clip-path', 'url(#tj-polity-cutout-clip)');
+      } else {
+        shapes[i].removeAttribute('clip-path');
+      }
+    }
+  }
+
+  /**
+   * Sync bottom-left #map-key phase header so it shows the Tongjian event-driven state
+   * instead of upstream's coarse multi-year phase range like "(前316—前307)".
+   */
+  function syncMapKeyEventHeader() {
+    if (typeof document === 'undefined') return;
+    const mapKey = document.getElementById('map-key');
+    if (!mapKey) return;
+
+    const badge = mapKey.querySelector('.key-phase-badge');
+    const dots = mapKey.querySelector('.key-phase-dots');
+    const heading = mapKey.querySelector('.key-heading');
+    const caption = mapKey.querySelector('.key-phase-caption');
+    const sub = mapKey.querySelector('.key-phase-sub') || mapKey.querySelector('.key-era-overview');
+
+    if (dots) dots.style.display = 'none';
+
+    if (state.currentBeat) {
+      const b = state.currentBeat;
+      const badgeText = `通鉴事件底图 · ${formatYearShort(b.year)}（${b.eraLabel}）`;
+      const capText = `当前事件：${b.title}`;
+      if (badge && badge.textContent !== badgeText) badge.textContent = badgeText;
+      if (heading && heading.textContent !== capText) heading.textContent = capText;
+      if (caption && caption.textContent !== capText) caption.textContent = capText;
+      if (sub && sub.textContent !== capText) sub.textContent = capText;
+      mapKey.setAttribute('data-tj-event-key', b.id);
+    } else if (Number.isInteger(state.currentYear)) {
+      const badgeText = `通鉴事件底图 · ${formatYearShort(state.currentYear)}`;
+      const capText = '底图随已发生事件保持累积格局';
+      if (badge && badge.textContent !== badgeText) badge.textContent = badgeText;
+      if (heading && heading.textContent !== capText) heading.textContent = capText;
+      if (caption && caption.textContent !== capText) caption.textContent = capText;
+      if (sub && sub.textContent !== capText) sub.textContent = capText;
+      mapKey.setAttribute('data-tj-event-key', `year_${state.currentYear}`);
+    }
+  }
+
+  function bindUpstreamSyncObservers() {
+    if (state.observersBound || typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
+    state.observersBound = true;
+
+    // Re-apply leaf cutout clipPath whenever upstream re-renders #grp-polities on snapshot change
+    const grpPolities = document.getElementById('grp-polities');
+    if (grpPolities) {
+      const polObs = new MutationObserver(() => {
+        if (state.activeCutoutD) applyPolityCutoutClip(state.activeCutoutD);
+      });
+      polObs.observe(grpPolities, { childList: true, subtree: true });
+    }
+
+    // Re-sync #map-key header whenever upstream _renderLegendBox rebuilds #map-key
+    const mapKey = document.getElementById('map-key');
+    if (mapKey) {
+      let syncing = false;
+      const keyObs = new MutationObserver(() => {
+        if (syncing) return;
+        syncing = true;
+        try {
+          syncMapKeyEventHeader();
+        } finally {
+          syncing = false;
+        }
+      });
+      keyObs.observe(mapKey, { childList: true, subtree: true });
+    }
   }
 
   function ensureConquestHudDom() {
@@ -1242,7 +1312,6 @@
     const fromTint = getFactionTint(fromSet[0]);
     const toTint = patches[0].tint || getFactionTint(toSet[0]);
 
-    // Build summary strictly via textContent/DOM nodes (XSS-safe)
     while (state.hudSummaryEl.firstChild) state.hudSummaryEl.removeChild(state.hudSummaryEl.firstChild);
     const dFrom = document.createElement('span');
     dFrom.className = 'tj-hud-dot';
@@ -1276,6 +1345,25 @@
     }
     state.flipPhase = phase === 'before' ? 'before' : 'after';
 
+    // Flip native base-map active polygons smoothly between fromTint and toTint
+    if (state.baseTerritoryGroup) {
+      const baseActives = state.baseTerritoryGroup.querySelectorAll('.tj-base-active');
+      for (let i = 0; i < baseActives.length; i++) {
+        const el = baseActives[i];
+        const nextTint =
+          state.flipPhase === 'before'
+            ? el.getAttribute('data-from-tint')
+            : el.getAttribute('data-to-tint');
+        if (nextTint) {
+          el.setAttribute('fill', nextTint);
+          el.setAttribute('stroke', nextTint);
+        }
+        el.classList.toggle('is-phase-before', state.flipPhase === 'before');
+        el.classList.toggle('is-phase-after', state.flipPhase === 'after');
+      }
+    }
+
+    // Show/hide transient highlight cue & arrows
     if (state.patchesGroup) {
       const patches = state.patchesGroup.querySelectorAll('.tj-ov-patch');
       for (let i = 0; i < patches.length; i++) {
@@ -1307,7 +1395,6 @@
       p.style.transition = 'none';
       p.style.strokeDasharray = `${len.toFixed(1)}`;
       p.style.strokeDashoffset = `${len.toFixed(1)}`;
-      // Force single SVG stroke setup then animate to 0
       void p.getBoundingClientRect();
       p.style.transition = 'stroke-dashoffset 0.58s cubic-bezier(0.22, 1, 0.36, 1)';
       p.style.strokeDashoffset = '0';
@@ -1330,6 +1417,52 @@
 
   function ensureOverlaySvgDom() {
     if (typeof document === 'undefined') return false;
+
+    const svg = document.getElementById('atlas-svg');
+    const cameraRig = document.getElementById('camera-rig');
+    const host = cameraRig || svg;
+    if (!host) return false;
+
+    // 1. Ensure <clipPath id="tj-polity-cutout-clip"> exists in #atlas-svg > defs
+    if (svg && !state.cutoutClipPathEl) {
+      let svgDefs = svg.querySelector('defs');
+      if (!svgDefs) {
+        svgDefs = createSvgEl(document, 'defs', {}, null);
+        svg.insertBefore(svgDefs, svg.firstChild);
+      }
+      let clip = document.getElementById('tj-polity-cutout-clip');
+      if (!clip) {
+        clip = createSvgEl(document, 'clipPath', {
+          id: 'tj-polity-cutout-clip',
+          clipPathUnits: 'userSpaceOnUse',
+        }, svgDefs);
+        state.cutoutClipPathEl = createSvgEl(document, 'path', {
+          id: 'tj-polity-cutout-path',
+          'clip-rule': 'evenodd',
+          d: '',
+        }, clip);
+      } else {
+        state.cutoutClipPathEl = clip.querySelector('#tj-polity-cutout-path') || clip.firstChild;
+      }
+    }
+
+    // 2. Ensure <g id="tongjian-base-territory"> is mounted RIGHT AFTER #grp-polities (below rivers/cities!)
+    let baseGrp = document.getElementById('tongjian-base-territory');
+    if (!baseGrp) {
+      baseGrp = createSvgEl(document, 'g', {
+        id: 'tongjian-base-territory',
+        'aria-label': '通鉴事件驱动底图疆域层',
+      }, null);
+      const grpPolities = document.getElementById('grp-polities');
+      if (grpPolities && grpPolities.parentNode === host) {
+        host.insertBefore(baseGrp, grpPolities.nextSibling);
+      } else {
+        host.insertBefore(baseGrp, host.firstChild);
+      }
+    }
+    state.baseTerritoryGroup = baseGrp;
+
+    // 3. Ensure <g id="tongjian-overlay"> exists at top of #camera-rig
     const existing = document.getElementById('tongjian-overlay');
     if (existing) {
       state.overlayRoot = existing;
@@ -1337,13 +1470,9 @@
       state.patchesGroup = existing.querySelector('#tj-overlay-patches');
       state.arrowsGroup = existing.querySelector('#tj-overlay-arrows');
       state.placesGroup = existing.querySelector('#tj-overlay-places');
+      bindUpstreamSyncObservers();
       return Boolean(state.defsGroup && state.patchesGroup && state.arrowsGroup && state.placesGroup);
     }
-
-    const cameraRig = document.getElementById('camera-rig');
-    const svg = document.getElementById('atlas-svg');
-    const host = cameraRig || svg;
-    if (!host) return false;
 
     const root = createSvgEl(document, 'g', {
       id: 'tongjian-overlay',
@@ -1356,7 +1485,6 @@
     state.arrowsGroup = createSvgEl(document, 'g', { id: 'tj-overlay-arrows', class: 'tj-layer-arrows' }, root);
     state.placesGroup = createSvgEl(document, 'g', { id: 'tj-overlay-places', class: 'tj-layer-places' }, root);
 
-    // Click on map place marker -> select & notify reader panel
     state.placesGroup.addEventListener('click', (e) => {
       const placeEl = e.target && e.target.closest && e.target.closest('.tj-ov-place');
       if (!placeEl) return;
@@ -1373,6 +1501,7 @@
       }
     });
 
+    bindUpstreamSyncObservers();
     return true;
   }
 
@@ -1408,7 +1537,6 @@
       state.flashTimer = null;
     }
 
-    // Force reflow so rapid re-clicks cleanly restart the 3x pulse-flash
     void targetEl.getBoundingClientRect();
     targetEl.classList.add('is-flashing');
     state.flashCount++;
@@ -1427,20 +1555,29 @@
     return true;
   }
 
+  /**
+   * Render a non-beat year: event-driven base map updates cleanly with ZERO leftover highlight blocks!
+   */
   function renderYearState(year) {
     if (!Number.isInteger(year) || !ensureOverlaySvgDom()) return null;
     const app = getAtlasApp();
     if (!app || !app.projector) return null;
 
+    state.currentBeat = null;
+    state.currentYear = year;
     if (state.flipTimer) {
       window.clearTimeout(state.flipTimer);
       state.flipTimer = null;
     }
+
+    clearGroup(state.baseTerritoryGroup);
     clearGroup(state.patchesGroup);
     clearGroup(state.arrowsGroup);
     clearGroup(state.placesGroup);
     state.placeNodesByName.clear();
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
+
+    const cutoutPaths = [];
 
     const settledList = computeSettledPatches(year, null, state.volumeBeats);
     let settledCount = 0;
@@ -1448,22 +1585,17 @@
       const item = settledList[i];
       const geom = buildPolygonGeometry(app.projector, item.polygon);
       if (!geom) continue;
-      const g = createSvgEl(document, 'g', {
-        class: 'tj-ov-settled',
+      cutoutPaths.push(geom.pathD);
+      createSvgEl(document, 'path', {
+        d: geom.pathD,
+        class: 'polity-shape rival tj-base-settled',
         'data-settled-id': item.id,
         'data-source-patch-id': item.sourcePatchId,
         'data-faction': item.faction,
         'data-conquered-year': String(item.conqueredYear),
-      }, state.patchesGroup);
-      createSvgEl(document, 'path', {
-        d: geom.pathD,
         fill: item.tint,
-        'fill-opacity': '0.72',
-        stroke: 'rgba(255, 250, 240, 0.55)',
-        'stroke-width': '1.0',
-        'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke',
-      }, g);
+        stroke: item.tint,
+      }, state.baseTerritoryGroup);
       settledCount++;
     }
 
@@ -1473,31 +1605,22 @@
       const mask = preMasks[i];
       const geom = buildPolygonGeometry(app.projector, mask.polygon);
       if (!geom) continue;
-      const g = createSvgEl(document, 'g', {
-        class: 'tj-ov-prespoiler',
-        'data-prespoiler-id': mask.id,
-        'data-faction': mask.faction,
-        'data-future-year': String(mask.futureYear),
-      }, state.patchesGroup);
+      cutoutPaths.push(geom.pathD);
       createSvgEl(document, 'path', {
         d: geom.pathD,
+        class: 'polity-shape rival tj-base-prespoiler',
+        'data-prespoiler-id': mask.id,
+        'data-source-patch-id': mask.sourcePatchId,
+        'data-faction': mask.faction,
+        'data-future-year': String(mask.futureYear),
         fill: mask.tint,
-        'fill-opacity': '0.72',
-        stroke: 'rgba(255, 250, 240, 0.7)',
-        'stroke-width': '1.2',
-        'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke',
-      }, g);
-      appendLabelBadge(document, g, geom.centroid[0], geom.centroid[1], mask.label, {
-        className: 'tj-ov-prespoiler-label',
-        fontSize: 2.9,
-        bg: 'rgba(255, 252, 245, 0.82)',
         stroke: mask.tint,
-        color: mask.tint,
-        strokeWidth: 0.7,
-      });
+      }, state.baseTerritoryGroup);
       preCount++;
     }
+
+    applyPolityCutoutClip(buildPolityCutoutPath(cutoutPaths));
+    syncMapKeyEventHeader();
 
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
@@ -1544,6 +1667,7 @@
   function renderBeat(beat, options = {}) {
     const animate = options.animate !== undefined ? Boolean(options.animate) : true;
     state.currentBeat = beat || null;
+    state.currentYear = beat && Number.isInteger(beat.year) ? beat.year : null;
     state.hoveredPlace = null;
     state.selectedPlace = null;
 
@@ -1582,6 +1706,7 @@
     const summary = renderBeatIntoGroups(beat, {
       doc: document,
       overlayRoot: state.overlayRoot,
+      baseTerritoryGroup: state.baseTerritoryGroup,
       defsGroup: state.defsGroup,
       patchesGroup: state.patchesGroup,
       arrowsGroup: state.arrowsGroup,
@@ -1591,6 +1716,9 @@
       volumeBeats: state.volumeBeats,
       initialPhase,
     });
+
+    applyPolityCutoutClip(buildPolityCutoutPath(summary.cutoutPaths));
+    syncMapKeyEventHeader();
 
     state.placeNodesByName = summary.placeNodesByName;
     state.warnings = summary.warnings;
@@ -1607,7 +1735,6 @@
       }, 480);
     }
 
-    // Async fallback via atlasAPI.resolvePlace for unresolved place names
     if (
       summary.asyncPendingPlaces.length > 0 &&
       typeof window !== 'undefined' &&
@@ -1648,12 +1775,15 @@
     state.selectedPlace = null;
     state.placeNodesByName.clear();
     state.warnings = [];
+    clearGroup(state.baseTerritoryGroup);
     clearGroup(state.patchesGroup);
     clearGroup(state.arrowsGroup);
     clearGroup(state.placesGroup);
+    applyPolityCutoutClip('');
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
+      state.overlayRoot.setAttribute('data-settled-count', '0');
       state.overlayRoot.setAttribute('data-patch-count', '0');
       state.overlayRoot.setAttribute('data-prespoiler-count', '0');
       state.overlayRoot.setAttribute('data-arrow-count', '0');
@@ -1670,7 +1800,6 @@
     ensureOverlaySvgDom();
     ensureConquestHudDom();
 
-    // Load volume beat list for automatic anti-spoiler pre-conquest masking
     if (typeof fetch === 'function') {
       fetch(DEFAULT_DEMO_URL)
         .then((r) => (r.ok ? r.json() : null))
@@ -1744,6 +1873,7 @@
     resolvePlaceCoordSync,
     computeSettledPatches,
     computePreConquestMasks,
+    buildPolityCutoutPath,
     renderBeatIntoGroups,
 
     // Runtime API
