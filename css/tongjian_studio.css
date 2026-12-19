@@ -19,8 +19,10 @@ body.tj-studio-active #viewport-frame {
   border-right: none;
 }
 
-/* Demote continuous bottom scrubber in Tongjian Studio mode so exact year controls are primary */
-body.tj-studio-active #scrubber-dock {
+/* Demote continuous bottom scrubber and coarse upstream milestone popups in Tongjian Studio mode */
+body.tj-studio-active #scrubber-dock,
+body.tj-studio-active #milestone-balloon,
+body.tj-studio-active #grp-milestones {
   display: none !important;
 }
 
@@ -384,6 +386,13 @@ body.tj-studio-active #scrubber-dock {
   background: rgba(181, 69, 47, 0.14);
   border-color: var(--vermilion, #b5452f);
   color: var(--vermilion, #b5452f);
+}
+
+.tj-place-tag.is-selected {
+  background: var(--vermilion, #b5452f);
+  border-color: var(--vermilion, #b5452f);
+  color: #fffaf3;
+  box-shadow: 0 0 0 2px rgba(181, 69, 47, 0.22);
 }
 
 .tj-place-tag.tj-place-ambiguous {

@@ -236,11 +236,108 @@
     };
   }
 
-  function syncAtlasToYear(year) {
+  function getOpenMapCenterFrac() {
+    if (state.collapsed) return 0.5;
+    return state.dockSide === 'left' ? 0.66 : 0.34;
+  }
+
+  function focusCoordOnMap(coord, targetWidth = 260) {
+    const app = getAtlasApp();
+    if (
+      !app ||
+      !app.projector ||
+      typeof app.projector.toScreen !== 'function' ||
+      typeof app._animateCameraTo !== 'function' ||
+      !Array.isArray(coord) ||
+      coord.length !== 2
+    ) {
+      return false;
+    }
+    const [tx, ty] = app.projector.toScreen(coord[0], coord[1]);
+    if (!Number.isFinite(tx) || !Number.isFinite(ty)) return false;
+    const aspect = typeof app._getViewportAspect === 'function' ? app._getViewportAspect() : 0.68;
+    const w = Math.max(160, Math.min(540, targetWidth));
+    const h = w * aspect;
+    const xFrac = getOpenMapCenterFrac();
+    app._animateCameraTo({ x: tx - w * xFrac, y: ty - h * 0.48, w, h }, { duration: 480 });
+    return true;
+  }
+
+  function focusPlaceOnMap(placeObj) {
+    if (!placeObj) return false;
+    if (Array.isArray(placeObj.resolvedCoord) && placeObj.resolvedCoord.length === 2) {
+      return focusCoordOnMap(placeObj.resolvedCoord, 250);
+    }
+    const app = getAtlasApp();
+    if (app && typeof app.resolvePlace === 'function') {
+      const hit = app.resolvePlace(placeObj.name, state.currentYear);
+      if (hit && Number.isFinite(hit.lng) && Number.isFinite(hit.lat)) {
+        return focusCoordOnMap([hit.lng, hit.lat], 250);
+      }
+    }
+    if (typeof window !== 'undefined' && window.atlasAPI && typeof window.atlasAPI.resolvePlace === 'function') {
+      Promise.resolve(window.atlasAPI.resolvePlace(placeObj.name, state.currentYear))
+        .then((hit) => {
+          if (hit && Number.isFinite(hit.lng) && Number.isFinite(hit.lat)) {
+            focusCoordOnMap([hit.lng, hit.lat], 250);
+          }
+        })
+        .catch(() => {});
+      return true;
+    }
+    return false;
+  }
+
+  function focusBeatOnMap(beat) {
+    const app = getAtlasApp();
+    if (!beat || !app || !app.projector || typeof app.projector.toScreen !== 'function') return false;
+    const pts = [];
+    if (Array.isArray(beat.places)) {
+      for (let i = 0; i < beat.places.length; i++) {
+        const c = beat.places[i] && beat.places[i].resolvedCoord;
+        if (Array.isArray(c) && c.length === 2) {
+          pts.push(app.projector.toScreen(c[0], c[1]));
+        }
+      }
+    }
+    if (!pts.length) return false;
+
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const [px, py] = pts[i];
+      if (px < minX) minX = px;
+      if (px > maxX) maxX = px;
+      if (py < minY) minY = py;
+      if (py > maxY) maxY = py;
+    }
+
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5;
+    const aspect = typeof app._getViewportAspect === 'function' ? app._getViewportAspect() : 0.68;
+    const spanX = Math.max(80, maxX - minX);
+    const spanY = Math.max(60, maxY - minY);
+    const neededW = Math.max(spanX * 2.5, (spanY * 2.3) / Math.max(0.5, aspect));
+    const w = Math.max(250, Math.min(440, neededW));
+    const h = w * aspect;
+    const xFrac = getOpenMapCenterFrac();
+
+    if (typeof app._animateCameraTo === 'function') {
+      app._animateCameraTo({ x: cx - w * xFrac, y: cy - h * 0.48, w, h }, { duration: 480 });
+      return true;
+    }
+    return false;
+  }
+
+  function syncAtlasToYear(year, beatForCamera = null) {
     const app = getAtlasApp();
     if (app && typeof app.jumpToYear === 'function') {
       if (typeof app.stopAutoplay === 'function') app.stopAutoplay();
       app.jumpToYear(year, { revealScrubber: false });
+      if (typeof app.closeMilestoneBalloon === 'function') app.closeMilestoneBalloon();
+      if (beatForCamera) focusBeatOnMap(beatForCamera);
       if (state.els.panel) {
         state.els.panel.setAttribute('data-atlas-year', String(app.year));
       }
@@ -256,6 +353,9 @@
           window.clearInterval(timer);
           if (typeof readyApp.stopAutoplay === 'function') readyApp.stopAutoplay();
           readyApp.jumpToYear(state.currentYear, { revealScrubber: false });
+          if (typeof readyApp.closeMilestoneBalloon === 'function') readyApp.closeMilestoneBalloon();
+          const curBeat = state.beats[state.currentIndex];
+          if (curBeat) focusBeatOnMap(curBeat);
           if (state.els.panel) {
             state.els.panel.setAttribute('data-atlas-year', String(readyApp.year));
           }
@@ -472,7 +572,7 @@
     }
 
     if (syncMap) {
-      syncAtlasToYear(beat.year);
+      syncAtlasToYear(beat.year, beat);
     }
 
     if (emitEvent) {
@@ -642,6 +742,30 @@
     if (!beat || !Array.isArray(beat.places)) return { name, status: 'auto' };
     const found = beat.places.find((p) => p.name === name);
     return found || { name, status: 'auto' };
+  }
+
+  function markSelectedPlaceTags(placeName) {
+    if (!state.els.readerScroll) return;
+    const tags = state.els.readerScroll.querySelectorAll('.tj-place-tag');
+    for (let i = 0; i < tags.length; i++) {
+      const isMatch = Boolean(placeName) && tags[i].getAttribute('data-place') === placeName;
+      tags[i].classList.toggle('is-selected', isMatch);
+    }
+  }
+
+  function selectPlace(placeName) {
+    const beat = state.beats[state.currentIndex];
+    const placeObj = findPlaceByName(placeName);
+    markSelectedPlaceTags(placeObj.name);
+    focusPlaceOnMap(placeObj);
+    dispatchCustom('tongjian:place-select', {
+      place: placeObj,
+      placeName: placeObj.name,
+      beatId: beat ? beat.id : null,
+      year: state.currentYear,
+    });
+    emitPlaceHover(placeObj.name, true, 'click');
+    return placeObj;
   }
 
   function emitPlaceHover(placeName, active, source) {
@@ -866,7 +990,7 @@
       if (placeBtn) {
         e.preventDefault();
         const pName = placeBtn.getAttribute('data-place');
-        if (pName) emitPlaceHover(pName, true, 'click');
+        if (pName) selectPlace(pName);
       }
     });
 
@@ -918,6 +1042,11 @@
           ev.detail.active ? String(ev.detail.placeName || '') : ''
         );
       }
+    });
+
+    window.addEventListener('tongjian:map-place-click', (ev) => {
+      const pName = ev && ev.detail && ev.detail.placeName;
+      if (pName) markSelectedPlaceTags(pName);
     });
 
     // Global ArrowLeft / ArrowRight capture-phase handler so Tongjian beat stepping takes priority cleanly
@@ -1021,6 +1150,9 @@
     mount,
     loadVolume,
     selectBeat,
+    selectPlace,
+    focusPlaceOnMap,
+    focusBeatOnMap,
     setYear,
     setCollapsed,
     dockPanel,
