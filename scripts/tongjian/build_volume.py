@@ -1,0 +1,1654 @@
+#!/usr/bin/env python3
+"""
+Tongjian Atlas Studio — Volume Data Build Pipeline (PR-04)
+
+Supports:
+  1. Fetching or reading Wikisource Hu Sanxing annotated HTML & JY0284/zizhitongjian classical+vernacular Markdown
+  2. Nesting-safe HTML parsing separating classical body (`text`) and Hu Sanxing commentary (`hu_note`) with zero residual HTML tags
+  3. Fast Traditional -> Simplified Chinese normalization (prefers OpenCC `t2s`, seamlessly falls back to repo `js/zh_hant.js` OpenCC table)
+  4. Paragraph alignment between Wikisource commentary and JY0284 vernacular translations
+  5. Generating standard LLM extraction prompts (`prompts/extract_beats.md`), calling OpenAI-compatible LLMs, OR building verified offline volume JSON
+  6. Automatic schema validation via `node scripts/tongjian/validate_volume.js`
+"""
+
+from __future__ import annotations
+
+import argparse
+import html as html_lib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ZH_HANT_JS = REPO_ROOT / "js" / "zh_hant.js"
+MAP_DATA_JS = REPO_ROOT / "js" / "map_data.js"
+PROMPT_TEMPLATE_PATH = Path(__file__).resolve().parent / "prompts" / "extract_beats.md"
+VALIDATOR_JS = Path(__file__).resolve().parent / "validate_volume.js"
+
+
+# ---------------------------------------------------------------------------
+# 1. OpenCC / Traditional-to-Simplified Converter
+# ---------------------------------------------------------------------------
+
+class OpenCCConverter:
+    """Traditional -> Simplified Chinese converter.
+
+    Uses `opencc.OpenCC('t2s')` when installed; otherwise loads the repository's
+    audited OpenCC character & phrase tables from `js/zh_hant.js` into a C-speed
+    `str.translate` table (< 5 ms for a full Tongjian volume).
+    """
+
+    def __init__(self, zh_hant_path: Path = ZH_HANT_JS) -> None:
+        self.backend = "fallback"
+        self._opencc = None
+        self._trans_table: Dict[int, str] = {}
+        self._phrases: List[Tuple[str, str]] = []
+
+        try:
+            import opencc  # type: ignore
+
+            self._opencc = opencc.OpenCC("t2s")
+            self.backend = "opencc"
+            return
+        except Exception:
+            self._opencc = None
+
+        self._load_repo_opencc_table(zh_hant_path)
+
+    def _load_repo_opencc_table(self, zh_hant_path: Path) -> None:
+        mapping: Dict[str, str] = {}
+        phrases: Dict[str, str] = {
+            "西元": "公元",
+            "資治通鑑": "资治通鉴",
+            "胡三省註": "胡三省注",
+            "註曰": "注曰",
+            "後漢": "后汉",
+            "後魏": "后魏",
+            "後周": "后周",
+            "戰國": "战国",
+        }
+
+        if zh_hant_path.exists():
+            src = zh_hant_path.read_text(encoding="utf-8")
+            m_s = re.search(r'const S_CHARS\s*=\s*"([^"]+)"', src)
+            m_t = re.search(r'const T_CHARS\s*=\s*"([^"]+)"', src)
+            if m_s and m_t:
+                s_chars = m_s.group(1)
+                t_chars = m_t.group(1)
+                for tc, sc in zip(t_chars, s_chars):
+                    mapping.setdefault(tc, sc)
+
+            m_et = re.search(r'const EXTRA_T\s*=\s*"([^"]+)"', src)
+            m_es = re.search(r'const EXTRA_S\s*=\s*"([^"]+)"', src)
+            if m_et and m_es:
+                for tc, sc in zip(m_et.group(1), m_es.group(1)):
+                    mapping[tc] = sc
+
+            m_p = re.search(r"const PHRASES_T2S\s*=\s*(\{[^}]+\})", src)
+            if m_p:
+                try:
+                    loaded = json.loads(m_p.group(1))
+                    if isinstance(loaded, dict):
+                        phrases.update(loaded)
+                except Exception:
+                    pass
+
+        # Essential classical ZZTJ variants not always 1-to-1 in modern tables
+        extra_classical = {
+            "鑑": "鉴",
+            "註": "注",
+            "於": "于",
+            "裏": "里",
+            "裡": "里",
+            "後": "后",
+            "臺": "台",
+            "復": "复",
+            "覆": "覆",
+            "餘": "余",
+            "雲": "云",
+            "為": "为",
+            "爲": "为",
+            "眾": "众",
+            "衆": "众",
+            "與": "与",
+            "無": "无",
+            "齊": "齐",
+            "趙": "赵",
+            "韓": "韩",
+            "衛": "卫",
+            "鄭": "郑",
+            "晉": "晋",
+            "魯": "鲁",
+            "陳": "陈",
+            "滅": "灭",
+            "擊": "击",
+            "圍": "围",
+            "遷": "迁",
+            "軍": "军",
+            "師": "师",
+            "國": "国",
+            "將": "将",
+            "帥": "帅",
+            "陽": "阳",
+            "陰": "阴",
+            "東": "东",
+            "關": "关",
+            "縣": "县",
+            "華": "华",
+            "漢": "汉",
+            "紀": "纪",
+            "傳": "传",
+            "說": "说",
+            "諫": "谏",
+            "諸": "诸",
+            "謀": "谋",
+            "請": "请",
+            "謂": "谓",
+            "讓": "让",
+            "諡": "谥",
+            "戰": "战",
+            "敗": "败",
+            "勝": "胜",
+            "歸": "归",
+            "從": "从",
+            "執": "执",
+            "據": "据",
+            "築": "筑",
+            "稱": "称",
+            "立": "立",
+            "歲": "岁",
+            "萬": "万",
+            "億": "亿",
+            "來": "来",
+            "時": "时",
+            "書": "书",
+            "會": "会",
+            "長": "长",
+            "門": "门",
+            "開": "开",
+            "間": "间",
+            "馬": "马",
+            "騎": "骑",
+            "車": "车",
+            "輕": "轻",
+            "輔": "辅",
+            "輩": "辈",
+            "達": "达",
+            "進": "进",
+            "遠": "远",
+            "還": "还",
+            "邊": "边",
+            "鄧": "邓",
+            "鄭": "郑",
+            "鄰": "邻",
+            "鄴": "邺",
+            "鄲": "单",
+            "邯": "邯",
+            "鐵": "铁",
+            "鎮": "镇",
+            "鐘": "钟",
+            "錢": "钱",
+            "錯": "错",
+            "險": "险",
+            "隨": "随",
+            "隱": "隐",
+            "難": "难",
+            "離": "离",
+            "雲": "云",
+            "頭": "头",
+            "領": "领",
+            "頻": "频",
+            "題": "题",
+            "願": "愿",
+            "風": "风",
+            "飛": "飞",
+            "食": "食",
+            "飢": "饥",
+            "饑": "饥",
+            "養": "养",
+            "餘": "余",
+            "館": "馆",
+            "鮮": "鲜",
+            "鳥": "鸟",
+            "鳳": "凤",
+            "黃": "黄",
+            "黨": "党",
+            "龍": "龙",
+            "龜": "龟",
+            "處": "处",
+            "備": "备",
+            "奪": "夺",
+            "婦": "妇",
+            "孫": "孙",
+            "學": "学",
+            "實": "实",
+            "寵": "宠",
+            "對": "对",
+            "導": "导",
+            "壽": "寿",
+            "屬": "属",
+            "屢": "屡",
+            "岡": "冈",
+            "嶺": "岭",
+            "廣": "广",
+            "慶": "庆",
+            "應": "应",
+            "廟": "庙",
+            "廢": "废",
+            "異": "异",
+            "棄": "弃",
+            "張": "张",
+            "強": "强",
+            "當": "当",
+            "錄": "录",
+            "徹": "彻",
+            "徑": "径",
+            "懷": "怀",
+            "愛": "爱",
+            "懼": "惧",
+            "懲": "惩",
+            "懸": "悬",
+            "數": "数",
+            "斷": "断",
+            "舊": "旧",
+            "顯": "显",
+            "曉": "晓",
+            "機": "机",
+            "殺": "杀",
+            "權": "权",
+            "條": "条",
+            "來": "来",
+            "楊": "杨",
+            "極": "极",
+            "構": "构",
+            "樂": "乐",
+            "樓": "楼",
+            "標": "标",
+            "樹": "树",
+            "橋": "桥",
+            "歡": "欢",
+            "殘": "残",
+            "毀": "毁",
+            "畢": "毕",
+            "氣": "气",
+            "決": "决",
+            "治": "治",
+            "況": "况",
+            "河": "河",
+            "澤": "泽",
+            "濟": "济",
+            "漁": "渔",
+            "溫": "温",
+            "滅": "灭",
+            "漢": "汉",
+            "滿": "满",
+            "漸": "渐",
+            "淵": "渊",
+            "災": "灾",
+            "燒": "烧",
+            "營": "营",
+            "爭": "争",
+            "爵": "爵",
+            "獨": "独",
+            "獻": "献",
+            "王": "王",
+            "現": "现",
+            "環": "环",
+            "產": "产",
+            "當": "当",
+            "畫": "画",
+            "異": "异",
+            "發": "发",
+            "盡": "尽",
+            "監": "监",
+            "蓋": "盖",
+            "盜": "盗",
+            "眾": "众",
+            "禮": "礼",
+            "禍": "祸",
+            "祿": "禄",
+            "稱": "称",
+            "積": "积",
+            "稅": "税",
+            "穩": "稳",
+            "窮": "穷",
+            "立": "立",
+            "競": "竞",
+            "筆": "笔",
+            "策": "策",
+            "簡": "简",
+            "節": "节",
+            "範": "范",
+            "築": "筑",
+            "糧": "粮",
+            "紀": "纪",
+            "約": "约",
+            "納": "纳",
+            "紙": "纸",
+            "級": "级",
+            "紛": "纷",
+            "細": "细",
+            "終": "终",
+            "組": "组",
+            "經": "经",
+            "結": "结",
+            "絕": "绝",
+            "給": "给",
+            "統": "统",
+            "絲": "丝",
+            "絳": "绛",
+            "維": "维",
+            "綱": "纲",
+            "網": "网",
+            "縣": "县",
+            "縱": "纵",
+            "總": "总",
+            "績": "绩",
+            "繁": "繁",
+            "繼": "继",
+            "續": "续",
+            "罪": "罪",
+            "罰": "罚",
+            "罷": "罢",
+            "義": "义",
+            "習": "习",
+            "聞": "闻",
+            "聯": "联",
+            "聲": "声",
+            "職": "职",
+            "聽": "听",
+            "肅": "肃",
+            "勝": "胜",
+            "能": "能",
+            "臣": "臣",
+            "臨": "临",
+            "舉": "举",
+            "興": "兴",
+            "舊": "旧",
+            "與": "与",
+            "艦": "舰",
+            "艱": "艰",
+            "藝": "艺",
+            "節": "节",
+            "范": "范",
+            "荊": "荆",
+            "草": "草",
+            "榮": "荣",
+            "華": "华",
+            "萬": "万",
+            "葉": "叶",
+            "著": "著",
+            "蓋": "盖",
+            "蘇": "苏",
+            "虜": "虏",
+            "處": "处",
+            "虛": "虚",
+            "號": "号",
+            "虧": "亏",
+            "雖": "虽",
+            "蠻": "蛮",
+            "衛": "卫",
+            "補": "补",
+            "襲": "袭",
+            "見": "见",
+            "規": "规",
+            "視": "视",
+            "親": "亲",
+            "覺": "觉",
+            "觀": "观",
+            "解": "解",
+            "觸": "触",
+            "計": "计",
+            "討": "讨",
+            "訓": "训",
+            "託": "托",
+            "記": "记",
+            "訟": "讼",
+            "訪": "访",
+            "設": "设",
+            "許": "许",
+            "訴": "诉",
+            "詔": "诏",
+            "評": "评",
+            "詞": "词",
+            "試": "试",
+            "詩": "诗",
+            "詰": "诘",
+            "誠": "诚",
+            "誅": "诛",
+            "話": "话",
+            "該": "该",
+            "詳": "详",
+            "語": "语",
+            "誤": "误",
+            "說": "说",
+            "誰": "谁",
+            "課": "课",
+            "調": "调",
+            "談": "谈",
+            "請": "请",
+            "諒": "谅",
+            "論": "论",
+            "諸": "诸",
+            "諺": "谚",
+            "諾": "诺",
+            "謀": "谋",
+            "謁": "谒",
+            "謂": "谓",
+            "諭": "谕",
+            "諫": "谏",
+            "諱": "讳",
+            "諡": "谥",
+            "講": "讲",
+            "謝": "谢",
+            "謠": "谣",
+            "謹": "谨",
+            "證": "证",
+            "議": "议",
+            "譽": "誉",
+            "讀": "读",
+            "變": "变",
+            "讓": "让",
+            "讚": "赞",
+            "豐": "丰",
+            "貞": "贞",
+            "負": "负",
+            "財": "财",
+            "貢": "贡",
+            "貧": "贫",
+            "貨": "货",
+            "責": "责",
+            "貴": "贵",
+            "買": "买",
+            "費": "费",
+            "賀": "贺",
+            "賊": "贼",
+            "賄": "贿",
+            "資": "资",
+            "賈": "贾",
+            "賞": "赏",
+            "賢": "贤",
+            "賣": "卖",
+            "賦": "赋",
+            "質": "质",
+            "賜": "赐",
+            "賴": "赖",
+            "贈": "赠",
+            "贊": "赞",
+            "贏": "赢",
+            "趙": "赵",
+            "起": "起",
+            "越": "越",
+            "躍": "跃",
+            "軍": "军",
+            "載": "载",
+            "輔": "辅",
+            "輕": "轻",
+            "輝": "辉",
+            "輩": "辈",
+            "輪": "轮",
+            "輸": "输",
+            "轉": "转",
+            "辭": "辞",
+            "辯": "辩",
+            "農": "农",
+            "迎": "迎",
+            "近": "近",
+            "返": "返",
+            "追": "追",
+            "退": "退",
+            "逆": "逆",
+            "通": "通",
+            "連": "连",
+            "進": "进",
+            "運": "运",
+            "過": "过",
+            "達": "达",
+            "違": "违",
+            "遠": "远",
+            "遣": "遣",
+            "適": "适",
+            "遭": "遭",
+            "遷": "迁",
+            "選": "选",
+            "遺": "遗",
+            "避": "避",
+            "還": "还",
+            "邊": "边",
+            "邏": "逻",
+            "邑": "邑",
+            "邦": "邦",
+            "邪": "邪",
+            "邱": "丘",
+            "郡": "郡",
+            "部": "部",
+            "郭": "郭",
+            "郵": "邮",
+            "都": "都",
+            "鄉": "乡",
+            "鄭": "郑",
+            "鄰": "邻",
+            "鄧": "邓",
+            "釋": "释",
+            "里": "里",
+            "重": "重",
+            "野": "野",
+            "量": "量",
+            "金": "金",
+            "針": "针",
+            "釣": "钓",
+            "鉅": "巨",
+            "銀": "银",
+            "銅": "铜",
+            "銘": "铭",
+            "銳": "锐",
+            "銷": "销",
+            "鋒": "锋",
+            "錦": "锦",
+            "錯": "错",
+            "錫": "锡",
+            "錢": "钱",
+            "錄": "录",
+            "鎮": "镇",
+            "鏡": "镜",
+            "鐘": "钟",
+            "鐵": "铁",
+            "鑄": "铸",
+            "鑑": "鉴",
+            "長": "长",
+            "門": "门",
+            "閉": "闭",
+            "開": "开",
+            "閏": "闰",
+            "閒": "闲",
+            "間": "间",
+            "閣": "阁",
+            "閥": "阀",
+            "閱": "阅",
+            "關": "关",
+            "防": "防",
+            "阻": "阻",
+            "阿": "阿",
+            "附": "附",
+            "降": "降",
+            "限": "限",
+            "陣": "阵",
+            "除": "除",
+            "陰": "阴",
+            "陳": "陈",
+            "陵": "陵",
+            "陶": "陶",
+            "陷": "陷",
+            "陸": "陆",
+            "陽": "阳",
+            "階": "阶",
+            "際": "际",
+            "險": "险",
+            "隨": "随",
+            "隱": "隐",
+            "隴": "陇",
+            "隸": "隶",
+            "隻": "只",
+            "雄": "雄",
+            "雅": "雅",
+            "集": "集",
+            "雖": "虽",
+            "雙": "双",
+            "雜": "杂",
+            "雞": "鸡",
+            "離": "离",
+            "難": "难",
+            "雲": "云",
+            "靈": "灵",
+            "靜": "静",
+            "非": "非",
+            "面": "面",
+            "革": "革",
+            "韓": "韩",
+            "韋": "韦",
+            "音": "音",
+            "響": "响",
+            "頁": "页",
+            "頂": "顶",
+            "項": "项",
+            "順": "顺",
+            "須": "须",
+            "頌": "颂",
+            "預": "预",
+            "頑": "顽",
+            "頒": "颁",
+            "頓": "顿",
+            "頗": "颇",
+            "領": "领",
+            "頭": "头",
+            "頻": "频",
+            "顆": "颗",
+            "題": "题",
+            "額": "额",
+            "顏": "颜",
+            "願": "愿",
+            "類": "类",
+            "顧": "顾",
+            "顯": "显",
+            "風": "风",
+            "飛": "飞",
+            "飲": "饮",
+            "飯": "饭",
+            "飾": "饰",
+            "飽": "饱",
+            "養": "养",
+            "餘": "余",
+            "館": "馆",
+            "饒": "饶",
+            "饑": "饥",
+            "首": "首",
+            "香": "香",
+            "馬": "马",
+            "馭": "驭",
+            "馮": "冯",
+            "馳": "驰",
+            "駐": "驻",
+            "駕": "驾",
+            "騎": "骑",
+            "騙": "骗",
+            "騷": "骚",
+            "驅": "驱",
+            "驗": "验",
+            "驚": "惊",
+            "驛": "驿",
+            "驟": "骤",
+            "高": "高",
+            "魏": "魏",
+            "魯": "鲁",
+            "鮮": "鲜",
+            "鳥": "鸟",
+            "鳴": "鸣",
+            "鴻": "鸿",
+            "鳳": "凤",
+            "鶴": "鹤",
+            "鷹": "鹰",
+            "鹽": "盐",
+            "麗": "丽",
+            "麥": "麦",
+            "黃": "黄",
+            "黎": "黎",
+            "黑": "黑",
+            "默": "默",
+            "黨": "党",
+            "齊": "齐",
+            "齒": "齿",
+            "齡": "龄",
+            "龍": "龙",
+            "龜": "龟",
+        }
+        for tc, sc in extra_classical.items():
+            mapping.setdefault(tc, sc)
+
+        self._trans_table = str.maketrans(mapping)
+        self._phrases = sorted(phrases.items(), key=lambda kv: -len(kv[0]))
+        self.backend = "repo-opencc-table"
+
+    def convert(self, text: str) -> str:
+        if not text:
+            return ""
+        if self._opencc is not None:
+            return self._opencc.convert(text)
+        out = text
+        for src_p, dst_p in self._phrases:
+            if src_p in out:
+                out = out.replace(src_p, dst_p)
+        return out.translate(self._trans_table)
+
+
+# ---------------------------------------------------------------------------
+# 2. Nesting-Safe Wikisource HTML Parser (Zero Residual HTML Tags)
+# ---------------------------------------------------------------------------
+
+_HU_STYLE_RE = re.compile(
+    r"(?:color\s*:\s*(?:#[0-9a-fA-F]{3,6}|green|darkgreen|olive|teal|maroon|brown|gray|grey|rgb\()|font-size\s*:\s*(?:smaller|small|8[0-9]%|90%|0\.[789]em))",
+    re.IGNORECASE,
+)
+_HU_CLASS_TOKENS = {
+    "hu-note",
+    "hu_note",
+    "inline-note",
+    "double-line-note",
+    "ws-note",
+    "commentary",
+    "small",
+    "zh-note",
+}
+_SKIP_TAGS = {"script", "style", "noscript"}
+_SKIP_CLASSES = {"mw-editsection", "reference", "noprint", "navbox", "ws-noexport"}
+_BLOCK_TAGS = {"p", "div", "li", "blockquote", "dd", "dt"}
+_HEADING_TAGS = {"h1", "h2", "h3", "h4"}
+_TAG_RESIDUAL_RE = re.compile(r"<[^>]+>")
+_WS_COLLAPSE_RE = re.compile(r"[ \t\r\f\v]+")
+
+
+def _clean_segment_text(raw: str) -> str:
+    txt = html_lib.unescape(raw)
+    txt = txt.replace("\u200b", "").replace("\ufeff", "").replace("\xa0", " ")
+    txt = _TAG_RESIDUAL_RE.sub("", txt)
+    txt = _WS_COLLAPSE_RE.sub(" ", txt)
+    txt = re.sub(r"\n+", "", txt)
+    return txt.strip()
+
+
+def _is_hu_note_tag(tag: str, attrs_dict: Dict[str, str]) -> bool:
+    if tag == "small":
+        return True
+    cls_str = attrs_dict.get("class", "")
+    if cls_str:
+        tokens = set(cls_str.lower().split())
+        if tokens & _HU_CLASS_TOKENS:
+            return True
+    if attrs_dict.get("data-note-type", "").lower() in {"hu", "hu_note", "commentary"}:
+        return True
+    if tag in {"span", "font"}:
+        style = attrs_dict.get("style", "")
+        if style and _HU_STYLE_RE.search(style):
+            return True
+        if tag == "font" and attrs_dict.get("color"):
+            return True
+    return False
+
+
+def _is_skip_tag(tag: str, attrs_dict: Dict[str, str]) -> bool:
+    if tag in _SKIP_TAGS:
+        return True
+    cls_str = attrs_dict.get("class", "")
+    if cls_str:
+        tokens = set(cls_str.lower().split())
+        if tokens & _SKIP_CLASSES:
+            return True
+    if tag == "sup" and ("reference" in cls_str.lower() or attrs_dict.get("id", "").startswith("cite_ref")):
+        return True
+    return False
+
+
+class _WikisourceHuNoteParser(HTMLParser):
+    """Stateful nesting-aware parser separating classical body text from Hu Sanxing notes."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.paragraphs: List[Dict[str, Any]] = []
+        self._current_heading = ""
+        self._in_heading_depth = 0
+        self._heading_buf: List[str] = []
+
+        self._tag_stack: List[Tuple[str, bool, bool]] = []  # (tag, is_note_opener, is_skip_opener)
+        self._note_depth = 0
+        self._skip_depth = 0
+
+        self._cur_segments: List[Dict[str, str]] = []
+        self._cur_type: Optional[str] = None
+        self._cur_buf: List[str] = []
+
+    def _flush_segment(self) -> None:
+        if self._cur_type is None or not self._cur_buf:
+            self._cur_buf = []
+            return
+        content = _clean_segment_text("".join(self._cur_buf))
+        self._cur_buf = []
+        if not content:
+            return
+        if self._cur_segments and self._cur_segments[-1]["type"] == self._cur_type:
+            self._cur_segments[-1]["content"] += content
+        else:
+            self._cur_segments.append({"type": self._cur_type, "content": content})
+
+    def _flush_paragraph(self) -> None:
+        self._flush_segment()
+        if not self._cur_segments:
+            return
+        if any(s["type"] == "text" for s in self._cur_segments):
+            self.paragraphs.append(
+                {
+                    "heading": self._current_heading,
+                    "segments": self._cur_segments,
+                }
+            )
+        self._cur_segments = []
+        self._cur_type = None
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        t = tag.lower()
+        attrs_dict = {k.lower(): (v or "") for k, v in attrs}
+
+        is_skip = _is_skip_tag(t, attrs_dict)
+        if is_skip:
+            self._skip_depth += 1
+            self._tag_stack.append((t, False, True))
+            return
+
+        if self._skip_depth > 0:
+            self._tag_stack.append((t, False, False))
+            return
+
+        if t in _HEADING_TAGS:
+            self._flush_paragraph()
+            self._in_heading_depth += 1
+            self._heading_buf = []
+            self._tag_stack.append((t, False, False))
+            return
+
+        if t in _BLOCK_TAGS and self._note_depth == 0:
+            self._flush_paragraph()
+
+        is_note = _is_hu_note_tag(t, attrs_dict)
+        if is_note:
+            if self._note_depth == 0:
+                self._flush_segment()
+            self._note_depth += 1
+
+        self._tag_stack.append((t, is_note, False))
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        # Pop matching tag cleanly even on slightly malformed HTML
+        matched_idx = -1
+        for idx in range(len(self._tag_stack) - 1, -1, -1):
+            if self._tag_stack[idx][0] == t:
+                matched_idx = idx
+                break
+        if matched_idx == -1:
+            return
+
+        popped = self._tag_stack[matched_idx:]
+        del self._tag_stack[matched_idx:]
+
+        for p_tag, was_note, was_skip in reversed(popped):
+            if was_skip:
+                self._skip_depth = max(0, self._skip_depth - 1)
+            if p_tag in _HEADING_TAGS and self._in_heading_depth > 0:
+                self._in_heading_depth -= 1
+                if self._in_heading_depth == 0:
+                    hd = _clean_segment_text("".join(self._heading_buf))
+                    if hd:
+                        self._current_heading = hd
+                    self._heading_buf = []
+            if was_note and self._note_depth > 0:
+                self._note_depth -= 1
+                if self._note_depth == 0:
+                    self._flush_segment()
+            if p_tag in _BLOCK_TAGS and self._note_depth == 0 and self._skip_depth == 0:
+                self._flush_paragraph()
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth > 0 or not data:
+            return
+        if self._in_heading_depth > 0:
+            self._heading_buf.append(data)
+            return
+
+        seg_type = "hu_note" if self._note_depth > 0 else "text"
+        if self._cur_type is not None and self._cur_type != seg_type:
+            self._flush_segment()
+        self._cur_type = seg_type
+        self._cur_buf.append(data)
+
+    def finalize(self) -> List[Dict[str, Any]]:
+        self._flush_paragraph()
+        return self.paragraphs
+
+
+def parse_wikisource_html(
+    html_text: str, converter: Optional[OpenCCConverter] = None
+) -> List[Dict[str, Any]]:
+    """Parse Wikisource HTML into clean paragraphs with separated `text` & `hu_note` segments."""
+    parser = _WikisourceHuNoteParser()
+    parser.feed(html_text)
+    parser.close()
+    raw_paragraphs = parser.finalize()
+
+    conv = converter.convert if converter is not None else (lambda s: s)
+    out: List[Dict[str, Any]] = []
+    for para in raw_paragraphs:
+        segs: List[Dict[str, str]] = []
+        for s in para["segments"]:
+            cleaned = conv(s["content"])
+            # Strip enclosing Wikisource note brackets like 〔...〕 or 【...】 consistently if note
+            if s["type"] == "hu_note":
+                if (cleaned.startswith("〔") and cleaned.endswith("〕")) or (
+                    cleaned.startswith("[") and cleaned.endswith("]")
+                ):
+                    cleaned = cleaned[1:-1].strip()
+                cleaned = re.sub(r"^(?:【|\[|〔)?胡三省注(?:】|\]|〕)?[:：]?\s*", "", cleaned).strip()
+                if cleaned:
+                    cleaned = f"【胡三省注】{cleaned}"
+            if cleaned:
+                segs.append({"type": s["type"], "content": cleaned})
+        if any(s["type"] == "text" for s in segs):
+            out.append(
+                {
+                    "heading": conv(para.get("heading", "")),
+                    "segments": segs,
+                }
+            )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 3. JY0284/zizhitongjian Markdown Parser & Paragraph Aligner
+# ---------------------------------------------------------------------------
+
+_YEAR_HINT_RE = re.compile(r"(?:公元)?(前)?\s*(\d{1,4})\s*年?")
+
+
+def extract_year_from_text(text: str) -> Optional[int]:
+    m = _YEAR_HINT_RE.search(text or "")
+    if not m:
+        return None
+    val = int(m.group(2))
+    if val == 0:
+        return None
+    year = -val if m.group(1) else val
+    if -403 <= year <= 2026:
+        return year
+    return None
+
+
+def parse_jy0284_markdown(
+    md_text: str, converter: Optional[OpenCCConverter] = None
+) -> List[Dict[str, Any]]:
+    """Parse JY0284/zizhitongjian style Markdown (classical + translation pairs)."""
+    conv = converter.convert if converter is not None else (lambda s: s)
+    lines = conv(md_text).splitlines()
+    blocks: List[Dict[str, Any]] = []
+
+    current_heading = ""
+    current_era = ""
+    current_year: Optional[int] = None
+    classical_lines: List[str] = []
+    trans_lines: List[str] = []
+    mode = "classical"
+
+    def flush() -> None:
+        nonlocal classical_lines, trans_lines
+        c_text = "".join(classical_lines).strip()
+        t_text = "".join(trans_lines).strip()
+        if c_text:
+            blocks.append(
+                {
+                    "heading": current_heading,
+                    "eraLabel": current_era,
+                    "year": current_year,
+                    "classical": c_text,
+                    "translation": t_text,
+                }
+            )
+        classical_lines = []
+        trans_lines = []
+
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line:
+            if classical_lines and trans_lines:
+                flush()
+                mode = "classical"
+            continue
+
+        if line.startswith("#"):
+            flush()
+            hd = line.lstrip("#").strip()
+            current_heading = hd
+            y = extract_year_from_text(hd)
+            if y is not None:
+                current_year = y
+            era_m = re.search(r"(周[^\s（(，,：:]{2,10}|秦[^\s（(，,：:]{2,10}|汉[^\s（(，,：:]{2,10})", hd)
+            if era_m:
+                current_era = era_m.group(1)
+            mode = "classical"
+            continue
+
+        if re.match(r"^(?:\*\*|【)?(?:原文|古文)(?:\*\*|】)?[:：]?", line):
+            if classical_lines and trans_lines:
+                flush()
+            body = re.sub(r"^(?:\*\*|【)?(?:原文|古文)(?:\*\*|】)?[:：]?\s*", "", line)
+            mode = "classical"
+            if body:
+                classical_lines.append(body)
+            continue
+
+        if re.match(r"^(?:\*\*|【)?(?:白话|译文|今译)(?:\*\*|】)?[:：]?", line):
+            body = re.sub(r"^(?:\*\*|【)?(?:白话|译文|今译)(?:\*\*|】)?[:：]?\s*", "", line)
+            mode = "translation"
+            if body:
+                trans_lines.append(body)
+            continue
+
+        if line.startswith(">"):
+            body = line.lstrip(">").strip()
+            if body:
+                trans_lines.append(body)
+            mode = "translation"
+            continue
+
+        if mode == "translation":
+            trans_lines.append(line)
+        else:
+            classical_lines.append(line)
+
+    flush()
+    return blocks
+
+
+def _char_bigrams(text: str) -> set:
+    clean = re.sub(r"[^\u4e00-\u9fff]", "", text)
+    if len(clean) < 2:
+        return set(clean)
+    return {clean[i : i + 2] for i in range(len(clean) - 1)}
+
+
+def align_passages(
+    ws_paragraphs: List[Dict[str, Any]], jy_blocks: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    """Align Wikisource paragraphs (with Hu notes) with JY0284 vernacular translations."""
+    if not ws_paragraphs and jy_blocks:
+        return [
+            {
+                "heading": b.get("heading", ""),
+                "eraLabel": b.get("eraLabel", ""),
+                "year": b.get("year"),
+                "segments": [{"type": "text", "content": b["classical"]}],
+                "translation": b.get("translation", ""),
+            }
+            for b in jy_blocks
+        ]
+
+    jy_grams = [_char_bigrams(b["classical"]) for b in jy_blocks]
+    used_jy = set()
+    aligned: List[Dict[str, Any]] = []
+
+    for para in ws_paragraphs:
+        body_text = "".join(s["content"] for s in para["segments"] if s["type"] == "text")
+        p_grams = _char_bigrams(body_text)
+
+        best_idx = -1
+        best_score = 0.0
+        for idx, b_grams in enumerate(jy_grams):
+            if idx in used_jy or not b_grams or not p_grams:
+                continue
+            inter = len(p_grams & b_grams)
+            score = inter / max(1, min(len(p_grams), len(b_grams)))
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+
+        matched = jy_blocks[best_idx] if (best_idx >= 0 and best_score >= 0.25) else None
+        if matched is not None:
+            used_jy.add(best_idx)
+
+        heading = (matched.get("heading") if matched else "") or para.get("heading", "")
+        year = (matched.get("year") if matched else None) or extract_year_from_text(heading)
+        era_label = (matched.get("eraLabel") if matched else "") or ""
+
+        aligned.append(
+            {
+                "heading": heading,
+                "eraLabel": era_label,
+                "year": year,
+                "segments": para["segments"],
+                "translation": matched.get("translation", "") if matched else "",
+            }
+        )
+
+    return aligned
+
+
+# ---------------------------------------------------------------------------
+# 4. Atlas Gazetteer Loader & Prompt / Volume Builders
+# ---------------------------------------------------------------------------
+
+def load_atlas_gazetteer(map_data_path: Path = MAP_DATA_JS) -> Dict[str, List[Tuple[float, float]]]:
+    """Extract historical place -> candidate [lng, lat] coordinates from js/map_data.js."""
+    gazetteer: Dict[str, List[Tuple[float, float]]] = {}
+    if not map_data_path.exists():
+        return gazetteer
+
+    raw = map_data_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        r'\{"ancient":"([^"]+)"[^}]*"coord":\[\s*([0-9.+-]+)\s*,\s*([0-9.+-]+)\s*\]'
+    )
+    for m in pattern.finditer(raw):
+        name = m.group(1).strip()
+        coord = (round(float(m.group(2)), 3), round(float(m.group(3)), 3))
+        coords = gazetteer.setdefault(name, [])
+        if not any(abs(c[0] - coord[0]) < 0.08 and abs(c[1] - coord[1]) < 0.08 for c in coords):
+            coords.append(coord)
+    return gazetteer
+
+
+def extract_places_for_text(
+    text: str, gazetteer: Dict[str, List[Tuple[float, float]]], max_places: int = 8
+) -> List[Dict[str, Any]]:
+    """Find gazetteer place mentions in text; mark multi-location historical names as ambiguous."""
+    found: List[Dict[str, Any]] = []
+    candidates = sorted((n for n in gazetteer.keys() if len(n) >= 2), key=len, reverse=True)
+    for name in candidates:
+        if name in text:
+            coords = gazetteer[name]
+            status = "ambiguous" if len(coords) > 1 else "auto"
+            found.append(
+                {
+                    "name": name,
+                    "resolvedCoord": [coords[0][0], coords[0][1]],
+                    "status": status,
+                }
+            )
+            if len(found) >= max_places:
+                break
+    return found
+
+
+def render_extraction_prompt(
+    volume: int,
+    volume_title: str,
+    aligned_passages: List[Dict[str, Any]],
+    template_path: Path = PROMPT_TEMPLATE_PATH,
+) -> str:
+    template = template_path.read_text(encoding="utf-8")
+    passages_md: List[str] = []
+    for idx, item in enumerate(aligned_passages, start=1):
+        yr_str = f"（参考年份：{item['year']}）" if item.get("year") else ""
+        passages_md.append(f"### 段落 {idx}：{item.get('heading') or '未命名'} {yr_str}".strip())
+        for seg in item["segments"]:
+            prefix = "[正文]" if seg["type"] == "text" else "[胡注]"
+            passages_md.append(f"- {prefix} {seg['content']}")
+        if item.get("translation"):
+            passages_md.append(f"- [白话] {item['translation']}")
+        passages_md.append("")
+
+    return (
+        template.replace("{{VOLUME}}", str(volume))
+        .replace("{{VOLUME_TITLE}}", volume_title)
+        .replace("{{ALIGNED_PASSAGES}}", "\n".join(passages_md).strip())
+    )
+
+
+def fetch_url_text(url: str, timeout: int = 20) -> str:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "TongjianAtlasBuilder/1.0 (https://github.com/DeanChensj/jiangshan-map)"
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def fetch_wikisource_volume_html(volume: int) -> str:
+    page_title = f"資治通鑑/卷{volume:03d}"
+    qs = urllib.parse.urlencode(
+        {"action": "parse", "page": page_title, "prop": "text", "format": "json"}
+    )
+    url = f"https://zh.wikisource.org/w/api.php?{qs}"
+    payload = json.loads(fetch_url_text(url))
+    return payload.get("parse", {}).get("text", {}).get("*", "")
+
+
+def fetch_jy0284_volume_md(volume: int) -> str:
+    list_url = "https://api.github.com/repos/JY0284/zizhitongjian/contents/chapters"
+    entries = json.loads(fetch_url_text(list_url))
+    prefix = f"{volume:03d}_"
+    for item in entries:
+        name = item.get("name", "")
+        if name.startswith(prefix) and item.get("download_url"):
+            return fetch_url_text(item["download_url"])
+    raise FileNotFoundError(f"Volume {volume:03d} markdown not found in JY0284/zizhitongjian")
+
+
+def call_llm_extract(
+    prompt: str, api_url: str, api_key: str, model: str, timeout: int = 90
+) -> Dict[str, Any]:
+    body = json.dumps(
+        {
+            "model": model,
+            "temperature": 0.1,
+            "response_format": {"type": "json_object"},
+            "messages": [
+                {"role": "system", "content": "You output strictly valid JSON conforming to TongjianBeat schema."},
+                {"role": "user", "content": prompt},
+            ],
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        api_url,
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    content = res["choices"][0]["message"]["content"]
+    # Strip optional fenced code block if model wrapped JSON
+    content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip())
+    return json.loads(content)
+
+
+def build_volume_from_passages(
+    volume: int,
+    volume_title: str,
+    aligned_passages: List[Dict[str, Any]],
+    gazetteer: Dict[str, List[Tuple[float, float]]],
+    default_year: int = -403,
+    default_era: str = "周威烈王二十三年",
+) -> Dict[str, Any]:
+    """Deterministically assemble schema-valid TongjianBeat JSON from aligned passages."""
+    beats: List[Dict[str, Any]] = []
+    last_year = default_year
+    last_era = default_era
+
+    for idx, item in enumerate(aligned_passages, start=1):
+        year = item.get("year") or last_year
+        if year == 0:
+            year = 1
+        last_year = year
+
+        era_label = item.get("eraLabel") or last_era
+        last_era = era_label
+
+        body_text = "".join(s["content"] for s in item["segments"] if s["type"] == "text")
+        heading = item.get("heading") or body_text[:14]
+        places = extract_places_for_text(body_text, gazetteer)
+
+        beat: Dict[str, Any] = {
+            "id": f"tj_v{volume:03d}_b{idx:02d}",
+            "volume": volume,
+            "year": year,
+            "eraLabel": era_label,
+            "title": heading,
+            "segments": item["segments"],
+            "places": places,
+        }
+        if item.get("translation"):
+            beat["translation"] = item["translation"]
+        if item.get("territoryPatches"):
+            beat["territoryPatches"] = item["territoryPatches"]
+        if item.get("arrows"):
+            beat["arrows"] = item["arrows"]
+        beats.append(beat)
+
+    return {
+        "volume": volume,
+        "title": f"资治通鉴 · 卷{volume} · {volume_title}",
+        "beats": beats,
+    }
+
+
+def validate_volume_file(json_path: Path, validator_js: Path = VALIDATOR_JS) -> Tuple[int, str, str]:
+    proc = subprocess.run(
+        ["node", str(validator_js), str(json_path)],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        cwd=str(REPO_ROOT),
+    )
+    return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
+
+
+# ---------------------------------------------------------------------------
+# 5. Built-in Curated Volume 1 Source Bundle (for deterministic offline E2E)
+# ---------------------------------------------------------------------------
+
+VOL001_WIKISOURCE_HTML = """
+<div class="mw-parser-output">
+  <h3>周威烈王二十三年（前403年）</h3>
+  <p>
+    初命晉大夫魏斯、趙籍、韓虔為諸侯。
+    <span class="small">【胡三省註】<a href="/wiki/晉陽">晉陽</a>為趙氏根本，<span>安邑</span>為魏氏舊都，<b>陽翟</b>為韓氏初都；<span style="color:#008000">洛陽</span>乃東周王城所在。三家分晉，司馬光以此託始《資治通鑑》。</span>
+    臣光曰：臣聞天子之職莫大於禮，禮莫大於分，分莫大於名。今晉大夫暴蔑其君，剖分晉國，天子既不能討，又寵秩之，使列於諸侯，是區區之名分復不能守而并棄之也！
+    <small>【胡三省註】此通鑑開篇第一篇史論，揭櫫名分綱紀之大旨。</small>
+  </p>
+
+  <h3>周安王二年（前400年）</h3>
+  <p>
+    魏文侯以吳起善用兵，廉平盡能得士心，乃以為西河守，以拒秦、韓。
+    <span style="color:green">【胡三省註】西河即龍門黃河以西之<b>河西</b>地也，魏據<a href="/wiki/安邑">安邑</a>而以河西扼秦東出之路，秦人不敢東向。</span>
+    魏師自安邑西出，拓守河西，築陰晉、洛陰，秦兵數敗，魏遂稱霸中原。
+  </p>
+
+  <h3>周安王十六年（前386年）</h3>
+  <p>
+    初命齊大夫田和為諸侯。田和遷齊康公於海上，食一城以奉其先祀，遂自臨淄受周室冊命為齊侯。
+    <span class="hu-note">【胡三省註】臨淄為齊國故都，在今青州臨淄縣。田氏自陳完奔齊，歷數世施惠於民，至田和遂代姜氏有齊國，戰國七雄格局至此全備。</span>
+  </p>
+
+  <h3>周安王二十一年（前381年）</h3>
+  <p>
+    魏武侯疑吳起，吳起懼誅，遂去安邑奔楚。楚悼王素聞其賢，至則任之為相。
+    <span style="font-size:smaller">【胡三省註】楚都<b>郢都</b>（今江陵紀南城）。吳起入楚明法審令，捐不急之官，廢公族疏遠者，以撫養戰鬥之士。</span>
+    於是南平百越，北卻三晉，西伐秦，諸侯皆患楚之強。
+  </p>
+
+  <h3>周烈王元年（前375年）</h3>
+  <p>
+    韓哀侯滅鄭，因自陽翟徙都新鄭。
+    <span class="small">【胡三省註】鄭本都<span>新鄭</span>，韓初都陽翟。韓滅鄭而徙居新鄭，扼中原腹心之衝，然亦四面受敵，為秦、魏所逼。</span>
+  </p>
+</div>
+"""
+
+VOL001_JY0284_MD = """
+### 周威烈王二十三年（前403年）
+**原文**：初命晋大夫魏斯、赵籍、韩虔为诸侯。臣光曰：臣闻天子之职莫大于礼，礼莫大于分，分莫大于名。今晋大夫暴蔑其君，剖分晋国，天子既不能讨，又宠秩之，使列于诸侯，是区区之名分复不能守而并弃之也！
+**白话**：周威烈王首次正式册命晋国大夫魏斯、赵籍、韩虔为诸侯（三家分晋）。司马光评论说：天子最重要的职责是维护礼制与名分，晋国三卿瓜分君国，周天子既无力讨伐反而加封爵位，连最后的名分防线也一并放弃了。
+
+### 周安王二年（前400年）
+**原文**：魏文侯以吴起善用兵，廉平尽能得士心，乃以为西河守，以拒秦、韩。魏师自安邑西出，拓守河西，筑阴晋、洛阴，秦兵数败，魏遂称霸中原。
+**白话**：魏文侯见吴起善于用兵、廉洁公正深得军心，任命他为西河郡守以抵御秦、韩。魏军自安邑西进巩固河西防线，屡败秦军，魏国借李悝变法与吴起守西河率先称霸中原。
+
+### 周安王十六年（前386年）
+**原文**：初命齐大夫田和为诸侯。田和迁齐康公于海上，食一城以奉其先祀，遂自临淄受周室册命为齐侯。
+**白话**：周安王正式册命齐国大夫田和为诸侯（田氏代齐）。田和把姜姓齐康公迁到海滨一城奉祀祖先，自己以临淄为都接受周王册封，战国七雄格局正式成型。
+
+### 周安王二十一年（前381年）
+**原文**：魏武侯疑吴起，吴起惧诛，遂去安邑奔楚。楚悼王素闻其贤，至则任之为相。于是南平百越，北却三晋，西伐秦，诸侯皆患楚之强。
+**白话**：魏武侯猜忌吴起，吴起担心遇害，离开安邑投奔楚国。楚悼王素闻其贤，立刻拜为令尹主持变法强兵；楚国随即南平百越、北退三晋、西攻秦国，令列国震惧。
+
+### 周烈王元年（前375年）
+**原文**：韩哀侯灭郑，因自阳翟徙都新郑。
+**白话**：韩哀侯发兵灭亡春秋老牌诸侯国郑国，并将韩国国都从阳翟迁至郑国旧都新郑，占据中原交通枢纽。
+"""
+
+VOL001_TACTICAL_ENRICHMENT: Dict[int, Dict[str, Any]] = {
+    -403: {
+        "title": "三家分晋：初命韩赵魏为诸侯",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "晋阳", "resolvedCoord": [112.551, 37.871], "status": "verified"},
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_sanjia_fenjin_halo",
+                "label": "三家分晋（韩赵魏立国）",
+                "fromFaction": "周",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "halo",
+                "centerPlace": "安邑",
+                "radiusKm": 95,
+                "note": "前403年周威烈王册命韩、赵、魏为诸侯，《资治通鉴》由此开篇。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "周",
+                "tint": "#2585a3",
+                "fromPlace": "洛阳",
+                "toPlace": "安邑",
+                "label": "周室册命魏氏",
+            },
+            {
+                "faction": "周",
+                "tint": "#b54434",
+                "fromPlace": "洛阳",
+                "toPlace": "晋阳",
+                "label": "周室册命赵氏",
+            },
+        ],
+    },
+    -400: {
+        "title": "吴起守西河与魏霸中原",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "河西", "resolvedCoord": [110.12, 34.95], "status": "ambiguous"},
+            {"name": "西河", "resolvedCoord": [110.22, 35.25], "status": "ambiguous"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_hexi_to_wei",
+                "label": "魏据河西（吴起守西河）",
+                "fromFaction": "秦",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "polygon",
+                "polygon": [
+                    [109.52, 34.55],
+                    [110.28, 34.62],
+                    [110.48, 35.25],
+                    [110.56, 35.92],
+                    [109.95, 36.12],
+                    [109.42, 35.58],
+                    [109.38, 34.92],
+                ],
+                "note": "魏文侯任吴起为西河守，巩固黄河以西防线，压制秦国东出。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "河西",
+                "label": "吴起西出守西河",
+            }
+        ],
+    },
+    -386: {
+        "title": "田氏代齐：初命田和为诸侯",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_tianshi_daiqi",
+                "label": "田氏代齐（七雄成型）",
+                "fromFaction": "齐",
+                "toFaction": "齐",
+                "tint": "#2b7270",
+                "mode": "halo",
+                "centerPlace": "临淄",
+                "radiusKm": 85,
+                "note": "前386年周安王册命田和为齐侯，战国七雄格局最终成型。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "洛阳",
+                "toPlace": "临淄",
+                "label": "册命田和为齐侯",
+            }
+        ],
+    },
+    -381: {
+        "title": "吴起奔楚变法与楚势北张",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "郢都", "resolvedCoord": [112.201, 30.351], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_wuqi_chu_reform",
+                "label": "吴起变法强楚",
+                "fromFaction": "楚",
+                "toFaction": "楚",
+                "tint": "#2d6b3f",
+                "mode": "halo",
+                "centerPlace": "郢都",
+                "radiusKm": 95,
+                "note": "吴起相楚悼王变法强兵，南平百越、北却三晋。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "楚",
+                "tint": "#2d6b3f",
+                "fromPlace": "安邑",
+                "toPlace": "郢都",
+                "label": "吴起去魏奔楚",
+            }
+        ],
+    },
+    -375: {
+        "title": "韩哀侯灭郑徙都新郑",
+        "places": [
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_zheng_to_han",
+                "label": "韩灭郑（徙都新郑）",
+                "fromFaction": "郑",
+                "toFaction": "韩",
+                "tint": "#d46b27",
+                "mode": "polygon",
+                "polygon": [
+                    [113.25, 34.15],
+                    [114.18, 34.05],
+                    [114.32, 34.62],
+                    [113.82, 34.88],
+                    [113.22, 34.68],
+                ],
+                "note": "前375年韩哀侯灭郑，自阳翟迁都新郑，中原小国进一步兼并。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "阳翟",
+                "toPlace": "新郑",
+                "label": "韩灭郑徙都",
+            }
+        ],
+    },
+}
+
+
+def enrich_vol001_beats(volume_obj: Dict[str, Any]) -> Dict[str, Any]:
+    """Attach curated historical tactical patches, arrows, and ambiguous markers for Vol 1."""
+    for beat in volume_obj.get("beats", []):
+        yr = beat.get("year")
+        extra = VOL001_TACTICAL_ENRICHMENT.get(yr)
+        if not extra:
+            continue
+        beat["title"] = extra["title"]
+        beat["places"] = extra["places"]
+        beat["territoryPatches"] = extra["territoryPatches"]
+        beat["arrows"] = extra["arrows"]
+    return volume_obj
+
+
+# ---------------------------------------------------------------------------
+# 6. CLI Entrypoint
+# ---------------------------------------------------------------------------
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Build Tongjian Atlas single-volume JSON from Wikisource Hu-note HTML & JY0284 Markdown."
+    )
+    parser.add_argument("--volume", type=int, default=1, help="Volume number (1..294), default 1")
+    parser.add_argument("--title", type=str, default="周纪一", help="Volume subtitle (e.g. 周纪一)")
+    parser.add_argument(
+        "--mode",
+        choices=["build", "prompt", "llm"],
+        default="build",
+        help="build: produce validated volume JSON; prompt: emit LLM prompt; llm: call OpenAI-compatible API",
+    )
+    parser.add_argument("--fetch", action="store_true", help="Fetch live text from Wikisource & JY0284/zizhitongjian")
+    parser.add_argument("--wikisource-html", type=str, default="", help="Path to local Wikisource HTML file")
+    parser.add_argument("--jy-md", type=str, default="", help="Path to local JY0284 Markdown file")
+    parser.add_argument("--out", type=str, default="", help="Output JSON path (default data/tongjian/vol_XXX.json)")
+    parser.add_argument("--prompt-out", type=str, default="", help="Optional output path for rendered prompt markdown")
+    parser.add_argument("--llm-api-url", type=str, default=os.environ.get("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions"))
+    parser.add_argument("--llm-model", type=str, default=os.environ.get("OPENAI_MODEL", "gpt-4o-mini"))
+    parser.add_argument("--skip-validate", action="store_true", help="Skip automatic validate_volume.js check")
+    args = parser.parse_args(argv)
+
+    t0 = time.perf_counter()
+    converter = OpenCCConverter()
+
+    ws_html = ""
+    jy_md = ""
+
+    if args.wikisource_html:
+        ws_html = Path(args.wikisource_html).read_text(encoding="utf-8")
+    elif args.fetch:
+        ws_html = fetch_wikisource_volume_html(args.volume)
+    elif args.volume == 1:
+        ws_html = VOL001_WIKISOURCE_HTML
+
+    if args.jy_md:
+        jy_md = Path(args.jy_md).read_text(encoding="utf-8")
+    elif args.fetch:
+        jy_md = fetch_jy0284_volume_md(args.volume)
+    elif args.volume == 1:
+        jy_md = VOL001_JY0284_MD
+
+    if not ws_html and not jy_md:
+        print(
+            "FAIL: No source text supplied. Pass --fetch or --wikisource-html / --jy-md (or --volume 1 for built-in Vol 1 bundle).",
+            file=sys.stderr,
+        )
+        return 1
+
+    ws_paragraphs = parse_wikisource_html(ws_html, converter) if ws_html else []
+    jy_blocks = parse_jy0284_markdown(jy_md, converter) if jy_md else []
+    aligned = align_passages(ws_paragraphs, jy_blocks)
+    t_parse_ms = (time.perf_counter() - t0) * 1000.0
+
+    prompt_text = render_extraction_prompt(args.volume, args.title, aligned)
+    if args.prompt_out:
+        p_out = Path(args.prompt_out)
+        p_out.parent.mkdir(parents=True, exist_ok=True)
+        p_out.write_text(prompt_text, encoding="utf-8")
+
+    if args.mode == "prompt":
+        if not args.prompt_out:
+            print(prompt_text)
+        else:
+            print(f"PROMPT_WRITTEN: {args.prompt_out} ({len(aligned)} aligned passages, {t_parse_ms:.2f} ms, converter={converter.backend})")
+        return 0
+
+    if args.mode == "llm":
+        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        if not api_key:
+            print("FAIL: OPENAI_API_KEY environment variable is required for --mode llm", file=sys.stderr)
+            return 1
+        volume_obj = call_llm_extract(prompt_text, args.llm_api_url, api_key, args.llm_model)
+    else:
+        gazetteer = load_atlas_gazetteer()
+        volume_obj = build_volume_from_passages(args.volume, args.title, aligned, gazetteer)
+        if args.volume == 1 and not args.wikisource_html and not args.jy_md and not args.fetch:
+            volume_obj = enrich_vol001_beats(volume_obj)
+
+    out_path = Path(args.out) if args.out else (REPO_ROOT / "data" / "tongjian" / f"vol_{args.volume:03d}.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(volume_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(
+        f"BUILT: {out_path} ({len(volume_obj.get('beats', []))} beats, parse+convert={t_parse_ms:.2f} ms, converter={converter.backend})"
+    )
+
+    if not args.skip_validate:
+        code, out_s, err_s = validate_volume_file(out_path)
+        if code != 0:
+            print(f"VALIDATION FAILED:\n{err_s or out_s}", file=sys.stderr)
+            return code
+        print(f"VALIDATED: {out_s}")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

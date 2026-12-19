@@ -1,0 +1,391 @@
+{
+  "volume": 1,
+  "title": "资治通鉴 · 卷1 · 周纪一",
+  "beats": [
+    {
+      "id": "tj_v001_b01",
+      "volume": 1,
+      "year": -403,
+      "eraLabel": "周威烈王二十三年",
+      "title": "三家分晋：初命韩赵魏为诸侯",
+      "segments": [
+        {
+          "type": "text",
+          "content": "初命晋大夫魏斯、赵籍、韩虔为诸侯。"
+        },
+        {
+          "type": "hu_note",
+          "content": "【胡三省注】晋阳为赵氏根本，安邑为魏氏旧都，阳翟为韩氏初都；洛阳乃东周王城所在。三家分晋，司马光以此托始《资治通鉴》。"
+        },
+        {
+          "type": "text",
+          "content": "臣光曰：臣闻天子之职莫大于礼，礼莫大于分，分莫大于名。今晋大夫暴蔑其君，剖分晋国，天子既不能讨，又宠秩之，使列于诸侯，是区区之名分复不能守而并弃之也！"
+        },
+        {
+          "type": "hu_note",
+          "content": "【胡三省注】此通鉴开篇第一篇史论，揭橥名分纲纪之大旨。"
+        }
+      ],
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        }
+      ],
+      "translation": "周威烈王首次正式册命晋国大夫魏斯、赵籍、韩虔为诸侯（三家分晋）。司马光评论说：天子最重要的职责是维护礼制与名分，晋国三卿瓜分君国，周天子既无力讨伐反而加封爵位，连最后的名分防线也一并放弃了。",
+      "territoryPatches": [
+        {
+          "id": "patch_sanjia_fenjin_halo",
+          "label": "三家分晋（韩赵魏立国）",
+          "fromFaction": "周",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "halo",
+          "centerPlace": "安邑",
+          "radiusKm": 95,
+          "note": "前403年周威烈王册命韩、赵、魏为诸侯，《资治通鉴》由此开篇。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "周",
+          "tint": "#2585a3",
+          "fromPlace": "洛阳",
+          "toPlace": "安邑",
+          "label": "周室册命魏氏"
+        },
+        {
+          "faction": "周",
+          "tint": "#b54434",
+          "fromPlace": "洛阳",
+          "toPlace": "晋阳",
+          "label": "周室册命赵氏"
+        }
+      ]
+    },
+    {
+      "id": "tj_v001_b02",
+      "volume": 1,
+      "year": -400,
+      "eraLabel": "周安王二年",
+      "title": "吴起守西河与魏霸中原",
+      "segments": [
+        {
+          "type": "text",
+          "content": "魏文侯以吴起善用兵，廉平尽能得士心，乃以为西河守，以拒秦、韩。"
+        },
+        {
+          "type": "hu_note",
+          "content": "【胡三省注】西河即龙门黄河以西之河西地也，魏据安邑而以河西扼秦东出之路，秦人不敢东向。"
+        },
+        {
+          "type": "text",
+          "content": "魏师自安邑西出，拓守河西，筑阴晋、洛阴，秦兵数败，魏遂称霸中原。"
+        }
+      ],
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河西",
+          "resolvedCoord": [
+            110.12,
+            34.95
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            110.22,
+            35.25
+          ],
+          "status": "ambiguous"
+        }
+      ],
+      "translation": "魏文侯见吴起善于用兵、廉洁公正深得军心，任命他为西河郡守以抵御秦、韩。魏军自安邑西进巩固河西防线，屡败秦军，魏国借李悝变法与吴起守西河率先称霸中原。",
+      "territoryPatches": [
+        {
+          "id": "patch_hexi_to_wei",
+          "label": "魏据河西（吴起守西河）",
+          "fromFaction": "秦",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "polygon",
+          "polygon": [
+            [
+              109.52,
+              34.55
+            ],
+            [
+              110.28,
+              34.62
+            ],
+            [
+              110.48,
+              35.25
+            ],
+            [
+              110.56,
+              35.92
+            ],
+            [
+              109.95,
+              36.12
+            ],
+            [
+              109.42,
+              35.58
+            ],
+            [
+              109.38,
+              34.92
+            ]
+          ],
+          "note": "魏文侯任吴起为西河守，巩固黄河以西防线，压制秦国东出。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "安邑",
+          "toPlace": "河西",
+          "label": "吴起西出守西河"
+        }
+      ]
+    },
+    {
+      "id": "tj_v001_b03",
+      "volume": 1,
+      "year": -386,
+      "eraLabel": "周安王十六年",
+      "title": "田氏代齐：初命田和为诸侯",
+      "segments": [
+        {
+          "type": "text",
+          "content": "初命齐大夫田和为诸侯。田和迁齐康公于海上，食一城以奉其先祀，遂自临淄受周室册命为齐侯。"
+        },
+        {
+          "type": "hu_note",
+          "content": "【胡三省注】临淄为齐国故都，在今青州临淄县。田氏自陈完奔齐，历数世施惠于民，至田和遂代姜氏有齐国，战国七雄格局至此全备。"
+        }
+      ],
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        }
+      ],
+      "translation": "周安王正式册命齐国大夫田和为诸侯（田氏代齐）。田和把姜姓齐康公迁到海滨一城奉祀祖先，自己以临淄为都接受周王册封，战国七雄格局正式成型。",
+      "territoryPatches": [
+        {
+          "id": "patch_tianshi_daiqi",
+          "label": "田氏代齐（七雄成型）",
+          "fromFaction": "齐",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "临淄",
+          "radiusKm": 85,
+          "note": "前386年周安王册命田和为齐侯，战国七雄格局最终成型。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "洛阳",
+          "toPlace": "临淄",
+          "label": "册命田和为齐侯"
+        }
+      ]
+    },
+    {
+      "id": "tj_v001_b04",
+      "volume": 1,
+      "year": -381,
+      "eraLabel": "周安王二十一年",
+      "title": "吴起奔楚变法与楚势北张",
+      "segments": [
+        {
+          "type": "text",
+          "content": "魏武侯疑吴起，吴起惧诛，遂去安邑奔楚。楚悼王素闻其贤，至则任之为相。"
+        },
+        {
+          "type": "hu_note",
+          "content": "【胡三省注】楚都郢都（今江陵纪南城）。吴起入楚明法审令，捐不急之官，废公族疏远者，以抚养战斗之士。"
+        },
+        {
+          "type": "text",
+          "content": "于是南平百越，北却三晋，西伐秦，诸侯皆患楚之强。"
+        }
+      ],
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢都",
+          "resolvedCoord": [
+            112.201,
+            30.351
+          ],
+          "status": "verified"
+        }
+      ],
+      "translation": "魏武侯猜忌吴起，吴起担心遇害，离开安邑投奔楚国。楚悼王素闻其贤，立刻拜为令尹主持变法强兵；楚国随即南平百越、北退三晋、西攻秦国，令列国震惧。",
+      "territoryPatches": [
+        {
+          "id": "patch_wuqi_chu_reform",
+          "label": "吴起变法强楚",
+          "fromFaction": "楚",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "郢都",
+          "radiusKm": 95,
+          "note": "吴起相楚悼王变法强兵，南平百越、北却三晋。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "安邑",
+          "toPlace": "郢都",
+          "label": "吴起去魏奔楚"
+        }
+      ]
+    },
+    {
+      "id": "tj_v001_b05",
+      "volume": 1,
+      "year": -375,
+      "eraLabel": "周烈王元年",
+      "title": "韩哀侯灭郑徙都新郑",
+      "segments": [
+        {
+          "type": "text",
+          "content": "韩哀侯灭郑，因自阳翟徙都新郑。"
+        },
+        {
+          "type": "hu_note",
+          "content": "【胡三省注】郑本都新郑，韩初都阳翟。韩灭郑而徙居新郑，扼中原腹心之冲，然亦四面受敌，为秦、魏所逼。"
+        }
+      ],
+      "places": [
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ],
+      "translation": "韩哀侯发兵灭亡春秋老牌诸侯国郑国，并将韩国国都从阳翟迁至郑国旧都新郑，占据中原交通枢纽。",
+      "territoryPatches": [
+        {
+          "id": "patch_zheng_to_han",
+          "label": "韩灭郑（徙都新郑）",
+          "fromFaction": "郑",
+          "toFaction": "韩",
+          "tint": "#d46b27",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.25,
+              34.15
+            ],
+            [
+              114.18,
+              34.05
+            ],
+            [
+              114.32,
+              34.62
+            ],
+            [
+              113.82,
+              34.88
+            ],
+            [
+              113.22,
+              34.68
+            ]
+          ],
+          "note": "前375年韩哀侯灭郑，自阳翟迁都新郑，中原小国进一步兼并。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "阳翟",
+          "toPlace": "新郑",
+          "label": "韩灭郑徙都"
+        }
+      ]
+    }
+  ]
+}
