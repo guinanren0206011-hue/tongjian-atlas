@@ -628,6 +628,8 @@
       '  font-weight: 600;',
       '  font-family: inherit;',
       '  cursor: pointer;',
+      '  white-space: nowrap;',
+      '  flex-shrink: 0;',
       '  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;',
       '  position: relative;',
       '  top: 1px;',
@@ -638,6 +640,33 @@
       '  color: #2b2622;',
       '  border-color: rgba(94, 79, 59, 0.22);',
       '  box-shadow: 0 -2px 6px rgba(43, 38, 34, 0.04);',
+      '}',
+      '.tj-mode-tab-group {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 4px;',
+      '  border: 1px solid transparent;',
+      '  border-bottom: none;',
+      '  border-radius: 7px 7px 0 0;',
+      '  padding: 0 4px 0 0;',
+      '  background: transparent;',
+      '  position: relative;',
+      '  top: 1px;',
+      '  flex-shrink: 0;',
+      '  transition: background 140ms ease, border-color 140ms ease;',
+      '}',
+      '.tj-mode-tab-group:hover { background: rgba(255, 252, 245, 0.55); }',
+      '.tj-mode-tab-group.is-active {',
+      '  background: #f8f3e8;',
+      '  border-color: rgba(94, 79, 59, 0.24);',
+      '  box-shadow: 0 -2px 6px rgba(43, 38, 34, 0.05);',
+      '}',
+      '.tj-mode-tab-group .tj-mode-tab {',
+      '  border: none;',
+      '  background: transparent;',
+      '  box-shadow: none;',
+      '  top: 0;',
+      '  padding: 6px 6px 7px 11px;',
       '}',
       '.tj-tab-swatch {',
       '  width: 8px;',
@@ -650,16 +679,27 @@
       '  display: inline-flex;',
       '  align-items: center;',
       '  justify-content: center;',
-      '  width: 16px;',
-      '  height: 16px;',
-      '  margin-left: 2px;',
+      '  width: 20px;',
+      '  height: 20px;',
+      '  margin: 0 2px 1px 0;',
+      '  padding: 0;',
+      '  border: 1px solid rgba(181, 69, 47, 0.42);',
       '  border-radius: 50%;',
-      '  font-size: 13px;',
+      '  background: rgba(181, 69, 47, 0.12);',
+      '  font-size: 14px;',
+      '  font-weight: 700;',
       '  line-height: 1;',
-      '  color: #7c7267;',
-      '  transition: background 120ms ease, color 120ms ease;',
+      '  color: #a8321c;',
+      '  cursor: pointer;',
+      '  flex-shrink: 0;',
+      '  transition: background 120ms ease, color 120ms ease, border-color 120ms ease, transform 120ms ease;',
       '}',
-      '.tj-tab-close:hover { background: rgba(181, 69, 47, 0.15); color: #b5452f; }',
+      '.tj-tab-close:hover {',
+      '  background: #b5452f;',
+      '  border-color: #b5452f;',
+      '  color: #fffaf2;',
+      '  transform: scale(1.06);',
+      '}',
       '.tj-mode-hint {',
       '  margin-left: auto;',
       '  font-size: 11px;',
@@ -1048,8 +1088,17 @@
   }
 
   function syncModeTabsUi() {
-    const { panel, tabReader, tabFaction, tabFactionLabel, tabFactionSwatch, tabFactionClose, modeHint, view } =
-      state.els;
+    const {
+      panel,
+      tabReader,
+      tabFactionGroup,
+      tabFaction,
+      tabFactionLabel,
+      tabFactionSwatch,
+      tabFactionClose,
+      modeHint,
+      view,
+    } = state.els;
     if (!panel) return;
     const isFaction = state.viewMode === 'faction';
     panel.classList.toggle('tj-faction-mode', isFaction);
@@ -1059,18 +1108,21 @@
       tabReader.classList.toggle('is-active', !isFaction);
       tabReader.setAttribute('aria-selected', String(!isFaction));
     }
+    if (tabFactionGroup) {
+      tabFactionGroup.classList.toggle('is-active', isFaction);
+    }
     if (tabFaction) {
       tabFaction.classList.toggle('is-active', isFaction);
       tabFaction.setAttribute('aria-selected', String(isFaction));
     }
     if (state.activeRecord) {
-      if (tabFactionLabel) tabFactionLabel.textContent = `${state.activeRecord.displayTitle} · 势力详情`;
+      if (tabFactionLabel) tabFactionLabel.textContent = `${state.activeRecord.displayTitle}详情`;
       if (tabFactionSwatch) {
         tabFactionSwatch.style.setProperty('--tj-tab-tint', state.activeRecord.tint || '#b5452f');
         tabFactionSwatch.style.display = 'inline-block';
       }
       if (tabFactionClose) tabFactionClose.style.display = isFaction ? 'inline-flex' : 'none';
-      if (modeHint) modeHint.textContent = isFaction ? '关闭页签恢复原阅读位置' : '点地图色块可切势力';
+      if (modeHint) modeHint.textContent = isFaction ? '点 × 或「返回正文」恢复阅读位置' : '点地图色块可切势力';
     } else {
       if (tabFactionLabel) tabFactionLabel.textContent = '势力详情';
       if (tabFactionSwatch) tabFactionSwatch.style.display = 'none';
@@ -1122,6 +1174,9 @@
       if (state.els.view) {
         state.els.view.setAttribute('data-saved-scroll', String(state.savedReaderScrollTop));
       }
+      if (state.els.panel) {
+        state.els.panel.setAttribute('data-saved-scroll', String(state.savedReaderScrollTop));
+      }
     }
 
     state.viewMode = nextMode;
@@ -1133,16 +1188,17 @@
       if (options.restoreScroll !== false && readerScroll) {
         const targetScroll = state.savedReaderScrollTop;
         readerScroll.scrollTop = targetScroll;
-        if (state.els.view) {
-          state.els.view.setAttribute('data-restored-scroll', String(readerScroll.scrollTop));
-        }
+        const syncRestoredAttr = () => {
+          const val = String(readerScroll.scrollTop);
+          if (state.els.view) state.els.view.setAttribute('data-restored-scroll', val);
+          if (state.els.panel) state.els.panel.setAttribute('data-restored-scroll', val);
+        };
+        syncRestoredAttr();
         if (typeof requestAnimationFrame === 'function') {
           requestAnimationFrame(() => {
             if (state.viewMode === 'reader') {
               readerScroll.scrollTop = targetScroll;
-              if (state.els.view) {
-                state.els.view.setAttribute('data-restored-scroll', String(readerScroll.scrollTop));
-              }
+              syncRestoredAttr();
             }
           });
         }
@@ -1598,11 +1654,13 @@
     modeTabs.setAttribute('aria-label', '伴读与势力百科视图切换');
     modeTabs.innerHTML = [
       '<button id="tj-tab-reader" class="tj-mode-tab is-active" type="button" role="tab" aria-selected="true">正文伴读</button>',
-      '<button id="tj-tab-faction" class="tj-mode-tab" type="button" role="tab" aria-selected="false">',
-      '  <span id="tj-tab-faction-swatch" class="tj-tab-swatch" style="display:none"></span>',
-      '  <span id="tj-tab-faction-label">势力详情</span>',
-      '  <span id="tj-tab-faction-close" class="tj-tab-close" role="button" tabindex="-1" title="关闭势力详情并返回原阅读位置" aria-label="关闭势力详情" style="display:none">×</span>',
-      '</button>',
+      '<div id="tj-tab-faction-group" class="tj-mode-tab-group">',
+      '  <button id="tj-tab-faction" class="tj-mode-tab" type="button" role="tab" aria-selected="false">',
+      '    <span id="tj-tab-faction-swatch" class="tj-tab-swatch" style="display:none"></span>',
+      '    <span id="tj-tab-faction-label">势力详情</span>',
+      '  </button>',
+      '  <button id="tj-tab-faction-close" class="tj-tab-close" type="button" title="关闭势力详情并返回原阅读位置" aria-label="关闭势力详情" style="display:none">×</button>',
+      '</div>',
       '<span id="tj-mode-hint" class="tj-mode-hint">点击地图政权色块查看本末与世系</span>',
     ].join('\n');
 
@@ -1652,6 +1710,7 @@
       panel,
       modeTabs,
       tabReader: modeTabs.querySelector('#tj-tab-reader'),
+      tabFactionGroup: modeTabs.querySelector('#tj-tab-faction-group'),
       tabFaction: modeTabs.querySelector('#tj-tab-faction'),
       tabFactionSwatch: modeTabs.querySelector('#tj-tab-faction-swatch'),
       tabFactionLabel: modeTabs.querySelector('#tj-tab-faction-label'),
