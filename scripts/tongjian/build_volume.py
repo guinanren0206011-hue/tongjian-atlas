@@ -85,12 +85,16 @@ class OpenCCConverter:
                 s_chars = m_s.group(1)
                 t_chars = m_t.group(1)
                 for tc, sc in zip(t_chars, s_chars):
+                    if "\u4e00" <= tc <= "\u9fff" and "\u3400" <= sc <= "\u4dbf":
+                        continue
                     mapping.setdefault(tc, sc)
 
             m_et = re.search(r'const EXTRA_T\s*=\s*"([^"]+)"', src)
             m_es = re.search(r'const EXTRA_S\s*=\s*"([^"]+)"', src)
             if m_et and m_es:
                 for tc, sc in zip(m_et.group(1), m_es.group(1)):
+                    if "\u4e00" <= tc <= "\u9fff" and "\u3400" <= sc <= "\u4dbf":
+                        continue
                     mapping[tc] = sc
 
             m_p = re.search(r"const PHRASES_T2S\s*=\s*(\{[^}]+\})", src)
@@ -689,6 +693,20 @@ class OpenCCConverter:
             "齡": "龄",
             "龍": "龙",
             "龜": "龟",
+            "卽": "即",
+            "旣": "既",
+            "鄕": "乡",
+            "幷": "并",
+            "眞": "真",
+            "啓": "启",
+            "緜": "绵",
+            "鬬": "斗",
+            "隄": "堤",
+            "嚮": "向",
+            "竈": "灶",
+            "羣": "群",
+            "衞": "卫",
+            "敍": "叙",
         }
         for tc, sc in extra_classical.items():
             mapping.setdefault(tc, sc)
@@ -728,16 +746,45 @@ _HU_CLASS_TOKENS = {
     "zh-note",
 }
 _SKIP_TAGS = {"script", "style", "noscript"}
-_SKIP_CLASSES = {"mw-editsection", "reference", "noprint", "navbox", "ws-noexport"}
+_SKIP_IDS = {"headercontainer", "toc", "plainsister", "catlinks", "mw-navigation"}
+_SKIP_CLASSES = {
+    "mw-editsection",
+    "reference",
+    "noprint",
+    "navbox",
+    "ws-noexport",
+    "ws-header",
+    "ws-footer",
+    "licensecontainer",
+    "licensebanner",
+    "licensetpl",
+    "toc",
+    "sisitem",
+    "plainlinks",
+    "mw-empty-elt",
+}
+_HIDDEN_STYLE_RE = re.compile(
+    r"(?:font-size\s*:\s*0(?:px|em|rem|%|pt)?|color\s*:\s*transparent|display\s*:\s*none)(?:\s*;|\s*$)",
+    re.IGNORECASE,
+)
 _BLOCK_TAGS = {"p", "div", "li", "blockquote", "dd", "dt"}
 _HEADING_TAGS = {"h1", "h2", "h3", "h4"}
 _TAG_RESIDUAL_RE = re.compile(r"<[^>]+>")
 _WS_COLLAPSE_RE = re.compile(r"[ \t\r\f\v]+")
+_ZHANG_COLLATION_RE = re.compile(r"【章[：:︰][^】]*】")
+_BOILERPLATE_MARKERS = (
+    "公有领域",
+    "姊妹计划",
+    "奉敕编辑",
+    "返回顶部",
+    "Public domain",
+)
 
 
 def _clean_segment_text(raw: str) -> str:
     txt = html_lib.unescape(raw)
     txt = txt.replace("\u200b", "").replace("\ufeff", "").replace("\xa0", " ")
+    txt = txt.replace("\ufe30", "：").replace("\u2027", "·")
     txt = _TAG_RESIDUAL_RE.sub("", txt)
     txt = _WS_COLLAPSE_RE.sub(" ", txt)
     txt = re.sub(r"\n+", "", txt)
@@ -766,12 +813,18 @@ def _is_hu_note_tag(tag: str, attrs_dict: Dict[str, str]) -> bool:
 def _is_skip_tag(tag: str, attrs_dict: Dict[str, str]) -> bool:
     if tag in _SKIP_TAGS:
         return True
+    elem_id = attrs_dict.get("id", "").strip().lower()
+    if elem_id in _SKIP_IDS:
+        return True
     cls_str = attrs_dict.get("class", "")
     if cls_str:
         tokens = set(cls_str.lower().split())
         if tokens & _SKIP_CLASSES:
             return True
-    if tag == "sup" and ("reference" in cls_str.lower() or attrs_dict.get("id", "").startswith("cite_ref")):
+    style = attrs_dict.get("style", "")
+    if style and _HIDDEN_STYLE_RE.search(style):
+        return True
+    if tag == "sup" and ("reference" in cls_str.lower() or elem_id.startswith("cite_ref")):
         return True
     return False
 
@@ -916,54 +969,338 @@ def parse_wikisource_html(
     for para in raw_paragraphs:
         segs: List[Dict[str, str]] = []
         for s in para["segments"]:
-            cleaned = conv(s["content"])
+            cleaned = conv(s["content"]).replace("〈", "").replace("〉", "").strip()
             # Strip enclosing Wikisource note brackets like 〔...〕 or 【...】 consistently if note
             if s["type"] == "hu_note":
                 if (cleaned.startswith("〔") and cleaned.endswith("〕")) or (
                     cleaned.startswith("[") and cleaned.endswith("]")
                 ):
                     cleaned = cleaned[1:-1].strip()
+                # Strip Qing-era Zhang Yu collation remarks 【章：…】 cleanly
+                cleaned = _ZHANG_COLLATION_RE.sub("", cleaned).strip()
                 cleaned = re.sub(r"^(?:【|\[|〔)?胡三省注(?:】|\]|〕)?[:：]?\s*", "", cleaned).strip()
                 if cleaned:
                     cleaned = f"【胡三省注】{cleaned}"
             if cleaned:
-                segs.append({"type": s["type"], "content": cleaned})
-        if any(s["type"] == "text" for s in segs):
-            out.append(
-                {
-                    "heading": conv(para.get("heading", "")),
-                    "segments": segs,
-                }
-            )
+                # Coalesce adjacent text segments (e.g. after dropping a pure 【章：…】 collation tag)
+                if segs and segs[-1]["type"] == "text" and s["type"] == "text":
+                    segs[-1]["content"] += cleaned
+                else:
+                    segs.append({"type": s["type"], "content": cleaned})
+        if not any(s["type"] == "text" for s in segs):
+            continue
+        plain_body = "".join(s["content"] for s in segs if s["type"] == "text")
+        if any(marker in plain_body for marker in _BOILERPLATE_MARKERS):
+            continue
+        out.append(
+            {
+                "heading": conv(para.get("heading", "")),
+                "segments": segs,
+            }
+        )
     return out
+
+
+# ---------------------------------------------------------------------------
+# 2b. Annalistic Reign & Year Grouper (Shape A: 1 Beat = 1 Recorded Year)
+# ---------------------------------------------------------------------------
+
+_ZH_DIGIT_MAP = {
+    "〇": "0",
+    "○": "0",
+    "零": "0",
+    "一": "1",
+    "二": "2",
+    "三": "3",
+    "四": "4",
+    "五": "5",
+    "六": "6",
+    "七": "7",
+    "八": "8",
+    "九": "9",
+}
+_YEAR_HINT_RE = re.compile(r"(?:公元)?(前)?\s*(\d{1,4})\s*年?")
+_ZH_YEAR_BCE_RE = re.compile(r"(?:公元)?前\s*([〇○零一二三四五六七八九]{1,4})\s*年?")
+_ZH_YEAR_CE_RE = re.compile(
+    r"(?:公元|[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][、，,\s]+)([〇○零一二三四五六七八九]{1,4})\s*年?"
+)
+_KING_HEADER_RE = re.compile(
+    r"^(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主)$"
+)
+_YEAR_HEADER_TEXT_RE = re.compile(
+    r"^(?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,6})?([元一二三四五六七八九十廿卅]+年)$"
+)
+_LEADING_GANZHI_PAREN_RE = re.compile(r"^[（(][^）)]*[）)]\s*")
+_DYNASTY_FROM_TITLE_RE = re.compile(r"^(后梁|后唐|后晋|后汉|后周|周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)纪")
+
+
+def _parse_zh_positional_digits(raw: str) -> Optional[int]:
+    digits = "".join(_ZH_DIGIT_MAP.get(ch, "") for ch in raw)
+    if not digits or len(digits) != len(raw):
+        return None
+    return int(digits)
+
+
+def extract_year_from_text(text: str) -> Optional[int]:
+    """Extract signed historical year (-403..2026, non-zero) from Arabic or Chinese numerals."""
+    src = text or ""
+    m = _YEAR_HINT_RE.search(src)
+    if m:
+        val = int(m.group(2))
+        if val != 0:
+            year = -val if m.group(1) else val
+            if -403 <= year <= 2026:
+                return year
+
+    m_bce = _ZH_YEAR_BCE_RE.search(src)
+    if m_bce:
+        val = _parse_zh_positional_digits(m_bce.group(1))
+        if val is not None and val != 0:
+            year = -val
+            if -403 <= year <= 2026:
+                return year
+
+    m_ce = _ZH_YEAR_CE_RE.search(src)
+    if m_ce:
+        val = _parse_zh_positional_digits(m_ce.group(1))
+        if val is not None and 1 <= val <= 2026:
+            return val
+
+    return None
+
+
+def _extract_dynasty_prefix(volume_title: str) -> str:
+    m = _DYNASTY_FROM_TITLE_RE.search(volume_title or "")
+    return m.group(1) if m else ""
+
+
+def _build_era_label(dynasty_prefix: str, king_name: str, year_text: str) -> str:
+    base = year_text.strip()
+    if re.fullmatch(r"[元一二三四五六七八九十廿卅]+年", base):
+        if king_name:
+            base = f"{king_name}{base}"
+    if dynasty_prefix and not base.startswith(dynasty_prefix):
+        base = f"{dynasty_prefix}{base}"
+    return base
+
+
+def _is_annalistic_year_para(para: Dict[str, Any]) -> Tuple[bool, Optional[int], str, Optional[str]]:
+    """Detect Wikisource annalistic year header paragraph like `二十三年（戊寅、前四○三）...`."""
+    text_parts = [s["content"] for s in para["segments"] if s["type"] == "text"]
+    body = "".join(text_parts).strip()
+    if not body or len(body) > 16 or any(p in body for p in "。，；：？！「」『』①②③④⑤⑥⑦⑧⑨⑩"):
+        return False, None, "", None
+    if not _YEAR_HEADER_TEXT_RE.match(body):
+        return False, None, "", None
+
+    note_parts = [s["content"] for s in para["segments"] if s["type"] == "hu_note"]
+    combined = body + " " + " ".join(note_parts)
+    yr = extract_year_from_text(combined)
+    if yr is None:
+        return False, None, "", None
+
+    # Preserve substantive year-header Hu commentary (skip pure date-only parentheticals)
+    substantive_notes: List[str] = []
+    for note in note_parts:
+        inner = re.sub(r"^【胡三省注】", "", note).strip()
+        inner = _LEADING_GANZHI_PAREN_RE.sub("", inner).strip()
+        if inner:
+            substantive_notes.append(inner)
+    year_note = f"【胡三省注】{''.join(substantive_notes)}" if substantive_notes else None
+    return True, yr, body, year_note
+
+
+def _is_king_reign_para(para: Dict[str, Any]) -> Tuple[bool, str]:
+    """Detect Wikisource king/emperor reign header paragraph like `<p><b>威烈王</b><small>...</small></p>`."""
+    text_parts = [s["content"] for s in para["segments"] if s["type"] == "text"]
+    body = "".join(text_parts).strip()
+    if not body or len(body) > 8 or any(p in body for p in "。，；：？！「」『』①②③④⑤⑥⑦⑧⑨⑩年"):
+        return False, ""
+    if _KING_HEADER_RE.match(body):
+        return True, body
+    return False, ""
+
+
+def _append_paragraph_segments(target: List[Dict[str, str]], incoming: List[Dict[str, str]]) -> None:
+    """Append a classical paragraph's segments into an annual bucket with `\\n\\n` separation."""
+    if not incoming:
+        return
+    if not target:
+        for seg in incoming:
+            target.append({"type": seg["type"], "content": seg["content"]})
+        return
+
+    # Only add paragraph break if target already contains body text (not just a leading year note)
+    has_prior_text = any(s["type"] == "text" for s in target)
+    for idx, seg in enumerate(incoming):
+        seg_type = seg["type"]
+        content = seg["content"]
+        if idx == 0 and has_prior_text:
+            if seg_type == "text":
+                if target[-1]["type"] == "text":
+                    target[-1]["content"] += "\n\n" + content
+                    continue
+                content = "\n\n" + content
+        if target and target[-1]["type"] == "text" and seg_type == "text":
+            target[-1]["content"] += content
+        else:
+            target.append({"type": seg_type, "content": content})
+
+
+def group_passages_by_year(
+    ws_paragraphs: List[Dict[str, Any]], volume_title: str = ""
+) -> List[Dict[str, Any]]:
+    """Group Wikisource annalistic paragraphs into 1 passage per recorded year (Shape A).
+
+    Preserves `<h3>`-style curated inputs unchanged when no annalistic `<p>` year headers exist.
+    """
+    has_annal_headers = any(_is_annalistic_year_para(p)[0] for p in ws_paragraphs)
+    if not has_annal_headers:
+        return ws_paragraphs
+
+    dynasty_prefix = _extract_dynasty_prefix(volume_title)
+    current_king = ""
+    grouped: List[Dict[str, Any]] = []
+    cur_bucket: Optional[Dict[str, Any]] = None
+
+    for para in ws_paragraphs:
+        is_king, king_name = _is_king_reign_para(para)
+        if is_king:
+            current_king = king_name
+            continue
+
+        is_yr, yr, yr_text, yr_note = _is_annalistic_year_para(para)
+        if is_yr and yr is not None:
+            era_label = _build_era_label(dynasty_prefix, current_king, yr_text)
+            yr_disp = f"前{-yr}年" if yr < 0 else f"公元{yr}年"
+            cur_bucket = {
+                "heading": f"{era_label}（{yr_disp}）",
+                "eraLabel": era_label,
+                "year": yr,
+                "segments": [],
+            }
+            if yr_note:
+                cur_bucket["segments"].append({"type": "hu_note", "content": yr_note})
+            grouped.append(cur_bucket)
+            continue
+
+        if cur_bucket is not None:
+            _append_paragraph_segments(cur_bucket["segments"], para["segments"])
+
+    return [b for b in grouped if any(s["type"] == "text" for s in b["segments"])]
 
 
 # ---------------------------------------------------------------------------
 # 3. JY0284/zizhitongjian Markdown Parser & Paragraph Aligner
 # ---------------------------------------------------------------------------
 
-_YEAR_HINT_RE = re.compile(r"(?:公元)?(前)?\s*(\d{1,4})\s*年?")
+_JY_EXPLICIT_MARKER_RE = re.compile(
+    r"^(?:#{1,6}\s+|(?:\*\*|【)?(?:原文|古文|白话|译文|今译)(?:\*\*|】)?[:：]|>)",
+    re.MULTILINE,
+)
+_JY_HEADER_PAREN_YEAR_RE = re.compile(r"[（(][^）)]*(?:前\s*\d+|公元\s*\d+)[^）)]*[）)]\s*$")
+_JY_ERA_IN_HEADER_RE = re.compile(
+    r"(?:周纪[一二三四五六七八九十]+\s+)?((?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,6})?[元一二三四五六七八九十廿卅]+年)"
+)
+_JY_KING_PREFIX_RE = re.compile(
+    r"^((?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主))[元一二三四五六七八九十廿卅]+年$"
+)
 
 
-def extract_year_from_text(text: str) -> Optional[int]:
-    m = _YEAR_HINT_RE.search(text or "")
-    if not m:
-        return None
-    val = int(m.group(2))
-    if val == 0:
-        return None
-    year = -val if m.group(1) else val
-    if -403 <= year <= 2026:
-        return year
-    return None
+def _clean_jy_line(raw_line: str) -> str:
+    return raw_line.replace("崐", "").strip().lstrip("\u3000").strip()
+
+
+def _parse_jy0284_alternating(text: str) -> List[Dict[str, Any]]:
+    """Parse real JY0284/zizhitongjian alternating classical+translation format."""
+    blocks: List[Dict[str, Any]] = []
+    current_heading = ""
+    current_era = ""
+    current_king = ""
+    current_year: Optional[int] = None
+    year_lines: List[str] = []
+
+    def flush_year() -> None:
+        nonlocal year_lines
+        if current_year is None or not year_lines:
+            year_lines = []
+            return
+        i = 0
+        n = len(year_lines)
+        while i < n:
+            c_text = year_lines[i]
+            t_text = year_lines[i + 1] if (i + 1) < n else ""
+            blocks.append(
+                {
+                    "heading": current_heading,
+                    "eraLabel": current_era,
+                    "year": current_year,
+                    "classical": c_text,
+                    "translation": t_text,
+                }
+            )
+            i += 2
+        year_lines = []
+
+    for raw_line in text.splitlines():
+        line = _clean_jy_line(raw_line)
+        if not line:
+            continue
+
+        # Detect JY0284 year header line (including single- or double-line headers and ASCII parens)
+        if (
+            len(line) < 48
+            and not line.startswith("[")
+            and not line.endswith(("。", "！", "？", "”"))
+            and _JY_HEADER_PAREN_YEAR_RE.search(line)
+        ):
+            y = extract_year_from_text(line)
+            if y is not None:
+                era_m = _JY_ERA_IN_HEADER_RE.search(line)
+                cand_era = era_m.group(1) if era_m else ""
+                if cand_era:
+                    km = _JY_KING_PREFIX_RE.match(cand_era)
+                    if km:
+                        k = km.group(1)
+                        if not current_king or len(k) >= len(current_king) or k != current_king:
+                            current_king = k
+                    elif current_king:
+                        cand_era = f"{current_king}{cand_era}"
+
+                if y == current_year and not year_lines:
+                    # Second verbose header line for the same year: upgrade heading/eraLabel if richer
+                    if len(line) >= len(current_heading):
+                        current_heading = line
+                    if len(cand_era) >= len(current_era):
+                        current_era = cand_era
+                    continue
+
+                flush_year()
+                current_year = y
+                current_heading = line
+                current_era = cand_era
+                continue
+
+        if current_year is None:
+            # Skip opening volume title banner (e.g. `资治通鉴第一卷(周纪)`)
+            continue
+        year_lines.append(line)
+
+    flush_year()
+    return blocks
 
 
 def parse_jy0284_markdown(
     md_text: str, converter: Optional[OpenCCConverter] = None
 ) -> List[Dict[str, Any]]:
-    """Parse JY0284/zizhitongjian style Markdown (classical + translation pairs)."""
+    """Parse JY0284/zizhitongjian Markdown (supports both explicit-marker & alternating formats)."""
     conv = converter.convert if converter is not None else (lambda s: s)
-    lines = conv(md_text).splitlines()
+    normalized = conv(md_text).replace("崐", "")
+
+    if not _JY_EXPLICIT_MARKER_RE.search(normalized):
+        return _parse_jy0284_alternating(normalized)
+
+    lines = normalized.splitlines()
     blocks: List[Dict[str, Any]] = []
 
     current_heading = ""
@@ -991,7 +1328,7 @@ def parse_jy0284_markdown(
         trans_lines = []
 
     for raw_line in lines:
-        line = raw_line.strip()
+        line = _clean_jy_line(raw_line)
         if not line:
             if classical_lines and trans_lines:
                 flush()
@@ -1050,11 +1387,53 @@ def _char_bigrams(text: str) -> set:
     return {clean[i : i + 2] for i in range(len(clean) - 1)}
 
 
+def _group_jy_by_year(jy_blocks: List[Dict[str, Any]]) -> Dict[int, Dict[str, Any]]:
+    grouped: Dict[int, Dict[str, Any]] = {}
+    for b in jy_blocks:
+        y = b.get("year")
+        if y is None:
+            continue
+        entry = grouped.get(y)
+        if entry is None:
+            grouped[y] = {
+                "heading": b.get("heading", ""),
+                "eraLabel": b.get("eraLabel", ""),
+                "year": y,
+                "classical_parts": [b["classical"]] if b.get("classical") else [],
+                "trans_parts": [b["translation"]] if b.get("translation") else [],
+            }
+        else:
+            if b.get("classical"):
+                entry["classical_parts"].append(b["classical"])
+            if b.get("translation"):
+                entry["trans_parts"].append(b["translation"])
+    for entry in grouped.values():
+        entry["classical"] = "\n\n".join(entry.pop("classical_parts"))
+        entry["translation"] = "\n\n".join(entry.pop("trans_parts"))
+    return grouped
+
+
 def align_passages(
     ws_paragraphs: List[Dict[str, Any]], jy_blocks: List[Dict[str, Any]]
 ) -> List[Dict[str, Any]]:
-    """Align Wikisource paragraphs (with Hu notes) with JY0284 vernacular translations."""
+    """Align Wikisource paragraphs (with Hu notes) with JY0284 vernacular translations.
+
+    Uses exact year alignment (aggregating all JY0284 translations per year) when Wikisource
+    passages have unique years; falls back to 1-to-1 bigram alignment otherwise.
+    """
     if not ws_paragraphs and jy_blocks:
+        by_year = _group_jy_by_year(jy_blocks)
+        if by_year:
+            return [
+                {
+                    "heading": item["heading"],
+                    "eraLabel": item["eraLabel"],
+                    "year": item["year"],
+                    "segments": [{"type": "text", "content": item["classical"]}],
+                    "translation": item["translation"],
+                }
+                for _, item in sorted(by_year.items(), key=lambda kv: kv[0])
+            ]
         return [
             {
                 "heading": b.get("heading", ""),
@@ -1065,6 +1444,35 @@ def align_passages(
             }
             for b in jy_blocks
         ]
+
+    # Exact-year fast path when every Wikisource passage maps to a distinct historical year
+    ws_years = [
+        p.get("year") if p.get("year") is not None else extract_year_from_text(p.get("heading", ""))
+        for p in ws_paragraphs
+    ]
+    jy_by_year = _group_jy_by_year(jy_blocks)
+    if (
+        ws_years
+        and all(y is not None for y in ws_years)
+        and len(set(ws_years)) == len(ws_years)
+        and jy_by_year
+        and any(y in jy_by_year for y in ws_years)
+    ):
+        aligned_by_year: List[Dict[str, Any]] = []
+        for para, yr in zip(ws_paragraphs, ws_years):
+            matched = jy_by_year.get(yr)  # type: ignore[arg-type]
+            heading = para.get("heading", "") or (matched.get("heading", "") if matched else "")
+            era_label = para.get("eraLabel", "") or (matched.get("eraLabel", "") if matched else "")
+            aligned_by_year.append(
+                {
+                    "heading": heading,
+                    "eraLabel": era_label,
+                    "year": yr,
+                    "segments": para["segments"],
+                    "translation": matched.get("translation", "") if matched else "",
+                }
+            )
+        return aligned_by_year
 
     jy_grams = [_char_bigrams(b["classical"]) for b in jy_blocks]
     used_jy = set()
@@ -1090,8 +1498,12 @@ def align_passages(
             used_jy.add(best_idx)
 
         heading = (matched.get("heading") if matched else "") or para.get("heading", "")
-        year = (matched.get("year") if matched else None) or extract_year_from_text(heading)
-        era_label = (matched.get("eraLabel") if matched else "") or ""
+        year = (
+            para.get("year")
+            or (matched.get("year") if matched else None)
+            or extract_year_from_text(heading)
+        )
+        era_label = para.get("eraLabel", "") or (matched.get("eraLabel") if matched else "")
 
         aligned.append(
             {
@@ -1129,6 +1541,12 @@ def load_atlas_gazetteer(map_data_path: Path = MAP_DATA_JS) -> Dict[str, List[Tu
     return gazetteer
 
 
+_FALSE_POSITIVE_PLACE_CONTEXTS: Dict[str, re.Pattern[str]] = {
+    # "南平百越" is verb phrase ("pacify in the south"), not Fujian Nanping
+    "南平": re.compile(r"南平[百东江淮蛮夷越楚吴蜀]"),
+}
+
+
 def extract_places_for_text(
     text: str, gazetteer: Dict[str, List[Tuple[float, float]]], max_places: int = 8
 ) -> List[Dict[str, Any]]:
@@ -1136,18 +1554,24 @@ def extract_places_for_text(
     found: List[Dict[str, Any]] = []
     candidates = sorted((n for n in gazetteer.keys() if len(n) >= 2), key=len, reverse=True)
     for name in candidates:
-        if name in text:
-            coords = gazetteer[name]
-            status = "ambiguous" if len(coords) > 1 else "auto"
-            found.append(
-                {
-                    "name": name,
-                    "resolvedCoord": [coords[0][0], coords[0][1]],
-                    "status": status,
-                }
-            )
-            if len(found) >= max_places:
-                break
+        if name not in text:
+            continue
+        fp_re = _FALSE_POSITIVE_PLACE_CONTEXTS.get(name)
+        if fp_re:
+            # Skip if every occurrence in text matches the non-place verb/phrase context
+            if not re.search(re.escape(name), fp_re.sub("", text)):
+                continue
+        coords = gazetteer[name]
+        status = "ambiguous" if len(coords) > 1 else "auto"
+        found.append(
+            {
+                "name": name,
+                "resolvedCoord": [coords[0][0], coords[0][1]],
+                "status": status,
+            }
+        )
+        if len(found) >= max_places:
+            break
     return found
 
 
@@ -1176,9 +1600,19 @@ def render_extraction_prompt(
     )
 
 
+def _safe_encode_url(url: str) -> str:
+    """Percent-encode non-ASCII URL path characters safely without double-encoding."""
+    parts = urllib.parse.urlsplit(url)
+    encoded_path = urllib.parse.quote(parts.path, safe="/%:@")
+    return urllib.parse.urlunsplit(
+        (parts.scheme, parts.netloc, encoded_path, parts.query, parts.fragment)
+    )
+
+
 def fetch_url_text(url: str, timeout: int = 20) -> str:
+    safe_url = _safe_encode_url(url)
     req = urllib.request.Request(
-        url,
+        safe_url,
         headers={
             "User-Agent": "TongjianAtlasBuilder/1.0 (https://github.com/DeanChensj/jiangshan-map)"
         },
@@ -1188,13 +1622,33 @@ def fetch_url_text(url: str, timeout: int = 20) -> str:
 
 
 def fetch_wikisource_volume_html(volume: int) -> str:
-    page_title = f"資治通鑑/卷{volume:03d}"
-    qs = urllib.parse.urlencode(
-        {"action": "parse", "page": page_title, "prop": "text", "format": "json"}
+    """Fetch Wikisource volume HTML, preferring Hu Sanxing commentary edition with redirects."""
+    candidate_titles = [
+        f"資治通鑒 (胡三省音注)/卷{volume:03d}",
+        f"資治通鑑/卷{volume:03d}",
+    ]
+    last_error = ""
+    for page_title in candidate_titles:
+        qs = urllib.parse.urlencode(
+            {
+                "action": "parse",
+                "page": page_title,
+                "prop": "text",
+                "redirects": "1",
+                "format": "json",
+            }
+        )
+        url = f"https://zh.wikisource.org/w/api.php?{qs}"
+        payload = json.loads(fetch_url_text(url))
+        if "error" in payload:
+            last_error = payload["error"].get("info", str(payload["error"]))
+            continue
+        html_text = payload.get("parse", {}).get("text", {}).get("*", "")
+        if html_text and html_text.strip():
+            return html_text
+    raise FileNotFoundError(
+        f"Wikisource volume {volume:03d} not found ({last_error or 'empty content'})"
     )
-    url = f"https://zh.wikisource.org/w/api.php?{qs}"
-    payload = json.loads(fetch_url_text(url))
-    return payload.get("parse", {}).get("text", {}).get("*", "")
 
 
 def fetch_jy0284_volume_md(volume: int) -> str:
@@ -1535,17 +1989,585 @@ VOL001_TACTICAL_ENRICHMENT: Dict[int, Dict[str, Any]] = {
 }
 
 
-def enrich_vol001_beats(volume_obj: Dict[str, Any]) -> Dict[str, Any]:
-    """Attach curated historical tactical patches, arrows, and ambiguous markers for Vol 1."""
-    for beat in volume_obj.get("beats", []):
+VOL001_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
+    -403: {
+        "title": "三家分晋：初命韩赵魏为诸侯",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "晋阳", "resolvedCoord": [112.551, 37.871], "status": "verified"},
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "平阳", "resolvedCoord": [111.521, 36.081], "status": "verified"},
+            {"name": "长子", "resolvedCoord": [112.881, 36.121], "status": "verified"},
+            {"name": "中山", "resolvedCoord": [114.38, 38.31], "status": "verified"},
+            {"name": "西河", "resolvedCoord": [110.22, 35.25], "status": "ambiguous"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_sanjia_fenjin_halo",
+                "label": "三家分晋（韩赵魏立国）",
+                "fromFaction": "周",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "halo",
+                "centerPlace": "安邑",
+                "radiusKm": 95,
+                "note": "前403年周威烈王册命韩、赵、魏为诸侯，《资治通鉴》由此开篇。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "周",
+                "tint": "#7a4988",
+                "fromPlace": "洛阳",
+                "toPlace": "安邑",
+                "label": "周室册命魏氏",
+            },
+            {
+                "faction": "周",
+                "tint": "#b54434",
+                "fromPlace": "洛阳",
+                "toPlace": "晋阳",
+                "label": "周室册命赵氏",
+            },
+            {
+                "faction": "周",
+                "tint": "#d46b27",
+                "fromPlace": "洛阳",
+                "toPlace": "阳翟",
+                "label": "周室册命韩氏",
+            },
+        ],
+    },
+    -402: {
+        "title": "周威烈王崩与盗杀楚声王",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "郢都", "resolvedCoord": [112.201, 30.351], "status": "verified"},
+        ],
+    },
+    -401: {
+        "title": "秦伐魏至阳孤",
+        "places": [
+            {"name": "雍城", "resolvedCoord": [107.381, 34.461], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "阳孤", "resolvedCoord": [111.67, 35.25], "status": "ambiguous"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "雍城",
+                "toPlace": "安邑",
+                "label": "秦伐魏至阳孤",
+            }
+        ],
+    },
+    -400: {
+        "title": "三晋伐楚、郑围阳翟与三君易位",
+        "places": [
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "桑丘", "resolvedCoord": [114.95, 32.78], "status": "ambiguous"},
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "桑丘",
+                "label": "三晋伐楚至桑丘",
+            },
+            {
+                "faction": "郑",
+                "tint": "#1c7eb2",
+                "fromPlace": "新郑",
+                "toPlace": "阳翟",
+                "label": "郑围韩阳翟",
+            },
+        ],
+    },
+    -399: {
+        "title": "王子定奔晋与虢山崩壅河",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "虢山", "resolvedCoord": [111.18, 34.78], "status": "verified"},
+        ],
+    },
+    -398: {
+        "title": "楚围郑与郑人杀相驷子阳",
+        "places": [
+            {"name": "郢都", "resolvedCoord": [112.201, 30.351], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "楚",
+                "tint": "#2d6b3f",
+                "fromPlace": "郢都",
+                "toPlace": "新郑",
+                "label": "楚师北上围郑",
+            }
+        ],
+    },
+    -397: {
+        "title": "聂政刺杀韩相侠累",
+        "places": [
+            {"name": "濮阳", "resolvedCoord": [115.03, 35.76], "status": "verified"},
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+            {"name": "轵", "resolvedCoord": [112.69, 35.07], "status": "verified"},
+        ],
+    },
+    -396: {
+        "title": "郑弑繻公与宋悼公薨",
+        "places": [
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "商丘", "resolvedCoord": [115.65, 34.42], "status": "verified"},
+        ],
+    },
+    -394: {
+        "title": "齐伐鲁取最与郑负黍归韩",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "曲阜", "resolvedCoord": [116.99, 35.6], "status": "verified"},
+            {"name": "负黍", "resolvedCoord": [113.03, 34.43], "status": "verified"},
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+        ],
+    },
+    -393: {
+        "title": "魏伐郑与晋烈公薨",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+    },
+    -391: {
+        "title": "秦取韩宜阳六邑与田和迁齐康公",
+        "places": [
+            {"name": "雍城", "resolvedCoord": [107.381, 34.461], "status": "verified"},
+            {"name": "宜阳", "resolvedCoord": [112.18, 34.52], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "雍城",
+                "toPlace": "宜阳",
+                "label": "秦伐韩宜阳取六邑",
+            }
+        ],
+    },
+    -390: {
+        "title": "秦晋武城之战与鲁败齐于平陆",
+        "places": [
+            {"name": "武城", "resolvedCoord": [109.9, 34.58], "status": "ambiguous"},
+            {"name": "襄阳", "resolvedCoord": [115.07, 34.43], "status": "ambiguous"},
+            {"name": "平陆", "resolvedCoord": [116.49, 35.72], "status": "verified"},
+        ],
+    },
+    -389: {
+        "title": "田和浊泽之会请为诸侯",
+        "places": [
+            {"name": "浊泽", "resolvedCoord": [113.85, 34.22], "status": "ambiguous"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+        ],
+    },
+    -387: {
+        "title": "秦取南郑、魏文侯薨与吴起奔楚",
+        "places": [
+            {"name": "雍城", "resolvedCoord": [107.381, 34.461], "status": "verified"},
+            {"name": "南郑", "resolvedCoord": [107.021, 33.071], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "西河", "resolvedCoord": [110.22, 35.25], "status": "ambiguous"},
+            {"name": "郢都", "resolvedCoord": [112.201, 30.351], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_nanzheng_to_qin",
+                "label": "秦伐蜀取南郑",
+                "fromFaction": "蜀",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "南郑",
+                "radiusKm": 65,
+                "note": "前387年秦伐蜀夺取汉中要地南郑。",
+            },
+            {
+                "id": "patch_wuqi_chu_reform",
+                "label": "吴起奔楚变法强楚",
+                "fromFaction": "楚",
+                "toFaction": "楚",
+                "tint": "#2d6b3f",
+                "mode": "halo",
+                "centerPlace": "郢都",
+                "radiusKm": 95,
+                "note": "魏武侯疑吴起，吴起奔楚相楚悼王变法强兵，南平百越、北却三晋、西伐秦。",
+            },
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "雍城",
+                "toPlace": "南郑",
+                "label": "秦伐蜀取南郑",
+            },
+            {
+                "faction": "楚",
+                "tint": "#2d6b3f",
+                "fromPlace": "安邑",
+                "toPlace": "郢都",
+                "label": "吴起去魏奔楚",
+            },
+        ],
+    },
+    -386: {
+        "title": "田氏代齐：初命田和为诸侯",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_tianshi_daiqi",
+                "label": "田氏代齐（七雄成型）",
+                "fromFaction": "齐",
+                "toFaction": "齐",
+                "tint": "#2b7270",
+                "mode": "halo",
+                "centerPlace": "临淄",
+                "radiusKm": 85,
+                "note": "前386年周安王册命田和为齐侯，战国七雄格局最终成型。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "洛阳",
+                "toPlace": "临淄",
+                "label": "册命田和为齐侯",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "邯郸",
+                "label": "赵朝合魏袭邯郸",
+            },
+        ],
+    },
+    -385: {
+        "title": "秦献公归立与韩取郑阳城",
+        "places": [
+            {"name": "河西", "resolvedCoord": [110.12, 34.95], "status": "ambiguous"},
+            {"name": "雍城", "resolvedCoord": [107.381, 34.461], "status": "verified"},
+            {"name": "阳城", "resolvedCoord": [113.14, 34.4], "status": "verified"},
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "阳翟",
+                "toPlace": "阳城",
+                "label": "韩伐郑取阳城",
+            }
+        ],
+    },
+    -383: {
+        "title": "魏败赵师于兔台",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "兔台", "resolvedCoord": [114.8, 36.15], "status": "ambiguous"},
+        ],
+    },
+    -382: {
+        "title": "日全食",
+        "places": [],
+    },
+    -381: {
+        "title": "楚悼王薨与吴起变法遇害",
+        "places": [
+            {"name": "郢都", "resolvedCoord": [112.201, 30.351], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_wuqi_death_chu",
+                "label": "吴起遇害与楚变法中止",
+                "fromFaction": "楚",
+                "toFaction": "楚",
+                "tint": "#2d6b3f",
+                "mode": "halo",
+                "centerPlace": "郢都",
+                "radiusKm": 80,
+                "note": "前381年楚悼王薨，贵戚大臣射杀吴起，肃王夷乱党七十余家，变法遂止。",
+            }
+        ],
+    },
+    -380: {
+        "title": "齐伐燕取桑丘与三晋伐齐",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "蓟城", "resolvedCoord": [116.321, 39.901], "status": "verified"},
+            {"name": "桑丘", "resolvedCoord": [115.65, 39.02], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "桑丘",
+                "label": "齐伐燕取桑丘",
+            }
+        ],
+    },
+    -379: {
+        "title": "姜齐绝祀、田氏尽并齐与齐威王立",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "濮阳", "resolvedCoord": [115.03, 35.76], "status": "verified"},
+        ],
+    },
+    -378: {
+        "title": "狄败魏于浍与三晋伐齐至灵丘",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "灵丘", "resolvedCoord": [116.24, 36.85], "status": "ambiguous"},
+        ],
+    },
+    -377: {
+        "title": "蜀取楚兹方与子思论卫政",
+        "places": [
+            {"name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified"},
+            {"name": "兹方", "resolvedCoord": [109.58, 31.02], "status": "ambiguous"},
+            {"name": "濮阳", "resolvedCoord": [115.03, 35.76], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "蜀",
+                "tint": "#8c6239",
+                "fromPlace": "成都",
+                "toPlace": "兹方",
+                "label": "蜀伐楚取兹方",
+            }
+        ],
+    },
+    -376: {
+        "title": "周安王崩与三晋废晋靖公分其地",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "晋阳", "resolvedCoord": [112.551, 37.871], "status": "verified"},
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_jin_extinction",
+                "label": "三晋废晋靖公尽分其地",
+                "fromFaction": "晋",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "halo",
+                "centerPlace": "安邑",
+                "radiusKm": 85,
+                "note": "前376年魏、韩、赵共废晋靖公为庶人，瓜分残余晋地，唐叔绝祀。",
+            }
+        ],
+    },
+    -375: {
+        "title": "韩哀侯灭郑徙都新郑",
+        "places": [
+            {"name": "阳翟", "resolvedCoord": [113.471, 34.211], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_zheng_to_han",
+                "label": "韩灭郑（徙都新郑）",
+                "fromFaction": "郑",
+                "toFaction": "韩",
+                "tint": "#d46b27",
+                "mode": "polygon",
+                "polygon": [
+                    [113.25, 34.15],
+                    [114.18, 34.05],
+                    [114.32, 34.62],
+                    [113.82, 34.88],
+                    [113.22, 34.68],
+                ],
+                "note": "前375年韩哀侯灭郑，自阳翟迁都新郑，中原小国进一步兼并。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "阳翟",
+                "toPlace": "新郑",
+                "label": "韩灭郑徙都",
+            }
+        ],
+    },
+    -373: {
+        "title": "燕鲁魏三路伐齐与三国君薨",
+        "places": [
+            {"name": "蓟城", "resolvedCoord": [116.321, 39.901], "status": "verified"},
+            {"name": "曲阜", "resolvedCoord": [116.99, 35.6], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "阳关", "resolvedCoord": [117.08, 35.98], "status": "verified"},
+            {"name": "博陵", "resolvedCoord": [116.15, 36.45], "status": "ambiguous"},
+        ],
+    },
+    -372: {
+        "title": "赵伐卫取都鄙七十三与魏败赵于北蔺",
+        "places": [
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "濮阳", "resolvedCoord": [115.03, 35.76], "status": "verified"},
+            {"name": "北蔺", "resolvedCoord": [111.14, 37.52], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_zhao_wei_dubi73",
+                "label": "赵伐卫取都鄙七十三",
+                "fromFaction": "卫",
+                "toFaction": "赵",
+                "tint": "#b54434",
+                "mode": "halo",
+                "centerPlace": "濮阳",
+                "radiusKm": 65,
+                "note": "前372年赵成侯伐卫，夺取都鄙七十三邑，卫国益弱。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "赵",
+                "tint": "#b54434",
+                "fromPlace": "邯郸",
+                "toPlace": "濮阳",
+                "label": "赵伐卫取都鄙七十三",
+            }
+        ],
+    },
+    -371: {
+        "title": "魏取楚鲁阳、严遂弑韩哀侯与魏国争立",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "鲁阳", "resolvedCoord": [112.9, 33.74], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_luyang_to_wei",
+                "label": "魏伐楚取鲁阳",
+                "fromFaction": "楚",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "halo",
+                "centerPlace": "鲁阳",
+                "radiusKm": 55,
+                "note": "前371年魏伐楚夺取南阳门户鲁阳。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "鲁阳",
+                "label": "魏伐楚取鲁阳",
+            }
+        ],
+    },
+    -370: {
+        "title": "齐威王来朝与烹阿封即墨",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "即墨", "resolvedCoord": [120.451, 36.391], "status": "verified"},
+            {"name": "东阿", "resolvedCoord": [116.25, 36.33], "status": "verified"},
+            {"name": "鄄", "resolvedCoord": [115.51, 35.56], "status": "verified"},
+            {"name": "怀", "resolvedCoord": [113.18, 35.06], "status": "verified"},
+        ],
+    },
+    -369: {
+        "title": "周烈王崩与韩赵伐魏浊泽之战",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "浊泽", "resolvedCoord": [110.85, 34.93], "status": "ambiguous"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "新郑",
+                "toPlace": "安邑",
+                "label": "韩师伐魏至浊泽",
+            },
+            {
+                "faction": "赵",
+                "tint": "#b54434",
+                "fromPlace": "邯郸",
+                "toPlace": "安邑",
+                "label": "赵师合韩伐魏",
+            },
+        ],
+    },
+}
+
+
+def _merge_places(
+    curated: List[Dict[str, Any]], auto_places: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    merged: List[Dict[str, Any]] = []
+    seen = set()
+    for p in curated:
+        name = p.get("name", "")
+        if name and name not in seen:
+            merged.append(dict(p))
+            seen.add(name)
+    for p in auto_places:
+        name = p.get("name", "")
+        if name and name not in seen:
+            merged.append(dict(p))
+            seen.add(name)
+    return merged
+
+
+def enrich_vol001_beats(volume_obj: Dict[str, Any], full_annals: Optional[bool] = None) -> Dict[str, Any]:
+    """Attach historically accurate titles, places, patches, and arrows for Vol 1."""
+    beats = volume_obj.get("beats", [])
+    use_annals = full_annals if full_annals is not None else (len(beats) > 5)
+    table = VOL001_ANNALS_ENRICHMENT if use_annals else VOL001_TACTICAL_ENRICHMENT
+
+    for beat in beats:
         yr = beat.get("year")
-        extra = VOL001_TACTICAL_ENRICHMENT.get(yr)
+        extra = table.get(yr)
         if not extra:
             continue
-        beat["title"] = extra["title"]
-        beat["places"] = extra["places"]
-        beat["territoryPatches"] = extra["territoryPatches"]
-        beat["arrows"] = extra["arrows"]
+        if extra.get("title"):
+            beat["title"] = extra["title"]
+        if "places" in extra:
+            if use_annals:
+                beat["places"] = _merge_places(extra["places"], beat.get("places", []))
+            else:
+                beat["places"] = extra["places"]
+        if extra.get("territoryPatches"):
+            beat["territoryPatches"] = extra["territoryPatches"]
+        if extra.get("arrows"):
+            beat["arrows"] = extra["arrows"]
     return volume_obj
 
 
@@ -1575,9 +2597,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--skip-validate", action="store_true", help="Skip automatic validate_volume.js check")
     args = parser.parse_args(argv)
 
-    t0 = time.perf_counter()
-    converter = OpenCCConverter()
-
     ws_html = ""
     jy_md = ""
 
@@ -1602,9 +2621,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         )
         return 1
 
+    t0 = time.perf_counter()
+    converter = OpenCCConverter()
     ws_paragraphs = parse_wikisource_html(ws_html, converter) if ws_html else []
+    ws_grouped = group_passages_by_year(ws_paragraphs, volume_title=args.title) if ws_paragraphs else []
     jy_blocks = parse_jy0284_markdown(jy_md, converter) if jy_md else []
-    aligned = align_passages(ws_paragraphs, jy_blocks)
+    aligned = align_passages(ws_grouped, jy_blocks)
     t_parse_ms = (time.perf_counter() - t0) * 1000.0
 
     prompt_text = render_extraction_prompt(args.volume, args.title, aligned)
@@ -1629,8 +2651,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         gazetteer = load_atlas_gazetteer()
         volume_obj = build_volume_from_passages(args.volume, args.title, aligned, gazetteer)
-        if args.volume == 1 and not args.wikisource_html and not args.jy_md and not args.fetch:
-            volume_obj = enrich_vol001_beats(volume_obj)
+        if args.volume == 1:
+            is_full_annals = bool(args.fetch or args.wikisource_html or args.jy_md)
+            volume_obj = enrich_vol001_beats(volume_obj, full_annals=is_full_annals)
 
     out_path = Path(args.out) if args.out else (REPO_ROOT / "data" / "tongjian" / f"vol_{args.volume:03d}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
