@@ -560,6 +560,33 @@
     return [];
   }
 
+  /**
+   * Push an Obsidian-style backlink jump origin onto the navigation stack (bounded to maxDepth).
+   * Ignores invalid entries or self-jumps (origin.beatId === origin.targetBeatId).
+   */
+  function pushJumpHistory(stack, entry, maxDepth = 20) {
+    if (!Array.isArray(stack) || !entry || !entry.beatId) return stack;
+    if (entry.targetBeatId && entry.targetBeatId === entry.beatId) return stack;
+    const top = stack.length ? stack[stack.length - 1] : null;
+    if (top && top.beatId === entry.beatId && top.volumeNumber === entry.volumeNumber) {
+      stack[stack.length - 1] = { ...top, ...entry };
+      return stack;
+    }
+    stack.push(entry);
+    while (stack.length > maxDepth) {
+      stack.shift();
+    }
+    return stack;
+  }
+
+  /**
+   * Pop the most recent Obsidian-style jump origin from the navigation stack.
+   */
+  function popJumpHistory(stack) {
+    if (!Array.isArray(stack) || !stack.length) return null;
+    return stack.pop();
+  }
+
   /* --------------------------------------------------------------------------
      Browser Runtime Controller
      -------------------------------------------------------------------------- */
@@ -573,9 +600,13 @@
     activeRecord: null,
     activePolityDesc: null,
     currentYear: -338,
+    currentVolumeNumber: 2,
+    currentVolumeTitle: '资治通鉴 · 卷二',
     currentBeats: [],
     currentBeatId: null,
+    currentBeatIndex: 0,
     savedReaderScrollTop: 0,
+    jumpHistory: [],
     lastOpenMs: 0,
     lastPointerDown: null,
     lastDragEndAt: 0,
@@ -712,7 +743,77 @@
 
       /* Toggle visibility when panel is in Faction Wiki mode (keeps exact year controls permanent!) */
       '#tj-reader-panel.tj-faction-mode #tj-beat-strip,',
+      '#tj-reader-panel.tj-faction-mode #tj-backlink-bar,',
       '#tj-reader-panel.tj-faction-mode #tj-reader-scroll { display: none !important; }',
+
+      /* Obsidian-style Backlink Return Bar above #tj-reader-scroll */
+      '#tj-backlink-bar {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 6px;',
+      '  padding: 6px 12px;',
+      '  background: linear-gradient(90deg, rgba(251, 241, 224, 0.96), rgba(246, 236, 217, 0.92));',
+      '  border-bottom: 1px solid rgba(181, 69, 47, 0.25);',
+      '  flex-shrink: 0;',
+      '}',
+      '#tj-backlink-bar.is-hidden { display: none; }',
+      '.tj-backlink-btn {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 5px;',
+      '  min-width: 0;',
+      '  max-width: 100%;',
+      '  padding: 4px 9px;',
+      '  border: 1px solid rgba(181, 69, 47, 0.45);',
+      '  border-radius: 6px;',
+      '  background: rgba(255, 252, 245, 0.92);',
+      '  color: #9e331e;',
+      '  font-size: 12px;',
+      '  font-weight: 700;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;',
+      '}',
+      '.tj-backlink-btn:hover { background: #b5452f; border-color: #b5452f; color: #fffaf2; }',
+      '.tj-backlink-text {',
+      '  overflow: hidden;',
+      '  text-overflow: ellipsis;',
+      '  white-space: nowrap;',
+      '}',
+      '.tj-backlink-depth {',
+      '  padding: 0 5px;',
+      '  border-radius: 999px;',
+      '  background: rgba(181, 69, 47, 0.14);',
+      '  color: #9e331e;',
+      '  font-size: 10.5px;',
+      '  font-weight: 700;',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-backlink-btn:hover .tj-backlink-depth { background: rgba(255, 250, 242, 0.24); color: #fffaf2; }',
+      '.tj-backlink-via {',
+      '  font-size: 11px;',
+      '  color: #7c6f62;',
+      '  white-space: nowrap;',
+      '  overflow: hidden;',
+      '  text-overflow: ellipsis;',
+      '  flex: 1 1 auto;',
+      '}',
+      '.tj-backlink-clear {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  width: 20px;',
+      '  height: 20px;',
+      '  padding: 0;',
+      '  border: 1px solid transparent;',
+      '  border-radius: 50%;',
+      '  background: transparent;',
+      '  color: #8b7e70;',
+      '  font-size: 13px;',
+      '  cursor: pointer;',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-backlink-clear:hover { background: rgba(94, 79, 59, 0.12); color: #2b2622; }',
       '#tj-faction-view {',
       '  display: none;',
       '  flex-direction: column;',
@@ -1496,15 +1597,205 @@
     );
   }
 
+  function renderBacklinkBar() {
+    const { backlinkBar, backlinkBtn, backlinkText, backlinkDepth, backlinkVia, panel } = state.els;
+    if (!backlinkBar) return;
+    const depth = state.jumpHistory.length;
+    if (panel) panel.setAttribute('data-backlink-depth', String(depth));
+    if (!depth) {
+      backlinkBar.classList.add('is-hidden');
+      backlinkBar.setAttribute('data-has-backlink', 'false');
+      backlinkBar.setAttribute('data-origin-beat-id', '');
+      return;
+    }
+
+    const top = state.jumpHistory[depth - 1];
+    const yrLabel = formatYearShort(top.year);
+    const shortTitle = top.title && top.title.length > 14 ? `${top.title.slice(0, 14)}…` : top.title || top.beatId;
+    if (backlinkText) {
+      backlinkText.textContent = `↩ 返回原阅读：${yrLabel} · ${shortTitle}`;
+    }
+    if (backlinkBtn) {
+      backlinkBtn.title = `回到跳转前原位置：${yrLabel}「${top.title || top.beatId}」（快捷键 Alt + ←）`;
+    }
+    if (backlinkDepth) {
+      backlinkDepth.textContent = `${depth} 步`;
+      backlinkDepth.style.display = depth > 1 ? 'inline-block' : 'none';
+    }
+    if (backlinkVia) {
+      backlinkVia.textContent = top.viaFactionTitle ? `经「${top.viaFactionTitle}」跳转` : '';
+      backlinkVia.style.display = top.viaFactionTitle ? 'inline' : 'none';
+    }
+
+    backlinkBar.classList.remove('is-hidden');
+    backlinkBar.setAttribute('data-has-backlink', 'true');
+    backlinkBar.setAttribute('data-origin-beat-id', String(top.beatId || ''));
+    backlinkBar.setAttribute('data-origin-year', String(top.year || ''));
+  }
+
+  function restoreScrollPosition(targetScroll) {
+    const readerScroll = document.getElementById('tj-reader-scroll');
+    if (!readerScroll) return;
+    const safeScroll = Number.isFinite(targetScroll) && targetScroll >= 0 ? targetScroll : 0;
+    readerScroll.scrollTop = safeScroll;
+    const syncAttr = () => {
+      const val = String(readerScroll.scrollTop);
+      if (state.els.view) state.els.view.setAttribute('data-restored-scroll', val);
+      if (state.els.panel) state.els.panel.setAttribute('data-restored-scroll', val);
+    };
+    syncAttr();
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        if (state.viewMode === 'reader') {
+          readerScroll.scrollTop = safeScroll;
+          syncAttr();
+        }
+      });
+    }
+  }
+
+  function captureCurrentOrigin(targetBeatId) {
+    const reader = getReaderApi();
+    const rs = reader && typeof reader.getState === 'function' ? reader.getState() : null;
+    const curBeat =
+      (rs && rs.currentBeat) ||
+      (Array.isArray(state.currentBeats)
+        ? state.currentBeats.find((b) => b && b.id === state.currentBeatId)
+        : null);
+    if (!curBeat || !curBeat.id) return null;
+
+    const readerScroll = document.getElementById('tj-reader-scroll');
+    const scrollTop =
+      state.viewMode === 'faction'
+        ? state.savedReaderScrollTop
+        : readerScroll
+          ? readerScroll.scrollTop
+          : 0;
+
+    const volumeNumber = (rs && rs.volumeNumber) || state.currentVolumeNumber || curBeat.volume || 2;
+    const volumeTitle = (rs && rs.volumeTitle) || state.currentVolumeTitle || `资治通鉴 · 卷${volumeNumber}`;
+    const volumeData =
+      Array.isArray(state.currentBeats) && state.currentBeats.length
+        ? {
+            volume: volumeNumber,
+            title: volumeTitle,
+            beats: state.currentBeats.slice(),
+          }
+        : null;
+
+    return {
+      beatId: curBeat.id,
+      beatIndex: rs && Number.isInteger(rs.currentIndex) ? rs.currentIndex : state.currentBeatIndex,
+      year: curBeat.year,
+      title: curBeat.title,
+      volumeNumber,
+      volumeTitle,
+      volumeData,
+      scrollTop,
+      viaFactionId: state.activeRecord ? state.activeRecord.factionId : null,
+      viaFactionTitle: state.activeRecord ? state.activeRecord.displayTitle : null,
+      targetBeatId: targetBeatId || null,
+    };
+  }
+
+  function returnToPreviousOrigin() {
+    const origin = popJumpHistory(state.jumpHistory);
+    renderBacklinkBar();
+    if (!origin) return false;
+
+    const reader = getReaderApi();
+    if (!reader) return false;
+
+    setMode('reader', { restoreScroll: false });
+
+    // 1. Origin beat is in currently loaded volume
+    if (Array.isArray(state.currentBeats)) {
+      const idx = state.currentBeats.findIndex((b) => b && b.id === origin.beatId);
+      if (idx >= 0) {
+        reader.selectBeat(idx);
+        restoreScrollPosition(origin.scrollTop);
+        window.dispatchEvent(
+          new CustomEvent('tongjian:backlink-return', {
+            detail: { origin, remainingDepth: state.jumpHistory.length },
+          })
+        );
+        return true;
+      }
+    }
+
+    // 2. Restore cross-volume origin instantaneously from saved volumeData snapshot
+    if (origin.volumeData && Array.isArray(origin.volumeData.beats) && origin.volumeData.beats.length) {
+      const targetIdx = Math.max(
+        0,
+        origin.volumeData.beats.findIndex((b) => b && b.id === origin.beatId)
+      );
+      if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
+        window.TongjianOverlay.setVolumeBeats(origin.volumeData.beats);
+      }
+      reader.loadVolume(origin.volumeData, { initialIndex: targetIdx, syncMap: true });
+      restoreScrollPosition(origin.scrollTop);
+      window.dispatchEvent(
+        new CustomEvent('tongjian:backlink-return', {
+          detail: { origin, remainingDepth: state.jumpHistory.length },
+        })
+      );
+      return true;
+    }
+
+    // 3. Fallback: fetch built-in volume URL for origin beat
+    const dir = BUILTIN_BEAT_DIRECTORY[origin.beatId];
+    if (dir && dir.volumeUrl && typeof fetch === 'function') {
+      fetch(dir.volumeUrl)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((volData) => {
+          const beats = Array.isArray(volData) ? volData : volData && volData.beats;
+          if (!Array.isArray(beats) || !beats.length) return;
+          const targetIdx = Math.max(
+            0,
+            beats.findIndex((b) => b && b.id === origin.beatId)
+          );
+          if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
+            window.TongjianOverlay.setVolumeBeats(beats);
+          }
+          reader.loadVolume(volData, { initialIndex: targetIdx, syncMap: true });
+          restoreScrollPosition(origin.scrollTop);
+        })
+        .catch(() => {});
+      return true;
+    }
+
+    return false;
+  }
+
+  function clearJumpHistory() {
+    state.jumpHistory.length = 0;
+    renderBacklinkBar();
+  }
+
   function jumpToBeatById(beatId) {
     if (!beatId) return false;
     const reader = getReaderApi();
     if (!reader) return false;
 
+    const origin = captureCurrentOrigin(beatId);
+
+    // Clicking the link for the beat we are ALREADY reading simply closes Faction Wiki & restores scroll
+    if (origin && origin.beatId === beatId) {
+      closeFaction();
+      return true;
+    }
+
     // 1. Check current loaded volume first
     if (Array.isArray(state.currentBeats)) {
       const idx = state.currentBeats.findIndex((b) => b && b.id === beatId);
       if (idx >= 0) {
+        if (origin) {
+          pushJumpHistory(state.jumpHistory, origin);
+          renderBacklinkBar();
+        }
         setMode('reader', { restoreScroll: false });
         reader.selectBeat(idx);
         return true;
@@ -1526,6 +1817,10 @@
             0,
             beats.findIndex((b) => b && b.id === beatId)
           );
+          if (origin) {
+            pushJumpHistory(state.jumpHistory, origin);
+            renderBacklinkBar();
+          }
           if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
             window.TongjianOverlay.setVolumeBeats(beats);
           }
@@ -1666,6 +1961,28 @@
 
     header.insertAdjacentElement('afterend', modeTabs);
 
+    // 1b. Obsidian-style Backlink Return Bar right above #tj-reader-scroll
+    const readerScroll = document.getElementById('tj-reader-scroll');
+    const backlinkBar = document.createElement('div');
+    backlinkBar.id = 'tj-backlink-bar';
+    backlinkBar.className = 'is-hidden';
+    backlinkBar.setAttribute('role', 'navigation');
+    backlinkBar.setAttribute('aria-label', '跳转反向链接返回栏');
+    backlinkBar.setAttribute('data-has-backlink', 'false');
+    backlinkBar.innerHTML = [
+      '<button id="tj-backlink-return" class="tj-backlink-btn" type="button">',
+      '  <span id="tj-backlink-text" class="tj-backlink-text">↩ 返回原阅读位置</span>',
+      '  <span id="tj-backlink-depth" class="tj-backlink-depth" style="display:none"></span>',
+      '</button>',
+      '<span id="tj-backlink-via" class="tj-backlink-via"></span>',
+      '<button id="tj-backlink-clear" class="tj-backlink-clear" type="button" title="清除返回记录" aria-label="清除返回记录">×</button>',
+    ].join('\n');
+    if (readerScroll && readerScroll.parentNode === panel) {
+      panel.insertBefore(backlinkBar, readerScroll);
+    } else {
+      modeTabs.insertAdjacentElement('afterend', backlinkBar);
+    }
+
     // 2. Sibling Faction Wiki drawer body inside #tj-reader-panel
     const view = document.createElement('section');
     view.id = 'tj-faction-view';
@@ -1716,6 +2033,12 @@
       tabFactionLabel: modeTabs.querySelector('#tj-tab-faction-label'),
       tabFactionClose: modeTabs.querySelector('#tj-tab-faction-close'),
       modeHint: modeTabs.querySelector('#tj-mode-hint'),
+      backlinkBar,
+      backlinkBtn: backlinkBar.querySelector('#tj-backlink-return'),
+      backlinkText: backlinkBar.querySelector('#tj-backlink-text'),
+      backlinkDepth: backlinkBar.querySelector('#tj-backlink-depth'),
+      backlinkVia: backlinkBar.querySelector('#tj-backlink-via'),
+      backlinkClear: backlinkBar.querySelector('#tj-backlink-clear'),
       view,
       facHero: view.querySelector('#tj-fac-hero'),
       facName: view.querySelector('#tj-fac-name'),
@@ -1740,12 +2063,21 @@
       tabReader,
       tabFaction,
       tabFactionClose,
+      backlinkBtn,
+      backlinkClear,
       btnBack,
       subtabJsbm,
       subtabGen,
       paneJsbm,
       paneGen,
     } = state.els;
+
+    if (backlinkBtn) {
+      backlinkBtn.addEventListener('click', () => returnToPreviousOrigin());
+    }
+    if (backlinkClear) {
+      backlinkClear.addEventListener('click', () => clearJumpHistory());
+    }
 
     tabReader.addEventListener('click', () => {
       if (state.viewMode !== 'reader') closeFaction();
@@ -1817,8 +2149,19 @@
       if (!d) return;
       if (Array.isArray(d.beats)) state.currentBeats = d.beats;
       if (d.beat && d.beat.id) state.currentBeatId = d.beat.id;
-      if (Number.isInteger(d.year) && d.year !== 0) {
-        state.currentYear = d.year;
+      if (Number.isInteger(d.index)) state.currentBeatIndex = d.index;
+      const reader = getReaderApi();
+      if (reader && typeof reader.getState === 'function') {
+        const rs = reader.getState();
+        if (Number.isInteger(rs.volumeNumber)) state.currentVolumeNumber = rs.volumeNumber;
+        if (rs.volumeTitle) state.currentVolumeTitle = rs.volumeTitle;
+      }
+      const yr =
+        (Number.isInteger(d.year) && d.year !== 0 && d.year) ||
+        (d.beat && Number.isInteger(d.beat.year) && d.beat.year !== 0 && d.beat.year) ||
+        null;
+      if (yr) {
+        state.currentYear = yr;
         if (state.viewMode === 'faction' && state.activeRecord) {
           renderFactionView(state.activeRecord);
         }
@@ -1835,8 +2178,16 @@
       }
     });
 
-    // Escape closes Faction Wiki tab seamlessly back to reader scroll position
+    // Escape closes Faction Wiki tab; Alt + ArrowLeft returns to Obsidian-style backlink origin
     window.addEventListener('keydown', (e) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key === 'ArrowLeft') {
+        if (state.jumpHistory.length > 0 && state.viewMode === 'reader') {
+          e.preventDefault();
+          e.stopPropagation();
+          returnToPreviousOrigin();
+          return;
+        }
+      }
       if (e.key !== 'Escape') return;
       if (state.viewMode !== 'faction') return;
       if (document.body.classList.contains('tj-picking-coord')) return;
@@ -1957,6 +2308,8 @@
     resolveFactionRecord,
     rankJishibenmoForYear,
     buildGenealogyTimeline,
+    pushJumpHistory,
+    popJumpHistory,
 
     // Runtime API
     mount,
@@ -1965,6 +2318,8 @@
     setMode,
     setSubtab,
     jumpToBeatById,
+    returnToPreviousOrigin,
+    clearJumpHistory,
     getState: () => ({
       mounted: state.mounted,
       factionsLoaded: state.factionsLoaded,
@@ -1975,6 +2330,7 @@
       activeTitle: state.activeRecord ? state.activeRecord.displayTitle : null,
       currentYear: state.currentYear,
       savedReaderScrollTop: state.savedReaderScrollTop,
+      jumpHistoryDepth: state.jumpHistory.length,
       lastOpenMs: state.lastOpenMs,
     }),
   };
