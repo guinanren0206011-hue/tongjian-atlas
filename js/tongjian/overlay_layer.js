@@ -474,33 +474,162 @@
     return Math.max(fontSize * 2.0, units * fontSize + fontSize * 0.9);
   }
 
-  function appendLabelBadge(doc, parent, x, y, text, opts = {}) {
-    const fontSize = opts.fontSize || 3.2;
-    const padY = fontSize * 0.36;
-    const boxW = estimatePillWidth(text, fontSize);
-    const boxH = fontSize + padY * 2;
+  function hasElClass(el, cls) {
+    if (!el || !cls) return false;
+    if (el.classList && typeof el.classList.contains === 'function') {
+      return el.classList.contains(cls);
+    }
+    const raw = typeof el.getAttribute === 'function' ? el.getAttribute('class') || '' : '';
+    return raw.split(/\s+/).includes(cls);
+  }
+
+  function addElClass(el, cls) {
+    if (!el || !cls) return;
+    if (el.classList && typeof el.classList.add === 'function') {
+      el.classList.add(cls);
+      return;
+    }
+    if (typeof el.getAttribute === 'function' && typeof el.setAttribute === 'function') {
+      const parts = (el.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+      if (!parts.includes(cls)) {
+        parts.push(cls);
+        el.setAttribute('class', parts.join(' '));
+      }
+    }
+  }
+
+  function removeElClass(el, cls) {
+    if (!el || !cls) return;
+    if (el.classList && typeof el.classList.remove === 'function') {
+      el.classList.remove(cls);
+      return;
+    }
+    if (typeof el.getAttribute === 'function' && typeof el.setAttribute === 'function') {
+      const parts = (el.getAttribute('class') || '').split(/\s+/).filter((c) => c && c !== cls);
+      el.setAttribute('class', parts.join(' '));
+    }
+  }
+
+  function estWide(str, fontPx, letterSpacing = 0) {
+    if (!str) return 0;
+    let w = 0;
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      const isWide =
+        (code >= 0x2e80 && code <= 0x9fff) ||
+        (code >= 0xf900 && code <= 0xfaff) ||
+        (code >= 0xff00 && code <= 0xffef);
+      w += (isWide ? fontPx : fontPx * 0.56) + letterSpacing;
+    }
+    return w;
+  }
+
+  function computeOverlayPixelScale(camera, viewportWidth) {
+    if (!camera || !Number.isFinite(camera.w) || camera.w <= 0) {
+      return 0.26;
+    }
+    const vw =
+      Number.isFinite(viewportWidth) && viewportWidth > 0
+        ? viewportWidth
+        : typeof window !== 'undefined' && Number.isFinite(window.innerWidth) && window.innerWidth > 0
+          ? window.innerWidth
+          : 1280;
+    const raw = camera.w / Math.max(320, vw);
+    return Math.max(0.12, Math.min(0.55, raw));
+  }
+
+  function computeUpstreamTypographyScale(camera, viewportWidth) {
+    const camW = camera && Number.isFinite(camera.w) && camera.w > 0 ? camera.w : 1000;
+    const z = 1000 / camW;
+    const vw =
+      Number.isFinite(viewportWidth) && viewportWidth > 0
+        ? viewportWidth
+        : typeof window !== 'undefined' && Number.isFinite(window.innerWidth) && window.innerWidth > 0
+          ? window.innerWidth
+          : 1280;
+    const mobileTypoBoost = vw <= 640 ? 1.46 : vw <= 900 ? 1.22 : 1.0;
+    return (1 / Math.sqrt(z)) * mobileTypoBoost;
+  }
+
+  function computeChipMetricsPx(label, kind) {
+    const isPlace = kind === 'place';
+    const isArrow = kind === 'arrow';
+    const fontSize = isArrow ? 11.2 : 11.0;
+    const height = 17.5;
+    const padX = isPlace ? 5.0 : 5.5;
+    const accentW = isPlace ? 0 : 2.6;
+    const str = String(label || '');
+    let units = 0;
+    for (let i = 0; i < str.length; i++) {
+      units += str.charCodeAt(i) > 127 ? 1.0 : 0.58;
+    }
+    const textW = units * fontSize;
+    const leftPad = isPlace ? padX : 2.5 + accentW + 3.8;
+    const rightPad = padX;
+    const width = Math.max(isPlace ? 26 : 30, textW + leftPad + rightPad);
+    return {
+      fontSize,
+      width,
+      height,
+      padX,
+      leftPad,
+      rightPad,
+      accentW,
+      rx: isPlace ? 8.5 : 4.0,
+      textCenterX: isPlace ? 0 : (leftPad - rightPad) * 0.5,
+    };
+  }
+
+  function appendScaledChip(doc, parent, x, y, text, opts = {}) {
+    const kind = opts.kind || 'arrow';
+    const svgPerPx = Number.isFinite(opts.svgPerPx) && opts.svgPerPx > 0 ? opts.svgPerPx : 0.26;
+    const m = opts.metrics || computeChipMetricsPx(text, kind);
+    const stroke = opts.stroke || '#3d3934';
+    const isPlace = kind === 'place';
+    const fill = opts.bg || (isPlace ? 'rgba(255, 252, 245, 0.92)' : 'rgba(255, 252, 245, 0.90)');
+    const strokeOpacity = opts.strokeOpacity !== undefined ? opts.strokeOpacity : isPlace ? 1 : 0.72;
+
     const g = createSvgEl(doc, 'g', {
       class: opts.className || 'tj-ov-badge',
-      transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)})`,
+      transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${svgPerPx.toFixed(4)})`,
+      'data-base-x': x.toFixed(2),
+      'data-base-y': y.toFixed(2),
+      'data-w-px': m.width.toFixed(2),
+      'data-h-px': m.height.toFixed(2),
     }, parent);
 
+    // Outer pill rect is inserted before any accent bar so DOM queries for the first <rect> read full chip bounds
     createSvgEl(doc, 'rect', {
-      x: (-boxW * 0.5).toFixed(2),
-      y: (-boxH * 0.5).toFixed(2),
-      width: boxW.toFixed(2),
-      height: boxH.toFixed(2),
-      rx: (boxH * 0.44).toFixed(2),
-      fill: opts.bg || 'rgba(255, 252, 245, 0.92)',
-      stroke: opts.stroke || '#3d3934',
-      'stroke-width': opts.strokeWidth || 0.75,
+      class: 'tj-ov-chip-bg',
+      x: (-m.width * 0.5).toFixed(2),
+      y: (-m.height * 0.5).toFixed(2),
+      width: m.width.toFixed(2),
+      height: m.height.toFixed(2),
+      rx: m.rx.toFixed(2),
+      fill,
+      stroke,
+      'stroke-opacity': String(strokeOpacity),
+      'stroke-width': String(opts.strokeWidth !== undefined ? opts.strokeWidth : 1),
       'vector-effect': 'non-scaling-stroke',
     }, g);
 
+    if (m.accentW > 0) {
+      createSvgEl(doc, 'rect', {
+        class: 'tj-ov-chip-accent',
+        x: (-m.width * 0.5 + 2.5).toFixed(2),
+        y: (-m.height * 0.5 + 3.0).toFixed(2),
+        width: m.accentW.toFixed(2),
+        height: (m.height - 6.0).toFixed(2),
+        rx: (m.accentW * 0.5).toFixed(2),
+        fill: stroke,
+      }, g);
+    }
+
     const t = createSvgEl(doc, 'text', {
-      x: '0',
-      y: (fontSize * 0.34).toFixed(2),
+      x: m.textCenterX.toFixed(2),
+      y: (m.fontSize * 0.34).toFixed(2),
       'text-anchor': 'middle',
-      'font-size': fontSize.toFixed(2),
+      'font-size': m.fontSize.toFixed(2),
       'font-weight': opts.fontWeight || '700',
       fill: opts.color || '#2b2622',
     }, g);
@@ -743,64 +872,6 @@
     };
   }
 
-  function resolvePlaceLabelOffset(pt, pillW, pillH, otherRingBoxes, placedLabelBoxes) {
-    const hw = pillW * 0.5;
-    const candidates = [
-      [0, -6.8],
-      [0, 6.8],
-      [hw + 5.6, 0],
-      [-(hw + 5.6), 0],
-      [hw + 4.4, -6.4],
-      [-(hw + 4.4), -6.4],
-      [hw + 4.4, 6.4],
-      [-(hw + 4.4), 6.4],
-      [0, -12.6],
-      [0, 12.6],
-      [hw + 9.6, -6.8],
-      [-(hw + 9.6), -6.8],
-      [hw + 9.6, 6.8],
-      [-(hw + 9.6), 6.8],
-      [0, -18.5],
-      [0, 18.5],
-    ];
-
-    let bestCand = candidates[0];
-    let bestMetric = Infinity;
-
-    for (let i = 0; i < candidates.length; i++) {
-      const [dx, dy] = candidates[i];
-      const cx = pt[0] + dx;
-      const cy = pt[1] + dy;
-      const testBox = makeBox(cx, cy, pillW, pillH, 0);
-      let hasOverlap = false;
-      let totalArea = 0;
-
-      for (let j = 0; j < otherRingBoxes.length; j++) {
-        if (boxesOverlap(testBox, otherRingBoxes[j])) {
-          hasOverlap = true;
-          totalArea += boxOverlapArea(testBox, otherRingBoxes[j]);
-        }
-      }
-      for (let j = 0; j < placedLabelBoxes.length; j++) {
-        if (boxesOverlap(testBox, placedLabelBoxes[j])) {
-          hasOverlap = true;
-          totalArea += boxOverlapArea(testBox, placedLabelBoxes[j]);
-        }
-      }
-
-      if (!hasOverlap) {
-        return [dx, dy];
-      }
-      const metric = totalArea * 1000 + Math.hypot(dx, dy) + i * 0.1;
-      if (metric < bestMetric) {
-        bestMetric = metric;
-        bestCand = [dx, dy];
-      }
-    }
-
-    return bestCand;
-  }
-
   function nudgeAwayFromPoints(pos, avoidPts, minDist = 11) {
     let [x, y] = pos;
     if (!Array.isArray(avoidPts) || !avoidPts.length) return [x, y];
@@ -827,15 +898,999 @@
     return [x, y];
   }
 
-  /**
-   * Core dual-layer renderer:
-   * - baseTerritoryGroup (below rivers & cities): native `.polity-shape` polygons for past settled,
-   *   future pre-conquest, and active flipping territories
-   * - patchesGroup (transient highlight layer inside #tongjian-overlay): ONLY active beat's
-   *   highlight contours/halos (completely absent for past/future events!)
-   * - arrowsGroup & placesGroup: active beat's arrows and city circles
-   */
+  function suppressDuplicateBaseCities(doc, activePlaces) {
+    const result = { suppressedCount: 0, suppressedNames: [] };
+    if (!doc || typeof doc.querySelectorAll !== 'function') return result;
+
+    const prevSuppressed = doc.querySelectorAll('#grp-settlements .settlement-node.tj-base-suppressed');
+    for (let i = 0; i < prevSuppressed.length; i++) {
+      removeElClass(prevSuppressed[i], 'tj-base-suppressed');
+    }
+
+    const places = Array.isArray(activePlaces) ? activePlaces : [];
+    if (places.length === 0) return result;
+
+    const activeNameSet = new Set();
+    const activePts = [];
+    for (let i = 0; i < places.length; i++) {
+      const p = places[i];
+      if (!p) continue;
+      if (typeof p.name === 'string' && p.name.trim()) {
+        activeNameSet.add(p.name.trim());
+      }
+      if (isValidCoordTuple(p.pt)) {
+        activePts.push(p.pt);
+      }
+    }
+
+    const nodes = doc.querySelectorAll('#grp-settlements .settlement-node');
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      if (!node) continue;
+      const ds = node.dataset || {};
+      const nameEl = typeof node.querySelector === 'function' ? node.querySelector('.name') : null;
+      const domName = nameEl && typeof nameEl.textContent === 'string' ? nameEl.textContent.trim() : '';
+      const dsName =
+        (typeof ds.name === 'string' && ds.name.trim()) ||
+        (typeof node.getAttribute === 'function' && (node.getAttribute('data-name') || '').trim()) ||
+        '';
+      const dsAncient =
+        (typeof ds.ancient === 'string' && ds.ancient.trim()) ||
+        (typeof node.getAttribute === 'function' && (node.getAttribute('data-ancient') || '').trim()) ||
+        '';
+      const resolvedName = dsName || domName || dsAncient;
+
+      let matched =
+        (dsName && activeNameSet.has(dsName)) ||
+        (domName && activeNameSet.has(domName)) ||
+        (dsAncient && activeNameSet.has(dsAncient));
+
+      if (!matched && activePts.length > 0 && typeof node.getAttribute === 'function') {
+        const sx = parseFloat(node.getAttribute('data-x'));
+        const sy = parseFloat(node.getAttribute('data-y'));
+        if (Number.isFinite(sx) && Number.isFinite(sy)) {
+          for (let j = 0; j < activePts.length; j++) {
+            if (Math.hypot(sx - activePts[j][0], sy - activePts[j][1]) <= 4.5) {
+              matched = true;
+              break;
+            }
+          }
+        }
+      }
+
+      if (matched) {
+        addElClass(node, 'tj-base-suppressed');
+        result.suppressedCount++;
+        if (resolvedName) result.suppressedNames.push(resolvedName);
+      }
+    }
+
+    return result;
+  }
+
+  function collectBaseMapObstacles(doc, camera, viewportWidth, svgPerPx) {
+    const obstacles = [];
+    if (!doc) return obstacles;
+    const byId = (id) =>
+      typeof doc.getElementById === 'function'
+        ? doc.getElementById(id)
+        : typeof doc.querySelector === 'function'
+          ? doc.querySelector(`#${id}`)
+          : null;
+
+    const s = computeUpstreamTypographyScale(camera, viewportWidth);
+    const svg = byId('atlas-svg');
+
+    const grpPolities = byId('grp-polity-labels');
+    if (grpPolities && !hasElClass(grpPolities, 'is-hidden') && typeof grpPolities.querySelectorAll === 'function') {
+      const caps = grpPolities.querySelectorAll('.polity-caption');
+      for (let i = 0; i < caps.length; i++) {
+        const node = caps[i];
+        if (!node || hasElClass(node, 'is-crowded-hidden')) continue;
+        const cx = parseFloat(node.getAttribute('data-x'));
+        const cy = parseFloat(node.getAttribute('data-y'));
+        if (!Number.isFinite(cx) || !Number.isFinite(cy)) continue;
+        const text = (node.textContent || '').trim();
+        if (!text) continue;
+        const isNeighbor = hasElClass(node, 'neighbor');
+        const isProtectorate = hasElClass(node, 'protectorate');
+        const isRival = hasElClass(node, 'rival');
+        const cssFontPx = isNeighbor ? 14 : isProtectorate ? 12 : isRival ? 15 : 19;
+        const ls = isNeighbor ? 2.0 : isProtectorate ? 1.4 : isRival ? 2.4 : 3.2;
+        const hw = (estWide(text, cssFontPx, ls) * 0.5 + 3.5) * s;
+        const hh = (cssFontPx * 0.56 + 2.5) * s;
+        obstacles.push({
+          kind: 'polity',
+          minX: cx - hw,
+          minY: cy - hh,
+          maxX: cx + hw,
+          maxY: cy + hh,
+          text,
+        });
+      }
+    }
+
+    const grpSettlements = byId('grp-settlements');
+    if (grpSettlements && !hasElClass(grpSettlements, 'is-hidden') && typeof grpSettlements.querySelectorAll === 'function') {
+      const showTier2 = Boolean(svg && hasElClass(svg, 'is-zoomed-cities'));
+      const showPasses = Boolean(svg && hasElClass(svg, 'is-zoomed-passes'));
+      const showCorridors = !(svg && hasElClass(svg, 'is-corridors-hidden'));
+      const nodes = grpSettlements.querySelectorAll('.settlement-node');
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+        if (
+          !node ||
+          hasElClass(node, 'is-label-crowded') ||
+          hasElClass(node, 'tj-base-suppressed') ||
+          hasElClass(node, 'is-polity-covered')
+        ) {
+          continue;
+        }
+        const isPass = hasElClass(node, 'is-pass');
+        const isT2 = hasElClass(node, 'is-tier2');
+        if (isT2 && !showTier2 && !hasElClass(node, 'is-trace-city')) continue;
+        if (isPass && (!showCorridors || (!showPasses && !hasElClass(node, 'is-pass-trace')))) continue;
+
+        const cx = parseFloat(node.getAttribute('data-x'));
+        const cy = parseFloat(node.getAttribute('data-y'));
+        if (!Number.isFinite(cx) || !Number.isFinite(cy)) continue;
+
+        const ds = node.dataset || {};
+        const dir =
+          ds.appliedDir ||
+          ds.chosenDir ||
+          ds.prefAlign ||
+          node.getAttribute('data-applied-dir') ||
+          node.getAttribute('data-chosen-dir') ||
+          node.getAttribute('data-pref-align') ||
+          'r';
+        const tier =
+          ds.tier ||
+          node.getAttribute('data-tier') ||
+          (hasElClass(node, 'is-capital') ? '0' : isT2 ? '2' : isPass ? 'pass' : '1');
+        const nameEl = typeof node.querySelector === 'function' ? node.querySelector('.name') : null;
+        const text =
+          (nameEl && typeof nameEl.textContent === 'string' && nameEl.textContent.trim()) ||
+          (ds.name && ds.name.trim()) ||
+          (ds.ancient && ds.ancient.trim()) ||
+          '';
+
+        const dotR = 4.2 * s;
+        obstacles.push({
+          kind: 'settlement',
+          minX: cx - dotR,
+          minY: cy - dotR,
+          maxX: cx + dotR,
+          maxY: cy + dotR,
+          text,
+        });
+
+        if (text) {
+          const f1 = tier === '0' ? 9.6 : tier === '2' ? 7.6 : tier === 'pass' ? 7.4 : 8.2;
+          const wLocal = estWide(text, f1, 0.45) + 7;
+          let minX;
+          let minY;
+          let maxX;
+          let maxY;
+          if (dir === 'l') {
+            minX = cx - (5.5 + wLocal) * s;
+            minY = cy - 5.5 * s;
+            maxX = cx - 3.5 * s;
+            maxY = cy + 5.5 * s;
+          } else if (dir === 'b') {
+            minX = cx - wLocal * 0.52 * s;
+            minY = cy + 2.2 * s;
+            maxX = cx + wLocal * 0.52 * s;
+            maxY = cy + 12.5 * s;
+          } else if (dir === 't') {
+            minX = cx - wLocal * 0.52 * s;
+            minY = cy - 13.5 * s;
+            maxX = cx + wLocal * 0.52 * s;
+            maxY = cy - 2.2 * s;
+          } else {
+            minX = cx + 3.5 * s;
+            minY = cy - 5.5 * s;
+            maxX = cx + (5.5 + wLocal) * s;
+            maxY = cy + 5.5 * s;
+          }
+          obstacles.push({ kind: 'settlement', minX, minY, maxX, maxY, text });
+        }
+      }
+    }
+
+    const grpRegions = byId('grp-region-labels');
+    if (grpRegions && !hasElClass(grpRegions, 'is-hidden') && typeof grpRegions.querySelectorAll === 'function') {
+      const regs = grpRegions.querySelectorAll('.region-caption');
+      for (let i = 0; i < regs.length; i++) {
+        const node = regs[i];
+        if (!node || hasElClass(node, 'is-crowded-hidden')) continue;
+        const cx = parseFloat(node.getAttribute('data-x'));
+        const cy = parseFloat(node.getAttribute('data-y'));
+        if (!Number.isFinite(cx) || !Number.isFinite(cy)) continue;
+        const text = (node.textContent || '').trim();
+        if (!text) continue;
+        const hw = (estWide(text, 9, 0.8) * 0.5 + 3) * s;
+        const hh = (9 * 0.56 + 2.5) * s;
+        obstacles.push({
+          kind: 'region',
+          minX: cx - hw,
+          minY: cy - hh,
+          maxX: cx + hw,
+          maxY: cy + hh,
+          text,
+        });
+      }
+    }
+
+    void svgPerPx;
+    return obstacles;
+  }
+
+  function sampleArrowShaftObstacles(arrowGeoms, svgPerPx) {
+    const obstacles = [];
+    if (!Array.isArray(arrowGeoms) || arrowGeoms.length === 0) return obstacles;
+    const scale = Number.isFinite(svgPerPx) && svgPerPx > 0 ? svgPerPx : 0.26;
+    const half = 4.5 * scale;
+    for (let i = 0; i < arrowGeoms.length; i++) {
+      const geom = arrowGeoms[i];
+      if (!geom || typeof geom.samplePoint !== 'function') continue;
+      for (let k = 1; k <= 14; k++) {
+        const pt = geom.samplePoint(k / 15);
+        if (!isValidCoordTuple(pt)) continue;
+        const pPrev = geom.samplePoint((k - 0.5) / 15);
+        const pNext = geom.samplePoint((k + 0.5) / 15);
+        obstacles.push({
+          kind: 'shaft',
+          arrowIdx: i,
+          minX: pt[0] - half,
+          minY: pt[1] - half,
+          maxX: pt[0] + half,
+          maxY: pt[1] + half,
+          segX1: isValidCoordTuple(pPrev) ? pPrev[0] : pt[0],
+          segY1: isValidCoordTuple(pPrev) ? pPrev[1] : pt[1],
+          segX2: isValidCoordTuple(pNext) ? pNext[0] : pt[0],
+          segY2: isValidCoordTuple(pNext) ? pNext[1] : pt[1],
+          segPad: half,
+        });
+      }
+    }
+    return obstacles;
+  }
+
+  function segmentsIntersect(ax, ay, bx, by, cx, cy, dx, dy) {
+    const d1 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const d2 = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax);
+    const d3 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx);
+    const d4 = (dx - cx) * (by - cy) - (dy - cy) * (bx - cx);
+
+    if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) {
+      return true;
+    }
+
+    const eps = 1e-9;
+    const onSeg = (px, py, qx, qy, rx, ry) =>
+      rx >= Math.min(px, qx) - eps &&
+      rx <= Math.max(px, qx) + eps &&
+      ry >= Math.min(py, qy) - eps &&
+      ry <= Math.max(py, qy) + eps;
+
+    if (Math.abs(d1) <= eps && onSeg(ax, ay, bx, by, cx, cy)) return true;
+    if (Math.abs(d2) <= eps && onSeg(ax, ay, bx, by, dx, dy)) return true;
+    if (Math.abs(d3) <= eps && onSeg(cx, cy, dx, dy, ax, ay)) return true;
+    if (Math.abs(d4) <= eps && onSeg(cx, cy, dx, dy, bx, by)) return true;
+    return false;
+  }
+
+  function segmentIntersectsBoxFast(x1, y1, x2, y2, minX, minY, maxX, maxY, pad) {
+    const bx0 = minX - pad;
+    const bx1 = maxX + pad;
+    const by0 = minY - pad;
+    const by1 = maxY + pad;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    let t0 = 0;
+    let t1 = 1;
+
+    if (Math.abs(dx) < 1e-12) {
+      if (x1 < bx0 || x1 > bx1) return false;
+    } else {
+      let r = (bx0 - x1) / dx;
+      let r2 = (bx1 - x1) / dx;
+      if (r > r2) {
+        const tmp = r;
+        r = r2;
+        r2 = tmp;
+      }
+      if (r > t0) t0 = r;
+      if (r2 < t1) t1 = r2;
+      if (t0 > t1) return false;
+    }
+
+    if (Math.abs(dy) < 1e-12) {
+      if (y1 < by0 || y1 > by1) return false;
+    } else {
+      let r = (by0 - y1) / dy;
+      let r2 = (by1 - y1) / dy;
+      if (r > r2) {
+        const tmp = r;
+        r = r2;
+        r2 = tmp;
+      }
+      if (r > t0) t0 = r;
+      if (r2 < t1) t1 = r2;
+      if (t0 > t1) return false;
+    }
+
+    return t0 <= t1;
+  }
+
+  function createMulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function staticObstacleWeight(kind) {
+    if (kind === 'ring') return 3500;
+    if (kind === 'shaft') return 2000;
+    return 2400;
+  }
+
+  function computeCandidateStaticPenalty(item, box, obstacles, invScaleSq, svgPerPx) {
+    let cost = 0;
+    let rawOvPx2 = 0;
+    const padBase = 1.0 * svgPerPx;
+    const baseBox = {
+      minX: box.minX - padBase,
+      minY: box.minY - padBase,
+      maxX: box.maxX + padBase,
+      maxY: box.maxY + padBase,
+    };
+    const minDimPx = Math.min(item.boxW, item.boxH) / svgPerPx;
+
+    for (let k = 0; k < obstacles.length; k++) {
+      const obs = obstacles[k];
+      if (!obs) continue;
+      if (obs.ownerId && obs.ownerId === item.id) continue;
+
+      const isBase = obs.kind === 'polity' || obs.kind === 'settlement' || obs.kind === 'region';
+      const queryBox = isBase ? baseBox : box;
+      const areaSvg = boxOverlapArea(queryBox, obs);
+      let ovPx2 = areaSvg * invScaleSq;
+
+      if (ovPx2 === 0 && obs.kind === 'shaft' && Number.isFinite(obs.segX1)) {
+        if (
+          segmentIntersectsBoxFast(
+            obs.segX1,
+            obs.segY1,
+            obs.segX2,
+            obs.segY2,
+            box.minX,
+            box.minY,
+            box.maxX,
+            box.maxY,
+            obs.segPad || 4.5 * svgPerPx
+          )
+        ) {
+          // Guard against narrow chips slipping between adjacent 1/15 sample squares on long shafts at tight zoom
+          ovPx2 = minDimPx * 9.0;
+        }
+      }
+
+      if (ovPx2 > 0) {
+        cost += staticObstacleWeight(obs.kind) * ovPx2;
+        const rawArea = isBase ? boxOverlapArea(box, obs) * invScaleSq : ovPx2;
+        rawOvPx2 += rawArea;
+      }
+    }
+
+    return { cost, rawOvPx2 };
+  }
+
+  function solveLabelsSA(items, staticObstacles, options = {}) {
+    if (!Array.isArray(items) || items.length === 0) return [];
+    const svgPerPx =
+      Number.isFinite(options.svgPerPx) && options.svgPerPx > 0 ? options.svgPerPx : 0.26;
+    const invScaleSq = 1 / (svgPerPx * svgPerPx);
+    const halfPairPad = 1.0 * svgPerPx;
+    const obstacles = Array.isArray(staticObstacles) ? staticObstacles : [];
+    const n = items.length;
+
+    const prepared = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const item = items[i];
+      const rawCands =
+        Array.isArray(item.candidates) && item.candidates.length > 0
+          ? item.candidates
+          : [
+              {
+                x: item.primaryX || 0,
+                y: item.primaryY || 0,
+                anchorX: item.primaryX || 0,
+                anchorY: item.primaryY || 0,
+                distPx: 0,
+                preferPenalty: 0,
+              },
+            ];
+      const cands = new Array(rawCands.length);
+      for (let c = 0; c < rawCands.length; c++) {
+        const rc = rawCands[c];
+        const box = makeBox(rc.x, rc.y, item.boxW, item.boxH, 0);
+        const paddedBox = makeBox(rc.x, rc.y, item.boxW, item.boxH, halfPairPad);
+        const stat = computeCandidateStaticPenalty(item, box, obstacles, invScaleSq, svgPerPx);
+        const distPx = Number.isFinite(rc.distPx)
+          ? rc.distPx
+          : Math.hypot(rc.x - rc.anchorX, rc.y - rc.anchorY) / svgPerPx;
+        const preferPenalty = Number.isFinite(rc.preferPenalty) ? rc.preferPenalty : 0;
+        const [tx, ty] = computeLeaderTargetOnBoxEdge(rc.anchorX, rc.anchorY, rc.x, rc.y, item.boxW, item.boxH);
+        const edgeDistPx = Math.hypot(tx - rc.anchorX, ty - rc.anchorY) / svgPerPx;
+        const leaderActive = item.kind === 'place' ? edgeDistPx > 11 : distPx > 22;
+
+        cands[c] = {
+          x: rc.x,
+          y: rc.y,
+          anchorX: rc.anchorX,
+          anchorY: rc.anchorY,
+          distPx,
+          edgeDistPx,
+          box,
+          paddedBox,
+          unaryCost: stat.cost + 1.15 * distPx + preferPenalty,
+          staticOvPx2: stat.rawOvPx2,
+          hasStaticHit: stat.cost > 0,
+          leaderActive,
+          lx1: rc.anchorX,
+          ly1: rc.anchorY,
+          lx2: tx,
+          ly2: ty,
+        };
+      }
+      prepared[i] = { item, cands };
+    }
+
+    const pairCost = (ci, cj) => {
+      let cost = 0;
+      const ov = boxOverlapArea(ci.paddedBox, cj.paddedBox);
+      if (ov > 0) {
+        cost += 5000 * ov * invScaleSq;
+      }
+      if (ci.leaderActive && cj.leaderActive) {
+        const sameAnchor =
+          Math.abs(ci.lx1 - cj.lx1) < 1e-4 && Math.abs(ci.ly1 - cj.ly1) < 1e-4;
+        if (!sameAnchor && segmentsIntersect(ci.lx1, ci.ly1, ci.lx2, ci.ly2, cj.lx1, cj.ly1, cj.lx2, cj.ly2)) {
+          cost += 650;
+        }
+      }
+      return cost;
+    };
+
+    // Greedy initialization: place arrows/patches and larger chips first
+    const initOrder = Array.from({ length: n }, (_, i) => i).sort((a, b) => {
+      const ka = items[a].kind === 'place' ? 1 : 0;
+      const kb = items[b].kind === 'place' ? 1 : 0;
+      if (ka !== kb) return ka - kb;
+      const areaA = items[a].boxW * items[a].boxH;
+      const areaB = items[b].boxW * items[b].boxH;
+      if (Math.abs(areaB - areaA) > 1e-6) return areaB - areaA;
+      return a - b;
+    });
+
+    const cur = new Int32Array(n);
+    const placedMask = new Uint8Array(n);
+    for (let oi = 0; oi < n; oi++) {
+      const i = initOrder[oi];
+      const cands = prepared[i].cands;
+      let bestC = 0;
+      let bestE = Infinity;
+      for (let c = 0; c < cands.length; c++) {
+        const ci = cands[c];
+        let e = ci.unaryCost;
+        for (let j = 0; j < n; j++) {
+          if (!placedMask[j]) continue;
+          e += pairCost(ci, prepared[j].cands[cur[j]]);
+        }
+        if (e < bestE) {
+          bestE = e;
+          bestC = c;
+        }
+      }
+      cur[i] = bestC;
+      placedMask[i] = 1;
+    }
+
+    let curEnergy = 0;
+    for (let i = 0; i < n; i++) {
+      const ci = prepared[i].cands[cur[i]];
+      curEnergy += ci.unaryCost;
+      for (let j = i + 1; j < n; j++) {
+        curEnergy += pairCost(ci, prepared[j].cands[cur[j]]);
+      }
+    }
+
+    const best = new Int32Array(cur);
+    let bestEnergy = curEnergy;
+
+    const deltaSingle = (i, newC) => {
+      const oldC = cur[i];
+      if (newC === oldC) return 0;
+      const cOld = prepared[i].cands[oldC];
+      const cNew = prepared[i].cands[newC];
+      let d = cNew.unaryCost - cOld.unaryCost;
+      for (let j = 0; j < n; j++) {
+        if (j === i) continue;
+        const cj = prepared[j].cands[cur[j]];
+        d += pairCost(cNew, cj) - pairCost(cOld, cj);
+      }
+      return d;
+    };
+
+    const seed = Number.isInteger(options.seed) ? options.seed : 0x51a7f319;
+    const rng = createMulberry32(seed);
+    const iters = Number.isInteger(options.maxIterations)
+      ? Math.max(0, options.maxIterations)
+      : Math.min(480, Math.max(120, n * 48));
+    const tStart = 120;
+    const tEnd = 0.5;
+    const cool = iters > 1 ? Math.pow(tEnd / tStart, 1 / (iters - 1)) : 1;
+    let temp = tStart;
+
+    for (let step = 0; step < iters; step++) {
+      const doPairMove = n >= 2 && rng() < 0.2;
+      if (!doPairMove) {
+        const i = Math.floor(rng() * n);
+        const cLen = prepared[i].cands.length;
+        if (cLen > 1) {
+          let newC = Math.floor(rng() * (cLen - 1));
+          if (newC >= cur[i]) newC++;
+          const dE = deltaSingle(i, newC);
+          if (dE <= 0 || rng() < Math.exp(-dE / temp)) {
+            cur[i] = newC;
+            curEnergy += dE;
+            if (curEnergy < bestEnergy) {
+              bestEnergy = curEnergy;
+              best.set(cur);
+            }
+          }
+        }
+      } else {
+        const evalPairDelta = (a, newA, b, newB) => {
+          const oldA = prepared[a].cands[cur[a]];
+          const oldB = prepared[b].cands[cur[b]];
+          const candA = prepared[a].cands[newA];
+          const candB = prepared[b].cands[newB];
+          let dE =
+            candA.unaryCost -
+            oldA.unaryCost +
+            (candB.unaryCost - oldB.unaryCost) +
+            (pairCost(candA, candB) - pairCost(oldA, oldB));
+          for (let k = 0; k < n; k++) {
+            if (k === a || k === b) continue;
+            const ck = prepared[k].cands[cur[k]];
+            dE += pairCost(candA, ck) - pairCost(oldA, ck) + pairCost(candB, ck) - pairCost(oldB, ck);
+          }
+          return dE;
+        };
+
+        const bestCandForB = (a, candA, b) => {
+          const candsB = prepared[b].cands;
+          let bestB = cur[b];
+          let bestVal = Infinity;
+          for (let cb = 0; cb < candsB.length; cb++) {
+            const c = candsB[cb];
+            let v = c.unaryCost + pairCost(candA, c);
+            for (let k = 0; k < n; k++) {
+              if (k === a || k === b) continue;
+              v += pairCost(c, prepared[k].cands[cur[k]]);
+            }
+            if (v < bestVal) {
+              bestVal = v;
+              bestB = cb;
+            }
+          }
+          return bestB;
+        };
+
+        let idxA = -1;
+        let idxB = -1;
+        let pairCount = 0;
+        for (let a = 0; a < n; a++) {
+          const ca = prepared[a].cands[cur[a]];
+          for (let b = a + 1; b < n; b++) {
+            if (pairCost(ca, prepared[b].cands[cur[b]]) > 0) {
+              pairCount++;
+              if (rng() * pairCount < 1) {
+                idxA = a;
+                idxB = b;
+              }
+            }
+          }
+        }
+
+        let newA = -1;
+        let newB = -1;
+
+        if (idxA >= 0) {
+          newA = Math.floor(rng() * prepared[idxA].cands.length);
+          newB =
+            rng() < 0.5
+              ? bestCandForB(idxA, prepared[idxA].cands[newA], idxB)
+              : Math.floor(rng() * prepared[idxB].cands.length);
+        } else {
+          // Conflict-directed swap: if a label hits a static obstacle because a neighbor occupies its clean slot, move both together
+          let staticHitCount = 0;
+          for (let a = 0; a < n; a++) {
+            if (prepared[a].cands[cur[a]].hasStaticHit) {
+              staticHitCount++;
+              if (rng() * staticHitCount < 1) idxA = a;
+            }
+          }
+          if (idxA >= 0) {
+            const candsA = prepared[idxA].cands;
+            const curStatic = candsA[cur[idxA]].staticOvPx2;
+            const betterA = [];
+            for (let c = 0; c < candsA.length; c++) {
+              if (c !== cur[idxA] && candsA[c].staticOvPx2 < curStatic) betterA.push(c);
+            }
+            if (betterA.length > 0) {
+              newA = betterA[Math.floor(rng() * betterA.length)];
+              const candA = candsA[newA];
+              let blockerCount = 0;
+              for (let b = 0; b < n; b++) {
+                if (b === idxA) continue;
+                if (pairCost(candA, prepared[b].cands[cur[b]]) > 0) {
+                  blockerCount++;
+                  if (rng() * blockerCount < 1) idxB = b;
+                }
+              }
+              if (idxB >= 0) {
+                newB = bestCandForB(idxA, candA, idxB);
+              }
+            }
+          }
+          if (idxA < 0 || idxB < 0) {
+            idxA = Math.floor(rng() * n);
+            idxB = Math.floor(rng() * (n - 1));
+            if (idxB >= idxA) idxB++;
+            newA = Math.floor(rng() * prepared[idxA].cands.length);
+            newB = Math.floor(rng() * prepared[idxB].cands.length);
+          }
+        }
+
+        if (newA >= 0 && newB >= 0 && (newA !== cur[idxA] || newB !== cur[idxB])) {
+          const dE = evalPairDelta(idxA, newA, idxB, newB);
+          if (dE <= 0 || rng() < Math.exp(-dE / temp)) {
+            cur[idxA] = newA;
+            cur[idxB] = newB;
+            curEnergy += dE;
+            if (curEnergy < bestEnergy) {
+              bestEnergy = curEnergy;
+              best.set(cur);
+            }
+          }
+        }
+      }
+      temp *= cool;
+    }
+
+    // Final deterministic greedy coordinate-descent + single-blocker swap polish from global best
+    cur.set(best);
+    curEnergy = bestEnergy;
+    for (let pass = 0; pass < 2; pass++) {
+      let improved = false;
+      for (let i = 0; i < n; i++) {
+        const cands = prepared[i].cands;
+        let bestLocalC = cur[i];
+        let bestLocalDelta = 0;
+        for (let c = 0; c < cands.length; c++) {
+          if (c === cur[i]) continue;
+          const d = deltaSingle(i, c);
+          if (d < bestLocalDelta - 1e-9) {
+            bestLocalDelta = d;
+            bestLocalC = c;
+          }
+        }
+        if (bestLocalC !== cur[i]) {
+          cur[i] = bestLocalC;
+          curEnergy += bestLocalDelta;
+          improved = true;
+        }
+      }
+      if (!improved) break;
+    }
+
+    for (let i = 0; i < n; i++) {
+      const ci = prepared[i].cands[cur[i]];
+      let hasConflict = ci.hasStaticHit;
+      if (!hasConflict) {
+        for (let j = 0; j < n; j++) {
+          if (j !== i && pairCost(ci, prepared[j].cands[cur[j]]) > 0) {
+            hasConflict = true;
+            break;
+          }
+        }
+      }
+      if (!hasConflict) continue;
+
+      const candsI = prepared[i].cands;
+      let bestSwapDelta = -1e-6;
+      let bestSwap = null;
+      for (let c = 0; c < candsI.length; c++) {
+        if (c === cur[i] || candsI[c].staticOvPx2 >= ci.staticOvPx2 && ci.hasStaticHit) continue;
+        const candI = candsI[c];
+        let blocker = -1;
+        let blockerCount = 0;
+        for (let j = 0; j < n; j++) {
+          if (j === i) continue;
+          if (pairCost(candI, prepared[j].cands[cur[j]]) > 0) {
+            blocker = j;
+            blockerCount++;
+            if (blockerCount > 1) break;
+          }
+        }
+        if (blockerCount !== 1) continue;
+        const candsJ = prepared[blocker].cands;
+        const oldI = prepared[i].cands[cur[i]];
+        const oldJ = candsJ[cur[blocker]];
+        for (let cj = 0; cj < candsJ.length; cj++) {
+          const candJ = candsJ[cj];
+          let dE =
+            candI.unaryCost -
+            oldI.unaryCost +
+            (candJ.unaryCost - oldJ.unaryCost) +
+            (pairCost(candI, candJ) - pairCost(oldI, oldJ));
+          for (let k = 0; k < n; k++) {
+            if (k === i || k === blocker) continue;
+            const ck = prepared[k].cands[cur[k]];
+            dE += pairCost(candI, ck) - pairCost(oldI, ck) + pairCost(candJ, ck) - pairCost(oldJ, ck);
+          }
+          if (dE < bestSwapDelta) {
+            bestSwapDelta = dE;
+            bestSwap = [c, blocker, cj];
+          }
+        }
+      }
+      if (bestSwap) {
+        cur[i] = bestSwap[0];
+        cur[bestSwap[1]] = bestSwap[2];
+        curEnergy += bestSwapDelta;
+      }
+    }
+    best.set(cur);
+
+    const lodHidden = new Uint8Array(n);
+    const computeOverlapPx2 = (i) => {
+      const ci = prepared[i].cands[best[i]];
+      let ov = ci.staticOvPx2;
+      for (let j = 0; j < n; j++) {
+        if (j === i || lodHidden[j]) continue;
+        ov += boxOverlapArea(ci.box, prepared[j].cands[best[j]].box) * invScaleSq;
+      }
+      return ov;
+    };
+
+    if (n >= 8) {
+      for (let guard = 0; guard < n; guard++) {
+        let worstIdx = -1;
+        let worstRatio = 0.35;
+        for (let i = 0; i < n; i++) {
+          if (lodHidden[i]) continue;
+          const item = items[i];
+          if (item.kind !== 'place' || item.isEndpoint) continue;
+          const areaPx2 = Math.max(1e-6, item.boxW * item.boxH * invScaleSq);
+          const ratio = computeOverlapPx2(i) / areaPx2;
+          if (ratio > worstRatio) {
+            worstRatio = ratio;
+            worstIdx = i;
+          }
+        }
+        if (worstIdx < 0) break;
+        lodHidden[worstIdx] = 1;
+      }
+    }
+
+    const out = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const cIdx = best[i];
+      const chosen = prepared[i].cands[cIdx];
+      out[i] = {
+        id: items[i].id,
+        x: chosen.x,
+        y: chosen.y,
+        anchorX: chosen.anchorX,
+        anchorY: chosen.anchorY,
+        distPx: chosen.distPx,
+        box: chosen.box,
+        overlapPx2: computeOverlapPx2(i),
+        lodHidden: Boolean(lodHidden[i]),
+        candidateIdx: cIdx,
+      };
+    }
+    return out;
+  }
+
+  function buildPlaceCandidates(pt, metricsPx, svgPerPx) {
+    const hwPx = metricsPx.width * 0.5;
+    const hhPx = metricsPx.height * 0.5;
+    const rings = [
+      { straightY: 7.5, straightX: 8.5, diag: 5.5, basePen: 0 },
+      { straightY: 17.5, straightX: 18.5, diag: 13.5, basePen: 6.0 },
+      { straightY: 31.0, straightX: 32.0, diag: 28.0, basePen: 14.0 },
+    ];
+    const cands = [];
+    for (let ri = 0; ri < rings.length; ri++) {
+      const r = rings[ri];
+      const offsetsPx = [
+        [0, -(hhPx + r.straightY), 0.0],
+        [0, hhPx + r.straightY, 0.2],
+        [hwPx + r.straightX, 0, 0.4],
+        [-(hwPx + r.straightX), 0, 0.45],
+        [hwPx + r.diag, -(hhPx + r.diag), 0.75],
+        [-(hwPx + r.diag), -(hhPx + r.diag), 0.8],
+        [hwPx + r.diag, hhPx + r.diag, 0.85],
+        [-(hwPx + r.diag), hhPx + r.diag, 0.9],
+      ];
+      for (let oi = 0; oi < offsetsPx.length; oi++) {
+        const [dxPx, dyPx, dirPen] = offsetsPx[oi];
+        const x = pt[0] + dxPx * svgPerPx;
+        const y = pt[1] + dyPx * svgPerPx;
+        cands.push({
+          x,
+          y,
+          anchorX: pt[0],
+          anchorY: pt[1],
+          distPx: Math.hypot(dxPx, dyPx),
+          preferPenalty: r.basePen + dirPen,
+        });
+      }
+    }
+    return cands;
+  }
+
+  function buildArrowCandidates(geom, itemStub, staticObstacles, svgPerPx) {
+    const invScaleSq = 1 / (svgPerPx * svgPerPx);
+    const sampleTs = [0.5, 0.36, 0.64, 0.26, 0.74];
+    const sides = [1, -1];
+    const normalDistsPx = [15, 24, 35, 48, 64];
+    const tangShiftsPx = [0, 18, -18];
+    const primary = geom.samplePoint(0.5);
+    const posSide = [];
+    const negSide = [];
+    let seq = 0;
+
+    for (let ti = 0; ti < sampleTs.length; ti++) {
+      const t = sampleTs[ti];
+      const [ax, ay] = geom.samplePoint(t);
+      const [nx, ny] = geom.sampleNormal(t);
+      const tx = -ny;
+      const ty = nx;
+      for (let si = 0; si < sides.length; si++) {
+        const side = sides[si];
+        for (let di = 0; di < normalDistsPx.length; di++) {
+          const dPx = normalDistsPx[di];
+          for (let ki = 0; ki < tangShiftsPx.length; ki++) {
+            const tangPx = tangShiftsPx[ki];
+            const x = ax + (nx * side * dPx + tx * tangPx) * svgPerPx;
+            const y = ay + (ny * side * dPx + ty * tangPx) * svgPerPx;
+            const distPx = Math.hypot(dPx, tangPx);
+            const primDistPx = Math.hypot(x - primary[0], y - primary[1]) / svgPerPx;
+            const preferPenalty =
+              ti * 1.4 + (side > 0 ? 0 : 1.0) + (tangPx === 0 ? 0 : 1.6) + primDistPx * 0.18;
+            const box = makeBox(x, y, itemStub.boxW, itemStub.boxH, 0);
+            const stat = computeCandidateStaticPenalty(itemStub, box, staticObstacles, invScaleSq, svgPerPx);
+            const entry = {
+              x,
+              y,
+              anchorX: ax,
+              anchorY: ay,
+              distPx,
+              preferPenalty,
+              dPx,
+              sortScore: stat.cost + 1.15 * distPx + preferPenalty,
+              seq: seq++,
+            };
+            if (side > 0) posSide.push(entry);
+            else negSide.push(entry);
+          }
+        }
+      }
+    }
+
+    const cmp = (a, b) => (a.sortScore !== b.sortScore ? a.sortScore - b.sortScore : a.seq - b.seq);
+    posSide.sort(cmp);
+    negSide.sort(cmp);
+
+    // Preserve candidates on both sides and far radii so SA always retains escape routes when another label occupies one side
+    const pickSide = (arr, limit) => {
+      const chosen = arr.slice(0, Math.min(limit, arr.length));
+      const hasFar = chosen.some((c) => c.dPx >= 48);
+      if (!hasFar && chosen.length === limit) {
+        const farCand = arr.find((c) => c.dPx >= 48);
+        if (farCand) chosen[chosen.length - 1] = farCand;
+      }
+      return chosen;
+    };
+
+    const selected = [...pickSide(posSide, 14), ...pickSide(negSide, 14)];
+    selected.sort(cmp);
+    return selected.slice(0, 28).map((c) => ({
+      x: c.x,
+      y: c.y,
+      anchorX: c.anchorX,
+      anchorY: c.anchorY,
+      distPx: c.distPx,
+      preferPenalty: c.preferPenalty,
+    }));
+  }
+
+  function buildPatchCandidates(anchors, itemStub, staticObstacles, svgPerPx, includeZeroCenter) {
+    const invScaleSq = 1 / (svgPerPx * svgPerPx);
+    const offsetsPx = [0, 15, 26, 40, 56];
+    const raw = [];
+    let seq = 0;
+
+    if (includeZeroCenter && anchors.length > 0) {
+      const c0 = anchors[0];
+      const box = makeBox(c0.anchorX, c0.anchorY, itemStub.boxW, itemStub.boxH, 0);
+      const stat = computeCandidateStaticPenalty(itemStub, box, staticObstacles, invScaleSq, svgPerPx);
+      raw.push({
+        x: c0.anchorX,
+        y: c0.anchorY,
+        anchorX: c0.anchorX,
+        anchorY: c0.anchorY,
+        distPx: 0,
+        preferPenalty: 0,
+        sortScore: stat.cost,
+        seq: seq++,
+      });
+    }
+
+    for (let ai = 0; ai < anchors.length; ai++) {
+      const anc = anchors[ai];
+      for (let di = 0; di < offsetsPx.length; di++) {
+        const dPx = offsetsPx[di];
+        if (dPx === 0 && includeZeroCenter) continue;
+        const x = anc.anchorX + anc.nx * dPx * svgPerPx;
+        const y = anc.anchorY + anc.ny * dPx * svgPerPx;
+        const distPx = dPx;
+        const preferPenalty = ai * 0.5 + (dPx === 0 ? 0 : 0.4);
+        const box = makeBox(x, y, itemStub.boxW, itemStub.boxH, 0);
+        const stat = computeCandidateStaticPenalty(itemStub, box, staticObstacles, invScaleSq, svgPerPx);
+        raw.push({
+          x,
+          y,
+          anchorX: anc.anchorX,
+          anchorY: anc.anchorY,
+          distPx,
+          preferPenalty,
+          sortScore: stat.cost + 1.15 * distPx + preferPenalty,
+          seq: seq++,
+        });
+      }
+    }
+
+    raw.sort((a, b) => (a.sortScore !== b.sortScore ? a.sortScore - b.sortScore : a.seq - b.seq));
+    return raw.slice(0, 24).map((c) => ({
+      x: c.x,
+      y: c.y,
+      anchorX: c.anchorX,
+      anchorY: c.anchorY,
+      distPx: c.distPx,
+      preferPenalty: c.preferPenalty,
+    }));
+  }
+
+  function nowMs() {
+    return typeof performance !== 'undefined' && typeof performance.now === 'function'
+      ? performance.now()
+      : Date.now();
+  }
+
   function renderBeatIntoGroups(beat, ctx) {
+    const t0 = nowMs();
     const {
       doc,
       overlayRoot,
@@ -848,9 +1903,19 @@
       resolvePlaceFn,
       volumeBeats,
       initialPhase = 'after',
+      camera = null,
+      viewportWidth,
+      baseMapObstacles = null,
+      preserveBaseTerritory = false,
     } = ctx;
 
-    clearGroup(baseTerritoryGroup);
+    const svgPerPx = Number.isFinite(ctx.svgPerPx)
+      ? ctx.svgPerPx
+      : computeOverlayPixelScale(camera, viewportWidth);
+
+    if (!preserveBaseTerritory) {
+      clearGroup(baseTerritoryGroup);
+    }
     clearGroup(patchesGroup);
     clearGroup(arrowsGroup);
     clearGroup(placesGroup);
@@ -867,9 +1932,14 @@
       warnings: [],
       placeNodesByName: new Map(),
       asyncPendingPlaces: [],
+      activePlaces: [],
+      svgPerPx,
+      layoutMs: 0,
+      labelPlacements: [],
     };
 
     if (!beat || !projector) {
+      suppressDuplicateBaseCities(doc, []);
       if (overlayRoot) {
         overlayRoot.setAttribute('data-beat-id', '');
         overlayRoot.setAttribute('data-settled-count', '0');
@@ -885,10 +1955,8 @@
     const beatYear = beat.year;
     const baseHost = baseTerritoryGroup || patchesGroup;
 
-    // Pre-resolve beat places and populate bounding-box obstacles (rings + place label pills)
-    const occupiedBoxes = [];
-    const resolvedPlaceLayout = new Map();
     const validPlaces = [];
+    const validPlaceByIndex = new Map();
     for (let i = 0; i < beatPlaces.length; i++) {
       const p = beatPlaces[i];
       if (!p || !p.name) continue;
@@ -896,88 +1964,61 @@
       if (r.coord) {
         const pt = projectCoordSafe(projector, r.coord);
         if (pt) {
-          const pillW = estimatePillWidth(p.name, 3.25);
-          const pillH = 3.25 * 1.72;
-          validPlaces.push({ index: i, place: p, pt, pillW, pillH });
-          occupiedBoxes.push(makeBox(pt[0], pt[1], 11, 11, 1.0));
+          const entry = { index: i, id: `place_${i}`, place: p, coord: r.coord, pt };
+          validPlaces.push(entry);
+          validPlaceByIndex.set(i, entry);
+          summary.activePlaces.push({ name: p.name, pt });
         }
       }
     }
 
-    const placedPlaceLabelBoxes = [];
-    for (let i = 0; i < validPlaces.length; i++) {
-      const vp = validPlaces[i];
-      const otherRingBoxes = [];
-      for (let j = 0; j < validPlaces.length; j++) {
-        if (j === i) continue;
-        const other = validPlaces[j];
-        otherRingBoxes.push(makeBox(other.pt[0], other.pt[1], 8.8, 8.8, 0.5));
+    // Suppress overlapping base-map settlements BEFORE harvesting base-map obstacles
+    suppressDuplicateBaseCities(doc, summary.activePlaces);
+
+    if (!preserveBaseTerritory) {
+      const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
+      for (let i = 0; i < settledList.length; i++) {
+        const item = settledList[i];
+        const geom = buildPolygonGeometry(projector, item.polygon);
+        if (!geom) continue;
+        summary.cutoutPaths.push(geom.pathD);
+        createSvgEl(doc, 'path', {
+          d: geom.pathD,
+          class: 'polity-shape rival tj-base-settled',
+          'data-settled-id': item.id,
+          'data-source-patch-id': item.sourcePatchId,
+          'data-faction': item.faction,
+          'data-conquered-year': String(item.conqueredYear),
+          fill: item.tint,
+          stroke: item.tint,
+        }, baseHost);
+        summary.settledCount++;
       }
-      const [relX, relY] = resolvePlaceLabelOffset(
-        vp.pt,
-        vp.pillW,
-        vp.pillH,
-        otherRingBoxes,
-        placedPlaceLabelBoxes
-      );
-      const labelX = vp.pt[0] + relX;
-      const labelY = vp.pt[1] + relY;
-      const paddedLabelBox = makeBox(labelX, labelY, vp.pillW, vp.pillH, 1.2);
-      placedPlaceLabelBoxes.push(paddedLabelBox);
-      occupiedBoxes.push(paddedLabelBox);
-      resolvedPlaceLayout.set(vp.index, {
-        relX,
-        relY,
-        labelX,
-        labelY,
-        pillW: vp.pillW,
-        pillH: vp.pillH,
-      });
+
+      const preMasks = computePreConquestMasks(beat, volumeBeats);
+      for (let i = 0; i < preMasks.length; i++) {
+        const mask = preMasks[i];
+        const geom = buildPolygonGeometry(projector, mask.polygon);
+        if (!geom) continue;
+        summary.cutoutPaths.push(geom.pathD);
+        createSvgEl(doc, 'path', {
+          d: geom.pathD,
+          class: 'polity-shape rival tj-base-prespoiler',
+          'data-prespoiler-id': mask.id,
+          'data-source-patch-id': mask.sourcePatchId,
+          'data-faction': mask.faction,
+          'data-future-year': String(mask.futureYear),
+          fill: mask.tint,
+          stroke: mask.tint,
+        }, baseHost);
+        summary.preSpoilerCount++;
+      }
     }
 
-    // 0A. Event-Driven Base Map: Settled past conquests (pure native base-map fill, ZERO highlight!)
-    const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
-    for (let i = 0; i < settledList.length; i++) {
-      const item = settledList[i];
-      const geom = buildPolygonGeometry(projector, item.polygon);
-      if (!geom) continue;
-      summary.cutoutPaths.push(geom.pathD);
-      createSvgEl(doc, 'path', {
-        d: geom.pathD,
-        class: 'polity-shape rival tj-base-settled',
-        'data-settled-id': item.id,
-        'data-source-patch-id': item.sourcePatchId,
-        'data-faction': item.faction,
-        'data-conquered-year': String(item.conqueredYear),
-        fill: item.tint,
-        stroke: item.tint,
-      }, baseHost);
-      summary.settledCount++;
-    }
+    const endpointNames = new Set();
+    const pendingLabels = [];
+    const arrowGeoms = [];
 
-    // 0B. Event-Driven Base Map: Future un-annexed territories restored to original owner natively (ZERO stickers!)
-    const preMasks = computePreConquestMasks(beat, volumeBeats);
-    for (let i = 0; i < preMasks.length; i++) {
-      const mask = preMasks[i];
-      const geom = buildPolygonGeometry(projector, mask.polygon);
-      if (!geom) continue;
-      summary.cutoutPaths.push(geom.pathD);
-      createSvgEl(doc, 'path', {
-        d: geom.pathD,
-        class: 'polity-shape rival tj-base-prespoiler',
-        'data-prespoiler-id': mask.id,
-        'data-source-patch-id': mask.sourcePatchId,
-        'data-faction': mask.faction,
-        'data-future-year': String(mask.futureYear),
-        fill: mask.tint,
-        stroke: mask.tint,
-      }, baseHost);
-      summary.preSpoilerCount++;
-    }
-
-    // 1. Active Event Territory Changes:
-    //    - Native base-map polygon inside #tongjian-base-territory flips fromFaction -> toFaction
-    //    - Transient highlight cue inside #tj-overlay-patches ONLY exists while on this event
     const patches = Array.isArray(beat.territoryPatches) ? beat.territoryPatches : [];
     for (let i = 0; i < patches.length; i++) {
       const patch = patches[i];
@@ -993,21 +2034,21 @@
         }
         summary.cutoutPaths.push(geom.pathD);
 
-        // 1a. Native base-map territory polygon (transitions fill directly from fromTint -> toTint!)
-        const activeBaseFill = initialPhase === 'before' ? fromTint : toTint;
-        createSvgEl(doc, 'path', {
-          d: geom.pathD,
-          class: `polity-shape rival tj-base-active is-phase-${initialPhase}`,
-          'data-patch-id': patch.id || `patch_${i}`,
-          'data-from-tint': fromTint,
-          'data-to-tint': toTint,
-          'data-from': patch.fromFaction || '',
-          'data-to': patch.toFaction || '',
-          fill: activeBaseFill,
-          stroke: activeBaseFill,
-        }, baseHost);
+        if (!preserveBaseTerritory) {
+          const activeBaseFill = initialPhase === 'before' ? fromTint : toTint;
+          createSvgEl(doc, 'path', {
+            d: geom.pathD,
+            class: `polity-shape rival tj-base-active is-phase-${initialPhase}`,
+            'data-patch-id': patch.id || `patch_${i}`,
+            'data-from-tint': fromTint,
+            'data-to-tint': toTint,
+            'data-from': patch.fromFaction || '',
+            'data-to': patch.toFaction || '',
+            fill: activeBaseFill,
+            stroke: activeBaseFill,
+          }, baseHost);
+        }
 
-        // 1b. Transient highlight cue on top (subtle luminous shimmer + dashed border + pulse-flash target)
         const patId = ensureHatchPattern(doc, defsGroup, toTint);
         const hiFill = patId ? `url(#${patId})` : 'rgba(247, 217, 150, 0.22)';
 
@@ -1044,41 +2085,40 @@
         }, g);
 
         if (patch.label) {
-          const fontSize = 3.05;
-          const boxW = estimatePillWidth(patch.label, fontSize);
-          const boxH = fontSize * 1.72;
-          const resolvedLabel = resolveLabelBoxPosition(
-            [{ anchorX: geom.centroid[0], anchorY: geom.centroid[1], nx: 0, ny: 1 }],
-            boxW,
-            boxH,
-            occupiedBoxes,
-            { includeZeroOffset: true }
-          );
-          if (resolvedLabel.distFromAnchor > 7.5) {
-            appendLabelLeader(
-              doc,
-              g,
-              resolvedLabel.anchorX,
-              resolvedLabel.anchorY,
-              resolvedLabel.x,
-              resolvedLabel.y,
-              boxW,
-              boxH,
-              '#b5452f'
-            );
-          }
-          appendLabelBadge(doc, g, resolvedLabel.x, resolvedLabel.y, patch.label, {
+          const metricsPx = computeChipMetricsPx(patch.label, 'patch');
+          const [cx, cy] = geom.centroid;
+          const diag = Math.SQRT1_2;
+          pendingLabels.push({
+            id: `patch_${i}`,
+            kind: 'patch',
+            isEndpoint: true,
+            label: patch.label,
+            metricsPx,
+            boxW: metricsPx.width * svgPerPx,
+            boxH: metricsPx.height * svgPerPx,
+            primaryX: cx,
+            primaryY: cy,
+            groupEl: g,
             className: 'tj-ov-patch-label',
-            fontSize,
-            bg: 'rgba(255, 252, 245, 0.94)',
-            stroke: '#b5452f',
-            color: '#2b2622',
-            strokeWidth: 0.95,
+            strokeColor: '#b5452f',
+            textColor: '#2b2622',
+            bgColor: 'rgba(255, 252, 245, 0.92)',
+            patchAnchors: [
+              { anchorX: cx, anchorY: cy, nx: 0, ny: 1 },
+              { anchorX: cx, anchorY: cy, nx: 0, ny: -1 },
+              { anchorX: cx, anchorY: cy, nx: 1, ny: 0 },
+              { anchorX: cx, anchorY: cy, nx: -1, ny: 0 },
+              { anchorX: cx, anchorY: cy, nx: diag, ny: diag },
+              { anchorX: cx, anchorY: cy, nx: -diag, ny: diag },
+              { anchorX: cx, anchorY: cy, nx: diag, ny: -diag },
+              { anchorX: cx, anchorY: cy, nx: -diag, ny: -diag },
+            ],
+            includeZeroCenter: true,
           });
-          occupiedBoxes.push(makeBox(resolvedLabel.x, resolvedLabel.y, boxW, boxH, 1.4));
         }
         summary.patchCount++;
       } else if (patch.mode === 'halo' && patch.centerPlace) {
+        endpointNames.add(patch.centerPlace.trim());
         const resolved = resolvePlaceCoordSync(patch.centerPlace, beatPlaces, beatYear, resolvePlaceFn);
         if (!resolved.coord) {
           summary.warnings.push(resolved.warning || `Unresolved halo center "${patch.centerPlace}"`);
@@ -1129,53 +2169,49 @@
         }, g);
 
         if (patch.label) {
-          const fontSize = 3.3;
-          const boxW = estimatePillWidth(patch.label, fontSize);
-          const boxH = fontSize * 1.72;
-          const haloAnchors = [
-            { anchorX: pt[0], anchorY: pt[1] + radius + 4.2, nx: 0, ny: 1 },
-            { anchorX: pt[0], anchorY: pt[1] - radius - 4.2, nx: 0, ny: -1 },
-            { anchorX: pt[0] + radius + 4.2, anchorY: pt[1], nx: 1, ny: 0 },
-            { anchorX: pt[0] - radius - 4.2, anchorY: pt[1], nx: -1, ny: 0 },
-          ];
-          const resolvedLabel = resolveLabelBoxPosition(
-            haloAnchors,
-            boxW,
-            boxH,
-            occupiedBoxes,
-            { includeZeroOffset: true }
-          );
-          if (resolvedLabel.distFromAnchor > 7.5) {
-            appendLabelLeader(
-              doc,
-              g,
-              resolvedLabel.anchorX,
-              resolvedLabel.anchorY,
-              resolvedLabel.x,
-              resolvedLabel.y,
-              boxW,
-              boxH,
-              toTint
-            );
-          }
-          appendLabelBadge(doc, g, resolvedLabel.x, resolvedLabel.y, patch.label, {
+          const metricsPx = computeChipMetricsPx(patch.label, 'halo');
+          const gapY = (metricsPx.height * 0.5 + 4) * svgPerPx;
+          const gapX = (metricsPx.width * 0.5 + 4) * svgPerPx;
+          const diag = Math.SQRT1_2;
+          const gapD = Math.max(gapY, (metricsPx.height * 0.5 + 5) * svgPerPx);
+          pendingLabels.push({
+            id: `halo_${i}`,
+            kind: 'halo',
+            isEndpoint: true,
+            label: patch.label,
+            metricsPx,
+            boxW: metricsPx.width * svgPerPx,
+            boxH: metricsPx.height * svgPerPx,
+            primaryX: pt[0],
+            primaryY: pt[1] + radius + gapY,
+            groupEl: g,
             className: 'tj-ov-halo-label',
-            fontSize,
-            stroke: toTint,
-            color: toTint,
-            strokeWidth: 1.0,
+            strokeColor: toTint,
+            textColor: toTint,
+            bgColor: 'rgba(255, 252, 245, 0.92)',
+            patchAnchors: [
+              { anchorX: pt[0], anchorY: pt[1] + radius + gapY, nx: 0, ny: 1 },
+              { anchorX: pt[0], anchorY: pt[1] - radius - gapY, nx: 0, ny: -1 },
+              { anchorX: pt[0] + radius + gapX, anchorY: pt[1], nx: 1, ny: 0 },
+              { anchorX: pt[0] - radius - gapX, anchorY: pt[1], nx: -1, ny: 0 },
+              { anchorX: pt[0] + (radius + gapD) * diag, anchorY: pt[1] + (radius + gapD) * diag, nx: diag, ny: diag },
+              { anchorX: pt[0] - (radius + gapD) * diag, anchorY: pt[1] + (radius + gapD) * diag, nx: -diag, ny: diag },
+              { anchorX: pt[0] + (radius + gapD) * diag, anchorY: pt[1] - (radius + gapD) * diag, nx: diag, ny: -diag },
+              { anchorX: pt[0] - (radius + gapD) * diag, anchorY: pt[1] - (radius + gapD) * diag, nx: -diag, ny: -diag },
+            ],
+            includeZeroCenter: false,
           });
-          occupiedBoxes.push(makeBox(resolvedLabel.x, resolvedLabel.y, boxW, boxH, 1.4));
         }
         summary.patchCount++;
       }
     }
 
-    // 2. Render battle arrows (transient per event)
     const arrows = Array.isArray(beat.arrows) ? beat.arrows : [];
     for (let i = 0; i < arrows.length; i++) {
       const arrow = arrows[i];
       if (!arrow || !arrow.fromPlace || !arrow.toPlace) continue;
+      endpointNames.add(arrow.fromPlace.trim());
+      endpointNames.add(arrow.toPlace.trim());
 
       const fromRes = resolvePlaceCoordSync(arrow.fromPlace, beatPlaces, beatYear, resolvePlaceFn);
       const toRes = resolvePlaceCoordSync(arrow.toPlace, beatPlaces, beatYear, resolvePlaceFn);
@@ -1202,6 +2238,7 @@
       const bendSign = i % 2 === 0 ? -1 : 1;
       const geom = buildCurvedArrowGeometry(fromPt, toPt, { bendSign });
       if (!geom) continue;
+      arrowGeoms.push(geom);
 
       const tint = arrow.tint || '#b5452f';
       const g = createSvgEl(doc, 'g', {
@@ -1246,151 +2283,252 @@
       }, g);
 
       if (arrow.label) {
-        const fontSize = 3.15;
-        const boxW = estimatePillWidth(arrow.label, fontSize);
-        const boxH = fontSize * 1.72;
-        const sampleTs = [0.5, 0.36, 0.64, 0.28, 0.72];
-        const arrowAnchors = [];
-        for (let si = 0; si < sampleTs.length; si++) {
-          const t = sampleTs[si];
-          const [ax, ay] = geom.samplePoint(t);
-          const [anx, any] = geom.sampleNormal(t);
-          arrowAnchors.push({ anchorX: ax, anchorY: ay, nx: anx, ny: any });
-        }
-        const resolvedLabel = resolveLabelBoxPosition(arrowAnchors, boxW, boxH, occupiedBoxes);
-        if (resolvedLabel.distFromAnchor > 7.5) {
-          appendLabelLeader(
-            doc,
-            g,
-            resolvedLabel.anchorX,
-            resolvedLabel.anchorY,
-            resolvedLabel.x,
-            resolvedLabel.y,
-            boxW,
-            boxH,
-            tint
-          );
-        }
-        appendLabelBadge(doc, g, resolvedLabel.x, resolvedLabel.y, arrow.label, {
+        const metricsPx = computeChipMetricsPx(arrow.label, 'arrow');
+        const mid = geom.samplePoint(0.5);
+        pendingLabels.push({
+          id: `arrow_${i}`,
+          kind: 'arrow',
+          isEndpoint: true,
+          label: arrow.label,
+          metricsPx,
+          boxW: metricsPx.width * svgPerPx,
+          boxH: metricsPx.height * svgPerPx,
+          primaryX: mid[0],
+          primaryY: mid[1],
+          groupEl: g,
           className: 'tj-ov-arrow-label',
-          fontSize,
-          stroke: tint,
-          color: '#2b2622',
-          strokeWidth: 0.9,
+          strokeColor: tint,
+          textColor: '#2b2622',
+          bgColor: 'rgba(255, 252, 245, 0.90)',
+          geom,
         });
-        occupiedBoxes.push(makeBox(resolvedLabel.x, resolvedLabel.y, boxW, boxH, 1.4));
       }
       summary.arrowCount++;
     }
 
-    // 3. Render place highlight circles (interactive for hover/click pulse)
+    const markerScaleStr = svgPerPx.toFixed(4);
     for (let i = 0; i < beatPlaces.length; i++) {
       const place = beatPlaces[i];
       if (!place || !place.name) continue;
-      const res = resolvePlaceCoordSync(place.name, beatPlaces, beatYear, resolvePlaceFn);
-      if (!res.coord) {
-        summary.warnings.push(res.warning || `Unresolved place "${place.name}"`);
-        summary.asyncPendingPlaces.push(place.name);
-        continue;
-      }
-      const pt = projectCoordSafe(projector, res.coord);
-      if (!pt) {
-        summary.warnings.push(`Projection failed for place "${place.name}"`);
+      const vp = validPlaceByIndex.get(i);
+      if (!vp) {
+        const res = resolvePlaceCoordSync(place.name, beatPlaces, beatYear, resolvePlaceFn);
+        if (!res.coord) {
+          summary.warnings.push(res.warning || `Unresolved place "${place.name}"`);
+          summary.asyncPendingPlaces.push(place.name);
+        } else {
+          summary.warnings.push(`Projection failed for place "${place.name}"`);
+        }
         continue;
       }
 
+      const pt = vp.pt;
       const status = place.status || 'auto';
       const g = createSvgEl(doc, 'g', {
         class: `tj-ov-place tj-ov-place-${status}`,
         'data-place': place.name,
         'data-status': status,
-        'data-lng': res.coord[0].toFixed(4),
-        'data-lat': res.coord[1].toFixed(4),
+        'data-lng': vp.coord[0].toFixed(4),
+        'data-lat': vp.coord[1].toFixed(4),
         'data-sx': pt[0].toFixed(2),
         'data-sy': pt[1].toFixed(2),
         transform: `translate(${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})`,
       }, placesGroup);
 
-      createSvgEl(doc, 'circle', {
-        cx: '0',
-        cy: '0',
-        r: '6.8',
-        class: 'tj-ov-place-pulse',
-        fill: 'none',
-        stroke: '#b5452f',
-        'stroke-width': '1.6',
-        'vector-effect': 'non-scaling-stroke',
+      const markerG = createSvgEl(doc, 'g', {
+        class: 'tj-ov-place-marker',
+        transform: `scale(${markerScaleStr})`,
       }, g);
 
       createSvgEl(doc, 'circle', {
         cx: '0',
         cy: '0',
-        r: '4.4',
+        r: '10',
+        class: 'tj-ov-place-pulse',
+        fill: 'none',
+        stroke: '#b5452f',
+        'stroke-width': '1.6',
+        'vector-effect': 'non-scaling-stroke',
+      }, markerG);
+
+      createSvgEl(doc, 'circle', {
+        cx: '0',
+        cy: '0',
+        r: '6.2',
         class: 'tj-ov-place-ring',
         fill: 'rgba(181, 69, 47, 0.14)',
         stroke: status === 'ambiguous' ? '#c6952b' : '#b5452f',
         'stroke-width': '1.5',
         'stroke-dasharray': status === 'ambiguous' ? '2.5 2' : 'none',
         'vector-effect': 'non-scaling-stroke',
-      }, g);
+      }, markerG);
 
       createSvgEl(doc, 'circle', {
         cx: '0',
         cy: '0',
-        r: '1.6',
+        r: '2.4',
         class: 'tj-ov-place-dot',
         fill: '#b5452f',
         stroke: '#fffaf0',
         'stroke-width': '0.9',
         'vector-effect': 'non-scaling-stroke',
-      }, g);
+      }, markerG);
 
-      const placeLayout = resolvedPlaceLayout.get(i) || {
-        relX: 0,
-        relY: -6.8,
-        pillW: estimatePillWidth(place.name, 3.25),
-        pillH: 3.25 * 1.72,
-      };
-      const [edgeX, edgeY] = computeLeaderTargetOnBoxEdge(
-        0,
-        0,
-        placeLayout.relX,
-        placeLayout.relY,
-        placeLayout.pillW,
-        placeLayout.pillH
-      );
-      if (Math.hypot(edgeX, edgeY) > 6.5) {
-        appendLabelLeader(
-          doc,
-          g,
-          0,
-          0,
-          placeLayout.relX,
-          placeLayout.relY,
-          placeLayout.pillW,
-          placeLayout.pillH,
-          status === 'ambiguous' ? '#c6952b' : '#2b4c5e'
-        );
-      }
-
-      appendLabelBadge(doc, g, placeLayout.relX, placeLayout.relY, place.name, {
+      const metricsPx = computeChipMetricsPx(place.name, 'place');
+      pendingLabels.push({
+        id: vp.id,
+        kind: 'place',
+        isEndpoint: endpointNames.has(place.name.trim()),
+        label: place.name,
+        metricsPx,
+        boxW: metricsPx.width * svgPerPx,
+        boxH: metricsPx.height * svgPerPx,
+        primaryX: pt[0],
+        primaryY: pt[1],
+        pt,
+        groupEl: g,
         className: 'tj-ov-place-label',
-        fontSize: 3.25,
-        stroke: status === 'ambiguous' ? '#c6952b' : '#2b4c5e',
-        color: '#26211c',
-        strokeWidth: 0.85,
+        strokeColor: status === 'ambiguous' ? '#c6952b' : '#2b4c5e',
+        textColor: '#26211c',
+        bgColor: 'rgba(255, 252, 245, 0.92)',
       });
 
       summary.placeNodesByName.set(place.name, g);
       summary.placeCount++;
     }
 
+    if (pendingLabels.length > 0) {
+      const baseObs = Array.isArray(baseMapObstacles)
+        ? baseMapObstacles
+        : collectBaseMapObstacles(doc, camera, viewportWidth, svgPerPx);
+      const shaftObs = sampleArrowShaftObstacles(arrowGeoms, svgPerPx);
+      const ringObs = [];
+      const ownRingR = 6.5 * svgPerPx;
+      const clearRingHalf = Math.max(4.5, 9.0 * svgPerPx);
+      for (let i = 0; i < validPlaces.length; i++) {
+        const vp = validPlaces[i];
+        ringObs.push({
+          kind: 'ring',
+          minX: vp.pt[0] - ownRingR,
+          minY: vp.pt[1] - ownRingR,
+          maxX: vp.pt[0] + ownRingR,
+          maxY: vp.pt[1] + ownRingR,
+        });
+        // Wider clearance box applies to arrows, patches, and other cities while letting this city's chip sit snug at ~15px
+        ringObs.push({
+          kind: 'ring',
+          ownerId: vp.id,
+          minX: vp.pt[0] - clearRingHalf,
+          minY: vp.pt[1] - clearRingHalf,
+          maxX: vp.pt[0] + clearRingHalf,
+          maxY: vp.pt[1] + clearRingHalf,
+        });
+      }
+      const staticObstacles = [...baseObs, ...shaftObs, ...ringObs];
+
+      const saItems = pendingLabels.map((meta) => {
+        let candidates;
+        if (meta.kind === 'place') {
+          candidates = buildPlaceCandidates(meta.pt, meta.metricsPx, svgPerPx);
+        } else if (meta.kind === 'arrow') {
+          candidates = buildArrowCandidates(meta.geom, meta, staticObstacles, svgPerPx);
+        } else {
+          candidates = buildPatchCandidates(
+            meta.patchAnchors,
+            meta,
+            staticObstacles,
+            svgPerPx,
+            meta.includeZeroCenter
+          );
+        }
+        return {
+          id: meta.id,
+          kind: meta.kind,
+          isEndpoint: meta.isEndpoint,
+          boxW: meta.boxW,
+          boxH: meta.boxH,
+          primaryX: meta.primaryX,
+          primaryY: meta.primaryY,
+          candidates,
+        };
+      });
+
+      const placements = solveLabelsSA(saItems, staticObstacles, { svgPerPx });
+      summary.labelPlacements = placements;
+
+      for (let i = 0; i < pendingLabels.length; i++) {
+        const meta = pendingLabels[i];
+        const p = placements[i];
+        if (!p) continue;
+
+        if (meta.kind === 'place') {
+          const relX = p.x - meta.pt[0];
+          const relY = p.y - meta.pt[1];
+          const [edgeX, edgeY] = computeLeaderTargetOnBoxEdge(0, 0, relX, relY, meta.boxW, meta.boxH);
+          const edgeDistPx = Math.hypot(edgeX, edgeY) / svgPerPx;
+          if (edgeDistPx > 11) {
+            const leader = appendLabelLeader(
+              doc,
+              meta.groupEl,
+              0,
+              0,
+              relX,
+              relY,
+              meta.boxW,
+              meta.boxH,
+              meta.strokeColor
+            );
+            if (p.lodHidden) addElClass(leader, 'is-lod-hidden');
+          }
+          appendScaledChip(doc, meta.groupEl, relX, relY, meta.label, {
+            kind: 'place',
+            svgPerPx,
+            metrics: meta.metricsPx,
+            className: p.lodHidden ? `${meta.className} is-lod-hidden` : meta.className,
+            stroke: meta.strokeColor,
+            color: meta.textColor,
+            bg: meta.bgColor,
+            strokeWidth: 1,
+          });
+        } else {
+          if (p.distPx > 22) {
+            appendLabelLeader(
+              doc,
+              meta.groupEl,
+              p.anchorX,
+              p.anchorY,
+              p.x,
+              p.y,
+              meta.boxW,
+              meta.boxH,
+              meta.strokeColor
+            );
+          }
+          appendScaledChip(doc, meta.groupEl, p.x, p.y, meta.label, {
+            kind: meta.kind,
+            svgPerPx,
+            metrics: meta.metricsPx,
+            className: meta.className,
+            stroke: meta.strokeColor,
+            color: meta.textColor,
+            bg: meta.bgColor,
+            strokeWidth: 1,
+            strokeOpacity: meta.kind === 'arrow' ? 0.72 : 0.78,
+          });
+        }
+      }
+    }
+
+    summary.layoutMs = Math.max(0, nowMs() - t0);
+
     if (overlayRoot) {
       overlayRoot.setAttribute('data-beat-id', beat.id || '');
       overlayRoot.setAttribute('data-year', String(beat.year || ''));
-      overlayRoot.setAttribute('data-settled-count', String(summary.settledCount));
+      if (!preserveBaseTerritory) {
+        overlayRoot.setAttribute('data-settled-count', String(summary.settledCount));
+        overlayRoot.setAttribute('data-prespoiler-count', String(summary.preSpoilerCount));
+      }
       overlayRoot.setAttribute('data-patch-count', String(summary.patchCount));
-      overlayRoot.setAttribute('data-prespoiler-count', String(summary.preSpoilerCount));
       overlayRoot.setAttribute('data-arrow-count', String(summary.arrowCount));
       overlayRoot.setAttribute('data-place-count', String(summary.placeCount));
       overlayRoot.setAttribute('data-warning-count', String(summary.warnings.length));
@@ -1436,6 +2574,11 @@
     hoveredPlace: null,
     selectedPlace: null,
     lastSummary: null,
+    activePlaces: [],
+    lastLayoutScale: 0.26,
+    lastLayoutMs: 0,
+    inRelayout: false,
+    _didRelayoutThisTick: false,
     asyncResolvedCoords: new Map(),
     warnings: [],
     observersBound: false,
@@ -1446,6 +2589,16 @@
     const style = document.createElement('style');
     style.id = 'tj-overlay-styles';
     style.textContent = [
+      '#grp-settlements .settlement-node.tj-base-suppressed { pointer-events: none; }',
+      '#grp-settlements .settlement-node.tj-base-suppressed .name,',
+      '#grp-settlements .settlement-node.tj-base-suppressed .dot,',
+      '#grp-settlements .settlement-node.tj-base-suppressed .ring,',
+      '#grp-settlements .settlement-node.tj-base-suppressed .cap-ring,',
+      '#grp-settlements .settlement-node.tj-base-suppressed .cap-breath-ring,',
+      '#grp-settlements .settlement-node.tj-base-suppressed .pass-mark,',
+      '#grp-settlements .settlement-node.tj-base-suppressed .pass-gate-icon {',
+      '  display: none !important;',
+      '}',
       '#tongjian-base-territory { pointer-events: none; }',
       '#tongjian-base-territory .tj-base-settled,',
       '#tongjian-base-territory .tj-base-prespoiler { stroke-opacity: 0.25; }',
@@ -1454,6 +2607,20 @@
       '}',
       '#tongjian-overlay { pointer-events: none; }',
       '#tongjian-overlay .tj-ov-place { pointer-events: auto; cursor: pointer; }',
+      '#tongjian-overlay .tj-ov-place .tj-ov-place-label.is-lod-hidden,',
+      '#tongjian-overlay .tj-ov-place .tj-ov-label-leader.is-lod-hidden {',
+      '  opacity: 0;',
+      '  pointer-events: none;',
+      '  transition: opacity 0.16s ease;',
+      '}',
+      '#tongjian-overlay .tj-ov-place:hover .tj-ov-place-label.is-lod-hidden,',
+      '#tongjian-overlay .tj-ov-place.is-hovered .tj-ov-place-label.is-lod-hidden,',
+      '#tongjian-overlay .tj-ov-place.is-selected .tj-ov-place-label.is-lod-hidden,',
+      '#tongjian-overlay .tj-ov-place:hover .tj-ov-label-leader.is-lod-hidden,',
+      '#tongjian-overlay .tj-ov-place.is-hovered .tj-ov-label-leader.is-lod-hidden,',
+      '#tongjian-overlay .tj-ov-place.is-selected .tj-ov-label-leader.is-lod-hidden {',
+      '  opacity: 1;',
+      '}',
       /* Transient event highlight transitions */
       '#tongjian-overlay .tj-ov-patch-after,',
       '#tongjian-overlay .tj-ov-patch-border,',
@@ -1692,13 +2859,33 @@
     if (state.observersBound || typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
     state.observersBound = true;
 
-    // Re-apply leaf cutout clipPath whenever upstream re-renders #grp-polities on snapshot change
     const grpPolities = document.getElementById('grp-polities');
     if (grpPolities) {
       const polObs = new MutationObserver(() => {
         if (state.activeCutoutD) applyPolityCutoutClip(state.activeCutoutD);
       });
       polObs.observe(grpPolities, { childList: true, subtree: true });
+    }
+
+    const grpSettlements = document.getElementById('grp-settlements');
+    if (grpSettlements) {
+      let pendingSettleFrame = null;
+      const setObs = new MutationObserver(() => {
+        if (state.inRelayout) return;
+        suppressDuplicateBaseCities(document, state.activePlaces);
+        if (!state.currentBeat || pendingSettleFrame !== null) return;
+        const schedule =
+          typeof requestAnimationFrame === 'function'
+            ? requestAnimationFrame
+            : (fn) => setTimeout(fn, 0);
+        pendingSettleFrame = schedule(() => {
+          pendingSettleFrame = null;
+          if (!state.inRelayout && state.currentBeat) {
+            relayoutActiveBeat();
+          }
+        });
+      });
+      setObs.observe(grpSettlements, { childList: true });
     }
 
     // Re-sync #map-key header whenever upstream _renderLegendBox rebuilds #map-key
@@ -1934,7 +3121,6 @@
     }
     state.baseTerritoryGroup = baseGrp;
 
-    // 3. Ensure <g id="tongjian-overlay"> exists at top of #camera-rig
     const existing = document.getElementById('tongjian-overlay');
     if (existing) {
       state.overlayRoot = existing;
@@ -1943,6 +3129,7 @@
       state.arrowsGroup = existing.querySelector('#tj-overlay-arrows');
       state.placesGroup = existing.querySelector('#tj-overlay-places');
       bindUpstreamSyncObservers();
+      hookAtlasTypographySync(getAtlasApp());
       return Boolean(state.defsGroup && state.patchesGroup && state.arrowsGroup && state.placesGroup);
     }
 
@@ -1974,6 +3161,121 @@
     });
 
     bindUpstreamSyncObservers();
+    hookAtlasTypographySync(getAtlasApp());
+    return true;
+  }
+
+  function applyFastZoomScale(svgPerPx) {
+    if (!state.overlayRoot) return;
+    const scaleStr = svgPerPx.toFixed(4);
+    const badges = state.overlayRoot.querySelectorAll(
+      '.tj-ov-arrow-label, .tj-ov-patch-label, .tj-ov-halo-label, .tj-ov-place-label'
+    );
+    for (let i = 0; i < badges.length; i++) {
+      const el = badges[i];
+      const bx = el.getAttribute('data-base-x');
+      const by = el.getAttribute('data-base-y');
+      if (bx !== null && by !== null) {
+        el.setAttribute('transform', `translate(${bx}, ${by}) scale(${scaleStr})`);
+      }
+    }
+    const markers = state.overlayRoot.querySelectorAll('.tj-ov-place-marker');
+    for (let i = 0; i < markers.length; i++) {
+      markers[i].setAttribute('transform', `scale(${scaleStr})`);
+    }
+  }
+
+  function relayoutActiveBeat() {
+    if (state.inRelayout || !state.currentBeat || typeof document === 'undefined') return null;
+    if (!ensureOverlaySvgDom()) return null;
+    const app = getAtlasApp();
+    if (!app || !app.projector) return null;
+
+    state.inRelayout = true;
+    state._didRelayoutThisTick = true;
+    try {
+      const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+      const summary = renderBeatIntoGroups(state.currentBeat, {
+        doc: document,
+        overlayRoot: state.overlayRoot,
+        baseTerritoryGroup: state.baseTerritoryGroup,
+        defsGroup: state.defsGroup,
+        patchesGroup: state.patchesGroup,
+        arrowsGroup: state.arrowsGroup,
+        placesGroup: state.placesGroup,
+        projector: app.projector,
+        resolvePlaceFn: resolveViaAtlasSync,
+        volumeBeats: state.volumeBeats,
+        initialPhase: state.flipPhase,
+        camera: app.camera,
+        viewportWidth: vw,
+        preserveBaseTerritory: true,
+      });
+
+      state.placeNodesByName = summary.placeNodesByName;
+      state.activePlaces = summary.activePlaces;
+      state.lastLayoutScale = summary.svgPerPx;
+      state.lastLayoutMs = summary.layoutMs;
+      state.warnings = summary.warnings;
+      state.lastSummary = state.lastSummary
+        ? Object.assign({}, state.lastSummary, {
+            patchCount: summary.patchCount,
+            arrowCount: summary.arrowCount,
+            placeCount: summary.placeCount,
+            warnings: summary.warnings,
+            placeNodesByName: summary.placeNodesByName,
+            activePlaces: summary.activePlaces,
+            svgPerPx: summary.svgPerPx,
+            layoutMs: summary.layoutMs,
+            labelPlacements: summary.labelPlacements,
+          })
+        : summary;
+      syncPlaceHighlightClasses();
+      return summary;
+    } finally {
+      state.inRelayout = false;
+    }
+  }
+
+  function hookAtlasTypographySync(app) {
+    if (!app || app.__tjOverlayTypographyHooked) return false;
+    app.__tjOverlayTypographyHooked = true;
+
+    if (typeof app._rescaleSvgTypography === 'function') {
+      const origRescale = app._rescaleSvgTypography;
+      app._rescaleSvgTypography = function (opts) {
+        const ret = origRescale.apply(this, arguments);
+        if (state.inRelayout) return ret;
+        if (typeof document !== 'undefined') {
+          suppressDuplicateBaseCities(document, state.activePlaces);
+        }
+        if (state.currentBeat) {
+          const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+          const svgPerPx = computeOverlayPixelScale(this.camera, vw);
+          const prevScale = state.lastLayoutScale || svgPerPx;
+          const scaleDrift = Math.abs(svgPerPx - prevScale) / Math.max(0.01, prevScale);
+          if (!opts || !opts.zoomOnly || scaleDrift > 0.12) {
+            relayoutActiveBeat();
+          } else {
+            applyFastZoomScale(svgPerPx);
+          }
+        }
+        return ret;
+      };
+    }
+
+    if (typeof app._finishCameraMotion === 'function') {
+      const origFinish = app._finishCameraMotion;
+      app._finishCameraMotion = function () {
+        state._didRelayoutThisTick = false;
+        const ret = origFinish.apply(this, arguments);
+        if (!state.inRelayout && state.currentBeat && !state._didRelayoutThisTick) {
+          relayoutActiveBeat();
+        }
+        return ret;
+      };
+    }
+
     return true;
   }
 
@@ -2047,6 +3349,8 @@
     clearGroup(state.arrowsGroup);
     clearGroup(state.placesGroup);
     state.placeNodesByName.clear();
+    state.activePlaces = [];
+    suppressDuplicateBaseCities(document, []);
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
 
     const cutoutPaths = [];
@@ -2166,6 +3470,8 @@
       return null;
     }
 
+    hookAtlasTypographySync(app);
+
     const shouldAnimateFlip =
       animate &&
       !prefersReducedMotion() &&
@@ -2174,6 +3480,7 @@
       beat.territoryPatches.length > 0;
 
     const initialPhase = shouldAnimateFlip ? 'before' : 'after';
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
 
     const summary = renderBeatIntoGroups(beat, {
       doc: document,
@@ -2187,12 +3494,17 @@
       resolvePlaceFn: resolveViaAtlasSync,
       volumeBeats: state.volumeBeats,
       initialPhase,
+      camera: app.camera,
+      viewportWidth: vw,
     });
 
     applyPolityCutoutClip(buildPolityCutoutPath(summary.cutoutPaths));
     syncMapKeyEventHeader();
 
     state.placeNodesByName = summary.placeNodesByName;
+    state.activePlaces = summary.activePlaces;
+    state.lastLayoutScale = summary.svgPerPx;
+    state.lastLayoutMs = summary.layoutMs;
     state.warnings = summary.warnings;
     state.lastSummary = summary;
     state.flipPhase = initialPhase;
@@ -2246,11 +3558,15 @@
     state.hoveredPlace = null;
     state.selectedPlace = null;
     state.placeNodesByName.clear();
+    state.activePlaces = [];
     state.warnings = [];
     clearGroup(state.baseTerritoryGroup);
     clearGroup(state.patchesGroup);
     clearGroup(state.arrowsGroup);
     clearGroup(state.placesGroup);
+    if (typeof document !== 'undefined') {
+      suppressDuplicateBaseCities(document, []);
+    }
     applyPolityCutoutClip('');
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
     if (state.overlayRoot) {
@@ -2270,6 +3586,7 @@
     state.mounted = true;
     injectStyles();
     ensureOverlaySvgDom();
+    hookAtlasTypographySync(getAtlasApp());
     ensureConquestHudDom();
 
     if (typeof fetch === 'function') {
@@ -2352,11 +3669,18 @@
     boxOverlapArea,
     resolveLabelBoxPosition,
     nudgeAwayFromPoints,
+    computeOverlayPixelScale,
+    collectBaseMapObstacles,
+    sampleArrowShaftObstacles,
+    segmentsIntersect,
+    solveLabelsSA,
+    suppressDuplicateBaseCities,
     renderBeatIntoGroups,
 
     // Runtime API
     mount,
     renderBeat,
+    relayoutActiveBeat,
     renderYearState,
     clear,
     setVolumeBeats,
@@ -2377,6 +3701,7 @@
       flashingPatchId: state.flashingPatchId,
       hoveredPlace: state.hoveredPlace,
       selectedPlace: state.selectedPlace,
+      lastLayoutMs: state.lastLayoutMs,
       warnings: state.warnings.slice(),
     }),
   };
