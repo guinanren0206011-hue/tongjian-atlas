@@ -2,6 +2,14 @@
  * Tongjian Atlas Studio — SVG Dynamic Tactical Overlay Layer (PR-03)
  * Mounts an independent <g id="tongjian-overlay"> inside #camera-rig in #atlas-svg
  * using jiangshan-map's exact MercatorProjector coordinate space for zero-drift zoom/pan.
+ *
+ * Features:
+ * - Animated conquest territory flip (fromFaction color -> toFaction color + diagonal conquest hatch + luminous dashed frontier)
+ * - Automatic anti-spoiler pre-conquest masking for future annexations within the same coarse upstream snapshot window
+ * - Floating compact Replay / Compare-Before HUD (#tj-conquest-hud)
+ * - Curved Bezier campaign arrows with sweep draw-in animation and tangent-aligned arrowheads
+ * - Interactive place highlight rings with hover/click pulse & bidirectional reader linkage
+ *
  * Pure zero-dependency UMD module (Browser: window.TongjianOverlay; Node: CommonJS exports).
  */
 (function (root, factory) {
@@ -24,9 +32,49 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MAX_MERCATOR_LAT = 85;
   const KM_PER_DEG_LAT = 111.32;
+  const DEFAULT_DEMO_URL = 'data/tongjian/vol_002_demo.json';
+  const SPOILER_WINDOW_YEARS = 15;
+
+  // Canonical faction palette aligned with jiangshan-map's atlas_boot.js
+  const FACTION_TINTS = Object.freeze({
+    秦: '#3d3934',
+    魏: '#7a4988',
+    赵: '#b54434',
+    韩: '#d46b27',
+    齐: '#2b7270',
+    楚: '#2d6b3f',
+    燕: '#365880',
+    蜀: '#8c6239',
+    巴: '#52788a',
+    卫: '#5f7d8c',
+    宋: '#8a5a36',
+    周: '#2585a3',
+    鲁: '#c4516c',
+    郑: '#1c7eb2',
+    越: '#4e6da6',
+    中山: '#4f8f44',
+    义渠: '#c4942b',
+    汉: '#9e352b',
+    西汉: '#9e352b',
+    东汉: '#9e352b',
+    唐: '#b8762c',
+    宋朝: '#3c6e71',
+    明: '#a6382e',
+    清: '#2e5266',
+  });
+
+  function getFactionTint(factionName, fallback = '#6b645c') {
+    if (!factionName || typeof factionName !== 'string') return fallback;
+    const key = factionName.trim();
+    return FACTION_TINTS[key] || fallback;
+  }
+
+  function sanitizeColorId(color) {
+    return String(color || 'default').replace(/[^a-zA-Z0-9]/g, '');
+  }
 
   /* --------------------------------------------------------------------------
-     Pure Geometry & Coordinate Helpers (unit-testable in Node)
+     Pure Geometry, Coordinate & Anti-Spoiler Helpers (unit-testable in Node)
      -------------------------------------------------------------------------- */
 
   function isValidCoordTuple(coord) {
@@ -107,8 +155,6 @@
 
   /**
    * Compute curved quadratic Bezier campaign arrow geometry between two SVG points.
-   * Pulls tip back slightly from destination center so city marker remains visible,
-   * and builds a tangent-aligned arrowhead polygon.
    */
   function buildCurvedArrowGeometry(fromPt, toPt, options = {}) {
     if (!isValidCoordTuple(fromPt) || !isValidCoordTuple(toPt)) return null;
@@ -122,7 +168,6 @@
     const ux = dx / dist;
     const uy = dy / dist;
 
-    // Leave subtle breathing room around start/end city anchors
     const startTrim = Math.min(dist * 0.14, options.startTrim !== undefined ? options.startTrim : 4.2);
     const endTrim = Math.min(dist * 0.18, options.endTrim !== undefined ? options.endTrim : 6.0);
 
@@ -131,7 +176,6 @@
     const ex = x2 - ux * endTrim;
     const ey = y2 - uy * endTrim;
 
-    // Perpendicular normal for graceful campaign arc curvature
     const bendRatio = options.bendRatio !== undefined ? options.bendRatio : 0.18;
     const bendSign = options.bendSign !== undefined ? options.bendSign : -1;
     const nx = -uy * bendSign;
@@ -141,11 +185,9 @@
     const cx = (sx + ex) * 0.5 + nx * offset;
     const cy = (sy + ey) * 0.5 + ny * offset;
 
-    // Quadratic Bezier midpoint at t = 0.5
     const midX = 0.25 * sx + 0.5 * cx + 0.25 * ex;
     const midY = 0.25 * sy + 0.5 * cy + 0.25 * ey;
 
-    // Tangent at t = 1 points from control point (cx, cy) -> end (ex, ey)
     const tdx = ex - cx;
     const tdy = ey - cy;
     const tLen = Math.hypot(tdx, tdy) || 1;
@@ -157,7 +199,6 @@
     const headLen = Math.max(4.5, Math.min(8.5, dist * 0.14));
     const headHalfW = headLen * 0.48;
 
-    // Pull stroke end slightly inside arrowhead base so round stroke cap doesn't poke past tip
     const lineEndX = ex - tux * (headLen * 0.65);
     const lineEndY = ey - tuy * (headLen * 0.65);
 
@@ -226,6 +267,50 @@
     };
   }
 
+  /**
+   * Compute anti-spoiler pre-conquest polygon masks for territories that will only be annexed
+   * in a LATER beat within the same coarse upstream phase window (e.g. Hanzhong is still Chu in -316
+   * even though upstream s_zhanguo_b0 paints -316..-307 together as Qin).
+   */
+  function computePreConquestMasks(currentBeat, volumeBeats, windowYears = SPOILER_WINDOW_YEARS) {
+    if (!currentBeat || !Number.isInteger(currentBeat.year) || !Array.isArray(volumeBeats)) {
+      return [];
+    }
+    const currentPatchIds = new Set(
+      (Array.isArray(currentBeat.territoryPatches) ? currentBeat.territoryPatches : [])
+        .map((p) => p && p.id)
+        .filter(Boolean)
+    );
+
+    const masks = [];
+    const seenIds = new Set();
+    for (let i = 0; i < volumeBeats.length; i++) {
+      const futureBeat = volumeBeats[i];
+      if (!futureBeat || !Number.isInteger(futureBeat.year)) continue;
+      const dt = futureBeat.year - currentBeat.year;
+      if (dt <= 0 || dt > windowYears) continue;
+      if (!Array.isArray(futureBeat.territoryPatches)) continue;
+
+      for (let j = 0; j < futureBeat.territoryPatches.length; j++) {
+        const p = futureBeat.territoryPatches[j];
+        if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
+        if (currentPatchIds.has(p.id) || seenIds.has(p.id)) continue;
+        seenIds.add(p.id);
+        const regionShort = String(p.label || '').replace(/(?:归|入).*$/, '').trim() || '原境';
+        masks.push({
+          id: `prespoiler_${p.id}`,
+          sourcePatchId: p.id,
+          futureYear: futureBeat.year,
+          faction: p.fromFaction,
+          tint: getFactionTint(p.fromFaction),
+          label: `${regionShort}（仍属${p.fromFaction}）`,
+          polygon: p.polygon,
+        });
+      }
+    }
+    return masks;
+  }
+
   /* --------------------------------------------------------------------------
      SVG DOM Builders (compatible with Browser SVG and minimal Node mock DOM)
      -------------------------------------------------------------------------- */
@@ -250,6 +335,49 @@
     while (el && el.firstChild) {
       el.removeChild(el.firstChild);
     }
+  }
+
+  function ensureHatchPattern(doc, defsGroup, tint) {
+    if (!defsGroup) return null;
+    const patId = `tj-hatch-${sanitizeColorId(tint)}`;
+    if (typeof doc.getElementById === 'function' && doc.getElementById(patId)) {
+      return patId;
+    }
+    // Also check children for Node mock DOM
+    if (Array.isArray(defsGroup.children)) {
+      for (let i = 0; i < defsGroup.children.length; i++) {
+        if (defsGroup.children[i].getAttribute('id') === patId) return patId;
+      }
+    }
+
+    const pat = createSvgEl(doc, 'pattern', {
+      id: patId,
+      width: '5.5',
+      height: '5.5',
+      patternUnits: 'userSpaceOnUse',
+      patternTransform: 'rotate(38)',
+    }, defsGroup);
+
+    createSvgEl(doc, 'rect', {
+      x: '0',
+      y: '0',
+      width: '5.5',
+      height: '5.5',
+      fill: tint,
+      'fill-opacity': '0.68',
+    }, pat);
+
+    createSvgEl(doc, 'line', {
+      x1: '0',
+      y1: '0',
+      x2: '0',
+      y2: '5.5',
+      stroke: '#f7e6c4',
+      'stroke-opacity': '0.52',
+      'stroke-width': '1.25',
+    }, pat);
+
+    return patId;
   }
 
   function estimatePillWidth(label, fontSize) {
@@ -277,7 +405,7 @@
       width: boxW.toFixed(2),
       height: boxH.toFixed(2),
       rx: (boxH * 0.44).toFixed(2),
-      fill: opts.bg || 'rgba(255, 252, 245, 0.90)',
+      fill: opts.bg || 'rgba(255, 252, 245, 0.92)',
       stroke: opts.stroke || '#3d3934',
       'stroke-width': opts.strokeWidth || 0.75,
       'vector-effect': 'non-scaling-stroke',
@@ -322,11 +450,23 @@
   }
 
   /**
-   * Core pure-ish renderer that clears previous overlay nodes and renders a TongjianBeat
-   * into { patchesGroup, arrowsGroup, placesGroup }. Never throws on missing places.
+   * Core renderer that clears previous overlay nodes and renders a TongjianBeat
+   * (plus optional anti-spoiler pre-conquest masks from future beats) into SVG groups.
+   * Never throws on missing places.
    */
   function renderBeatIntoGroups(beat, ctx) {
-    const { doc, overlayRoot, patchesGroup, arrowsGroup, placesGroup, projector, resolvePlaceFn } = ctx;
+    const {
+      doc,
+      overlayRoot,
+      defsGroup,
+      patchesGroup,
+      arrowsGroup,
+      placesGroup,
+      projector,
+      resolvePlaceFn,
+      volumeBeats,
+      initialPhase = 'after',
+    } = ctx;
 
     clearGroup(patchesGroup);
     clearGroup(arrowsGroup);
@@ -336,6 +476,7 @@
       beatId: beat && beat.id ? beat.id : null,
       year: beat && beat.year ? beat.year : null,
       patchCount: 0,
+      preSpoilerCount: 0,
       arrowCount: 0,
       placeCount: 0,
       warnings: [],
@@ -347,6 +488,7 @@
       if (overlayRoot) {
         overlayRoot.setAttribute('data-beat-id', '');
         overlayRoot.setAttribute('data-patch-count', '0');
+        overlayRoot.setAttribute('data-prespoiler-count', '0');
         overlayRoot.setAttribute('data-arrow-count', '0');
         overlayRoot.setAttribute('data-place-count', '0');
       }
@@ -368,12 +510,50 @@
       }
     }
 
-    // 1. Render territoryPatches (polygon & halo modes)
+    // 0. Render anti-spoiler pre-conquest masks (territories not yet annexed in currentBeat.year)
+    const preMasks = computePreConquestMasks(beat, volumeBeats);
+    for (let i = 0; i < preMasks.length; i++) {
+      const mask = preMasks[i];
+      const geom = buildPolygonGeometry(projector, mask.polygon);
+      if (!geom) continue;
+
+      const g = createSvgEl(doc, 'g', {
+        class: 'tj-ov-prespoiler',
+        'data-prespoiler-id': mask.id,
+        'data-faction': mask.faction,
+        'data-future-year': String(mask.futureYear),
+      }, patchesGroup);
+
+      createSvgEl(doc, 'path', {
+        d: geom.pathD,
+        fill: mask.tint,
+        'fill-opacity': '0.72',
+        stroke: 'rgba(255, 250, 240, 0.7)',
+        'stroke-width': '1.2',
+        'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke',
+      }, g);
+
+      const [lx, ly] = nudgeAwayFromPoints([geom.centroid[0], geom.centroid[1]], occupiedPts, 12);
+      occupiedPts.push([lx, ly]);
+      appendLabelBadge(doc, g, lx, ly, mask.label, {
+        className: 'tj-ov-prespoiler-label',
+        fontSize: 2.9,
+        bg: 'rgba(255, 252, 245, 0.82)',
+        stroke: mask.tint,
+        color: mask.tint,
+        strokeWidth: 0.7,
+      });
+      summary.preSpoilerCount++;
+    }
+
+    // 1. Render territoryPatches (polygon flip stack & halo modes)
     const patches = Array.isArray(beat.territoryPatches) ? beat.territoryPatches : [];
     for (let i = 0; i < patches.length; i++) {
       const patch = patches[i];
       if (!patch || !patch.mode) continue;
-      const tint = patch.tint || '#3d3934';
+      const toTint = patch.tint || getFactionTint(patch.toFaction, '#3d3934');
+      const fromTint = getFactionTint(patch.fromFaction, '#7c756d');
 
       if (patch.mode === 'polygon' && Array.isArray(patch.polygon)) {
         const geom = buildPolygonGeometry(projector, patch.polygon);
@@ -381,45 +561,66 @@
           summary.warnings.push(`Patch "${patch.id}" has invalid polygon coordinates`);
           continue;
         }
+
+        const patId = ensureHatchPattern(doc, defsGroup, toTint);
+        const afterFill = patId ? `url(#${patId})` : toTint;
+
         const g = createSvgEl(doc, 'g', {
-          class: 'tj-ov-patch tj-ov-patch-polygon',
+          class: `tj-ov-patch tj-ov-patch-polygon is-phase-${initialPhase}`,
           'data-patch-id': patch.id || `patch_${i}`,
           'data-mode': 'polygon',
           'data-from': patch.fromFaction || '',
           'data-to': patch.toFaction || '',
+          'data-from-tint': fromTint,
+          'data-to-tint': toTint,
         }, patchesGroup);
 
+        // Layer A: Before-conquest plate in original owner's color (masks premature base snapshot)
         createSvgEl(doc, 'path', {
           d: geom.pathD,
-          class: 'tj-ov-patch-fill',
-          fill: tint,
-          'fill-opacity': '0.38',
-          stroke: '#fffaf0',
-          'stroke-width': '2.4',
+          class: 'tj-ov-patch-before',
+          fill: fromTint,
+          'fill-opacity': '0.76',
+          stroke: 'rgba(255, 250, 240, 0.85)',
+          'stroke-width': '1.6',
           'stroke-linejoin': 'round',
           'vector-effect': 'non-scaling-stroke',
         }, g);
 
+        // Layer B: After-conquest hatched conquest fill (fades smoothly from 0 -> 1 during flip)
+        createSvgEl(doc, 'path', {
+          d: geom.pathD,
+          class: 'tj-ov-patch-after',
+          fill: afterFill,
+          'fill-opacity': '1',
+          stroke: '#fffaf0',
+          'stroke-width': '2.8',
+          'stroke-linejoin': 'round',
+          'vector-effect': 'non-scaling-stroke',
+        }, g);
+
+        // Layer C: Crisp high-contrast dashed new-frontier border (warm gold + vermilion accent)
         createSvgEl(doc, 'path', {
           d: geom.pathD,
           class: 'tj-ov-patch-border',
           fill: 'none',
-          stroke: tint,
-          'stroke-width': '1.8',
-          'stroke-dasharray': '5 3',
+          stroke: '#d89b32',
+          'stroke-width': '2.1',
+          'stroke-dasharray': '5.5 3',
           'stroke-linejoin': 'round',
           'vector-effect': 'non-scaling-stroke',
         }, g);
 
         if (patch.label) {
-          const [lx, ly] = nudgeAwayFromPoints([geom.centroid[0], geom.centroid[1] + 4.5], occupiedPts, 13);
+          const [lx, ly] = nudgeAwayFromPoints([geom.centroid[0], geom.centroid[1] + 7.5], occupiedPts, 17);
           occupiedPts.push([lx, ly]);
           appendLabelBadge(doc, g, lx, ly, patch.label, {
             className: 'tj-ov-patch-label',
-            fontSize: 3.1,
-            stroke: tint,
-            color: tint,
-            strokeWidth: 0.9,
+            fontSize: 3.05,
+            bg: 'rgba(255, 252, 245, 0.94)',
+            stroke: '#b5452f',
+            color: '#2b2622',
+            strokeWidth: 0.95,
           });
         }
         summary.patchCount++;
@@ -437,37 +638,54 @@
         }
         const radius = kmToSvgRadius(projector, resolved.coord[0], resolved.coord[1], patch.radiusKm || 65);
         const g = createSvgEl(doc, 'g', {
-          class: 'tj-ov-patch tj-ov-patch-halo',
+          class: `tj-ov-patch tj-ov-patch-halo is-phase-${initialPhase}`,
           'data-patch-id': patch.id || `halo_${i}`,
           'data-mode': 'halo',
           'data-center-place': patch.centerPlace,
+          'data-from': patch.fromFaction || '',
+          'data-to': patch.toFaction || '',
           'data-sx': pt[0].toFixed(2),
           'data-sy': pt[1].toFixed(2),
         }, patchesGroup);
 
-        // Outer translucent encroachment aura
+        // Before-state subtle native ring
+        createSvgEl(doc, 'circle', {
+          cx: pt[0].toFixed(2),
+          cy: pt[1].toFixed(2),
+          r: (radius * 0.72).toFixed(2),
+          class: 'tj-ov-patch-before',
+          fill: fromTint,
+          'fill-opacity': '0.28',
+          stroke: fromTint,
+          'stroke-width': '1.2',
+          'vector-effect': 'non-scaling-stroke',
+        }, g);
+
+        // Outer translucent encroachment aura (after-state)
         createSvgEl(doc, 'circle', {
           cx: pt[0].toFixed(2),
           cy: pt[1].toFixed(2),
           r: radius.toFixed(2),
-          fill: tint,
-          'fill-opacity': '0.20',
-          stroke: tint,
-          'stroke-width': '1.6',
-          'stroke-dasharray': '4 3',
+          class: 'tj-ov-patch-after',
+          fill: toTint,
+          'fill-opacity': '0.24',
+          stroke: toTint,
+          'stroke-width': '1.9',
+          'stroke-dasharray': '4.5 3',
           'vector-effect': 'non-scaling-stroke',
         }, g);
 
-        // Inner concentrated ring
+        // Inner concentrated encroachment ring
         createSvgEl(doc, 'circle', {
           cx: pt[0].toFixed(2),
           cy: pt[1].toFixed(2),
           r: (radius * 0.56).toFixed(2),
-          fill: tint,
-          'fill-opacity': '0.16',
-          stroke: tint,
-          'stroke-opacity': '0.55',
-          'stroke-width': '1.0',
+          class: 'tj-ov-patch-after',
+          fill: toTint,
+          'fill-opacity': '0.18',
+          stroke: '#d89b32',
+          'stroke-opacity': '0.78',
+          'stroke-width': '1.1',
           'vector-effect': 'non-scaling-stroke',
         }, g);
 
@@ -475,8 +693,8 @@
           appendLabelBadge(doc, g, pt[0], pt[1] + radius + 4.2, patch.label, {
             className: 'tj-ov-halo-label',
             fontSize: 3.3,
-            stroke: tint,
-            color: tint,
+            stroke: toTint,
+            color: toTint,
             strokeWidth: 1.0,
           });
         }
@@ -512,14 +730,13 @@
         continue;
       }
 
-      // Alternate bend direction slightly when multiple arrows exist to prevent overlapping labels
       const bendSign = i % 2 === 0 ? -1 : 1;
       const geom = buildCurvedArrowGeometry(fromPt, toPt, { bendSign });
       if (!geom) continue;
 
       const tint = arrow.tint || '#b5452f';
       const g = createSvgEl(doc, 'g', {
-        class: 'tj-ov-arrow',
+        class: `tj-ov-arrow is-phase-${initialPhase}`,
         'data-from': arrow.fromPlace,
         'data-to': arrow.toPlace,
         'data-faction': arrow.faction || '',
@@ -532,9 +749,10 @@
       // Contrast halo casing beneath arrow shaft
       createSvgEl(doc, 'path', {
         d: geom.pathD,
+        class: 'tj-ov-arrow-casing',
         fill: 'none',
-        stroke: 'rgba(255, 250, 240, 0.88)',
-        'stroke-width': '4.4',
+        stroke: 'rgba(255, 250, 240, 0.90)',
+        'stroke-width': '4.6',
         'stroke-linecap': 'round',
         'vector-effect': 'non-scaling-stroke',
       }, g);
@@ -545,7 +763,7 @@
         class: 'tj-ov-arrow-shaft',
         fill: 'none',
         stroke: tint,
-        'stroke-width': '2.3',
+        'stroke-width': '2.4',
         'stroke-linecap': 'round',
         'vector-effect': 'non-scaling-stroke',
       }, g);
@@ -556,7 +774,7 @@
         class: 'tj-ov-arrow-head',
         fill: tint,
         stroke: '#fffaf0',
-        'stroke-width': '0.9',
+        'stroke-width': '0.95',
         'stroke-linejoin': 'round',
         'vector-effect': 'non-scaling-stroke',
       }, g);
@@ -657,9 +875,11 @@
       overlayRoot.setAttribute('data-beat-id', beat.id || '');
       overlayRoot.setAttribute('data-year', String(beat.year || ''));
       overlayRoot.setAttribute('data-patch-count', String(summary.patchCount));
+      overlayRoot.setAttribute('data-prespoiler-count', String(summary.preSpoilerCount));
       overlayRoot.setAttribute('data-arrow-count', String(summary.arrowCount));
       overlayRoot.setAttribute('data-place-count', String(summary.placeCount));
       overlayRoot.setAttribute('data-warning-count', String(summary.warnings.length));
+      overlayRoot.setAttribute('data-flip-phase', initialPhase);
       if (summary.warnings.length > 0) {
         overlayRoot.setAttribute('data-warnings', summary.warnings.join(' | '));
       } else {
@@ -677,10 +897,19 @@
   const state = {
     mounted: false,
     overlayRoot: null,
+    defsGroup: null,
     patchesGroup: null,
     arrowsGroup: null,
     placesGroup: null,
+    hudEl: null,
+    hudSummaryEl: null,
+    hudPhaseEl: null,
+    btnReplay: null,
+    btnCompare: null,
+    volumeBeats: [],
     currentBeat: null,
+    flipPhase: 'after', // 'before' | 'after'
+    flipTimer: null,
     placeNodesByName: new Map(),
     hoveredPlace: null,
     selectedPlace: null,
@@ -696,6 +925,33 @@
     style.textContent = [
       '#tongjian-overlay { pointer-events: none; }',
       '#tongjian-overlay .tj-ov-place { pointer-events: auto; cursor: pointer; }',
+      /* Before / After Conquest Flip Transitions (static at rest -> zero drag FPS cost) */
+      '#tongjian-overlay .tj-ov-patch-after,',
+      '#tongjian-overlay .tj-ov-patch-border,',
+      '#tongjian-overlay .tj-ov-patch-label,',
+      '#tongjian-overlay .tj-ov-halo-label,',
+      '#tongjian-overlay .tj-ov-arrow {',
+      '  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);',
+      '}',
+      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-after,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-border,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-patch-label,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-before .tj-ov-halo-label {',
+      '  opacity: 0;',
+      '}',
+      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-patch-after,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-patch-border,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-patch-label,',
+      '#tongjian-overlay .tj-ov-patch.is-phase-after .tj-ov-halo-label {',
+      '  opacity: 1;',
+      '}',
+      '#tongjian-overlay .tj-ov-arrow.is-phase-before {',
+      '  opacity: 0.22;',
+      '}',
+      '#tongjian-overlay .tj-ov-arrow.is-phase-after {',
+      '  opacity: 1;',
+      '}',
+      /* Place hover & select pulse */
       '#tongjian-overlay .tj-ov-place-pulse { opacity: 0; transform-box: fill-box; transform-origin: center; }',
       '#tongjian-overlay .tj-ov-place.is-hovered .tj-ov-place-pulse,',
       '#tongjian-overlay .tj-ov-place.is-selected .tj-ov-place-pulse {',
@@ -723,7 +979,69 @@
       '  0% { transform: scale(0.85); opacity: 0.92; }',
       '  100% { transform: scale(2.15); opacity: 0; }',
       '}',
+      /* Conquest Replay / Compare Floating HUD */
+      '#tj-conquest-hud {',
+      '  position: fixed;',
+      '  top: 108px;',
+      '  left: 16px;',
+      '  z-index: 44;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 8px;',
+      '  padding: 6px 10px;',
+      '  background: rgba(247, 243, 234, 0.94);',
+      '  backdrop-filter: blur(8px);',
+      '  -webkit-backdrop-filter: blur(8px);',
+      '  border: 1px solid rgba(43, 38, 34, 0.16);',
+      '  border-radius: 10px;',
+      '  box-shadow: 0 8px 22px rgba(43, 38, 34, 0.14);',
+      '  font-family: var(--sans-stack, "Noto Sans SC", "Microsoft YaHei", sans-serif);',
+      '  font-size: 12px;',
+      '  color: var(--text-main, #2b2622);',
+      '}',
+      '#tj-conquest-hud.is-hidden { display: none; }',
+      '.tj-hud-summary { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }',
+      '.tj-hud-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,0.8); }',
+      '.tj-hud-phase {',
+      '  padding: 1px 6px;',
+      '  font-size: 11px;',
+      '  font-weight: 600;',
+      '  border-radius: 999px;',
+      '  background: rgba(181, 69, 47, 0.12);',
+      '  color: #b5452f;',
+      '}',
+      '.tj-hud-phase.is-before {',
+      '  background: rgba(43, 114, 112, 0.14);',
+      '  color: #2b5f5d;',
+      '}',
+      '.tj-hud-btn {',
+      '  height: 25px;',
+      '  padding: 0 8px;',
+      '  font-size: 11.5px;',
+      '  font-weight: 600;',
+      '  color: #2b2622;',
+      '  background: #fffdf8;',
+      '  border: 1px solid rgba(43, 38, 34, 0.18);',
+      '  border-radius: 6px;',
+      '  cursor: pointer;',
+      '  transition: all 0.12s ease;',
+      '}',
+      '.tj-hud-btn:hover {',
+      '  border-color: #b5452f;',
+      '  color: #b5452f;',
+      '  background: #fff5ee;',
+      '}',
+      '.tj-hud-btn.is-active {',
+      '  background: #b5452f;',
+      '  border-color: #b5452f;',
+      '  color: #fffaf3;',
+      '}',
       '@media (prefers-reduced-motion: reduce) {',
+      '  #tongjian-overlay .tj-ov-patch-after,',
+      '  #tongjian-overlay .tj-ov-patch-border,',
+      '  #tongjian-overlay .tj-ov-patch-label,',
+      '  #tongjian-overlay .tj-ov-halo-label,',
+      '  #tongjian-overlay .tj-ov-arrow { transition: none; }',
       '  #tongjian-overlay .tj-ov-place.is-hovered .tj-ov-place-pulse,',
       '  #tongjian-overlay .tj-ov-place.is-selected .tj-ov-place-pulse {',
       '    animation: none;',
@@ -740,15 +1058,176 @@
       : null;
   }
 
+  function prefersReducedMotion() {
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function ensureConquestHudDom() {
+    if (typeof document === 'undefined') return false;
+    if (state.hudEl && document.body.contains(state.hudEl)) return true;
+
+    const hud = document.createElement('div');
+    hud.id = 'tj-conquest-hud';
+    hud.className = 'is-hidden';
+    hud.setAttribute('role', 'region');
+    hud.setAttribute('aria-label', '疆域易手演进控制');
+
+    const summarySpan = document.createElement('span');
+    summarySpan.id = 'tj-hud-summary';
+    summarySpan.className = 'tj-hud-summary';
+
+    const phaseSpan = document.createElement('span');
+    phaseSpan.id = 'tj-hud-phase';
+    phaseSpan.className = 'tj-hud-phase';
+
+    const btnReplay = document.createElement('button');
+    btnReplay.id = 'tj-btn-replay-flip';
+    btnReplay.className = 'tj-hud-btn';
+    btnReplay.type = 'button';
+    btnReplay.textContent = '↺ 重播易手';
+    btnReplay.title = '重播原属国向占领国翻色演进动画';
+
+    const btnCompare = document.createElement('button');
+    btnCompare.id = 'tj-btn-compare-before';
+    btnCompare.className = 'tj-hud-btn';
+    btnCompare.type = 'button';
+    btnCompare.textContent = '对照变动前';
+    btnCompare.setAttribute('aria-pressed', 'false');
+    btnCompare.title = '切换查看本事件发生前的原属国疆域';
+
+    btnReplay.addEventListener('click', () => replayFlip());
+    btnCompare.addEventListener('click', () => {
+      setFlipPhase(state.flipPhase === 'before' ? 'after' : 'before');
+    });
+
+    hud.appendChild(summarySpan);
+    hud.appendChild(phaseSpan);
+    hud.appendChild(btnReplay);
+    hud.appendChild(btnCompare);
+    document.body.appendChild(hud);
+
+    state.hudEl = hud;
+    state.hudSummaryEl = summarySpan;
+    state.hudPhaseEl = phaseSpan;
+    state.btnReplay = btnReplay;
+    state.btnCompare = btnCompare;
+    return true;
+  }
+
+  function updateConquestHud(beat) {
+    if (!ensureConquestHudDom()) return;
+    const patches = beat && Array.isArray(beat.territoryPatches) ? beat.territoryPatches : [];
+    if (!patches.length) {
+      state.hudEl.classList.add('is-hidden');
+      return;
+    }
+
+    state.hudEl.classList.remove('is-hidden');
+    const fromSet = Array.from(new Set(patches.map((p) => p.fromFaction).filter(Boolean)));
+    const toSet = Array.from(new Set(patches.map((p) => p.toFaction).filter(Boolean)));
+    const fromTint = getFactionTint(fromSet[0]);
+    const toTint = patches[0].tint || getFactionTint(toSet[0]);
+
+    // Build summary strictly via textContent/DOM nodes (XSS-safe)
+    while (state.hudSummaryEl.firstChild) state.hudSummaryEl.removeChild(state.hudSummaryEl.firstChild);
+    const dFrom = document.createElement('span');
+    dFrom.className = 'tj-hud-dot';
+    dFrom.style.background = fromTint;
+    const txt = document.createElement('span');
+    txt.textContent = `${fromSet.join('·')} → ${toSet.join('·')}`;
+    const dTo = document.createElement('span');
+    dTo.className = 'tj-hud-dot';
+    dTo.style.background = toTint;
+    state.hudSummaryEl.appendChild(dFrom);
+    state.hudSummaryEl.appendChild(txt);
+    state.hudSummaryEl.appendChild(dTo);
+
+    syncHudPhaseUi();
+  }
+
+  function syncHudPhaseUi() {
+    if (!state.hudPhaseEl || !state.btnCompare) return;
+    const isBefore = state.flipPhase === 'before';
+    state.hudPhaseEl.textContent = isBefore ? '变动前（原属）' : '变动后（新并）';
+    state.hudPhaseEl.classList.toggle('is-before', isBefore);
+    state.btnCompare.textContent = isBefore ? '切回变动后' : '对照变动前';
+    state.btnCompare.classList.toggle('is-active', isBefore);
+    state.btnCompare.setAttribute('aria-pressed', String(isBefore));
+  }
+
+  function setFlipPhase(phase) {
+    if (state.flipTimer) {
+      window.clearTimeout(state.flipTimer);
+      state.flipTimer = null;
+    }
+    state.flipPhase = phase === 'before' ? 'before' : 'after';
+
+    if (state.patchesGroup) {
+      const patches = state.patchesGroup.querySelectorAll('.tj-ov-patch');
+      for (let i = 0; i < patches.length; i++) {
+        patches[i].classList.toggle('is-phase-before', state.flipPhase === 'before');
+        patches[i].classList.toggle('is-phase-after', state.flipPhase === 'after');
+      }
+    }
+    if (state.arrowsGroup) {
+      const arrows = state.arrowsGroup.querySelectorAll('.tj-ov-arrow');
+      for (let i = 0; i < arrows.length; i++) {
+        arrows[i].classList.toggle('is-phase-before', state.flipPhase === 'before');
+        arrows[i].classList.toggle('is-phase-after', state.flipPhase === 'after');
+      }
+    }
+    if (state.overlayRoot) {
+      state.overlayRoot.setAttribute('data-flip-phase', state.flipPhase);
+    }
+    syncHudPhaseUi();
+  }
+
+  function animateArrowSweep() {
+    if (!state.arrowsGroup || prefersReducedMotion()) return;
+    const paths = state.arrowsGroup.querySelectorAll('.tj-ov-arrow-shaft, .tj-ov-arrow-casing');
+    for (let i = 0; i < paths.length; i++) {
+      const p = paths[i];
+      if (typeof p.getTotalLength !== 'function') continue;
+      const len = p.getTotalLength();
+      if (!Number.isFinite(len) || len <= 0) continue;
+      p.style.transition = 'none';
+      p.style.strokeDasharray = `${len.toFixed(1)}`;
+      p.style.strokeDashoffset = `${len.toFixed(1)}`;
+      // Force single SVG stroke setup then animate to 0
+      void p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset 0.58s cubic-bezier(0.22, 1, 0.36, 1)';
+      p.style.strokeDashoffset = '0';
+    }
+  }
+
+  function replayFlip() {
+    if (!state.currentBeat) return;
+    if (prefersReducedMotion()) {
+      setFlipPhase('after');
+      return;
+    }
+    setFlipPhase('before');
+    animateArrowSweep();
+    state.flipTimer = window.setTimeout(() => {
+      state.flipTimer = null;
+      setFlipPhase('after');
+    }, 480);
+  }
+
   function ensureOverlaySvgDom() {
     if (typeof document === 'undefined') return false;
     const existing = document.getElementById('tongjian-overlay');
     if (existing) {
       state.overlayRoot = existing;
+      state.defsGroup = existing.querySelector('#tj-overlay-defs');
       state.patchesGroup = existing.querySelector('#tj-overlay-patches');
       state.arrowsGroup = existing.querySelector('#tj-overlay-arrows');
       state.placesGroup = existing.querySelector('#tj-overlay-places');
-      return Boolean(state.patchesGroup && state.arrowsGroup && state.placesGroup);
+      return Boolean(state.defsGroup && state.patchesGroup && state.arrowsGroup && state.placesGroup);
     }
 
     const cameraRig = document.getElementById('camera-rig');
@@ -762,6 +1241,7 @@
     }, host);
 
     state.overlayRoot = root;
+    state.defsGroup = createSvgEl(document, 'defs', { id: 'tj-overlay-defs' }, root);
     state.patchesGroup = createSvgEl(document, 'g', { id: 'tj-overlay-patches', class: 'tj-layer-patches' }, root);
     state.arrowsGroup = createSvgEl(document, 'g', { id: 'tj-overlay-arrows', class: 'tj-layer-arrows' }, root);
     state.placesGroup = createSvgEl(document, 'g', { id: 'tj-overlay-places', class: 'tj-layer-places' }, root);
@@ -807,6 +1287,14 @@
     syncPlaceHighlightClasses();
   }
 
+  function setVolumeBeats(beats) {
+    if (!Array.isArray(beats)) return;
+    state.volumeBeats = beats;
+    if (state.currentBeat) {
+      renderBeat(state.currentBeat, { animate: false });
+    }
+  }
+
   function resolveViaAtlasSync(placeName, year) {
     const cacheKey = `${placeName}@${year}`;
     if (state.asyncResolvedCoords.has(cacheKey)) {
@@ -819,23 +1307,28 @@
     return null;
   }
 
-  function renderBeat(beat) {
+  function renderBeat(beat, options = {}) {
+    const animate = options.animate !== undefined ? Boolean(options.animate) : true;
     state.currentBeat = beat || null;
     state.hoveredPlace = null;
     state.selectedPlace = null;
+
+    if (state.flipTimer) {
+      window.clearTimeout(state.flipTimer);
+      state.flipTimer = null;
+    }
 
     if (!ensureOverlaySvgDom()) return null;
 
     const app = getAtlasApp();
     if (!app || !app.projector) {
-      // Wait briefly for atlasApp.projector to boot, then render once ready
       let tries = 0;
       const timer = window.setInterval(() => {
         tries++;
         const ready = getAtlasApp();
         if (ready && ready.projector) {
           window.clearInterval(timer);
-          if (state.currentBeat === beat) renderBeat(beat);
+          if (state.currentBeat === beat) renderBeat(beat, options);
         } else if (tries >= 50) {
           window.clearInterval(timer);
         }
@@ -843,22 +1336,44 @@
       return null;
     }
 
+    const shouldAnimateFlip =
+      animate &&
+      !prefersReducedMotion() &&
+      beat &&
+      Array.isArray(beat.territoryPatches) &&
+      beat.territoryPatches.length > 0;
+
+    const initialPhase = shouldAnimateFlip ? 'before' : 'after';
+
     const summary = renderBeatIntoGroups(beat, {
       doc: document,
       overlayRoot: state.overlayRoot,
+      defsGroup: state.defsGroup,
       patchesGroup: state.patchesGroup,
       arrowsGroup: state.arrowsGroup,
       placesGroup: state.placesGroup,
       projector: app.projector,
       resolvePlaceFn: resolveViaAtlasSync,
+      volumeBeats: state.volumeBeats,
+      initialPhase,
     });
 
     state.placeNodesByName = summary.placeNodesByName;
     state.warnings = summary.warnings;
     state.lastSummary = summary;
+    state.flipPhase = initialPhase;
     syncPlaceHighlightClasses();
+    updateConquestHud(beat);
 
-    // If any place lacked resolvedCoord & synchronous resolvePlace wasn't loaded yet, resolve asynchronously via atlasAPI
+    if (shouldAnimateFlip) {
+      animateArrowSweep();
+      state.flipTimer = window.setTimeout(() => {
+        state.flipTimer = null;
+        setFlipPhase('after');
+      }, 480);
+    }
+
+    // Async fallback via atlasAPI.resolvePlace for unresolved place names
     if (
       summary.asyncPendingPlaces.length > 0 &&
       typeof window !== 'undefined' &&
@@ -881,7 +1396,7 @@
         )
       ).then((results) => {
         if (results.some(Boolean) && state.currentBeat && state.currentBeat.id === pendingBeatId) {
-          renderBeat(state.currentBeat);
+          renderBeat(state.currentBeat, { animate: false });
         }
       });
     }
@@ -890,6 +1405,10 @@
   }
 
   function clear() {
+    if (state.flipTimer) {
+      window.clearTimeout(state.flipTimer);
+      state.flipTimer = null;
+    }
     state.currentBeat = null;
     state.hoveredPlace = null;
     state.selectedPlace = null;
@@ -898,9 +1417,11 @@
     clearGroup(state.patchesGroup);
     clearGroup(state.arrowsGroup);
     clearGroup(state.placesGroup);
+    if (state.hudEl) state.hudEl.classList.add('is-hidden');
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
       state.overlayRoot.setAttribute('data-patch-count', '0');
+      state.overlayRoot.setAttribute('data-prespoiler-count', '0');
       state.overlayRoot.setAttribute('data-arrow-count', '0');
       state.overlayRoot.setAttribute('data-place-count', '0');
     }
@@ -913,10 +1434,26 @@
     state.mounted = true;
     injectStyles();
     ensureOverlaySvgDom();
+    ensureConquestHudDom();
+
+    // Load volume beat list for automatic anti-spoiler pre-conquest masking
+    if (typeof fetch === 'function') {
+      fetch(DEFAULT_DEMO_URL)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
+          if (beats.length) setVolumeBeats(beats);
+        })
+        .catch(() => {});
+    }
 
     window.addEventListener('tongjian:beat-change', (ev) => {
-      const beat = ev && ev.detail && ev.detail.beat;
-      if (beat) renderBeat(beat);
+      const detail = ev && ev.detail;
+      if (!detail) return;
+      if (Array.isArray(detail.beats) && detail.beats.length) {
+        state.volumeBeats = detail.beats;
+      }
+      if (detail.beat) renderBeat(detail.beat, { animate: true });
     });
 
     window.addEventListener('tongjian:place-hover', (ev) => {
@@ -937,34 +1474,41 @@
       setSelectedPlace(name);
     });
 
-    // If TongjianReader already loaded the initial beat before overlay_layer mounted, render it now
     if (window.TongjianReader && typeof window.TongjianReader.getState === 'function') {
       const rs = window.TongjianReader.getState();
       if (rs && rs.currentBeat) {
-        renderBeat(rs.currentBeat);
+        renderBeat(rs.currentBeat, { animate: true });
       }
     }
   }
 
   return {
     // Pure helpers (unit-testable in Node)
+    FACTION_TINTS,
+    getFactionTint,
     projectCoordSafe,
     kmToSvgRadius,
     buildPolygonGeometry,
     buildCurvedArrowGeometry,
     resolvePlaceCoordSync,
+    computePreConquestMasks,
     renderBeatIntoGroups,
 
     // Runtime API
     mount,
     renderBeat,
     clear,
+    setVolumeBeats,
+    setFlipPhase,
+    replayFlip,
     setHoveredPlace,
     setSelectedPlace,
     getState: () => ({
       mounted: state.mounted,
       beatId: state.currentBeat ? state.currentBeat.id : null,
+      flipPhase: state.flipPhase,
       patchCount: state.lastSummary ? state.lastSummary.patchCount : 0,
+      preSpoilerCount: state.lastSummary ? state.lastSummary.preSpoilerCount : 0,
       arrowCount: state.lastSummary ? state.lastSummary.arrowCount : 0,
       placeCount: state.lastSummary ? state.lastSummary.placeCount : 0,
       hoveredPlace: state.hoveredPlace,
