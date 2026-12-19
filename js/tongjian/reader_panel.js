@@ -1,0 +1,1041 @@
+/**
+ * Tongjian Atlas Studio — Floating Reader Window, Hu-Note Popover & Exact Year Controls (PR-02)
+ * Pure zero-dependency UMD module:
+ *   - Browser: mounts floating reader window, binds keyboard/year controls, exports window.TongjianReader
+ *   - Node.js: exports pure helper functions for unit testing (parseYearInput, stepYear, clampBeatIndex, escapeHtml, renderSegmentsHtml, etc.)
+ */
+(function (root, factory) {
+  const exported = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = exported;
+  } else {
+    root.TongjianReader = exported;
+    if (typeof document !== 'undefined') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => exported.mount(), { once: true });
+      } else {
+        exported.mount();
+      }
+    }
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const DEFAULT_MIN_YEAR = -403;
+  const DEFAULT_MAX_YEAR = 2026;
+  const DEFAULT_DEMO_URL = 'data/tongjian/vol_002_demo.json';
+
+  /* --------------------------------------------------------------------------
+     Pure Helper Functions (strictly deterministic & unit-testable in Node)
+     -------------------------------------------------------------------------- */
+
+  function escapeHtml(raw) {
+    return String(raw === null || raw === undefined ? '' : raw)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * Parse user year input into an integer year in [minYear, maxYear] (never 0).
+   * Supports: "-312", "前312", "公元前312年", "312 BCE", "312 BC", "1084", "公元1084年".
+   * Returns integer year or null if invalid.
+   */
+  function parseYearInput(rawInput, minYear = DEFAULT_MIN_YEAR, maxYear = DEFAULT_MAX_YEAR) {
+    if (rawInput === null || rawInput === undefined) return null;
+    const trimmed = String(rawInput).trim();
+    if (!trimmed) return null;
+
+    let isBce = false;
+    let body = trimmed;
+
+    if (/^(?:公元前|前)\s*/.test(body)) {
+      isBce = true;
+      body = body.replace(/^(?:公元前|前)\s*/, '');
+    } else if (/^公元\s*/.test(body)) {
+      body = body.replace(/^公元\s*/, '');
+    }
+
+    if (/\s*(?:BCE|BC)$/i.test(body)) {
+      isBce = true;
+      body = body.replace(/\s*(?:BCE|BC)$/i, '');
+    } else if (/\s*(?:CE|AD)$/i.test(body)) {
+      body = body.replace(/\s*(?:CE|AD)$/i, '');
+    }
+
+    body = body.replace(/\s*年$/, '').trim();
+
+    if (!/^[+-]?\d+$/.test(body)) return null;
+    let num = Number(body);
+    if (!Number.isSafeInteger(num) || num === 0) return null;
+
+    if (isBce && num > 0) {
+      num = -num;
+    }
+
+    if (num < minYear) return minYear;
+    if (num > maxYear) return maxYear;
+    return num;
+  }
+
+  /**
+   * Step year by delta (+1 / -1), skipping non-existent year 0 and clamping to [minYear, maxYear].
+   */
+  function stepYear(currentYear, delta, minYear = DEFAULT_MIN_YEAR, maxYear = DEFAULT_MAX_YEAR) {
+    const base = Number.isInteger(currentYear) && currentYear !== 0 ? currentYear : minYear;
+    const dir = delta >= 0 ? 1 : -1;
+    let next = base + dir;
+    if (next === 0) next = dir > 0 ? 1 : -1;
+    if (next < minYear) return minYear;
+    if (next > maxYear) return maxYear;
+    return next;
+  }
+
+  /**
+   * Format integer year for display (e.g. -316 -> "公元前 316 年", 1084 -> "公元 1084 年").
+   */
+  function formatYearLabel(year) {
+    if (!Number.isInteger(year) || year === 0) return '—';
+    return year < 0 ? `公元前 ${-year} 年` : `公元 ${year} 年`;
+  }
+
+  /**
+   * Clamp discrete beat index strictly inside [0, total - 1].
+   */
+  function clampBeatIndex(index, total) {
+    if (!Number.isInteger(total) || total <= 0) return -1;
+    const raw = Number.isFinite(index) ? Math.trunc(index) : 0;
+    if (raw < 0) return 0;
+    if (raw >= total) return total - 1;
+    return raw;
+  }
+
+  /**
+   * Compute next beat index from keyboard ArrowLeft / ArrowRight with strict clamping.
+   */
+  function resolveKeyboardBeatStep(key, currentIndex, total) {
+    if (!Number.isInteger(total) || total <= 0) return -1;
+    if (key === 'ArrowLeft') return clampBeatIndex(currentIndex - 1, total);
+    if (key === 'ArrowRight') return clampBeatIndex(currentIndex + 1, total);
+    return clampBeatIndex(currentIndex, total);
+  }
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  /**
+   * Highlight known places inside plain text safely (all output HTML-escaped).
+   * Longest place names match first so shorter substrings do not split longer names.
+   */
+  function highlightPlacesInText(plainText, places) {
+    const text = String(plainText === null || plainText === undefined ? '' : plainText);
+    if (!Array.isArray(places) || places.length === 0 || !text) {
+      return escapeHtml(text);
+    }
+
+    const placeMap = new Map();
+    const names = [];
+    for (let i = 0; i < places.length; i++) {
+      const p = places[i];
+      if (!p || typeof p.name !== 'string') continue;
+      const trimmed = p.name.trim();
+      if (!trimmed || placeMap.has(trimmed)) continue;
+      placeMap.set(trimmed, p);
+      names.push(trimmed);
+    }
+
+    if (names.length === 0) return escapeHtml(text);
+
+    names.sort((a, b) => b.length - a.length);
+    const re = new RegExp(names.map(escapeRegex).join('|'), 'g');
+
+    let out = '';
+    let lastIndex = 0;
+    let match;
+    while ((match = re.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        out += escapeHtml(text.slice(lastIndex, match.index));
+      }
+      const matchedName = match[0];
+      const p = placeMap.get(matchedName);
+      const status = p && (p.status === 'verified' || p.status === 'auto' || p.status === 'ambiguous')
+        ? p.status
+        : 'auto';
+      const coordAttr =
+        p && Array.isArray(p.resolvedCoord) && p.resolvedCoord.length === 2
+          ? ` data-lng="${escapeHtml(p.resolvedCoord[0])}" data-lat="${escapeHtml(p.resolvedCoord[1])}"`
+          : '';
+      out += `<button type="button" class="tj-place-tag tj-place-${status}" data-place="${escapeHtml(matchedName)}" data-status="${status}"${coordAttr}>${escapeHtml(matchedName)}</button>`;
+      lastIndex = match.index + matchedName.length;
+    }
+    if (lastIndex < text.length) {
+      out += escapeHtml(text.slice(lastIndex));
+    }
+    return out;
+  }
+
+  /**
+   * Render TongjianBeat segments into safe HTML + extracted escaped-safe note table.
+   * All text and hu_note content is strictly escaped to prevent XSS.
+   */
+  function renderSegmentsHtml(segments, places) {
+    const segs = Array.isArray(segments) ? segments : [];
+    const notes = [];
+    let html = '';
+
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i];
+      if (!seg || typeof seg.content !== 'string') continue;
+      if (seg.type === 'text') {
+        html += highlightPlacesInText(seg.content, places);
+      } else if (seg.type === 'hu_note') {
+        const noteIdx = notes.length;
+        notes.push(seg.content);
+        html += `<button type="button" class="tj-hu-badge" data-note-idx="${noteIdx}" aria-expanded="false" aria-label="展开胡三省注">[胡注]</button>`;
+      }
+    }
+
+    return { html, notes };
+  }
+
+  /* --------------------------------------------------------------------------
+     Browser Runtime Controller
+     -------------------------------------------------------------------------- */
+
+  const state = {
+    mounted: false,
+    volumeTitle: '资治通鉴 · 伴读沙盘',
+    volumeNumber: 2,
+    beats: [],
+    currentIndex: 0,
+    currentYear: -338,
+    currentNotes: [],
+    activeNoteIdx: -1,
+    activeNoteAnchor: null,
+    translationExpanded: false,
+    collapsed: false,
+    dockSide: 'right',
+    lastRenderMs: 0,
+    els: {},
+  };
+
+  function getAtlasApp() {
+    return typeof window !== 'undefined' && window.atlasApp && !window.atlasApp.__guardBlocked
+      ? window.atlasApp
+      : null;
+  }
+
+  function getYearBounds() {
+    const app = getAtlasApp();
+    return {
+      minYear: app && Number.isInteger(app.minYear) ? app.minYear : DEFAULT_MIN_YEAR,
+      maxYear: app && Number.isInteger(app.maxYear) ? app.maxYear : DEFAULT_MAX_YEAR,
+    };
+  }
+
+  function syncAtlasToYear(year) {
+    const app = getAtlasApp();
+    if (app && typeof app.jumpToYear === 'function') {
+      if (typeof app.stopAutoplay === 'function') app.stopAutoplay();
+      app.jumpToYear(year, { revealScrubber: false });
+      if (state.els.panel) {
+        state.els.panel.setAttribute('data-atlas-year', String(app.year));
+      }
+      return true;
+    }
+    // Retry briefly if atlasApp is still booting
+    if (typeof window !== 'undefined') {
+      let attempts = 0;
+      const timer = window.setInterval(() => {
+        attempts++;
+        const readyApp = getAtlasApp();
+        if (readyApp && typeof readyApp.jumpToYear === 'function') {
+          window.clearInterval(timer);
+          if (typeof readyApp.stopAutoplay === 'function') readyApp.stopAutoplay();
+          readyApp.jumpToYear(state.currentYear, { revealScrubber: false });
+          if (state.els.panel) {
+            state.els.panel.setAttribute('data-atlas-year', String(readyApp.year));
+          }
+        } else if (attempts >= 40) {
+          window.clearInterval(timer);
+        }
+      }, 50);
+    }
+    return false;
+  }
+
+  function dispatchCustom(name, detail) {
+    if (typeof window === 'undefined' || typeof CustomEvent !== 'function') return;
+    window.dispatchEvent(new CustomEvent(name, { detail }));
+  }
+
+  function closeHuPopover() {
+    const pop = state.els.huPopover;
+    if (pop) pop.classList.add('is-hidden');
+    if (state.activeNoteAnchor) {
+      state.activeNoteAnchor.setAttribute('aria-expanded', 'false');
+      state.activeNoteAnchor = null;
+    }
+    state.activeNoteIdx = -1;
+  }
+
+  function openHuPopover(noteIdx, anchorEl) {
+    const pop = state.els.huPopover;
+    const popBody = state.els.huPopoverBody;
+    if (!pop || !popBody) return;
+    const content = state.currentNotes[noteIdx];
+    if (typeof content !== 'string') return;
+
+    if (state.activeNoteIdx === noteIdx && !pop.classList.contains('is-hidden')) {
+      closeHuPopover();
+      return;
+    }
+
+    if (state.activeNoteAnchor && state.activeNoteAnchor !== anchorEl) {
+      state.activeNoteAnchor.setAttribute('aria-expanded', 'false');
+    }
+
+    // textContent guarantees zero XSS injection
+    popBody.textContent = content;
+    pop.classList.remove('is-hidden');
+
+    // Position relative to viewport using fixed coordinates (never shifts scrollable text)
+    const rect = anchorEl.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const popW = Math.min(360, vw - 32);
+    const estH = Math.min(260, pop.offsetHeight || 160);
+
+    let left = rect.left - popW / 2 + rect.width / 2;
+    left = Math.max(16, Math.min(vw - popW - 16, left));
+
+    let top = rect.bottom + 8;
+    if (top + estH > vh - 16) {
+      top = Math.max(16, rect.top - estH - 8);
+    }
+
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+
+    anchorEl.setAttribute('aria-expanded', 'true');
+    state.activeNoteIdx = noteIdx;
+    state.activeNoteAnchor = anchorEl;
+  }
+
+  function updateYearDisplay(year, eraLabelOverride) {
+    state.currentYear = year;
+    if (state.els.yearInput && document.activeElement !== state.els.yearInput) {
+      state.els.yearInput.value = String(year);
+    }
+    if (state.els.eraReadout) {
+      const yrText = formatYearLabel(year);
+      state.els.eraReadout.textContent = eraLabelOverride ? `${yrText} · ${eraLabelOverride}` : yrText;
+    }
+    if (state.els.yearFeedback) {
+      state.els.yearFeedback.textContent = '';
+    }
+  }
+
+  function setYear(targetYear, { eraLabel = '', syncMap = true } = {}) {
+    const { minYear, maxYear } = getYearBounds();
+    let parsed = typeof targetYear === 'number'
+      ? (Number.isInteger(targetYear) && targetYear !== 0
+          ? Math.max(minYear, Math.min(maxYear, targetYear))
+          : null)
+      : parseYearInput(targetYear, minYear, maxYear);
+
+    if (parsed === null) {
+      if (state.els.yearFeedback) {
+        state.els.yearFeedback.textContent = `请输入 ${minYear} 至 ${maxYear} 间的非零整数年份`;
+      }
+      if (state.els.yearInput) {
+        state.els.yearInput.value = String(state.currentYear);
+      }
+      return null;
+    }
+
+    updateYearDisplay(parsed, eraLabel);
+    if (syncMap) syncAtlasToYear(parsed);
+    return parsed;
+  }
+
+  function renderBeatChips() {
+    const strip = state.els.beatStrip;
+    if (!strip) return;
+    let html = '';
+    for (let i = 0; i < state.beats.length; i++) {
+      const b = state.beats[i];
+      const yrTag = b.year < 0 ? `前${-b.year}` : `${b.year}`;
+      const activeCls = i === state.currentIndex ? ' is-active' : '';
+      html += `<button type="button" class="tj-beat-chip${activeCls}" data-beat-idx="${i}" title="${escapeHtml(b.title)}">${escapeHtml(yrTag)} · ${escapeHtml(b.title.slice(0, 7))}</button>`;
+    }
+    strip.innerHTML = html;
+  }
+
+  function renderMetaHtml(beat) {
+    const rows = [];
+
+    if (Array.isArray(beat.places) && beat.places.length > 0) {
+      const pills = beat.places
+        .map((p) => {
+          const coordAttr = Array.isArray(p.resolvedCoord)
+            ? ` data-lng="${escapeHtml(p.resolvedCoord[0])}" data-lat="${escapeHtml(p.resolvedCoord[1])}"`
+            : '';
+          return `<button type="button" class="tj-place-tag tj-place-${escapeHtml(p.status)}" data-place="${escapeHtml(p.name)}" data-status="${escapeHtml(p.status)}"${coordAttr}>${escapeHtml(p.name)}</button>`;
+        })
+        .join('');
+      rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">涉事地名</span>${pills}</div>`);
+    }
+
+    if (Array.isArray(beat.territoryPatches) && beat.territoryPatches.length > 0) {
+      const pills = beat.territoryPatches
+        .map(
+          (p) =>
+            `<span class="tj-meta-pill"><span class="tj-swatch" style="background:${escapeHtml(p.tint)}"></span>${escapeHtml(p.label)}（${escapeHtml(p.fromFaction)}→${escapeHtml(p.toFaction)}）</span>`
+        )
+        .join('');
+      rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">疆域变动</span>${pills}</div>`);
+    }
+
+    if (Array.isArray(beat.arrows) && beat.arrows.length > 0) {
+      const pills = beat.arrows
+        .map(
+          (a) =>
+            `<span class="tj-meta-pill"><span class="tj-swatch" style="background:${escapeHtml(a.tint)}"></span>${escapeHtml(a.fromPlace)} → ${escapeHtml(a.toPlace)}${a.label ? ` · ${escapeHtml(a.label)}` : ''}</span>`
+        )
+        .join('');
+      rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">进军态势</span>${pills}</div>`);
+    }
+
+    return rows.join('');
+  }
+
+  function selectBeat(index, { syncMap = true, emitEvent = true } = {}) {
+    if (!state.beats.length) return null;
+    const clamped = clampBeatIndex(index, state.beats.length);
+    const beat = state.beats[clamped];
+    if (!beat) return null;
+
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+
+    closeHuPopover();
+    if (
+      typeof document !== 'undefined' &&
+      state.els.yearInput &&
+      document.activeElement === state.els.yearInput
+    ) {
+      state.els.yearInput.blur();
+    }
+    state.currentIndex = clamped;
+
+    const rendered = renderSegmentsHtml(beat.segments, beat.places);
+    state.currentNotes = rendered.notes;
+
+    // Targeted DOM updates (no layout reads before writes -> avoids forced reflow)
+    if (state.els.beatTitle) state.els.beatTitle.textContent = beat.title;
+    if (state.els.classicalBody) state.els.classicalBody.innerHTML = rendered.html;
+    if (state.els.translationBox && state.els.translationText) {
+      if (beat.translation) {
+        state.els.translationBox.style.display = '';
+        state.els.translationText.textContent = beat.translation;
+      } else {
+        state.els.translationBox.style.display = 'none';
+      }
+    }
+    if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat);
+    if (state.els.beatCounter) {
+      state.els.beatCounter.textContent = `第 ${clamped + 1} / ${state.beats.length} 节 · 卷${beat.volume}`;
+    }
+    if (state.els.btnPrevBeat) state.els.btnPrevBeat.disabled = clamped <= 0;
+    if (state.els.btnNextBeat) state.els.btnNextBeat.disabled = clamped >= state.beats.length - 1;
+    if (state.els.readerScroll) state.els.readerScroll.scrollTop = 0;
+
+    if (state.els.beatStrip) {
+      const chips = state.els.beatStrip.children;
+      for (let i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('is-active', i === clamped);
+      }
+    }
+
+    updateYearDisplay(beat.year, beat.eraLabel);
+
+    const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    state.lastRenderMs = t1 - t0;
+
+    if (state.els.panel) {
+      state.els.panel.setAttribute('data-current-index', String(clamped));
+      state.els.panel.setAttribute('data-current-year', String(beat.year));
+      state.els.panel.setAttribute('data-last-render-ms', state.lastRenderMs.toFixed(3));
+    }
+
+    if (syncMap) {
+      syncAtlasToYear(beat.year);
+    }
+
+    if (emitEvent) {
+      dispatchCustom('tongjian:beat-change', {
+        beat,
+        index: clamped,
+        total: state.beats.length,
+        volume: beat.volume,
+        renderMs: state.lastRenderMs,
+      });
+    }
+
+    return beat;
+  }
+
+  function loadVolume(volumeData, { initialIndex = 0, syncMap = true } = {}) {
+    const beats = Array.isArray(volumeData)
+      ? volumeData
+      : volumeData && Array.isArray(volumeData.beats)
+        ? volumeData.beats
+        : [];
+    if (!beats.length) return false;
+
+    state.beats = beats;
+    state.volumeTitle =
+      volumeData && typeof volumeData.title === 'string' && volumeData.title.trim()
+        ? volumeData.title.trim()
+        : `资治通鉴 · 卷${beats[0].volume}`;
+    state.volumeNumber = (volumeData && volumeData.volume) || beats[0].volume || 1;
+
+    if (state.els.volumeLabel) {
+      state.els.volumeLabel.textContent = state.volumeTitle;
+    }
+    renderBeatChips();
+    selectBeat(initialIndex, { syncMap, emitEvent: true });
+    return true;
+  }
+
+  function setCollapsed(collapsed) {
+    state.collapsed = Boolean(collapsed);
+    closeHuPopover();
+    if (state.els.panel) {
+      state.els.panel.classList.toggle('is-collapsed', state.collapsed);
+    }
+    if (state.els.bookmark) {
+      state.els.bookmark.classList.toggle('is-hidden', !state.collapsed);
+      state.els.bookmark.classList.toggle('is-left', state.dockSide === 'left');
+    }
+  }
+
+  function dockPanel(side) {
+    const panel = state.els.panel;
+    if (!panel) return;
+    state.dockSide = side === 'left' ? 'left' : 'right';
+    const vw = window.innerWidth;
+    const width = panel.offsetWidth || Math.round(Math.max(320, Math.min(600, vw * 0.34)));
+    panel.style.right = 'auto';
+    panel.style.top = '62px';
+    panel.style.left = state.dockSide === 'left' ? '16px' : `${Math.max(16, vw - width - 16)}px`;
+    if (state.els.btnDockToggle) {
+      state.els.btnDockToggle.textContent = state.dockSide === 'left' ? '靠右' : '靠左';
+    }
+    if (state.els.bookmark) {
+      state.els.bookmark.classList.toggle('is-left', state.dockSide === 'left');
+    }
+  }
+
+  function bindDragAndResize() {
+    const panel = state.els.panel;
+    const header = state.els.header;
+    const resizeLeft = state.els.resizeLeft;
+    const resizeRight = state.els.resizeRight;
+    if (!panel || !header) return;
+
+    // Dragging floating panel across viewport (right <-> left)
+    header.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (e.target && e.target.closest('button, input, a')) return;
+
+      const rect = panel.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+
+      panel.style.right = 'auto';
+      panel.style.left = `${Math.round(rect.left)}px`;
+      panel.style.top = `${Math.round(rect.top)}px`;
+      panel.style.width = `${Math.round(rect.width)}px`;
+      panel.classList.add('is-dragging');
+      closeHuPopover();
+
+      const onMove = (mv) => {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const w = panel.offsetWidth;
+        const h = panel.offsetHeight;
+        const nextLeft = Math.max(8, Math.min(vw - w - 8, mv.clientX - offsetX));
+        const nextTop = Math.max(48, Math.min(vh - Math.min(h, 120) - 8, mv.clientY - offsetY));
+        panel.style.left = `${Math.round(nextLeft)}px`;
+        panel.style.top = `${Math.round(nextTop)}px`;
+      };
+
+      const onUp = () => {
+        panel.classList.remove('is-dragging');
+        const finalRect = panel.getBoundingClientRect();
+        state.dockSide = finalRect.left + finalRect.width / 2 < window.innerWidth / 2 ? 'left' : 'right';
+        if (state.els.btnDockToggle) {
+          state.els.btnDockToggle.textContent = state.dockSide === 'left' ? '靠右' : '靠左';
+        }
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+
+    // Edge resizing (left & right handles)
+    function attachResize(handle, edge) {
+      if (!handle) return;
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        const startX = e.clientX;
+        const rect = panel.getBoundingClientRect();
+        panel.style.right = 'auto';
+        panel.style.left = `${Math.round(rect.left)}px`;
+        panel.style.width = `${Math.round(rect.width)}px`;
+        panel.classList.add('is-resizing');
+        closeHuPopover();
+
+        const onMove = (mv) => {
+          const vw = window.innerWidth;
+          const minW = 300;
+          const maxW = Math.max(380, Math.round(vw * 0.65));
+          const dx = mv.clientX - startX;
+
+          if (edge === 'left') {
+            let newW = rect.width - dx;
+            newW = Math.max(minW, Math.min(maxW, newW));
+            const newLeft = Math.max(8, rect.right - newW);
+            panel.style.left = `${Math.round(newLeft)}px`;
+            panel.style.width = `${Math.round(rect.right - newLeft)}px`;
+          } else {
+            let newW = rect.width + dx;
+            newW = Math.max(minW, Math.min(maxW, Math.min(vw - rect.left - 8, newW)));
+            panel.style.width = `${Math.round(newW)}px`;
+          }
+        };
+
+        const onUp = () => {
+          panel.classList.remove('is-resizing');
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    }
+
+    attachResize(resizeLeft, 'left');
+    attachResize(resizeRight, 'right');
+  }
+
+  function findPlaceByName(name) {
+    const beat = state.beats[state.currentIndex];
+    if (!beat || !Array.isArray(beat.places)) return { name, status: 'auto' };
+    const found = beat.places.find((p) => p.name === name);
+    return found || { name, status: 'auto' };
+  }
+
+  function emitPlaceHover(placeName, active, source) {
+    const beat = state.beats[state.currentIndex];
+    const placeObj = findPlaceByName(placeName);
+    dispatchCustom('tongjian:place-hover', {
+      place: placeObj,
+      placeName: placeObj.name,
+      active: Boolean(active),
+      source: source || 'hover',
+      beatId: beat ? beat.id : null,
+      year: state.currentYear,
+    });
+  }
+
+  function buildDom() {
+    const panel = document.createElement('aside');
+    panel.id = 'tj-reader-panel';
+    panel.className = 'tj-reader-panel';
+    panel.setAttribute('role', 'complementary');
+    panel.setAttribute('aria-label', '资治通鉴伴读浮窗');
+
+    panel.innerHTML = [
+      '<div id="tj-resize-left" class="tj-resize-handle tj-resize-left" title="拖拽调整宽度"></div>',
+      '<div id="tj-resize-right" class="tj-resize-handle tj-resize-right" title="拖拽调整宽度"></div>',
+      '<header id="tj-drag-handle" class="tj-panel-header" title="按住拖动浮窗位置">',
+      '  <div class="tj-header-title-wrap">',
+      '    <span class="tj-seal-badge">通鉴伴读</span>',
+      '    <span id="tj-volume-label" class="tj-volume-label">资治通鉴 · 卷二</span>',
+      '  </div>',
+      '  <div class="tj-header-actions">',
+      '    <button id="tj-btn-dock-toggle" class="tj-icon-btn" type="button" title="切换停靠左右侧">靠左</button>',
+      '    <button id="tj-btn-collapse" class="tj-icon-btn" type="button" title="折叠为书签条">收起</button>',
+      '  </div>',
+      '</header>',
+      '<section class="tj-controls-bar" aria-label="精确年份与事件步进控件">',
+      '  <div class="tj-year-row">',
+      '    <button id="tj-year-dec" class="tj-step-btn" type="button" title="年份减一年">-1 年</button>',
+      '    <div class="tj-year-input-wrap">',
+      '      <input id="tj-year-input" class="tj-year-input" type="text" inputmode="text" autocomplete="off" value="-338" aria-label="精确年份输入（负数为公元前）" title="输入精确年份后回车，如 -312 或 前312" />',
+      '      <span class="tj-year-hint">↵</span>',
+      '    </div>',
+      '    <button id="tj-year-inc" class="tj-step-btn" type="button" title="年份加一年">+1 年</button>',
+      '  </div>',
+      '  <div class="tj-year-status">',
+      '    <span id="tj-era-readout" class="tj-era-readout">公元前 338 年</span>',
+      '    <span id="tj-year-feedback" class="tj-year-feedback" aria-live="polite"></span>',
+      '  </div>',
+      '  <div class="tj-beat-nav-row">',
+      '    <button id="tj-beat-prev" class="tj-beat-nav-btn" type="button" title="上一事件（←）">‹ 上一事件</button>',
+      '    <span id="tj-beat-counter" class="tj-beat-counter">第 1 / 4 节</span>',
+      '    <button id="tj-beat-next" class="tj-beat-nav-btn" type="button" title="下一事件（→）">下一事件 ›</button>',
+      '  </div>',
+      '</section>',
+      '<nav id="tj-beat-strip" class="tj-beat-strip" aria-label="本卷编年节点目录"></nav>',
+      '<div id="tj-reader-scroll" class="tj-reader-scroll">',
+      '  <h2 id="tj-beat-title" class="tj-beat-heading">正在载入《资治通鉴》卷二样本…</h2>',
+      '  <article id="tj-classical-body" class="tj-classical-body"></article>',
+      '  <div id="tj-translation-box" class="tj-translation-box">',
+      '    <button id="tj-translation-toggle" class="tj-translation-toggle" type="button" aria-expanded="false">',
+      '      <span>白话今译</span>',
+      '      <span id="tj-translation-caret">展开 ▾</span>',
+      '    </button>',
+      '    <p id="tj-translation-text" class="tj-translation-text is-hidden"></p>',
+      '  </div>',
+      '  <div id="tj-meta-section" class="tj-meta-section"></div>',
+      '</div>',
+      '<footer class="tj-panel-footer">',
+      '  <span>快捷键：<span class="tj-kbd">←</span> / <span class="tj-kbd">→</span> 切换事件</span>',
+      '  <span>点击 <strong style="color:#b5452f">[胡注]</strong> 浮层展注</span>',
+      '</footer>',
+    ].join('\n');
+
+    const huPopover = document.createElement('div');
+    huPopover.id = 'tj-hu-popover';
+    huPopover.className = 'tj-hu-popover is-hidden';
+    huPopover.setAttribute('role', 'dialog');
+    huPopover.setAttribute('aria-label', '胡三省注浮层');
+    huPopover.innerHTML = [
+      '<div class="tj-hu-popover-head">',
+      '  <span class="tj-hu-popover-title">胡三省注</span>',
+      '  <button id="tj-hu-popover-close" class="tj-hu-popover-close" type="button" aria-label="关闭注释">×</button>',
+      '</div>',
+      '<div id="tj-hu-popover-body" class="tj-hu-popover-body"></div>',
+    ].join('\n');
+
+    const bookmark = document.createElement('button');
+    bookmark.id = 'tj-collapsed-bookmark';
+    bookmark.className = 'tj-collapsed-bookmark is-hidden';
+    bookmark.type = 'button';
+    bookmark.setAttribute('aria-label', '展开通鉴伴读浮窗');
+    bookmark.textContent = '通鉴伴读';
+
+    document.body.appendChild(panel);
+    document.body.appendChild(huPopover);
+    document.body.appendChild(bookmark);
+
+    state.els = {
+      panel,
+      header: panel.querySelector('#tj-drag-handle'),
+      resizeLeft: panel.querySelector('#tj-resize-left'),
+      resizeRight: panel.querySelector('#tj-resize-right'),
+      volumeLabel: panel.querySelector('#tj-volume-label'),
+      btnDockToggle: panel.querySelector('#tj-btn-dock-toggle'),
+      btnCollapse: panel.querySelector('#tj-btn-collapse'),
+      btnYearDec: panel.querySelector('#tj-year-dec'),
+      btnYearInc: panel.querySelector('#tj-year-inc'),
+      yearInput: panel.querySelector('#tj-year-input'),
+      eraReadout: panel.querySelector('#tj-era-readout'),
+      yearFeedback: panel.querySelector('#tj-year-feedback'),
+      btnPrevBeat: panel.querySelector('#tj-beat-prev'),
+      btnNextBeat: panel.querySelector('#tj-beat-next'),
+      beatCounter: panel.querySelector('#tj-beat-counter'),
+      beatStrip: panel.querySelector('#tj-beat-strip'),
+      readerScroll: panel.querySelector('#tj-reader-scroll'),
+      beatTitle: panel.querySelector('#tj-beat-title'),
+      classicalBody: panel.querySelector('#tj-classical-body'),
+      translationBox: panel.querySelector('#tj-translation-box'),
+      translationToggle: panel.querySelector('#tj-translation-toggle'),
+      translationCaret: panel.querySelector('#tj-translation-caret'),
+      translationText: panel.querySelector('#tj-translation-text'),
+      metaSection: panel.querySelector('#tj-meta-section'),
+      huPopover,
+      huPopoverBody: huPopover.querySelector('#tj-hu-popover-body'),
+      huPopoverClose: huPopover.querySelector('#tj-hu-popover-close'),
+      bookmark,
+    };
+  }
+
+  function bindEvents() {
+    const {
+      panel,
+      btnDockToggle,
+      btnCollapse,
+      btnYearDec,
+      btnYearInc,
+      yearInput,
+      btnPrevBeat,
+      btnNextBeat,
+      beatStrip,
+      readerScroll,
+      translationToggle,
+      translationCaret,
+      translationText,
+      huPopover,
+      huPopoverClose,
+      bookmark,
+    } = state.els;
+
+    bindDragAndResize();
+
+    btnDockToggle.addEventListener('click', () => {
+      dockPanel(state.dockSide === 'right' ? 'left' : 'right');
+    });
+
+    btnCollapse.addEventListener('click', () => setCollapsed(true));
+    bookmark.addEventListener('click', () => setCollapsed(false));
+
+    btnYearDec.addEventListener('click', () => {
+      const { minYear, maxYear } = getYearBounds();
+      setYear(stepYear(state.currentYear, -1, minYear, maxYear), { syncMap: true });
+    });
+
+    btnYearInc.addEventListener('click', () => {
+      const { minYear, maxYear } = getYearBounds();
+      setYear(stepYear(state.currentYear, 1, minYear, maxYear), { syncMap: true });
+    });
+
+    yearInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        setYear(yearInput.value, { syncMap: true });
+        yearInput.blur();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        yearInput.value = String(state.currentYear);
+        if (state.els.yearFeedback) state.els.yearFeedback.textContent = '';
+        yearInput.blur();
+      }
+    });
+
+    yearInput.addEventListener('focus', () => {
+      yearInput.select();
+    });
+
+    btnPrevBeat.addEventListener('click', () => {
+      selectBeat(state.currentIndex - 1);
+    });
+
+    btnNextBeat.addEventListener('click', () => {
+      selectBeat(state.currentIndex + 1);
+    });
+
+    beatStrip.addEventListener('click', (e) => {
+      const chip = e.target && e.target.closest('.tj-beat-chip');
+      if (!chip) return;
+      const idx = Number(chip.getAttribute('data-beat-idx'));
+      if (Number.isInteger(idx)) selectBeat(idx);
+    });
+
+    translationToggle.addEventListener('click', () => {
+      state.translationExpanded = !state.translationExpanded;
+      translationText.classList.toggle('is-hidden', !state.translationExpanded);
+      translationToggle.setAttribute('aria-expanded', String(state.translationExpanded));
+      translationCaret.textContent = state.translationExpanded ? '收起 ▴' : '展开 ▾';
+    });
+
+    // Delegate click & hover inside readerScroll (Hu-note badges & place tags)
+    readerScroll.addEventListener('click', (e) => {
+      const huBtn = e.target && e.target.closest('.tj-hu-badge');
+      if (huBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const noteIdx = Number(huBtn.getAttribute('data-note-idx'));
+        if (Number.isInteger(noteIdx)) openHuPopover(noteIdx, huBtn);
+        return;
+      }
+
+      const placeBtn = e.target && e.target.closest('.tj-place-tag');
+      if (placeBtn) {
+        e.preventDefault();
+        const pName = placeBtn.getAttribute('data-place');
+        if (pName) emitPlaceHover(pName, true, 'click');
+      }
+    });
+
+    readerScroll.addEventListener('mouseover', (e) => {
+      const placeBtn = e.target && e.target.closest('.tj-place-tag');
+      if (!placeBtn) return;
+      if (e.relatedTarget && placeBtn.contains(e.relatedTarget)) return;
+      placeBtn.classList.add('is-active');
+      const pName = placeBtn.getAttribute('data-place');
+      if (pName) emitPlaceHover(pName, true, 'hover');
+    });
+
+    readerScroll.addEventListener('mouseout', (e) => {
+      const placeBtn = e.target && e.target.closest('.tj-place-tag');
+      if (!placeBtn) return;
+      if (e.relatedTarget && placeBtn.contains(e.relatedTarget)) return;
+      placeBtn.classList.remove('is-active');
+      const pName = placeBtn.getAttribute('data-place');
+      if (pName) emitPlaceHover(pName, false, 'hover');
+    });
+
+    huPopoverClose.addEventListener('click', () => closeHuPopover());
+
+    document.addEventListener('click', (e) => {
+      if (huPopover.classList.contains('is-hidden')) return;
+      if (huPopover.contains(e.target)) return;
+      if (e.target && e.target.closest && e.target.closest('.tj-hu-badge')) return;
+      closeHuPopover();
+    });
+
+    // Observe our own window custom events to reflect live telemetry on panel data-* attributes
+    let beatEventCount = 0;
+    let hoverEventCount = 0;
+    window.addEventListener('tongjian:beat-change', (ev) => {
+      beatEventCount++;
+      if (state.els.panel) {
+        state.els.panel.setAttribute('data-beat-events', String(beatEventCount));
+        if (ev && ev.detail && ev.detail.beat) {
+          state.els.panel.setAttribute('data-last-beat-id', String(ev.detail.beat.id));
+        }
+      }
+    });
+    window.addEventListener('tongjian:place-hover', (ev) => {
+      hoverEventCount++;
+      if (state.els.panel && ev && ev.detail) {
+        state.els.panel.setAttribute('data-hover-events', String(hoverEventCount));
+        state.els.panel.setAttribute(
+          'data-last-hover-place',
+          ev.detail.active ? String(ev.detail.placeName || '') : ''
+        );
+      }
+    });
+
+    // Global ArrowLeft / ArrowRight capture-phase handler so Tongjian beat stepping takes priority cleanly
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'Escape' && !huPopover.classList.contains('is-hidden')) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeHuPopover();
+          return;
+        }
+        if (state.collapsed || !state.beats.length) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+        const target = e.target;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+
+        const app = getAtlasApp();
+        if (app && app.challenge) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const nextIdx = resolveKeyboardBeatStep(e.key, state.currentIndex, state.beats.length);
+        if (nextIdx !== state.currentIndex) {
+          selectBeat(nextIdx);
+        }
+      },
+      true
+    );
+
+    // Keep panel inside viewport on window resize
+    window.addEventListener('resize', () => {
+      if (state.collapsed) return;
+      const rect = panel.getBoundingClientRect();
+      if (rect.right > window.innerWidth - 8) {
+        panel.style.right = 'auto';
+        panel.style.left = `${Math.max(8, window.innerWidth - rect.width - 16)}px`;
+      }
+    });
+  }
+
+  function mount(options = {}) {
+    if (state.mounted || typeof document === 'undefined') return;
+    if (typeof window !== 'undefined' && window.__ATLAS_GUARD_BLOCKED) return;
+
+    state.mounted = true;
+    document.body.classList.add('tj-studio-active');
+
+    buildDom();
+    bindEvents();
+
+    // Notify map canvas that #viewport-frame now spans full width
+    window.dispatchEvent(new Event('resize'));
+
+    const url = options.demoUrl || DEFAULT_DEMO_URL;
+    if (typeof fetch === 'function') {
+      fetch(url)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => {
+          loadVolume(data, { initialIndex: 0, syncMap: true });
+        })
+        .catch((err) => {
+          if (state.els.beatTitle) {
+            state.els.beatTitle.textContent = '未能自动载入《资治通鉴》卷二样本';
+          }
+          if (state.els.classicalBody) {
+            state.els.classicalBody.textContent = `加载 ${url} 失败（${err.message}）。请通过本地 HTTP 服务打开本页。`;
+          }
+        });
+    }
+  }
+
+  return {
+    // Pure helpers (unit-testable in Node)
+    DEFAULT_MIN_YEAR,
+    DEFAULT_MAX_YEAR,
+    escapeHtml,
+    parseYearInput,
+    stepYear,
+    formatYearLabel,
+    clampBeatIndex,
+    resolveKeyboardBeatStep,
+    highlightPlacesInText,
+    renderSegmentsHtml,
+
+    // Runtime API
+    mount,
+    loadVolume,
+    selectBeat,
+    setYear,
+    setCollapsed,
+    dockPanel,
+    closeHuPopover,
+    getState: () => ({
+      mounted: state.mounted,
+      volumeTitle: state.volumeTitle,
+      volumeNumber: state.volumeNumber,
+      currentIndex: state.currentIndex,
+      beatCount: state.beats.length,
+      currentBeat: state.beats[state.currentIndex] || null,
+      currentYear: state.currentYear,
+      collapsed: state.collapsed,
+      dockSide: state.dockSide,
+      lastRenderMs: state.lastRenderMs,
+    }),
+  };
+});
