@@ -34,6 +34,7 @@
   const KM_PER_DEG_LAT = 111.32;
   const DEFAULT_DEMO_URL = 'data/tongjian/vol_002_demo.json';
   const SPOILER_WINDOW_YEARS = 15;
+  const SETTLED_WINDOW_YEARS = 30;
 
   // Canonical faction palette aligned with jiangshan-map's atlas_boot.js
   const FACTION_TINTS = Object.freeze({
@@ -268,16 +269,67 @@
   }
 
   /**
+   * Compute event-driven settled polygon fills from EARLIER beats within the recent window
+   * so already-conquered territories never revert when stepping to subsequent beats
+   * inside the same coarse upstream phase (e.g. Hexi stays Qin at -332 after -338).
+   */
+  function computeSettledPatches(referenceYear, currentBeat, volumeBeats, windowYears = SETTLED_WINDOW_YEARS) {
+    if (!Number.isInteger(referenceYear) || !Array.isArray(volumeBeats)) {
+      return [];
+    }
+    const currentPatchIds = new Set(
+      (currentBeat && Array.isArray(currentBeat.territoryPatches) ? currentBeat.territoryPatches : [])
+        .map((p) => p && p.id)
+        .filter(Boolean)
+    );
+    const currentBeatId = currentBeat && currentBeat.id ? currentBeat.id : null;
+
+    const sorted = volumeBeats
+      .filter((b) => b && Number.isInteger(b.year))
+      .slice()
+      .sort((a, b) => a.year - b.year);
+
+    const byId = new Map();
+    for (let i = 0; i < sorted.length; i++) {
+      const pastBeat = sorted[i];
+      if (currentBeatId && pastBeat.id === currentBeatId) continue;
+      const dt = referenceYear - pastBeat.year;
+      if (currentBeat ? (dt <= 0 || dt > windowYears) : (dt < 0 || dt > windowYears)) continue;
+      if (!Array.isArray(pastBeat.territoryPatches)) continue;
+
+      for (let j = 0; j < pastBeat.territoryPatches.length; j++) {
+        const p = pastBeat.territoryPatches[j];
+        if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
+        if (currentPatchIds.has(p.id)) continue;
+        byId.set(p.id, {
+          id: `settled_${p.id}`,
+          sourcePatchId: p.id,
+          conqueredYear: pastBeat.year,
+          faction: p.toFaction,
+          tint: p.tint || getFactionTint(p.toFaction),
+          polygon: p.polygon,
+        });
+      }
+    }
+    return Array.from(byId.values());
+  }
+
+  /**
    * Compute anti-spoiler pre-conquest polygon masks for territories that will only be annexed
    * in a LATER beat within the same coarse upstream phase window (e.g. Hanzhong is still Chu in -316
    * even though upstream s_zhanguo_b0 paints -316..-307 together as Qin).
    */
-  function computePreConquestMasks(currentBeat, volumeBeats, windowYears = SPOILER_WINDOW_YEARS) {
-    if (!currentBeat || !Number.isInteger(currentBeat.year) || !Array.isArray(volumeBeats)) {
+  function computePreConquestMasks(currentBeat, volumeBeats, windowYears = SPOILER_WINDOW_YEARS, referenceYearOverride = null) {
+    const refYear = Number.isInteger(referenceYearOverride)
+      ? referenceYearOverride
+      : currentBeat && Number.isInteger(currentBeat.year)
+        ? currentBeat.year
+        : null;
+    if (refYear === null || !Array.isArray(volumeBeats)) {
       return [];
     }
     const currentPatchIds = new Set(
-      (Array.isArray(currentBeat.territoryPatches) ? currentBeat.territoryPatches : [])
+      (currentBeat && Array.isArray(currentBeat.territoryPatches) ? currentBeat.territoryPatches : [])
         .map((p) => p && p.id)
         .filter(Boolean)
     );
@@ -287,7 +339,7 @@
     for (let i = 0; i < volumeBeats.length; i++) {
       const futureBeat = volumeBeats[i];
       if (!futureBeat || !Number.isInteger(futureBeat.year)) continue;
-      const dt = futureBeat.year - currentBeat.year;
+      const dt = futureBeat.year - refYear;
       if (dt <= 0 || dt > windowYears) continue;
       if (!Array.isArray(futureBeat.territoryPatches)) continue;
 
@@ -475,6 +527,7 @@
     const summary = {
       beatId: beat && beat.id ? beat.id : null,
       year: beat && beat.year ? beat.year : null,
+      settledCount: 0,
       patchCount: 0,
       preSpoilerCount: 0,
       arrowCount: 0,
@@ -487,6 +540,7 @@
     if (!beat || !projector) {
       if (overlayRoot) {
         overlayRoot.setAttribute('data-beat-id', '');
+        overlayRoot.setAttribute('data-settled-count', '0');
         overlayRoot.setAttribute('data-patch-count', '0');
         overlayRoot.setAttribute('data-prespoiler-count', '0');
         overlayRoot.setAttribute('data-arrow-count', '0');
@@ -510,7 +564,33 @@
       }
     }
 
-    // 0. Render anti-spoiler pre-conquest masks (territories not yet annexed in currentBeat.year)
+    // 0A. Render settled past-event territories (solid fill blending into base map, never reverting)
+    const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
+    for (let i = 0; i < settledList.length; i++) {
+      const item = settledList[i];
+      const geom = buildPolygonGeometry(projector, item.polygon);
+      if (!geom) continue;
+      const g = createSvgEl(doc, 'g', {
+        class: 'tj-ov-settled',
+        'data-settled-id': item.id,
+        'data-source-patch-id': item.sourcePatchId,
+        'data-faction': item.faction,
+        'data-conquered-year': String(item.conqueredYear),
+      }, patchesGroup);
+
+      createSvgEl(doc, 'path', {
+        d: geom.pathD,
+        fill: item.tint,
+        'fill-opacity': '0.72',
+        stroke: 'rgba(255, 250, 240, 0.55)',
+        'stroke-width': '1.0',
+        'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke',
+      }, g);
+      summary.settledCount++;
+    }
+
+    // 0B. Render anti-spoiler pre-conquest masks (territories not yet annexed in currentBeat.year)
     const preMasks = computePreConquestMasks(beat, volumeBeats);
     for (let i = 0; i < preMasks.length; i++) {
       const mask = preMasks[i];
@@ -874,6 +954,7 @@
     if (overlayRoot) {
       overlayRoot.setAttribute('data-beat-id', beat.id || '');
       overlayRoot.setAttribute('data-year', String(beat.year || ''));
+      overlayRoot.setAttribute('data-settled-count', String(summary.settledCount));
       overlayRoot.setAttribute('data-patch-count', String(summary.patchCount));
       overlayRoot.setAttribute('data-prespoiler-count', String(summary.preSpoilerCount));
       overlayRoot.setAttribute('data-arrow-count', String(summary.arrowCount));
@@ -910,6 +991,9 @@
     currentBeat: null,
     flipPhase: 'after', // 'before' | 'after'
     flipTimer: null,
+    flashTimer: null,
+    flashCount: 0,
+    flashingPatchId: null,
     placeNodesByName: new Map(),
     hoveredPlace: null,
     selectedPlace: null,
@@ -979,6 +1063,28 @@
       '  0% { transform: scale(0.85); opacity: 0.92; }',
       '  100% { transform: scale(2.15); opacity: 0; }',
       '}',
+      /* Patch highlight pulse-flash on clicking reader territory-change pill */
+      '#tongjian-overlay .tj-ov-patch.is-flashing .tj-ov-patch-after {',
+      '  animation: tjPatchFillFlash 0.55s ease-in-out 3;',
+      '}',
+      '#tongjian-overlay .tj-ov-patch.is-flashing .tj-ov-patch-border {',
+      '  stroke: #ff3b1f;',
+      '  stroke-width: 3.8;',
+      '  animation: tjPatchBorderFlash 0.55s ease-in-out 3;',
+      '}',
+      '#tongjian-overlay .tj-ov-patch-halo.is-flashing .tj-ov-patch-after {',
+      '  stroke: #ff3b1f;',
+      '  stroke-width: 3.4;',
+      '  animation: tjPatchFillFlash 0.55s ease-in-out 3;',
+      '}',
+      '@keyframes tjPatchFillFlash {',
+      '  0%, 100% { opacity: 1; filter: brightness(1); }',
+      '  50% { opacity: 0.42; filter: brightness(1.45); }',
+      '}',
+      '@keyframes tjPatchBorderFlash {',
+      '  0%, 100% { stroke: #d89b32; stroke-width: 2.3; }',
+      '  50% { stroke: #ff3b1f; stroke-width: 4.5; }',
+      '}',
       /* Conquest Replay / Compare Floating HUD */
       '#tj-conquest-hud {',
       '  position: fixed;',
@@ -1046,6 +1152,10 @@
       '  #tongjian-overlay .tj-ov-place.is-selected .tj-ov-place-pulse {',
       '    animation: none;',
       '    opacity: 0.75;',
+      '  }',
+      '  #tongjian-overlay .tj-ov-patch.is-flashing .tj-ov-patch-after,',
+      '  #tongjian-overlay .tj-ov-patch.is-flashing .tj-ov-patch-border {',
+      '    animation: none;',
       '  }',
       '}',
     ].join('\n');
@@ -1277,6 +1387,130 @@
     }
   }
 
+  function flashPatch(patchId) {
+    if (!patchId || !state.patchesGroup) return false;
+    const patches = state.patchesGroup.querySelectorAll('.tj-ov-patch');
+    let targetEl = null;
+    for (let i = 0; i < patches.length; i++) {
+      patches[i].classList.remove('is-flashing');
+      if (patches[i].getAttribute('data-patch-id') === patchId) {
+        targetEl = patches[i];
+      }
+    }
+    if (!targetEl) return false;
+
+    if (state.flipPhase === 'before') {
+      setFlipPhase('after');
+    }
+
+    if (state.flashTimer) {
+      window.clearTimeout(state.flashTimer);
+      state.flashTimer = null;
+    }
+
+    // Force reflow so rapid re-clicks cleanly restart the 3x pulse-flash
+    void targetEl.getBoundingClientRect();
+    targetEl.classList.add('is-flashing');
+    state.flashCount++;
+    state.flashingPatchId = patchId;
+
+    if (state.overlayRoot) {
+      state.overlayRoot.setAttribute('data-flashing-patch', patchId);
+      state.overlayRoot.setAttribute('data-patch-flash-count', String(state.flashCount));
+    }
+
+    state.flashTimer = window.setTimeout(() => {
+      targetEl.classList.remove('is-flashing');
+      state.flashingPatchId = null;
+      state.flashTimer = null;
+    }, 1700);
+    return true;
+  }
+
+  function renderYearState(year) {
+    if (!Number.isInteger(year) || !ensureOverlaySvgDom()) return null;
+    const app = getAtlasApp();
+    if (!app || !app.projector) return null;
+
+    if (state.flipTimer) {
+      window.clearTimeout(state.flipTimer);
+      state.flipTimer = null;
+    }
+    clearGroup(state.patchesGroup);
+    clearGroup(state.arrowsGroup);
+    clearGroup(state.placesGroup);
+    state.placeNodesByName.clear();
+    if (state.hudEl) state.hudEl.classList.add('is-hidden');
+
+    const settledList = computeSettledPatches(year, null, state.volumeBeats);
+    let settledCount = 0;
+    for (let i = 0; i < settledList.length; i++) {
+      const item = settledList[i];
+      const geom = buildPolygonGeometry(app.projector, item.polygon);
+      if (!geom) continue;
+      const g = createSvgEl(document, 'g', {
+        class: 'tj-ov-settled',
+        'data-settled-id': item.id,
+        'data-source-patch-id': item.sourcePatchId,
+        'data-faction': item.faction,
+        'data-conquered-year': String(item.conqueredYear),
+      }, state.patchesGroup);
+      createSvgEl(document, 'path', {
+        d: geom.pathD,
+        fill: item.tint,
+        'fill-opacity': '0.72',
+        stroke: 'rgba(255, 250, 240, 0.55)',
+        'stroke-width': '1.0',
+        'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke',
+      }, g);
+      settledCount++;
+    }
+
+    const preMasks = computePreConquestMasks(null, state.volumeBeats, SPOILER_WINDOW_YEARS, year);
+    let preCount = 0;
+    for (let i = 0; i < preMasks.length; i++) {
+      const mask = preMasks[i];
+      const geom = buildPolygonGeometry(app.projector, mask.polygon);
+      if (!geom) continue;
+      const g = createSvgEl(document, 'g', {
+        class: 'tj-ov-prespoiler',
+        'data-prespoiler-id': mask.id,
+        'data-faction': mask.faction,
+        'data-future-year': String(mask.futureYear),
+      }, state.patchesGroup);
+      createSvgEl(document, 'path', {
+        d: geom.pathD,
+        fill: mask.tint,
+        'fill-opacity': '0.72',
+        stroke: 'rgba(255, 250, 240, 0.7)',
+        'stroke-width': '1.2',
+        'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke',
+      }, g);
+      appendLabelBadge(document, g, geom.centroid[0], geom.centroid[1], mask.label, {
+        className: 'tj-ov-prespoiler-label',
+        fontSize: 2.9,
+        bg: 'rgba(255, 252, 245, 0.82)',
+        stroke: mask.tint,
+        color: mask.tint,
+        strokeWidth: 0.7,
+      });
+      preCount++;
+    }
+
+    if (state.overlayRoot) {
+      state.overlayRoot.setAttribute('data-beat-id', '');
+      state.overlayRoot.setAttribute('data-year', String(year));
+      state.overlayRoot.setAttribute('data-settled-count', String(settledCount));
+      state.overlayRoot.setAttribute('data-patch-count', '0');
+      state.overlayRoot.setAttribute('data-prespoiler-count', String(preCount));
+      state.overlayRoot.setAttribute('data-arrow-count', '0');
+      state.overlayRoot.setAttribute('data-place-count', '0');
+    }
+    return { year, settledCount, preSpoilerCount: preCount };
+  }
+
   function setHoveredPlace(placeName, active) {
     state.hoveredPlace = active && placeName ? String(placeName) : null;
     syncPlaceHighlightClasses();
@@ -1474,6 +1708,23 @@
       setSelectedPlace(name);
     });
 
+    window.addEventListener('tongjian:patch-select', (ev) => {
+      const d = ev && ev.detail;
+      if (!d || !d.patchId) return;
+      flashPatch(d.patchId);
+    });
+
+    window.addEventListener('tongjian:year-change', (ev) => {
+      const d = ev && ev.detail;
+      if (!d || !Number.isInteger(d.year)) return;
+      if (Array.isArray(d.beats) && d.beats.length) {
+        state.volumeBeats = d.beats;
+      }
+      if (!d.matchedBeat) {
+        renderYearState(d.year);
+      }
+    });
+
     if (window.TongjianReader && typeof window.TongjianReader.getState === 'function') {
       const rs = window.TongjianReader.getState();
       if (rs && rs.currentBeat) {
@@ -1491,26 +1742,31 @@
     buildPolygonGeometry,
     buildCurvedArrowGeometry,
     resolvePlaceCoordSync,
+    computeSettledPatches,
     computePreConquestMasks,
     renderBeatIntoGroups,
 
     // Runtime API
     mount,
     renderBeat,
+    renderYearState,
     clear,
     setVolumeBeats,
     setFlipPhase,
     replayFlip,
+    flashPatch,
     setHoveredPlace,
     setSelectedPlace,
     getState: () => ({
       mounted: state.mounted,
       beatId: state.currentBeat ? state.currentBeat.id : null,
       flipPhase: state.flipPhase,
+      settledCount: state.lastSummary ? state.lastSummary.settledCount : 0,
       patchCount: state.lastSummary ? state.lastSummary.patchCount : 0,
       preSpoilerCount: state.lastSummary ? state.lastSummary.preSpoilerCount : 0,
       arrowCount: state.lastSummary ? state.lastSummary.arrowCount : 0,
       placeCount: state.lastSummary ? state.lastSummary.placeCount : 0,
+      flashingPatchId: state.flashingPatchId,
       hoveredPlace: state.hoveredPlace,
       selectedPlace: state.selectedPlace,
       warnings: state.warnings.slice(),

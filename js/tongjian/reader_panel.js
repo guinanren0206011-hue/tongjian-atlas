@@ -94,6 +94,17 @@
   }
 
   /**
+   * Find beat index matching an exact historical year (returns -1 if none in current volume).
+   */
+  function findBeatIndexByYear(beats, year) {
+    if (!Array.isArray(beats) || !Number.isInteger(year) || year === 0) return -1;
+    for (let i = 0; i < beats.length; i++) {
+      if (beats[i] && beats[i].year === year) return i;
+    }
+    return -1;
+  }
+
+  /**
    * Format integer year for display (e.g. -316 -> "公元前 316 年", 1084 -> "公元 1084 年").
    */
   function formatYearLabel(year) {
@@ -439,7 +450,7 @@
     }
   }
 
-  function setYear(targetYear, { eraLabel = '', syncMap = true } = {}) {
+  function setYear(targetYear, { eraLabel = '', syncMap = true, syncBeat = true } = {}) {
     const { minYear, maxYear } = getYearBounds();
     let parsed = typeof targetYear === 'number'
       ? (Number.isInteger(targetYear) && targetYear !== 0
@@ -457,8 +468,28 @@
       return null;
     }
 
+    // If an exact beat exists for this year in the current volume, switch directly to that beat!
+    if (syncBeat && state.beats.length > 0) {
+      const matchedIdx = findBeatIndexByYear(state.beats, parsed);
+      if (matchedIdx !== -1) {
+        selectBeat(matchedIdx, { syncMap, emitEvent: true });
+        return parsed;
+      }
+    }
+
     updateYearDisplay(parsed, eraLabel);
+    if (state.els.yearInput) {
+      state.els.yearInput.value = String(parsed);
+    }
+    if (state.els.yearFeedback && state.beats.length > 0) {
+      state.els.yearFeedback.textContent = `本卷${formatYearLabel(parsed)}无独立事件节`;
+    }
     if (syncMap) syncAtlasToYear(parsed);
+    dispatchCustom('tongjian:year-change', {
+      year: parsed,
+      matchedBeat: null,
+      beats: state.beats,
+    });
     return parsed;
   }
 
@@ -494,7 +525,7 @@
       const pills = beat.territoryPatches
         .map(
           (p) =>
-            `<span class="tj-meta-pill"><span class="tj-swatch" style="background:${escapeHtml(p.tint)}"></span>${escapeHtml(p.label)}（${escapeHtml(p.fromFaction)}→${escapeHtml(p.toFaction)}）</span>`
+            `<button type="button" class="tj-meta-pill tj-patch-tag" data-patch-id="${escapeHtml(p.id)}" data-patch-mode="${escapeHtml(p.mode)}" title="点击在地图上脉冲高亮该疆域变动区"><span class="tj-swatch" style="background:${escapeHtml(p.tint)}"></span>${escapeHtml(p.label)}（${escapeHtml(p.fromFaction)}→${escapeHtml(p.toFaction)}）</button>`
         )
         .join('');
       rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">疆域变动</span>${pills}</div>`);
@@ -578,6 +609,7 @@
     if (emitEvent) {
       dispatchCustom('tongjian:beat-change', {
         beat,
+        beats: state.beats,
         index: clamped,
         total: state.beats.length,
         volume: beat.volume,
@@ -751,6 +783,54 @@
       const isMatch = Boolean(placeName) && tags[i].getAttribute('data-place') === placeName;
       tags[i].classList.toggle('is-selected', isMatch);
     }
+  }
+
+  function markSelectedPatchTags(patchId) {
+    if (!state.els.readerScroll) return;
+    const tags = state.els.readerScroll.querySelectorAll('.tj-patch-tag');
+    for (let i = 0; i < tags.length; i++) {
+      const isMatch = Boolean(patchId) && tags[i].getAttribute('data-patch-id') === patchId;
+      tags[i].classList.toggle('is-selected', isMatch);
+    }
+  }
+
+  function focusPatchOnMap(patch) {
+    if (!patch) return false;
+    if (patch.mode === 'polygon' && Array.isArray(patch.polygon) && patch.polygon.length >= 3) {
+      let sumLng = 0;
+      let sumLat = 0;
+      let count = 0;
+      for (let i = 0; i < patch.polygon.length; i++) {
+        const pt = patch.polygon[i];
+        if (Array.isArray(pt) && pt.length === 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+          sumLng += pt[0];
+          sumLat += pt[1];
+          count++;
+        }
+      }
+      if (count > 0) {
+        return focusCoordOnMap([sumLng / count, sumLat / count], 280);
+      }
+    } else if (patch.mode === 'halo' && patch.centerPlace) {
+      return focusPlaceOnMap(findPlaceByName(patch.centerPlace));
+    }
+    return false;
+  }
+
+  function selectPatch(patchId) {
+    const beat = state.beats[state.currentIndex];
+    if (!beat || !Array.isArray(beat.territoryPatches)) return null;
+    const patch = beat.territoryPatches.find((p) => p && p.id === patchId);
+    if (!patch) return null;
+    markSelectedPatchTags(patch.id);
+    focusPatchOnMap(patch);
+    dispatchCustom('tongjian:patch-select', {
+      patchId: patch.id,
+      patch,
+      beatId: beat.id,
+      year: state.currentYear,
+    });
+    return patch;
   }
 
   function selectPlace(placeName) {
@@ -991,6 +1071,14 @@
         e.preventDefault();
         const pName = placeBtn.getAttribute('data-place');
         if (pName) selectPlace(pName);
+        return;
+      }
+
+      const patchBtn = e.target && e.target.closest('.tj-patch-tag');
+      if (patchBtn) {
+        e.preventDefault();
+        const pId = patchBtn.getAttribute('data-patch-id');
+        if (pId) selectPatch(pId);
       }
     });
 
@@ -1140,6 +1228,7 @@
     escapeHtml,
     parseYearInput,
     stepYear,
+    findBeatIndexByYear,
     formatYearLabel,
     clampBeatIndex,
     resolveKeyboardBeatStep,
@@ -1151,8 +1240,10 @@
     loadVolume,
     selectBeat,
     selectPlace,
+    selectPatch,
     focusPlaceOnMap,
     focusBeatOnMap,
+    focusPatchOnMap,
     setYear,
     setCollapsed,
     dockPanel,
