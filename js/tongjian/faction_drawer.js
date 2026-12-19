@@ -1,0 +1,1922 @@
+/**
+ * Tongjian Atlas Studio — V2 Faction Wiki Drawer (Jishibenmo + Reused Monarch Genealogy) (PR-05)
+ *
+ * Strictly isolated zero-dependency UMD module:
+ *   - Listens to polity polygon clicks on #atlas-svg (#grp-polities, #tongjian-base-territory,
+ *     #grp-polity-labels) and #map-key legend swatches without breaking map pan/zoom or PR-04 coord picker.
+ *   - Mounts a top mode-switch tab bar ("正文伴读" | "势力详情") inside #tj-reader-panel.
+ *   - Preserves #tj-reader-scroll.scrollTop with zero drift across single or consecutive faction inspections.
+ *   - Sub-tab 1 ("通鉴纪事本末"): era-ranked thematic chronicles from data/tongjian/factions_zhanguo.json
+ *     with one-click jumps back to corresponding TongjianBeat (auto-loading Vol 1 / Vol 2 when needed).
+ *   - Sub-tab 2 ("君主世系谱"): directly reuses js/atlas_genealogy.js (_resolvePolity, _getPolityMonarchs,
+ *     _polityRulers, _polityStages, _polityEvents) and highlights the monarch reigning in currentYear.
+ *
+ * Browser: window.TongjianFactionDrawer | Node: CommonJS exports for unit testing.
+ */
+(function (root, factory) {
+  const exported = factory();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = exported;
+  } else {
+    root.TongjianFactionDrawer = exported;
+    if (typeof document !== 'undefined') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => exported.mount(), { once: true });
+      } else {
+        exported.mount();
+      }
+    }
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const DEFAULT_FACTIONS_URL = 'data/tongjian/factions_zhanguo.json';
+
+  const FACTION_TINTS = Object.freeze({
+    qin: '#3d3934',
+    chu: '#2d6b3f',
+    zhao: '#b54434',
+    wei: '#7a4988',
+    han: '#d46b27',
+    qi: '#2b7270',
+    yan: '#365880',
+    zhou: '#2585a3',
+    shu: '#8c6239',
+    ba: '#52788a',
+    zheng: '#1c7eb2',
+    lu: '#c4516c',
+    song: '#8a5a36',
+    yue: '#4e6da6',
+    zhongshan: '#4f8f44',
+    yiqu: '#c4942b',
+    wei_minor: '#5f7d8c',
+  });
+
+  const KNOWN_GENEALOGY_KEYS = Object.freeze({
+    qin: 'qin_state',
+    chu: 'chu_state',
+    zhao: 'zhao_state',
+    wei: 'wei_state',
+    han: 'han_state',
+    qi: 'qi_state',
+    yan: 'yan_state',
+    zhou: 'dongzhou',
+    shu: 'shu_state',
+    ba: 'ba_state',
+    zheng: 'zheng_state',
+    lu: 'lu_state',
+    song: 'song_state',
+    yue: 'yue_state',
+    zhongshan: 'zhongshan',
+    yiqu: 'yiqu',
+  });
+
+  const CANONICAL_MAP_TITLES = Object.freeze({
+    qin: '秦',
+    chu: '楚',
+    zhao: '赵',
+    wei: '魏',
+    han: '韩',
+    qi: '齐',
+    yan: '燕',
+    zhou: '周',
+    shu: '蜀',
+    ba: '巴',
+    zheng: '郑',
+    lu: '鲁',
+    song: '宋',
+    yue: '越',
+    zhongshan: '中山',
+    yiqu: '义渠',
+    wei_minor: '卫',
+  });
+
+  const FACTION_ALIAS_TABLE = Object.freeze({
+    qin: 'qin',
+    qin_state: 'qin',
+    秦: 'qin',
+    秦国: 'qin',
+    嬴秦: 'qin',
+    chu: 'chu',
+    chu_state: 'chu',
+    楚: 'chu',
+    楚国: 'chu',
+    荆楚: 'chu',
+    zhao: 'zhao',
+    zhao_state: 'zhao',
+    赵: 'zhao',
+    赵国: 'zhao',
+    wei: 'wei',
+    wei_state: 'wei',
+    魏: 'wei',
+    魏国: 'wei',
+    梁: 'wei',
+    梁国: 'wei',
+    han: 'han',
+    han_state: 'han',
+    韩: 'han',
+    韩国: 'han',
+    qi: 'qi',
+    qi_state: 'qi',
+    齐: 'qi',
+    齐国: 'qi',
+    田齐: 'qi',
+    姜齐: 'qi',
+    '齐国（田齐）': 'qi',
+    yan: 'yan',
+    yan_state: 'yan',
+    燕: 'yan',
+    燕国: 'yan',
+    zhou: 'zhou',
+    dongzhou: 'zhou',
+    周: 'zhou',
+    东周: 'zhou',
+    周王室: 'zhou',
+    '东周（周王室）': 'zhou',
+    西周公: 'zhou',
+    东周公: 'zhou',
+    shu: 'shu',
+    shu_state: 'shu',
+    蜀: 'shu',
+    蜀国: 'shu',
+    古蜀: 'shu',
+    古蜀国: 'shu',
+    开明蜀: 'shu',
+    ba: 'ba',
+    ba_state: 'ba',
+    巴: 'ba',
+    巴国: 'ba',
+    巴子国: 'ba',
+    zheng: 'zheng',
+    zheng_state: 'zheng',
+    郑: 'zheng',
+    郑国: 'zheng',
+    lu: 'lu',
+    lu_state: 'lu',
+    鲁: 'lu',
+    鲁国: 'lu',
+    song: 'song',
+    song_state: 'song',
+    宋: 'song',
+    宋国: 'song',
+    yue: 'yue',
+    yue_state: 'yue',
+    越: 'yue',
+    越国: 'yue',
+    于越: 'yue',
+    zhongshan: 'zhongshan',
+    中山: 'zhongshan',
+    中山国: 'zhongshan',
+    鲜虞: 'zhongshan',
+    yiqu: 'yiqu',
+    义渠: 'yiqu',
+    义渠戎: 'yiqu',
+    wei_minor: 'wei_minor',
+    卫: 'wei_minor',
+    卫国: 'wei_minor',
+  });
+
+  // Curated reign dates enriching upstream lore_detail.js POLITY_SUMMARIES.rulersZh
+  // (upstream REGIONAL_ERA_TRACKS begins at 221 CE, so Warring States polities only store arrow chains)
+  const ZHANGUO_REIGN_TABLE = Object.freeze({
+    qin_state: {
+      prefix: '秦',
+      rulers: [
+        { key: '简公', name: '秦简公', from: -414, to: -400, note: '初租禾、令吏初带剑，抵御魏西河攻势' },
+        { key: '惠公', name: '秦惠公', from: -399, to: -387, note: '与魏争阴晋，连年抗衡三晋' },
+        { key: '献公', name: '秦献公', from: -384, to: -362, note: '徙都栎阳、废人殉、初为户籍相伍' },
+        { key: '孝公', name: '秦孝公', from: -361, to: -338, note: '任商鞅两次变法，徙都咸阳，破魏收河西' },
+        { key: '惠文王', name: '秦惠文王', from: -337, to: -311, note: '前325年称王；任张仪连横、司马错灭巴蜀、丹阳破楚取汉中' },
+        { key: '武王', name: '秦武王', from: -310, to: -307, note: '置左右丞相，拔韩宜阳通三川，举鼎绝膑而薨' },
+        { key: '昭襄王', name: '秦昭襄王', from: -306, to: -251, note: '在位五十六年，用范雎白起破楚拔郢、长平大胜、九鼎入秦' },
+        { key: '孝文王', name: '秦孝文王', from: -250, to: -250, note: '正式即位三日而薨，传位子楚' },
+        { key: '庄襄王', name: '秦庄襄王', from: -249, to: -247, note: '任吕不韦为相，灭东周公、置三川与太原郡' },
+        { key: '秦王政', name: '秦王政（始皇帝）', from: -246, to: -221, note: '前230—前221年次第灭六国，海内一统' },
+      ],
+    },
+    chu_state: {
+      prefix: '楚',
+      rulers: [
+        { key: '声王', name: '楚声王', from: -407, to: -402, note: '战国初楚君，在位六年遇盗而薨' },
+        { key: '悼王', name: '楚悼王', from: -401, to: -381, note: '任吴起变法图强，南平百越、北却三晋' },
+        { key: '肃王', name: '楚肃王', from: -380, to: -370, note: '诛杀射伤悼王尸的贵戚七十余家' },
+        { key: '宣王', name: '楚宣王', from: -369, to: -340, note: '楚势再振，东并邾、西拒秦师' },
+        { key: '威王', name: '楚威王', from: -339, to: -329, note: '徐州大败齐师，遣庄𫏋略定巴黔中至滇池' },
+        { key: '怀王', name: '楚怀王', from: -328, to: -299, note: '初任屈原、长合从；丹阳汉中大败于秦，前299年入武关被留' },
+        { key: '顷襄王', name: '楚顷襄王', from: -298, to: -263, note: '前278年白起拔郢，被迫东迁于陈' },
+        { key: '考烈王', name: '楚考烈王', from: -262, to: -238, note: '任春申君黄歇，灭鲁并前241年再迁寿春' },
+        { key: '幽王', name: '楚幽王', from: -237, to: -228, note: '李园专政，国势日蹙' },
+        { key: '负刍', name: '楚王负刍', from: -227, to: -223, note: '前224年秦将王翦破寿春被俘，楚亡' },
+      ],
+    },
+    zhao_state: {
+      prefix: '赵',
+      rulers: [
+        { key: '烈侯', name: '赵烈侯', from: -408, to: -400, note: '前403年受周威烈王命正式列为诸侯' },
+        { key: '武公', name: '赵武公', from: -399, to: -387, note: '烈侯弟，承三晋初立之局' },
+        { key: '敬侯', name: '赵敬侯', from: -386, to: -375, note: '前386年定都邯郸，奠定赵国雄都根基' },
+        { key: '成侯', name: '赵成侯', from: -374, to: -350, note: '筑赵南长城，与魏齐角逐中原' },
+        { key: '肃侯', name: '赵肃侯', from: -349, to: -326, note: '前332年伐卫取都鄙七十三，筑漳河堤、扩土中原' },
+        { key: '武灵王', name: '赵武灵王', from: -325, to: -299, note: '推行胡服骑射，破林胡楼烦，奠定灭中山之局' },
+        { key: '惠文王', name: '赵惠文王', from: -298, to: -266, note: '前296年灭中山，任廉颇、蔺相如、赵奢，赵国极盛' },
+        { key: '孝成王', name: '赵孝成王', from: -265, to: -245, note: '受韩上党引发前260年长平之战，精锐丧尽' },
+        { key: '悼襄王', name: '赵悼襄王', from: -244, to: -236, note: '任李牧备匈奴，然猜忌廉颇、国力渐虚' },
+        { key: '幽缪王', name: '赵幽缪王', from: -235, to: -228, note: '误中秦反间诛李牧，前228年邯郸陷落' },
+        { key: '代王嘉', name: '代王嘉', from: -227, to: -222, note: '奔代自立抗秦六年，前222年亡' },
+      ],
+    },
+    wei_state: {
+      prefix: '魏',
+      rulers: [
+        { key: '文侯', name: '魏文侯', from: -445, to: -396, note: '前403年列为诸侯；用李悝变法、吴起守西河，首霸中原' },
+        { key: '武侯', name: '魏武侯', from: -395, to: -370, note: '承文侯霸业，然猜忌吴起致其奔楚' },
+        { key: '惠王', name: '魏惠王', from: -369, to: -319, note: '徙都大梁；桂陵马陵败于齐，前338年河西失守于秦' },
+        { key: '襄王', name: '魏襄王', from: -318, to: -296, note: '合纵连横间力图自保，张仪曾相魏' },
+        { key: '昭王', name: '魏昭王', from: -295, to: -277, note: '伊阙之战败于白起，联五国伐齐' },
+        { key: '安釐王', name: '魏安釐王', from: -276, to: -243, note: '弟信陵君无忌窃符救赵、五国败秦于河外' },
+        { key: '景湣王', name: '魏景湣王', from: -242, to: -228, note: '秦连年蚕食魏东郡、垣蒲阳' },
+        { key: '魏王假', name: '魏王假', from: -227, to: -225, note: '前225年王贲引河沟灌大梁，魏亡' },
+      ],
+    },
+    han_state: {
+      prefix: '韩',
+      rulers: [
+        { key: '景侯', name: '韩景侯', from: -408, to: -400, note: '前403年受周王命正式列为诸侯，都阳翟' },
+        { key: '烈侯', name: '韩烈侯', from: -399, to: -387, note: '初立韩宗室格局，与郑交兵' },
+        { key: '文侯', name: '韩文侯', from: -386, to: -377, note: '攻郑取阳城、伐宋至彭城' },
+        { key: '哀侯', name: '韩哀侯', from: -376, to: -374, note: '前375年攻灭郑国并迁都新郑' },
+        { key: '昭侯', name: '韩昭侯', from: -362, to: -333, note: '任申不害以术治国，内修政教十五年' },
+        { key: '宣惠王', name: '韩宣惠王', from: -332, to: -312, note: '前323年参与五国相王，直面秦军东出压力' },
+        { key: '襄王', name: '韩襄王', from: -311, to: -296, note: '秦拔宜阳，韩转与齐魏合纵抗秦' },
+        { key: '釐王', name: '韩釐王', from: -295, to: -273, note: '伊阙之战为白起所破，国势大削' },
+        { key: '桓惠王', name: '韩桓惠王', from: -272, to: -239, note: '上党归赵引发长平之战；遣水工郑国入秦修渠' },
+        { key: '韩王安', name: '韩王安', from: -238, to: -230, note: '前230年秦内史腾入新郑，六国中首亡' },
+      ],
+    },
+    qi_state: {
+      prefix: '齐',
+      rulers: [
+        { key: '田和', name: '齐太公田和', from: -386, to: -384, note: '前386年周安王命为齐侯，田氏代齐正式立国' },
+        { key: '桓公午', name: '齐桓公午', from: -374, to: -357, note: '始创稷下学宫，招徕天下游士' },
+        { key: '威王', name: '齐威王', from: -356, to: -320, note: '任邹忌改革、田忌孙膑桂陵马陵大破魏军' },
+        { key: '宣王', name: '齐宣王', from: -319, to: -301, note: '稷下学宫极盛，前314年乘子之乱伐燕' },
+        { key: '湣王', name: '齐湣王', from: -300, to: -284, note: '灭宋称东帝，旋遭乐毅合五国破临淄' },
+        { key: '襄王', name: '齐襄王', from: -283, to: -265, note: '凭田单即墨火牛阵复国还临淄' },
+        { key: '齐王建', name: '齐王建', from: -264, to: -221, note: '四十余年不修战备，前221年降秦' },
+      ],
+    },
+    yan_state: {
+      prefix: '燕',
+      rulers: [
+        { key: '简公', name: '燕简公', from: -414, to: -373, note: '战国初北守幽燕' },
+        { key: '桓公', name: '燕桓公', from: -372, to: -362, note: '徙都临易以备齐赵' },
+        { key: '文公', name: '燕文公', from: -361, to: -333, note: '厚礼苏秦倡合纵，始与秦通婚' },
+        { key: '易王', name: '燕易王', from: -332, to: -321, note: '前323年与韩魏赵中山相王' },
+        { key: '燕王哙', name: '燕王哙', from: -320, to: -314, note: '前316年让国于子之引发内乱，齐军破燕' },
+        { key: '昭王', name: '燕昭王', from: -311, to: -279, note: '筑台招贤，任乐毅破齐七十余城、秦开却东胡' },
+        { key: '惠王', name: '燕惠王', from: -278, to: -272, note: '猜忌乐毅改用骑劫，田单复齐' },
+        { key: '武成王', name: '燕武成王', from: -271, to: -258, note: '与赵交兵互有胜负' },
+        { key: '孝王', name: '燕孝王', from: -257, to: -255, note: '在位三年，国势渐衰' },
+        { key: '燕王喜', name: '燕王喜', from: -254, to: -222, note: '太子丹遣荆轲刺秦未遂，退保辽东，前222年亡' },
+      ],
+    },
+    dongzhou: {
+      prefix: '周',
+      rulers: [
+        { key: '威烈王', name: '周威烈王', from: -425, to: -402, note: '前403年命韩赵魏为诸侯，《资治通鉴》开篇于此' },
+        { key: '安王', name: '周安王', from: -401, to: -376, note: '前386年命田和为齐侯，王室威权尽失' },
+        { key: '烈王', name: '周烈王', from: -375, to: -369, note: '齐威王来朝，韩灭郑' },
+        { key: '显王', name: '周显王', from: -368, to: -321, note: '东西周分治，致伯于秦孝公、惠文王' },
+        { key: '慎靓王', name: '周慎靓王', from: -320, to: -315, note: '前316年秦灭巴蜀之际居洛邑王城' },
+        { key: '周赧王', name: '周赧王', from: -314, to: -256, note: '债台高筑，前256年卒而九鼎入秦' },
+        { key: '东周君', name: '东周君', from: -255, to: -249, note: '前249年秦庄襄王灭东周公，周祀遂绝' },
+      ],
+    },
+    shu_state: {
+      prefix: '蜀',
+      rulers: [
+        { key: '开明九世', name: '开明氏蜀王（战国中后期）', from: -403, to: -317, note: '都成都，一度北取汉中南郑与秦楚接壤' },
+        { key: '芦子霸王', name: '末代蜀王（开明十二世）', from: -316, to: -316, note: '前316年与巴、苴相攻，秦司马错由石牛道灭蜀置郡' },
+      ],
+    },
+    ba_state: {
+      prefix: '巴',
+      rulers: [
+        { key: '巴王', name: '巴国诸王（战国时期）', from: -403, to: -317, note: '据川东峡江，都江州（重庆）与阆中' },
+        { key: '末代巴王', name: '末代巴王', from: -316, to: -316, note: '前316年求救于秦，司马错灭蜀后顺势虏巴王置巴郡' },
+      ],
+    },
+  });
+
+  // Built-in beat directory so cross-volume relatedBeatIds jump seamlessly
+  const BUILTIN_BEAT_DIRECTORY = Object.freeze({
+    tj_v001_b01: { volumeUrl: 'data/tongjian/vol_001.json', year: -403, title: '三家分晋：初命韩赵魏为诸侯' },
+    tj_v001_b02: { volumeUrl: 'data/tongjian/vol_001.json', year: -400, title: '吴起守西河与魏霸中原' },
+    tj_v001_b03: { volumeUrl: 'data/tongjian/vol_001.json', year: -386, title: '田氏代齐：初命田和为诸侯' },
+    tj_v001_b04: { volumeUrl: 'data/tongjian/vol_001.json', year: -381, title: '吴起奔楚变法与楚势北张' },
+    tj_v001_b05: { volumeUrl: 'data/tongjian/vol_001.json', year: -375, title: '韩哀侯灭郑徙都新郑' },
+    tj_v002_b01: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -338, title: '商鞅河西之战与魏徙大梁' },
+    tj_v002_b02: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -332, title: '赵伐卫取都鄙七十三' },
+    tj_v002_b03: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -316, title: '秦司马错伐灭巴蜀' },
+    tj_v002_b04: { volumeUrl: 'data/tongjian/vol_002_demo.json', year: -312, title: '丹阳之战破楚取汉中' },
+  });
+
+  /* --------------------------------------------------------------------------
+     Pure Helpers (strictly deterministic & unit-testable in Node)
+     -------------------------------------------------------------------------- */
+
+  function escapeHtml(raw) {
+    return String(raw === null || raw === undefined ? '' : raw)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatYearShort(year) {
+    if (!Number.isInteger(year) || year === 0) return '—';
+    return year < 0 ? `前 ${-year} 年` : `${year} 年`;
+  }
+
+  function formatYearSpan(from, to) {
+    if (!Number.isInteger(from) || !Number.isInteger(to)) return '—';
+    const f = from < 0 ? `前${-from}` : String(from);
+    const t = to < 0 ? `前${-to}` : String(to);
+    return from === to ? `${f}年` : `${f}—${t}年`;
+  }
+
+  /**
+   * Standardize a raw polity/map title or alias into a canonical factionId (or null if unknown).
+   */
+  function normalizeFactionId(rawTitle) {
+    if (typeof rawTitle !== 'string') return null;
+    const trimmed = rawTitle.trim();
+    if (!trimmed) return null;
+
+    if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, trimmed)) {
+      return FACTION_ALIAS_TABLE[trimmed];
+    }
+    const lower = trimmed.toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, lower)) {
+      return FACTION_ALIAS_TABLE[lower];
+    }
+
+    // Strip parenthetical annotations, e.g. "秦（战国）" or "齐国(田齐)"
+    const bare = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim();
+    if (bare && bare !== trimmed) {
+      if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, bare)) {
+        return FACTION_ALIAS_TABLE[bare];
+      }
+      const bareLower = bare.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, bareLower)) {
+        return FACTION_ALIAS_TABLE[bareLower];
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * Resolve a raw polity title against the loaded faction Map, with safe graceful degradation.
+   * Never throws on unknown, empty, or malformed input.
+   */
+  function resolveFactionRecord(rawTitle, factionMap, fallbackTint) {
+    const cleanRaw = typeof rawTitle === 'string' ? rawTitle.trim() : '';
+    const factionId = normalizeFactionId(cleanRaw);
+    const wiki =
+      factionId && factionMap && typeof factionMap.get === 'function'
+        ? factionMap.get(factionId) || null
+        : null;
+
+    const displayTitle =
+      (wiki && wiki.title) ||
+      (factionId && CANONICAL_MAP_TITLES[factionId]) ||
+      cleanRaw ||
+      '未知政权';
+
+    const genealogyKey =
+      (wiki && wiki.genealogyKey) ||
+      (factionId && KNOWN_GENEALOGY_KEYS[factionId]) ||
+      null;
+
+    const mapTitle =
+      (factionId && CANONICAL_MAP_TITLES[factionId]) ||
+      cleanRaw.replace(/[（(][^）)]*[）)]/g, '').trim() ||
+      displayTitle;
+
+    const tint =
+      fallbackTint ||
+      (factionId && FACTION_TINTS[factionId]) ||
+      '#6b645c';
+
+    return {
+      factionId: factionId || 'unknown',
+      rawTitle: cleanRaw || displayTitle,
+      mapTitle,
+      displayTitle,
+      genealogyKey,
+      tint,
+      matched: Boolean(wiki),
+      degraded: !wiki,
+      degradedNotice: wiki
+        ? ''
+        : `「${displayTitle}」暂未收录《通鉴纪事本末》专题词条，已自动回退展示上游政权档案与世系。`,
+      wiki,
+      jishibenmo: wiki && Array.isArray(wiki.jishibenmo) ? wiki.jishibenmo : [],
+    };
+  }
+
+  /**
+   * Annotate and order jishibenmo entries by relevance to currentYear (active era first).
+   */
+  function rankJishibenmoForYear(entries, currentYear) {
+    if (!Array.isArray(entries) || !entries.length) return [];
+    const yr = Number.isInteger(currentYear) && currentYear !== 0 ? currentYear : -316;
+
+    return entries
+      .map((entry, idx) => {
+        const isCurrent = yr >= entry.yearStart && yr <= entry.yearEnd;
+        const relation = isCurrent
+          ? 'current'
+          : entry.yearEnd < yr
+            ? 'past'
+            : 'future';
+        const dist = isCurrent
+          ? 0
+          : Math.min(Math.abs(yr - entry.yearStart), Math.abs(yr - entry.yearEnd));
+        return {
+          ...entry,
+          _origIdx: idx,
+          isCurrent,
+          relation,
+          distance: dist,
+        };
+      })
+      .sort((a, b) => {
+        if (a.isCurrent !== b.isCurrent) return a.isCurrent ? -1 : 1;
+        if (a.distance !== b.distance) return a.distance - b.distance;
+        return a._origIdx - b._origIdx;
+      });
+  }
+
+  /**
+   * Build structured monarch lineage items by reusing js/atlas_genealogy.js outputs:
+   *   1. Structured monarchs from atlasApp._getPolityMonarchs(desc) (Three Kingdoms, Northern Wei, etc.)
+   *   2. Arrow-delimited rulers string from atlasApp._polityRulers(desc) enriched with ZHANGUO_REIGN_TABLE
+   *   3. Curated Warring States fallback table if lore_detail.js is still lazy-loading
+   */
+  function buildGenealogyTimeline(options) {
+    const {
+      polityMonarchs = [],
+      rulersString = '',
+      genealogyKey = null,
+      currentYear = -316,
+    } = options || {};
+
+    const yr = Number.isInteger(currentYear) && currentYear !== 0 ? currentYear : -316;
+
+    // 1. Direct structured list from atlas_genealogy.js _getPolityMonarchs(desc)
+    if (Array.isArray(polityMonarchs) && polityMonarchs.length > 0) {
+      return polityMonarchs.map((m) => {
+        const from = Number.isInteger(m.from) ? m.from : null;
+        const to = Number.isInteger(m.to) ? m.to : from;
+        const isCurrent = Boolean(from !== null && to !== null && yr >= from && yr <= to);
+        const eraText = Array.isArray(m.eras) && m.eras.length ? `年号：${m.eras.join('、')}` : '';
+        return {
+          name: m.zh || m.en || '—',
+          from,
+          to,
+          note: eraText,
+          personKey: m.personKey || null,
+          isCurrent,
+          source: 'atlas_genealogy_spans',
+        };
+      });
+    }
+
+    const tableEntry = genealogyKey && ZHANGUO_REIGN_TABLE[genealogyKey] ? ZHANGUO_REIGN_TABLE[genealogyKey] : null;
+    const rawTokens =
+      typeof rulersString === 'string' && rulersString.trim()
+        ? rulersString
+            .split(/\s*[→>]\s*/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
+
+    // 2. Parse upstream atlas_genealogy.js _polityRulers(desc) chain & enrich with reign dates
+    if (rawTokens.length > 0) {
+      const prefix = tableEntry ? tableEntry.prefix : '';
+      const rulersDict = tableEntry ? tableEntry.rulers : [];
+
+      return rawTokens.map((tok) => {
+        const matched = rulersDict.find(
+          (r) =>
+            r.name === tok ||
+            r.key === tok ||
+            tok.includes(r.key) ||
+            r.name.includes(tok)
+        );
+        if (matched) {
+          return {
+            name: matched.name,
+            from: matched.from,
+            to: matched.to,
+            note: matched.note || '',
+            personKey: null,
+            isCurrent: yr >= matched.from && yr <= matched.to,
+            source: 'atlas_genealogy_rulers',
+          };
+        }
+        const displayName =
+          prefix && !tok.startsWith(prefix) && tok.length <= 4 && !/[（(]/.test(tok)
+            ? `${prefix}${tok}`
+            : tok;
+        return {
+          name: displayName,
+          from: null,
+          to: null,
+          note: '',
+          personKey: null,
+          isCurrent: false,
+          source: 'atlas_genealogy_rulers',
+        };
+      });
+    }
+
+    // 3. Instant fallback while lore_detail.js is still lazy-loading
+    if (tableEntry && Array.isArray(tableEntry.rulers)) {
+      return tableEntry.rulers.map((r) => ({
+        name: r.name,
+        from: r.from,
+        to: r.to,
+        note: r.note || '',
+        personKey: null,
+        isCurrent: yr >= r.from && yr <= r.to,
+        source: 'zhanguo_reign_fallback',
+      }));
+    }
+
+    return [];
+  }
+
+  /* --------------------------------------------------------------------------
+     Browser Runtime Controller
+     -------------------------------------------------------------------------- */
+
+  const state = {
+    mounted: false,
+    factionsLoaded: false,
+    factionsById: new Map(),
+    viewMode: 'reader', // 'reader' | 'faction'
+    activeSubtab: 'jishibenmo', // 'jishibenmo' | 'genealogy'
+    activeRecord: null,
+    activePolityDesc: null,
+    currentYear: -338,
+    currentBeats: [],
+    currentBeatId: null,
+    savedReaderScrollTop: 0,
+    lastOpenMs: 0,
+    lastPointerDown: null,
+    lastDragEndAt: 0,
+    lastMapOpenAt: 0,
+    els: {},
+  };
+
+  function getAtlasApp() {
+    return typeof window !== 'undefined' && window.atlasApp && !window.atlasApp.__guardBlocked
+      ? window.atlasApp
+      : null;
+  }
+
+  function getReaderApi() {
+    return typeof window !== 'undefined' && window.TongjianReader ? window.TongjianReader : null;
+  }
+
+  function injectStyles() {
+    if (typeof document === 'undefined' || document.getElementById('tj-faction-drawer-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'tj-faction-drawer-styles';
+    style.textContent = [
+      /* Make native & Tongjian event-driven polity polygons clickable without breaking coord picker */
+      'body.tj-studio-active:not(.tj-picking-coord) #grp-polities .polity-shape { cursor: pointer; }',
+      'body.tj-studio-active:not(.tj-picking-coord) #tongjian-base-territory .polity-shape { pointer-events: fill; cursor: pointer; }',
+      'body.tj-studio-active:not(.tj-picking-coord) #grp-polity-labels .polity-caption { pointer-events: auto; cursor: pointer; }',
+      '#tongjian-base-territory.has-polity-focus .polity-shape:not(.is-focused) { opacity: 0.22; }',
+
+      /* Top Mode Tab Bar inside #tj-reader-panel */
+      '#tj-mode-tabs {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  gap: 6px;',
+      '  padding: 6px 12px 0;',
+      '  background: linear-gradient(180deg, rgba(235, 226, 208, 0.72), rgba(244, 238, 226, 0.55));',
+      '  border-bottom: 1px solid rgba(94, 79, 59, 0.18);',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-mode-tab {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 6px;',
+      '  padding: 6px 12px 7px;',
+      '  border: 1px solid transparent;',
+      '  border-bottom: none;',
+      '  border-radius: 7px 7px 0 0;',
+      '  background: transparent;',
+      '  color: #6b6156;',
+      '  font-size: 12.5px;',
+      '  font-weight: 600;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;',
+      '  position: relative;',
+      '  top: 1px;',
+      '}',
+      '.tj-mode-tab:hover { color: #2b2622; background: rgba(255, 252, 245, 0.55); }',
+      '.tj-mode-tab.is-active {',
+      '  background: #f8f3e8;',
+      '  color: #2b2622;',
+      '  border-color: rgba(94, 79, 59, 0.22);',
+      '  box-shadow: 0 -2px 6px rgba(43, 38, 34, 0.04);',
+      '}',
+      '.tj-tab-swatch {',
+      '  width: 8px;',
+      '  height: 8px;',
+      '  border-radius: 50%;',
+      '  background: var(--tj-tab-tint, #b5452f);',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-tab-close {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  width: 16px;',
+      '  height: 16px;',
+      '  margin-left: 2px;',
+      '  border-radius: 50%;',
+      '  font-size: 13px;',
+      '  line-height: 1;',
+      '  color: #7c7267;',
+      '  transition: background 120ms ease, color 120ms ease;',
+      '}',
+      '.tj-tab-close:hover { background: rgba(181, 69, 47, 0.15); color: #b5452f; }',
+      '.tj-mode-hint {',
+      '  margin-left: auto;',
+      '  font-size: 11px;',
+      '  color: #8a7f73;',
+      '  padding-bottom: 4px;',
+      '  white-space: nowrap;',
+      '  overflow: hidden;',
+      '  text-overflow: ellipsis;',
+      '}',
+
+      /* Toggle visibility when panel is in Faction Wiki mode (keeps exact year controls permanent!) */
+      '#tj-reader-panel.tj-faction-mode #tj-beat-strip,',
+      '#tj-reader-panel.tj-faction-mode #tj-reader-scroll { display: none !important; }',
+      '#tj-faction-view {',
+      '  display: none;',
+      '  flex-direction: column;',
+      '  flex: 1 1 auto;',
+      '  min-height: 0;',
+      '  overflow: hidden;',
+      '  background: rgba(248, 243, 232, 0.96);',
+      '}',
+      '#tj-reader-panel.tj-faction-mode #tj-faction-view { display: flex; }',
+
+      /* Faction Hero Banner */
+      '.tj-fac-hero {',
+      '  padding: 12px 15px 10px;',
+      '  border-bottom: 1px solid rgba(94, 79, 59, 0.16);',
+      '  border-left: 4px solid var(--tj-faction-tint, #3d3934);',
+      '  background: linear-gradient(135deg, rgba(255, 252, 245, 0.88), rgba(242, 234, 219, 0.72));',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-fac-hero-top {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: space-between;',
+      '  gap: 8px;',
+      '}',
+      '.tj-fac-title-group { display: flex; align-items: baseline; gap: 8px; min-width: 0; }',
+      '.tj-fac-name {',
+      '  margin: 0;',
+      '  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;',
+      '  font-size: 18px;',
+      '  font-weight: 700;',
+      '  color: #241f1b;',
+      '}',
+      '.tj-fac-span { font-size: 11.5px; color: #6e6459; font-weight: 600; }',
+      '.tj-fac-back-btn {',
+      '  padding: 3px 9px;',
+      '  border: 1px solid rgba(94, 79, 59, 0.28);',
+      '  border-radius: 5px;',
+      '  background: rgba(255, 252, 245, 0.88);',
+      '  color: #463e36;',
+      '  font-size: 11.5px;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '  white-space: nowrap;',
+      '}',
+      '.tj-fac-back-btn:hover { background: #fffdf8; border-color: #b5452f; color: #b5452f; }',
+      '.tj-fac-meta { margin-top: 4px; font-size: 11.5px; color: #5f564c; line-height: 1.45; }',
+      '.tj-fac-summary { margin: 6px 0 0; font-size: 12.2px; color: #3a332d; line-height: 1.55; }',
+
+      /* Sub-tabs: 通鉴纪事本末 | 君主世系谱 */
+      '.tj-fac-subtabs {',
+      '  display: flex;',
+      '  gap: 8px;',
+      '  padding: 8px 14px;',
+      '  background: rgba(239, 231, 215, 0.56);',
+      '  border-bottom: 1px solid rgba(94, 79, 59, 0.14);',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-fac-subtab {',
+      '  flex: 1;',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  gap: 5px;',
+      '  padding: 6px 10px;',
+      '  border: 1px solid rgba(94, 79, 59, 0.22);',
+      '  border-radius: 6px;',
+      '  background: rgba(255, 252, 245, 0.72);',
+      '  color: #564d44;',
+      '  font-size: 12.5px;',
+      '  font-weight: 600;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '  transition: all 140ms ease;',
+      '}',
+      '.tj-fac-subtab:hover { background: #fffdf8; color: #2b2622; }',
+      '.tj-fac-subtab.is-active {',
+      '  background: var(--tj-faction-tint, #3d3934);',
+      '  border-color: var(--tj-faction-tint, #3d3934);',
+      '  color: #fffaf2;',
+      '  box-shadow: 0 2px 6px rgba(43, 38, 34, 0.18);',
+      '}',
+      '.tj-subtab-count {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  justify-content: center;',
+      '  min-width: 18px;',
+      '  height: 17px;',
+      '  padding: 0 5px;',
+      '  border-radius: 999px;',
+      '  font-size: 10.5px;',
+      '  background: rgba(43, 38, 34, 0.1);',
+      '}',
+      '.tj-fac-subtab.is-active .tj-subtab-count { background: rgba(255, 250, 242, 0.22); color: #fffaf2; }',
+
+      /* Scrollable Sub-tab Content */
+      '.tj-fac-body {',
+      '  flex: 1 1 auto;',
+      '  overflow-y: auto;',
+      '  padding: 12px 15px 18px;',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  gap: 10px;',
+      '}',
+      '.tj-fac-pane.is-hidden { display: none; }',
+
+      /* Jishibenmo Cards */
+      '.tj-jsbm-card {',
+      '  padding: 11px 12px;',
+      '  border: 1px solid rgba(94, 79, 59, 0.18);',
+      '  border-radius: 8px;',
+      '  background: rgba(255, 252, 245, 0.82);',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  gap: 6px;',
+      '}',
+      '.tj-jsbm-card.is-current-era {',
+      '  border-color: rgba(181, 69, 47, 0.55);',
+      '  background: linear-gradient(180deg, rgba(255, 251, 242, 0.98), rgba(252, 242, 229, 0.88));',
+      '  box-shadow: 0 3px 10px rgba(181, 69, 47, 0.08);',
+      '}',
+      '.tj-jsbm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }',
+      '.tj-jsbm-title {',
+      '  margin: 0;',
+      '  font-family: "Noto Serif SC", "Source Han Serif SC", serif;',
+      '  font-size: 14px;',
+      '  font-weight: 700;',
+      '  color: #241f1b;',
+      '  line-height: 1.35;',
+      '}',
+      '.tj-jsbm-badge {',
+      '  padding: 1px 6px;',
+      '  border-radius: 4px;',
+      '  font-size: 10.5px;',
+      '  font-weight: 700;',
+      '  white-space: nowrap;',
+      '  flex-shrink: 0;',
+      '}',
+      '.tj-jsbm-badge.is-current { background: #b5452f; color: #fffaf2; }',
+      '.tj-jsbm-badge.is-past { background: rgba(94, 79, 59, 0.12); color: #675d52; }',
+      '.tj-jsbm-badge.is-future { background: rgba(43, 114, 112, 0.12); color: #245c5a; }',
+      '.tj-jsbm-span { font-size: 11.5px; color: #7b6f63; font-weight: 600; }',
+      '.tj-jsbm-summary { margin: 0; font-size: 12.6px; color: #36302a; line-height: 1.62; }',
+      '.tj-jsbm-beats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }',
+      '.tj-beat-jump-btn {',
+      '  display: inline-flex;',
+      '  align-items: center;',
+      '  gap: 4px;',
+      '  padding: 3px 8px;',
+      '  border: 1px solid rgba(181, 69, 47, 0.36);',
+      '  border-radius: 5px;',
+      '  background: rgba(181, 69, 47, 0.08);',
+      '  color: #9b3622;',
+      '  font-size: 11.5px;',
+      '  font-weight: 600;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '  transition: background 120ms ease, color 120ms ease;',
+      '}',
+      '.tj-beat-jump-btn:hover { background: #b5452f; color: #fffaf2; }',
+
+      /* Graceful degradation notice */
+      '.tj-fac-notice {',
+      '  padding: 10px 12px;',
+      '  border: 1px dashed rgba(155, 115, 58, 0.45);',
+      '  border-radius: 7px;',
+      '  background: rgba(246, 236, 214, 0.55);',
+      '  color: #6b5328;',
+      '  font-size: 12.2px;',
+      '  line-height: 1.55;',
+      '}',
+
+      /* Monarch Genealogy Timeline (reusing atlas_genealogy.js) */
+      '.tj-gen-source {',
+      '  display: flex;',
+      '  align-items: center;',
+      '  justify-content: space-between;',
+      '  font-size: 11px;',
+      '  color: #7c7165;',
+      '  padding: 0 2px 4px;',
+      '}',
+      '.tj-gen-list {',
+      '  list-style: none;',
+      '  margin: 0;',
+      '  padding: 0 0 0 12px;',
+      '  border-left: 2px solid rgba(94, 79, 59, 0.22);',
+      '  display: flex;',
+      '  flex-direction: column;',
+      '  gap: 8px;',
+      '}',
+      '.tj-gen-item {',
+      '  position: relative;',
+      '  padding: 8px 10px;',
+      '  border: 1px solid rgba(94, 79, 59, 0.16);',
+      '  border-radius: 7px;',
+      '  background: rgba(255, 252, 245, 0.84);',
+      '  transition: border-color 120ms ease, background 120ms ease;',
+      '}',
+      '.tj-gen-item.is-clickable { cursor: pointer; }',
+      '.tj-gen-item.is-clickable:hover { border-color: rgba(181, 69, 47, 0.45); background: #fffdf8; }',
+      '.tj-gen-item::before {',
+      '  content: "";',
+      '  position: absolute;',
+      '  left: -18px;',
+      '  top: 13px;',
+      '  width: 8px;',
+      '  height: 8px;',
+      '  border-radius: 50%;',
+      '  background: #b9ae9e;',
+      '  border: 2px solid #f8f3e8;',
+      '}',
+      '.tj-gen-item.is-current {',
+      '  border-color: rgba(181, 69, 47, 0.65);',
+      '  background: linear-gradient(180deg, rgba(255, 250, 239, 0.98), rgba(252, 241, 224, 0.92));',
+      '  box-shadow: 0 2px 8px rgba(181, 69, 47, 0.1);',
+      '}',
+      '.tj-gen-item.is-current::before {',
+      '  background: #b5452f;',
+      '  box-shadow: 0 0 0 3px rgba(181, 69, 47, 0.22);',
+      '}',
+      '.tj-gen-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }',
+      '.tj-gen-name {',
+      '  font-family: "Noto Serif SC", "Source Han Serif SC", serif;',
+      '  font-size: 13.5px;',
+      '  font-weight: 700;',
+      '  color: #241f1b;',
+      '}',
+      '.tj-gen-years { font-size: 11.5px; color: #6e6357; font-weight: 600; }',
+      '.tj-gen-current-tag {',
+      '  display: inline-block;',
+      '  margin-left: 6px;',
+      '  padding: 1px 5px;',
+      '  border-radius: 4px;',
+      '  background: #b5452f;',
+      '  color: #fffaf2;',
+      '  font-size: 10px;',
+      '  font-weight: 700;',
+      '  vertical-align: 1px;',
+      '}',
+      '.tj-gen-note { margin: 4px 0 0; font-size: 11.8px; color: #544b42; line-height: 1.48; }',
+      '.tj-gen-stages {',
+      '  margin-top: 6px;',
+      '  padding-top: 8px;',
+      '  border-top: 1px dashed rgba(94, 79, 59, 0.2);',
+      '  display: flex;',
+      '  flex-wrap: wrap;',
+      '  gap: 5px;',
+      '  align-items: center;',
+      '}',
+      '.tj-gen-stage-lbl { font-size: 11px; color: #7c7165; font-weight: 600; margin-right: 2px; }',
+      '.tj-gen-stage-chip {',
+      '  padding: 2px 7px;',
+      '  border: 1px solid rgba(94, 79, 59, 0.24);',
+      '  border-radius: 999px;',
+      '  background: rgba(255, 252, 245, 0.85);',
+      '  color: #4b433b;',
+      '  font-size: 11px;',
+      '  font-family: inherit;',
+      '  cursor: pointer;',
+      '}',
+      '.tj-gen-stage-chip:hover { border-color: #b5452f; color: #b5452f; }',
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  function loadFactionsData(url) {
+    if (typeof fetch !== 'function') return Promise.resolve(false);
+    return fetch(url || DEFAULT_FACTIONS_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((payload) => {
+        const list = Array.isArray(payload)
+          ? payload
+          : payload && Array.isArray(payload.factions)
+            ? payload.factions
+            : [];
+        state.factionsById.clear();
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          if (item && typeof item.factionId === 'string' && item.factionId.trim()) {
+            state.factionsById.set(item.factionId.trim(), item);
+          }
+        }
+        state.factionsLoaded = true;
+        if (state.viewMode === 'faction' && state.activeRecord) {
+          renderFactionView(state.activeRecord);
+        }
+        return true;
+      })
+      .catch(() => false);
+  }
+
+  function preloadUpstreamGenealogy() {
+    const app = getAtlasApp();
+    if (!app) return Promise.resolve(false);
+    const tasks = [];
+    if (typeof app._ensureGenealogy === 'function') {
+      tasks.push(Promise.resolve(app._ensureGenealogy()).catch(() => false));
+    }
+    if (typeof app._ensureLoreDetail === 'function') {
+      tasks.push(Promise.resolve(app._ensureLoreDetail()).catch(() => false));
+    }
+    if (!tasks.length) return Promise.resolve(false);
+    return Promise.all(tasks).then(() => true);
+  }
+
+  function resolveUpstreamPolityDesc(record, year) {
+    const app = getAtlasApp();
+    const lore = typeof window !== 'undefined' ? window.ATLAS_LORE_DATA : null;
+
+    if (app && typeof app._resolvePolity === 'function') {
+      try {
+        const desc = app._resolvePolity(record.mapTitle, year);
+        if (desc && desc.curated) return desc;
+        if (record.genealogyKey && lore && Array.isArray(lore.POLITY_PROFILES)) {
+          const prof = lore.POLITY_PROFILES.find((p) => p && p.key === record.genealogyKey);
+          if (prof) return { ...prof, curated: true };
+        }
+        return desc;
+      } catch (_) {}
+    }
+
+    if (record.genealogyKey && lore && Array.isArray(lore.POLITY_PROFILES)) {
+      const prof = lore.POLITY_PROFILES.find((p) => p && p.key === record.genealogyKey);
+      if (prof) return { ...prof, curated: true };
+    }
+    return null;
+  }
+
+  function resolveBeatLabel(beatId) {
+    if (Array.isArray(state.currentBeats)) {
+      const live = state.currentBeats.find((b) => b && b.id === beatId);
+      if (live) {
+        return {
+          year: live.year,
+          title: live.title,
+          inCurrentVolume: true,
+        };
+      }
+    }
+    const known = BUILTIN_BEAT_DIRECTORY[beatId];
+    if (known) {
+      return {
+        year: known.year,
+        title: known.title,
+        volumeUrl: known.volumeUrl,
+        inCurrentVolume: false,
+      };
+    }
+    return {
+      year: null,
+      title: beatId,
+      inCurrentVolume: false,
+    };
+  }
+
+  function setSubtab(subtab) {
+    const next = subtab === 'genealogy' ? 'genealogy' : 'jishibenmo';
+    state.activeSubtab = next;
+    const { subtabJsbm, subtabGen, paneJsbm, paneGen, view } = state.els;
+    if (subtabJsbm) {
+      subtabJsbm.classList.toggle('is-active', next === 'jishibenmo');
+      subtabJsbm.setAttribute('aria-selected', String(next === 'jishibenmo'));
+    }
+    if (subtabGen) {
+      subtabGen.classList.toggle('is-active', next === 'genealogy');
+      subtabGen.setAttribute('aria-selected', String(next === 'genealogy'));
+    }
+    if (paneJsbm) paneJsbm.classList.toggle('is-hidden', next !== 'jishibenmo');
+    if (paneGen) paneGen.classList.toggle('is-hidden', next !== 'genealogy');
+    if (view) view.setAttribute('data-subtab', next);
+  }
+
+  function syncModeTabsUi() {
+    const { panel, tabReader, tabFaction, tabFactionLabel, tabFactionSwatch, tabFactionClose, modeHint, view } =
+      state.els;
+    if (!panel) return;
+    const isFaction = state.viewMode === 'faction';
+    panel.classList.toggle('tj-faction-mode', isFaction);
+    panel.setAttribute('data-view-mode', state.viewMode);
+
+    if (tabReader) {
+      tabReader.classList.toggle('is-active', !isFaction);
+      tabReader.setAttribute('aria-selected', String(!isFaction));
+    }
+    if (tabFaction) {
+      tabFaction.classList.toggle('is-active', isFaction);
+      tabFaction.setAttribute('aria-selected', String(isFaction));
+    }
+    if (state.activeRecord) {
+      if (tabFactionLabel) tabFactionLabel.textContent = `${state.activeRecord.displayTitle} · 势力详情`;
+      if (tabFactionSwatch) {
+        tabFactionSwatch.style.setProperty('--tj-tab-tint', state.activeRecord.tint || '#b5452f');
+        tabFactionSwatch.style.display = 'inline-block';
+      }
+      if (tabFactionClose) tabFactionClose.style.display = isFaction ? 'inline-flex' : 'none';
+      if (modeHint) modeHint.textContent = isFaction ? '关闭页签恢复原阅读位置' : '点地图色块可切势力';
+    } else {
+      if (tabFactionLabel) tabFactionLabel.textContent = '势力详情';
+      if (tabFactionSwatch) tabFactionSwatch.style.display = 'none';
+      if (tabFactionClose) tabFactionClose.style.display = 'none';
+      if (modeHint) modeHint.textContent = '点击地图政权色块查看本末与世系';
+    }
+
+    if (view) {
+      view.setAttribute('data-open', String(isFaction));
+    }
+  }
+
+  function syncMapPolityFocus(mapTitle) {
+    const app = getAtlasApp();
+    if (app && typeof app._setPolityFocus === 'function') {
+      try {
+        app._setPolityFocus(mapTitle || null);
+      } catch (_) {}
+    }
+
+    const baseGrp = document.getElementById('tongjian-base-territory');
+    if (!baseGrp) return;
+    if (!mapTitle) {
+      baseGrp.classList.remove('has-polity-focus');
+      baseGrp.querySelectorAll('.is-focused').forEach((el) => el.classList.remove('is-focused'));
+      return;
+    }
+    baseGrp.classList.add('has-polity-focus');
+    baseGrp.querySelectorAll('.polity-shape').forEach((el) => {
+      const owner =
+        el.getAttribute('data-faction') ||
+        (el.classList.contains('is-phase-before')
+          ? el.getAttribute('data-from')
+          : el.getAttribute('data-to')) ||
+        el.getAttribute('data-to') ||
+        '';
+      el.classList.toggle('is-focused', owner.trim() === mapTitle);
+    });
+  }
+
+  function setMode(mode, options = {}) {
+    const nextMode = mode === 'faction' ? 'faction' : 'reader';
+    const readerScroll = document.getElementById('tj-reader-scroll');
+    const prevMode = state.viewMode;
+
+    // Capture original reader scrollTop ONLY when leaving reader mode (never overwrite during consecutive faction clicks!)
+    if (prevMode === 'reader' && nextMode === 'faction' && readerScroll) {
+      state.savedReaderScrollTop = readerScroll.scrollTop;
+      if (state.els.view) {
+        state.els.view.setAttribute('data-saved-scroll', String(state.savedReaderScrollTop));
+      }
+    }
+
+    state.viewMode = nextMode;
+    syncModeTabsUi();
+
+    if (nextMode === 'reader') {
+      syncMapPolityFocus(null);
+
+      if (options.restoreScroll !== false && readerScroll) {
+        const targetScroll = state.savedReaderScrollTop;
+        readerScroll.scrollTop = targetScroll;
+        if (state.els.view) {
+          state.els.view.setAttribute('data-restored-scroll', String(readerScroll.scrollTop));
+        }
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => {
+            if (state.viewMode === 'reader') {
+              readerScroll.scrollTop = targetScroll;
+              if (state.els.view) {
+                state.els.view.setAttribute('data-restored-scroll', String(readerScroll.scrollTop));
+              }
+            }
+          });
+        }
+      }
+    }
+  }
+
+  function renderFactionView(record) {
+    const {
+      view,
+      facHero,
+      facName,
+      facSpan,
+      facMeta,
+      facSummary,
+      countJsbm,
+      countGen,
+      paneJsbm,
+      paneGen,
+    } = state.els;
+    if (!view || !record) return;
+
+    const app = getAtlasApp();
+    const desc = resolveUpstreamPolityDesc(record, state.currentYear);
+    state.activePolityDesc = desc;
+
+    view.style.setProperty('--tj-faction-tint', record.tint || '#3d3934');
+    if (facHero) facHero.style.setProperty('--tj-faction-tint', record.tint || '#3d3934');
+
+    const titleText = record.matched
+      ? record.displayTitle
+      : (desc && desc.zh) || record.displayTitle;
+    if (facName) facName.textContent = titleText;
+
+    if (facSpan) {
+      facSpan.textContent =
+        desc && Number.isInteger(desc.from) && Number.isInteger(desc.to)
+          ? formatYearSpan(desc.from, desc.to)
+          : `当前年份：${formatYearShort(state.currentYear)}`;
+    }
+
+    if (facMeta) {
+      const parts = [];
+      if (desc && desc.seatZh) parts.push(`都城：${desc.seatZh}`);
+      parts.push(`当前定位：${formatYearShort(state.currentYear)}`);
+      facMeta.textContent = parts.join(' · ');
+    }
+
+    if (facSummary) {
+      const sum = (desc && desc.summaryZh) || '';
+      facSummary.textContent = sum;
+      facSummary.style.display = sum ? 'block' : 'none';
+    }
+
+    // ---- Sub-tab 1: 《通鉴纪事本末》 ----
+    const ranked = rankJishibenmoForYear(record.jishibenmo, state.currentYear);
+    if (countJsbm) countJsbm.textContent = String(ranked.length);
+
+    if (paneJsbm) {
+      let html = '';
+      if (record.degraded) {
+        html += `<div class="tj-fac-notice">${escapeHtml(record.degradedNotice)}</div>`;
+      }
+      if (ranked.length) {
+        for (let i = 0; i < ranked.length; i++) {
+          const item = ranked[i];
+          const badgeClass =
+            item.relation === 'current'
+              ? 'is-current'
+              : item.relation === 'past'
+                ? 'is-past'
+                : 'is-future';
+          const badgeText =
+            item.relation === 'current'
+              ? '当世本末'
+              : item.relation === 'past'
+                ? '前事渊源'
+                : '后世演变';
+
+          const beatsHtml = (Array.isArray(item.relatedBeatIds) ? item.relatedBeatIds : [])
+            .map((bid) => {
+              const meta = resolveBeatLabel(bid);
+              const yrPrefix = Number.isInteger(meta.year) ? `${formatYearShort(meta.year)} · ` : '';
+              return `<button type="button" class="tj-beat-jump-btn" data-jump-beat="${escapeHtml(bid)}">跳至正文：${escapeHtml(yrPrefix + meta.title)} ↗</button>`;
+            })
+            .join('');
+
+          html += [
+            `<article class="tj-jsbm-card${item.isCurrent ? ' is-current-era' : ''}" data-jsbm-idx="${i}">`,
+            '  <div class="tj-jsbm-head">',
+            `    <h3 class="tj-jsbm-title">${escapeHtml(item.title)}</h3>`,
+            `    <span class="tj-jsbm-badge ${badgeClass}">${badgeText}</span>`,
+            '  </div>',
+            `  <div class="tj-jsbm-span">${escapeHtml(formatYearSpan(item.yearStart, item.yearEnd))}</div>`,
+            `  <p class="tj-jsbm-summary">${escapeHtml(item.summary)}</p>`,
+            beatsHtml ? `  <div class="tj-jsbm-beats">${beatsHtml}</div>` : '',
+            '</article>',
+          ].join('\n');
+        }
+      } else if (desc && app && typeof app._polityEvents === 'function') {
+        // Graceful fallback: surface upstream chronicle events if available
+        let events = [];
+        try {
+          events = app._polityEvents(desc) || [];
+        } catch (_) {}
+        if (events.length) {
+          html += '<div class="tj-jsbm-card">';
+          html += '<div class="tj-jsbm-head"><h3 class="tj-jsbm-title">上游编年大事参考</h3><span class="tj-jsbm-badge is-past">回退数据</span></div>';
+          html += events
+            .slice(0, 6)
+            .map((ev) => {
+              const headline = ev.milestone
+                ? ev.milestone.headline
+                : (ev.landmark && ev.landmark.zh) || '';
+              return `<div class="tj-jsbm-summary"><strong>${escapeHtml(formatYearShort(ev.year))}</strong>：${escapeHtml(headline)}</div>`;
+            })
+            .join('');
+          html += '</div>';
+        }
+      }
+      paneJsbm.innerHTML = html;
+    }
+
+    // ---- Sub-tab 2: 君主世系谱（复用 js/atlas_genealogy.js） ----
+    let polityMonarchs = [];
+    let rulersString = '';
+    let stages = [];
+    if (desc && app) {
+      if (typeof app._getPolityMonarchs === 'function') {
+        try {
+          polityMonarchs = app._getPolityMonarchs(desc) || [];
+        } catch (_) {}
+      }
+      if (!polityMonarchs.length && typeof app._polityRulers === 'function') {
+        try {
+          rulersString = app._polityRulers(desc) || '';
+        } catch (_) {}
+      }
+      if (typeof app._polityStages === 'function') {
+        try {
+          stages = app._polityStages(desc) || [];
+        } catch (_) {}
+      }
+    }
+    if (!rulersString && desc && desc.rulersZh) {
+      rulersString = desc.rulersZh;
+    }
+
+    const timeline = buildGenealogyTimeline({
+      polityMonarchs,
+      rulersString,
+      genealogyKey: (desc && desc.key) || record.genealogyKey,
+      currentYear: state.currentYear,
+    });
+
+    if (countGen) countGen.textContent = String(timeline.length);
+
+    if (paneGen) {
+      let genHtml = '';
+      const sourceLabel = timeline.length
+        ? timeline[0].source === 'atlas_genealogy_spans'
+          ? '数据来源：atlas_genealogy.js（编年帝系）'
+          : timeline[0].source === 'atlas_genealogy_rulers'
+            ? '数据来源：atlas_genealogy.js · 政权帝系谱'
+            : '数据来源：战国世系纪年（正同步上游详情）'
+        : '数据来源：atlas_genealogy.js';
+
+      genHtml += `<div class="tj-gen-source"><span>${escapeHtml(sourceLabel)}</span><span>点击君主可跳至即位年</span></div>`;
+
+      if (timeline.length) {
+        genHtml += '<ol class="tj-gen-list">';
+        for (let i = 0; i < timeline.length; i++) {
+          const r = timeline[i];
+          const canJump = Number.isInteger(r.from) && r.from !== 0;
+          const spanStr =
+            Number.isInteger(r.from) && Number.isInteger(r.to) ? formatYearSpan(r.from, r.to) : '';
+          genHtml += [
+            `<li class="tj-gen-item${r.isCurrent ? ' is-current' : ''}${canJump ? ' is-clickable' : ''}"${canJump ? ` data-ruler-year="${r.from}"` : ''} data-ruler-name="${escapeHtml(r.name)}">`,
+            '  <div class="tj-gen-row">',
+            `    <span class="tj-gen-name">${escapeHtml(r.name)}${r.isCurrent ? '<span class="tj-gen-current-tag">当世在位</span>' : ''}</span>`,
+            spanStr ? `    <span class="tj-gen-years">${escapeHtml(spanStr)}</span>` : '',
+            '  </div>',
+            r.note ? `  <p class="tj-gen-note">${escapeHtml(r.note)}</p>` : '',
+            '</li>',
+          ].join('\n');
+        }
+        genHtml += '</ol>';
+      } else {
+        genHtml += `<div class="tj-fac-notice">「${escapeHtml(titleText)}」暂无结构化君主世系记录。</div>`;
+      }
+
+      if (stages.length) {
+        genHtml += '<div class="tj-gen-stages"><span class="tj-gen-stage-lbl">上游疆域阶段：</span>';
+        genHtml += stages
+          .slice(0, 6)
+          .map(
+            (st) =>
+              `<button type="button" class="tj-gen-stage-chip" data-stage-year="${st.from}">${escapeHtml(formatYearSpan(st.from, st.to))}</button>`
+          )
+          .join('');
+        genHtml += '</div>';
+      }
+
+      paneGen.innerHTML = genHtml;
+    }
+
+    // Update live telemetry attributes
+    view.setAttribute('data-active-faction', record.factionId);
+    view.setAttribute('data-active-title', titleText);
+    view.setAttribute('data-degraded', String(record.degraded));
+    view.setAttribute('data-jishibenmo-count', String(ranked.length));
+    view.setAttribute('data-monarch-count', String(timeline.length));
+    view.setAttribute('data-genealogy-source', timeline.length ? timeline[0].source : 'empty');
+
+    const activeMonarch = timeline.find((r) => r.isCurrent);
+    view.setAttribute('data-current-monarch', activeMonarch ? activeMonarch.name : '');
+  }
+
+  function openFaction(rawTitle, options = {}) {
+    const t0 = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+
+    const reader = getReaderApi();
+    if (reader && typeof reader.getState === 'function') {
+      const rs = reader.getState();
+      if (Number.isInteger(rs.currentYear) && rs.currentYear !== 0) {
+        state.currentYear = rs.currentYear;
+      }
+      if (rs.collapsed && typeof reader.setCollapsed === 'function') {
+        reader.setCollapsed(false);
+      }
+      if (typeof reader.closeHuPopover === 'function') {
+        reader.closeHuPopover();
+      }
+    }
+
+    const record = resolveFactionRecord(rawTitle, state.factionsById, options.tint);
+    state.activeRecord = record;
+
+    // Switch panel into faction mode (captures savedReaderScrollTop on reader -> faction transition)
+    setMode('faction');
+    if (options.subtab === 'genealogy' || options.subtab === 'jishibenmo') {
+      setSubtab(options.subtab);
+    } else if (options.keepSubtab !== true) {
+      setSubtab('jishibenmo');
+    }
+
+    renderFactionView(record);
+
+    // Subtle visual highlight of the selected polity across both upstream & Tongjian base layers
+    syncMapPolityFocus(record.mapTitle || null);
+
+    const t1 = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+    state.lastOpenMs = Number((t1 - t0).toFixed(3));
+    if (state.els.view) {
+      state.els.view.setAttribute('data-open-ms', String(state.lastOpenMs));
+    }
+
+    // If upstream genealogy / lore detail wasn't ready yet, hydrate silently in background
+    const app = getAtlasApp();
+    if (app && (!app._isLoreDetailLoaded || !app._isLoreDetailLoaded() || typeof app._resolvePolity !== 'function')) {
+      preloadUpstreamGenealogy().then((ok) => {
+        if (ok && state.viewMode === 'faction' && state.activeRecord === record) {
+          renderFactionView(record);
+        }
+      });
+    }
+
+    window.dispatchEvent(
+      new CustomEvent('tongjian:faction-open', {
+        detail: {
+          factionId: record.factionId,
+          title: record.displayTitle,
+          rawTitle: record.rawTitle,
+          year: state.currentYear,
+          degraded: record.degraded,
+          openMs: state.lastOpenMs,
+        },
+      })
+    );
+
+    return {
+      record,
+      openMs: state.lastOpenMs,
+    };
+  }
+
+  function closeFaction() {
+    setMode('reader', { restoreScroll: true });
+    window.dispatchEvent(
+      new CustomEvent('tongjian:faction-close', {
+        detail: {
+          restoredScrollTop: state.savedReaderScrollTop,
+        },
+      })
+    );
+  }
+
+  function jumpToBeatById(beatId) {
+    if (!beatId) return false;
+    const reader = getReaderApi();
+    if (!reader) return false;
+
+    // 1. Check current loaded volume first
+    if (Array.isArray(state.currentBeats)) {
+      const idx = state.currentBeats.findIndex((b) => b && b.id === beatId);
+      if (idx >= 0) {
+        setMode('reader', { restoreScroll: false });
+        reader.selectBeat(idx);
+        return true;
+      }
+    }
+
+    // 2. Load the matching built-in volume (Vol 1 or Vol 2) seamlessly
+    const dir = BUILTIN_BEAT_DIRECTORY[beatId];
+    if (dir && dir.volumeUrl && typeof fetch === 'function') {
+      fetch(dir.volumeUrl)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((volData) => {
+          const beats = Array.isArray(volData) ? volData : volData && volData.beats;
+          if (!Array.isArray(beats) || !beats.length) return;
+          const targetIdx = Math.max(
+            0,
+            beats.findIndex((b) => b && b.id === beatId)
+          );
+          if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
+            window.TongjianOverlay.setVolumeBeats(beats);
+          }
+          setMode('reader', { restoreScroll: false });
+          reader.loadVolume(volData, { initialIndex: targetIdx, syncMap: true });
+        })
+        .catch(() => {});
+      return true;
+    }
+
+    return false;
+  }
+
+  /**
+   * Detect polity title from a pointer/click event on #atlas-svg.
+   * Respects higher-priority interactive elements (cities, Tongjian place markers, milestones)
+   * and prioritizes our event-driven #tongjian-base-territory over clipped upstream #grp-polities.
+   */
+  function extractPolityFromMapEvent(e) {
+    if (!e) return null;
+    const hasCoords =
+      typeof e.clientX === 'number' &&
+      typeof e.clientY === 'number' &&
+      (e.clientX !== 0 || e.clientY !== 0);
+
+    const stack =
+      hasCoords && typeof document.elementsFromPoint === 'function'
+        ? document.elementsFromPoint(e.clientX, e.clientY)
+        : e.target
+          ? [e.target]
+          : [];
+
+    // Do not hijack clicks on cities, Tongjian place markers, milestones, corridors, or journey pins
+    for (let i = 0; i < stack.length; i++) {
+      const el = stack[i];
+      if (!el || !el.closest) continue;
+      if (
+        el.closest(
+          '.tj-ov-place, .settlement-node, .milestone-pin, .journey-node, .corridor-node, .corridor-hit'
+        )
+      ) {
+        return null;
+      }
+      if (el.id === 'atlas-svg') break;
+    }
+
+    // Priority 1: Event-driven native base territory layer (#tongjian-base-territory)
+    for (let i = 0; i < stack.length; i++) {
+      const el = stack[i];
+      if (!el || !el.closest) continue;
+      const baseShape = el.closest('#tongjian-base-territory .polity-shape');
+      if (baseShape) {
+        const raw =
+          baseShape.getAttribute('data-faction') ||
+          (baseShape.classList.contains('is-phase-before')
+            ? baseShape.getAttribute('data-from')
+            : baseShape.getAttribute('data-to')) ||
+          baseShape.getAttribute('data-to') ||
+          baseShape.getAttribute('data-from');
+        if (raw) {
+          return {
+            title: raw.trim(),
+            tint: baseShape.getAttribute('fill') || undefined,
+            source: 'tongjian-base-territory',
+          };
+        }
+      }
+    }
+
+    // Priority 2: Upstream polity captions & polygons (#grp-polity-labels / #grp-polities)
+    for (let i = 0; i < stack.length; i++) {
+      const el = stack[i];
+      if (!el || !el.closest) continue;
+      const polEl = el.closest(
+        '#grp-polities .polity-shape, #grp-polity-labels .polity-caption'
+      );
+      if (polEl) {
+        const title =
+          (polEl.dataset && polEl.dataset.polityTitle) ||
+          polEl.getAttribute('data-polity-title');
+        if (title) {
+          return {
+            title: title.trim(),
+            tint: polEl.getAttribute('fill') || undefined,
+            source: 'grp-polities',
+          };
+        }
+      }
+    }
+
+    // Priority 3: Direct synthetic click on .polity-shape / .polity-caption (e.g. unit/automated DOM click)
+    if (e.target && e.target.closest) {
+      const direct = e.target.closest('.polity-shape, .polity-caption');
+      if (direct) {
+        const title =
+          direct.getAttribute('data-faction') ||
+          (direct.classList.contains('is-phase-before')
+            ? direct.getAttribute('data-from')
+            : direct.getAttribute('data-to')) ||
+          (direct.dataset && direct.dataset.polityTitle) ||
+          direct.getAttribute('data-polity-title');
+        if (title) {
+          return {
+            title: title.trim(),
+            tint: direct.getAttribute('fill') || undefined,
+            source: 'direct-target',
+          };
+        }
+      }
+    }
+
+    return null;
+  }
+
+  function buildDom() {
+    const panel = document.getElementById('tj-reader-panel');
+    const header = document.getElementById('tj-drag-handle');
+    const footer = panel ? panel.querySelector('.tj-panel-footer') : null;
+    if (!panel || !header) return false;
+    if (document.getElementById('tj-faction-view')) return true;
+
+    // 1. Top mode-switch tab bar inside #tj-reader-panel
+    const modeTabs = document.createElement('div');
+    modeTabs.id = 'tj-mode-tabs';
+    modeTabs.setAttribute('role', 'tablist');
+    modeTabs.setAttribute('aria-label', '伴读与势力百科视图切换');
+    modeTabs.innerHTML = [
+      '<button id="tj-tab-reader" class="tj-mode-tab is-active" type="button" role="tab" aria-selected="true">正文伴读</button>',
+      '<button id="tj-tab-faction" class="tj-mode-tab" type="button" role="tab" aria-selected="false">',
+      '  <span id="tj-tab-faction-swatch" class="tj-tab-swatch" style="display:none"></span>',
+      '  <span id="tj-tab-faction-label">势力详情</span>',
+      '  <span id="tj-tab-faction-close" class="tj-tab-close" role="button" tabindex="-1" title="关闭势力详情并返回原阅读位置" aria-label="关闭势力详情" style="display:none">×</span>',
+      '</button>',
+      '<span id="tj-mode-hint" class="tj-mode-hint">点击地图政权色块查看本末与世系</span>',
+    ].join('\n');
+
+    header.insertAdjacentElement('afterend', modeTabs);
+
+    // 2. Sibling Faction Wiki drawer body inside #tj-reader-panel
+    const view = document.createElement('section');
+    view.id = 'tj-faction-view';
+    view.setAttribute('aria-label', '势力详情与君主世系抽屉');
+    view.setAttribute('data-open', 'false');
+    view.setAttribute('data-subtab', 'jishibenmo');
+    view.innerHTML = [
+      '<div id="tj-fac-hero" class="tj-fac-hero">',
+      '  <div class="tj-fac-hero-top">',
+      '    <div class="tj-fac-title-group">',
+      '      <h2 id="tj-fac-name" class="tj-fac-name">势力详情</h2>',
+      '      <span id="tj-fac-span" class="tj-fac-span"></span>',
+      '    </div>',
+      '    <button id="tj-fac-back-btn" class="tj-fac-back-btn" type="button">← 返回正文</button>',
+      '  </div>',
+      '  <div id="tj-fac-meta" class="tj-fac-meta"></div>',
+      '  <p id="tj-fac-summary" class="tj-fac-summary"></p>',
+      '</div>',
+      '<div class="tj-fac-subtabs" role="tablist" aria-label="势力百科子页签">',
+      '  <button id="tj-subtab-jishibenmo" class="tj-fac-subtab is-active" type="button" role="tab" aria-selected="true" data-subtab="jishibenmo">',
+      '    <span>通鉴纪事本末</span>',
+      '    <span id="tj-count-jishibenmo" class="tj-subtab-count">0</span>',
+      '  </button>',
+      '  <button id="tj-subtab-genealogy" class="tj-fac-subtab" type="button" role="tab" aria-selected="false" data-subtab="genealogy">',
+      '    <span>君主世系谱</span>',
+      '    <span id="tj-count-genealogy" class="tj-subtab-count">0</span>',
+      '  </button>',
+      '</div>',
+      '<div class="tj-fac-body">',
+      '  <div id="tj-pane-jishibenmo" class="tj-fac-pane" role="tabpanel"></div>',
+      '  <div id="tj-pane-genealogy" class="tj-fac-pane is-hidden" role="tabpanel"></div>',
+      '</div>',
+    ].join('\n');
+
+    if (footer) {
+      panel.insertBefore(view, footer);
+    } else {
+      panel.appendChild(view);
+    }
+
+    state.els = {
+      panel,
+      modeTabs,
+      tabReader: modeTabs.querySelector('#tj-tab-reader'),
+      tabFaction: modeTabs.querySelector('#tj-tab-faction'),
+      tabFactionSwatch: modeTabs.querySelector('#tj-tab-faction-swatch'),
+      tabFactionLabel: modeTabs.querySelector('#tj-tab-faction-label'),
+      tabFactionClose: modeTabs.querySelector('#tj-tab-faction-close'),
+      modeHint: modeTabs.querySelector('#tj-mode-hint'),
+      view,
+      facHero: view.querySelector('#tj-fac-hero'),
+      facName: view.querySelector('#tj-fac-name'),
+      facSpan: view.querySelector('#tj-fac-span'),
+      facMeta: view.querySelector('#tj-fac-meta'),
+      facSummary: view.querySelector('#tj-fac-summary'),
+      btnBack: view.querySelector('#tj-fac-back-btn'),
+      subtabJsbm: view.querySelector('#tj-subtab-jishibenmo'),
+      subtabGen: view.querySelector('#tj-subtab-genealogy'),
+      countJsbm: view.querySelector('#tj-count-jishibenmo'),
+      countGen: view.querySelector('#tj-count-genealogy'),
+      paneJsbm: view.querySelector('#tj-pane-jishibenmo'),
+      paneGen: view.querySelector('#tj-pane-genealogy'),
+    };
+
+    syncModeTabsUi();
+    return true;
+  }
+
+  function bindEvents() {
+    const {
+      tabReader,
+      tabFaction,
+      tabFactionClose,
+      btnBack,
+      subtabJsbm,
+      subtabGen,
+      paneJsbm,
+      paneGen,
+    } = state.els;
+
+    tabReader.addEventListener('click', () => {
+      if (state.viewMode !== 'reader') closeFaction();
+    });
+
+    tabFactionClose.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeFaction();
+    });
+
+    tabFaction.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#tj-tab-faction-close')) return;
+      if (state.activeRecord) {
+        if (state.viewMode !== 'faction') {
+          setMode('faction');
+          renderFactionView(state.activeRecord);
+        }
+      } else {
+        // Default to Qin (or active beat's primary territory faction) if user clicks the tab directly
+        let defaultFaction = '秦';
+        const curBeat = Array.isArray(state.currentBeats)
+          ? state.currentBeats.find((b) => b && b.id === state.currentBeatId)
+          : null;
+        if (curBeat && Array.isArray(curBeat.territoryPatches) && curBeat.territoryPatches.length) {
+          defaultFaction = curBeat.territoryPatches[0].toFaction || defaultFaction;
+        }
+        openFaction(defaultFaction);
+      }
+    });
+
+    btnBack.addEventListener('click', () => closeFaction());
+    subtabJsbm.addEventListener('click', () => setSubtab('jishibenmo'));
+    subtabGen.addEventListener('click', () => setSubtab('genealogy'));
+
+    // Delegate Beat Jump clicks inside Sub-tab 1 (通鉴纪事本末)
+    paneJsbm.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest && e.target.closest('[data-jump-beat]');
+      if (!btn) return;
+      const beatId = btn.getAttribute('data-jump-beat');
+      if (beatId) jumpToBeatById(beatId);
+    });
+
+    // Delegate Ruler / Stage year jumps inside Sub-tab 2 (君主世系谱)
+    paneGen.addEventListener('click', (e) => {
+      const stageBtn = e.target && e.target.closest && e.target.closest('[data-stage-year]');
+      if (stageBtn) {
+        const y = Number(stageBtn.getAttribute('data-stage-year'));
+        const reader = getReaderApi();
+        if (reader && Number.isInteger(y) && y !== 0) {
+          reader.setYear(y, { syncMap: true });
+        }
+        return;
+      }
+
+      const rulerItem = e.target && e.target.closest && e.target.closest('[data-ruler-year]');
+      if (rulerItem) {
+        const y = Number(rulerItem.getAttribute('data-ruler-year'));
+        const reader = getReaderApi();
+        if (reader && Number.isInteger(y) && y !== 0) {
+          reader.setYear(y, { syncMap: true });
+        }
+      }
+    });
+
+    // Keep Faction Wiki synced with Tongjian year / beat changes
+    window.addEventListener('tongjian:beat-change', (ev) => {
+      const d = ev && ev.detail;
+      if (!d) return;
+      if (Array.isArray(d.beats)) state.currentBeats = d.beats;
+      if (d.beat && d.beat.id) state.currentBeatId = d.beat.id;
+      if (Number.isInteger(d.year) && d.year !== 0) {
+        state.currentYear = d.year;
+        if (state.viewMode === 'faction' && state.activeRecord) {
+          renderFactionView(state.activeRecord);
+        }
+      }
+    });
+
+    window.addEventListener('tongjian:year-change', (ev) => {
+      const d = ev && ev.detail;
+      if (d && Number.isInteger(d.year) && d.year !== 0) {
+        state.currentYear = d.year;
+        if (state.viewMode === 'faction' && state.activeRecord) {
+          renderFactionView(state.activeRecord);
+        }
+      }
+    });
+
+    // Escape closes Faction Wiki tab seamlessly back to reader scroll position
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (state.viewMode !== 'faction') return;
+      if (document.body.classList.contains('tj-picking-coord')) return;
+      const impDrawer = document.getElementById('tj-import-drawer');
+      if (impDrawer && !impDrawer.classList.contains('is-hidden')) return;
+      closeFaction();
+    });
+
+    // Bind map polygon clicks cleanly on #atlas-svg (distinguishing real click from map drag)
+    const svg = document.getElementById('atlas-svg');
+    if (svg) {
+      svg.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && typeof e.button === 'number' && e.button !== 0) return;
+        state.lastPointerDown = { x: e.clientX, y: e.clientY, time: Date.now() };
+      });
+
+      const handleMapActivation = (e, isSyntheticClick) => {
+        if (document.body.classList.contains('tj-picking-coord')) return;
+        const app = getAtlasApp();
+        if (app && app.challenge) return;
+        if (app && app._annotActiveTool && app._annotActiveTool !== 'pan') return;
+
+        const now = Date.now();
+        // Ignore drags (> 6px pointer movement) and any trailing synthetic click right after a drag
+        if (!isSyntheticClick && state.lastPointerDown) {
+          const dist = Math.hypot(
+            e.clientX - state.lastPointerDown.x,
+            e.clientY - state.lastPointerDown.y
+          );
+          if (dist > 6) {
+            state.lastDragEndAt = now;
+            return;
+          }
+        }
+        if (isSyntheticClick && now - state.lastDragEndAt < 280) return;
+
+        // Dedupe pointerup + immediate click pair
+        if (now - state.lastMapOpenAt < 180) return;
+
+        const hit = extractPolityFromMapEvent(e);
+        if (!hit || !hit.title) return;
+
+        state.lastMapOpenAt = now;
+        openFaction(hit.title, { tint: hit.tint, keepSubtab: false });
+      };
+
+      svg.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'mouse' && typeof e.button === 'number' && e.button !== 0) return;
+        handleMapActivation(e, false);
+        state.lastPointerDown = null;
+      });
+
+      svg.addEventListener('click', (e) => {
+        handleMapActivation(e, true);
+      });
+    }
+
+    // Intercept #map-key legend swatch clicks in capture phase so clicking Qin/Chu/Zhao in legend
+    // opens Tongjian's Faction Wiki drawer instead of updating the hidden upstream #chronicle-pane
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (!document.body.classList.contains('tj-studio-active')) return;
+        if (document.body.classList.contains('tj-picking-coord')) return;
+        const entry = e.target && e.target.closest && e.target.closest('#map-key .key-entry');
+        if (!entry || entry.classList.contains('key-neighbor-entry')) return;
+        const label = (entry.textContent || '').trim();
+        if (!label) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openFaction(label, { keepSubtab: false });
+      },
+      true
+    );
+  }
+
+  function mount(options = {}) {
+    if (state.mounted || typeof document === 'undefined') return;
+    if (typeof window !== 'undefined' && window.__ATLAS_GUARD_BLOCKED) return;
+
+    injectStyles();
+
+    const tryMount = (attempt) => {
+      if (state.mounted) return;
+      if (buildDom()) {
+        state.mounted = true;
+        const reader = getReaderApi();
+        if (reader && typeof reader.getState === 'function') {
+          const rs = reader.getState();
+          if (Number.isInteger(rs.currentYear) && rs.currentYear !== 0) {
+            state.currentYear = rs.currentYear;
+          }
+        }
+        bindEvents();
+        loadFactionsData(options.factionsUrl || DEFAULT_FACTIONS_URL);
+        // Warm up upstream atlas_genealogy.js + lore_detail.js in background so click-to-open is < 5 ms
+        setTimeout(() => {
+          preloadUpstreamGenealogy();
+        }, 200);
+        return;
+      }
+      if (attempt < 40) {
+        setTimeout(() => tryMount(attempt + 1), 60);
+      }
+    };
+
+    tryMount(0);
+  }
+
+  return {
+    // Pure helpers (unit-testable in Node)
+    FACTION_ALIAS_TABLE,
+    ZHANGUO_REIGN_TABLE,
+    escapeHtml,
+    formatYearShort,
+    formatYearSpan,
+    normalizeFactionId,
+    resolveFactionRecord,
+    rankJishibenmoForYear,
+    buildGenealogyTimeline,
+
+    // Runtime API
+    mount,
+    openFaction,
+    closeFaction,
+    setMode,
+    setSubtab,
+    jumpToBeatById,
+    getState: () => ({
+      mounted: state.mounted,
+      factionsLoaded: state.factionsLoaded,
+      factionCount: state.factionsById.size,
+      viewMode: state.viewMode,
+      activeSubtab: state.activeSubtab,
+      activeFactionId: state.activeRecord ? state.activeRecord.factionId : null,
+      activeTitle: state.activeRecord ? state.activeRecord.displayTitle : null,
+      currentYear: state.currentYear,
+      savedReaderScrollTop: state.savedReaderScrollTop,
+      lastOpenMs: state.lastOpenMs,
+    }),
+  };
+});
