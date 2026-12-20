@@ -1,9 +1,22 @@
 # 游目通鉴 · Tongjian Atlas
 
-**游目通鉴（Tongjian Atlas）** 是面向《资治通鉴》逐年伴读与胡三省注研读的动态历史地图应用，以编年事件节、逐段白话对照、地名联动与疆域演进叠加扩展阅读体验。
+**游目通鉴（Tongjian Atlas）** 是面向《资治通鉴》逐年伴读与胡三省音注研读的动态历史地图应用。取名合出《楚辞·离骚》「忽反顾以游目兮，将往观乎四荒」与《兰亭集序》「游目骋怀」，在历史地图底图之上提供编年事件节、逐段白话对照、古地名联动、事件驱动疆域演进与政权本末世系查阅。
 
 - **本项目仓库**：[guinanren0206011-hue/tongjian-atlas](https://github.com/guinanren0206011-hue/tongjian-atlas)
-- **上游底图致谢**：本项目基于开源历史地图引擎 **江山时序（[DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map)）** 衍生构建，上游代码与历代底图快照遵循 **GNU General Public License v3.0**。
+
+## 致谢与来源参考（Acknowledgements & Sources）
+
+本项目的完成建立在以下开源项目、公共古籍整理社区与制图算法参考之上，谨致谢忱。
+
+- **上游历史地图引擎与历代底图**：感谢开源项目 **江山时序（[DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map)）** 及其作者与贡献者。本项目完全基于其 SVG 历史地图框架、189 份历代疆域与政区快照、古今地名沿革与君主世系引擎、SRTM / GMTED2010 地形晕渲与 284 张高分瓦片构建，并沿用其收录自 [Wikimedia Commons `Category:Guqin music`](https://commons.wikimedia.org/wiki/Category:Guqin_music) 的五首古琴雅乐录音（Charlie Huang 等演奏）。
+- **《资治通鉴》原文与胡三省音注**：感谢 **中文维基文库（Wikisource）** 社区校录的 [《資治通鑒 (胡三省音注)》](https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%92_(%E8%83%A1%E4%B8%89%E7%9C%81%E9%9F%B3%E6%B3%A8))。原典为北宋司马光编撰、元代胡三省音注之公有领域古籍。
+- **白话今译对照文本**：感谢开源仓库 **[JY0284/zizhitongjian](https://github.com/JY0284/zizhitongjian)** 整理的分卷结构化白话译文语料，用于本项目按年逐段对齐生成就地白话对照。
+- **繁简字表与文本规范化**：感谢 **[OpenCC](https://github.com/BYVoid/OpenCC)** 及上游 `js/zh_hant.js` 提供的繁简映射字表；本项目在 `scripts/tongjian/build_volume.py` 中补充了防罕用扩展区汉字误映射校验。
+- **史地考据与地图图层方案参考**：
+  - 战国古地名定标、政权疆域变动与本末纲目参考了司马光《资治通鉴》、胡三省《资治通鉴音注》、袁枢《通鉴纪事本末》及谭其骧主编《中国历史地图集》。
+  - 事件驱动底图疆域层通过 SVG `clipPath` 偶奇挖空复用上游 `.polity-shape` 的 `mix-blend-mode: multiply` 融合视觉体系。
+  - 屏幕空间统一避让与紧凑水平胶囊布局求解器（`js/tongjian/overlay_layer.js` 中的 `solveLabelsSA`）参考了经典地图点要素注记模拟退火算法（Christensen, Marks & Shieber, 1995, *An Empirical Study of Algorithms for Point-Feature Label Placement*, ACM TOG）与 Eduard Imhof 地图注记规范，并对齐上游 `_rescaleSvgTypography` 实现零回流避让。
+- **独立数据许可与字体参考**：`data/tongjian/` 独立数据集许可文本引用自 **[the-shop/mitnc](https://github.com/the-shop/mitnc)** 发布的 `MIT + NO CLAUDE License (MITNC-1.0)`；页面排版沿用上游配置异步加载 Google Fonts 的 `Ma Shan Zheng`、`Noto Serif SC` 与 `Noto Sans SC`。
 
 ## 许可协议与爬虫政策（Licensing & Crawler Policy）
 
