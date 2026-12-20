@@ -10,6 +10,9 @@
     module.exports = exported;
   } else {
     root.TongjianReader = exported;
+    if (root.HistoricalAtlasController && root.HistoricalAtlasController.prototype) {
+      exported.hookAtlasAppBrand(root.HistoricalAtlasController.prototype);
+    }
     if (typeof document !== 'undefined') {
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => exported.mount(), { once: true });
@@ -30,6 +33,9 @@
   ]);
   const DEFAULT_DEMO_URL = VOLUMES_CATALOG[0].url;
   const TONGJIAN_BRAND = Object.freeze({
+    siteUrl: 'https://youmutongjian.top/',
+    aboutUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas#readme',
+    issuesUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas/issues',
     seal: { zh: '游目通鉴', 'zh-tw': '遊目通鑑', en: 'Youmu Tongjian' },
     subtitle: {
       zh: '资治通鉴编年动态舆图 · 基于江山时序',
@@ -41,6 +47,30 @@
       'zh-tw': '遊目通鑑 · 《資治通鑑》編年動態歷史地圖（基於江山時序）',
       en: 'Youmu Tongjian · Dynamic Zizhi Tongjian Historical Atlas',
     },
+    description: {
+      zh: '游目通鉴（Tongjian Atlas）：以《资治通鉴》编年原文、胡三省注、逐段白话对照、战国人物志与动态历史舆图深度联动的开源交互读史工具，基于江山时序构建。',
+      'zh-tw': '遊目通鑑（Tongjian Atlas）：以《資治通鑑》編年原文、胡三省注、逐段白話對照、戰國人物志與動態歷史輿圖深度聯動的開源互動讀史工具，基於江山時序建構。',
+      en: 'Youmu Tongjian (Tongjian Atlas): an open-source interactive reader pairing Zizhi Tongjian annals, Hu Sanxing notes, paragraph translations, and person profiles with dynamic historical maps.',
+    },
+    aboutTitle: { zh: '关于游目通鉴', 'zh-tw': '關於遊目通鑑', en: 'About Youmu Tongjian' },
+    aboutSub: {
+      zh: '使用说明 · 卷目数据与来源致谢',
+      'zh-tw': '使用說明 · 卷目資料與來源致謝',
+      en: 'Guide · Volumes, Data & Attribution',
+    },
+    feedbackTitle: { zh: '纠错与建议反馈', 'zh-tw': '糾錯與建議回饋', en: 'Feedback & Errata' },
+    feedbackSub: {
+      zh: '前往游目通鉴 GitHub Issues 反馈',
+      'zh-tw': '前往遊目通鑑 GitHub Issues 回饋',
+      en: 'Open an issue on tongjian-atlas GitHub',
+    },
+    projectRepoTitle: { zh: '游目通鉴 · 本项目仓库', 'zh-tw': '遊目通鑑 · 本專案倉庫', en: 'Youmu Tongjian Repository' },
+    projectRepoSub: {
+      zh: 'guinanren0206011-hue/tongjian-atlas · 编年伴读与卷次数据',
+      'zh-tw': 'guinanren0206011-hue/tongjian-atlas · 編年伴讀與卷次資料',
+      en: 'guinanren0206011-hue/tongjian-atlas · Reader & Volume Data',
+    },
+    disclaimerLink: { zh: '数据源与声明', 'zh-tw': '資料源與聲明', en: 'Sources & notices' },
     projectRepoUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas',
     upstreamRepoUrl: 'https://github.com/DeanChensj/jiangshan-map',
   });
@@ -629,7 +659,34 @@
     const subEl = document.getElementById('txt-subtitle');
     if (subEl) subEl.textContent = TONGJIAN_BRAND.subtitle[loc];
 
-    document.title = TONGJIAN_BRAND.title[loc];
+    const titleText = TONGJIAN_BRAND.title[loc];
+    const descText = TONGJIAN_BRAND.description[loc];
+    const canonicalUrl = loc === 'en' ? `${TONGJIAN_BRAND.siteUrl}?lang=en` : TONGJIAN_BRAND.siteUrl;
+    document.title = titleText;
+
+    const setMetaAttr = (id, attr, val) => {
+      const el = document.getElementById(id);
+      if (el && val && typeof el.setAttribute === 'function') el.setAttribute(attr, val);
+    };
+    setMetaAttr('meta-description', 'content', descText);
+    setMetaAttr('og-title', 'content', titleText);
+    setMetaAttr('og-description', 'content', descText);
+    setMetaAttr('og-url', 'content', canonicalUrl);
+    setMetaAttr('tw-title', 'content', titleText);
+    setMetaAttr('tw-description', 'content', descText);
+    setMetaAttr('lnk-canonical', 'href', canonicalUrl);
+
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el && text) el.textContent = text;
+    };
+    setText('lbl-tj-about', TONGJIAN_BRAND.aboutTitle[loc]);
+    setText('sub-tj-about', TONGJIAN_BRAND.aboutSub[loc]);
+    setText('lbl-tj-feedback', TONGJIAN_BRAND.feedbackTitle[loc]);
+    setText('sub-tj-feedback', TONGJIAN_BRAND.feedbackSub[loc]);
+    setText('lbl-more-tongjian-repo', TONGJIAN_BRAND.projectRepoTitle[loc]);
+    setText('sub-more-tongjian-repo', TONGJIAN_BRAND.projectRepoSub[loc]);
+    setText('lnk-tj-disclaimer-about', TONGJIAN_BRAND.disclaimerLink[loc]);
 
     const ghBtn = document.getElementById('act-github-star');
     if (ghBtn) {
@@ -668,7 +725,6 @@
       ['more-popover', 'act-more-menu', 'is-active'],
       ['locale-popover', 'act-locale-menu', 'is-active'],
       ['layers-popover', 'act-layers-menu', 'is-active'],
-      ['quiz-popover', 'act-challenge', 'is-menu-open'],
     ];
     for (let i = 0; i < pairs.length; i++) {
       const [popId, btnId, activeCls] = pairs[i];
@@ -713,6 +769,66 @@
       target._closeHeaderPopovers = wrappedClose;
       hooked = true;
     }
+
+    // Disable upstream quiz mode & upstream feedback modal so visitors never hit upstream services
+    const disabledAsyncMethods = ['_openChallenge', '_ensureQuiz', '_ensureEraQuiz', '_ensureFeedback'];
+    for (let i = 0; i < disabledAsyncMethods.length; i++) {
+      const name = disabledAsyncMethods[i];
+      if (!target[name] || !target[name].__tjDisabled) {
+        const stub = function () {
+          return Promise.resolve(false);
+        };
+        stub.__tjDisabled = true;
+        target[name] = stub;
+        hooked = true;
+      }
+    }
+    if (!target.startChallenge || !target.startChallenge.__tjDisabled) {
+      const stubStart = function () {
+        return false;
+      };
+      stubStart.__tjDisabled = true;
+      target.startChallenge = stubStart;
+      hooked = true;
+    }
+    if (!target._openFeedback || !target._openFeedback.__tjRedirected) {
+      const redirectFeedback = function () {
+        if (typeof window !== 'undefined' && typeof window.open === 'function') {
+          window.open(TONGJIAN_BRAND.issuesUrl, '_blank', 'noopener,noreferrer');
+        }
+        return Promise.resolve(false);
+      };
+      redirectFeedback.__tjRedirected = true;
+      target._openFeedback = redirectFeedback;
+      hooked = true;
+    }
+    if (!target._syncSeoDirectoryLocale || !target._syncSeoDirectoryLocale.__tjDisabled) {
+      const noopSeoDir = function () {};
+      noopSeoDir.__tjDisabled = true;
+      target._syncSeoDirectoryLocale = noopSeoDir;
+      hooked = true;
+    }
+
+    // Strip upstream quiz entries from quick search index
+    const origEnsureSearchIndex = target._ensureSearchIndex;
+    if (typeof origEnsureSearchIndex === 'function' && !origEnsureSearchIndex.__tjQuizStripped) {
+      const wrappedSearchIndex = function (...args) {
+        const list = origEnsureSearchIndex.apply(this, args);
+        if (Array.isArray(list)) {
+          const filtered = list.filter((item) => item && item.kind !== 'quiz');
+          this.searchIndex = filtered;
+          return filtered;
+        }
+        return list;
+      };
+      wrappedSearchIndex.__tjQuizStripped = true;
+      target._ensureSearchIndex = wrappedSearchIndex;
+      hooked = true;
+    }
+    if (Array.isArray(target.searchIndex)) {
+      target.searchIndex = target.searchIndex.filter((item) => item && item.kind !== 'quiz');
+    }
+
     return hooked;
   }
 
@@ -2094,16 +2210,6 @@
     });
 
     readerScroll.addEventListener('mouseover', (e) => {
-      const personBtn = e.target && e.target.closest('.tj-person-tag');
-      if (personBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        const pid = personBtn.getAttribute('data-person-id');
-        const surface = personBtn.getAttribute('data-surface') || (personBtn.textContent || '').trim();
-        if (pid) selectPerson(pid, surface);
-        return;
-      }
-
       const placeBtn = e.target && e.target.closest('.tj-place-tag');
       if (!placeBtn) return;
       if (e.relatedTarget && placeBtn.contains(e.relatedTarget)) return;
@@ -2113,16 +2219,6 @@
     });
 
     readerScroll.addEventListener('mouseout', (e) => {
-      const personBtn = e.target && e.target.closest('.tj-person-tag');
-      if (personBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        const pid = personBtn.getAttribute('data-person-id');
-        const surface = personBtn.getAttribute('data-surface') || (personBtn.textContent || '').trim();
-        if (pid) selectPerson(pid, surface);
-        return;
-      }
-
       const placeBtn = e.target && e.target.closest('.tj-place-tag');
       if (!placeBtn) return;
       if (e.relatedTarget && placeBtn.contains(e.relatedTarget)) return;
