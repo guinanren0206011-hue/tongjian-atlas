@@ -28,6 +28,26 @@
     { id: 'vol_002', volume: 2, label: '卷二 · 周纪二（战国样本）', url: 'data/tongjian/vol_002_demo.json' },
   ]);
   const DEFAULT_DEMO_URL = VOLUMES_CATALOG[0].url;
+  const TONGJIAN_BRAND = Object.freeze({
+    seal: { zh: '游目通鉴', 'zh-tw': '遊目通鑑', en: 'Youmu Tongjian' },
+    subtitle: {
+      zh: '资治通鉴编年动态舆图 · 基于江山时序',
+      'zh-tw': '資治通鑑編年動態輿圖 · 基於江山時序',
+      en: 'Zizhi Tongjian Dynamic Atlas · Based on Jiangshan Map',
+    },
+    title: {
+      zh: '游目通鉴 · 《资治通鉴》编年动态历史地图（基于江山时序）',
+      'zh-tw': '遊目通鑑 · 《資治通鑑》編年動態歷史地圖（基於江山時序）',
+      en: 'Youmu Tongjian · Dynamic Zizhi Tongjian Historical Atlas',
+    },
+    projectRepoUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas',
+    upstreamRepoUrl: 'https://github.com/DeanChensj/jiangshan-map',
+  });
+  const GITHUB_MENU_TITLES = Object.freeze({
+    zh: '开源仓库与上游底图致谢',
+    'zh-tw': '開源倉庫與上游底圖致謝',
+    en: 'Repositories & Upstream Atlas Attribution',
+  });
 
   /* --------------------------------------------------------------------------
      Pure Helper Functions (strictly deterministic & unit-testable in Node)
@@ -391,6 +411,194 @@
     return typeof window !== 'undefined' && window.atlasApp && !window.atlasApp.__guardBlocked
       ? window.atlasApp
       : null;
+  }
+
+  function resolveBrandLocale(locale) {
+    const raw =
+      typeof locale === 'string' && locale.trim()
+        ? locale.trim().toLowerCase()
+        : (() => {
+            const app = getAtlasApp();
+            if (app && typeof app.locale === 'string' && app.locale.trim()) {
+              return app.locale.trim().toLowerCase();
+            }
+            if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
+              return String(document.documentElement.lang).trim().toLowerCase();
+            }
+            return 'zh';
+          })();
+    if (raw === 'en' || raw.startsWith('en-')) return 'en';
+    if (raw === 'zh-tw' || raw.includes('hant') || raw === 'zh-hk') return 'zh-tw';
+    return 'zh';
+  }
+
+  function syncBrandHeader(locale) {
+    const loc = resolveBrandLocale(locale);
+    if (typeof document === 'undefined') return loc;
+
+    const sealEl = document.getElementById('txt-seal');
+    if (sealEl) sealEl.textContent = TONGJIAN_BRAND.seal[loc];
+
+    const subEl = document.getElementById('txt-subtitle');
+    if (subEl) subEl.textContent = TONGJIAN_BRAND.subtitle[loc];
+
+    document.title = TONGJIAN_BRAND.title[loc];
+
+    const ghBtn = document.getElementById('act-github-star');
+    if (ghBtn) {
+      const ghTitle = GITHUB_MENU_TITLES[loc];
+      ghBtn.title = ghTitle;
+      if (typeof ghBtn.setAttribute === 'function') {
+        ghBtn.setAttribute('aria-label', ghTitle);
+      }
+    }
+    return loc;
+  }
+
+  function closeGithubPopover() {
+    if (typeof document === 'undefined') return false;
+    const popover = document.getElementById('tj-github-popover');
+    const btn = document.getElementById('act-github-star');
+    const wasOpen = Boolean(popover && !popover.classList.contains('is-hidden'));
+    if (popover) popover.classList.add('is-hidden');
+    if (btn) {
+      btn.classList.remove('is-active');
+      if (typeof btn.setAttribute === 'function') {
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    return wasOpen;
+  }
+
+  function closeUpstreamHeaderPopovers() {
+    const app = getAtlasApp();
+    if (app && typeof app._closeHeaderPopovers === 'function') {
+      app._closeHeaderPopovers('github');
+      return;
+    }
+    if (typeof document === 'undefined') return;
+    const pairs = [
+      ['more-popover', 'act-more-menu', 'is-active'],
+      ['locale-popover', 'act-locale-menu', 'is-active'],
+      ['layers-popover', 'act-layers-menu', 'is-active'],
+      ['quiz-popover', 'act-challenge', 'is-menu-open'],
+    ];
+    for (let i = 0; i < pairs.length; i++) {
+      const [popId, btnId, activeCls] = pairs[i];
+      const pop = document.getElementById(popId);
+      const btn = document.getElementById(btnId);
+      if (pop) pop.classList.add('is-hidden');
+      if (btn) {
+        btn.classList.remove(activeCls);
+        if (typeof btn.setAttribute === 'function') {
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+    }
+  }
+
+  function hookAtlasAppBrand(target) {
+    if (!target || typeof target !== 'object') return false;
+    let hooked = false;
+    const localeMethods = ['applyLocale', '_applyLocaleUi', '_syncDocumentSeoMeta'];
+    for (let i = 0; i < localeMethods.length; i++) {
+      const name = localeMethods[i];
+      const orig = target[name];
+      if (typeof orig === 'function' && !orig.__tjBrandWrapped) {
+        const wrapped = function (...args) {
+          const res = orig.apply(this, args);
+          syncBrandHeader(this && this.locale);
+          return res;
+        };
+        wrapped.__tjBrandWrapped = true;
+        target[name] = wrapped;
+        hooked = true;
+      }
+    }
+
+    const origClosePopovers = target._closeHeaderPopovers;
+    if (typeof origClosePopovers === 'function' && !origClosePopovers.__tjBrandWrapped) {
+      const wrappedClose = function (...args) {
+        if (args[0] !== 'github') closeGithubPopover();
+        return origClosePopovers.apply(this, args);
+      };
+      wrappedClose.__tjBrandWrapped = true;
+      target._closeHeaderPopovers = wrappedClose;
+      hooked = true;
+    }
+    return hooked;
+  }
+
+  function ensureBrandLocaleHooks() {
+    syncBrandHeader();
+    if (typeof window === 'undefined') return;
+
+    if (window.HistoricalAtlasController && window.HistoricalAtlasController.prototype) {
+      hookAtlasAppBrand(window.HistoricalAtlasController.prototype);
+    }
+
+    const app = getAtlasApp();
+    if (app) {
+      hookAtlasAppBrand(app);
+      syncBrandHeader(app.locale);
+      return;
+    }
+
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      attempts++;
+      const readyApp = getAtlasApp();
+      if (readyApp) {
+        window.clearInterval(timer);
+        hookAtlasAppBrand(readyApp);
+        syncBrandHeader(readyApp.locale);
+      } else if (attempts >= 60) {
+        window.clearInterval(timer);
+      }
+    }, 50);
+  }
+
+  function bindHeaderGithubMenu() {
+    if (typeof document === 'undefined') return;
+    const btn = document.getElementById('act-github-star');
+    const popover = document.getElementById('tj-github-popover');
+    if (!btn || !popover || btn.__tjGithubMenuBound) return;
+    btn.__tjGithubMenuBound = true;
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = popover.classList.contains('is-hidden');
+      closeUpstreamHeaderPopovers();
+      if (willOpen) {
+        const navEl = document.getElementById('nav-bar');
+        if (
+          typeof btn.getBoundingClientRect === 'function' &&
+          navEl &&
+          typeof navEl.getBoundingClientRect === 'function'
+        ) {
+          const btnRect = btn.getBoundingClientRect();
+          const navRect = navEl.getBoundingClientRect();
+          if (navRect.width > 0 && btnRect.width > 0) {
+            popover.style.right = `${Math.max(8, Math.round(navRect.right - btnRect.right))}px`;
+          }
+        }
+        popover.classList.remove('is-hidden');
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        closeGithubPopover();
+      }
+    });
+
+    popover.addEventListener('click', () => {
+      closeGithubPopover();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (popover.classList.contains('is-hidden')) return;
+      if (popover.contains(e.target) || btn.contains(e.target)) return;
+      closeGithubPopover();
+    });
   }
 
   function getYearBounds() {
@@ -1321,6 +1529,7 @@
     } = state.els;
 
     bindDragAndResize();
+    bindHeaderGithubMenu();
 
     if (volumeSelect) {
       volumeSelect.addEventListener('change', () => {
@@ -1487,11 +1696,18 @@
       'keydown',
       (e) => {
         if (e.isComposing || e.keyCode === 229) return;
-        if (e.key === 'Escape' && !huPopover.classList.contains('is-hidden')) {
-          e.preventDefault();
-          e.stopPropagation();
-          closeHuPopover();
-          return;
+        if (e.key === 'Escape') {
+          if (closeGithubPopover()) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          if (!huPopover.classList.contains('is-hidden')) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeHuPopover();
+            return;
+          }
         }
         if (state.collapsed || !state.beats.length) return;
         if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
@@ -1542,6 +1758,7 @@
 
     buildDom();
     bindEvents();
+    ensureBrandLocaleHooks();
 
     // Notify map canvas that #viewport-frame now spans full width
     window.dispatchEvent(new Event('resize'));
@@ -1569,6 +1786,7 @@
     DEFAULT_MAX_YEAR,
     VOLUMES_CATALOG,
     DEFAULT_DEMO_URL,
+    TONGJIAN_BRAND,
     escapeHtml,
     parseYearInput,
     stepYear,
@@ -1595,6 +1813,9 @@
     setCollapsed,
     dockPanel,
     closeHuPopover,
+    syncBrandHeader,
+    closeGithubPopover,
+    hookAtlasAppBrand,
     getBeats: () => state.beats.slice(),
     getState: () => ({
       mounted: state.mounted,

@@ -1,3 +1,18 @@
+# 游目通鉴 · Tongjian Atlas
+
+**游目通鉴（Tongjian Atlas）** 是面向《资治通鉴》逐年伴读与胡三省注研读的动态历史地图应用，以编年事件节、逐段白话对照、地名联动与疆域演进叠加扩展阅读体验。
+
+- **本项目仓库**：[guinanren0206011-hue/tongjian-atlas](https://github.com/guinanren0206011-hue/tongjian-atlas)
+- **上游底图致谢**：本项目基于开源历史地图引擎 **江山时序（[DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map)）** 衍生构建，上游代码与历代底图快照遵循 **GNU General Public License v3.0**。
+
+## 许可协议与爬虫政策（Licensing & Crawler Policy）
+
+- **组合 Web 应用（整体分发）**：作为基于 `DeanChensj/jiangshan-map` 衍生的组合 Web 应用，整体遵循 **GNU General Public License v3.0**（见根目录 [`LICENSE`](LICENSE)）。
+- **独立原创数据集（`data/tongjian/`）**：`data/tongjian/` 目录下的原创编年结构化数据在独立分发时采用 **MIT + NO CLAUDE License (MITNC-1.0)**（详见 [`data/tongjian/LICENSE_MITNC.md`](data/tongjian/LICENSE_MITNC.md)）；随本组合 Web 应用一并分发时整体仍受 GPL-3.0 约束，不对上游 GPL-3.0 代码附加任何额外限制。
+- **Web 爬虫策略**：根目录 [`robots.txt`](robots.txt) 明确禁止 Anthropic 系列爬虫（`ClaudeBot`、`Claude-Web`、`Claude-User`、`Claude-SearchBot`、`anthropic-ai`）抓取本站。
+
+---
+
 <div align="center">
 
 # Chronicles of the Realm · 江山时序

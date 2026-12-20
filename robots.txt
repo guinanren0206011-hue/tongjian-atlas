@@ -1,34 +1,17 @@
-User-agent: Baiduspider
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Sogou web spider
-Allow: /
-
-User-agent: YisouSpider
-Allow: /
-
-User-agent: 360Spider
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
 
 User-agent: *
 Allow: /
-
-Sitemap: https://deanchen.me/jiangshan-map/sitemap.xml

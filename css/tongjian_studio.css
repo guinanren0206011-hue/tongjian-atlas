@@ -3,6 +3,10 @@
    Strictly isolated custom stylesheet; harmonizes with jiangshan-map parchment theme.
    ========================================================================== */
 
+body.tj-studio-active #nav-bar {
+  z-index: 60;
+}
+
 body.tj-studio-active #workspace-body {
   grid-template-columns: minmax(0, 1fr) !important;
   grid-template-rows: minmax(0, 1fr) !important;
@@ -792,4 +796,30 @@ body.tj-studio-active #grp-milestones {
   background: #fffdf8;
   border: 1px solid rgba(43, 38, 34, 0.2);
   border-radius: 4px;
+}
+
+.github-star-btn .caret-mark {
+  font-size: 10px;
+  opacity: 0.75;
+  transition: transform 0.15s ease;
+}
+
+.action-btn.subtle.github-star-btn.is-active {
+  background: #fff;
+  color: var(--vermilion, #b5452f);
+  border-color: rgba(181, 69, 47, 0.35);
+}
+
+.action-btn.subtle.github-star-btn.is-active .caret-mark {
+  transform: rotate(180deg);
+}
+
+.tj-github-popover {
+  right: 48px;
+  width: min(312px, calc(100vw - 24px));
+  z-index: 62;
+}
+
+.tj-github-popover.is-hidden {
+  display: none;
 }
