@@ -6,20 +6,24 @@ const path = require('path');
 const {
   validateVolume,
   validateFactionWikiCollection,
+  validatePersonWikiCollection,
 } = require('../../js/tongjian/schema.js');
 
 function printUsage() {
-  console.error('Usage: node scripts/tongjian/validate_volume.js <file.json> [--factions]');
+  console.error('Usage: node scripts/tongjian/validate_volume.js <file.json> [--factions | --persons]');
 }
 
 function main(argv) {
   const args = argv.slice(2);
   let factionMode = false;
+  let personMode = false;
   let targetFile = null;
 
   for (const arg of args) {
     if (arg === '--factions' || arg === '--faction') {
       factionMode = true;
+    } else if (arg === '--persons' || arg === '--person') {
+      personMode = true;
     } else if (arg === '-h' || arg === '--help') {
       printUsage();
       process.exit(0);
@@ -63,6 +67,19 @@ function main(argv) {
       process.exit(1);
     }
     console.log(`PASS (${result.factionCount} factions)`);
+    process.exit(0);
+  }
+
+  if (personMode) {
+    const result = validatePersonWikiCollection(parsed);
+    if (!result.valid) {
+      console.error(`FAIL (${result.errors.length} errors):`);
+      for (const e of result.errors) {
+        console.error(`  - ${e}`);
+      }
+      process.exit(1);
+    }
+    console.log(`PASS (${result.personCount} persons)`);
     process.exit(0);
   }
 

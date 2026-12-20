@@ -19,6 +19,25 @@
   const SEGMENT_TYPES = Object.freeze(['text', 'hu_note']);
   const PLACE_STATUSES = Object.freeze(['verified', 'auto', 'ambiguous']);
   const PATCH_MODES = Object.freeze(['polygon', 'halo']);
+  const PERSON_ALIAS_KINDS = Object.freeze([
+    'posthumous',
+    'clan_name',
+    'alternate_record',
+    'taboo_or_variant',
+    'courtesy',
+    'title_name',
+    'short_name',
+  ]);
+  const PERSON_RELATION_KINDS = Object.freeze([
+    'monarch_minister',
+    'teacher_student',
+    'kin',
+    'ally',
+    'rival',
+    'recommended',
+    'colleague',
+    'successor',
+  ]);
 
   const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
   const FUNC_COLOR_RE = /^(?:rgb|rgba|hsl|hsla)\(\s*[0-9.,%\s/]+\)$/i;
@@ -270,6 +289,49 @@
       }
     }
 
+    if (beat.persons !== undefined) {
+      if (!Array.isArray(beat.persons)) {
+        errors.push(`${prefix}.persons: must be an array when provided`);
+      } else {
+        for (let i = 0; i < beat.persons.length; i++) {
+          const pr = beat.persons[i];
+          const pPath = `${prefix}.persons[${i}]`;
+          if (!isPlainObject(pr)) {
+            errors.push(`${pPath}: must be an object`);
+            continue;
+          }
+          if (!isNonEmptyString(pr.personId)) {
+            errors.push(`${pPath}.personId: must be a non-empty string`);
+          }
+          if (pr.surfaceForms !== undefined) {
+            if (!Array.isArray(pr.surfaceForms)) {
+              errors.push(`${pPath}.surfaceForms: must be an array of strings when provided`);
+            } else {
+              for (let k = 0; k < pr.surfaceForms.length; k++) {
+                if (!isNonEmptyString(pr.surfaceForms[k])) {
+                  errors.push(`${pPath}.surfaceForms[${k}]: must be a non-empty string`);
+                }
+              }
+            }
+          }
+          if (pr.excludeForms !== undefined) {
+            if (!Array.isArray(pr.excludeForms)) {
+              errors.push(`${pPath}.excludeForms: must be an array of strings when provided`);
+            } else {
+              for (let k = 0; k < pr.excludeForms.length; k++) {
+                if (!isNonEmptyString(pr.excludeForms[k])) {
+                  errors.push(`${pPath}.excludeForms[${k}]: must be a non-empty string`);
+                }
+              }
+            }
+          }
+          if (pr.roleInBeat !== undefined && typeof pr.roleInBeat !== 'string') {
+            errors.push(`${pPath}.roleInBeat: must be a string when provided`);
+          }
+        }
+      }
+    }
+
     return { valid: errors.length === 0, errors };
   }
 
@@ -432,6 +494,155 @@
     return { valid: errors.length === 0, errors, factionCount: list.length };
   }
 
+  function validatePersonProfile(person, path) {
+    const prefix = path || 'person';
+    const errors = [];
+    if (!isPlainObject(person)) {
+      return { valid: false, errors: [`${prefix}: must be an object`] };
+    }
+
+    if (!isNonEmptyString(person.id)) {
+      errors.push(`${prefix}.id: must be a non-empty string`);
+    }
+    if (!isNonEmptyString(person.canonicalName)) {
+      errors.push(`${prefix}.canonicalName: must be a non-empty string`);
+    }
+    if (!isNonEmptyString(person.factionId)) {
+      errors.push(`${prefix}.factionId: must be a non-empty string`);
+    }
+    if (!isNonEmptyString(person.factionLabel)) {
+      errors.push(`${prefix}.factionLabel: must be a non-empty string`);
+    }
+    if (!isNonEmptyString(person.summary)) {
+      errors.push(`${prefix}.summary: must be a non-empty string`);
+    }
+    if (person.scholarlyNotes !== undefined && typeof person.scholarlyNotes !== 'string') {
+      errors.push(`${prefix}.scholarlyNotes: must be a string when provided`);
+    }
+    if (person.upstreamPersonKey !== undefined && !isNonEmptyString(person.upstreamPersonKey)) {
+      errors.push(`${prefix}.upstreamPersonKey: must be a non-empty string when provided`);
+    }
+
+    if (!Array.isArray(person.roles) || person.roles.length === 0) {
+      errors.push(`${prefix}.roles: must be a non-empty string array`);
+    } else {
+      for (let i = 0; i < person.roles.length; i++) {
+        if (!isNonEmptyString(person.roles[i])) {
+          errors.push(`${prefix}.roles[${i}]: must be a non-empty string`);
+        }
+      }
+    }
+
+    if (!Array.isArray(person.autoMatchForms)) {
+      errors.push(`${prefix}.autoMatchForms: must be an array of strings`);
+    } else {
+      for (let i = 0; i < person.autoMatchForms.length; i++) {
+        if (!isNonEmptyString(person.autoMatchForms[i])) {
+          errors.push(`${prefix}.autoMatchForms[${i}]: must be a non-empty string`);
+        }
+      }
+    }
+
+    if (person.aliases !== undefined) {
+      if (!Array.isArray(person.aliases)) {
+        errors.push(`${prefix}.aliases: must be an array when provided`);
+      } else {
+        for (let i = 0; i < person.aliases.length; i++) {
+          const a = person.aliases[i];
+          const aPath = `${prefix}.aliases[${i}]`;
+          if (!isPlainObject(a)) {
+            errors.push(`${aPath}: must be an object`);
+            continue;
+          }
+          if (!isNonEmptyString(a.name)) {
+            errors.push(`${aPath}.name: must be a non-empty string`);
+          }
+          if (!PERSON_ALIAS_KINDS.includes(a.kind)) {
+            errors.push(`${aPath}.kind: must be one of ${PERSON_ALIAS_KINDS.join(' | ')}`);
+          }
+          if (a.note !== undefined && typeof a.note !== 'string') {
+            errors.push(`${aPath}.note: must be a string when provided`);
+          }
+        }
+      }
+    }
+
+    if (person.relations !== undefined) {
+      if (!Array.isArray(person.relations)) {
+        errors.push(`${prefix}.relations: must be an array when provided`);
+      } else {
+        for (let i = 0; i < person.relations.length; i++) {
+          const r = person.relations[i];
+          const rPath = `${prefix}.relations[${i}]`;
+          if (!isPlainObject(r)) {
+            errors.push(`${rPath}: must be an object`);
+            continue;
+          }
+          if (!isNonEmptyString(r.targetId)) {
+            errors.push(`${rPath}.targetId: must be a non-empty string`);
+          }
+          if (!isNonEmptyString(r.label)) {
+            errors.push(`${rPath}.label: must be a non-empty string`);
+          }
+          if (!PERSON_RELATION_KINDS.includes(r.kind)) {
+            errors.push(`${rPath}.kind: must be one of ${PERSON_RELATION_KINDS.join(' | ')}`);
+          }
+        }
+      }
+    }
+
+    if (person.clan !== undefined && !isPlainObject(person.clan)) {
+      errors.push(`${prefix}.clan: must be an object when provided`);
+    }
+
+    if (!Array.isArray(person.relatedBeatIds)) {
+      errors.push(`${prefix}.relatedBeatIds: must be an array of beat IDs`);
+    } else {
+      for (let i = 0; i < person.relatedBeatIds.length; i++) {
+        if (!isNonEmptyString(person.relatedBeatIds[i])) {
+          errors.push(`${prefix}.relatedBeatIds[${i}]: must be a non-empty string`);
+        }
+      }
+    }
+
+    return { valid: errors.length === 0, errors };
+  }
+
+  function validatePersonWikiCollection(input) {
+    const list = Array.isArray(input)
+      ? input
+      : isPlainObject(input) && Array.isArray(input.persons)
+        ? input.persons
+        : null;
+
+    if (!list) {
+      return {
+        valid: false,
+        errors: ['root: must be a PersonProfile[] array or { persons: PersonProfile[] } object'],
+        personCount: 0,
+      };
+    }
+
+    const errors = [];
+    const seen = new Set();
+    for (let i = 0; i < list.length; i++) {
+      const res = validatePersonProfile(list[i], `persons[${i}]`);
+      if (!res.valid) {
+        for (let j = 0; j < res.errors.length; j++) {
+          errors.push(res.errors[j]);
+        }
+      }
+      if (list[i] && isNonEmptyString(list[i].id)) {
+        if (seen.has(list[i].id)) {
+          errors.push(`persons[${i}].id: duplicate person id "${list[i].id}"`);
+        }
+        seen.add(list[i].id);
+      }
+    }
+
+    return { valid: errors.length === 0, errors, personCount: list.length };
+  }
+
   return {
     YEAR_MIN,
     YEAR_MAX,
@@ -440,6 +651,8 @@
     SEGMENT_TYPES,
     PLACE_STATUSES,
     PATCH_MODES,
+    PERSON_ALIAS_KINDS,
+    PERSON_RELATION_KINDS,
     isValidColor,
     isValidHistoricalYear,
     isValidCoord,
@@ -447,5 +660,7 @@
     validateVolume,
     validateFactionWiki,
     validateFactionWikiCollection,
+    validatePersonProfile,
+    validatePersonWikiCollection,
   };
 });

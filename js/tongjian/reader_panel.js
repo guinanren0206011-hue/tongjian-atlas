@@ -204,30 +204,125 @@
   }
 
   /**
-   * Highlight known places inside plain text safely (all output HTML-escaped).
-   * Longest place names match first so shorter substrings do not split longer names.
+   * Build beat-scoped person surface matchers and exclusion guards from a canonical person registry.
+   * Ambiguous short titles (e.g. "文侯", "武侯", "襄子") only activate when explicitly listed in beat.persons[].
    */
-  function highlightPlacesInText(plainText, places) {
+  function buildBeatPersonMatchers(beat, personRegistry) {
+    const matchersBySurface = new Map();
+    const skipSet = new Set();
+
+    let byId = null;
+    if (personRegistry instanceof Map) {
+      byId = personRegistry;
+    } else if (Array.isArray(personRegistry)) {
+      byId = new Map();
+      for (let i = 0; i < personRegistry.length; i++) {
+        const p = personRegistry[i];
+        if (p && typeof p.id === 'string' && p.id.trim()) {
+          byId.set(p.id.trim(), p);
+        }
+      }
+    }
+
+    if (!byId || byId.size === 0) {
+      return { matchers: [], skipForms: [] };
+    }
+
+    // 1. Unambiguous global autoMatchForms
+    byId.forEach((person) => {
+      const forms = Array.isArray(person.autoMatchForms) ? person.autoMatchForms : [];
+      for (let i = 0; i < forms.length; i++) {
+        const surface = typeof forms[i] === 'string' ? forms[i].trim() : '';
+        if (!surface || matchersBySurface.has(surface)) continue;
+        matchersBySurface.set(surface, {
+          surface,
+          personId: person.id,
+          canonicalName: person.canonicalName || surface,
+          isAlias: surface !== person.canonicalName,
+          factionId: person.factionId || '',
+        });
+      }
+    });
+
+    // 2. Context-scoped beat overrides (take precedence for short/ambiguous titles in this beat)
+    const beatPersons = beat && Array.isArray(beat.persons) ? beat.persons : [];
+    for (let i = 0; i < beatPersons.length; i++) {
+      const bp = beatPersons[i];
+      if (!bp || typeof bp.personId !== 'string') continue;
+      const person = byId.get(bp.personId.trim());
+      if (!person) continue;
+      if (Array.isArray(bp.excludeForms)) {
+        for (let k = 0; k < bp.excludeForms.length; k++) {
+          const ex = typeof bp.excludeForms[k] === 'string' ? bp.excludeForms[k].trim() : '';
+          if (ex) skipSet.add(ex);
+        }
+      }
+      const surfaces = Array.isArray(bp.surfaceForms) ? bp.surfaceForms : [];
+      for (let k = 0; k < surfaces.length; k++) {
+        const surface = typeof surfaces[k] === 'string' ? surfaces[k].trim() : '';
+        if (!surface) continue;
+        matchersBySurface.set(surface, {
+          surface,
+          personId: person.id,
+          canonicalName: person.canonicalName || surface,
+          isAlias: surface !== person.canonicalName,
+          factionId: person.factionId || '',
+        });
+      }
+    }
+
+    return {
+      matchers: Array.from(matchersBySurface.values()),
+      skipForms: Array.from(skipSet),
+    };
+  }
+
+  /**
+   * Single-pass, longest-match-first, XSS-safe highlighter for both places and historical persons.
+   * Guarantees zero nested or overlapping HTML tags; skipForms shield longer non-target names (e.g. 赵武侯).
+   */
+  function highlightEntitiesInText(plainText, places, personMatchers, skipForms, matchCollector) {
     const text = String(plainText === null || plainText === undefined ? '' : plainText);
-    if (!Array.isArray(places) || places.length === 0 || !text) {
-      return escapeHtml(text);
+    if (!text) return '';
+
+    const tokenMap = new Map();
+    const surfaces = [];
+
+    if (Array.isArray(skipForms)) {
+      for (let i = 0; i < skipForms.length; i++) {
+        const s = typeof skipForms[i] === 'string' ? skipForms[i].trim() : '';
+        if (!s || tokenMap.has(s)) continue;
+        tokenMap.set(s, { kind: 'skip' });
+        surfaces.push(s);
+      }
     }
 
-    const placeMap = new Map();
-    const names = [];
-    for (let i = 0; i < places.length; i++) {
-      const p = places[i];
-      if (!p || typeof p.name !== 'string') continue;
-      const trimmed = p.name.trim();
-      if (!trimmed || placeMap.has(trimmed)) continue;
-      placeMap.set(trimmed, p);
-      names.push(trimmed);
+    if (Array.isArray(places)) {
+      for (let i = 0; i < places.length; i++) {
+        const p = places[i];
+        if (!p || typeof p.name !== 'string') continue;
+        const trimmed = p.name.trim();
+        if (!trimmed || tokenMap.has(trimmed)) continue;
+        tokenMap.set(trimmed, { kind: 'place', data: p });
+        surfaces.push(trimmed);
+      }
     }
 
-    if (names.length === 0) return escapeHtml(text);
+    if (Array.isArray(personMatchers)) {
+      for (let i = 0; i < personMatchers.length; i++) {
+        const pm = personMatchers[i];
+        if (!pm || typeof pm.surface !== 'string') continue;
+        const trimmed = pm.surface.trim();
+        if (!trimmed || tokenMap.has(trimmed)) continue;
+        tokenMap.set(trimmed, { kind: 'person', data: pm });
+        surfaces.push(trimmed);
+      }
+    }
 
-    names.sort((a, b) => b.length - a.length);
-    const re = new RegExp(names.map(escapeRegex).join('|'), 'g');
+    if (surfaces.length === 0) return escapeHtml(text);
+
+    surfaces.sort((a, b) => b.length - a.length);
+    const re = new RegExp(surfaces.map(escapeRegex).join('|'), 'g');
 
     let out = '';
     let lastIndex = 0;
@@ -237,21 +332,54 @@
         out += escapeHtml(text.slice(lastIndex, match.index));
       }
       const matchedName = match[0];
-      const p = placeMap.get(matchedName);
-      const status = p && (p.status === 'verified' || p.status === 'auto' || p.status === 'ambiguous')
-        ? p.status
-        : 'auto';
-      const coordAttr =
-        p && Array.isArray(p.resolvedCoord) && p.resolvedCoord.length === 2
-          ? ` data-lng="${escapeHtml(p.resolvedCoord[0])}" data-lat="${escapeHtml(p.resolvedCoord[1])}"`
-          : '';
-      out += `<button type="button" class="tj-place-tag tj-place-${status}" data-place="${escapeHtml(matchedName)}" data-status="${status}"${coordAttr}>${escapeHtml(matchedName)}</button>`;
+      const entry = tokenMap.get(matchedName);
+
+      if (!entry || entry.kind === 'skip') {
+        out += escapeHtml(matchedName);
+      } else if (entry.kind === 'place') {
+        const p = entry.data;
+        const status = p && (p.status === 'verified' || p.status === 'auto' || p.status === 'ambiguous')
+          ? p.status
+          : 'auto';
+        const coordAttr =
+          p && Array.isArray(p.resolvedCoord) && p.resolvedCoord.length === 2
+            ? ` data-lng="${escapeHtml(p.resolvedCoord[0])}" data-lat="${escapeHtml(p.resolvedCoord[1])}"`
+            : '';
+        out += `<button type="button" class="tj-place-tag tj-place-${status}" data-place="${escapeHtml(matchedName)}" data-status="${status}"${coordAttr}>${escapeHtml(matchedName)}</button>`;
+      } else if (entry.kind === 'person') {
+        const pm = entry.data;
+        const isAlias = Boolean(pm.isAlias);
+        const tip = isAlias
+          ? `查看人物志：${pm.canonicalName}（正文称「${matchedName}」）`
+          : `查看人物志：${pm.canonicalName}`;
+        if (matchCollector && typeof matchCollector.set === 'function') {
+          if (!matchCollector.has(pm.personId)) {
+            matchCollector.set(pm.personId, {
+              personId: pm.personId,
+              canonicalName: pm.canonicalName,
+              surfaces: new Set([matchedName]),
+              factionId: pm.factionId || '',
+            });
+          } else {
+            matchCollector.get(pm.personId).surfaces.add(matchedName);
+          }
+        }
+        out += `<button type="button" class="tj-person-tag${isAlias ? ' is-alias' : ''}" data-person-id="${escapeHtml(pm.personId)}" data-surface="${escapeHtml(matchedName)}" title="${escapeHtml(tip)}">${escapeHtml(matchedName)}</button>`;
+      }
       lastIndex = match.index + matchedName.length;
     }
     if (lastIndex < text.length) {
       out += escapeHtml(text.slice(lastIndex));
     }
     return out;
+  }
+
+  /**
+   * Highlight known places inside plain text safely (all output HTML-escaped).
+   * Longest place names match first so shorter substrings do not split longer names.
+   */
+  function highlightPlacesInText(plainText, places) {
+    return highlightEntitiesInText(plainText, places, [], [], null);
   }
 
   /**
@@ -352,10 +480,13 @@
 
   /**
    * Render interleaved classical paragraphs + inline [译] pills + per-paragraph translation blocks.
-   * All classical text, place names, Hu notes, and translations are strictly HTML-escaped (XSS-safe).
+   * All classical text, place names, person names, Hu notes, and translations are strictly HTML-escaped (XSS-safe).
    */
   function renderInterleavedBodyHtml(segments, places, translation, options = {}) {
     const expandAll = Boolean(options && options.expandAll);
+    const personMatchers = Array.isArray(options && options.personMatchers) ? options.personMatchers : [];
+    const skipForms = Array.isArray(options && options.skipForms) ? options.skipForms : [];
+    const matchedPersonsMap = new Map();
     const built = buildInterleavedParagraphs(segments, translation);
     const notes = [];
     const blocks = [];
@@ -368,7 +499,7 @@
         const seg = para.segments[j];
         if (!seg || typeof seg.content !== 'string') continue;
         if (seg.type === 'text') {
-          classicalHtml += highlightPlacesInText(seg.content, places);
+          classicalHtml += highlightEntitiesInText(seg.content, places, personMatchers, skipForms, matchedPersonsMap);
         } else if (seg.type === 'hu_note') {
           const noteIdx = notes.length;
           notes.push(seg.content);
@@ -419,6 +550,12 @@
     return {
       html: blocks.join('\n'),
       notes,
+      matchedPersons: Array.from(matchedPersonsMap.values()).map((entry) => ({
+        personId: entry.personId,
+        canonicalName: entry.canonicalName,
+        surfaces: Array.from(entry.surfaces),
+        factionId: entry.factionId,
+      })),
       paraCount: built.paragraphs.length,
       hasTranslation: built.hasTranslation,
       aligned: built.aligned,
@@ -447,6 +584,7 @@
     dockSide: 'right',
     mobileSheet: 'half',
     wasMobile: false,
+    personRegistry: new Map(),
     lastRenderMs: 0,
     els: {},
   };
@@ -929,8 +1067,22 @@
     strip.innerHTML = html;
   }
 
-  function renderMetaHtml(beat) {
+  function renderMetaHtml(beat, matchedPersons = []) {
     const rows = [];
+
+    if (Array.isArray(matchedPersons) && matchedPersons.length > 0) {
+      const pills = matchedPersons
+        .map((mp) => {
+          const aliasForms = (mp.surfaces || []).filter((s) => s !== mp.canonicalName);
+          const label = aliasForms.length > 0 && !(mp.surfaces || []).includes(mp.canonicalName)
+            ? `${mp.canonicalName}（${aliasForms[0]}）`
+            : mp.canonicalName;
+          const surfaceAttr = (mp.surfaces && mp.surfaces[0]) || mp.canonicalName;
+          return `<button type="button" class="tj-person-tag tj-meta-person" data-person-id="${escapeHtml(mp.personId)}" data-surface="${escapeHtml(surfaceAttr)}" title="查看人物志：${escapeHtml(mp.canonicalName)}">${escapeHtml(label)}</button>`;
+        })
+        .join('');
+      rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">涉事人物</span>${pills}</div>`);
+    }
 
     if (Array.isArray(beat.places) && beat.places.length > 0) {
       const pills = beat.places
@@ -1091,8 +1243,11 @@
     }
     state.currentIndex = clamped;
 
+    const personConfig = buildBeatPersonMatchers(beat, state.personRegistry);
     const rendered = renderInterleavedBodyHtml(beat.segments, beat.places, beat.translation, {
       expandAll: state.translationExpanded,
+      personMatchers: personConfig.matchers,
+      skipForms: personConfig.skipForms,
     });
     state.currentNotes = rendered.notes;
 
@@ -1110,7 +1265,7 @@
       syncTranslationToolbarUi(state.translationExpanded);
     }
     if (state.els.classicalBody) state.els.classicalBody.innerHTML = rendered.html;
-    if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat);
+    if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat, rendered.matchedPersons);
     if (state.els.beatCounter) {
       state.els.beatCounter.textContent = `第 ${clamped + 1} / ${state.beats.length} 节 · 卷${beat.volume}`;
     }
@@ -1520,6 +1675,63 @@
     return found || { name, status: 'auto' };
   }
 
+  function markSelectedPersonTags(personId) {
+    if (!state.els.readerScroll) return;
+    const tags = state.els.readerScroll.querySelectorAll('.tj-person-tag');
+    for (let i = 0; i < tags.length; i++) {
+      const isMatch = Boolean(personId) && tags[i].getAttribute('data-person-id') === personId;
+      tags[i].classList.toggle('is-selected', isMatch);
+    }
+  }
+
+  function selectPerson(personId, surface) {
+    if (!personId) return null;
+    const beat = state.beats[state.currentIndex];
+    closeHuPopover();
+    markSelectedPersonTags(personId);
+    dispatchCustom('tongjian:person-select', {
+      personId,
+      surface: surface || '',
+      beatId: beat ? beat.id : null,
+      year: state.currentYear,
+    });
+    return { personId, surface: surface || '' };
+  }
+
+  function setPersonRegistry(persons) {
+    const nextMap = new Map();
+    if (persons instanceof Map) {
+      persons.forEach((p, k) => {
+        if (p && typeof k === 'string') nextMap.set(k, p);
+      });
+    } else if (Array.isArray(persons)) {
+      for (let i = 0; i < persons.length; i++) {
+        const p = persons[i];
+        if (p && typeof p.id === 'string' && p.id.trim()) {
+          nextMap.set(p.id.trim(), p);
+        }
+      }
+    }
+    state.personRegistry = nextMap;
+
+    // Re-highlight current beat cleanly without resetting scrollTop or moving map camera
+    const beat = state.beats[state.currentIndex];
+    if (beat && state.els.classicalBody) {
+      const prevScroll = state.els.readerScroll ? state.els.readerScroll.scrollTop : 0;
+      const personConfig = buildBeatPersonMatchers(beat, state.personRegistry);
+      const rendered = renderInterleavedBodyHtml(beat.segments, beat.places, beat.translation, {
+        expandAll: state.translationExpanded,
+        personMatchers: personConfig.matchers,
+        skipForms: personConfig.skipForms,
+      });
+      state.currentNotes = rendered.notes;
+      state.els.classicalBody.innerHTML = rendered.html;
+      if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat, rendered.matchedPersons);
+      if (state.els.readerScroll) state.els.readerScroll.scrollTop = prevScroll;
+    }
+    return nextMap.size;
+  }
+
   function markSelectedPlaceTags(placeName) {
     if (!state.els.readerScroll) return;
     const tags = state.els.readerScroll.querySelectorAll('.tj-place-tag');
@@ -1855,6 +2067,16 @@
         return;
       }
 
+      const personBtn = e.target && e.target.closest('.tj-person-tag');
+      if (personBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const pid = personBtn.getAttribute('data-person-id');
+        const surface = personBtn.getAttribute('data-surface') || (personBtn.textContent || '').trim();
+        if (pid) selectPerson(pid, surface);
+        return;
+      }
+
       const placeBtn = e.target && e.target.closest('.tj-place-tag');
       if (placeBtn) {
         e.preventDefault();
@@ -1872,6 +2094,16 @@
     });
 
     readerScroll.addEventListener('mouseover', (e) => {
+      const personBtn = e.target && e.target.closest('.tj-person-tag');
+      if (personBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const pid = personBtn.getAttribute('data-person-id');
+        const surface = personBtn.getAttribute('data-surface') || (personBtn.textContent || '').trim();
+        if (pid) selectPerson(pid, surface);
+        return;
+      }
+
       const placeBtn = e.target && e.target.closest('.tj-place-tag');
       if (!placeBtn) return;
       if (e.relatedTarget && placeBtn.contains(e.relatedTarget)) return;
@@ -1881,6 +2113,16 @@
     });
 
     readerScroll.addEventListener('mouseout', (e) => {
+      const personBtn = e.target && e.target.closest('.tj-person-tag');
+      if (personBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const pid = personBtn.getAttribute('data-person-id');
+        const surface = personBtn.getAttribute('data-surface') || (personBtn.textContent || '').trim();
+        if (pid) selectPerson(pid, surface);
+        return;
+      }
+
       const placeBtn = e.target && e.target.closest('.tj-place-tag');
       if (!placeBtn) return;
       if (e.relatedTarget && placeBtn.contains(e.relatedTarget)) return;
@@ -2038,6 +2280,8 @@
     normalizeMobileSheetState,
     resolveViewportFocusFracs,
     resolveMobileSheetSnap,
+    buildBeatPersonMatchers,
+    highlightEntitiesInText,
     highlightPlacesInText,
     renderSegmentsHtml,
     buildInterleavedParagraphs,
@@ -2047,7 +2291,9 @@
     mount,
     loadVolume,
     loadVolumeByUrl,
+    setPersonRegistry,
     selectBeat,
+    selectPerson,
     selectPlace,
     selectPatch,
     focusPlaceOnMap,

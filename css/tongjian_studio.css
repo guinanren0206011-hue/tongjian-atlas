@@ -579,6 +579,435 @@ body.tj-studio-active #grp-milestones {
   color: #7c5910;
 }
 
+/* Historical Person Tag inside Classical Text & Meta Row (distinct ochre-bronze ink grammar) */
+.tj-person-tag {
+  display: inline;
+  padding: 0 3.5px;
+  margin: 0 1px;
+  font: inherit;
+  font-weight: 600;
+  color: #6b3f16;
+  background: rgba(184, 126, 46, 0.11);
+  border: 1px solid rgba(164, 108, 36, 0.36);
+  border-bottom: 1.5px solid rgba(154, 92, 24, 0.65);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.tj-person-tag.is-alias {
+  border-bottom-style: dashed;
+}
+
+.tj-person-tag:hover,
+.tj-person-tag.is-active {
+  background: rgba(164, 108, 36, 0.22);
+  border-color: #8c4d14;
+  color: #4f2b0b;
+}
+
+.tj-person-tag.is-selected {
+  background: #8c4d14;
+  border-color: #8c4d14;
+  color: #fffaf3;
+  box-shadow: 0 0 0 2px rgba(140, 77, 20, 0.2);
+}
+
+.tj-person-tag.tj-meta-person {
+  font-family: var(--sans-stack, 'Noto Sans SC', 'Microsoft YaHei', sans-serif);
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Person Wiki Mode View inside #tj-reader-panel */
+.tj-reader-panel.tj-person-mode .tj-controls-bar,
+.tj-reader-panel.tj-person-mode .tj-beat-strip,
+.tj-reader-panel.tj-person-mode #tj-backlink-bar,
+.tj-reader-panel.tj-person-mode .tj-reader-scroll,
+.tj-reader-panel.tj-person-mode #tj-faction-view {
+  display: none !important;
+}
+
+.tj-person-view {
+  display: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(248, 243, 232, 0.96);
+}
+
+.tj-reader-panel.tj-person-mode .tj-person-view {
+  display: flex;
+}
+
+.tj-per-hero {
+  flex: 0 0 auto;
+  padding: 12px 14px 10px;
+  background: linear-gradient(180deg, rgba(242, 235, 221, 0.92), rgba(248, 243, 232, 0.95));
+  border-bottom: 1px solid rgba(43, 38, 34, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tj-per-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tj-per-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tj-per-name {
+  margin: 0;
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-main, #2b2622);
+}
+
+.tj-per-faction-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: none;
+  border-radius: 999px;
+  color: #fffaf3;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tj-per-faction-pill.is-static {
+  cursor: default;
+}
+
+.tj-per-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.tj-per-back-btn,
+.tj-per-hop-btn {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5d554c;
+  background: #fffdf8;
+  border: 1px solid rgba(43, 38, 34, 0.18);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tj-per-back-btn:hover,
+.tj-per-hop-btn:hover {
+  border-color: #8c4d14;
+  color: #8c4d14;
+  background: #fff7ee;
+}
+
+.tj-per-sub {
+  font-size: 12px;
+  color: #6b5d4e;
+}
+
+.tj-per-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tj-per-role-pill {
+  padding: 1px 7px;
+  font-size: 11px;
+  color: #6b3f16;
+  background: rgba(184, 126, 46, 0.12);
+  border: 1px solid rgba(164, 108, 36, 0.25);
+  border-radius: 999px;
+}
+
+.tj-per-journey-row {
+  margin-top: 2px;
+}
+
+.tj-per-journey-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fffaf3;
+  background: #2b7270;
+  border: 1px solid #235f5d;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.tj-per-journey-btn:hover {
+  background: #235f5d;
+}
+
+.tj-per-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+
+.tj-per-card {
+  padding: 10px 12px;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(43, 38, 34, 0.12);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tj-per-card.tj-per-scholarly {
+  background: rgba(255, 248, 236, 0.92);
+  border-color: rgba(164, 108, 36, 0.34);
+  border-left: 3px solid #9e5a1b;
+}
+
+.tj-per-sec-title {
+  margin: 0;
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #5c4024;
+}
+
+.tj-per-summary,
+.tj-per-notes {
+  margin: 0;
+  font-size: 13.2px;
+  line-height: 1.75;
+  color: #312a24;
+  text-align: justify;
+}
+
+.tj-per-alias-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tj-per-alias-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 8px;
+  background: rgba(246, 241, 232, 0.72);
+  border: 1px solid rgba(43, 38, 34, 0.08);
+  border-radius: 7px;
+  font-size: 12.2px;
+}
+
+.tj-per-alias-item.is-matched {
+  background: rgba(184, 126, 46, 0.14);
+  border-color: rgba(154, 92, 24, 0.42);
+}
+
+.tj-per-alias-name {
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.tj-per-alias-kind {
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #6b3f16;
+  background: rgba(184, 126, 46, 0.14);
+  border-radius: 4px;
+}
+
+.tj-per-alias-hit {
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #fffaf3;
+  background: #b5452f;
+  border-radius: 4px;
+}
+
+.tj-per-alias-note {
+  flex: 1 1 100%;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #5d554c;
+}
+
+.tj-per-clan-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.2px;
+}
+
+.tj-per-clan-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tj-per-clan-k {
+  flex: 0 0 36px;
+  font-weight: 600;
+  color: #82776b;
+}
+
+.tj-per-clan-v {
+  flex: 1 1 auto;
+  color: #2e2822;
+}
+
+.tj-per-rel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.tj-per-rel-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 5px;
+  padding: 4px 8px;
+  background: #fffdf8;
+  border: 1px solid rgba(43, 38, 34, 0.16);
+  border-radius: 8px;
+  font-size: 11.8px;
+  color: #2b2622;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.tj-per-rel-chip:hover {
+  border-color: #8c4d14;
+  background: #fff6ea;
+}
+
+.tj-per-rel-chip.is-static {
+  cursor: default;
+}
+
+.tj-per-rel-kind {
+  padding: 0 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  color: #6b3f16;
+  background: rgba(184, 126, 46, 0.14);
+}
+
+.tj-per-rel-chip.is-kind-rival .tj-per-rel-kind {
+  color: #9e2f1e;
+  background: rgba(181, 69, 47, 0.12);
+}
+
+.tj-per-rel-chip.is-kind-teacher_student .tj-per-rel-kind {
+  color: #215755;
+  background: rgba(43, 114, 112, 0.14);
+}
+
+.tj-per-rel-name {
+  font-weight: 700;
+}
+
+.tj-per-rel-desc {
+  font-size: 11px;
+  color: #6b6156;
+}
+
+.tj-per-beat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tj-per-beat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: rgba(246, 241, 232, 0.72);
+  border: 1px solid rgba(43, 38, 34, 0.08);
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.tj-per-beat-meta {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tj-per-beat-yr {
+  font-weight: 700;
+  color: #b5452f;
+}
+
+.tj-per-beat-vol {
+  font-size: 10.5px;
+  color: #7c7268;
+}
+
+.tj-per-beat-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #2b2622;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tj-per-jump-btn {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b5452f;
+  background: #fffdf8;
+  border: 1px solid rgba(181, 69, 47, 0.36);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.tj-per-jump-btn:hover {
+  background: #b5452f;
+  color: #fffaf3;
+}
+
+.tj-person-graph-slot:empty {
+  display: none;
+}
+
 /* Inline Hu Sanxing Note Badge */
 .tj-hu-badge {
   display: inline-flex;
@@ -943,7 +1372,8 @@ body.tj-studio-active #grp-milestones {
   .tj-reader-panel[data-mobile-sheet='peek'] .tj-year-status,
   .tj-reader-panel[data-mobile-sheet='peek'] .tj-beat-strip,
   .tj-reader-panel[data-mobile-sheet='peek'] .tj-reader-scroll,
-  .tj-reader-panel[data-mobile-sheet='peek'] #tj-faction-view {
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-faction-view,
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-person-view {
     display: none !important;
   }
 
@@ -971,6 +1401,8 @@ body.tj-studio-active #grp-milestones {
   #tj-mode-tabs {
     padding: 4px 10px 0 !important;
     gap: 4px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .tj-mode-tab {
@@ -1155,14 +1587,20 @@ body.tj-studio-active #grp-milestones {
     font-size: 12px !important;
   }
 
-  /* Compact Faction Wiki hero & subtabs on mobile */
-  .tj-fac-hero {
-    padding: 10px 12px !important;
+  /* Compact Faction & Person Wiki hero & body on mobile */
+  .tj-fac-hero,
+  .tj-per-hero {
+    padding: 9px 11px !important;
   }
 
-  .tj-fac-body {
-    padding: 10px 12px 16px !important;
+  .tj-fac-body,
+  .tj-per-body {
+    padding: 10px 11px 16px !important;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .tj-per-name {
+    font-size: 17px;
   }
 }
 
