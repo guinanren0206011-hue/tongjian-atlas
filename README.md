@@ -6,6 +6,9 @@ An interactive historical atlas for year-by-year reading of the *Zizhi Tongjian*
 
 项目名取自《楚辞·离骚》「忽反顾以游目兮，将往观乎四荒」与王羲之《兰亭集序》「游目骋怀」。本站为独立衍生项目，非 `deanchen.me/jiangshan-map` 官方站点。
 
+- **在线体验**：[https://youmutongjian.top](https://youmutongjian.top)（支持桌面端悬浮伴读与手机端三档底部抽屉，免代理直连）
+- **源码仓库**：[guinanren0206011-hue/tongjian-atlas](https://github.com/guinanren0206011-hue/tongjian-atlas)
+
 ![游目通鉴主界面预览（卷一·公元前 403 年三家分晋）](assets/tongjian_preview.webp)
 
 ## 核心功能
