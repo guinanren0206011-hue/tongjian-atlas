@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * Stamps 8-char SHA-256 content hashes (?v=<hash>) onto Tongjian CSS, JS, favicon,
+ * PWA icons, manifest, and JSON data registry in index.html & manifest.webmanifest.
+ *
+ * Why: EdgeOne Pages / static CDNs serve .js/.css/.json/.png with max-age=31536000 (1 year).
+ * Without content-hashed query parameters, returning visitors stay stuck on cached Wave N assets.
+ *
+ * Usage:
+ *   node scripts/tongjian/stamp_asset_versions.js         # update in-place
+ *   node scripts/tongjian/stamp_asset_versions.js --check # verify hashes are fresh (CI gate)
+ */
+
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const INDEX_PATH = path.join(ROOT, 'index.html');
+const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
+
+const DIRECT_INDEX_ASSETS = [
+  'css/tongjian_studio.css',
+  'js/tongjian/reader_panel.js',
+  'js/tongjian/overlay_layer.js',
+  'js/tongjian/json_import_drawer.js',
+  'js/tongjian/faction_drawer.js',
+  'js/tongjian/person_drawer.js',
+  'assets/tongjian_favicon.svg',
+  'assets/icons/icon-192.png',
+  'assets/icons/apple-touch-icon.png',
+];
+
+const MANIFEST_ICON_ASSETS = [
+  'assets/icons/icon-192.png',
+  'assets/icons/icon-512.png',
+  'assets/icons/icon-512-maskable.png',
+];
+
+const DATA_ASSETS = [
+  'data/tongjian/vol_001.json',
+  'data/tongjian/vol_002_demo.json',
+  'data/tongjian/factions_zhanguo.json',
+  'data/tongjian/persons_zhanguo.json',
+];
+
+function shortHash(relPath) {
+  const full = path.join(ROOT, relPath);
+  if (!fs.existsSync(full)) {
+    throw new Error(`Missing asset file: ${relPath}`);
+  }
+  const buf = fs.readFileSync(full);
+  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function stampUrlInText(text, relPath, hash) {
+  const re = new RegExp(`(["'])${escapeRegExp(relPath)}(?:\\?v=[a-f0-9]+)?\\1`, 'g');
+  let hits = 0;
+  const updated = text.replace(re, (_, quote) => {
+    hits++;
+    return `${quote}${relPath}?v=${hash}${quote}`;
+  });
+  if (hits === 0) {
+    throw new Error(`Expected reference to "${relPath}" not found`);
+  }
+  return updated;
+}
+
+function main() {
+  const checkOnly = process.argv.includes('--check');
+
+  // 1. Update manifest.webmanifest icon URLs first so manifest hash reflects them
+  const origManifest = fs.readFileSync(MANIFEST_PATH, 'utf8');
+  let nextManifest = origManifest;
+  const manifestHashes = {};
+  for (const rel of MANIFEST_ICON_ASSETS) {
+    const h = shortHash(rel);
+    manifestHashes[rel] = h;
+    nextManifest = stampUrlInText(nextManifest, rel, h);
+  }
+  if (!checkOnly && nextManifest !== origManifest) {
+    fs.writeFileSync(MANIFEST_PATH, nextManifest, 'utf8');
+  }
+
+  // Compute manifest hash from nextManifest content (works identically in --check mode)
+  const manifestHash = crypto.createHash('sha256').update(Buffer.from(nextManifest, 'utf8')).digest('hex').slice(0, 8);
+
+  // 2. Update index.html direct CSS/JS/icon/manifest links + window.TONGJIAN_ASSET_VERSIONS
+  const origIndex = fs.readFileSync(INDEX_PATH, 'utf8');
+  let nextIndex = origIndex;
+  const summary = {};
+
+  for (const rel of DIRECT_INDEX_ASSETS) {
+    const h = shortHash(rel);
+    summary[rel] = h;
+    nextIndex = stampUrlInText(nextIndex, rel, h);
+  }
+  summary['manifest.webmanifest'] = manifestHash;
+  nextIndex = stampUrlInText(nextIndex, 'manifest.webmanifest', manifestHash);
+
+  const dataVersions = {};
+  for (const rel of DATA_ASSETS) {
+    dataVersions[rel] = shortHash(rel);
+  }
+  const versionsTagRe = /<script id="tongjian-asset-versions">[\s\S]*?<\/script>/;
+  if (!versionsTagRe.test(nextIndex)) {
+    throw new Error('Missing <script id="tongjian-asset-versions"> placeholder in index.html');
+  }
+  const nextVersionsTag = `<script id="tongjian-asset-versions">window.TONGJIAN_ASSET_VERSIONS = ${JSON.stringify(dataVersions)};</script>`;
+  nextIndex = nextIndex.replace(versionsTagRe, nextVersionsTag);
+
+  const manifestChanged = nextManifest !== origManifest;
+  const indexChanged = nextIndex !== origIndex;
+
+  if (checkOnly) {
+    if (manifestChanged || indexChanged) {
+      console.error('STALE ASSET VERSIONS DETECTED. Run: node scripts/tongjian/stamp_asset_versions.js');
+      process.exit(1);
+    }
+    console.log('OK: All Tongjian asset version hashes in index.html and manifest.webmanifest are up to date.');
+    return;
+  }
+
+  if (indexChanged) {
+    fs.writeFileSync(INDEX_PATH, nextIndex, 'utf8');
+  }
+
+  console.log(
+    JSON.stringify(
+      {
+        status: 'STAMPED',
+        manifestUpdated: manifestChanged,
+        indexUpdated: indexChanged,
+        directAssets: summary,
+        dataAssets: dataVersions,
+      },
+      null,
+      2
+    )
+  );
+}
+
+main();

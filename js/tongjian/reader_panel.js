@@ -1474,6 +1474,13 @@
     return true;
   }
 
+  function withAssetVersion(url) {
+    if (!url || typeof window === 'undefined' || !window.TONGJIAN_ASSET_VERSIONS) return url;
+    const ver = window.TONGJIAN_ASSET_VERSIONS[url];
+    if (!ver || String(url).includes('?')) return url;
+    return `${url}?v=${ver}`;
+  }
+
   function loadVolumeByUrl(url, options = {}) {
     if (!url || url === '__custom__' || typeof fetch !== 'function') {
       return Promise.resolve(false);
@@ -1484,7 +1491,7 @@
     const selectEl = state.els.volumeSelect;
     if (selectEl) selectEl.disabled = true;
 
-    return fetch(url, { cache: 'no-cache' })
+    return fetch(withAssetVersion(url), { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

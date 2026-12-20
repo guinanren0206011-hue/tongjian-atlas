@@ -1079,9 +1079,16 @@
     document.head.appendChild(style);
   }
 
+  function withAssetVersion(url) {
+    if (!url || typeof window === 'undefined' || !window.TONGJIAN_ASSET_VERSIONS) return url;
+    const ver = window.TONGJIAN_ASSET_VERSIONS[url];
+    if (!ver || String(url).includes('?')) return url;
+    return `${url}?v=${ver}`;
+  }
+
   function loadFactionsData(url) {
     if (typeof fetch !== 'function') return Promise.resolve(false);
-    return fetch(url || DEFAULT_FACTIONS_URL, { cache: 'no-cache' })
+    return fetch(withAssetVersion(url || DEFAULT_FACTIONS_URL), { cache: 'no-cache' })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -1746,7 +1753,7 @@
     // 3. Fallback: fetch built-in volume URL for origin beat
     const dir = BUILTIN_BEAT_DIRECTORY[origin.beatId];
     if (dir && dir.volumeUrl && typeof fetch === 'function') {
-      fetch(dir.volumeUrl, { cache: 'no-cache' })
+      fetch(withAssetVersion(dir.volumeUrl), { cache: 'no-cache' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
@@ -1806,7 +1813,7 @@
     // 2. Load the matching built-in volume (Vol 1 or Vol 2) seamlessly
     const dir = BUILTIN_BEAT_DIRECTORY[beatId];
     if (dir && dir.volumeUrl && typeof fetch === 'function') {
-      fetch(dir.volumeUrl, { cache: 'no-cache' })
+      fetch(withAssetVersion(dir.volumeUrl), { cache: 'no-cache' })
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
@@ -1957,7 +1964,7 @@
       '  </button>',
       '  <button id="tj-tab-faction-close" class="tj-tab-close" type="button" title="关闭势力详情并返回原阅读位置" aria-label="关闭势力详情" style="display:none">×</button>',
       '</div>',
-      '<span id="tj-mode-hint" class="tj-mode-hint">点击地图政权色块查看本末与世系</span>',
+      '<span id="tj-mode-hint" class="tj-mode-hint">点政权看本末 · 点人名查人物志</span>',
     ].join('\n');
 
     header.insertAdjacentElement('afterend', modeTabs);
