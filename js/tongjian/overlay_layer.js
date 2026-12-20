@@ -3643,6 +3643,16 @@
       }
     });
 
+    let resizeRelayoutTimer = null;
+    window.addEventListener('resize', () => {
+      if (!state.currentBeat) return;
+      if (resizeRelayoutTimer) window.clearTimeout(resizeRelayoutTimer);
+      resizeRelayoutTimer = window.setTimeout(() => {
+        resizeRelayoutTimer = null;
+        relayoutActiveBeat();
+      }, 140);
+    });
+
     if (window.TongjianReader && typeof window.TongjianReader.getState === 'function') {
       const rs = window.TongjianReader.getState();
       if (rs && rs.currentBeat) {

@@ -653,7 +653,7 @@
     btn.className = 'tj-icon-btn';
     btn.type = 'button';
     btn.title = '打开按卷 JSON 实时导入/导出与地名点图定标抽屉';
-    btn.textContent = '积木/JSON';
+    btn.innerHTML = '<span class="tj-lbl-desktop">积木/JSON</span><span class="tj-lbl-mobile">JSON</span>';
     btn.addEventListener('click', () => setOpen(!state.open));
     actions.insertBefore(btn, actions.firstChild);
     state.els.btnOpen = btn;

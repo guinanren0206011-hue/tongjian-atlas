@@ -823,3 +823,351 @@ body.tj-studio-active #grp-milestones {
 .tj-github-popover.is-hidden {
   display: none;
 }
+
+/* Mobile-only elements remain hidden on desktop (> 768px) */
+.tj-sheet-grabber,
+.tj-sheet-expand-btn,
+.tj-peek-title,
+.tj-lbl-mobile {
+  display: none;
+}
+
+/* ==========================================================================
+   Mobile Responsive Adaptation (<= 768px)
+   Upper full-width map + 3-state bottom sheet (peek / half / full).
+   Strictly preserves exact year input, -1/+1 buttons, and discrete beat stepping.
+   ========================================================================== */
+@media (max-width: 768px) {
+  .tj-lbl-desktop,
+  .tj-resize-handle,
+  .tj-seal-badge,
+  #tj-btn-dock-toggle,
+  .tj-panel-footer,
+  #tj-mode-hint,
+  #tj-collapsed-bookmark {
+    display: none !important;
+  }
+
+  .tj-lbl-mobile {
+    display: inline;
+  }
+
+  .tj-sheet-expand-btn {
+    display: inline-flex;
+  }
+
+  /* Bottom-docked rounded sheet */
+  .tj-reader-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    max-width: 100vw;
+    height: min(50dvh, 430px);
+    max-height: calc(100dvh - 40px);
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -10px 30px rgba(43, 38, 34, 0.22), 0 -2px 6px rgba(43, 38, 34, 0.08);
+    transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tj-reader-panel.is-sheet-dragging {
+    transition: none;
+    user-select: none;
+  }
+
+  .tj-reader-panel[data-mobile-sheet='full'] {
+    height: calc(100dvh - 42px);
+  }
+
+  .tj-reader-panel[data-mobile-sheet='peek'] {
+    height: auto;
+  }
+
+  /* Touch drag handle pill at top of sheet */
+  .tj-sheet-grabber {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+    padding-top: 4px;
+    background: rgba(238, 231, 217, 0.96);
+    touch-action: none;
+    cursor: ns-resize;
+  }
+
+  .tj-grabber-bar {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(93, 85, 76, 0.34);
+  }
+
+  .tj-panel-header {
+    padding: 4px 10px 7px;
+    gap: 6px;
+    touch-action: none;
+    cursor: default;
+  }
+
+  .tj-header-title-wrap {
+    gap: 6px;
+  }
+
+  .tj-volume-select {
+    max-width: none;
+    width: 100%;
+    height: 30px;
+    padding: 0 24px 0 8px;
+    font-size: 13px;
+  }
+
+  .tj-icon-btn {
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  /* Peek (Map-Focus) Mode: compact bottom bar with event title + exact year & beat controls */
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-volume-select,
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-btn-open-import,
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-btn-collapse,
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-mode-tabs,
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-backlink-bar,
+  .tj-reader-panel[data-mobile-sheet='peek'] .tj-year-status,
+  .tj-reader-panel[data-mobile-sheet='peek'] .tj-beat-strip,
+  .tj-reader-panel[data-mobile-sheet='peek'] .tj-reader-scroll,
+  .tj-reader-panel[data-mobile-sheet='peek'] #tj-faction-view {
+    display: none !important;
+  }
+
+  .tj-reader-panel[data-mobile-sheet='peek'] .tj-peek-title {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-main, #2b2622);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tj-reader-panel[data-mobile-sheet='peek'] .tj-sheet-expand-btn {
+    color: #fffaf3;
+    background: var(--vermilion, #b5452f);
+    border-color: var(--vermilion, #b5452f);
+    font-weight: 600;
+  }
+
+  /* Compact Mode Tabs */
+  #tj-mode-tabs {
+    padding: 4px 10px 0 !important;
+    gap: 4px !important;
+  }
+
+  .tj-mode-tab {
+    padding: 5px 10px 6px !important;
+    font-size: 12px !important;
+  }
+
+  /* Compact Exact-Year & Discrete Event Controls */
+  .tj-controls-bar {
+    padding: 5px 10px;
+    gap: 4px;
+  }
+
+  .tj-year-row {
+    gap: 5px;
+  }
+
+  .tj-step-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .tj-year-input-wrap {
+    height: 30px;
+    padding: 0 6px;
+  }
+
+  .tj-year-input {
+    font-size: 13.5px;
+  }
+
+  .tj-year-status {
+    font-size: 11.5px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tj-beat-nav-row {
+    gap: 5px;
+  }
+
+  .tj-beat-nav-btn {
+    height: 28px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .tj-beat-counter {
+    font-size: 11.5px;
+  }
+
+  .tj-beat-strip {
+    padding: 5px 10px 6px;
+    gap: 5px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tj-beat-chip {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  /* Comfortable Scrollable Classical Reading Body */
+  .tj-reader-scroll {
+    padding: 10px 12px 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tj-beat-heading {
+    font-size: 16.5px;
+    margin: 0 0 8px;
+  }
+
+  .tj-reading-toolbar {
+    margin: 0 0 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    gap: 6px;
+  }
+
+  .tj-translation-toggle-pill {
+    font-size: 11.5px;
+    padding: 3px 9px;
+  }
+
+  .tj-reading-hint {
+    font-size: 10.5px;
+  }
+
+  .tj-classical-body {
+    font-size: 15px;
+    line-height: 1.88;
+    gap: 10px;
+  }
+
+  .tj-hu-badge,
+  .tj-para-trans-btn {
+    height: 1.6em;
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+
+  .tj-para-trans {
+    padding: 7px 9px;
+    font-size: 13px;
+    line-height: 1.68;
+  }
+
+  /* Mobile Hu-Note Popover: full width within safe margins */
+  .tj-hu-popover {
+    left: 12px !important;
+    right: 12px;
+    width: auto;
+    max-width: calc(100vw - 24px);
+    max-height: 38dvh;
+    z-index: 75;
+  }
+
+  /* Conquest HUD tucked cleanly beneath mobile search pill */
+  #tj-conquest-hud {
+    top: 76px !important;
+    left: 8px !important;
+    right: auto;
+    max-width: calc(100vw - 16px);
+    padding: 4px 7px !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+    border-radius: 8px !important;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  #tj-conquest-hud .tj-hud-btn {
+    height: 23px !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+  }
+
+  body.tj-mobile-sheet-full #tj-conquest-hud {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Coordinate upstream #map-key and #canvas-br-dock with mobile bottom sheet */
+  body.tj-studio-active.tj-mobile-sheet-half #map-key,
+  body.tj-studio-active.tj-mobile-sheet-half #canvas-br-dock,
+  body.tj-studio-active.tj-mobile-sheet-full #map-key,
+  body.tj-studio-active.tj-mobile-sheet-full #canvas-br-dock {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body.tj-studio-active.tj-mobile-sheet-peek #map-key {
+    bottom: 146px !important;
+    left: 8px !important;
+    max-width: calc(100vw - 112px) !important;
+  }
+
+  body.tj-studio-active.tj-mobile-sheet-peek #canvas-br-dock {
+    bottom: 146px !important;
+    right: 8px !important;
+  }
+
+  /* Full-width JSON import drawer & pick banner on mobile */
+  #tj-import-drawer {
+    left: 8px !important;
+    right: 8px !important;
+    top: 42px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    max-height: none !important;
+    border-radius: 12px !important;
+  }
+
+  #tj-coord-pick-banner {
+    left: 8px !important;
+    right: 8px !important;
+    transform: none !important;
+    width: auto !important;
+    font-size: 12px !important;
+  }
+
+  /* Compact Faction Wiki hero & subtabs on mobile */
+  .tj-fac-hero {
+    padding: 10px 12px !important;
+  }
+
+  .tj-fac-body {
+    padding: 10px 12px 16px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 420px) {
+  .tj-reading-hint {
+    display: none;
+  }
+}

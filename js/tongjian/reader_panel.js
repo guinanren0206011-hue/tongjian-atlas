@@ -23,6 +23,7 @@
 
   const DEFAULT_MIN_YEAR = -403;
   const DEFAULT_MAX_YEAR = 2026;
+  const MOBILE_BREAKPOINT_PX = 768;
   const VOLUMES_CATALOG = Object.freeze([
     { id: 'vol_001', volume: 1, label: '卷一 · 周纪一（30年）', url: 'data/tongjian/vol_001.json' },
     { id: 'vol_002', volume: 2, label: '卷二 · 周纪二（战国样本）', url: 'data/tongjian/vol_002_demo.json' },
@@ -155,6 +156,47 @@
     if (key === 'ArrowLeft') return clampBeatIndex(currentIndex - 1, total);
     if (key === 'ArrowRight') return clampBeatIndex(currentIndex + 1, total);
     return clampBeatIndex(currentIndex, total);
+  }
+
+  function isMobileViewportWidth(width) {
+    return Number.isFinite(width) && width > 0 && width <= MOBILE_BREAKPOINT_PX;
+  }
+
+  function normalizeMobileSheetState(mode) {
+    if (mode === 'peek' || mode === 'half' || mode === 'full') return mode;
+    return 'half';
+  }
+
+  function resolveViewportFocusFracs({ mobile = false, sheetState = 'half', collapsed = false, dockSide = 'right' } = {}) {
+    if (mobile) {
+      const normalized = normalizeMobileSheetState(sheetState);
+      if (normalized === 'peek') {
+        return { xFrac: 0.5, yFrac: 0.45, visibleHFrac: 0.78 };
+      }
+      return { xFrac: 0.5, yFrac: 0.255, visibleHFrac: 0.43 };
+    }
+    return {
+      xFrac: collapsed ? 0.5 : dockSide === 'left' ? 0.66 : 0.34,
+      yFrac: 0.48,
+      visibleHFrac: 1.0,
+    };
+  }
+
+  function resolveMobileSheetSnap(currentHeightPx, viewportHeightPx, deltaY = 0) {
+    const vh = Number.isFinite(viewportHeightPx) && viewportHeightPx > 0 ? viewportHeightPx : 844;
+    const h = Number.isFinite(currentHeightPx) ? currentHeightPx : vh * 0.5;
+    const dy = Number.isFinite(deltaY) ? deltaY : 0;
+    const ratio = h / vh;
+
+    if (dy <= -45) {
+      return ratio > 0.52 ? 'full' : 'half';
+    }
+    if (dy >= 45) {
+      return ratio < 0.48 ? 'peek' : 'half';
+    }
+    if (ratio < 0.27) return 'peek';
+    if (ratio > 0.68) return 'full';
+    return 'half';
   }
 
   function escapeRegex(str) {
@@ -403,9 +445,16 @@
     translationExpanded: false,
     collapsed: false,
     dockSide: 'right',
+    mobileSheet: 'half',
+    wasMobile: false,
     lastRenderMs: 0,
     els: {},
   };
+
+  function isMobileViewport() {
+    if (typeof window === 'undefined') return false;
+    return isMobileViewportWidth(window.innerWidth);
+  }
 
   function getAtlasApp() {
     return typeof window !== 'undefined' && window.atlasApp && !window.atlasApp.__guardBlocked
@@ -609,9 +658,13 @@
     };
   }
 
-  function getOpenMapCenterFrac() {
-    if (state.collapsed) return 0.5;
-    return state.dockSide === 'left' ? 0.66 : 0.34;
+  function getOpenMapFocusFracs() {
+    return resolveViewportFocusFracs({
+      mobile: isMobileViewport(),
+      sheetState: state.mobileSheet,
+      collapsed: state.collapsed,
+      dockSide: state.dockSide,
+    });
   }
 
   function focusCoordOnMap(coord, targetWidth = 260) {
@@ -631,8 +684,8 @@
     const aspect = typeof app._getViewportAspect === 'function' ? app._getViewportAspect() : 0.68;
     const w = Math.max(160, Math.min(540, targetWidth));
     const h = w * aspect;
-    const xFrac = getOpenMapCenterFrac();
-    app._animateCameraTo({ x: tx - w * xFrac, y: ty - h * 0.48, w, h }, { duration: 480 });
+    const { xFrac, yFrac } = getOpenMapFocusFracs();
+    app._animateCameraTo({ x: tx - w * xFrac, y: ty - h * yFrac, w, h }, { duration: 480 });
     return true;
   }
 
@@ -692,13 +745,20 @@
     const aspect = typeof app._getViewportAspect === 'function' ? app._getViewportAspect() : 0.68;
     const spanX = Math.max(80, maxX - minX);
     const spanY = Math.max(60, maxY - minY);
-    const neededW = Math.max(spanX * 2.5, (spanY * 2.3) / Math.max(0.5, aspect));
-    const w = Math.max(250, Math.min(440, neededW));
+    const mobile = isMobileViewport();
+    const { xFrac, yFrac, visibleHFrac } = getOpenMapFocusFracs();
+    let w;
+    if (mobile) {
+      const neededW = Math.max(spanX * 1.7, (spanY * 2.3) / Math.max(0.5, aspect * visibleHFrac));
+      w = Math.max(225, Math.min(430, neededW));
+    } else {
+      const neededW = Math.max(spanX * 2.5, (spanY * 2.3) / Math.max(0.5, aspect));
+      w = Math.max(250, Math.min(440, neededW));
+    }
     const h = w * aspect;
-    const xFrac = getOpenMapCenterFrac();
 
     if (typeof app._animateCameraTo === 'function') {
-      app._animateCameraTo({ x: cx - w * xFrac, y: cy - h * 0.48, w, h }, { duration: 480 });
+      app._animateCameraTo({ x: cx - w * xFrac, y: cy - h * yFrac, w, h }, { duration: 480 });
       return true;
     }
     return false;
@@ -779,15 +839,16 @@
     const rect = anchorEl.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const popW = Math.min(360, vw - 32);
-    const estH = Math.min(260, pop.offsetHeight || 160);
+    const mobile = isMobileViewport();
+    const popW = mobile ? vw - 24 : Math.min(360, vw - 32);
+    const estH = Math.min(mobile ? Math.round(vh * 0.36) : 260, pop.offsetHeight || 160);
 
-    let left = rect.left - popW / 2 + rect.width / 2;
-    left = Math.max(16, Math.min(vw - popW - 16, left));
+    let left = mobile ? 12 : rect.left - popW / 2 + rect.width / 2;
+    left = Math.max(12, Math.min(vw - popW - 12, left));
 
     let top = rect.bottom + 8;
     if (top + estH > vh - 16) {
-      top = Math.max(16, rect.top - estH - 8);
+      top = Math.max(40, rect.top - estH - 8);
     }
 
     pop.style.left = `${Math.round(left)}px`;
@@ -1037,6 +1098,11 @@
 
     // Targeted DOM updates (no layout reads before writes -> avoids forced reflow)
     if (state.els.beatTitle) state.els.beatTitle.textContent = beat.title;
+    if (state.els.peekTitle) {
+      const yrTag = beat.year < 0 ? `前${-beat.year}` : `${beat.year}`;
+      state.els.peekTitle.textContent = `${yrTag} · ${beat.title}`;
+      state.els.peekTitle.title = `${yrTag} · ${beat.title}`;
+    }
     if (state.els.readingToolbar) {
       state.els.readingToolbar.style.display = rendered.hasTranslation ? '' : 'none';
     }
@@ -1173,7 +1239,89 @@
       });
   }
 
+  function syncMobileViewportState({ clearInline = false } = {}) {
+    if (typeof document === 'undefined') return;
+    const mobile = isMobileViewport();
+    const panel = state.els.panel;
+    const sheet = normalizeMobileSheetState(state.mobileSheet);
+
+    document.body.classList.toggle('tj-mobile-mode', mobile);
+    document.body.classList.toggle('tj-mobile-sheet-peek', mobile && sheet === 'peek');
+    document.body.classList.toggle('tj-mobile-sheet-half', mobile && sheet === 'half');
+    document.body.classList.toggle('tj-mobile-sheet-full', mobile && sheet === 'full');
+
+    if (panel) {
+      panel.setAttribute('data-mobile-sheet', mobile ? sheet : 'desktop');
+      if (mobile) {
+        panel.classList.remove('is-collapsed');
+        panel.style.left = '';
+        panel.style.right = '';
+        panel.style.top = '';
+        panel.style.width = '';
+        if (clearInline) panel.style.height = '';
+      } else if (state.wasMobile || clearInline) {
+        panel.style.height = '';
+        panel.classList.toggle('is-collapsed', state.collapsed);
+      }
+    }
+
+    if (state.els.bookmark) {
+      if (mobile) {
+        state.els.bookmark.classList.add('is-hidden');
+      } else {
+        state.els.bookmark.classList.toggle('is-hidden', !state.collapsed);
+        state.els.bookmark.classList.toggle('is-left', state.dockSide === 'left');
+      }
+    }
+
+    if (state.els.btnSheetExpand) {
+      if (sheet === 'full') {
+        state.els.btnSheetExpand.textContent = '分屏';
+        state.els.btnSheetExpand.title = '切换为地图与正文分屏';
+      } else if (sheet === 'peek') {
+        state.els.btnSheetExpand.textContent = '展开';
+        state.els.btnSheetExpand.title = '展开伴读正文抽屉';
+      } else {
+        state.els.btnSheetExpand.textContent = '全屏';
+        state.els.btnSheetExpand.title = '展开为长文阅读视图';
+      }
+    }
+
+    if (state.els.btnCollapse) {
+      state.els.btnCollapse.textContent = mobile ? '看图' : '收起';
+      state.els.btnCollapse.title = mobile ? '收起正文查看全屏地图' : '折叠为书签条';
+    }
+
+    state.wasMobile = mobile;
+  }
+
+  function setMobileSheet(mode, { syncCamera = true } = {}) {
+    const next = normalizeMobileSheetState(mode);
+    const prev = state.mobileSheet;
+    state.mobileSheet = next;
+    state.collapsed = next === 'peek';
+    closeHuPopover();
+    if (state.els.panel) {
+      state.els.panel.style.height = '';
+    }
+    syncMobileViewportState({ clearInline: true });
+    dispatchCustom('tongjian:sheet-change', {
+      mode: next,
+      previous: prev,
+      mobile: isMobileViewport(),
+    });
+    if (syncCamera && isMobileViewport() && next !== 'full') {
+      const curBeat = state.beats[state.currentIndex];
+      if (curBeat) focusBeatOnMap(curBeat);
+    }
+    return next;
+  }
+
   function setCollapsed(collapsed) {
+    if (isMobileViewport()) {
+      setMobileSheet(collapsed ? 'peek' : 'half');
+      return;
+    }
     state.collapsed = Boolean(collapsed);
     closeHuPopover();
     if (state.els.panel) {
@@ -1187,7 +1335,7 @@
 
   function dockPanel(side) {
     const panel = state.els.panel;
-    if (!panel) return;
+    if (!panel || isMobileViewport()) return;
     state.dockSide = side === 'left' ? 'left' : 'right';
     const vw = window.innerWidth;
     const width = panel.offsetWidth || Math.round(Math.max(320, Math.min(600, vw * 0.34)));
@@ -1205,12 +1353,78 @@
   function bindDragAndResize() {
     const panel = state.els.panel;
     const header = state.els.header;
+    const grabber = state.els.sheetGrabber;
     const resizeLeft = state.els.resizeLeft;
     const resizeRight = state.els.resizeRight;
     if (!panel || !header) return;
 
-    // Dragging floating panel across viewport (right <-> left)
+    function startMobileSheetDrag(e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      if (e.target && e.target.closest('button, input, select, a')) return;
+
+      const startY = e.clientY;
+      const startH = panel.getBoundingClientRect().height;
+      const vh = window.innerHeight || 844;
+      const minH = 96;
+      const maxH = Math.max(320, vh - 40);
+      let moved = false;
+      let latestH = startH;
+
+      panel.classList.add('is-sheet-dragging');
+      closeHuPopover();
+
+      const onMove = (mv) => {
+        const dy = mv.clientY - startY;
+        if (!moved && Math.abs(dy) < 6) return;
+        moved = true;
+        latestH = Math.max(minH, Math.min(maxH, startH - dy));
+        panel.style.height = `${Math.round(latestH)}px`;
+      };
+
+      const onUp = (up) => {
+        panel.classList.remove('is-sheet-dragging');
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        panel.style.height = '';
+
+        if (!moved) {
+          if (grabber && grabber.contains(e.target)) {
+            const nextTap = state.mobileSheet === 'peek' ? 'half' : state.mobileSheet === 'half' ? 'full' : 'half';
+            setMobileSheet(nextTap);
+          }
+          return;
+        }
+        const dy = (up ? up.clientY : startY) - startY;
+        setMobileSheet(resolveMobileSheetSnap(latestH, vh, dy));
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    if (grabber) {
+      grabber.addEventListener('pointerdown', (e) => {
+        if (!isMobileViewport()) return;
+        startMobileSheetDrag(e);
+      });
+      grabber.addEventListener('keydown', (e) => {
+        if (!isMobileViewport()) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const nextTap = state.mobileSheet === 'peek' ? 'half' : state.mobileSheet === 'half' ? 'full' : 'half';
+          setMobileSheet(nextTap);
+        }
+      });
+    }
+
+    // Dragging floating panel across viewport on desktop, or bottom-sheet height on mobile
     header.addEventListener('pointerdown', (e) => {
+      if (isMobileViewport()) {
+        startMobileSheetDrag(e);
+        return;
+      }
       if (e.button !== 0) return;
       if (e.target && e.target.closest('button, input, select, a')) return;
 
@@ -1251,11 +1465,11 @@
       window.addEventListener('pointerup', onUp);
     });
 
-    // Edge resizing (left & right handles)
+    // Edge resizing (left & right handles, desktop only)
     function attachResize(handle, edge) {
       if (!handle) return;
       handle.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
+        if (isMobileViewport() || e.button !== 0) return;
         e.preventDefault();
         const startX = e.clientX;
         const rect = panel.getBoundingClientRect();
@@ -1352,6 +1566,9 @@
     if (!beat || !Array.isArray(beat.territoryPatches)) return null;
     const patch = beat.territoryPatches.find((p) => p && p.id === patchId);
     if (!patch) return null;
+    if (isMobileViewport() && state.mobileSheet === 'full') {
+      setMobileSheet('half', { syncCamera: false });
+    }
     markSelectedPatchTags(patch.id);
     focusPatchOnMap(patch);
     dispatchCustom('tongjian:patch-select', {
@@ -1366,6 +1583,9 @@
   function selectPlace(placeName) {
     const beat = state.beats[state.currentIndex];
     const placeObj = findPlaceByName(placeName);
+    if (isMobileViewport() && state.mobileSheet === 'full') {
+      setMobileSheet('half', { syncCamera: false });
+    }
     markSelectedPlaceTags(placeObj.name);
     focusPlaceOnMap(placeObj);
     dispatchCustom('tongjian:place-select', {
@@ -1406,13 +1626,16 @@
     panel.innerHTML = [
       '<div id="tj-resize-left" class="tj-resize-handle tj-resize-left" title="拖拽调整宽度"></div>',
       '<div id="tj-resize-right" class="tj-resize-handle tj-resize-right" title="拖拽调整宽度"></div>',
+      '<div id="tj-sheet-grabber" class="tj-sheet-grabber" role="button" tabindex="0" aria-label="拖动或点击切换抽屉高度"><span class="tj-grabber-bar"></span></div>',
       '<header id="tj-drag-handle" class="tj-panel-header" title="按住拖动浮窗位置">',
       '  <div class="tj-header-title-wrap">',
       '    <span class="tj-seal-badge">通鉴伴读</span>',
       `    <select id="tj-volume-select" class="tj-volume-select" aria-label="选择《资治通鉴》卷次">${volumeOptionsHtml}</select>`,
+      '    <span id="tj-peek-title" class="tj-peek-title"></span>',
       '  </div>',
       '  <div class="tj-header-actions">',
       '    <button id="tj-btn-dock-toggle" class="tj-icon-btn" type="button" title="切换停靠左右侧">靠左</button>',
+      '    <button id="tj-btn-sheet-expand" class="tj-icon-btn tj-sheet-expand-btn" type="button" title="展开为长文阅读视图">全屏</button>',
       '    <button id="tj-btn-collapse" class="tj-icon-btn" type="button" title="折叠为书签条">收起</button>',
       '  </div>',
       '</header>',
@@ -1480,11 +1703,14 @@
 
     state.els = {
       panel,
+      sheetGrabber: panel.querySelector('#tj-sheet-grabber'),
       header: panel.querySelector('#tj-drag-handle'),
       resizeLeft: panel.querySelector('#tj-resize-left'),
       resizeRight: panel.querySelector('#tj-resize-right'),
       volumeSelect: panel.querySelector('#tj-volume-select'),
+      peekTitle: panel.querySelector('#tj-peek-title'),
       btnDockToggle: panel.querySelector('#tj-btn-dock-toggle'),
+      btnSheetExpand: panel.querySelector('#tj-btn-sheet-expand'),
       btnCollapse: panel.querySelector('#tj-btn-collapse'),
       btnYearDec: panel.querySelector('#tj-year-dec'),
       btnYearInc: panel.querySelector('#tj-year-inc'),
@@ -1514,6 +1740,7 @@
       panel,
       volumeSelect,
       btnDockToggle,
+      btnSheetExpand,
       btnCollapse,
       btnYearDec,
       btnYearInc,
@@ -1543,6 +1770,14 @@
     btnDockToggle.addEventListener('click', () => {
       dockPanel(state.dockSide === 'right' ? 'left' : 'right');
     });
+
+    if (btnSheetExpand) {
+      btnSheetExpand.addEventListener('click', () => {
+        if (!isMobileViewport()) return;
+        const nextMode = state.mobileSheet === 'full' ? 'half' : state.mobileSheet === 'peek' ? 'half' : 'full';
+        setMobileSheet(nextMode);
+      });
+    }
 
     btnCollapse.addEventListener('click', () => setCollapsed(true));
     bookmark.addEventListener('click', () => setCollapsed(false));
@@ -1738,9 +1973,12 @@
       true
     );
 
-    // Keep panel inside viewport on window resize
+    // Keep panel inside viewport on window resize & sync mobile bottom-sheet layout
     window.addEventListener('resize', () => {
-      if (state.collapsed) return;
+      const mobileNow = isMobileViewport();
+      const crossed = mobileNow !== state.wasMobile;
+      syncMobileViewportState({ clearInline: crossed });
+      if (mobileNow || state.collapsed) return;
       const rect = panel.getBoundingClientRect();
       if (rect.right > window.innerWidth - 8) {
         panel.style.right = 'auto';
@@ -1758,6 +1996,7 @@
 
     buildDom();
     bindEvents();
+    syncMobileViewportState({ clearInline: true });
     ensureBrandLocaleHooks();
 
     // Notify map canvas that #viewport-frame now spans full width
@@ -1784,6 +2023,7 @@
     // Pure helpers (unit-testable in Node)
     DEFAULT_MIN_YEAR,
     DEFAULT_MAX_YEAR,
+    MOBILE_BREAKPOINT_PX,
     VOLUMES_CATALOG,
     DEFAULT_DEMO_URL,
     TONGJIAN_BRAND,
@@ -1794,6 +2034,10 @@
     formatYearLabel,
     clampBeatIndex,
     resolveKeyboardBeatStep,
+    isMobileViewportWidth,
+    normalizeMobileSheetState,
+    resolveViewportFocusFracs,
+    resolveMobileSheetSnap,
     highlightPlacesInText,
     renderSegmentsHtml,
     buildInterleavedParagraphs,
@@ -1811,6 +2055,7 @@
     focusPatchOnMap,
     setYear,
     setCollapsed,
+    setMobileSheet,
     dockPanel,
     closeHuPopover,
     syncBrandHeader,
@@ -1829,6 +2074,7 @@
       translationExpanded: state.translationExpanded,
       collapsed: state.collapsed,
       dockSide: state.dockSide,
+      mobileSheet: state.mobileSheet,
       lastRenderMs: state.lastRenderMs,
     }),
   };
