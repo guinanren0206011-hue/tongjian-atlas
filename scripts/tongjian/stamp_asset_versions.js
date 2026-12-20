@@ -28,6 +28,7 @@ const DIRECT_INDEX_ASSETS = [
   'js/tongjian/json_import_drawer.js',
   'js/tongjian/faction_drawer.js',
   'js/tongjian/person_drawer.js',
+  'js/tongjian/person_graph.js',
   'assets/tongjian_favicon.svg',
   'assets/icons/icon-192.png',
   'assets/icons/apple-touch-icon.png',

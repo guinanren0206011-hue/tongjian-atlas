@@ -37,6 +37,7 @@
     'recommended',
     'colleague',
     'successor',
+    'commentary',
   ]);
 
   const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;

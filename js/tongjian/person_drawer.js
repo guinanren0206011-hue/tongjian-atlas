@@ -43,6 +43,7 @@
     zhou: '#2585a3',
     jin: '#6b5344',
     wei_minor: '#5f7d8c',
+    song_dyn: '#3c5a77',
   });
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -64,6 +65,7 @@
     recommended: '举荐',
     colleague: '同僚',
     successor: '嗣承',
+    commentary: '史论',
   });
 
   const BEAT_DIRECTORY = Object.freeze({
@@ -413,7 +415,11 @@
       })
       .join('');
 
-    const canJumpFaction = person.factionId && person.factionId !== 'jin' && person.factionId !== 'wei_minor';
+    const canJumpFaction =
+      person.factionId &&
+      person.factionId !== 'jin' &&
+      person.factionId !== 'wei_minor' &&
+      person.factionId !== 'song_dyn';
 
     view.innerHTML = [
       `<div class="tj-per-hero" style="border-left: 4px solid ${escapeHtml(tint)}">`,
@@ -459,10 +465,10 @@
       clanItems.length || relHtml
         ? [
             '  <section class="tj-per-card">',
-            '    <h3 class="tj-per-sec-title">氏族师承与人物关联</h3>',
+            '    <h3 class="tj-per-sec-title">氏族师承与人物关系图谱</h3>',
             clanItems.length ? `    <div class="tj-per-clan-grid">${clanItems.join('')}</div>` : '',
-            relHtml ? `    <div class="tj-per-rel-list">${relHtml}</div>` : '',
             `    <div id="tj-person-graph-slot" class="tj-person-graph-slot" data-person-id="${escapeHtml(person.id)}"></div>`,
+            relHtml ? `    <div class="tj-per-rel-list">${relHtml}</div>` : '',
             '  </section>',
           ].join('\n')
         : '',

@@ -1236,7 +1236,7 @@
       if (tabFactionLabel) tabFactionLabel.textContent = '势力详情';
       if (tabFactionSwatch) tabFactionSwatch.style.display = 'none';
       if (tabFactionClose) tabFactionClose.style.display = 'none';
-      if (modeHint) modeHint.textContent = '点击地图政权色块查看本末与世系';
+      if (modeHint) modeHint.textContent = '点政权看本末 · 点人名查人物志';
     }
 
     if (view) {
