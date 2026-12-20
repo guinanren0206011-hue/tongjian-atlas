@@ -1,312 +1,111 @@
 # 游目通鉴 · Tongjian Atlas
 
-**游目通鉴（Tongjian Atlas）** 是面向《资治通鉴》逐年伴读与胡三省音注研读的动态历史地图应用。取名合出《楚辞·离骚》「忽反顾以游目兮，将往观乎四荒」与《兰亭集序》「游目骋怀」，在历史地图底图之上提供编年事件节、逐段白话对照、古地名联动、事件驱动疆域演进与政权本末世系查阅。
+面向《资治通鉴》逐年伴读与胡三省音注研读的动态历史地图应用，基于开源项目 [江山时序（DeanChensj/jiangshan-map）](https://github.com/DeanChensj/jiangshan-map) 二次开发。
 
-- **本项目仓库**：[guinanren0206011-hue/tongjian-atlas](https://github.com/guinanren0206011-hue/tongjian-atlas)
+An interactive historical atlas for year-by-year reading of the *Zizhi Tongjian* with Hu Sanxing commentaries, built as an independent derivative of [DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map) (GPL-3.0).
 
-## 致谢与来源参考（Acknowledgements & Sources）
+项目名取自《楚辞·离骚》「忽反顾以游目兮，将往观乎四荒」与王羲之《兰亭集序》「游目骋怀」。本站为独立衍生项目，非 `deanchen.me/jiangshan-map` 官方站点。
 
-本项目的完成建立在以下开源项目、公共古籍整理社区与制图算法参考之上，谨致谢忱。
+![游目通鉴主界面预览（卷一·公元前 403 年三家分晋）](assets/tongjian_preview.webp)
 
-- **上游历史地图引擎与历代底图**：感谢开源项目 **江山时序（[DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map)）** 及其作者与贡献者。本项目完全基于其 SVG 历史地图框架、189 份历代疆域与政区快照、古今地名沿革与君主世系引擎、SRTM / GMTED2010 地形晕渲与 284 张高分瓦片构建，并沿用其收录自 [Wikimedia Commons `Category:Guqin music`](https://commons.wikimedia.org/wiki/Category:Guqin_music) 的五首古琴雅乐录音（Charlie Huang 等演奏）。
-- **《资治通鉴》原文与胡三省音注**：感谢 **中文维基文库（Wikisource）** 社区校录的 [《資治通鑒 (胡三省音注)》](https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%92_(%E8%83%A1%E4%B8%89%E7%9C%81%E9%9F%B3%E6%B3%A8))。原典为北宋司马光编撰、元代胡三省音注之公有领域古籍。
-- **白话今译对照文本**：感谢开源仓库 **[JY0284/zizhitongjian](https://github.com/JY0284/zizhitongjian)** 整理的分卷结构化白话译文语料，用于本项目按年逐段对齐生成就地白话对照。
-- **繁简字表与文本规范化**：感谢 **[OpenCC](https://github.com/BYVoid/OpenCC)** 及上游 `js/zh_hant.js` 提供的繁简映射字表；本项目在 `scripts/tongjian/build_volume.py` 中补充了防罕用扩展区汉字误映射校验。
-- **史地考据与地图图层方案参考**：
-  - 战国古地名定标、政权疆域变动与本末纲目参考了司马光《资治通鉴》、胡三省《资治通鉴音注》、袁枢《通鉴纪事本末》及谭其骧主编《中国历史地图集》。
-  - 事件驱动底图疆域层通过 SVG `clipPath` 偶奇挖空复用上游 `.polity-shape` 的 `mix-blend-mode: multiply` 融合视觉体系。
-  - 屏幕空间统一避让与紧凑水平胶囊布局求解器（`js/tongjian/overlay_layer.js` 中的 `solveLabelsSA`）参考了经典地图点要素注记模拟退火算法（Christensen, Marks & Shieber, 1995, *An Empirical Study of Algorithms for Point-Feature Label Placement*, ACM TOG）与 Eduard Imhof 地图注记规范，并对齐上游 `_rescaleSvgTypography` 实现零回流避让。
-- **独立数据许可与字体参考**：`data/tongjian/` 独立数据集许可文本引用自 **[the-shop/mitnc](https://github.com/the-shop/mitnc)** 发布的 `MIT + NO CLAUDE License (MITNC-1.0)`；页面排版沿用上游配置异步加载 Google Fonts 的 `Ma Shan Zheng`、`Noto Serif SC` 与 `Noto Sans SC`。
+## 核心功能
 
-## 许可协议与爬虫政策（Licensing & Crawler Policy）
+- **编年伴读与胡三省原注**。默认加载《资治通鉴》卷一（周纪一，公元前 403 年至前 369 年，共 30 个年度事件节），完整收录 262 条胡三省原注，正文点击 `[胡注]` 即弹出浮动注疏卡片。
+- **逐段就地白话对照**。每段文言文末提供 `[译]` 按钮，支持单段展开或顶栏一键切换全部白话译文，不打断原典行文节奏。
+- **精确年份与事件步进**。保留精确年份输入框、`-1 年` / `+1 年` 按钮与上下事件步进控件，支持键盘 `←` / `→` 切换事件节。
+- **事件驱动疆域演进**。随当前事件节同步渲染疆域变动图层，支持「对照变动前」与「重播易手」脉冲提示，且不改动上游 `data/atlas/` 目录下的 189 份原始历代底图快照。
+- **无重叠注记排布与底图去重**。`js/tongjian/overlay_layer.js` 在屏幕空间执行模拟退火布局（`solveLabelsSA`），自动避开底图文字、行军箭头与相邻注记，并隐藏与当前事件重名的底图城市标签。
+- **政权本末世系与跨卷返航**。点击地图政权色块可打开右侧「势力详情」面板，查阅国祚、都城、纪事本末与君主世系；跳转其他事件正文后，顶栏自动记录反向链接以便一键回到原阅读位置。
+- **按卷「搭积木」导入**。顶栏内置常驻选卷下拉框（已收录卷一 30 年全文与卷二秦伐巴蜀演示卷），可通过「积木/JSON」抽屉实时加载本地自定义单卷 JSON 文件。
+- **完整继承上游舆图能力**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹、舆图小试与古琴雅乐功能。
 
-- **组合 Web 应用（整体分发）**：作为基于 `DeanChensj/jiangshan-map` 衍生的组合 Web 应用，整体遵循 **GNU General Public License v3.0**（见根目录 [`LICENSE`](LICENSE)）。
-- **独立原创数据集（`data/tongjian/`）**：`data/tongjian/` 目录下的原创编年结构化数据在独立分发时采用 **MIT + NO CLAUDE License (MITNC-1.0)**（详见 [`data/tongjian/LICENSE_MITNC.md`](data/tongjian/LICENSE_MITNC.md)）；随本组合 Web 应用一并分发时整体仍受 GPL-3.0 约束，不对上游 GPL-3.0 代码附加任何额外限制。
-- **Web 爬虫策略**：根目录 [`robots.txt`](robots.txt) 明确禁止 Anthropic 系列爬虫（`ClaudeBot`、`Claude-Web`、`Claude-User`、`Claude-SearchBot`、`anthropic-ai`）抓取本站。
+## 本地运行
 
----
+本项目为纯静态前端应用，无构建步骤与第三方运行时依赖。克隆仓库后使用任意静态 HTTP 服务器即可在本地打开。
 
-<div align="center">
-
-# Chronicles of the Realm · 江山时序
-
-<p>
-  <strong>English</strong> · <a href="README_ZH.md">简体中文 (Chinese)</a> · <a href="README_ZH_HANT.md">繁體中文 (Traditional Chinese)</a> · <a href="README_JA.md">日本語 (Japanese)</a>
-</p>
-
-<p><strong>An interactive historical atlas of China (403 BCE – Present) — scrub through time, trace ancient cities, and walk in the footsteps of history.</strong></p>
-
-<p><a href="https://deanchen.me/jiangshan-map/?lang=en"><strong>Play Live Demo (English UI) → deanchen.me/jiangshan-map</strong></a></p>
-
-<p>
-  <a href="https://www.star-history.com/DeanChensj/jiangshan-map">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending" />
-      <img alt="GitHub Trending · Repository of the Day #1" src="https://api.star-history.com/badge?repo=DeanChensj/jiangshan-map&type=trending" height="44" />
-    </picture>
-  </a>
-</p>
-
-<p>
-  <a href="https://deanchen.me/jiangshan-map/?lang=en">
-    <img src="assets/hero_demo_en.webp" alt="Chronicles of the Realm — 15s Interactive Overview (Warring States Unification, 2,400-Year Dynastic Scrubbing, Chang'an Place Genealogy & Su Shi's Exile Route)" width="100%" />
-  </a>
-</p>
-
-</div>
-
----
-
-## Why It's Fun to Explore
-
-Have you ever wondered while reading Chinese history or classical poetry:
-- *"Where on today's map are Jiankang (the Six Dynasties capital), Huangzhou (where Su Dongpo wrote the Red Cliffs Rhapsody), Languan Pass in the Qinling Mountains (where Han Yu halted in the snow), or Zhuxianzhen (Yue Fei's northern frontier)?"*
-- *"How many names did Chang'an hold across two millennia, and what pivotal events unfolded on that soil?"*
-- *"How did China's borders evolve step by step—from the Partition of Jin (403 BCE) that opens the Zizhi Tongjian, Qin's unification, Han's Hexi Corridor, High Tang's Anxi Protectorate, and Yuan's Xuanzhengyuan in Tibet, to the 1881 recovery of Ili and the 20th-century shift from the 'Begonia Leaf' (秋海棠) map to the 'Rooster' (雄鸡) map?"*
-
-**Chronicles of the Realm (`jiangshan-map`)** distills **2,400+ years** across **18 historical periods** into a single interactive parchment atlas—featuring **200+ multi-stage territorial and prefecture snapshots**, **ancient cities**, **strategic mountain passes**, **poetic and battlefield landmarks**, **chronological milestones**, and **reigning monarchs & imperial eras**. No heavy print atlases needed—drag the timeline and click any city to travel through space and time.
-
----
-
-## Core Features
-
-### 1. Time-Scrubbing Atlas: Realms, Monarchs & Ghost Borders
-
-- **Multi-Polity Confrontations**: From the Seven Warring States (Qin, Chu, Qi, Yan, Zhao, Wei, Han) alongside Zhou, Yue, Ba-Shu, Zhongshan, and Yiqu, to the Three Kingdoms warlords (Yuan Shao, Cao Cao, Liu Bei, Sun Quan, Gongsun's Liaodong), Northern & Southern Dynasties, Five Dynasties & Ten Kingdoms, and Song, Liao, Western Xia, Dali, Jin, and the Mongols—rendered side-by-side in high-contrast parchment hues. Hover over any polity in the bottom-left legend to highlight it, or click to view its profile (lifespan, capitals, short history) and zoom to its territory.
-- **Dashed "Ghost Boundary Diffs"**: Click any milestone or phase dot to switch maps and reveal the previous stage's dashed vermilion **Ghost Boundary Diff**, making territorial gains and losses immediately legible—from Qin's conquest of Ba-Shu (316 BCE), Tang's Four Garrisons of Anxi (648 CE), and Yuan's Xuanzhengyuan in Tibet (1288 CE), to Ming–Qing transitions, the 1881 recovery of Ili, and the 1945 retrocession of Taiwan / 1946 shift from the **"Begonia Leaf" (秋海棠)** to the **"Rooster" (雄鸡)** map.
-- **Reigning Monarchs & Primary Sources**: The bubble above the timeline displays the reigning monarch (e.g., `100 BCE · Western Han · Emp. Wu`, `630 CE · Tang · Emp. Taizong`, `1700 CE · Qing · Kangxi Emp. (Shengzu)`), while the Chinese UI also shows the regnal era year (`唐太宗·贞观四年`) and classical source citations below selected milestones (e.g., `据《后汉书》卷 88`).
-- **Ancient Prefecture Hover & Modern Province Overlay**: First-level divisions (Commanderies, Circuits, Routes, Provinces) use deduplicated **Parchment Casing** borders. Zoom in and hover over any prefecture (e.g., Ming `Yingtian Fu` or Three Kingdoms `Jingzhou`) to inspect its jurisdiction and modern province equivalent. Toggle `Provinces` (on by default) and `Prov. Names` in the top-right **Layers** menu.
-- **Dynamic Rivers, Lakes, Engineering Works & Coastlines**: Yellow River shifts, ancient lakes (*Yunmeng Marsh*, *Lop Nur / Puchanghai*), Warring States/Qin/Han/Ming Great Walls, Grand Canals, the Silk Road, Zheng He's maritime routes, and coastlines (Bohai Gulf, northern Jiangsu, Yangtze estuary, Pearl River Delta) update in sync with each era.
-- **Zoomable, Territory-Only Timeline & Voice Narration**: Drag either end handle of the timeline inward to focus on short eras (double-click to reset); turn off **Events** in **Layers** to step only where territory changes. Toggle narration next to the play button to read out each year, event, or person stop using your browser's speech synthesis.
-
-> [Try It Live: Ming Yongle 13 (1415 CE) · Two Capitals, Thirteen Provinces & "Yingtian Fu" Inspection →](https://deanchen.me/jiangshan-map/?year=1415&zoom=1.75&center=115.8,33.2&hover=Yingtian%20Fu&lang=en)
-
-![Ming Dynasty 1415 CE · Yingtian Fu Hover Preview](assets/preview_1415_ming_yingtian_en.webp)
-
-### 2. Trace Place: 2,400 Years of Any City or Pass
-
-Click any ancient city or mountain pass (or double-click anywhere on the map) to open its **Trace Place** genealogy card:
-- **Lore Banner & 18-Era Administrative Genealogy**: Read a curated poetic epigraph and historical biography at the top, then trace every name and jurisdiction shift across all 18 eras—from Warring States and Qin commanderies to Tang circuits, Song routes, Ming/Qing prefectures, and modern municipalities, marked with `Capital` badges.
-- **Site-Specific Landmark Events**: Inspect major events tied directly to that spot (*Shang Yang's Reforms* at Xianyang, *Guan Yu Flooding the Seven Armies* at Fancheng, *Xuanwu Gate Incident* at Chang'an, *Yue Fei's Martyrdom* at Lin'an). Click **`Chronicles`** at the top-right of the card to filter for eras with events, and click any event to jump to that year.
-- **Strategic Passes & Literary Landmarks**: Famous passes (*Hangu Pass*, *Tongguan*, *Jianmen Pass*, *Yanmen Pass*, *Yumen Pass*, *Yangguan*, *Shanhai Pass*) appear with *Hanque* gatehouse icons and terrain notes alongside battlefields and literary sites (*Red Cliffs*, *Gaixia*, *Wuzhang Plains*, *Orchid Pavilion*, *Yueyang Tower*, *Pavilion of Prince Teng*, *Languan Pass*, *Loulan*, *Lop Nur*, *Issyk-Kul*).
-
-> [Try It Live: High Tang Kaiyuan 29 (741 CE) · Open Chang'an's 2,400-Year Genealogy Card →](https://deanchen.me/jiangshan-map/?year=741&place=Chang'an&lang=en)
-
-![High Tang 741 CE · Chang'an Trace Place & Key Events](assets/preview_741_tang_trace_en.webp)
-
-### 3. Person Chronicles, Multi-Person Intersections & Event Storylines
-
-Open the top-left **Universal Search Box** (featuring two rotatable Event Storyline & Figure examples plus quick chips `Chang'an / Hangu Pass / Zhenguan / Jiankang`) to explore **Person Chronicles (`点人溯事`)** in three modes:
-- **Curated Historical Journeys & National Relics**: Walk stop-by-stop through **10 curated journeys** (**Zhang Qian**, **Huo Qubing**, **Zhuge Liang**, **Liu Yu**, **Xuanzang**, **Li Bai**, **Du Fu**, **Su Shi**, **Wang Yangming**, **Xu Xiake**) and **2 national relics** (**Heirloom Seal of the Realm**, *Along the River During the Qingming Festival*)—or search any monarch, general, or poet (`Cao Cao`, `Sima Qian`, `Yue Fei`, `Zheng He`).
-- **Multi-Person Chronicles**: Enter 2–3 names (e.g., `Li Bai, Du Fu, Gao Shi` or `Cao Cao, Liu Bei, Sun Quan`) to merge their journeys onto one color-coded timeline. A co-lifespan ruler marks overlapping years, same-year encounters link across the map, and the **`Shared N`** pill isolates shared stops.
-- **Event Storylines (Two-Camp Sandtable)**: Follow **8 major campaigns and crises** stop-by-stop with opposing sides in contrasting colors—including *Qin's Conquest of the Six States*, *Chu–Han Contention*, *Battle of Red Cliffs*, *An Lushan Rebellion*, *Jingkang Catastrophe*, *Jingnan Campaign*, *Taiping Rebellion*, and *The Long March*—watching troop advances and dynastic borders shift at each step.
-
-Stepping through stops (`‹ / ›`, `← / →`, or `Space` to autoplay) updates **the timeline year, reigning monarch, imperial era, and dynastic territories in sync**, highlighting the active arc alongside primary-source excerpts and site-specific poems.
-
-> [Try It Live: Su Dongpo's Life & Exile Across Song China (1037–1101 CE) →](https://deanchen.me/jiangshan-map/?person=sushi&lang=en)
-
-![Person Chronicle · Su Shi's Life & Exile Route](assets/preview_journey_sushi_en.webp)
-
-### 4. Map Quizzes: Ancient Place Pinpoint & Era Guess
-
-Test your grasp of Chinese historical geography via the **`Quiz`** dropdown in the top toolbar (or search `quiz` in the **Universal Search Box** for **`Map Pinpoint · Ancient Place Quiz`**):
-- **Pinpoint (`?quiz=locate`)**: City labels vanish across a 5-round progressive deck. Read the **dynastic historical clue**, drop your pin on the blind map, click **`Confirm ↵`** to reveal concentric distance score rings, and earn an imperial court title—such as **Grand Historian · Master of the Realm**, **Director of Prefectures**, or **Prefectural Aide**—plus a shareable **Scorecard Poster**.
-- **Era Guess (`?quiz=era`)**: A 5-round blind-map chronology challenge with all polity names hidden. Infer the dynasty and year from borders, rivers, and capitals alone; drag the precision timeline ruler to lock in your answer (with an optional `-5 pts` historical clue), earn Hanlin ranks (**Hanlin Academician · Master of Eras**, **Hanlin Compiler**, etc.), and export your Scorecard Poster.
-
-> Try It Live: [Pinpoint Challenge (Western Han, 100 BCE) →](https://deanchen.me/jiangshan-map/?year=-100&quiz=locate&lang=en) · [Era Guess Challenge →](https://deanchen.me/jiangshan-map/?quiz=era&lang=en)
-
-![Western Han 100 BCE · Map Pinpoint Challenge Preview](assets/preview_quiz_challenge_en.webp)
-
-### 5. Further Reading: Topic Guides
-
-Prefer reading over dragging the map? The [**Topic Guides**](https://deanchen.me/jiangshan-map/topics/) (in Chinese) turn the atlas into browsable, searchable static essays covering major event storylines, poetic routes, famous battles, 18-era territorial shifts, and biographies of figures, cities, and passes—every year, place, and person jumps straight back to the matching map view.
-
----
-
-## Keyboard Shortcuts, Deep Links & Embeds
-
-### Keyboard Shortcuts
-
-| Key / Action | Effect |
-| :--- | :--- |
-| **`/`** or **`Cmd/Ctrl + K`** | Focus the **Universal Search Box**: search **historical figures** (`Qin Shi Huang`/`Zhang Qian`/`Su Shi`), **ancient & modern cities** (`Xianyang`/`Chang'an`/`Luoyang`/`Kaifeng`), **reigning monarchs** (`Emperor Wu of Han`/`Taizong of Tang`/`Liu Che`/`Li Shimin`), **imperial eras** (`Zhenguan`/`Yongle`/`Kangxi`), **landmarks & battlefields** (`Red Cliffs`/`Wuzhang Plains`/`Languan`/`Lanting`), **mountain passes** (`Hangu Pass`/`Jianmen Pass`/`Yumen Pass`), **historical events**, or the **Ancient Place Quiz** |
-| **`←` / `→`** or **`‹ / ›`** | Step to the previous / next historical phase, milestone, or person stop (`Shift + ← / →` steps by `10` years) |
-| **`Space`** | Auto-play / pause timeline evolution (or auto-advance stops in Person Chronicle mode) |
-| **`Esc`** | Close active cards/popups, clear search highlights, or exit custom multi-stop routes |
-| **`Click city` / `Double-click map`** | Open the 18-era **Trace Place & Key Events** genealogy card |
-| **`Hover / Click legend swatch`** | Hover to isolate a polity's territory; click to open its profile and zoom to it |
-
-### Shareable Deep Links
-
-Append query parameters to share any historical moment, battle, city genealogy, or route (`place=` accepts both English and Chinese names):
-- **Year or territorial shift**: [`?year=-403&lang=en`](https://deanchen.me/jiangshan-map/?year=-403&lang=en) (Partition of Jin) / [`?year=-121&lang=en`](https://deanchen.me/jiangshan-map/?year=-121&lang=en) (Hexi Corridor) / [`?year=648&lang=en`](https://deanchen.me/jiangshan-map/?year=648&lang=en) (Anxi Protectorate) / [`?year=1288&lang=en`](https://deanchen.me/jiangshan-map/?year=1288&lang=en) (Yuan Tibet) / [`?year=1881&lang=en`](https://deanchen.me/jiangshan-map/?year=1881&lang=en) (Recovery of Ili) / [`?year=1945&lang=en`](https://deanchen.me/jiangshan-map/?year=1945&lang=en) (Retrocession of Taiwan)
-- **Famous battle**: [`?year=-260&place=Changping&lang=en`](https://deanchen.me/jiangshan-map/?year=-260&place=Changping&lang=en) (Changping) / [`?year=208&place=Red%20Cliffs&lang=en`](https://deanchen.me/jiangshan-map/?year=208&place=Red%20Cliffs&lang=en) (Red Cliffs) / [`?year=383&place=Fei%20River&lang=en`](https://deanchen.me/jiangshan-map/?year=383&place=Fei%20River&lang=en) (Fei River)
-- **City or pass genealogy**: [`?year=741&place=Chang'an&lang=en`](https://deanchen.me/jiangshan-map/?year=741&place=Chang'an&lang=en) (Chang'an / Xi'an) / [`?year=1415&place=Yingtian%20Fu&lang=en`](https://deanchen.me/jiangshan-map/?year=1415&place=Yingtian%20Fu&lang=en) (Jiankang / Yingtian / Nanjing) / [`?year=819&place=Languan%20Pass&lang=en`](https://deanchen.me/jiangshan-map/?year=819&place=Languan%20Pass&lang=en) (Languan Pass)
-- **Custom poetic / campaign route**: [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en`](https://deanchen.me/jiangshan-map/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en) (Du Fu, 763 CE) / [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en`](https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en) (Su Shi's exiles)
-- **Person chronicle**: [`?person=zhangqian&lang=en`](https://deanchen.me/jiangshan-map/?person=zhangqian&lang=en) (Zhang Qian) / [`?person=zhugeliang&lang=en`](https://deanchen.me/jiangshan-map/?person=zhugeliang&lang=en) (Zhuge Liang) / [`?person=liuyu&lang=en`](https://deanchen.me/jiangshan-map/?person=liuyu&lang=en) (Liu Yu) / [`?person=xuanzang&lang=en`](https://deanchen.me/jiangshan-map/?person=xuanzang&lang=en) (Xuanzang) / [`?person=libai&lang=en`](https://deanchen.me/jiangshan-map/?person=libai&lang=en) (Li Bai) / [`?person=sushi&lang=en`](https://deanchen.me/jiangshan-map/?person=sushi&lang=en) (Su Shi) / [`?person=wangyangming&lang=en`](https://deanchen.me/jiangshan-map/?person=wangyangming&lang=en) (Wang Yangming)
-- **Multi-person & event storylines**: [`?person=libai,dufu&lang=en`](https://deanchen.me/jiangshan-map/?person=libai,dufu&lang=en) / [`?person=caocao,liubei,sunquan&lang=en`](https://deanchen.me/jiangshan-map/?person=caocao,liubei,sunquan&lang=en) / [`?event=qintongyi&lang=en`](https://deanchen.me/jiangshan-map/?event=qintongyi&lang=en) / [`?event=chuhan&lang=en`](https://deanchen.me/jiangshan-map/?event=chuhan&lang=en) / [`?event=chibi&lang=en`](https://deanchen.me/jiangshan-map/?event=chibi&lang=en) / [`?event=anshi&lang=en`](https://deanchen.me/jiangshan-map/?event=anshi&lang=en) / [`?event=jingkang&lang=en`](https://deanchen.me/jiangshan-map/?event=jingkang&lang=en) / [`?event=changzheng&lang=en`](https://deanchen.me/jiangshan-map/?event=changzheng&lang=en)
-- **Quizzes & UI language**: [`?year=-100&quiz=locate&lang=en`](https://deanchen.me/jiangshan-map/?year=-100&quiz=locate&lang=en) · [`?quiz=era&lang=en`](https://deanchen.me/jiangshan-map/?quiz=era&lang=en) · [`?lang=zh-tw`](https://deanchen.me/jiangshan-map/?lang=zh-tw) · [`/`](https://deanchen.me/jiangshan-map/)
-
-### Embed in Your Page
-
-Embed any atlas view into a blog post, Notion page, or course site by appending `&embed=1` to the URL:
-
-```html
-<iframe
-  src="https://deanchen.me/jiangshan-map/?embed=1&year=1104&trace=101.778,36.617&from=1072&to=1126&lang=en"
-  width="100%" height="480" loading="lazy" style="border:0"
-  title="Chronicles of the Realm · 1104 CE, Northern Song"></iframe>
+```bash
+git clone https://github.com/guinanren0206011-hue/tongjian-atlas.git
+cd tongjian-atlas
+python -m http.server 8000
 ```
 
-Embed mode hides site chrome and retains the map, a compact timeline, a title chip, an "Open in Jiangshan Atlas ↗" link, and an approximate-border note. Readers click once to pan/zoom so page scrolling never gets trapped.
+在浏览器访问 `http://localhost:8000/` 即可进入游目通鉴。如需测试最新修改而不受浏览器缓存影响，可开启无缓存模式或强制刷新页面。
 
-| Parameter | Effect |
-| :--- | :--- |
-| `embed=1` | Enable embed mode (required) |
-| `year`, `polity`, `place`, `person`, `event`, `stop`, `trace`, `lang` | Same behavior as share links above |
-| `from=1072&to=1126` | Restrict and zoom the timeline to a specific year range |
-| `lock=1` | Lock the map to `year` and hide the timeline |
-| `autoplay=1` | Autoplay a `person` trajectory or the timeline |
+## 按卷构建与数据校验
 
-*(WeChat Official Accounts, Zhihu, and Xiaohongshu block iframes; share the plain link there instead.)*
+新增其他卷次的编年数据时，可使用内置 Python 流水线解析维基文库胡注 HTML 与白话对照 Markdown，并自动执行 JSON Schema 校验。
 
----
+```bash
+# 从线上拉取并构建单卷编年 JSON（以卷一为例）
+python scripts/tongjian/build_volume.py --volume 1 --title 周纪一 --fetch --out data/tongjian/vol_001.json
 
-## AI Agent, MCP & LLM Integration
+# 仅导出供大语言模型抽取地理事件的标准提示词
+python scripts/tongjian/build_volume.py --volume 2 --title 周纪二 --fetch --mode prompt --prompt-out tmp_vol002_prompt.md
 
-**Chronicles of the Realm** works out of the box as a **historical-geography visualization engine for LLMs, MCP Clients, and AI Agents**. Models **never need to guess coordinates**—extract **`year`** and **`place`** from any poem or historical passage, and the atlas resolves ancient/modern names, frames the camera, renders borders or multi-stop arcs, and opens the **Trace Place** card:
+# 单独校验单卷 JSON 或政权本末数据是否符合结构规范
+node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
+node scripts/tongjian/validate_volume.js data/tongjian/factions_zhanguo.json --factions
+```
 
-- **Machine-Readable Spec**: [`llms.txt`](llms.txt)
-- **Zero-Dependency Local MCP Server (`stdio`)**: [`scripts/mcp_server.js`](scripts/mcp_server.js) (`<5ms` offline response, zero npm dependencies) — exposes `inspect_place({ year, place, lang? })`, `inspect_person({ person, stop?, lang? })`, and `search_atlas({ query, limit?, lang? })`:
-  ```json
-  {
-    "mcpServers": {
-      "jiangshan-atlas": {
-        "command": "node",
-        "args": ["/absolute/path/to/jiangshan-map/scripts/mcp_server.js"]
-      }
-    }
-  }
-  ```
-- **Ready-to-Use Agent Skill**: [`skills/jiangshan-atlas/SKILL.md`](skills/jiangshan-atlas/SKILL.md) (with zero-dependency CLI renderer [`skills/jiangshan-atlas/scripts/jiangshan.py`](skills/jiangshan-atlas/scripts/jiangshan.py)):
-  ```bash
-  # Install into Claude Code / Gemini CLI global skills directory:
-  mkdir -p ~/.claude/skills ~/.gemini/config/skills && cp -r skills/jiangshan-atlas ~/.claude/skills/ && cp -r skills/jiangshan-atlas ~/.gemini/config/skills/
-  ```
+生成的单卷 JSON 可直接在页面顶栏「积木/JSON」抽屉中导入预览，确认无误后再登记至卷目目录。
 
-### 1. Zero-Coordinate Dual-Parameter URL Protocol (0D / 1D / 4D)
+## 新增模块结构
 
-| Mode | Example URL | Automatic Rendering Behavior |
+游目通鉴的扩展逻辑与上游引擎保持边界隔离，核心新增文件如下。
+
+```text
+tongjian-atlas/
+├── css/tongjian_studio.css          # 伴读浮窗、胡注浮层、白话对照与注记胶囊样式
+├── js/tongjian/
+│   ├── schema.js                    # 单卷编年与政权本末 JSON 校验器
+│   ├── reader_panel.js              # 顶栏选卷、年份步进、正文伴读与品牌路由
+│   ├── overlay_layer.js             # 事件驱动疆域层、行军箭头与 SA 屏幕空间避让
+│   ├── faction_drawer.js            # 势力本末、君主世系与跨卷反向链接
+│   └── json_import_drawer.js        # 单卷 JSON 导入与校验抽屉
+├── data/tongjian/
+│   ├── vol_001.json                 # 卷一（周纪一）30 年完整编年、胡注与白话对照
+│   ├── vol_002_demo.json            # 卷二（秦伐巴蜀与丹阳蓝田）演示数据
+│   ├── factions_zhanguo.json        # 战国主要政权本末与君主世系
+│   └── LICENSE_MITNC.md             # 独立原创数据集 MITNC-1.0 许可文本
+├── scripts/tongjian/
+│   ├── build_volume.py              # 维基文库与白话对照解析、对齐与构建脚本
+│   ├── validate_volume.js           # Node 命令行 Schema 校验入口
+│   └── prompts/extract_beats.md     # 事件与地理标注抽取提示词模板
+└── robots.txt                       # 屏蔽 Anthropic 系列爬虫规则
+```
+
+上游历代底图快照位于 `data/atlas/`（共 189 份），本项目对其保持零修改。
+
+## 开发路线图
+
+- [x] PR-01 至 PR-05（Schema 校验、伴读浮窗、双层动态疆域、按卷构建流水线、政权本末与跨卷返航）
+- [x] 卷一（周纪一）30 年完整编年、262 条胡注与逐段白话对照
+- [x] Wave 1（屏幕空间统一模拟退火注记排布与底图重名城市去重）
+- [ ] Wave 2（人物名框选、人物百科卡片、别名与避讳消歧及行迹联动）
+- [ ] Wave 3（人物关系图谱与氏族师承谱系树）
+- [ ] 持续扩充卷二及后续战国编年卷目
+
+## 致谢与来源参考
+
+本项目的完成建立在以下开源项目、古籍整理社区与制图研究参考之上，谨致谢忱。
+
+- **上游历史地图引擎与历代底图**。感谢开源项目 [江山时序（DeanChensj/jiangshan-map）](https://github.com/DeanChensj/jiangshan-map) 及其作者与贡献者。本项目基于其 SVG 历史地图框架、189 份历代疆域与政区快照、古今地名沿革与君主世系引擎、SRTM 与 GMTED2010 地形晕渲瓦片构建，并沿用其收录自 [Wikimedia Commons `Category:Guqin music`](https://commons.wikimedia.org/wiki/Category:Guqin_music) 的五首古琴公有领域录音（Charlie Huang 等演奏）。
+- **《资治通鉴》原文与胡三省音注**。感谢中文维基文库（Wikisource）社区校录的 [《資治通鑒 (胡三省音注)》](https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%92_(%E8%83%A1%E4%B8%89%E7%9C%81%E9%9F%B3%E6%B3%A8))。原典为北宋司马光编撰、元代胡三省音注的公有领域古籍。
+- **白话今译对照语料**。感谢开源仓库 [JY0284/zizhitongjian](https://github.com/JY0284/zizhitongjian) 整理的分卷结构化白话译文，用于本项目按年逐段对齐生成就地白话对照。
+- **繁简字表与文本规范化**。感谢 [OpenCC](https://github.com/BYVoid/OpenCC) 及上游 `js/zh_hant.js` 提供的繁简映射字表；`scripts/tongjian/build_volume.py` 在此基础上补充了防扩展区罕用汉字误映射校验。
+- **史地考据与地图注记方案参考**。
+  - 战国古地名定标、疆域变动与本末纲目参考司马光《资治通鉴》、胡三省《资治通鉴音注》、袁枢《通鉴纪事本末》及谭其骧主编《中国历史地图集》。
+  - 事件驱动疆域层通过 SVG `clipPath` 偶奇挖空复用上游 `.polity-shape` 的 `mix-blend-mode: multiply` 混合渲染方式。
+  - 屏幕空间注记排布求解器 `solveLabelsSA` 参考地图点要素注记模拟退火算法（Christensen, Marks & Shieber, 1995, *An Empirical Study of Algorithms for Point-Feature Label Placement*, ACM TOG）与 Eduard Imhof 地图注记规范，并衔接上游 `_rescaleSvgTypography` 实现零回流避让。
+- **独立数据许可与页面字体**。`data/tongjian/` 独立数据集许可文本引用自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 发布的 `MIT + NO CLAUDE License (MITNC-1.0)`；页面排版沿用上游配置加载 Google Fonts 的 `Ma Shan Zheng`、`Noto Serif SC` 与 `Noto Sans SC`。
+
+## 许可协议与爬虫政策
+
+| 范围 | 适用许可与条款 | 说明 |
 | :--- | :--- | :--- |
-| **Single-Point Pinpoint (0D)** | [`?year=819&place=蓝关&lang=en`](https://deanchen.me/jiangshan-map/?year=819&place=蓝关&lang=en)<br>*(Han Yu's 819 CE exile poem at Languan Pass)* | Jumps to Tang Yuanhe 14 (819 CE), drops a pin on Languan Pass in the Qinling Mountains, and opens its 2,400-year genealogy card |
-| **Same-Year Multi-Stop Route (1D)** | [`?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en`](https://deanchen.me/jiangshan-map/?year=763&place=剑外,巴峡,巫峡,襄阳,洛阳&lang=en)<br>*(Du Fu's 763 CE homeward poem)* | Plots numbered vermilion arcs `1` → `5` across the 763 CE Tang map and auto-fits the viewport |
-| **Multi-Year Space-Time Route (4D)** | [`?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en`](https://deanchen.me/jiangshan-map/?year=1079,1080,1094,1097&place=湖州,黄州,惠州,儋州&lang=en)<br>*(Su Shi's career across Huzhou, Huangzhou, Huizhou & Danzhou)* | Pairs `year[i]` with `place[i]` and switches the underlying dynastic map whenever you click a stop |
+| 组合 Web 应用与衍生代码 | **GNU GPL v3.0**（见 [`LICENSE`](LICENSE)） | 基于 `DeanChensj/jiangshan-map` 衍生，整体分发遵循 GPL-3.0，不附加额外限制 |
+| 上游郡县/州府政区边界层（`prefecture`） | **CHGIS V6 非商业条款**（不含于 GPL-3.0） | 源自哈佛大学与复旦大学历史地理研究中心 CHGIS V6 及 Hartwell GIS，仅限非商业学术展示，勿单独再分发 |
+| 原创编年结构化数据（`data/tongjian/`） | 独立分发时适用 **MITNC-1.0**（见 [`data/tongjian/LICENSE_MITNC.md`](data/tongjian/LICENSE_MITNC.md)） | 随本组合 Web 应用整体分发时仍受 GPL-3.0 约束 |
+| Web 爬虫策略 | [`robots.txt`](robots.txt) | 明确禁止 `ClaudeBot`、`Claude-Web`、`Claude-User`、`Claude-SearchBot` 与 `anthropic-ai` 抓取本站 |
 
-### 2. CLI One-Command Screenshot & JSON Lookup
-
-```bash
-# Single-point landmark screenshot
-python3 skills/jiangshan-atlas/scripts/jiangshan.py --year 819 --place 蓝关 --out /tmp/languan_819.png
-
-# Same-year multi-stop trajectory screenshot
-python3 skills/jiangshan-atlas/scripts/jiangshan.py --year 763 --place 剑外,巴峡,巫峡,襄阳,洛阳 --out /tmp/dufu_763.png
-
-# Multi-year space-time trajectory screenshot
-python3 skills/jiangshan-atlas/scripts/jiangshan.py --year 1079,1080,1094,1097 --place 湖州,黄州,惠州,儋州 --out /tmp/sushi_exile.png
-```
-
-### 3. Browser JavaScript API (`window.atlasAPI`) & WebMCP (`navigator.modelContext`)
-
-In browser automation (Playwright) or WebMCP-enabled AI browsers (`navigator.modelContext`), the page registers `jiangshan_locate`, `jiangshan_inspect`, and `jiangshan_open_person`, and exposes `window.atlasAPI`:
-- `window.atlasAPI.locate({ year, place, zoom? })` — navigate to a point or multi-stop route and return structured metadata.
-- `window.atlasAPI.inspect({ year, place, person?, stop? })` — read-only query returning polity, prefecture, modern province/city, leg distances, person events, and canonical URL.
-- `window.atlasAPI.resolvePlace(place, year?)` — resolve ancient and modern names for cities, passes, landmarks, and battlefields.
-- `window.atlasAPI.openPerson(person, stop?)` & `window.atlasAPI.search(query)` — open a person chronicle or search across the atlas.
-
----
-
-## Run Locally & Docker
-
-### Static HTTP Server
-
-Zero build steps or runtime dependencies—clone and serve with any static server, then open `http://localhost:8000`:
-
-```bash
-git clone https://github.com/DeanChensj/jiangshan-map.git
-cd jiangshan-map
-python3 -m http.server 8000
-```
-
-*(Static topic guides under `topics/` are generated on deploy; run `node scripts/build_seo_topics.js --html-only` first if you want to browse `/topics/` locally.)*
-
-### Docker
-
-Build and start locally with Docker Compose, then open `http://localhost:8008` (mapped in `docker-compose.yml`, not published to a registry):
-
-```bash
-docker compose up -d --build
-```
-
-- Change port: edit `ports` in `docker-compose.yml` (e.g. `"9000:80"`) and re-run `docker compose up -d`.
-- Without Compose: `docker build -t jiangshan-map:latest . && docker run -d -p 8008:80 --name jiangshan-map jiangshan-map:latest`.
-
-<details>
-<summary>Docker image build layout & excluded files</summary>
-
-The `Dockerfile` uses a two-stage build: `node:20-alpine` builds static `topics/*.html` pages, and `nginx:alpine` serves only the runtime static assets (`index.html`, `assets/`, `css/`, `js/`, `geojson/`, `topics/`, and metadata files) from `/usr/share/nginx/html`. `.dockerignore` excludes `.git`, `.github`, `docs/`, `skills/`, `workers/`, non-runtime `data/` and `scripts/` subdirectories, Markdown files, `geojson/demo.html`, and README demo media (`assets/hero_demo_*.webp`, `assets/preview_*.webp`).
-
-</details>
-
----
-
-## GeoJSON Export (Leaflet / MapLibre / QGIS)
-
-The app ships geometry as compact topology-deduplicated VLQ bundles. To generate standard RFC 7946 GeoJSON (EPSG:4326) locally under `geojson/` (403 BCE – 1948 CE; modern provinces and post-1948 years excluded):
-
-```bash
-node scripts/export_geojson.js                      # or: node scripts/export_geojson.js <outDir>
-node scripts/export_geojson.js --with-prefectures   # include CHGIS-derived prefecture layer (local academic use only; do not redistribute)
-```
-
-- `snapshots/<id>.geojson` — one file per territorial phase; features include `bbox`, `layer` (`polity` / `region`, plus `prefecture` with `--with-prefectures`), `title`, `title_en`, `category`, `tint`, `anchor`.
-- `index.json` — dynasty phases (`from` / `to`, negative = BCE, no year 0) and matching snapshot filenames.
-- `corridors.geojson` (walls, canals, roads, sea routes), `settlements.geojson`, `milestones.geojson`, `neighbors.geojson`, and `modern/` (rivers, lakes, hydro labels with `appear` / `vanish` years).
-
-Use [`geojson/jiangshan-locate.js`](geojson/jiangshan-locate.js) for single-snapshot point-in-polygon lookups without loading all phases:
-
-```js
-const atlas = JiangshanLocate.create(); // or create({ base: '<url of geojson/>' })
-const hit = await atlas.locate(118.78, 32.06, 1415); // lon, lat, year
-hit.polity.properties.title;     // 明
-hit.region.properties.title;     // 南直隶
-hit.prefecture;                  // null unless exported with --with-prefectures (then 应天府)
-```
-
-Serve the repo (`python3 -m http.server 8000`) and open `http://localhost:8000/geojson/demo.html` (or `demo.html?year=1415&lon=118.78&lat=32.06`) for an interactive Leaflet demo. See [Data Sources & License](#data-sources--license) for licensing boundaries.
-
----
-
-## Data Sources & License
-
-Code and project-authored data are licensed under **GPL-3.0**, with one exception: prefecture-level boundaries derived from CHGIS remain under CHGIS's own terms.
-
-| Layer | Source | License |
-| :-- | :-- | :-- |
-| Code (app, scripts, CLI, MCP server) | This project | GPL-3.0 |
-| Polity outlines (`polity`) | Started from [aourednik/historical-basemaps](https://github.com/aourednik/historical-basemaps) (GPL-3.0), redrawn by hand against historical texts | GPL-3.0 |
-| First-level divisions (`region`: 刺史部 / 道 / 路 / 省 …) | Drawn by hand from historical texts | GPL-3.0 |
-| **Prefecture-level boundaries** (`prefecture`: 郡 / 州 / 府, incl. Warring States & Qin commanderies) | Derived from **CHGIS V6** and the **Robert M. Hartwell China Historical GIS**, simplified to 0.01° and edited by hand | **Not GPL-3.0.** Academic, non-commercial use only; do not redistribute |
-| Settlements, milestones, journeys, person chronicles, place lore | Compiled by this project from historical texts | GPL-3.0 |
-| Modern provinces | DataV GeoAtlas (Alibaba Cloud) | Subject to DataV GeoAtlas terms |
-| Rivers, lakes, neighbouring countries | Public-domain data | Public domain |
-| Terrain hillshade | Rendered by `scripts/build_terrain_tiles.py` from [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (**SRTM**, **GMTED2010**, **ETOPO1**); published as shaded images no finer than ~500 m/pixel | GPL-3.0 (images) |
-| Guqin audio | Wikimedia Commons (*Liu Shui*, *Pingsha Luoyan*, *Yangguan Sandie*, *Zuiyu Changwan*, *Jiu Kuang*) | Public domain |
-
-- **Prefecture boundaries (CHGIS) & scholarly references.** Non-commercial use of CHGIS data is authorized by default under CHGIS terms; this layer is excluded from GPL-3.0 and retained here strictly for non-commercial, educational display. Boundaries were derived from **CHGIS V6** and the **Robert M. Hartwell China Historical GIS** by extracting period geometries with original attributes removed, simplifying coordinates to 0.01° precision, and hand-adjusting borders against historical texts and terrain (also cross-checked against Tan Qixiang's *The Historical Atlas of China*, 谭其骧主编《中国历史地图集》—no images or data from that atlas are included). Do not republish the prefecture layer from this repository (it is omitted by `scripts/export_geojson.js` unless `--with-prefectures` is passed); obtain official CHGIS files from Harvard Dataverse under its terms. Cite CHGIS as: *CHGIS, Version: 6. © Fairbank Center for Chinese Studies of Harvard University and the Center for Historical Geographical Studies at Fudan University, 2016.* CHGIS does not guarantee completeness for every period or region; quality control and any errors or omissions in these derived boundaries are the responsibility of Jiangshan Atlas, not CHGIS. Provenance details: [data/atlas/README.md](data/atlas/README.md).
-- **Approximate borders & attribution.** Historical territories and administrative divisions are schematic approximations, not surveyed boundaries—do not cite them as authoritative. When reusing GPL-3.0 layers, credit **江山时序 Jiangshan Atlas** with a link to [github.com/DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map) and cite the upstream sources above; screenshots showing the prefecture layer carry CHGIS terms as well.
-- **Forks, mirrors & official name.** You are welcome to fork or deploy your own copy: please use GitHub's **Fork** button rather than re-uploading code, keep a visible link to the upstream repository (don't remove the built-in GitHub links), and clearly state that your site is an unofficial mirror or derivative ("based on 江山时序")—do not present it as the official 江山时序 / Chronicles of the Realm site ([deanchen.me/jiangshan-map](https://deanchen.me/jiangshan-map/)).
-- **Rights holders, contributing & story.** If you believe any material is used improperly, please [open an issue](https://github.com/DeanChensj/jiangshan-map/issues). To contribute or report an erratum, see [CONTRIBUTING.md](CONTRIBUTING.md) ([中文贡献指南](CONTRIBUTING_ZH.md)) or [open a data correction issue](https://github.com/DeanChensj/jiangshan-map/issues/new?template=data-error.yml). Author's story (in Chinese): [From textbook maps to 1k GitHub stars](https://deanchen.me/history/atlas/2026/10/25/jiangshan-map-story.html).
-- **Support.** This project is free, ad-free, and non-commercial. If you find it useful, you can voluntarily support hosting and ongoing maintenance via [Ko-fi](https://ko-fi.com/deanchensj) or the [author's support page](https://deanchen.me/support/) (no perks, paywalls, or paid data).
-
-Copyright © 2026 DeanChensj. Licensed under GPL-3.0 (see [LICENSE](LICENSE)), except as noted above.
+历史疆域与政区轮廓为示意性复原，不构成精确勘界依据。上游底图与引擎原始版权归原作者所有（`Copyright © 2026 DeanChensj`），详见 [DeanChensj/jiangshan-map](https://github.com/DeanChensj/jiangshan-map) 及 [`data/atlas/README.md`](data/atlas/README.md)。
