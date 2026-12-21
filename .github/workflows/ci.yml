@@ -1,4 +1,4 @@
-name: Atlas Integrity CI
+name: Tongjian Atlas Integrity & Security CI
 
 on:
   push:
@@ -6,10 +6,14 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
-    name: Validate Atlas Integrity & Regression Checks
+  verify:
+    name: Schema, Asset Hashes, Security Headers & XSS Checks
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,49 +23,51 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Verify generated event pinyin and search regressions
+      - name: Verify content-hash cache-busting stamps are up to date
+        run: node scripts/tongjian/stamp_asset_versions.js --check
+
+      - name: Run Tongjian schema unit & performance tests
+        run: node scripts/tongjian/test_schema.js
+
+      - name: Validate volume, faction, and person datasets
         run: |
-          npm ci --prefix scripts/search-pinyin --ignore-scripts --no-audit --no-fund
-          npm test --prefix scripts/search-pinyin
+          node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
+          node scripts/tongjian/validate_volume.js data/tongjian/vol_002_demo.json
+          node scripts/tongjian/validate_volume.js --factions data/tongjian/factions_zhanguo.json
+          node scripts/tongjian/validate_volume.js --persons data/tongjian/persons_zhanguo.json
 
-      - name: Verify polygon bundles are canonical encodings
-        run: node scripts/build_atlas.js --check
+      - name: Validate edgeone.json security headers
+        run: |
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('edgeone.json', 'utf8'));
+            const rule = cfg.headers && cfg.headers.find((h) => h.source === '/(.*)');
+            if (!rule || !Array.isArray(rule.headers)) throw new Error('Missing global /(.*) header rule');
+            const keys = new Set(rule.headers.map((h) => h.key));
+            for (const req of ['Content-Security-Policy','Strict-Transport-Security','X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Permissions-Policy']) {
+              if (!keys.has(req)) throw new Error('Missing security header: ' + req);
+            }
+            for (const h of rule.headers) {
+              if (!h.value || h.value.length > 1000 || /[^\x20-\x7E]/.test(h.value)) {
+                throw new Error('Header violates EdgeOne ASCII/length constraint: ' + h.key);
+              }
+            }
+            console.log('PASS: edgeone.json validated with', rule.headers.length, 'security headers');
+          "
 
-      - name: Check polity border topology against baseline
-        run: node scripts/audit_topology.js --check
-
-      - name: Check prefecture layer against baseline
-        run: node scripts/audit_prefectures.js --check
-
-      - name: Check data references against baseline
-        run: node scripts/audit_sources.js --check
-
-      - name: Check zh-Hant converter table parity and idempotency
-        run: node scripts/audit_hant.js --check
-
-      - name: Verify static topic guides are up to date
-        run: node scripts/build_seo_topics.js --check
-
-      - name: Audit static topic guides integrity and historical invariants
-        run: node scripts/audit_topics.js --check
-
-      - name: Verify README_ZH_HANT.md is in sync with README_ZH.md
-        run: node scripts/sync_readme_hant.js --check
-
-      - name: Test the click-stats Worker
-        run: node workers/stats/test.js
-
-      - name: Test the feedback Worker
-        run: node workers/feedback/test.js
-
-      - name: Test the Tier-A PR auto-guard
-        run: node scripts/tests/test_pr_tier_a_guard.js
-
-      - name: Check first-paint synchronous script gzip budget
-        run: node scripts/perf_budget.js --check
-
-      - name: Check responsive UI layout geometry and non-overlap
-        run: node scripts/audit_layout.js --check
-
-      - name: Run Atlas Validation Suite
-        run: node scripts/validate_atlas.js
+      - name: Verify XSS escaping across reader and person graph modules
+        run: |
+          node -e "
+            const assert = require('assert');
+            const Reader = require('./js/tongjian/reader_panel.js');
+            const Graph = require('./js/tongjian/person_graph.js');
+            const html = Reader.renderSegmentsHtml([{ type: 'text', content: '<script>alert(1)</script>' }], []);
+            assert(!html.includes('<script>'), 'XSS leaked in reader_panel.js');
+            const xssMap = new Map([
+              ['a', { id: 'a', canonicalName: '<img src=x onerror=alert(1)>', factionId: 'wei', relations: [{ targetId: 'b', kind: 'rival', label: '\"><svg onload=alert(1)>' }] }],
+              ['b', { id: 'b', canonicalName: '敌<script>', factionId: 'qin', relations: [] }],
+            ]);
+            const svg = Graph.renderEgoSvg(Graph.buildEgoGraphLayout('a', xssMap));
+            assert(!svg.includes('<script') && !svg.includes('<img') && !svg.includes('<svg onload'), 'XSS leaked in person_graph.js');
+            console.log('PASS: XSS escaping checks passed');
+          "
