@@ -41,8 +41,8 @@ jobs:
           node -e "
             const fs = require('fs');
             const cfg = JSON.parse(fs.readFileSync('edgeone.json', 'utf8'));
-            const rule = cfg.headers && cfg.headers.find((h) => h.source === '/(.*)');
-            if (!rule || !Array.isArray(rule.headers)) throw new Error('Missing global /(.*) header rule');
+            const rule = cfg.headers && cfg.headers.find((h) => h.source === '/*');
+            if (!rule || !Array.isArray(rule.headers)) throw new Error('Missing global /* header rule');
             const keys = new Set(rule.headers.map((h) => h.key));
             for (const req of ['Content-Security-Policy','Strict-Transport-Security','X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Permissions-Policy']) {
               if (!keys.has(req)) throw new Error('Missing security header: ' + req);

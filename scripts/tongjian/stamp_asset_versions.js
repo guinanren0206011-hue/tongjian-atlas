@@ -47,13 +47,19 @@ const DATA_ASSETS = [
   'data/tongjian/persons_zhanguo.json',
 ];
 
+const TEXT_EXTS = new Set(['.js', '.css', '.json', '.svg', '.webmanifest', '.html', '.txt', '.md']);
+
 function shortHash(relPath) {
   const full = path.join(ROOT, relPath);
   if (!fs.existsSync(full)) {
     throw new Error(`Missing asset file: ${relPath}`);
   }
   const buf = fs.readFileSync(full);
-  return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8);
+  const ext = path.extname(relPath).toLowerCase();
+  const payload = TEXT_EXTS.has(ext)
+    ? Buffer.from(buf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8')
+    : buf;
+  return crypto.createHash('sha256').update(payload).digest('hex').slice(0, 8);
 }
 
 function escapeRegExp(s) {
@@ -90,7 +96,11 @@ function main() {
   }
 
   // Compute manifest hash from nextManifest content (works identically in --check mode)
-  const manifestHash = crypto.createHash('sha256').update(Buffer.from(nextManifest, 'utf8')).digest('hex').slice(0, 8);
+  const manifestHash = crypto
+    .createHash('sha256')
+    .update(Buffer.from(nextManifest.replace(/\r\n/g, '\n'), 'utf8'))
+    .digest('hex')
+    .slice(0, 8);
 
   // 2. Update index.html direct CSS/JS/icon/manifest links + window.TONGJIAN_ASSET_VERSIONS
   const origIndex = fs.readFileSync(INDEX_PATH, 'utf8');
