@@ -61,8 +61,8 @@ jobs:
             const assert = require('assert');
             const Reader = require('./js/tongjian/reader_panel.js');
             const Graph = require('./js/tongjian/person_graph.js');
-            const html = Reader.renderSegmentsHtml([{ type: 'text', content: '<script>alert(1)</script>' }], []);
-            assert(!html.includes('<script>'), 'XSS leaked in reader_panel.js');
+            const res = Reader.renderSegmentsHtml([{ type: 'text', content: '<script>alert(1)</script>' }], []);
+            assert(typeof res.html === 'string' && !res.html.includes('<script>') && res.html.includes('&lt;script&gt;'), 'XSS leaked in reader_panel.js');
             const xssMap = new Map([
               ['a', { id: 'a', canonicalName: '<img src=x onerror=alert(1)>', factionId: 'wei', relations: [{ targetId: 'b', kind: 'rival', label: '\"><svg onload=alert(1)>' }] }],
               ['b', { id: 'b', canonicalName: '敌<script>', factionId: 'qin', relations: [] }],
