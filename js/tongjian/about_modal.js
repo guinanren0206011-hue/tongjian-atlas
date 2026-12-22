@@ -6,7 +6,7 @@
  *   - Node.js: exports pure helpers (renderModalInnerHtml, resolveLocale, getLocaleCopy, escapeHtml)
  */
 (function (root, factory) {
-  const exported = factory();
+  const exported = factory(root);
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
@@ -19,8 +19,37 @@
       }
     }
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
+
+  const CATALOG_DATA =
+    typeof module === 'object' && module.exports
+      ? require('./catalog_data.js')
+      : (root && root.TongjianCatalogData) || null;
+
+  const STATS = (CATALOG_DATA && CATALOG_DATA.STATS) || {
+    volumeCount: 3,
+    totalBeats: 0,
+    totalHuNotes: 0,
+    personCount: 0,
+    factionCount: 0,
+    perVolume: {},
+  };
+  const V1 = (STATS.perVolume && STATS.perVolume[1]) || { beatCount: 0, huNoteCount: 0, yearStart: -403, yearEnd: -369 };
+  const V2 = (STATS.perVolume && STATS.perVolume[2]) || { beatCount: 0, huNoteCount: 0, yearStart: -368, yearEnd: -321 };
+  const V3 = (STATS.perVolume && STATS.perVolume[3]) || { beatCount: 0, huNoteCount: 0, yearStart: -316, yearEnd: -312 };
+
+  function formatSpanZh(start, end) {
+    const s = start < 0 ? `公元前 ${-start}` : `公元 ${start}`;
+    const e = end < 0 ? `前 ${-end} 年` : `${end} 年`;
+    return `${s}—${e}`;
+  }
+
+  function formatSpanEn(start, end) {
+    if (start < 0 && end < 0) return `${-start}–${-end} BCE`;
+    if (start > 0 && end > 0) return `${start}–${end} CE`;
+    return `${start < 0 ? `${-start} BCE` : `${start} CE`}–${end < 0 ? `${-end} BCE` : `${end} CE`}`;
+  }
 
   const EXTERNAL_LINKS = Object.freeze({
     projectRepo: 'https://github.com/guinanren0206011-hue/tongjian-atlas',
@@ -70,27 +99,27 @@
       dataItems: [
         {
           badge: '卷一 · 完整版',
-          title: '周纪一（公元前 403—前 369 年）',
-          detail: '完整收录 30 个年度事件节、262 条胡三省原注与逐段对齐白话译文，涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。',
+          title: `周纪一（${formatSpanZh(V1.yearStart, V1.yearEnd)}）`,
+          detail: `完整收录 ${V1.beatCount} 个年度事件节、${V1.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。`,
         },
         {
           badge: '卷二 · 完整版',
-          title: '周纪二（公元前 368—前 321 年）',
-          detail: '完整收录 40 个年度事件节、321 条胡三省原注与逐段对齐白话译文，涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。',
+          title: `周纪二（${formatSpanZh(V2.yearStart, V2.yearEnd)}）`,
+          detail: `完整收录 ${V2.beatCount} 个年度事件节、${V2.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。`,
         },
         {
           badge: '卷三 · 样本卷',
-          title: '周纪三战国样本（公元前 316—前 312 年）',
-          detail: '收录秦司马错伐灭巴蜀与秦楚丹阳之战取汉中 2 个动态疆域演示节。',
+          title: `周纪三战国样本（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
+          detail: `收录秦司马错伐灭巴蜀与秦楚丹阳之战取汉中 ${V3.beatCount} 个动态疆域演示节（含 ${V3.huNoteCount} 条胡注）。`,
         },
         {
           badge: '人物规范库',
-          title: 'persons_zhanguo.json（70 位核心人物）',
-          detail: '收录战国初至中期（卷一、卷二及卷三样本）与司马光等 70 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。',
+          title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
+          detail: `收录战国初至中期（卷一、卷二及卷三样本）与司马光等 ${STATS.personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
         },
         {
           badge: '政权本末库',
-          title: 'factions_zhanguo.json（10 个主要政权）',
+          title: `factions_zhanguo.json（${STATS.factionCount} 个主要政权）`,
           detail: '收录秦、楚、赵、魏、韩、齐、燕、东周、古蜀、巴的纪事本末纲目，并复用上游世系引擎展示历代君主在位年表。',
         },
       ],
@@ -165,27 +194,27 @@
       dataItems: [
         {
           badge: '卷一 · 完整版',
-          title: '周紀一（公元前 403—前 369 年）',
-          detail: '完整收錄 30 個年度事件節、262 條胡三省原注與逐段對齊白話譯文，涵蓋三家分晉、魏文侯變法、田氏代齊與吳起變法。',
+          title: `周紀一（${formatSpanZh(V1.yearStart, V1.yearEnd)}）`,
+          detail: `完整收錄 ${V1.beatCount} 個年度事件節、${V1.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋三家分晉、魏文侯變法、田氏代齊與吳起變法。`,
         },
         {
           badge: '卷二 · 完整版',
-          title: '周紀二（公元前 368—前 321 年）',
-          detail: '完整收錄 40 個年度事件節、321 條胡三省原注與逐段對齊白話譯文，涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。',
+          title: `周紀二（${formatSpanZh(V2.yearStart, V2.yearEnd)}）`,
+          detail: `完整收錄 ${V2.beatCount} 個年度事件節、${V2.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。`,
         },
         {
           badge: '卷三 · 樣本卷',
-          title: '周紀三戰國樣本（公元前 316—前 312 年）',
-          detail: '收錄秦司馬錯伐滅巴蜀與秦楚丹陽之戰取漢中 2 個動態疆域演示節。',
+          title: `周紀三戰國樣本（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
+          detail: `收錄秦司馬錯伐滅巴蜀與秦楚丹陽之戰取漢中 ${V3.beatCount} 個動態疆域演示節（含 ${V3.huNoteCount} 條胡注）。`,
         },
         {
           badge: '人物規範庫',
-          title: 'persons_zhanguo.json（70 位核心人物）',
-          detail: '收錄戰國初至中期（卷一、卷二及卷三樣本）與司馬光等 70 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。',
+          title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
+          detail: `收錄戰國初至中期（卷一、卷二及卷三樣本）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
         },
         {
           badge: '政權本末庫',
-          title: 'factions_zhanguo.json（10 個主要政權）',
+          title: `factions_zhanguo.json（${STATS.factionCount} 個主要政權）`,
           detail: '收錄秦、楚、趙、魏、韓、齊、燕、東周、古蜀、巴的紀事本末綱目，並複用上游世系引擎展示歷代君主在位年表。',
         },
       ],
@@ -260,27 +289,27 @@
       dataItems: [
         {
           badge: 'Vol. 1 · Complete',
-          title: 'Zhou Chronicle I (403–369 BCE)',
-          detail: '30 annual beats, 262 Hu Sanxing commentaries, and paragraph-aligned translations covering the Partition of Jin, Marquis Wen of Wei, Tian replacing Qi, and Wu Qi’s reforms.',
+          title: `Zhou Chronicle I (${formatSpanEn(V1.yearStart, V1.yearEnd)})`,
+          detail: `${V1.beatCount} annual beats, ${V1.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Partition of Jin, Marquis Wen of Wei, Tian replacing Qi, and Wu Qi’s reforms.`,
         },
         {
           badge: 'Vol. 2 · Complete',
-          title: 'Zhou Chronicle II (368–321 BCE)',
-          detail: '40 annual beats, 321 Hu Sanxing commentaries, and paragraph-aligned translations covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign.',
+          title: `Zhou Chronicle II (${formatSpanEn(V2.yearStart, V2.yearEnd)})`,
+          detail: `${V2.beatCount} annual beats, ${V2.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign.`,
         },
         {
           badge: 'Vol. 3 · Demo',
-          title: 'Zhou Chronicle III Sample (316–312 BCE)',
-          detail: '2 dynamic territorial beats: Sima Cuo’s conquest of Ba-Shu and the Battle of Danyang & Hanzhong.',
+          title: `Zhou Chronicle III Sample (${formatSpanEn(V3.yearStart, V3.yearEnd)})`,
+          detail: `${V3.beatCount} dynamic territorial beats (${V3.huNoteCount} Hu Sanxing notes): Sima Cuo’s conquest of Ba-Shu and the Battle of Danyang & Hanzhong.`,
         },
         {
           badge: 'Person Registry',
-          title: 'persons_zhanguo.json (70 Canonical Figures)',
-          detail: '70 early-to-mid Warring States figures (Vol. 1–2 & Vol. 3 sample) and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.',
+          title: `persons_zhanguo.json (${STATS.personCount} Canonical Figures)`,
+          detail: `${STATS.personCount} early-to-mid Warring States figures (Vol. 1–2 & Vol. 3 sample) and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
         },
         {
           badge: 'Faction Chronicles',
-          title: 'factions_zhanguo.json (10 Major Polities)',
+          title: `factions_zhanguo.json (${STATS.factionCount} Major Polities)`,
           detail: 'Thematic Jishibenmo entries for Qin, Chu, Zhao, Wei, Han, Qi, Yan, Eastern Zhou, Shu, and Ba, paired with upstream monarch genealogy timelines.',
         },
       ],

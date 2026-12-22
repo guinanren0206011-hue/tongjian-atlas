@@ -45,14 +45,22 @@ python -m http.server 8000
 python scripts/tongjian/build_volume.py --volume 1 --title 周纪一 --fetch --out data/tongjian/vol_001.json
 python scripts/tongjian/build_volume.py --volume 2 --title 周纪二 --fetch --out data/tongjian/vol_002.json
 
-# 单独校验单卷 JSON、政权本末、人物规范库及静态资源内容哈希
+# 同步单源目录 js/tongjian/catalog_data.js（含卷目、节次索引与统计数）
+node scripts/tongjian/sync_catalog.js
+node scripts/tongjian/sync_catalog.js --check
+
+# 更新并校验静态资源与 JSON 数据 SHA-256 防缓存哈希
+node scripts/tongjian/stamp_asset_versions.js
+node scripts/tongjian/stamp_asset_versions.js --check
+
+# 单独校验单卷 JSON 或运行统一确定性仓库与学术完整性审计
 node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_002.json
-node scripts/tongjian/validate_volume.js data/tongjian/vol_003_demo.json
-node scripts/tongjian/validate_volume.js data/tongjian/factions_zhanguo.json --factions
-node scripts/tongjian/validate_volume.js data/tongjian/persons_zhanguo.json --persons
 node scripts/tongjian/test_schema.js
-node scripts/tongjian/stamp_asset_versions.js --check
+node scripts/tongjian/audit_tongjian.js
+
+# 启动本地带 CSP 响应头的无头 Chrome 端到端实测（桌面 1440x900 + 移动 390x844）
+node scripts/tongjian/verify_live.js --vols 1,2
 ```
 
 生成的单卷 JSON 可直接在页面顶栏「积木/JSON」抽屉中导入预览，确认无误后再登记至卷目目录。
@@ -63,10 +71,11 @@ node scripts/tongjian/stamp_asset_versions.js --check
 
 ```text
 tongjian-atlas/
-├── .github/workflows/ci.yml         # Schema、资源哈希、安全响应头、XSS 与快搜桥 CI 门禁
+├── .github/workflows/ci.yml         # 资源哈希、单源目录、Schema 与统一学术完整性审计 CI 门禁
 ├── css/tongjian_studio.css          # 伴读浮窗、胡注浮层、白话对照、人物图谱、关于弹窗与移动端抽屉样式
 ├── js/tongjian/
 │   ├── schema.js                    # 单卷编年、政权本末与人物规范库 JSON 校验器
+│   ├── catalog_data.js              # 自动生成的单源卷目、编年索引与统计数据（由 sync_catalog.js 生成）
 │   ├── reader_panel.js              # 顶栏选卷、年份步进、正文伴读、三档移动抽屉与品牌路由
 │   ├── overlay_layer.js             # 事件驱动疆域层、行军箭头与 SA 屏幕空间避让
 │   ├── faction_drawer.js            # 势力本末、君主世系与跨卷反向链接
@@ -82,11 +91,16 @@ tongjian-atlas/
 │   ├── vol_002_demo.json            # PR-01 Schema 回归黄金测试夹具
 │   ├── factions_zhanguo.json        # 战国主要政权本末与君主世系
 │   ├── persons_zhanguo.json         # 70 位核心人物规范库（异名、氏族师承与关系网）
+│   ├── catalog_en_meta.json         # 编年英文检索标题、别名与卷目展示模板元数据
+│   ├── curation/                    # 分卷精校配置（地名定标、疆域补丁、行军箭头与按节人物消歧）
 │   └── LICENSE_MITNC.md             # 独立原创数据集 MITNC-1.0 许可文本
 ├── scripts/tongjian/
 │   ├── build_volume.py              # 维基文库与白话对照解析、对齐与构建脚本
+│   ├── sync_catalog.js              # 单源目录生成与一致性校验脚本（输出 js/tongjian/catalog_data.js）
 │   ├── validate_volume.js           # Node 命令行 Schema 校验入口
 │   ├── test_schema.js               # Schema 单元测试与性能回归套件
+│   ├── audit_tongjian.js            # 统一确定性仓库与学术完整性审计器（含 210 人物图谱碰撞与消歧）
+│   ├── verify_live.js               # 统一无头 Chrome CDP 双端（桌面 + 移动）端到端实测脚本
 │   ├── stamp_asset_versions.js      # 静态资源与数据文件 SHA-256 内容哈希防缓存打标脚本
 │   └── prompts/extract_beats.md     # 事件与地理标注抽取提示词模板
 ├── edgeone.json                     # EdgeOne Pages 全站安全响应头（CSP / HSTS / Referrer / Permissions）

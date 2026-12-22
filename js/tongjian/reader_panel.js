@@ -5,7 +5,7 @@
  *   - Node.js: exports pure helper functions for unit testing (parseYearInput, stepYear, clampBeatIndex, escapeHtml, renderSegmentsHtml, etc.)
  */
 (function (root, factory) {
-  const exported = factory();
+  const exported = factory(root);
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
@@ -21,18 +21,19 @@
       }
     }
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
+
+  const CATALOG_DATA =
+    typeof module === 'object' && module.exports
+      ? require('./catalog_data.js')
+      : (root && root.TongjianCatalogData) || null;
 
   const DEFAULT_MIN_YEAR = -403;
   const DEFAULT_MAX_YEAR = 2026;
   const MOBILE_BREAKPOINT_PX = 768;
-  const VOLUMES_CATALOG = Object.freeze([
-    { id: 'vol_001', volume: 1, label: '卷一 · 周纪一（30年）', url: 'data/tongjian/vol_001.json' },
-    { id: 'vol_002', volume: 2, label: '卷二 · 周纪二（40节完整）', url: 'data/tongjian/vol_002.json' },
-    { id: 'vol_003', volume: 3, label: '卷三 · 周纪三（巴蜀丹阳样本）', url: 'data/tongjian/vol_003_demo.json' },
-  ]);
-  const DEFAULT_DEMO_URL = VOLUMES_CATALOG[0].url;
+  const VOLUMES_CATALOG = (CATALOG_DATA && CATALOG_DATA.VOLUMES_CATALOG) || Object.freeze([]);
+  const DEFAULT_DEMO_URL = (VOLUMES_CATALOG[0] && VOLUMES_CATALOG[0].url) || 'data/tongjian/vol_001.json';
   const TONGJIAN_BRAND = Object.freeze({
     siteUrl: 'https://youmutongjian.top/',
     aboutUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas#readme',

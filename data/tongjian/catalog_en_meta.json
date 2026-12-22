@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "description": "Static English search titles, aliases, and display label templates for Tongjian Atlas single-source catalog generation (scripts/tongjian/sync_catalog.js).",
+  "volumes": [
+    {
+      "id": "vol_001",
+      "volume": 1,
+      "url": "data/tongjian/vol_001.json",
+      "labelTemplate": "卷一 · 周纪一（{beatCount}节完整）",
+      "isDemo": false
+    },
+    {
+      "id": "vol_002",
+      "volume": 2,
+      "url": "data/tongjian/vol_002.json",
+      "labelTemplate": "卷二 · 周纪二（{beatCount}节完整）",
+      "isDemo": false
+    },
+    {
+      "id": "vol_003",
+      "volume": 3,
+      "url": "data/tongjian/vol_003_demo.json",
+      "labelTemplate": "卷三 · 巴蜀与丹阳样本（{beatCount}节）",
+      "isDemo": true
+    }
+  ],
+  "beats": {
+    "tj_v001_b01": {
+      "enTitle": "Partition of Jin (Three Jin)",
+      "enAliases": ["three jin", "partition of jin", "wei si"]
+    },
+    "tj_v001_b02": {
+      "enTitle": "Death of King Weilie of Zhou & King Sheng of Chu"
+    },
+    "tj_v001_b03": {
+      "enTitle": "Qin Attacks Wei to Yanggu"
+    },
+    "tj_v001_b04": {
+      "enTitle": "Three Jin Invade Chu & Siege of Yangdi"
+    },
+    "tj_v001_b05": {
+      "enTitle": "Prince Ding Flees to Jin"
+    },
+    "tj_v001_b06": {
+      "enTitle": "Chu Besieges Zheng"
+    },
+    "tj_v001_b07": {
+      "enTitle": "Nie Zheng Assassinates Xia Lei"
+    },
+    "tj_v001_b08": {
+      "enTitle": "Regicide in Zheng"
+    },
+    "tj_v001_b09": {
+      "enTitle": "Qi Captures Zui from Lu"
+    },
+    "tj_v001_b10": {
+      "enTitle": "Wei Attacks Zheng"
+    },
+    "tj_v001_b11": {
+      "enTitle": "Qin Takes Yiyang & Tian He Exiles Duke Kang"
+    },
+    "tj_v001_b12": {
+      "enTitle": "Battle of Wucheng & Pinglu"
+    },
+    "tj_v001_b13": {
+      "enTitle": "Tian He Meets Marquis Wen at Zhuoze"
+    },
+    "tj_v001_b14": {
+      "enTitle": "Marquis Wen Dies & Wu Qi Flees to Chu"
+    },
+    "tj_v001_b15": {
+      "enTitle": "Tian Clan Replaces Qi",
+      "enAliases": ["tian replaces qi", "tian he"]
+    },
+    "tj_v001_b16": {
+      "enTitle": "Duke Xian of Qin Ascends"
+    },
+    "tj_v001_b17": {
+      "enTitle": "Wei Defeats Zhao at Tutai"
+    },
+    "tj_v001_b18": {
+      "enTitle": "Total Solar Eclipse"
+    },
+    "tj_v001_b19": {
+      "enTitle": "Death of King Dao & Wu Qi Killed in Chu",
+      "enAliases": ["wu qi reform"]
+    },
+    "tj_v001_b20": {
+      "enTitle": "Qi Takes Sangqiu & Three Jin Attack Qi"
+    },
+    "tj_v001_b21": {
+      "enTitle": "End of Jiang Qi & King Wei of Qi Ascends"
+    },
+    "tj_v001_b22": {
+      "enTitle": "Three Jin Advance to Lingqiu"
+    },
+    "tj_v001_b23": {
+      "enTitle": "Shu Takes Zifang & Zisi Advises Wey"
+    },
+    "tj_v001_b24": {
+      "enTitle": "Three Jin Depose Duke Jing of Jin"
+    },
+    "tj_v001_b25": {
+      "enTitle": "Han Conquers Zheng & Moves to Xinzheng"
+    },
+    "tj_v001_b26": {
+      "enTitle": "Yan, Lu & Wei Attack Qi"
+    },
+    "tj_v001_b27": {
+      "enTitle": "Zhao Campaigns Against Wey & Battle of Beilin"
+    },
+    "tj_v001_b28": {
+      "enTitle": "Wei Takes Luyang & Succession Crisis"
+    },
+    "tj_v001_b29": {
+      "enTitle": "King Wei of Qi: Boils A & Enfeoffs Jimo",
+      "enAliases": ["peng a", "jimo"]
+    },
+    "tj_v001_b30": {
+      "enTitle": "Battle of Zhuoze: Han & Zhao Besiege Wei"
+    },
+    "tj_v002_b01": {
+      "enTitle": "Qi Takes Guanjin & Zhao Raids Qi Wall"
+    },
+    "tj_v002_b02": {
+      "enTitle": "Meeting at Zhaiyang & Battle of Luoyang"
+    },
+    "tj_v002_b03": {
+      "enTitle": "Wei Attacks Song"
+    },
+    "tj_v002_b04": {
+      "enTitle": "Battle of Shimen: Qin Defeats Three Jin",
+      "enAliases": ["shimen"]
+    },
+    "tj_v002_b05": {
+      "enTitle": "Battles of Kuai & Shaoliang; Duke Xiao Ascends"
+    },
+    "tj_v002_b06": {
+      "enTitle": "Duke Xiao Edict & Wei Yang Enters Qin",
+      "enAliases": ["shang yang", "wei yang"]
+    },
+    "tj_v002_b07": {
+      "enTitle": "Shang Yang Reforms & Moving the Pole",
+      "enAliases": ["shang yang", "shang yang reform"]
+    },
+    "tj_v002_b08": {
+      "enTitle": "Qin Defeats Han at Xishan"
+    },
+    "tj_v002_b09": {
+      "enTitle": "Wei and Han Meet at Hao"
+    },
+    "tj_v002_b10": {
+      "enTitle": "Conferences at E and Pinglu"
+    },
+    "tj_v002_b11": {
+      "enTitle": "King Wei of Qi & King Hui Discuss Treasures"
+    },
+    "tj_v002_b12": {
+      "enTitle": "Qin Takes Shaoliang & Wei Besieges Handan"
+    },
+    "tj_v002_b13": {
+      "enTitle": "Battle of Guiling: Besiege Wei to Rescue Zhao",
+      "enAliases": ["guiling", "sun bin", "tian ji"]
+    },
+    "tj_v002_b14": {
+      "enTitle": "Qin Attacks Wei & Siege of Xiangling"
+    },
+    "tj_v002_b15": {
+      "enTitle": "Wei Yang Takes Guyang & Shen Buhai Serves Han",
+      "enAliases": ["shen buhai"]
+    },
+    "tj_v002_b16": {
+      "enTitle": "Qin Moves Capital to Xianyang & County System",
+      "enAliases": ["shang yang", "xianyang"]
+    },
+    "tj_v002_b17": {
+      "enTitle": "Shang Yang Tax Reform",
+      "enAliases": ["shang yang"]
+    },
+    "tj_v002_b18": {
+      "enTitle": "Prince Fan of Zhao Fails Raid on Handan"
+    },
+    "tj_v002_b19": {
+      "enTitle": "Wey Demoted to Marquis Under Three Jin"
+    },
+    "tj_v002_b20": {
+      "enTitle": "Lords Assemble at Royal Capital"
+    },
+    "tj_v002_b21": {
+      "enTitle": "Zhou Grants Hegemony to Qin at Fengze"
+    },
+    "tj_v002_b22": {
+      "enTitle": "Battle of Maling: Sun Bin Defeats Pang Juan",
+      "enAliases": ["maling", "sun bin", "pang juan"]
+    },
+    "tj_v002_b23": {
+      "enTitle": "Shang Yang Hexi Campaign & Wei Moves to Daliang",
+      "enAliases": ["shang yang", "hexi"]
+    },
+    "tj_v002_b24": {
+      "enTitle": "Death of Duke Xiao & Execution of Shang Yang",
+      "enAliases": ["shang yang"]
+    },
+    "tj_v002_b25": {
+      "enTitle": "Death of Chancellor Shen Buhai"
+    },
+    "tj_v002_b26": {
+      "enTitle": "Mencius Meets King Hui of Liang",
+      "enAliases": ["mencius", "mengzi"]
+    },
+    "tj_v002_b27": {
+      "enTitle": "Qin Captures Yiyang from Han"
+    },
+    "tj_v002_b28": {
+      "enTitle": "Xuzhou Mutual Kingship & Chu Conquers Yue",
+      "enAliases": ["xuzhou"]
+    },
+    "tj_v002_b29": {
+      "enTitle": "Chu Besieges Xuzhou & Su Qin Vertical Alliance",
+      "enAliases": ["su qin", "xuzhou", "vertical alliance", "diaoyin"]
+    },
+    "tj_v002_b30": {
+      "enTitle": "Gongsun Yan Breaks Alliance & Wei Cedes Yinjin"
+    },
+    "tj_v002_b31": {
+      "enTitle": "Wei Cedes All Hexi Territory to Qin",
+      "enAliases": ["hexi"]
+    },
+    "tj_v002_b32": {
+      "enTitle": "Qin Crosses Yellow River & King Huai Ascends"
+    },
+    "tj_v002_b33": {
+      "enTitle": "Zhang Yi Takes Puyang & Wei Cedes Shangjun",
+      "enAliases": ["zhang yi", "shangjun"]
+    },
+    "tj_v002_b34": {
+      "enTitle": "Qin Makes Yiqu a County"
+    },
+    "tj_v002_b35": {
+      "enTitle": "King Wuling of Zhao Ascends"
+    },
+    "tj_v002_b36": {
+      "enTitle": "King Huiwen of Qin Assumes Royal Title"
+    },
+    "tj_v002_b37": {
+      "enTitle": "Zhang Yi Takes Shan & Su Qin Flees to Qi",
+      "enAliases": ["zhang yi", "su qin"]
+    },
+    "tj_v002_b38": {
+      "enTitle": "Meeting at Niesang & Han/Yan Assume Kingship",
+      "enAliases": ["zhang yi"]
+    },
+    "tj_v002_b39": {
+      "enTitle": "Zhang Yi Serves Wei & Qin Takes Quwo",
+      "enAliases": ["zhang yi"]
+    },
+    "tj_v002_b40": {
+      "enTitle": "Death of King Xian & Lord Mengchang Retainers",
+      "enAliases": ["mengchang"]
+    },
+    "tj_v003_b01": {
+      "enTitle": "Sima Cuo Conquers Ba and Shu",
+      "enAliases": ["ba shu", "sima cuo"]
+    },
+    "tj_v003_b02": {
+      "enTitle": "Battle of Danyang & Qin Takes Hanzhong",
+      "enAliases": ["danyang", "hanzhong"]
+    }
+  }
+}

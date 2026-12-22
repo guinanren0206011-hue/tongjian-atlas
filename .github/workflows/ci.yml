@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify:
-    name: Schema, Asset Hashes, Security Headers & XSS Checks
+    name: Asset Hashes, Catalog Parity, Schema & Integrity Audit
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,93 +26,11 @@ jobs:
       - name: Verify content-hash cache-busting stamps are up to date
         run: node scripts/tongjian/stamp_asset_versions.js --check
 
+      - name: Verify single-source catalog parity
+        run: node scripts/tongjian/sync_catalog.js --check
+
       - name: Run Tongjian schema unit & performance tests
         run: node scripts/tongjian/test_schema.js
 
-      - name: Validate volume, faction, and person datasets
-        run: |
-          node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
-          node scripts/tongjian/validate_volume.js data/tongjian/vol_002.json
-          node scripts/tongjian/validate_volume.js data/tongjian/vol_003_demo.json
-          node scripts/tongjian/validate_volume.js data/tongjian/vol_002_demo.json
-          node scripts/tongjian/validate_volume.js --factions data/tongjian/factions_zhanguo.json
-          node scripts/tongjian/validate_volume.js --persons data/tongjian/persons_zhanguo.json
-
-      - name: Validate edgeone.json security headers
-        run: |
-          node -e "
-            const fs = require('fs');
-            const cfg = JSON.parse(fs.readFileSync('edgeone.json', 'utf8'));
-            const rule = cfg.headers && cfg.headers.find((h) => h.source === '/*');
-            if (!rule || !Array.isArray(rule.headers)) throw new Error('Missing global /* header rule');
-            const keys = new Set(rule.headers.map((h) => h.key));
-            for (const req of ['Content-Security-Policy','Strict-Transport-Security','X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Permissions-Policy']) {
-              if (!keys.has(req)) throw new Error('Missing security header: ' + req);
-            }
-            for (const h of rule.headers) {
-              if (!h.value || h.value.length > 1000 || /[^\x20-\x7E]/.test(h.value)) {
-                throw new Error('Header violates EdgeOne ASCII/length constraint: ' + h.key);
-              }
-            }
-            console.log('PASS: edgeone.json validated with', rule.headers.length, 'security headers');
-          "
-
-      - name: Verify XSS escaping and search bridge across Tongjian modules
-        run: |
-          node -e "
-            const assert = require('assert');
-            const fs = require('fs');
-            const Reader = require('./js/tongjian/reader_panel.js');
-            const Graph = require('./js/tongjian/person_graph.js');
-            const About = require('./js/tongjian/about_modal.js');
-            const Search = require('./js/tongjian/search_bridge.js');
-            const res = Reader.renderSegmentsHtml([{ type: 'text', content: '<script>alert(1)</script>' }], []);
-            assert(typeof res.html === 'string' && !res.html.includes('<script>') && res.html.includes('&lt;script&gt;'), 'XSS leaked in reader_panel.js');
-            const xssMap = new Map([
-              ['a', { id: 'a', canonicalName: '<img src=x onerror=alert(1)>', factionId: 'wei', relations: [{ targetId: 'b', kind: 'rival', label: '\"><svg onload=alert(1)>' }] }],
-              ['b', { id: 'b', canonicalName: '敌<script>', factionId: 'qin', relations: [] }],
-            ]);
-            const svg = Graph.renderEgoSvg(Graph.buildEgoGraphLayout('a', xssMap));
-            assert(!svg.includes('<script') && !svg.includes('<img') && !svg.includes('<svg onload'), 'XSS leaked in person_graph.js');
-            const aboutXss = About.renderModalInnerHtml('zh', { title: '<script>alert(1)</script>', subtitle: '<img src=x onerror=alert(1)>' });
-            assert(!aboutXss.includes('<script>') && !aboutXss.includes('<img ') && !/<[a-z][^>]*\son[a-z]+\s*=/i.test(aboutXss), 'XSS or inline handler leaked in about_modal.js');
-            for (const loc of ['zh', 'zh-tw', 'en']) {
-              const html = About.renderModalInnerHtml(loc);
-              assert(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html), 'Inline handler found in about_modal.js for ' + loc);
-              assert(html.includes('GPL') && html.includes('CHGIS') && html.includes('MITNC-1.0') && html.includes('DeanChensj/jiangshan-map'), 'Missing required attribution in about_modal.js for ' + loc);
-            }
-            const persons = JSON.parse(fs.readFileSync('data/tongjian/persons_zhanguo.json', 'utf8')).persons;
-            const vol1 = JSON.parse(fs.readFileSync('data/tongjian/vol_001.json', 'utf8')).beats;
-            const vol2 = JSON.parse(fs.readFileSync('data/tongjian/vol_002.json', 'utf8')).beats;
-            const vol3 = JSON.parse(fs.readFileSync('data/tongjian/vol_003_demo.json', 'utf8')).beats;
-            const factions = JSON.parse(fs.readFileSync('data/tongjian/factions_zhanguo.json', 'utf8')).factions;
-            const personIds = new Set(persons.map((p) => p.id));
-            const beatIds = new Set(vol1.concat(vol2, vol3).map((b) => b.id));
-            assert.strictEqual(persons.length, 70, 'Expected 70 canonical persons, got ' + persons.length);
-            for (const p of persons) {
-              for (const r of (p.relations || [])) {
-                assert(personIds.has(r.targetId), 'Dangling relation targetId ' + r.targetId + ' on ' + p.id);
-              }
-              for (const bid of (p.relatedBeatIds || [])) {
-                assert(beatIds.has(bid), 'Dangling relatedBeatId ' + bid + ' on ' + p.id);
-              }
-            }
-            const catalog = { persons, beats: vol1.concat(vol2, vol3), factions };
-            assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog)[0].personId, 'bu_shang');
-            assert.strictEqual(Search.searchTongjianCatalog('吳起', catalog)[0].personId, 'wu_qi');
-            assert.strictEqual(Search.searchTongjianCatalog('Sun Bin', catalog, { locale: 'en' })[0].personId, 'sun_bin');
-            assert.strictEqual(Search.searchTongjianCatalog('Meng Ke', catalog, { locale: 'en' })[0].personId, 'meng_ke');
-            assert.strictEqual(Search.searchTongjianCatalog('Su Qin', catalog, { locale: 'en' })[0].personId, 'su_qin');
-            assert.strictEqual(Search.searchTongjianCatalog('Gongsun Yan', catalog, { locale: 'en' })[0].personId, 'gongsun_yan');
-            assert.strictEqual(Search.searchTongjianCatalog('Lord Mengchang', catalog, { locale: 'en' })[0].personId, 'tian_wen_mengchang');
-            const tianWenHits = Search.searchTongjianCatalog('田文', catalog).filter((h) => h.tongjianKind === 'tj_person').map((h) => h.personId);
-            assert(tianWenHits.includes('tian_wen_wei') && tianWenHits.includes('tian_wen_mengchang'), 'Search for 田文 must return both tian_wen_wei and tian_wen_mengchang');
-            assert.strictEqual(Search.searchTongjianCatalog('三家分晋', catalog)[0].beatId, 'tj_v001_b01');
-            assert.strictEqual(Search.searchTongjianCatalog('桂陵之战', catalog)[0].beatId, 'tj_v002_b13');
-            assert.strictEqual(Search.searchTongjianCatalog('丹阳之战', catalog)[0].beatId, 'tj_v003_b02');
-            assert.strictEqual(Search.searchTongjianCatalog('田齐', catalog)[0].factionId, 'qi');
-            assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog, { excludedPeople: new Set(['libai']) }).length, 0);
-            const merged = Search.mergeSearchResults([{ tongjianKind: 'tj_person', kind: 'person', titleZh: '卜商', score: 150 }], [{ kind: 'quiz', titleZh: 'Quiz', score: 200 }], 12);
-            assert(merged.every((item) => item.kind !== 'quiz'), 'quiz item leaked in mergeSearchResults');
-            console.log('PASS: XSS escaping, 70-person integrity, and search bridge checks passed');
-          "
+      - name: Run unified deterministic repo & scholarly integrity audit
+        run: node scripts/tongjian/audit_tongjian.js

@@ -14,7 +14,7 @@
  * Browser: window.TongjianFactionDrawer | Node: CommonJS exports for unit testing.
  */
 (function (root, factory) {
-  const exported = factory();
+  const exported = factory(root);
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
@@ -27,8 +27,13 @@
       }
     }
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
+
+  const CATALOG_DATA =
+    typeof module === 'object' && module.exports
+      ? require('./catalog_data.js')
+      : (root && root.TongjianCatalogData) || null;
 
   const DEFAULT_FACTIONS_URL = 'data/tongjian/factions_zhanguo.json';
 
@@ -308,57 +313,7 @@
     },
   });
 
-  const BUILTIN_BEAT_DIRECTORY = Object.freeze({
-    tj_v001_b01: { volumeUrl: 'data/tongjian/vol_001.json', year: -403, title: '三家分晋：初命韩赵魏为诸侯' },
-    tj_v001_b04: { volumeUrl: 'data/tongjian/vol_001.json', year: -400, title: '三晋伐楚、郑围阳翟与三君易位' },
-    tj_v001_b14: { volumeUrl: 'data/tongjian/vol_001.json', year: -387, title: '秦取南郑、魏文侯薨与吴起奔楚' },
-    tj_v001_b15: { volumeUrl: 'data/tongjian/vol_001.json', year: -386, title: '田氏代齐：初命田和为诸侯' },
-    tj_v001_b19: { volumeUrl: 'data/tongjian/vol_001.json', year: -381, title: '楚悼王薨与吴起变法遇害' },
-    tj_v001_b25: { volumeUrl: 'data/tongjian/vol_001.json', year: -375, title: '韩哀侯灭郑徙都新郑' },
-    tj_v001_b27: { volumeUrl: 'data/tongjian/vol_001.json', year: -372, title: '赵伐卫取都鄙七十三与魏败赵于北蔺' },
-    tj_v002_b01: { volumeUrl: 'data/tongjian/vol_002.json', year: -368, title: '齐伐魏取观津与赵侵齐取长城' },
-    tj_v002_b02: { volumeUrl: 'data/tongjian/vol_002.json', year: -366, title: '魏韩宅阳之会与秦败魏韩于洛阳' },
-    tj_v002_b03: { volumeUrl: 'data/tongjian/vol_002.json', year: -365, title: '魏伐宋' },
-    tj_v002_b04: { volumeUrl: 'data/tongjian/vol_002.json', year: -364, title: '石门之战：秦献公大败三晋' },
-    tj_v002_b05: { volumeUrl: 'data/tongjian/vol_002.json', year: -362, title: '浍水与少梁之战、秦孝公即位' },
-    tj_v002_b06: { volumeUrl: 'data/tongjian/vol_002.json', year: -361, title: '秦孝公下求贤令与卫鞅西入秦' },
-    tj_v002_b07: { volumeUrl: 'data/tongjian/vol_002.json', year: -359, title: '商鞅变法与徙木立信' },
-    tj_v002_b08: { volumeUrl: 'data/tongjian/vol_002.json', year: -358, title: '秦败韩师于西山' },
-    tj_v002_b09: { volumeUrl: 'data/tongjian/vol_002.json', year: -357, title: '魏韩会于鄗' },
-    tj_v002_b10: { volumeUrl: 'data/tongjian/vol_002.json', year: -356, title: '赵燕会于阿与赵齐宋会于平陆' },
-    tj_v002_b11: { volumeUrl: 'data/tongjian/vol_002.json', year: -355, title: '齐威王与魏惠王会田论宝' },
-    tj_v002_b12: { volumeUrl: 'data/tongjian/vol_002.json', year: -354, title: '秦取魏少梁与魏伐赵围邯郸' },
-    tj_v002_b13: { volumeUrl: 'data/tongjian/vol_002.json', year: -353, title: '桂陵之战：孙膑田忌围魏救赵' },
-    tj_v002_b14: { volumeUrl: 'data/tongjian/vol_002.json', year: -352, title: '秦大良造伐魏与诸侯围襄陵' },
-    tj_v002_b15: { volumeUrl: 'data/tongjian/vol_002.json', year: -351, title: '卫鞅降固阳、魏归邯郸与申不害相韩' },
-    tj_v002_b16: { volumeUrl: 'data/tongjian/vol_002.json', year: -350, title: '秦徙都咸阳、废井田开阡陌与置三十一县' },
-    tj_v002_b17: { volumeUrl: 'data/tongjian/vol_002.json', year: -348, title: '商鞅更为赋税法' },
-    tj_v002_b18: { volumeUrl: 'data/tongjian/vol_002.json', year: -347, title: '赵公子范袭邯郸败死' },
-    tj_v002_b19: { volumeUrl: 'data/tongjian/vol_002.json', year: -346, title: '卫贬号曰侯服属三晋与鲁景公立' },
-    tj_v002_b20: { volumeUrl: 'data/tongjian/vol_002.json', year: -344, title: '诸侯会于京师' },
-    tj_v002_b21: { volumeUrl: 'data/tongjian/vol_002.json', year: -343, title: '周显王致伯于秦与秦会诸侯于逢泽' },
-    tj_v002_b22: { volumeUrl: 'data/tongjian/vol_002.json', year: -341, title: '马陵之战：孙膑减灶破庞涓' },
-    tj_v002_b23: { volumeUrl: 'data/tongjian/vol_002.json', year: -340, title: '商鞅河西之战与魏徙大梁' },
-    tj_v002_b24: { volumeUrl: 'data/tongjian/vol_002.json', year: -338, title: '秦孝公薨与商鞅车裂' },
-    tj_v002_b25: { volumeUrl: 'data/tongjian/vol_002.json', year: -337, title: '韩相申不害卒' },
-    tj_v002_b26: { volumeUrl: 'data/tongjian/vol_002.json', year: -336, title: '孟子见梁惠王论仁义与利' },
-    tj_v002_b27: { volumeUrl: 'data/tongjian/vol_002.json', year: -335, title: '秦伐韩拔宜阳' },
-    tj_v002_b28: { volumeUrl: 'data/tongjian/vol_002.json', year: -334, title: '齐魏徐州相王与楚大败越尽取吴故地' },
-    tj_v002_b29: { volumeUrl: 'data/tongjian/vol_002.json', year: -333, title: '楚围徐州与苏秦合纵六国' },
-    tj_v002_b30: { volumeUrl: 'data/tongjian/vol_002.json', year: -332, title: '犀首破合纵与魏献阴晋于秦' },
-    tj_v002_b31: { volumeUrl: 'data/tongjian/vol_002.json', year: -330, title: '秦围焦曲沃与魏尽入河西地于秦' },
-    tj_v002_b32: { volumeUrl: 'data/tongjian/vol_002.json', year: -329, title: '秦渡河取汾阴皮氏拔焦与楚怀王立' },
-    tj_v002_b33: { volumeUrl: 'data/tongjian/vol_002.json', year: -328, title: '张仪取蒲阳、魏尽入上郡十五县于秦' },
-    tj_v002_b34: { volumeUrl: 'data/tongjian/vol_002.json', year: -327, title: '秦县义渠与归焦曲沃于魏' },
-    tj_v002_b35: { volumeUrl: 'data/tongjian/vol_002.json', year: -326, title: '赵武灵王即位尊礼肥义' },
-    tj_v002_b36: { volumeUrl: 'data/tongjian/vol_002.json', year: -325, title: '秦惠文王初称王与卫嗣君严法' },
-    tj_v002_b37: { volumeUrl: 'data/tongjian/vol_002.json', year: -324, title: '张仪伐魏取陕与苏秦奔齐反间' },
-    tj_v002_b38: { volumeUrl: 'data/tongjian/vol_002.json', year: -323, title: '张仪会齐楚于啮桑与韩燕称王' },
-    tj_v002_b39: { volumeUrl: 'data/tongjian/vol_002.json', year: -322, title: '张仪相魏与秦伐魏取曲沃平周' },
-    tj_v002_b40: { volumeUrl: 'data/tongjian/vol_002.json', year: -321, title: '周显王崩、田婴封薛与孟尝君养士' },
-    tj_v003_b01: { volumeUrl: 'data/tongjian/vol_003_demo.json', year: -316, title: '秦司马错伐灭巴蜀' },
-    tj_v003_b02: { volumeUrl: 'data/tongjian/vol_003_demo.json', year: -312, title: '丹阳之战破楚取汉中' },
-  });
+  const BUILTIN_BEAT_DIRECTORY = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || Object.freeze({});
 
   /* --------------------------------------------------------------------------
      Pure Helpers (strictly deterministic & unit-testable in Node)

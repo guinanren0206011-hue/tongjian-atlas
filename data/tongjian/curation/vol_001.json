@@ -1,0 +1,1640 @@
+{
+  "volume": 1,
+  "title": "周纪一",
+  "tactical": {
+    "-403": {
+      "title": "三家分晋：初命韩赵魏为诸侯",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_sanjia_fenjin_halo",
+          "label": "三家分晋（韩赵魏立国）",
+          "fromFaction": "周",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "halo",
+          "centerPlace": "安邑",
+          "radiusKm": 95,
+          "note": "前403年周威烈王册命韩、赵、魏为诸侯，《资治通鉴》由此开篇。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "周",
+          "tint": "#2585a3",
+          "fromPlace": "洛阳",
+          "toPlace": "安邑",
+          "label": "周室册命魏氏"
+        },
+        {
+          "faction": "周",
+          "tint": "#b54434",
+          "fromPlace": "洛阳",
+          "toPlace": "晋阳",
+          "label": "周室册命赵氏"
+        }
+      ]
+    },
+    "-400": {
+      "title": "吴起守西河与魏霸中原",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河西",
+          "resolvedCoord": [
+            110.12,
+            34.95
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            110.22,
+            35.25
+          ],
+          "status": "ambiguous"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hexi_to_wei",
+          "label": "魏据河西（吴起守西河）",
+          "fromFaction": "秦",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "polygon",
+          "polygon": [
+            [
+              109.52,
+              34.55
+            ],
+            [
+              110.28,
+              34.62
+            ],
+            [
+              110.48,
+              35.25
+            ],
+            [
+              110.56,
+              35.92
+            ],
+            [
+              109.95,
+              36.12
+            ],
+            [
+              109.42,
+              35.58
+            ],
+            [
+              109.38,
+              34.92
+            ]
+          ],
+          "note": "魏文侯任吴起为西河守，巩固黄河以西防线，压制秦国东出。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "安邑",
+          "toPlace": "河西",
+          "label": "吴起西出守西河"
+        }
+      ]
+    },
+    "-386": {
+      "title": "田氏代齐：初命田和为诸侯",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_tianshi_daiqi",
+          "label": "田氏代齐（七雄成型）",
+          "fromFaction": "齐",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "临淄",
+          "radiusKm": 85,
+          "note": "前386年周安王册命田和为齐侯，战国七雄格局最终成型。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "洛阳",
+          "toPlace": "临淄",
+          "label": "册命田和为齐侯"
+        }
+      ]
+    },
+    "-381": {
+      "title": "吴起奔楚变法与楚势北张",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢都",
+          "resolvedCoord": [
+            112.201,
+            30.351
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wuqi_chu_reform",
+          "label": "吴起变法强楚",
+          "fromFaction": "楚",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "郢都",
+          "radiusKm": 95,
+          "note": "吴起相楚悼王变法强兵，南平百越、北却三晋。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "安邑",
+          "toPlace": "郢都",
+          "label": "吴起去魏奔楚"
+        }
+      ]
+    },
+    "-375": {
+      "title": "韩哀侯灭郑徙都新郑",
+      "places": [
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zheng_to_han",
+          "label": "韩灭郑（徙都新郑）",
+          "fromFaction": "郑",
+          "toFaction": "韩",
+          "tint": "#d46b27",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.25,
+              34.15
+            ],
+            [
+              114.18,
+              34.05
+            ],
+            [
+              114.32,
+              34.62
+            ],
+            [
+              113.82,
+              34.88
+            ],
+            [
+              113.22,
+              34.68
+            ]
+          ],
+          "note": "前375年韩哀侯灭郑，自阳翟迁都新郑，中原小国进一步兼并。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "阳翟",
+          "toPlace": "新郑",
+          "label": "韩灭郑徙都"
+        }
+      ]
+    }
+  },
+  "annals": {
+    "-403": {
+      "title": "三家分晋：初命韩赵魏为诸侯",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阳",
+          "resolvedCoord": [
+            111.521,
+            36.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长子",
+          "resolvedCoord": [
+            112.881,
+            36.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.38,
+            38.31
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            110.22,
+            35.25
+          ],
+          "status": "ambiguous"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_sanjia_fenjin_halo",
+          "label": "三家分晋（韩赵魏立国）",
+          "fromFaction": "周",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "halo",
+          "centerPlace": "安邑",
+          "radiusKm": 95,
+          "note": "前403年周威烈王册命韩、赵、魏为诸侯，《资治通鉴》由此开篇。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "周",
+          "tint": "#7a4988",
+          "fromPlace": "洛阳",
+          "toPlace": "安邑",
+          "label": "周室册命魏氏"
+        },
+        {
+          "faction": "周",
+          "tint": "#b54434",
+          "fromPlace": "洛阳",
+          "toPlace": "晋阳",
+          "label": "周室册命赵氏"
+        },
+        {
+          "faction": "周",
+          "tint": "#d46b27",
+          "fromPlace": "洛阳",
+          "toPlace": "阳翟",
+          "label": "周室册命韩氏"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_si",
+          "surfaceForms": [
+            "文侯"
+          ],
+          "roleInBeat": "受命为诸侯 · 礼贤下士"
+        },
+        {
+          "personId": "zhao_wuxu",
+          "surfaceForms": [
+            "襄子",
+            "无恤"
+          ],
+          "roleInBeat": "晋阳破智伯 · 宽释豫让"
+        },
+        {
+          "personId": "zhao_jianzi",
+          "surfaceForms": [
+            "简子"
+          ],
+          "roleInBeat": "竹简立后 · 命尹铎治晋阳"
+        },
+        {
+          "personId": "han_kangzi",
+          "surfaceForms": [
+            "康子"
+          ],
+          "roleInBeat": "蓝台受辱 · 联手灭智"
+        },
+        {
+          "personId": "wei_huanzi",
+          "surfaceForms": [
+            "桓子"
+          ],
+          "roleInBeat": "姑予万家之邑 · 联手灭智"
+        },
+        {
+          "personId": "tian_zifang",
+          "surfaceForms": [
+            "子方"
+          ],
+          "roleInBeat": "谏明乐官 · 教子击"
+        }
+      ]
+    },
+    "-402": {
+      "title": "周威烈王崩与盗杀楚声王",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢都",
+          "resolvedCoord": [
+            112.201,
+            30.351
+          ],
+          "status": "verified"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "chu_daowang",
+          "surfaceForms": [
+            "悼王"
+          ],
+          "roleInBeat": "继立为楚王"
+        }
+      ]
+    },
+    "-401": {
+      "title": "秦伐魏至阳孤",
+      "places": [
+        {
+          "name": "雍城",
+          "resolvedCoord": [
+            107.381,
+            34.461
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳孤",
+          "resolvedCoord": [
+            111.67,
+            35.25
+          ],
+          "status": "ambiguous"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "雍城",
+          "toPlace": "安邑",
+          "label": "秦伐魏至阳孤"
+        }
+      ]
+    },
+    "-400": {
+      "title": "三晋伐楚、郑围阳翟与三君易位",
+      "places": [
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桑丘",
+          "resolvedCoord": [
+            114.95,
+            32.78
+          ],
+          "status": "ambiguous"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "安邑",
+          "toPlace": "桑丘",
+          "label": "三晋伐楚至桑丘"
+        },
+        {
+          "faction": "郑",
+          "tint": "#1c7eb2",
+          "fromPlace": "新郑",
+          "toPlace": "阳翟",
+          "label": "郑围韩阳翟"
+        }
+      ]
+    },
+    "-399": {
+      "title": "王子定奔晋与虢山崩壅河",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "虢山",
+          "resolvedCoord": [
+            111.18,
+            34.78
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-398": {
+      "title": "楚围郑与郑人杀相驷子阳",
+      "places": [
+        {
+          "name": "郢都",
+          "resolvedCoord": [
+            112.201,
+            30.351
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "郢都",
+          "toPlace": "新郑",
+          "label": "楚师北上围郑"
+        }
+      ]
+    },
+    "-397": {
+      "title": "聂政刺杀韩相侠累",
+      "places": [
+        {
+          "name": "濮阳",
+          "resolvedCoord": [
+            115.03,
+            35.76
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "轵",
+          "resolvedCoord": [
+            112.69,
+            35.07
+          ],
+          "status": "verified"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yan_sui",
+          "surfaceForms": [
+            "仲子"
+          ],
+          "roleInBeat": "重金托聂政报仇"
+        }
+      ]
+    },
+    "-396": {
+      "title": "郑弑繻公与宋悼公薨",
+      "places": [
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "商丘",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-394": {
+      "title": "齐伐鲁取最与郑负黍归韩",
+      "places": [
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲阜",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "负黍",
+          "resolvedCoord": [
+            113.03,
+            34.43
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-393": {
+      "title": "魏伐郑与晋烈公薨",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-391": {
+      "title": "秦取韩宜阳六邑与田和迁齐康公",
+      "places": [
+        {
+          "name": "雍城",
+          "resolvedCoord": [
+            107.381,
+            34.461
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宜阳",
+          "resolvedCoord": [
+            112.18,
+            34.52
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "雍城",
+          "toPlace": "宜阳",
+          "label": "秦伐韩宜阳取六邑"
+        }
+      ]
+    },
+    "-390": {
+      "title": "秦晋武城之战与鲁败齐于平陆",
+      "places": [
+        {
+          "name": "武城",
+          "resolvedCoord": [
+            109.9,
+            34.58
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            115.07,
+            34.43
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "平陆",
+          "resolvedCoord": [
+            116.49,
+            35.72
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-389": {
+      "title": "田和浊泽之会请为诸侯",
+      "places": [
+        {
+          "name": "浊泽",
+          "resolvedCoord": [
+            113.85,
+            34.22
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-387": {
+      "title": "秦取南郑、魏文侯薨与吴起奔楚",
+      "places": [
+        {
+          "name": "雍城",
+          "resolvedCoord": [
+            107.381,
+            34.461
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南郑",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            110.22,
+            35.25
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "郢都",
+          "resolvedCoord": [
+            112.201,
+            30.351
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_nanzheng_to_qin",
+          "label": "秦伐蜀取南郑",
+          "fromFaction": "蜀",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "南郑",
+          "radiusKm": 65,
+          "note": "前387年秦伐蜀夺取汉中要地南郑。"
+        },
+        {
+          "id": "patch_wuqi_chu_reform",
+          "label": "吴起奔楚变法强楚",
+          "fromFaction": "楚",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "郢都",
+          "radiusKm": 95,
+          "note": "魏武侯疑吴起，吴起奔楚相楚悼王变法强兵，南平百越、北却三晋、西伐秦。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "雍城",
+          "toPlace": "南郑",
+          "label": "秦伐蜀取南郑"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "安邑",
+          "toPlace": "郢都",
+          "label": "吴起去魏奔楚"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ji",
+          "surfaceForms": [
+            "武侯"
+          ],
+          "excludeForms": [
+            "赵武侯"
+          ],
+          "roleInBeat": "继立泛舟西河 · 疑忌吴起"
+        }
+      ]
+    },
+    "-386": {
+      "title": "田氏代齐：初命田和为诸侯",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_tianshi_daiqi",
+          "label": "田氏代齐（七雄成型）",
+          "fromFaction": "齐",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "临淄",
+          "radiusKm": 85,
+          "note": "前386年周安王册命田和为齐侯，战国七雄格局最终成型。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "洛阳",
+          "toPlace": "临淄",
+          "label": "册命田和为齐侯"
+        },
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "安邑",
+          "toPlace": "邯郸",
+          "label": "赵朝合魏袭邯郸"
+        }
+      ]
+    },
+    "-385": {
+      "title": "秦献公归立与韩取郑阳城",
+      "places": [
+        {
+          "name": "河西",
+          "resolvedCoord": [
+            110.12,
+            34.95
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "雍城",
+          "resolvedCoord": [
+            107.381,
+            34.461
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳城",
+          "resolvedCoord": [
+            113.14,
+            34.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "阳翟",
+          "toPlace": "阳城",
+          "label": "韩伐郑取阳城"
+        }
+      ]
+    },
+    "-383": {
+      "title": "魏败赵师于兔台",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "兔台",
+          "resolvedCoord": [
+            114.8,
+            36.15
+          ],
+          "status": "ambiguous"
+        }
+      ]
+    },
+    "-382": {
+      "title": "日全食",
+      "places": []
+    },
+    "-381": {
+      "title": "楚悼王薨与吴起变法遇害",
+      "places": [
+        {
+          "name": "郢都",
+          "resolvedCoord": [
+            112.201,
+            30.351
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wuqi_death_chu",
+          "label": "吴起遇害与楚变法中止",
+          "fromFaction": "楚",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "郢都",
+          "radiusKm": 80,
+          "note": "前381年楚悼王薨，贵戚大臣射杀吴起，肃王夷乱党七十余家，变法遂止。"
+        }
+      ]
+    },
+    "-380": {
+      "title": "齐伐燕取桑丘与三晋伐齐",
+      "places": [
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟城",
+          "resolvedCoord": [
+            116.321,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桑丘",
+          "resolvedCoord": [
+            115.65,
+            39.02
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "临淄",
+          "toPlace": "桑丘",
+          "label": "齐伐燕取桑丘"
+        }
+      ]
+    },
+    "-379": {
+      "title": "姜齐绝祀、田氏尽并齐与齐威王立",
+      "places": [
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "濮阳",
+          "resolvedCoord": [
+            115.03,
+            35.76
+          ],
+          "status": "verified"
+        }
+      ]
+    },
+    "-378": {
+      "title": "狄败魏于浍与三晋伐齐至灵丘",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "灵丘",
+          "resolvedCoord": [
+            116.24,
+            36.85
+          ],
+          "status": "ambiguous"
+        }
+      ]
+    },
+    "-377": {
+      "title": "蜀取楚兹方与子思论卫政",
+      "places": [
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "兹方",
+          "resolvedCoord": [
+            109.58,
+            31.02
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "濮阳",
+          "resolvedCoord": [
+            115.03,
+            35.76
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀",
+          "tint": "#8c6239",
+          "fromPlace": "成都",
+          "toPlace": "兹方",
+          "label": "蜀伐楚取兹方"
+        }
+      ]
+    },
+    "-376": {
+      "title": "周安王崩与三晋废晋靖公分其地",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jin_extinction",
+          "label": "三晋废晋靖公尽分其地",
+          "fromFaction": "晋",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "halo",
+          "centerPlace": "安邑",
+          "radiusKm": 85,
+          "note": "前376年魏、韩、赵共废晋靖公为庶人，瓜分残余晋地，唐叔绝祀。"
+        }
+      ]
+    },
+    "-375": {
+      "title": "韩哀侯灭郑徙都新郑",
+      "places": [
+        {
+          "name": "阳翟",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zheng_to_han",
+          "label": "韩灭郑（徙都新郑）",
+          "fromFaction": "郑",
+          "toFaction": "韩",
+          "tint": "#d46b27",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.25,
+              34.15
+            ],
+            [
+              114.18,
+              34.05
+            ],
+            [
+              114.32,
+              34.62
+            ],
+            [
+              113.82,
+              34.88
+            ],
+            [
+              113.22,
+              34.68
+            ]
+          ],
+          "note": "前375年韩哀侯灭郑，自阳翟迁都新郑，中原小国进一步兼并。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "阳翟",
+          "toPlace": "新郑",
+          "label": "韩灭郑徙都"
+        }
+      ]
+    },
+    "-373": {
+      "title": "燕鲁魏三路伐齐与三国君薨",
+      "places": [
+        {
+          "name": "蓟城",
+          "resolvedCoord": [
+            116.321,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲阜",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳关",
+          "resolvedCoord": [
+            117.08,
+            35.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "博陵",
+          "resolvedCoord": [
+            116.15,
+            36.45
+          ],
+          "status": "ambiguous"
+        }
+      ]
+    },
+    "-372": {
+      "title": "赵伐卫取都鄙七十三与魏败赵于北蔺",
+      "places": [
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "濮阳",
+          "resolvedCoord": [
+            115.03,
+            35.76
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北蔺",
+          "resolvedCoord": [
+            111.14,
+            37.52
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhao_wei_dubi73",
+          "label": "赵伐卫取都鄙七十三",
+          "fromFaction": "卫",
+          "toFaction": "赵",
+          "tint": "#b54434",
+          "mode": "halo",
+          "centerPlace": "濮阳",
+          "radiusKm": 65,
+          "note": "前372年赵成侯伐卫，夺取都鄙七十三邑，卫国益弱。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "濮阳",
+          "label": "赵伐卫取都鄙七十三"
+        }
+      ]
+    },
+    "-371": {
+      "title": "魏取楚鲁阳、严遂弑韩哀侯与魏国争立",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁阳",
+          "resolvedCoord": [
+            112.9,
+            33.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luyang_to_wei",
+          "label": "魏伐楚取鲁阳",
+          "fromFaction": "楚",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "halo",
+          "centerPlace": "鲁阳",
+          "radiusKm": 55,
+          "note": "前371年魏伐楚夺取南阳门户鲁阳。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "安邑",
+          "toPlace": "鲁阳",
+          "label": "魏伐楚取鲁阳"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ying",
+          "surfaceForms": [
+            "罃"
+          ],
+          "roleInBeat": "与公中缓争立"
+        }
+      ]
+    },
+    "-370": {
+      "title": "齐威王来朝与烹阿封即墨",
+      "places": [
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "即墨",
+          "resolvedCoord": [
+            120.451,
+            36.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东阿",
+          "resolvedCoord": [
+            116.25,
+            36.33
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鄄",
+          "resolvedCoord": [
+            115.51,
+            35.56
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "怀",
+          "resolvedCoord": [
+            113.18,
+            35.06
+          ],
+          "status": "verified"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qi_weiwang",
+          "surfaceForms": [
+            "威王"
+          ],
+          "roleInBeat": "朝周烈王 · 封即墨烹阿"
+        }
+      ]
+    },
+    "-369": {
+      "title": "周烈王崩与韩赵伐魏浊泽之战",
+      "places": [
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            110.951,
+            35.121
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "浊泽",
+          "resolvedCoord": [
+            110.85,
+            34.93
+          ],
+          "status": "ambiguous"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "新郑",
+          "toPlace": "安邑",
+          "label": "韩师伐魏至浊泽"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "安邑",
+          "label": "赵师合韩伐魏"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ying",
+          "surfaceForms": [
+            "罃"
+          ],
+          "roleInBeat": "浊泽被围脱险即位"
+        }
+      ]
+    }
+  }
+}
