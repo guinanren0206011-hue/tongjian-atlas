@@ -8,6 +8,7 @@
  * Usage:
  *   node scripts/tongjian/verify_live.js
  *   node scripts/tongjian/verify_live.js --vols 1,2
+ *   node scripts/tongjian/verify_live.js --vols all
  *   node scripts/tongjian/verify_live.js --vols 1,2 --screenshots ./tmp_shots
  *   node scripts/tongjian/verify_live.js --vols 2 --skip-mobile --port 18810
  *
@@ -41,13 +42,25 @@ const MIME = {
 
 const FORBIDDEN_HOST_RE = /(?:deanchen\.me|busuanzi|atlas_track|feedback\.deanchen\.me)/i;
 
+function getDefaultVols() {
+  const complete = (CatalogData.VOLUMES_CATALOG || [])
+    .filter((v) => !v.isDemo)
+    .map((v) => v.volume);
+  return complete.length > 0 ? complete : [1, 2];
+}
+
+function getAllCatalogVols() {
+  return (CatalogData.VOLUMES_CATALOG || []).map((v) => v.volume);
+}
+
 function printUsage() {
+  const defaultVolsStr = getDefaultVols().join(',');
   console.log(
     [
       'Usage: node scripts/tongjian/verify_live.js [options]',
       '',
       'Options:',
-      '  --vols <list>          Comma-separated volume numbers to sweep (default: 1,2)',
+      `  --vols <list|all>      Comma-separated volume numbers or "all" (default: ${defaultVolsStr}, all non-demo catalog volumes)`,
       '  --screenshots <dir>    Optional output directory for PNG snapshots (disabled by default)',
       '  --skip-mobile          Skip 390x844 mobile viewport verification (default: false)',
       '  --port <num>           Local HTTP server port (default: 18799)',
@@ -58,7 +71,7 @@ function printUsage() {
 
 function parseArgs(argv) {
   const opts = {
-    vols: [1, 2],
+    vols: getDefaultVols(),
     screenshotsDir: null,
     skipMobile: false,
     port: 18799,
@@ -73,12 +86,16 @@ function parseArgs(argv) {
     } else if (arg === '--vols' || arg.startsWith('--vols=')) {
       const raw = arg.includes('=') ? arg.slice('--vols='.length) : argv[++i];
       if (!raw) throw new Error('Missing value for --vols');
-      const nums = raw
-        .split(',')
-        .map((s) => Number(s.trim()))
-        .filter((n) => Number.isInteger(n) && n > 0);
-      if (nums.length === 0) throw new Error(`Invalid --vols value: "${raw}"`);
-      opts.vols = Array.from(new Set(nums));
+      if (raw.trim().toLowerCase() === 'all') {
+        opts.vols = getAllCatalogVols();
+      } else {
+        const nums = raw
+          .split(',')
+          .map((s) => Number(s.trim()))
+          .filter((n) => Number.isInteger(n) && n > 0);
+        if (nums.length === 0) throw new Error(`Invalid --vols value: "${raw}"`);
+        opts.vols = Array.from(new Set(nums));
+      }
     } else if (arg === '--screenshots' || arg.startsWith('--screenshots=')) {
       const raw = arg.includes('=') ? arg.slice('--screenshots='.length) : argv[++i];
       if (!raw) throw new Error('Missing value for --screenshots');
@@ -274,24 +291,61 @@ class CDP {
   }
 }
 
-async function waitForReady(cdp) {
+async function waitForReady(cdp, minBeats = 1) {
   const expectedPersons = CatalogData.STATS.personCount;
-  const expectedVol1Beats = CatalogData.STATS.perVolume[1].beatCount;
+  const requiredBeats = Number.isInteger(minBeats) && minBeats > 0 ? minBeats : 1;
   for (let i = 0; i < 80; i++) {
-    const ready = await cdp.evalExpr(`Boolean(
-      window.atlasApp &&
-      window.TongjianCatalogData &&
-      window.TongjianReader && window.TongjianReader.getState().beatCount >= ${expectedVol1Beats} &&
-      window.TongjianPersonDrawer && window.TongjianPersonDrawer.getState().personCount >= ${expectedPersons} &&
-      window.TongjianFactionDrawer && window.TongjianFactionDrawer.getState().factionsLoaded &&
-      window.TongjianPersonGraph &&
-      window.TongjianAboutModal && window.TongjianAboutModal.getState().mounted &&
-      window.TongjianSearchBridge && window.TongjianSearchBridge.getState().hooked
-    )`);
+    const ready = await cdp.evalExpr(`(() => {
+      if (!window.atlasApp || !window.TongjianCatalogData || !window.TongjianReader) return false;
+      const st = window.TongjianReader.getState();
+      return Boolean(
+        st &&
+        st.beatCount >= ${requiredBeats} &&
+        st.currentBeat !== null &&
+        window.TongjianPersonDrawer && window.TongjianPersonDrawer.getState().personCount >= ${expectedPersons} &&
+        window.TongjianFactionDrawer && window.TongjianFactionDrawer.getState().factionsLoaded &&
+        window.TongjianPersonGraph &&
+        window.TongjianAboutModal && window.TongjianAboutModal.getState().mounted &&
+        window.TongjianSearchBridge && window.TongjianSearchBridge.getState().hooked
+      );
+    })()`);
     if (ready) return;
     await sleep(150);
   }
   throw new Error('Timed out waiting for Tongjian Atlas modules to initialize');
+}
+
+async function waitForLoadEvent(cdp, triggerFn) {
+  let resolved = false;
+  let resolveLoad;
+  const loadPromise = new Promise((res) => {
+    resolveLoad = res;
+  });
+  const handler = () => {
+    if (!resolved) {
+      resolved = true;
+      resolveLoad();
+    }
+  };
+  cdp.on('Page.loadEventFired', handler);
+  try {
+    await triggerFn();
+    await Promise.race([loadPromise, sleep(8000)]);
+  } finally {
+    const arr = cdp.handlers.get('Page.loadEventFired');
+    if (arr) {
+      const idx = arr.indexOf(handler);
+      if (idx >= 0) arr.splice(idx, 1);
+    }
+  }
+}
+
+async function navigateFresh(cdp, url, minBeats = 1) {
+  // Bounce through about:blank so hash-only targets still execute a full cold boot instead of hashchange.
+  await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url: 'about:blank' }));
+  await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url }));
+  await waitForReady(cdp, minBeats);
+  await sleep(200);
 }
 
 async function cleanupDirWithRetry(dirPath) {
@@ -362,8 +416,15 @@ async function runSuite() {
     await cdp.send('Network.enable');
 
     const cspViolations = [];
+    const domCspViolations = [];
     const pageErrors = [];
     const forbiddenReqs = [];
+    const collectDomCsp = async () => {
+      try {
+        const evs = await cdp.evalExpr(`window.__tjCspEvents || []`);
+        if (Array.isArray(evs) && evs.length) domCspViolations.push(...evs);
+      } catch (_) {}
+    };
 
     cdp.on('Runtime.exceptionThrown', (p) => {
       pageErrors.push(p.exceptionDetails && (p.exceptionDetails.text || p.exceptionDetails.exception?.description));
@@ -805,6 +866,476 @@ async function runSuite() {
     assert.strictEqual(aboutEsc.readerStillOpen, true, 'Escape collapsed reader panel');
     console.log('[PASS] About modal tri-locale (zh / zh-tw / en) & Escape close verified');
 
+    const vol1Meta = CatalogData.VOLUMES_CATALOG.find((v) => v.volume === 1);
+    const vol2Meta = CatalogData.VOLUMES_CATALOG.find((v) => v.volume === 2);
+    assert(vol1Meta && vol2Meta, 'VOLUMES_CATALOG must include Vol 1 and Vol 2');
+
+    const crossVolCheck = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl(${JSON.stringify(vol1Meta.url)}, {
+        initialIndex: ${vol1Meta.beatCount - 1},
+        syncMap: true,
+      });
+      await new Promise((r) => setTimeout(r, 150));
+      const nextBtn = document.getElementById('tj-beat-next');
+      const prevBtn = document.getElementById('tj-beat-prev');
+      const startState = window.TongjianReader.getState();
+      const nextDisabledAtVol1End = Boolean(nextBtn && nextBtn.disabled);
+      const nextTextAtVol1End = nextBtn ? nextBtn.textContent.trim() : '';
+
+      nextBtn.click();
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.volumeNumber === 2 && st.currentIndex === 0 && st.currentYear === -368) break;
+        await new Promise((r) => setTimeout(r, 80));
+      }
+      await new Promise((r) => setTimeout(r, 80));
+      const afterNext = window.TongjianReader.getState();
+      const prevDisabledAtVol2Start = Boolean(prevBtn && prevBtn.disabled);
+      const prevTextAtVol2Start = prevBtn ? prevBtn.textContent.trim() : '';
+
+      prevBtn.click();
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.volumeNumber === 1 && st.currentIndex === ${vol1Meta.beatCount - 1} && st.currentYear === -369) break;
+        await new Promise((r) => setTimeout(r, 80));
+      }
+      await new Promise((r) => setTimeout(r, 80));
+      const afterPrev = window.TongjianReader.getState();
+
+      return {
+        startVol: startState.volumeNumber,
+        startYear: startState.currentYear,
+        nextDisabledAtVol1End,
+        nextTextAtVol1End,
+        afterNextVol: afterNext.volumeNumber,
+        afterNextIdx: afterNext.currentIndex,
+        afterNextYear: afterNext.currentYear,
+        prevDisabledAtVol2Start,
+        prevTextAtVol2Start,
+        afterPrevVol: afterPrev.volumeNumber,
+        afterPrevIdx: afterPrev.currentIndex,
+        afterPrevYear: afterPrev.currentYear,
+        afterPrevBeatId: afterPrev.currentBeat ? afterPrev.currentBeat.id : null,
+      };
+    })()`);
+    assert.strictEqual(crossVolCheck.startVol, 1);
+    assert.strictEqual(crossVolCheck.startYear, -369);
+    assert.strictEqual(crossVolCheck.nextDisabledAtVol1End, false, '#tj-beat-next must be enabled at Vol 1 last beat');
+    assert(
+      crossVolCheck.nextTextAtVol1End.includes('下一卷'),
+      `#tj-beat-next at Vol 1 end must read 下一卷, got "${crossVolCheck.nextTextAtVol1End}"`
+    );
+    assert.strictEqual(crossVolCheck.afterNextVol, 2, 'Clicking 下一卷 did not advance to Vol 2');
+    assert.strictEqual(crossVolCheck.afterNextIdx, 0, 'Clicking 下一卷 did not land on Vol 2 beat 0');
+    assert.strictEqual(crossVolCheck.afterNextYear, -368, 'Vol 2 beat 0 year mismatch');
+    assert.strictEqual(crossVolCheck.prevDisabledAtVol2Start, false, '#tj-beat-prev must be enabled at Vol 2 beat 0');
+    assert(
+      crossVolCheck.prevTextAtVol2Start.includes('上一卷'),
+      `#tj-beat-prev at Vol 2 start must read 上一卷, got "${crossVolCheck.prevTextAtVol2Start}"`
+    );
+    assert.strictEqual(crossVolCheck.afterPrevVol, 1, 'Clicking 上一卷 did not step back to Vol 1');
+    assert.strictEqual(crossVolCheck.afterPrevIdx, vol1Meta.beatCount - 1, 'Clicking 上一卷 did not land on Vol 1 last beat');
+    assert.strictEqual(crossVolCheck.afterPrevYear, -369, 'Vol 1 last beat year mismatch');
+    assert.strictEqual(crossVolCheck.afterPrevBeatId, 'tj_v001_b30');
+
+    try {
+      await cdp.send('Browser.grantPermissions', {
+        origin: `http://127.0.0.1:${httpPort}`,
+        permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'],
+      });
+    } catch (_) {}
+
+    const shareMeta = await cdp.evalExpr(`(() => {
+      const btn = document.getElementById('tj-btn-share-beat');
+      if (!btn) return { found: false };
+      btn.scrollIntoView({ block: 'center', inline: 'nearest' });
+      const rect = btn.getBoundingClientRect();
+      const cs = getComputedStyle(btn);
+      const visible = rect.width > 0 && rect.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden';
+      const shareUrl =
+        typeof window.TongjianReader.getCurrentBeatShareUrl === 'function'
+          ? window.TongjianReader.getCurrentBeatShareUrl()
+          : '';
+      return {
+        found: true,
+        visible,
+        shareUrl,
+        cx: rect.left + rect.width / 2,
+        cy: rect.top + rect.height / 2,
+      };
+    })()`);
+    assert.strictEqual(shareMeta.found, true, 'Missing #tj-btn-share-beat button');
+    assert.strictEqual(shareMeta.visible, true, '#tj-btn-share-beat must be visible on desktop');
+    await cdp.send('Page.bringToFront');
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: shareMeta.cx, y: shareMeta.cy, button: 'none' });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: shareMeta.cx, y: shareMeta.cy, button: 'left', clickCount: 1 });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: shareMeta.cx, y: shareMeta.cy, button: 'left', clickCount: 1 });
+    const shareCheck = await cdp.evalExpr(`(async () => {
+      const btn = document.getElementById('tj-btn-share-beat');
+      for (let i = 0; i < 20; i++) {
+        if (btn.classList.contains('is-copied') && btn.getAttribute('data-last-share-url')) break;
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      let clipboardText = '';
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+          clipboardText = await navigator.clipboard.readText();
+        }
+      } catch (_) {}
+      return {
+        lastShareUrl: btn.getAttribute('data-last-share-url') || '',
+        isCopied: btn.classList.contains('is-copied'),
+        btnText: (btn.textContent || '').trim(),
+        clipboardText,
+      };
+    })()`);
+    assert(
+      shareMeta.shareUrl.endsWith('#beat=tj_v001_b30'),
+      `getCurrentBeatShareUrl() must end with #beat=tj_v001_b30, got "${shareMeta.shareUrl}"`
+    );
+    assert(
+      shareCheck.lastShareUrl.includes('#beat=tj_v001_b30'),
+      `data-last-share-url must contain #beat=tj_v001_b30, got "${shareCheck.lastShareUrl}"`
+    );
+    assert.strictEqual(
+      shareCheck.isCopied,
+      true,
+      `#tj-btn-share-beat did not enter .is-copied feedback state (text="${shareCheck.btnText}")`
+    );
+    if (shareCheck.clipboardText) {
+      assert(
+        shareCheck.clipboardText.endsWith('#beat=tj_v001_b30'),
+        `Clipboard content mismatch: "${shareCheck.clipboardText}"`
+      );
+    }
+
+    const storagePrep = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl(${JSON.stringify(vol2Meta.url)}, {
+        initialIndex: 5,
+        syncMap: true,
+      });
+      await new Promise((r) => setTimeout(r, 150));
+      if (!window.TongjianReader.getState().translationExpanded) {
+        document.getElementById('tj-translation-toggle').click();
+        await new Promise((r) => setTimeout(r, 80));
+      }
+      const st = window.TongjianReader.getState();
+      return {
+        beatId: st.currentBeat ? st.currentBeat.id : null,
+        translationExpanded: st.translationExpanded,
+        rawStored: localStorage.getItem('tongjian_reader_state_v1') || '',
+      };
+    })()`);
+    assert.strictEqual(storagePrep.beatId, 'tj_v002_b06', 'Failed to select Vol 2 beat index 5 (tj_v002_b06)');
+    assert.strictEqual(storagePrep.translationExpanded, true, 'Failed to expand translation toggle');
+    assert(
+      storagePrep.rawStored.includes('tj_v002_b06'),
+      `localStorage state missing tj_v002_b06: "${storagePrep.rawStored}"`
+    );
+
+    await collectDomCsp();
+    await navigateFresh(cdp, `http://127.0.0.1:${httpPort}/`);
+    const restoredState = await cdp.evalExpr(`(() => {
+      const st = window.TongjianReader.getState();
+      return {
+        volumeNumber: st.volumeNumber,
+        beatId: st.currentBeat ? st.currentBeat.id : null,
+        translationExpanded: st.translationExpanded,
+      };
+    })()`);
+    assert.strictEqual(restoredState.volumeNumber, 2, 'Reload did not restore Vol 2 from localStorage');
+    assert.strictEqual(restoredState.beatId, 'tj_v002_b06', 'Reload did not restore tj_v002_b06 from localStorage');
+    assert.strictEqual(restoredState.translationExpanded, true, 'Reload did not restore translationExpanded === true');
+
+    const deepLinkBeatId = 'tj_v002_b22';
+    const deepLinkMeta = CatalogData.BEAT_BY_ID[deepLinkBeatId];
+    assert(
+      deepLinkMeta && deepLinkMeta.year === -341 && deepLinkMeta.title.includes('马陵之战'),
+      `Expected ${deepLinkBeatId} to be -341 马陵之战`
+    );
+    await collectDomCsp();
+    await navigateFresh(cdp, `http://127.0.0.1:${httpPort}/#beat=${deepLinkBeatId}`);
+    const deepLinkState = await cdp.evalExpr(`(() => {
+      const st = window.TongjianReader.getState();
+      return {
+        volumeNumber: st.volumeNumber,
+        beatId: st.currentBeat ? st.currentBeat.id : null,
+        currentYear: st.currentYear,
+        beatTitle: st.currentBeat ? st.currentBeat.title : '',
+        translationExpanded: st.translationExpanded,
+      };
+    })()`);
+    assert.strictEqual(deepLinkState.volumeNumber, 2, 'Deep-link did not boot into Vol 2');
+    assert.strictEqual(deepLinkState.beatId, deepLinkBeatId, `Deep-link did not override localStorage to ${deepLinkBeatId}`);
+    assert.strictEqual(deepLinkState.currentYear, -341, 'Deep-link year mismatch (expected -341)');
+    assert(deepLinkState.beatTitle.includes('马陵之战'), 'Deep-link beat title mismatch: ' + deepLinkState.beatTitle);
+    assert.strictEqual(
+      deepLinkState.translationExpanded,
+      true,
+      'Deep-link boot must preserve stored translationExpanded === true'
+    );
+    console.log(
+      '[PASS] Cross-volume stepping (Vol 1 <-> Vol 2), share link copy, localStorage restore & #beat= deep-link override'
+    );
+
+    await collectDomCsp();
+    await cdp.evalExpr(`(() => {
+      localStorage.removeItem('tongjian_reader_state_v1');
+    })()`);
+    await navigateFresh(cdp, `http://127.0.0.1:${httpPort}/`);
+    const cleanReset = await cdp.evalExpr(`(() => {
+      const st = window.TongjianReader.getState();
+      return {
+        volumeNumber: st.volumeNumber,
+        currentIndex: st.currentIndex,
+        translationExpanded: st.translationExpanded,
+      };
+    })()`);
+    assert.strictEqual(cleanReset.volumeNumber, 1, 'Clean reset did not restore Vol 1');
+    assert.strictEqual(cleanReset.currentIndex, 0, 'Clean reset did not restore beat 0');
+    assert.strictEqual(cleanReset.translationExpanded, false, 'Clean reset did not collapse translation');
+
+    // ---------------- SHIFT + ARROW (±10 YEARS) SYNC REGRESSION ----------------
+    await cdp.send('Page.bringToFront');
+    await cdp.evalExpr(`(() => {
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+    })()`);
+
+    const dispatchShiftArrow = async (key) => {
+      const vk = key === 'ArrowRight' ? 39 : 37;
+      await cdp.send('Input.dispatchKeyEvent', {
+        type: 'rawKeyDown',
+        key,
+        code: key,
+        windowsVirtualKeyCode: vk,
+        modifiers: 8,
+      });
+      await cdp.send('Input.dispatchKeyEvent', {
+        type: 'keyUp',
+        key,
+        code: key,
+        windowsVirtualKeyCode: vk,
+        modifiers: 8,
+      });
+    };
+
+    const readShiftState = () =>
+      cdp.evalExpr(`(() => {
+        const st = window.TongjianReader.getState();
+        const ov = window.TongjianOverlay && typeof window.TongjianOverlay.getState === 'function'
+          ? window.TongjianOverlay.getState()
+          : null;
+        const ovRoot = document.getElementById('tongjian-overlay');
+        return {
+          volumeNumber: st.volumeNumber,
+          readerYear: st.currentYear,
+          atlasYear: window.atlasApp ? window.atlasApp.year : null,
+          yearInput: (document.getElementById('tj-year-input') || {}).value || '',
+          eraReadout: (document.getElementById('tj-era-readout') || {}).textContent || '',
+          yearFeedback: (document.getElementById('tj-year-feedback') || {}).textContent || '',
+          beatId: st.currentBeat ? st.currentBeat.id : null,
+          overlayBeatId: ov ? ov.beatId : null,
+          overlayYear: ovRoot ? ovRoot.getAttribute('data-year') : null,
+        };
+      })()`);
+
+    const shiftInit = await readShiftState();
+    assert.strictEqual(shiftInit.readerYear, -403, 'Shift+Arrow test must start at -403');
+    assert.strictEqual(shiftInit.beatId, 'tj_v001_b01', 'Shift+Arrow test must start at tj_v001_b01');
+
+    await dispatchShiftArrow('ArrowRight');
+    await sleep(200);
+    const shiftRight1 = await readShiftState();
+    assert.strictEqual(shiftRight1.readerYear, -393, 'Shift+ArrowRight did not advance readerYear to -393');
+    assert.strictEqual(shiftRight1.atlasYear, -393, 'Shift+ArrowRight did not sync atlasApp.year to -393');
+    assert.strictEqual(shiftRight1.yearInput, '-393', 'Shift+ArrowRight did not sync #tj-year-input to -393');
+    assert.strictEqual(shiftRight1.beatId, 'tj_v001_b10', 'Shift+ArrowRight did not select tj_v001_b10');
+    assert.strictEqual(shiftRight1.overlayBeatId, 'tj_v001_b10', 'Shift+ArrowRight did not sync TongjianOverlay to tj_v001_b10');
+
+    await dispatchShiftArrow('ArrowLeft');
+    await sleep(200);
+    const shiftLeft1 = await readShiftState();
+    assert.strictEqual(shiftLeft1.readerYear, -403, 'Shift+ArrowLeft did not step readerYear back to -403');
+    assert.strictEqual(shiftLeft1.atlasYear, -403, 'Shift+ArrowLeft did not sync atlasApp.year back to -403');
+    assert.strictEqual(shiftLeft1.yearInput, '-403', 'Shift+ArrowLeft did not sync #tj-year-input back to -403');
+    assert.strictEqual(shiftLeft1.beatId, 'tj_v001_b01', 'Shift+ArrowLeft did not re-select tj_v001_b01');
+    assert.strictEqual(shiftLeft1.overlayBeatId, 'tj_v001_b01', 'Shift+ArrowLeft did not sync TongjianOverlay back to tj_v001_b01');
+
+    // Jump to Vol 1 -373 (tj_v001_b26), then Shift+ArrowRight -> -363 (non-beat year) -> Shift+ArrowRight -> -353 (Vol 2 tj_v002_b13)
+    await cdp.evalExpr(`window.TongjianReader.setYear(-373, { syncMap: true })`);
+    await sleep(160);
+    const shiftAt373 = await readShiftState();
+    assert.strictEqual(shiftAt373.readerYear, -373, 'Failed to position at -373');
+    assert.strictEqual(shiftAt373.beatId, 'tj_v001_b26', 'Expected tj_v001_b26 at -373');
+
+    await dispatchShiftArrow('ArrowRight');
+    await sleep(200);
+    const shiftNonBeat = await readShiftState();
+    assert.strictEqual(shiftNonBeat.readerYear, -363, 'Shift+ArrowRight from -373 did not land on non-beat year -363');
+    assert.strictEqual(shiftNonBeat.atlasYear, -363, 'Non-beat year -363 did not sync atlasApp.year');
+    assert.strictEqual(shiftNonBeat.yearInput, '-363', 'Non-beat year -363 did not sync #tj-year-input');
+    assert(shiftNonBeat.eraReadout.includes('公元前 363 年'), `Unexpected eraReadout at -363: "${shiftNonBeat.eraReadout}"`);
+    assert(shiftNonBeat.yearFeedback.includes('无独立事件节'), `Expected non-beat feedback at -363, got "${shiftNonBeat.yearFeedback}"`);
+    assert.strictEqual(shiftNonBeat.overlayYear, '-363', 'Non-beat year -363 did not sync TongjianOverlay data-year');
+
+    await dispatchShiftArrow('ArrowRight');
+    for (let i = 0; i < 50; i++) {
+      const cur = await readShiftState();
+      if (cur.volumeNumber === 2 && cur.beatId === 'tj_v002_b13' && cur.atlasYear === -353) break;
+      await sleep(80);
+    }
+    await sleep(120);
+    const shiftCrossVol = await readShiftState();
+    assert.strictEqual(shiftCrossVol.volumeNumber, 2, 'Shift+ArrowRight from -363 did not cross into Vol 2');
+    assert.strictEqual(shiftCrossVol.readerYear, -353, 'Cross-volume Shift+ArrowRight did not reach -353');
+    assert.strictEqual(shiftCrossVol.atlasYear, -353, 'Cross-volume Shift+ArrowRight did not sync atlasApp.year to -353');
+    assert.strictEqual(shiftCrossVol.yearInput, '-353', 'Cross-volume Shift+ArrowRight did not sync #tj-year-input to -353');
+    assert.strictEqual(shiftCrossVol.beatId, 'tj_v002_b13', 'Cross-volume Shift+ArrowRight did not select tj_v002_b13');
+    assert.strictEqual(shiftCrossVol.overlayBeatId, 'tj_v002_b13', 'Cross-volume Shift+ArrowRight did not sync TongjianOverlay to tj_v002_b13');
+
+    // Restore clean Vol 1 beat 0 state so subsequent viewport checks are unaffected
+    await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl(${JSON.stringify(vol1Meta.url)}, { initialIndex: 0, syncMap: true });
+      localStorage.removeItem('tongjian_reader_state_v1');
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    })()`);
+    await sleep(160);
+    console.log('[PASS] Shift+ArrowLeft/Right (±10 years: -403 <-> -393, non-beat -363, cross-volume -> Vol 2 -353)');
+
+    // ---------------- DESKTOP NARROW-VIEWPORT TEXT-FIT REGRESSION ----------------
+    for (const vp of [
+      { width: 1280, height: 720 },
+      { width: 1024, height: 768 },
+    ]) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: vp.width,
+        height: vp.height,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await cdp.evalExpr(`window.dispatchEvent(new Event('resize'))`);
+      await sleep(160);
+
+      const textFit = await cdp.evalExpr(`(async () => {
+        const measureFit = (checkToolbarRow) => {
+          const panel = document.getElementById('tj-reader-panel');
+          const pRect = panel.getBoundingClientRect();
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          const measureText = (el, txt) => {
+            const cs = getComputedStyle(el);
+            ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+            return ctx.measureText(txt).width;
+          };
+
+          const sel = panel.querySelector('#tj-volume-select');
+          const selCs = getComputedStyle(sel);
+          const selRect = sel.getBoundingClientRect();
+          const avail = sel.clientWidth - (parseFloat(selCs.paddingLeft) || 0) - (parseFloat(selCs.paddingRight) || 0);
+          let maxOptWidth = 0;
+          let longestOpt = '';
+          for (const opt of sel.options) {
+            const txt = opt.textContent.trim();
+            const w = measureText(sel, txt);
+            if (w > maxOptWidth) {
+              maxOptWidth = w;
+              longestOpt = txt;
+            }
+          }
+
+          const tabs = panel.querySelector('#tj-mode-tabs');
+          const hint = panel.querySelector('#tj-mode-hint');
+          let toolbarRowDelta = null;
+          if (checkToolbarRow) {
+            const btn1 = panel.querySelector('#tj-translation-toggle');
+            const btn2 = panel.querySelector('#tj-btn-share-beat');
+            const r1 = btn1 ? btn1.getBoundingClientRect() : null;
+            const r2 = btn2 ? btn2.getBoundingClientRect() : null;
+            if (r1 && r2 && r1.width > 0 && r2.width > 0) {
+              toolbarRowDelta = Math.abs(r1.top - r2.top);
+            }
+          }
+
+          return {
+            panelRight: pRect.right,
+            optCount: sel.options.length,
+            selAvail: avail,
+            selRight: selRect.right,
+            maxOptWidth,
+            longestOpt,
+            tabsScrollW: tabs.scrollWidth,
+            tabsClientW: tabs.clientWidth,
+            hintText: (hint.textContent || '').trim(),
+            hintScrollW: hint.scrollWidth,
+            hintClientW: hint.clientWidth,
+            toolbarRowDelta,
+          };
+        };
+
+        window.TongjianFactionDrawer.openFaction('wei');
+        await new Promise((r) => setTimeout(r, 80));
+        const factionState = measureFit(false);
+
+        window.TongjianPersonDrawer.openPerson('wei_si');
+        await new Promise((r) => setTimeout(r, 60));
+        document.getElementById('tj-tab-reader').click();
+        await new Promise((r) => setTimeout(r, 80));
+        const readerState = measureFit(true);
+
+        return { factionState, readerState };
+      })()`);
+
+      for (const [label, res, expectedHintSub] of [
+        ['faction tab', textFit.factionState, '恢复阅读位置'],
+        ['reader tab', textFit.readerState, '点地图色块可切势力'],
+      ]) {
+        const tag = `${vp.width}x${vp.height} (${label})`;
+        assert(res.optCount > 0 && res.maxOptWidth > 0, `${tag}: volume selector non-vacuous check failed`);
+        assert(
+          res.selAvail >= res.maxOptWidth - 1.5,
+          `${tag}: #tj-volume-select truncated "${res.longestOpt}" (avail=${res.selAvail.toFixed(1)}px < need=${res.maxOptWidth.toFixed(1)}px)`
+        );
+        assert(
+          res.selRight <= res.panelRight + 1.5,
+          `${tag}: #tj-volume-select overflows panel right edge (${res.selRight.toFixed(1)} > ${res.panelRight.toFixed(1)})`
+        );
+        assert(
+          res.hintClientW > 0 && res.hintText.includes(expectedHintSub),
+          `${tag}: unexpected #tj-mode-hint "${res.hintText}" (clientW=${res.hintClientW})`
+        );
+        assert(
+          res.hintScrollW <= res.hintClientW + 1.5,
+          `${tag}: #tj-mode-hint truncated "${res.hintText}" (scrollW=${res.hintScrollW} > clientW=${res.hintClientW})`
+        );
+        assert(
+          res.tabsScrollW <= res.tabsClientW + 1.5,
+          `${tag}: #tj-mode-tabs horizontal overflow (scrollW=${res.tabsScrollW} > clientW=${res.tabsClientW})`
+        );
+      }
+      assert(
+        textFit.readerState.toolbarRowDelta !== null && textFit.readerState.toolbarRowDelta <= 6,
+        `${vp.width}x${vp.height}: #tj-reading-toolbar buttons wrapped across rows (delta=${textFit.readerState.toolbarRowDelta})`
+      );
+    }
+
+    await cdp.evalExpr(`(() => {
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+      window.TongjianFactionDrawer.closeFaction({ restoreScroll: false });
+    })()`);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await cdp.evalExpr(`window.dispatchEvent(new Event('resize'))`);
+    await sleep(100);
+    console.log('[PASS] Desktop narrow-viewport text-fit (1280x720 & 1024x768: 0 volume/hint/tab truncation, 1-row toolbar)');
+
     // ---------------- MOBILE 390x844 ----------------
     if (!opts.skipMobile) {
       await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -825,6 +1356,8 @@ async function runSuite() {
         const pop = document.getElementById('tj-hu-popover').getBoundingClientRect().toJSON();
         const yearInp = document.getElementById('tj-year-input');
         const yearRect = yearInp ? yearInp.getBoundingClientRect().toJSON() : null;
+        const shareBtn = document.getElementById('tj-btn-share-beat');
+        const shareRect = shareBtn ? shareBtn.getBoundingClientRect().toJSON() : null;
         window.TongjianReader.closeHuPopover();
         return {
           hasSchema: Boolean(window.TongjianSchema && typeof window.TongjianSchema.validateVolume === 'function'),
@@ -832,6 +1365,7 @@ async function runSuite() {
           scrubberHidden: getComputedStyle(document.getElementById('scrubber-dock')).display === 'none',
           yearFontSize: yearInp ? getComputedStyle(yearInp).fontSize : null,
           yearRect,
+          shareRect,
           pop,
         };
       })()`);
@@ -840,6 +1374,10 @@ async function runSuite() {
       assert(mobHu.overflowX <= 1, 'Mobile horizontal overflow: ' + mobHu.overflowX);
       assert.strictEqual(mobHu.scrubberHidden, true, 'Mobile scrubber should be hidden');
       assert(mobHu.yearRect && mobHu.yearRect.width > 0 && mobHu.yearRect.height > 0, 'Mobile exact year input not visible');
+      assert(
+        mobHu.shareRect && mobHu.shareRect.width > 0 && mobHu.shareRect.height > 0 && mobHu.shareRect.right <= 390.5,
+        'Mobile #tj-btn-share-beat missing or overflows viewport: ' + JSON.stringify(mobHu.shareRect)
+      );
       assert(
         mobHu.pop.left >= 0 && mobHu.pop.right <= 390.5,
         'Mobile Hu popover out of bounds: ' + JSON.stringify(mobHu.pop)
@@ -866,9 +1404,9 @@ async function runSuite() {
       console.log('[PASS] Mobile 390x844 (0 overflow, scrubber hidden, year input visible, Hu popover in bounds, su_qin SVG graph)');
     }
 
-    const domCspEvents = await cdp.evalExpr(`window.__tjCspEvents || []`);
+    await collectDomCsp();
     assert.strictEqual(cspViolations.length, 0, 'CSP console violations: ' + JSON.stringify(cspViolations));
-    assert.strictEqual(domCspEvents.length, 0, 'DOM CSP violations: ' + JSON.stringify(domCspEvents));
+    assert.strictEqual(domCspViolations.length, 0, 'DOM CSP violations: ' + JSON.stringify(domCspViolations));
     assert.strictEqual(pageErrors.length, 0, 'JS page exceptions: ' + JSON.stringify(pageErrors));
     assert.strictEqual(forbiddenReqs.length, 0, 'Forbidden upstream requests: ' + JSON.stringify(forbiddenReqs));
     console.log('[PASS] 0 CSP violations, 0 JS exceptions, 0 forbidden upstream host requests');

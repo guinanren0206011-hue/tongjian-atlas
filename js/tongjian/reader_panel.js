@@ -32,6 +32,14 @@
   const DEFAULT_MIN_YEAR = -403;
   const DEFAULT_MAX_YEAR = 2026;
   const MOBILE_BREAKPOINT_PX = 768;
+  const STORAGE_KEY = 'tongjian_reader_state_v1';
+  const SAFE_BEAT_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
+  const SAFE_VOLUME_URL_RE = /^data\/tongjian\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/;
+  const MAX_STORED_STATE_LEN = 2048;
+  const SHARE_BTN_DEFAULT_LABEL = '复制本节链接';
+  const SHARE_BTN_COPIED_LABEL = '已复制链接';
+  const SHARE_BTN_MANUAL_LABEL = '请复制地址栏';
+  const SHARE_BTN_FEEDBACK_MS = 1800;
   const VOLUMES_CATALOG = (CATALOG_DATA && CATALOG_DATA.VOLUMES_CATALOG) || Object.freeze([]);
   const DEFAULT_DEMO_URL = (VOLUMES_CATALOG[0] && VOLUMES_CATALOG[0].url) || 'data/tongjian/vol_001.json';
   const TONGJIAN_BRAND = Object.freeze({
@@ -138,13 +146,15 @@
   }
 
   /**
-   * Step year by delta (+1 / -1), skipping non-existent year 0 and clamping to [minYear, maxYear].
+   * Step year by an arbitrary non-zero integer delta (e.g. ±1, ±10),
+   * skipping non-existent year 0 and clamping to [minYear, maxYear].
    */
   function stepYear(currentYear, delta, minYear = DEFAULT_MIN_YEAR, maxYear = DEFAULT_MAX_YEAR) {
     const base = Number.isInteger(currentYear) && currentYear !== 0 ? currentYear : minYear;
-    const dir = delta >= 0 ? 1 : -1;
-    let next = base + dir;
-    if (next === 0) next = dir > 0 ? 1 : -1;
+    const step = Number.isFinite(delta) && Math.trunc(delta) !== 0 ? Math.trunc(delta) : (delta >= 0 ? 1 : -1);
+    let next = base + step;
+    if (base < 0 && next >= 0) next += 1;
+    else if (base > 0 && next <= 0) next -= 1;
     if (next < minYear) return minYear;
     if (next > maxYear) return maxYear;
     return next;
@@ -188,6 +198,210 @@
     if (key === 'ArrowLeft') return clampBeatIndex(currentIndex - 1, total);
     if (key === 'ArrowRight') return clampBeatIndex(currentIndex + 1, total);
     return clampBeatIndex(currentIndex, total);
+  }
+
+  function safeDecodeUriComponent(raw) {
+    if (typeof raw !== 'string') return null;
+    try {
+      return decodeURIComponent(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function parseDeepLinkChunk(chunk, target) {
+    if (typeof chunk !== 'string' || !chunk) return;
+    const trimmed = chunk.replace(/^[?#]+/, '');
+    if (!trimmed) return;
+    const pairs = trimmed.split('&');
+    for (let i = 0; i < pairs.length; i++) {
+      const pair = pairs[i];
+      if (!pair) continue;
+      const eqIdx = pair.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const key = safeDecodeUriComponent(pair.slice(0, eqIdx));
+      const val = safeDecodeUriComponent(pair.slice(eqIdx + 1));
+      if (key === null || val === null) continue;
+      if (key === 'beat' && target.beatId === null) {
+        if (SAFE_BEAT_ID_RE.test(val)) {
+          target.beatId = val;
+        }
+      } else if (key === 'vol' && target.volume === null) {
+        if (/^\d+$/.test(val)) {
+          const num = Number(val);
+          if (Number.isSafeInteger(num) && num >= 1) {
+            target.volume = num;
+          }
+        }
+      }
+    }
+  }
+
+  function parseBeatDeepLink(hashOrSearch) {
+    const result = { beatId: null, volume: null };
+    if (typeof hashOrSearch !== 'string') return result;
+    const raw = hashOrSearch.trim();
+    if (!raw) return result;
+
+    const hashIdx = raw.indexOf('#');
+    if (hashIdx >= 0) {
+      parseDeepLinkChunk(raw.slice(hashIdx + 1), result);
+      const beforeHash = raw.slice(0, hashIdx);
+      const qIdx = beforeHash.indexOf('?');
+      if (qIdx >= 0) {
+        parseDeepLinkChunk(beforeHash.slice(qIdx + 1), result);
+      }
+      return result;
+    }
+
+    const qIdx = raw.indexOf('?');
+    parseDeepLinkChunk(qIdx >= 0 ? raw.slice(qIdx + 1) : raw, result);
+    return result;
+  }
+
+  function formatBeatDeepLinkHash(beatId) {
+    if (typeof beatId !== 'string' || !SAFE_BEAT_ID_RE.test(beatId)) return '';
+    return `#beat=${encodeURIComponent(beatId)}`;
+  }
+
+  function parseStoredReaderState(rawJson) {
+    if (typeof rawJson !== 'string' || rawJson.length === 0 || rawJson.length > MAX_STORED_STATE_LEN) {
+      return null;
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(rawJson);
+    } catch (_) {
+      return null;
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    if (parsed.version !== 1) return null;
+    if (typeof parsed.beatId !== 'string') return null;
+    if (parsed.beatId !== '' && !SAFE_BEAT_ID_RE.test(parsed.beatId)) return null;
+    if (typeof parsed.volumeUrl !== 'string') return null;
+    if (parsed.volumeUrl !== '' && !SAFE_VOLUME_URL_RE.test(parsed.volumeUrl)) return null;
+    if (typeof parsed.translationExpanded !== 'boolean') return null;
+
+    return {
+      version: 1,
+      beatId: parsed.beatId,
+      volumeUrl: parsed.volumeUrl,
+      translationExpanded: parsed.translationExpanded,
+    };
+  }
+
+  function lookupBeatEntry(beatById, beatId) {
+    if (!beatId || typeof beatId !== 'string' || !beatById || typeof beatById !== 'object') return null;
+    // Guard against prototype keys such as "constructor" or "toString" which match SAFE_BEAT_ID_RE.
+    if (!Object.prototype.hasOwnProperty.call(beatById, beatId)) return null;
+    const entry = beatById[beatId];
+    return entry && typeof entry === 'object' && typeof entry.volumeUrl === 'string' && entry.volumeUrl
+      ? entry
+      : null;
+  }
+
+  function resolveBootTarget({
+    hash = '',
+    search = '',
+    storedState = null,
+    catalog = VOLUMES_CATALOG,
+    beatById = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || {},
+    defaultUrl = DEFAULT_DEMO_URL,
+  } = {}) {
+    const fromHash = parseBeatDeepLink(hash);
+    const fromSearch = parseBeatDeepLink(search);
+    const urlBeatId = fromHash.beatId || fromSearch.beatId;
+    const urlVolume = fromHash.volume !== null ? fromHash.volume : fromSearch.volume;
+    const translationExpanded = Boolean(storedState && storedState.translationExpanded);
+    const catalogList = Array.isArray(catalog) ? catalog : [];
+
+    const urlBeatEntry = lookupBeatEntry(beatById, urlBeatId);
+    if (urlBeatEntry) {
+      return {
+        source: 'url',
+        volumeUrl: urlBeatEntry.volumeUrl,
+        targetBeatId: urlBeatId,
+        initialIndex: 0,
+        translationExpanded,
+      };
+    }
+
+    if (urlVolume !== null) {
+      const volEntry = catalogList.find((v) => v && v.volume === urlVolume && typeof v.url === 'string' && v.url);
+      if (volEntry) {
+        return {
+          source: 'url',
+          volumeUrl: volEntry.url,
+          targetBeatId: '',
+          initialIndex: 0,
+          translationExpanded,
+        };
+      }
+    }
+
+    const storedBeatId = storedState && typeof storedState.beatId === 'string' ? storedState.beatId : '';
+    const storedBeatEntry = lookupBeatEntry(beatById, storedBeatId);
+    if (storedBeatEntry) {
+      return {
+        source: 'storage',
+        volumeUrl: storedBeatEntry.volumeUrl,
+        targetBeatId: storedBeatId,
+        initialIndex: 0,
+        translationExpanded,
+      };
+    }
+
+    const storedVolumeUrl = storedState && typeof storedState.volumeUrl === 'string' ? storedState.volumeUrl : '';
+    if (storedVolumeUrl) {
+      const storedVolEntry = catalogList.find((v) => v && v.url === storedVolumeUrl);
+      if (storedVolEntry) {
+        return {
+          source: 'storage',
+          volumeUrl: storedVolumeUrl,
+          targetBeatId: '',
+          initialIndex: 0,
+          translationExpanded,
+        };
+      }
+    }
+
+    return {
+      source: 'default',
+      volumeUrl: defaultUrl,
+      targetBeatId: '',
+      initialIndex: 0,
+      translationExpanded,
+    };
+  }
+
+  function resolveCrossVolumeStep({
+    direction,
+    currentIndex,
+    beatCount,
+    volumeUrl,
+    isCustomVolume = false,
+    catalog = VOLUMES_CATALOG,
+  } = {}) {
+    const dir = direction >= 0 ? 1 : -1;
+    if (!Number.isInteger(beatCount) || beatCount <= 0) return { kind: 'none' };
+    const next = (Number.isInteger(currentIndex) ? currentIndex : 0) + dir;
+    if (next >= 0 && next < beatCount) {
+      return { kind: 'beat', index: next };
+    }
+    if (isCustomVolume || !Array.isArray(catalog) || catalog.length === 0) {
+      return { kind: 'none' };
+    }
+    const volIdx = catalog.findIndex((v) => v && v.url === volumeUrl);
+    const targetVolIdx = volIdx + dir;
+    if (volIdx < 0 || targetVolIdx < 0 || targetVolIdx >= catalog.length) {
+      return { kind: 'none' };
+    }
+    return {
+      kind: 'volume',
+      volumeUrl: catalog[targetVolIdx].url,
+      volumeNumber: catalog[targetVolIdx].volume,
+      targetPosition: dir > 0 ? 'first' : 'last',
+    };
   }
 
   function isMobileViewportWidth(width) {
@@ -617,6 +831,7 @@
     mobileSheet: 'half',
     wasMobile: false,
     atlasRetryTimer: null,
+    shareFeedbackTimer: null,
     personRegistry: new Map(),
     lastRenderMs: 0,
     els: {},
@@ -1170,6 +1385,16 @@
       }
     }
 
+    // Otherwise check the canonical catalog index for an exact cross-volume beat match
+    if (syncBeat && !state.isCustomVolume && CATALOG_DATA && Array.isArray(CATALOG_DATA.BEATS_INDEX)) {
+      const catalogHit = CATALOG_DATA.BEATS_INDEX.find((b) => b && b.year === parsed && b.volumeUrl && b.id);
+      if (catalogHit) {
+        state.currentYear = parsed;
+        loadVolumeByUrl(catalogHit.volumeUrl, { targetBeatId: catalogHit.id, syncMap });
+        return parsed;
+      }
+    }
+
     updateYearDisplay(parsed, eraLabel);
     if (state.els.panel) {
       state.els.panel.setAttribute('data-current-year', String(parsed));
@@ -1369,7 +1594,251 @@
     }
   }
 
-  function selectBeat(index, { syncMap = true, emitEvent = true } = {}) {
+  function readStoredReaderState() {
+    if (typeof window === 'undefined') return null;
+    try {
+      if (!window.localStorage) return null;
+      return parseStoredReaderState(window.localStorage.getItem(STORAGE_KEY));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeStoredReaderState(overrides = {}) {
+    if (typeof window === 'undefined') return false;
+    const beat = state.beats[state.currentIndex] || null;
+    const rawBeatId =
+      typeof overrides.beatId === 'string'
+        ? overrides.beatId
+        : !state.isCustomVolume && beat && typeof beat.id === 'string'
+          ? beat.id
+          : '';
+    const rawVolumeUrl =
+      typeof overrides.volumeUrl === 'string'
+        ? overrides.volumeUrl
+        : !state.isCustomVolume && typeof state.volumeUrl === 'string'
+          ? state.volumeUrl
+          : '';
+    const payload = {
+      version: 1,
+      beatId: SAFE_BEAT_ID_RE.test(rawBeatId) ? rawBeatId : '',
+      volumeUrl: SAFE_VOLUME_URL_RE.test(rawVolumeUrl) ? rawVolumeUrl : '',
+      translationExpanded:
+        typeof overrides.translationExpanded === 'boolean'
+          ? overrides.translationExpanded
+          : Boolean(state.translationExpanded),
+    };
+    try {
+      if (!window.localStorage) return false;
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function syncBeatUrlHash(beat) {
+    if (
+      typeof window === 'undefined' ||
+      !window.location ||
+      !window.history ||
+      typeof window.history.replaceState !== 'function'
+    ) {
+      return;
+    }
+    const nextHash = formatBeatDeepLinkHash(beat && beat.id);
+    if (!nextHash) return;
+    const pathname = window.location.pathname || '';
+    let search = window.location.search || '';
+    if (search && /(?:^|[?&])(?:beat|vol)=/.test(search) && typeof URLSearchParams === 'function') {
+      const params = new URLSearchParams(search);
+      params.delete('beat');
+      params.delete('vol');
+      const cleaned = params.toString();
+      search = cleaned ? `?${cleaned}` : '';
+    }
+    const nextUrl = `${pathname}${search}${nextHash}`;
+    const curUrl = `${pathname}${window.location.search || ''}${window.location.hash || ''}`;
+    if (nextUrl === curUrl) return;
+    try {
+      // replaceState avoids firing hashchange loops and flooding Back-button history.
+      window.history.replaceState(window.history.state || null, '', nextUrl);
+    } catch (_) {}
+  }
+
+  function getCurrentBeatShareUrl() {
+    const beat = state.beats[state.currentIndex] || null;
+    const hash = !state.isCustomVolume && beat ? formatBeatDeepLinkHash(beat.id) : '';
+    if (typeof window === 'undefined' || !window.location || typeof window.location.href !== 'string') {
+      return hash;
+    }
+    const href = window.location.href;
+    if (state.isCustomVolume || !hash) {
+      return href;
+    }
+    try {
+      const parsedUrl = new URL(href);
+      parsedUrl.searchParams.delete('beat');
+      parsedUrl.searchParams.delete('vol');
+      parsedUrl.hash = hash;
+      return parsedUrl.toString();
+    } catch (_) {
+      return `${href.split('#')[0]}${hash}`;
+    }
+  }
+
+  function resetShareButtonFeedback() {
+    if (state.shareFeedbackTimer && typeof window !== 'undefined') {
+      window.clearTimeout(state.shareFeedbackTimer);
+      state.shareFeedbackTimer = null;
+    }
+    const btn = state.els.btnShareBeat;
+    if (btn) {
+      btn.classList.remove('is-copied');
+      btn.textContent = SHARE_BTN_DEFAULT_LABEL;
+    }
+  }
+
+  function showShareButtonFeedback(url, copied) {
+    const btn = state.els.btnShareBeat;
+    if (!btn) return;
+    if (url) {
+      btn.setAttribute('data-last-share-url', url);
+    }
+    if (state.shareFeedbackTimer && typeof window !== 'undefined') {
+      window.clearTimeout(state.shareFeedbackTimer);
+      state.shareFeedbackTimer = null;
+    }
+    if (copied) {
+      btn.classList.add('is-copied');
+      btn.textContent = SHARE_BTN_COPIED_LABEL;
+    } else {
+      btn.classList.remove('is-copied');
+      btn.textContent = SHARE_BTN_MANUAL_LABEL;
+    }
+    if (typeof window !== 'undefined') {
+      state.shareFeedbackTimer = window.setTimeout(() => {
+        state.shareFeedbackTimer = null;
+        if (state.els.btnShareBeat) {
+          state.els.btnShareBeat.classList.remove('is-copied');
+          state.els.btnShareBeat.textContent = SHARE_BTN_DEFAULT_LABEL;
+        }
+      }, SHARE_BTN_FEEDBACK_MS);
+    }
+  }
+
+  function copyTextWithTextareaFallback(text) {
+    if (typeof document === 'undefined' || !document.body) return false;
+    let ta = null;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try {
+        ta.focus({ preventScroll: true });
+      } catch (_) {
+        ta.focus();
+      }
+      ta.select();
+      if (typeof ta.setSelectionRange === 'function') {
+        ta.setSelectionRange(0, text.length);
+      }
+      return typeof document.execCommand === 'function' ? Boolean(document.execCommand('copy')) : false;
+    } catch (_) {
+      return false;
+    } finally {
+      if (ta && ta.parentNode) {
+        ta.parentNode.removeChild(ta);
+      }
+    }
+  }
+
+  function copyCurrentBeatLink() {
+    const url = getCurrentBeatShareUrl();
+    if (!url) return Promise.resolve({ ok: false, url: '' });
+
+    const finish = (ok) => {
+      showShareButtonFeedback(url, ok);
+      return { ok: Boolean(ok), url };
+    };
+
+    if (
+      typeof navigator !== 'undefined' &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === 'function'
+    ) {
+      return Promise.resolve()
+        .then(() => navigator.clipboard.writeText(url))
+        .then(() => finish(true))
+        .catch(() => finish(copyTextWithTextareaFallback(url)));
+    }
+    return Promise.resolve(finish(copyTextWithTextareaFallback(url)));
+  }
+
+  function stepBeat(direction) {
+    const step = resolveCrossVolumeStep({
+      direction,
+      currentIndex: state.currentIndex,
+      beatCount: state.beats.length,
+      volumeUrl: state.volumeUrl,
+      isCustomVolume: state.isCustomVolume,
+      catalog: VOLUMES_CATALOG,
+    });
+    if (step.kind === 'beat') {
+      return selectBeat(step.index);
+    }
+    if (step.kind === 'volume') {
+      return loadVolumeByUrl(step.volumeUrl, {
+        targetPosition: step.targetPosition,
+        syncMap: true,
+      });
+    }
+    return null;
+  }
+
+  function handleHashChange() {
+    if (typeof window === 'undefined' || !window.location) return;
+    const parsed = parseBeatDeepLink(window.location.hash || '');
+    const beatById = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || {};
+
+    if (parsed.beatId) {
+      const curBeat = state.beats[state.currentIndex];
+      if (!state.isCustomVolume && curBeat && curBeat.id === parsed.beatId) {
+        return;
+      }
+      const inLoadedIdx = !state.isCustomVolume
+        ? state.beats.findIndex((b) => b && b.id === parsed.beatId)
+        : -1;
+      if (inLoadedIdx >= 0) {
+        selectBeat(inLoadedIdx, { syncMap: true, emitEvent: true, syncUrl: false });
+        return;
+      }
+      const entry = lookupBeatEntry(beatById, parsed.beatId);
+      if (entry) {
+        loadVolumeByUrl(entry.volumeUrl, { targetBeatId: parsed.beatId, syncMap: true });
+      }
+      return;
+    }
+
+    if (parsed.volume !== null) {
+      const volEntry = VOLUMES_CATALOG.find((v) => v && v.volume === parsed.volume && v.url);
+      if (!volEntry) return;
+      if (!state.isCustomVolume && state.volumeUrl === volEntry.url && state.beats.length > 0) {
+        if (state.currentIndex !== 0) {
+          selectBeat(0, { syncMap: true, emitEvent: true });
+        }
+        return;
+      }
+      loadVolumeByUrl(volEntry.url, { initialIndex: 0, syncMap: true });
+    }
+  }
+
+  function selectBeat(index, { syncMap = true, emitEvent = true, persist = true, syncUrl = true } = {}) {
     if (!state.beats.length) return null;
     const clamped = clampBeatIndex(index, state.beats.length);
     const beat = state.beats[clamped];
@@ -1403,18 +1872,60 @@
       state.els.peekTitle.title = `${yrTag} · ${beat.title}`;
     }
     if (state.els.readingToolbar) {
-      state.els.readingToolbar.style.display = rendered.hasTranslation ? '' : 'none';
+      state.els.readingToolbar.style.display = '';
+      state.els.readingToolbar.classList.toggle('is-no-translation', !rendered.hasTranslation);
+    }
+    if (state.els.translationToggle) {
+      state.els.translationToggle.style.display = rendered.hasTranslation ? '' : 'none';
+    }
+    if (state.els.readingHint) {
+      state.els.readingHint.style.display = rendered.hasTranslation ? '' : 'none';
     }
     if (rendered.hasTranslation) {
       syncTranslationToolbarUi(state.translationExpanded);
     }
+    resetShareButtonFeedback();
     if (state.els.classicalBody) state.els.classicalBody.innerHTML = rendered.html;
     if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat, rendered.matchedPersons);
     if (state.els.beatCounter) {
       state.els.beatCounter.textContent = `第 ${clamped + 1} / ${state.beats.length} 节 · 卷${beat.volume}`;
     }
-    if (state.els.btnPrevBeat) state.els.btnPrevBeat.disabled = clamped <= 0;
-    if (state.els.btnNextBeat) state.els.btnNextBeat.disabled = clamped >= state.beats.length - 1;
+    const prevStep = resolveCrossVolumeStep({
+      direction: -1,
+      currentIndex: clamped,
+      beatCount: state.beats.length,
+      volumeUrl: state.volumeUrl,
+      isCustomVolume: state.isCustomVolume,
+      catalog: VOLUMES_CATALOG,
+    });
+    const nextStep = resolveCrossVolumeStep({
+      direction: 1,
+      currentIndex: clamped,
+      beatCount: state.beats.length,
+      volumeUrl: state.volumeUrl,
+      isCustomVolume: state.isCustomVolume,
+      catalog: VOLUMES_CATALOG,
+    });
+    if (state.els.btnPrevBeat) {
+      state.els.btnPrevBeat.disabled = prevStep.kind === 'none';
+      if (prevStep.kind === 'volume') {
+        state.els.btnPrevBeat.textContent = '‹ 上一卷';
+        state.els.btnPrevBeat.title = `前往卷${prevStep.volumeNumber}末节（←）`;
+      } else {
+        state.els.btnPrevBeat.textContent = '‹ 上一事件';
+        state.els.btnPrevBeat.title = '上一事件（←）';
+      }
+    }
+    if (state.els.btnNextBeat) {
+      state.els.btnNextBeat.disabled = nextStep.kind === 'none';
+      if (nextStep.kind === 'volume') {
+        state.els.btnNextBeat.textContent = '下一卷 ›';
+        state.els.btnNextBeat.title = `前往卷${nextStep.volumeNumber}首节（→）`;
+      } else {
+        state.els.btnNextBeat.textContent = '下一事件 ›';
+        state.els.btnNextBeat.title = '下一事件（→）';
+      }
+    }
     if (state.els.readerScroll) state.els.readerScroll.scrollTop = 0;
 
     if (state.els.beatStrip) {
@@ -1446,6 +1957,19 @@
       state.els.panel.setAttribute('data-current-index', String(clamped));
       state.els.panel.setAttribute('data-current-year', String(beat.year));
       state.els.panel.setAttribute('data-last-render-ms', state.lastRenderMs.toFixed(3));
+    }
+
+    if (!state.isCustomVolume) {
+      if (persist !== false) {
+        writeStoredReaderState({
+          beatId: beat.id,
+          volumeUrl: state.volumeUrl,
+          translationExpanded: state.translationExpanded,
+        });
+      }
+      if (syncUrl !== false) {
+        syncBeatUrlHash(beat);
+      }
     }
 
     if (syncMap) {
@@ -1515,6 +2039,8 @@
     }
     const initialIndex = Number.isInteger(options.initialIndex) ? options.initialIndex : 0;
     const targetBeatId = typeof options.targetBeatId === 'string' ? options.targetBeatId : '';
+    const targetPosition =
+      options.targetPosition === 'last' ? 'last' : options.targetPosition === 'first' ? 'first' : '';
     const syncMap = options.syncMap !== undefined ? Boolean(options.syncMap) : true;
     const seq = ++state.volumeFetchSeq;
     const selectEl = state.els.volumeSelect;
@@ -1527,11 +2053,15 @@
       })
       .then((data) => {
         if (seq !== state.volumeFetchSeq) return false;
+        const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
         let resolvedIndex = initialIndex;
         if (targetBeatId) {
-          const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
           const foundIdx = beats.findIndex((b) => b && b.id === targetBeatId);
           if (foundIdx >= 0) resolvedIndex = foundIdx;
+        } else if (targetPosition === 'last' && beats.length > 0) {
+          resolvedIndex = beats.length - 1;
+        } else if (targetPosition === 'first') {
+          resolvedIndex = 0;
         }
         return loadVolume(data, { initialIndex: resolvedIndex, syncMap, sourceUrl: url, custom: false });
       })
@@ -2021,12 +2551,12 @@
       '</header>',
       '<section class="tj-controls-bar" aria-label="精确年份与事件步进控件">',
       '  <div class="tj-year-row">',
-      '    <button id="tj-year-dec" class="tj-step-btn" type="button" title="年份减一年">-1 年</button>',
+      '    <button id="tj-year-dec" class="tj-step-btn" type="button" title="年份减一年（Shift+点击或 Shift+← 退十年）">-1 年</button>',
       '    <div class="tj-year-input-wrap">',
       '      <input id="tj-year-input" class="tj-year-input" type="text" inputmode="text" autocomplete="off" value="-403" aria-label="精确年份输入（负数为公元前）" title="输入精确年份后回车，如 -403 或 前403" />',
       '      <span class="tj-year-hint">↵</span>',
       '    </div>',
-      '    <button id="tj-year-inc" class="tj-step-btn" type="button" title="年份加一年">+1 年</button>',
+      '    <button id="tj-year-inc" class="tj-step-btn" type="button" title="年份加一年（Shift+点击或 Shift+→ 进十年）">+1 年</button>',
       '  </div>',
       '  <div class="tj-year-status">',
       '    <span id="tj-era-readout" class="tj-era-readout">公元前 403 年</span>',
@@ -2047,6 +2577,7 @@
       '      <span id="tj-translation-caret">展开全部 ▾</span>',
       '    </button>',
       '    <span class="tj-reading-hint">点击段末 [译] 可单段展开</span>',
+      '    <button id="tj-btn-share-beat" class="tj-share-beat-btn" type="button" title="复制本节直链分享给朋友">复制本节链接</button>',
       '  </div>',
       '  <article id="tj-classical-body" class="tj-classical-body"></article>',
       '  <div id="tj-meta-section" class="tj-meta-section"></div>',
@@ -2106,6 +2637,8 @@
       readingToolbar: panel.querySelector('#tj-reading-toolbar'),
       translationToggle: panel.querySelector('#tj-translation-toggle'),
       translationCaret: panel.querySelector('#tj-translation-caret'),
+      readingHint: panel.querySelector('.tj-reading-hint'),
+      btnShareBeat: panel.querySelector('#tj-btn-share-beat'),
       classicalBody: panel.querySelector('#tj-classical-body'),
       metaSection: panel.querySelector('#tj-meta-section'),
       huPopover,
@@ -2130,6 +2663,7 @@
       beatStrip,
       readerScroll,
       translationToggle,
+      btnShareBeat,
       huPopover,
       huPopoverClose,
       bookmark,
@@ -2162,14 +2696,16 @@
     btnCollapse.addEventListener('click', () => setCollapsed(true));
     bookmark.addEventListener('click', () => setCollapsed(false));
 
-    btnYearDec.addEventListener('click', () => {
+    btnYearDec.addEventListener('click', (e) => {
       const { minYear, maxYear } = getYearBounds();
-      setYear(stepYear(state.currentYear, -1, minYear, maxYear), { syncMap: true });
+      const delta = e && e.shiftKey ? -10 : -1;
+      setYear(stepYear(state.currentYear, delta, minYear, maxYear), { syncMap: true });
     });
 
-    btnYearInc.addEventListener('click', () => {
+    btnYearInc.addEventListener('click', (e) => {
       const { minYear, maxYear } = getYearBounds();
-      setYear(stepYear(state.currentYear, 1, minYear, maxYear), { syncMap: true });
+      const delta = e && e.shiftKey ? 10 : 1;
+      setYear(stepYear(state.currentYear, delta, minYear, maxYear), { syncMap: true });
     });
 
     yearInput.addEventListener('keydown', (e) => {
@@ -2192,11 +2728,11 @@
     });
 
     btnPrevBeat.addEventListener('click', () => {
-      selectBeat(state.currentIndex - 1);
+      stepBeat(-1);
     });
 
     btnNextBeat.addEventListener('click', () => {
-      selectBeat(state.currentIndex + 1);
+      stepBeat(1);
     });
 
     beatStrip.addEventListener('click', (e) => {
@@ -2214,7 +2750,23 @@
       const nextExpanded = transEls.length > 0 ? !allOpenNow : !state.translationExpanded;
       state.translationExpanded = nextExpanded;
       applyAllParagraphTranslations(nextExpanded);
+      if (state.isCustomVolume) {
+        const prev = readStoredReaderState();
+        writeStoredReaderState({
+          beatId: prev ? prev.beatId : '',
+          volumeUrl: prev ? prev.volumeUrl : '',
+          translationExpanded: nextExpanded,
+        });
+      } else {
+        writeStoredReaderState({ translationExpanded: nextExpanded });
+      }
     });
+
+    if (btnShareBeat) {
+      btnShareBeat.addEventListener('click', () => {
+        copyCurrentBeatLink();
+      });
+    }
 
     // Delegate click & hover inside readerScroll (Hu-note badges, [译] pills, place tags & patch tags)
     readerScroll.addEventListener('click', (e) => {
@@ -2316,7 +2868,7 @@
       if (pName) markSelectedPlaceTags(pName);
     });
 
-    // Global ArrowLeft / ArrowRight capture-phase handler so Tongjian beat stepping takes priority cleanly
+    // Global ArrowLeft / ArrowRight capture-phase handler so Tongjian beat & ±10-year stepping stay synchronized
     window.addEventListener(
       'keydown',
       (e) => {
@@ -2334,7 +2886,8 @@
             return;
           }
         }
-        if (state.collapsed || !state.beats.length) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
         if (
           typeof window !== 'undefined' &&
           window.TongjianAboutModal &&
@@ -2343,8 +2896,6 @@
         ) {
           return;
         }
-        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
 
         const target = e.target;
         if (
@@ -2360,16 +2911,27 @@
         const app = getAtlasApp();
         if (app && app.challenge) return;
 
+        if (e.shiftKey) {
+          if (app && (app.activePerson || app.activeCustomRoute)) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const { minYear, maxYear } = getYearBounds();
+          const nextYear = stepYear(state.currentYear, e.key === 'ArrowRight' ? 10 : -10, minYear, maxYear);
+          setYear(nextYear, { syncMap: true });
+          return;
+        }
+
+        if (state.collapsed || !state.beats.length) return;
+
         e.preventDefault();
         e.stopImmediatePropagation();
 
-        const nextIdx = resolveKeyboardBeatStep(e.key, state.currentIndex, state.beats.length);
-        if (nextIdx !== state.currentIndex) {
-          selectBeat(nextIdx);
-        }
+        stepBeat(e.key === 'ArrowRight' ? 1 : -1);
       },
       true
     );
+
+    window.addEventListener('hashchange', handleHashChange);
 
     // Keep panel inside viewport on window resize & sync mobile bottom-sheet layout
     window.addEventListener('resize', () => {
@@ -2400,17 +2962,39 @@
     // Notify map canvas that #viewport-frame now spans full width
     window.dispatchEvent(new Event('resize'));
 
-    const url = options.demoUrl || DEFAULT_DEMO_URL;
     if (typeof fetch === 'function') {
-      loadVolumeByUrl(url, {
-        initialIndex: 0,
+      const hasExplicitDemoUrl = Boolean(options && typeof options.demoUrl === 'string' && options.demoUrl.trim());
+      let bootUrl;
+      let bootTargetBeatId = '';
+      let bootInitialIndex = 0;
+
+      if (hasExplicitDemoUrl) {
+        bootUrl = options.demoUrl;
+      } else {
+        const target = resolveBootTarget({
+          hash: typeof window !== 'undefined' && window.location ? window.location.hash : '',
+          search: typeof window !== 'undefined' && window.location ? window.location.search : '',
+          storedState: readStoredReaderState(),
+          catalog: VOLUMES_CATALOG,
+          beatById: CATALOG_DATA ? CATALOG_DATA.BEAT_BY_ID : {},
+          defaultUrl: DEFAULT_DEMO_URL,
+        });
+        state.translationExpanded = Boolean(target.translationExpanded);
+        bootUrl = target.volumeUrl || DEFAULT_DEMO_URL;
+        bootTargetBeatId = target.targetBeatId || '';
+        bootInitialIndex = Number.isInteger(target.initialIndex) ? target.initialIndex : 0;
+      }
+
+      loadVolumeByUrl(bootUrl, {
+        initialIndex: bootInitialIndex,
+        targetBeatId: bootTargetBeatId,
         syncMap: true,
         onError: (err) => {
           if (state.els.beatTitle) {
             state.els.beatTitle.textContent = '未能自动载入《资治通鉴》卷一';
           }
           if (state.els.classicalBody) {
-            state.els.classicalBody.textContent = `加载 ${url} 失败（${err.message}）。请通过本地 HTTP 服务打开本页。`;
+            state.els.classicalBody.textContent = `加载 ${bootUrl} 失败（${err.message}）。请通过本地 HTTP 服务打开本页。`;
           }
         },
       });
@@ -2422,6 +3006,7 @@
     DEFAULT_MIN_YEAR,
     DEFAULT_MAX_YEAR,
     MOBILE_BREAKPOINT_PX,
+    STORAGE_KEY,
     VOLUMES_CATALOG,
     DEFAULT_DEMO_URL,
     TONGJIAN_BRAND,
@@ -2432,6 +3017,11 @@
     formatYearLabel,
     clampBeatIndex,
     resolveKeyboardBeatStep,
+    parseBeatDeepLink,
+    formatBeatDeepLinkHash,
+    parseStoredReaderState,
+    resolveBootTarget,
+    resolveCrossVolumeStep,
     isMobileViewportWidth,
     normalizeMobileSheetState,
     resolveViewportFocusFracs,
@@ -2449,6 +3039,9 @@
     loadVolumeByUrl,
     setPersonRegistry,
     selectBeat,
+    stepBeat,
+    getCurrentBeatShareUrl,
+    copyCurrentBeatLink,
     selectPerson,
     selectPlace,
     selectPatch,
@@ -2478,6 +3071,7 @@
       dockSide: state.dockSide,
       mobileSheet: state.mobileSheet,
       lastRenderMs: state.lastRenderMs,
+      shareUrl: getCurrentBeatShareUrl(),
     }),
   };
 });

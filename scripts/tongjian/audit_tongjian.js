@@ -7,14 +7,15 @@
  *
  * Checks:
  *   1. Single-source catalog sync parity (js/tongjian/catalog_data.js vs data/tongjian/*.json + catalog_en_meta.json)
- *   2. Schema validation on all 6 datasets (vol_001, vol_002, vol_003_demo, vol_002_demo, factions, persons)
+ *   2. Schema validation across all catalog volumes + golden fixture + factions + persons
  *   3. edgeone.json global /* security headers (6 required headers, printable ASCII, <= 1000 chars)
  *   4. Person registry integrity (zero dangling targetId/relatedBeatIds, no self-loops, Sima Guang commentary-only,
  *      zero forbidden ambiguous short titles / duplicate global autoMatchForms, zero leaked dev jargon)
  *   5. All N persons x 3 SVG graph views (ego, clan, lineage): 0 node overlaps, 0 pill overlaps, 0 out-of-bounds
  *   6. Beat-scoped homonym disambiguation invariants (tj_v001_b14, tj_v002_b07, b23, b29, b40)
- *   7. XSS escaping (reader_panel, person_graph, about_modal), About tri-locale attributions, and Search bridge checks
- *   8. Non-blocking [ADVISORY] martial-verb beats lacking arrows & territoryPatches (--strict-advisory turns fatal)
+ *   7. XSS escaping, About tri-locale attributions, Search bridge & Reader Unit 0 deep-link/storage/cross-volume API
+ *   8. Cross-volume place coordinate consistency (<= 0.05 deg tolerance, excluding documented homonymous places)
+ *   Advisory: Non-blocking [ADVISORY] martial-verb beats lacking arrows & territoryPatches (--strict-advisory turns fatal)
  *
  * Usage:
  *   node scripts/tongjian/audit_tongjian.js
@@ -68,6 +69,14 @@ const DEV_JARGON_RE =
 
 const MARTIAL_VERB_RE = /[伐攻围拔克灭]/g;
 
+const MAX_PLACE_COORD_SPREAD_DEG = 0.05;
+
+const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
+  桑丘: '楚北桑丘 (tj_v001_b04) vs 燕地桑丘 (tj_v001_b20)',
+  浊泽: '魏地浊泽/今长葛 (tj_v001_b13) vs 晋地浊泽/今解州 (tj_v001_b30)',
+  曲沃: '河南陕县焦曲沃 (tj_v002_b31/b34) vs 山西河东晋故曲沃 (tj_v002_b39)',
+});
+
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, relPath), 'utf8'));
 }
@@ -117,16 +126,18 @@ function main() {
 
   console.log('=== Tongjian Atlas Unified Deterministic Integrity Audit ===\n');
 
-  const vol1Obj = readJson('data/tongjian/vol_001.json');
-  const vol2Obj = readJson('data/tongjian/vol_002.json');
-  const vol3Obj = readJson('data/tongjian/vol_003_demo.json');
+  const liveVolumes = CatalogData.VOLUMES_CATALOG.map((spec) => ({
+    spec,
+    label: path.basename(spec.url),
+    data: readJson(spec.url),
+  }));
   const vol2DemoObj = readJson('data/tongjian/vol_002_demo.json');
   const factionsObj = readJson('data/tongjian/factions_zhanguo.json');
   const personsObj = readJson('data/tongjian/persons_zhanguo.json');
 
   const persons = personsObj.persons;
   const factions = factionsObj.factions;
-  const allBeats = vol1Obj.beats.concat(vol2Obj.beats, vol3Obj.beats);
+  const allBeats = liveVolumes.flatMap((entry) => entry.data.beats);
   const personById = new Map(persons.map((p) => [p.id, p]));
   const beatById = new Map(allBeats.map((b) => [b.id, b]));
 
@@ -152,16 +163,15 @@ function main() {
     return `${CatalogData.VOLUMES_CATALOG.length} vols, ${CatalogData.BEATS_INDEX.length} beats, ${CatalogData.STATS.totalHuNotes} Hu notes`;
   });
 
-  // 2. Schema validation on all 6 datasets
-  check('2. Schema validation across all 6 canonical datasets', () => {
-    const checks = [
-      ['vol_001.json', Schema.validateVolume(vol1Obj)],
-      ['vol_002.json', Schema.validateVolume(vol2Obj)],
-      ['vol_003_demo.json', Schema.validateVolume(vol3Obj)],
-      ['vol_002_demo.json', Schema.validateVolume(vol2DemoObj)],
-      ['factions_zhanguo.json', Schema.validateFactionWikiCollection(factionsObj)],
-      ['persons_zhanguo.json', Schema.validatePersonWikiCollection(personsObj)],
-    ];
+  const totalDatasets = liveVolumes.length + 3;
+  check(`2. Schema validation across all ${totalDatasets} canonical datasets`, () => {
+    const checks = liveVolumes
+      .map((entry) => [entry.label, Schema.validateVolume(entry.data)])
+      .concat([
+        ['vol_002_demo.json', Schema.validateVolume(vol2DemoObj)],
+        ['factions_zhanguo.json', Schema.validateFactionWikiCollection(factionsObj)],
+        ['persons_zhanguo.json', Schema.validatePersonWikiCollection(personsObj)],
+      ]);
     for (const [label, res] of checks) {
       assert.strictEqual(
         res.valid,
@@ -170,12 +180,7 @@ function main() {
       );
     }
 
-    // Verify referential integrity inside complete volumes (arrows/halos reference declared places, monotonic years, aligned paragraphs)
-    for (const [label, volObj] of [
-      ['vol_001.json', vol1Obj],
-      ['vol_002.json', vol2Obj],
-      ['vol_003_demo.json', vol3Obj],
-    ]) {
+    for (const { spec, label, data: volObj } of liveVolumes) {
       const beats = volObj.beats;
       for (let i = 0; i < beats.length; i++) {
         const b = beats[i];
@@ -192,13 +197,13 @@ function main() {
             assert(placeNames.has(pt.centerPlace), `${label}/${b.id}: halo centerPlace "${pt.centerPlace}" missing from places`);
           }
         }
-        if (label !== 'vol_003_demo.json') {
+        if (!spec.isDemo) {
           const built = Reader.buildInterleavedParagraphs(b.segments, b.translation);
           assert.strictEqual(built.aligned, true, `${label}/${b.id}: classical/translation paragraph count mismatch`);
         }
       }
     }
-    return `6/6 valid (${allBeats.length} live beats + ${vol2DemoObj.beats.length} golden beats, ${factions.length} factions, ${persons.length} persons)`;
+    return `${totalDatasets}/${totalDatasets} valid (${allBeats.length} live beats + ${vol2DemoObj.beats.length} golden beats, ${factions.length} factions, ${persons.length} persons)`;
   });
 
   // 3. edgeone.json security headers
@@ -408,8 +413,7 @@ function main() {
     return '6 critical homonym beats verified';
   });
 
-  // 7. XSS escaping, About modal tri-locale attributions & Search bridge checks
-  check('7. XSS escaping, About tri-locale attributions & Search bridge invariants', () => {
+  check('7. XSS escaping, About tri-locale attributions, Search bridge & Unit 0 Reader API', () => {
     const ImportDrawer = require('../../js/tongjian/json_import_drawer.js');
     const badImport = {
       volume: 1,
@@ -518,12 +522,239 @@ function main() {
     );
     assert(merged.every((item) => item.kind !== 'quiz'), 'quiz item leaked in mergeSearchResults');
 
-    return 'XSS + 3-locale About + 14 Search bridge assertions';
+    assert.strictEqual(Reader.STORAGE_KEY, 'tongjian_reader_state_v1', 'Unexpected Reader.STORAGE_KEY');
+    assert.strictEqual(Reader.stepYear(-1, 1), 1, 'stepYear(-1, 1) must skip year 0 to 1');
+    assert.strictEqual(Reader.stepYear(1, -1), -1, 'stepYear(1, -1) must skip year 0 to -1');
+    assert.strictEqual(Reader.stepYear(-403, 10), -393, 'stepYear(-403, 10) must step +10 years');
+    assert.strictEqual(Reader.stepYear(-393, -10), -403, 'stepYear(-393, -10) must step -10 years');
+    assert.strictEqual(Reader.stepYear(-5, 10), 6, 'stepYear(-5, 10) must skip year 0 across BCE->CE');
+    assert.strictEqual(Reader.stepYear(5, -10), -6, 'stepYear(5, -10) must skip year 0 across CE->BCE');
+    assert.strictEqual(Reader.stepYear(-403, -10, -403, 2026), -403, 'stepYear must clamp at minYear');
+    assert.strictEqual(Reader.stepYear(2020, 10, -403, 2026), 2026, 'stepYear must clamp at maxYear');
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=tj_v002_b14'), { beatId: 'tj_v002_b14', volume: null });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('?vol=2'), { beatId: null, volume: 2 });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=<script>alert(1)</script>'), { beatId: null, volume: null });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=%E0%A4%A'), { beatId: null, volume: null });
+    assert.strictEqual(Reader.formatBeatDeepLinkHash('tj_v002_b14'), '#beat=tj_v002_b14');
+    assert.strictEqual(Reader.formatBeatDeepLinkHash('bad<script>'), '');
+
+    const parsedStored = Reader.parseStoredReaderState(
+      '{"version":1,"beatId":"tj_v002_b14","volumeUrl":"data/tongjian/vol_002.json","translationExpanded":true}'
+    );
+    assert.deepStrictEqual(parsedStored, {
+      version: 1,
+      beatId: 'tj_v002_b14',
+      volumeUrl: 'data/tongjian/vol_002.json',
+      translationExpanded: true,
+    });
+    assert.strictEqual(Reader.parseStoredReaderState('{invalid-json'), null, 'Malformed JSON must return null');
+    assert.strictEqual(
+      Reader.parseStoredReaderState(
+        '{"version":2,"beatId":"tj_v002_b14","volumeUrl":"data/tongjian/vol_002.json","translationExpanded":true}'
+      ),
+      null,
+      'Unsupported storage schema version must return null'
+    );
+    assert.strictEqual(
+      Reader.parseStoredReaderState(
+        '{"version":1,"beatId":"tj_v002_b14","volumeUrl":"https://evil.example/vol.json","translationExpanded":false}'
+      ),
+      null,
+      'External/invalid volumeUrl must return null'
+    );
+
+    const storedV2 = {
+      version: 1,
+      beatId: 'tj_v002_b06',
+      volumeUrl: 'data/tongjian/vol_002.json',
+      translationExpanded: true,
+    };
+    const bootFromUrl = Reader.resolveBootTarget({
+      hash: '#beat=tj_v002_b14',
+      search: '',
+      storedState: storedV2,
+      catalog: CatalogData.VOLUMES_CATALOG,
+      beatById: CatalogData.BEAT_BY_ID,
+      defaultUrl: Reader.DEFAULT_DEMO_URL,
+    });
+    assert.strictEqual(bootFromUrl.source, 'url');
+    assert.strictEqual(bootFromUrl.volumeUrl, 'data/tongjian/vol_002.json');
+    assert.strictEqual(bootFromUrl.targetBeatId, 'tj_v002_b14');
+    assert.strictEqual(bootFromUrl.translationExpanded, true, 'URL deep-link boot must preserve stored translationExpanded');
+
+    const bootFromStorage = Reader.resolveBootTarget({
+      hash: '',
+      search: '',
+      storedState: storedV2,
+      catalog: CatalogData.VOLUMES_CATALOG,
+      beatById: CatalogData.BEAT_BY_ID,
+      defaultUrl: Reader.DEFAULT_DEMO_URL,
+    });
+    assert.strictEqual(bootFromStorage.source, 'storage');
+    assert.strictEqual(bootFromStorage.volumeUrl, 'data/tongjian/vol_002.json');
+    assert.strictEqual(bootFromStorage.targetBeatId, 'tj_v002_b06');
+    assert.strictEqual(bootFromStorage.translationExpanded, true);
+
+    const bootDefault = Reader.resolveBootTarget({
+      hash: '',
+      search: '',
+      storedState: null,
+      catalog: CatalogData.VOLUMES_CATALOG,
+      beatById: CatalogData.BEAT_BY_ID,
+      defaultUrl: Reader.DEFAULT_DEMO_URL,
+    });
+    assert.strictEqual(bootDefault.source, 'default');
+    assert.strictEqual(bootDefault.volumeUrl, Reader.DEFAULT_DEMO_URL);
+    assert.strictEqual(bootDefault.targetBeatId, '');
+    assert.strictEqual(bootDefault.translationExpanded, false);
+
+    const vol1Spec = CatalogData.VOLUMES_CATALOG[0];
+    const vol2Spec = CatalogData.VOLUMES_CATALOG[1];
+    const lastSpec = CatalogData.VOLUMES_CATALOG[CatalogData.VOLUMES_CATALOG.length - 1];
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: 1,
+        currentIndex: 0,
+        beatCount: vol1Spec.beatCount,
+        volumeUrl: vol1Spec.url,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'beat', index: 1 }
+    );
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: 1,
+        currentIndex: vol1Spec.beatCount - 1,
+        beatCount: vol1Spec.beatCount,
+        volumeUrl: vol1Spec.url,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'volume', volumeUrl: vol2Spec.url, volumeNumber: vol2Spec.volume, targetPosition: 'first' }
+    );
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: -1,
+        currentIndex: 0,
+        beatCount: vol2Spec.beatCount,
+        volumeUrl: vol2Spec.url,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'volume', volumeUrl: vol1Spec.url, volumeNumber: vol1Spec.volume, targetPosition: 'last' }
+    );
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: -1,
+        currentIndex: 0,
+        beatCount: vol1Spec.beatCount,
+        volumeUrl: vol1Spec.url,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'none' }
+    );
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: 1,
+        currentIndex: lastSpec.beatCount - 1,
+        beatCount: lastSpec.beatCount,
+        volumeUrl: lastSpec.url,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'none' }
+    );
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: -1,
+        currentIndex: 0,
+        beatCount: 5,
+        volumeUrl: vol2Spec.url,
+        isCustomVolume: true,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'none' }
+    );
+    assert.deepStrictEqual(
+      Reader.resolveCrossVolumeStep({
+        direction: 1,
+        currentIndex: 4,
+        beatCount: 5,
+        volumeUrl: vol1Spec.url,
+        isCustomVolume: true,
+        catalog: CatalogData.VOLUMES_CATALOG,
+      }),
+      { kind: 'none' }
+    );
+
+    return 'XSS + 3-locale About + 14 Search bridge + Unit 0 Reader API assertions';
   });
 
-  // 8. Non-blocking advisory: martial verbs without arrows or territoryPatches
+  check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {
+    const coordsByName = new Map();
+    for (const { data: volObj } of liveVolumes) {
+      for (const b of volObj.beats) {
+        for (const p of b.places || []) {
+          if (
+            !p ||
+            typeof p.name !== 'string' ||
+            !Array.isArray(p.resolvedCoord) ||
+            p.resolvedCoord.length !== 2 ||
+            !Number.isFinite(p.resolvedCoord[0]) ||
+            !Number.isFinite(p.resolvedCoord[1])
+          ) {
+            continue;
+          }
+          if (!coordsByName.has(p.name)) coordsByName.set(p.name, []);
+          coordsByName.get(p.name).push({ beatId: b.id, coord: p.resolvedCoord });
+        }
+      }
+    }
+
+    let checkedPlaces = 0;
+    let allowlistedSeen = 0;
+    let maxObservedSpread = 0;
+
+    for (const [placeName, entries] of coordsByName) {
+      if (Object.prototype.hasOwnProperty.call(HOMONYMOUS_PLACE_ALLOWLIST, placeName)) {
+        allowlistedSeen++;
+        continue;
+      }
+      checkedPlaces++;
+      let maxSpread = 0;
+      for (let i = 0; i < entries.length; i++) {
+        for (let j = i + 1; j < entries.length; j++) {
+          const a = entries[i].coord;
+          const b = entries[j].coord;
+          const dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+          if (dist > maxSpread) maxSpread = dist;
+        }
+      }
+      if (maxSpread > maxObservedSpread) maxObservedSpread = maxSpread;
+      if (maxSpread > MAX_PLACE_COORD_SPREAD_DEG) {
+        const byCoord = new Map();
+        for (const item of entries) {
+          const key = `${item.coord[0]},${item.coord[1]}`;
+          if (!byCoord.has(key)) byCoord.set(key, []);
+          byCoord.get(key).push(item);
+        }
+        const differing = Array.from(byCoord.values()).map((group) => {
+          const ids =
+            group.length <= 4
+              ? group.map((x) => x.beatId).join(', ')
+              : `${group[0].beatId} (+${group.length - 1})`;
+          return `${ids}: [${group[0].coord[0]}, ${group[0].coord[1]}]`;
+        });
+        assert.fail(
+          `Place "${placeName}" coordinate spread ${maxSpread.toFixed(4)} deg exceeds ${MAX_PLACE_COORD_SPREAD_DEG} deg (${differing.join(' vs ')})`
+        );
+      }
+    }
+
+    return `${checkedPlaces} unique places verified (max spread ${maxObservedSpread.toFixed(4)} deg; ${allowlistedSeen} homonyms allowlisted)`;
+  });
+
+  const completeVolumes = liveVolumes.filter((entry) => !entry.spec.isDemo);
+  const completeVolLabel = completeVolumes.map((entry) => `Vol ${entry.spec.volume}`).join(', ');
   const advisories = [];
-  for (const volObj of [vol1Obj, vol2Obj]) {
+  for (const { data: volObj } of completeVolumes) {
     for (const b of volObj.beats) {
       const hasArrows = Array.isArray(b.arrows) && b.arrows.length > 0;
       const hasPatches = Array.isArray(b.territoryPatches) && b.territoryPatches.length > 0;
@@ -542,10 +773,10 @@ function main() {
 
   console.log('');
   if (advisories.length === 0) {
-    console.log('  [ADVISORY] 0 martial-verb beats missing arrows/territoryPatches across Vol 1 & Vol 2.');
+    console.log(`  [ADVISORY] 0 martial-verb beats missing arrows/territoryPatches across ${completeVolLabel}.`);
   } else {
     console.log(
-      `  [ADVISORY] ${advisories.length} beat(s) in Vol 1–2 contain martial verbs (伐|攻|围|拔|克|灭) with 0 arrows & 0 territoryPatches:`
+      `  [ADVISORY] ${advisories.length} beat(s) across ${completeVolLabel} contain martial verbs (伐|攻|围|拔|克|灭) with 0 arrows & 0 territoryPatches:`
     );
     for (const a of advisories) {
       console.log(`    - ${a.id} (Vol ${a.volume}, ${a.year}, verbs=${a.verbs}): ${a.title}`);

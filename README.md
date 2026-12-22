@@ -15,14 +15,14 @@ An interactive historical atlas for year-by-year reading of the *Zizhi Tongjian*
 
 - **编年伴读与胡三省原注**。默认加载《资治通鉴》卷一（周纪一，公元前 403 年至前 369 年，共 30 个年度事件节），完整收录 262 条胡三省原注，正文点击 `[胡注]` 即弹出浮动注疏卡片。
 - **逐段就地白话对照**。每段文言文末提供 `[译]` 按钮，支持单段展开或顶栏一键切换全部白话译文，不打断原典行文节奏。
-- **精确年份与事件步进**。保留精确年份输入框、`-1 年` / `+1 年` 按钮与上下事件步进控件，支持键盘 `←` / `→` 切换事件节。
+- **精确年份、跨卷翻页与续读直链**。保留精确年份输入框、`-1 年` / `+1 年` 按钮与上下事件步进控件，支持键盘 `←` / `→` 切换事件节并在卷末/卷首跨卷无缝衔接；通过 `localStorage` 自动记忆阅读进度与白话展开偏好，并提供 `#beat=...` 一键直链分享。
 - **事件驱动疆域演进**。随当前事件节同步渲染疆域变动图层，支持「对照变动前」与「重播易手」脉冲提示，且不改动上游 `data/atlas/` 目录下的 189 份原始历代底图快照。
 - **无重叠注记排布与底图去重**。`js/tongjian/overlay_layer.js` 在屏幕空间执行模拟退火布局（`solveLabelsSA`），自动避开底图文字、行军箭头与相邻注记，并隐藏与当前事件重名的底图城市标签。
 - **人物志、异名考辨与关系图谱**。内置 70 位战国及通鉴核心人物规范库（`persons_zhanguo.json`），正文自动框选人名并按节消歧省称；点击人名展开「人物志」抽屉，查阅字号/谥号/异名考辨、交互式 SVG 自我中心关系图谱与氏族师承谱系树，并支持一键桥接地图生平行迹。
 - **政权本末世系与跨卷返航**。点击地图政权色块或图例可打开右侧「势力详情」面板，查阅国祚、都城、纪事本末与君主世系；跳转其他事件正文后，顶栏自动记录反向链接以便一键（或 `Alt + ←`）回到原阅读位置。
 - **全局快搜无缝融合**。`js/tongjian/search_bridge.js` 以零上游侵入方式将通鉴人物及别名（如「子夏」「魏文侯」「李悝」）、编年事件与胡注关键词（如「三家分晋」「烹阿」）、战国势力本末（如「田齐」「河西之争」）融入左上角全局快搜，同时完整保留上游古今地名、州府与帝王年号检索。
 - **按卷「搭积木」导入与站内关于指南**。顶栏内置常驻选卷下拉框（已收录卷一 30 年全文、卷二 40 年全文及卷三灭巴蜀/丹阳样本），可通过「积木/JSON」抽屉在本地浏览器实时加载并校验自定义单卷 JSON；「关于游目通鉴」与「数据源与声明」均以站内多语言弹窗呈现使用说明、卷目概况与开源许可信息。
-- **完整继承上游舆图能力与移动端适配**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹与古琴雅乐功能；手机端自动切换上地图、下三档可拖拽抽屉（`peek` / `half` / `full`）布局，并配备 `edgeone.json` 安全响应头与内容哈希防缓存机制。
+- **完整继承上游舆图能力、严格 CSP 与移动端适配**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹与古琴雅乐功能；手机端自动切换上地图、下三档可拖拽抽屉（`peek` / `half` / `full`）布局，并配备严格 CSP（`script-src 'self'`，无 `unsafe-inline`、`edgeone.json` 安全响应头）、外置启动模块与内容哈希防缓存机制。
 
 ## 本地运行
 
@@ -53,14 +53,15 @@ node scripts/tongjian/sync_catalog.js --check
 node scripts/tongjian/stamp_asset_versions.js
 node scripts/tongjian/stamp_asset_versions.js --check
 
-# 单独校验单卷 JSON 或运行统一确定性仓库与学术完整性审计
+# 单独校验单卷 JSON 或运行统一确定性仓库与学术完整性审计（含跨卷同名古地名坐标一致性检查）
 node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_002.json
 node scripts/tongjian/test_schema.js
 node scripts/tongjian/audit_tongjian.js
 
-# 启动本地带 CSP 响应头的无头 Chrome 端到端实测（桌面 1440x900 + 移动 390x844）
-node scripts/tongjian/verify_live.js --vols 1,2
+# 启动本地带 CSP 响应头的无头 Chrome 端到端实测（桌面 1440x900 + 移动 390x844；默认扫全部完整卷，支持 --vols all）
+node scripts/tongjian/verify_live.js
+node scripts/tongjian/verify_live.js --vols all
 ```
 
 生成的单卷 JSON 可直接在页面顶栏「积木/JSON」抽屉中导入预览，确认无误后再登记至卷目目录。
@@ -74,9 +75,13 @@ tongjian-atlas/
 ├── .github/workflows/ci.yml         # 资源哈希、单源目录、Schema 与统一学术完整性审计 CI 门禁
 ├── css/tongjian_studio.css          # 伴读浮窗、胡注浮层、白话对照、人物图谱、关于弹窗与移动端抽屉样式
 ├── js/tongjian/
+│   ├── boot_guard.js                # 外置反搬运与防非授权嵌入启动守卫（零内联脚本，满足严格 CSP）
+│   ├── boot_preload.js              # 外置深链与地形底图预加载启动脚本
+│   ├── boot_relief.js               # 外置地形晕渲延迟挂载与字体表激活脚本
+│   ├── asset_versions.js            # 自动生成的数据文件 SHA-256 防缓存哈希表（由 stamp_asset_versions.js 生成）
 │   ├── schema.js                    # 单卷编年、政权本末与人物规范库 JSON 校验器
 │   ├── catalog_data.js              # 自动生成的单源卷目、编年索引与统计数据（由 sync_catalog.js 生成）
-│   ├── reader_panel.js              # 顶栏选卷、年份步进、正文伴读、三档移动抽屉与品牌路由
+│   ├── reader_panel.js              # 顶栏选卷、年份步进、跨卷翻页、续读记忆、直链分享、三档移动抽屉与品牌路由
 │   ├── overlay_layer.js             # 事件驱动疆域层、行军箭头与 SA 屏幕空间避让
 │   ├── faction_drawer.js            # 势力本末、君主世系与跨卷反向链接
 │   ├── person_drawer.js             # 人物名框选消歧、人物志抽屉与上游生平行迹桥接
@@ -99,8 +104,8 @@ tongjian-atlas/
 │   ├── sync_catalog.js              # 单源目录生成与一致性校验脚本（输出 js/tongjian/catalog_data.js）
 │   ├── validate_volume.js           # Node 命令行 Schema 校验入口
 │   ├── test_schema.js               # Schema 单元测试与性能回归套件
-│   ├── audit_tongjian.js            # 统一确定性仓库与学术完整性审计器（含 210 人物图谱碰撞与消歧）
-│   ├── verify_live.js               # 统一无头 Chrome CDP 双端（桌面 + 移动）端到端实测脚本
+│   ├── audit_tongjian.js            # 统一确定性仓库与学术完整性审计器（含图谱碰撞、消歧与跨卷同名古地名坐标一致性检查）
+│   ├── verify_live.js               # 统一无头 Chrome CDP 双端（桌面 + 移动）端到端实测脚本（默认动态全完整卷，支持 --vols all）
 │   ├── stamp_asset_versions.js      # 静态资源与数据文件 SHA-256 内容哈希防缓存打标脚本
 │   └── prompts/extract_beats.md     # 事件与地理标注抽取提示词模板
 ├── edgeone.json                     # EdgeOne Pages 全站安全响应头（CSP / HSTS / Referrer / Permissions）
@@ -122,6 +127,8 @@ tongjian-atlas/
 - [x] 站内三语「关于游目通鉴」弹窗与顶栏全局快搜桥接（人物/别名/史事/胡注/势力）
 - [x] 卷二（周纪二，前 368—前 321 年）40 年完整编年、321 条胡注、逐段白话对照与动态疆域上线，卷三巴蜀/丹阳样本归位
 - [x] 卷二人物志扩充至 70 位核心人物（按节消歧省称、氏族师承谱系与孙膑/孟子等懒加载地图行迹桥接）
+- [x] 严格 CSP 加固（外置启动脚本消除 `unsafe-inline`）、史地校勘与全卷坐标定标
+- [x] 伴读体验与多卷工程基建（`localStorage` 续读记忆、`#beat=` 一键直链分享、跨卷无缝翻页、跨卷同名古地名坐标一致性审计与 `verify_live.js --vols all`）
 - [ ] 持续扩充卷三及后续战国编年卷目与人物志
 
 ## 致谢与来源参考
