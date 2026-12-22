@@ -86,9 +86,27 @@ jobs:
             const vol2 = JSON.parse(fs.readFileSync('data/tongjian/vol_002.json', 'utf8')).beats;
             const vol3 = JSON.parse(fs.readFileSync('data/tongjian/vol_003_demo.json', 'utf8')).beats;
             const factions = JSON.parse(fs.readFileSync('data/tongjian/factions_zhanguo.json', 'utf8')).factions;
+            const personIds = new Set(persons.map((p) => p.id));
+            const beatIds = new Set(vol1.concat(vol2, vol3).map((b) => b.id));
+            assert.strictEqual(persons.length, 70, 'Expected 70 canonical persons, got ' + persons.length);
+            for (const p of persons) {
+              for (const r of (p.relations || [])) {
+                assert(personIds.has(r.targetId), 'Dangling relation targetId ' + r.targetId + ' on ' + p.id);
+              }
+              for (const bid of (p.relatedBeatIds || [])) {
+                assert(beatIds.has(bid), 'Dangling relatedBeatId ' + bid + ' on ' + p.id);
+              }
+            }
             const catalog = { persons, beats: vol1.concat(vol2, vol3), factions };
             assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog)[0].personId, 'bu_shang');
             assert.strictEqual(Search.searchTongjianCatalog('吳起', catalog)[0].personId, 'wu_qi');
+            assert.strictEqual(Search.searchTongjianCatalog('Sun Bin', catalog, { locale: 'en' })[0].personId, 'sun_bin');
+            assert.strictEqual(Search.searchTongjianCatalog('Meng Ke', catalog, { locale: 'en' })[0].personId, 'meng_ke');
+            assert.strictEqual(Search.searchTongjianCatalog('Su Qin', catalog, { locale: 'en' })[0].personId, 'su_qin');
+            assert.strictEqual(Search.searchTongjianCatalog('Gongsun Yan', catalog, { locale: 'en' })[0].personId, 'gongsun_yan');
+            assert.strictEqual(Search.searchTongjianCatalog('Lord Mengchang', catalog, { locale: 'en' })[0].personId, 'tian_wen_mengchang');
+            const tianWenHits = Search.searchTongjianCatalog('田文', catalog).filter((h) => h.tongjianKind === 'tj_person').map((h) => h.personId);
+            assert(tianWenHits.includes('tian_wen_wei') && tianWenHits.includes('tian_wen_mengchang'), 'Search for 田文 must return both tian_wen_wei and tian_wen_mengchang');
             assert.strictEqual(Search.searchTongjianCatalog('三家分晋', catalog)[0].beatId, 'tj_v001_b01');
             assert.strictEqual(Search.searchTongjianCatalog('桂陵之战', catalog)[0].beatId, 'tj_v002_b13');
             assert.strictEqual(Search.searchTongjianCatalog('丹阳之战', catalog)[0].beatId, 'tj_v003_b02');
@@ -96,5 +114,5 @@ jobs:
             assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog, { excludedPeople: new Set(['libai']) }).length, 0);
             const merged = Search.mergeSearchResults([{ tongjianKind: 'tj_person', kind: 'person', titleZh: '卜商', score: 150 }], [{ kind: 'quiz', titleZh: 'Quiz', score: 200 }], 12);
             assert(merged.every((item) => item.kind !== 'quiz'), 'quiz item leaked in mergeSearchResults');
-            console.log('PASS: XSS escaping and search bridge checks passed');
+            console.log('PASS: XSS escaping, 70-person integrity, and search bridge checks passed');
           "

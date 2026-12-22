@@ -2694,6 +2694,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "三晋西进战于石门",
             },
         ],
+        "persons": [
+            {"personId": "qin_xiangong", "surfaceForms": ["献公"], "roleInBeat": "石门之战大败三晋"},
+        ],
     },
     -362: {
         "title": "浍水与少梁之战、秦孝公即位",
@@ -2727,6 +2730,11 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "魏师西战少梁败绩",
             },
         ],
+        "persons": [
+            {"personId": "qin_xiangong", "surfaceForms": ["献公"], "roleInBeat": "少梁破魏后薨逝"},
+            {"personId": "qin_xiaogong", "surfaceForms": ["孝公"], "roleInBeat": "即位发愤布德修政"},
+            {"personId": "yan_wengong", "surfaceForms": ["文公"], "roleInBeat": "燕桓公薨，子文公立"},
+        ],
     },
     -361: {
         "title": "秦孝公下求贤令与卫鞅西入秦",
@@ -2744,6 +2752,12 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "toPlace": "栎阳",
                 "label": "卫鞅辞魏西入秦",
             }
+        ],
+        "persons": [
+            {"personId": "qin_xiaogong", "surfaceForms": ["孝公"], "roleInBeat": "颁求贤令延揽卫鞅"},
+            {"personId": "qin_xiangong", "surfaceForms": ["献公"], "roleInBeat": "求贤令追述徙治栎阳遗志"},
+            {"personId": "gongshu_cuo", "surfaceForms": ["公叔"], "roleInBeat": "临终向魏惠王荐杀卫鞅"},
+            {"personId": "wei_ying", "surfaceForms": ["惠王"], "roleInBeat": "问病公叔痤而不听用卫鞅"},
         ],
     },
     -359: {
@@ -2764,6 +2778,10 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "radiusKm": 80,
                 "note": "前359年秦孝公任卫鞅为左庶长，定什伍连坐、军功爵制与耕战之令，秦国由是大治。",
             }
+        ],
+        "persons": [
+            {"personId": "qin_xiaogong", "surfaceForms": ["孝公"], "roleInBeat": "力主卫鞅变法与徙木立信"},
+            {"personId": "han_zhaohou", "surfaceForms": ["昭侯"], "roleInBeat": "韩懿侯薨，子昭侯立"},
         ],
     },
     -358: {
@@ -2816,6 +2834,10 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
             {"name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified"},
             {"name": "杜平", "resolvedCoord": [109.91, 35.12], "status": "verified"},
             {"name": "曲阜", "resolvedCoord": [116.99, 35.60], "status": "verified"},
+        ],
+        "persons": [
+            {"personId": "qi_weiwang", "surfaceForms": ["威王"], "roleInBeat": "会田论宝 · 举四臣以折魏惠王"},
+            {"personId": "wei_ying", "surfaceForms": ["惠王"], "roleInBeat": "炫径寸之珠 · 闻齐四臣有惭色"},
         ],
     },
     -354: {
@@ -2938,6 +2960,10 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "韩伐东周取陵观廪丘",
             },
         ],
+        "persons": [
+            {"personId": "sun_bin", "surfaceForms": ["孙子"], "roleInBeat": "居辎车为军师 · 献围魏救赵之策"},
+            {"personId": "qi_weiwang", "surfaceForms": ["威王"], "roleInBeat": "尊孙膑为师 · 遣田忌救赵"},
+        ],
     },
     -352: {
         "title": "秦大良造伐魏与诸侯围襄陵",
@@ -3005,6 +3031,10 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "toPlace": "固阳",
                 "label": "卫鞅围降固阳",
             }
+        ],
+        "persons": [
+            {"personId": "shen_buhai", "surfaceForms": ["申子"], "roleInBeat": "相韩十五年 · 行黄老刑名之术"},
+            {"personId": "han_zhaohou", "surfaceForms": ["昭侯"], "roleInBeat": "任用申不害并藏弊袴以待有功"},
         ],
     },
     -350: {
@@ -3135,6 +3165,11 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "田忌不克出奔楚",
             },
         ],
+        "persons": [
+            {"personId": "sun_bin", "surfaceForms": ["孙子"], "roleInBeat": "减灶诱敌 · 马陵设伏破庞涓"},
+            {"personId": "zou_ji", "surfaceForms": ["成侯"], "roleInBeat": "主勿救韩 · 设卜构陷田忌奔楚"},
+            {"personId": "qi_weiwang", "surfaceForms": ["威王"], "roleInBeat": "采孙膑晚救之策破魏救韩"},
+        ],
     },
     -340: {
         "title": "商鞅河西之战与魏徙大梁",
@@ -3197,6 +3232,10 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "赵乘虚伐魏",
             },
         ],
+        "persons": [
+            {"personId": "gongshu_cuo", "surfaceForms": ["公叔"], "roleInBeat": "魏惠王失河西后痛悔不用其言"},
+            {"personId": "chu_weiwang", "surfaceForms": ["威王商"], "roleInBeat": "楚宣王薨，子威王商立"},
+        ],
     },
     -338: {
         "title": "秦孝公薨与商鞅车裂",
@@ -3236,6 +3275,10 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "秦师攻杀商君",
             },
         ],
+        "persons": [
+            {"personId": "qin_xiaogong", "surfaceForms": ["孝公"], "roleInBeat": "秦孝公薨逝"},
+            {"personId": "qin_huiwenwang", "surfaceForms": ["惠文王"], "roleInBeat": "嗣立并车裂商鞅"},
+        ],
     },
     -337: {
         "title": "韩相申不害卒",
@@ -3249,6 +3292,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
             {"name": "邹", "resolvedCoord": [116.97, 35.40], "status": "verified"},
             {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
             {"name": "太丘", "resolvedCoord": [116.22, 34.05], "status": "verified"},
+        ],
+        "persons": [
+            {"personId": "wei_ying", "surfaceForms": ["惠王"], "roleInBeat": "大梁见孟子问利国之道"},
         ],
     },
     -335: {
@@ -3328,6 +3374,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "楚大败越尽取吴故地",
             },
         ],
+        "persons": [
+            {"personId": "han_zhaohou", "surfaceForms": ["昭侯"], "roleInBeat": "旱年筑高门 · 屈宜臼谏其不时"},
+        ],
     },
     -333: {
         "title": "楚围徐州与苏秦合纵六国",
@@ -3373,6 +3422,19 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "toPlace": "雕阴",
                 "label": "秦犀首破魏取雕阴",
             },
+        ],
+        "persons": [
+            {"personId": "su_qin", "surfaceForms": ["苏君"], "roleInBeat": "合纵六国为从约长 · 激资张仪入秦"},
+            {"personId": "yan_wengong", "surfaceForms": ["文公"], "roleInBeat": "资苏秦车马启合纵 · 同年薨"},
+            {"personId": "zhao_suhou", "surfaceForms": ["肃侯"], "roleInBeat": "尊宠苏秦倡洹水结盟"},
+            {"personId": "han_zhaohou", "surfaceForms": ["昭侯"], "roleInBeat": "高门成而昭侯薨"},
+            {
+                "personId": "zou_ji",
+                "surfaceForms": ["成侯"],
+                "excludeForms": ["卫成侯"],
+                "roleInBeat": "齐宣王即位察知其卖田忌",
+            },
+            {"personId": "yan_yiwang", "surfaceForms": ["易王"], "roleInBeat": "燕文公薨，子易王立"},
         ],
     },
     -332: {
@@ -3420,6 +3482,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "toPlace": "蓟",
                 "label": "齐伐燕取十城复归之",
             },
+        ],
+        "persons": [
+            {"personId": "zhao_suhou", "surfaceForms": ["肃侯"], "roleInBeat": "从约既败而责让苏秦"},
         ],
     },
     -330: {
@@ -3519,6 +3584,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "label": "宋剔成出奔齐",
             },
         ],
+        "persons": [
+            {"personId": "chu_huaiwang", "surfaceForms": ["怀王槐"], "roleInBeat": "楚威王薨，子怀王槐立"},
+        ],
     },
     -328: {
         "title": "张仪取蒲阳、魏尽入上郡十五县于秦",
@@ -3604,6 +3672,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
         "places": [
             {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
         ],
+        "persons": [
+            {"personId": "zhao_suhou", "surfaceForms": ["肃侯"], "roleInBeat": "赵肃侯薨，子武灵王立"},
+        ],
     },
     -325: {
         "title": "秦惠文王初称王与卫嗣君严法",
@@ -3649,6 +3720,9 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
                 "toPlace": "临淄",
                 "label": "苏秦伪罪奔齐反间",
             },
+        ],
+        "persons": [
+            {"personId": "yan_yiwang", "surfaceForms": ["易王"], "roleInBeat": "许苏秦伪罪奔齐行反间计"},
         ],
     },
     -323: {
@@ -3709,12 +3783,16 @@ VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
             {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
             {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
         ],
+        "persons": [
+            {"personId": "tian_ying", "surfaceForms": ["田婴", "靖郭君"], "roleInBeat": "封薛专齐政 · 采海大鱼谏止城薛"},
+            {"personId": "tian_wen_mengchang", "surfaceForms": ["孟尝君"], "roleInBeat": "嗣为薛公 · 散财养士并书门版纳谏"},
+        ],
     },
 }
 
 
 def enrich_vol002_beats(volume_obj: Dict[str, Any]) -> Dict[str, Any]:
-    """Attach historically accurate titles, places, patches, and arrows for Vol 2."""
+    """Attach historically accurate titles, places, patches, arrows, and person disambiguation for Vol 2."""
     for beat in volume_obj.get("beats", []):
         yr = beat.get("year")
         extra = VOL002_ANNALS_ENRICHMENT.get(yr)
@@ -3728,6 +3806,8 @@ def enrich_vol002_beats(volume_obj: Dict[str, Any]) -> Dict[str, Any]:
             beat["territoryPatches"] = extra["territoryPatches"]
         if extra.get("arrows"):
             beat["arrows"] = extra["arrows"]
+        if extra.get("persons"):
+            beat["persons"] = [dict(p) for p in extra["persons"]]
     return volume_obj
 
 

@@ -85,8 +85,8 @@
         },
         {
           badge: '人物规范库',
-          title: 'persons_zhanguo.json（44 位核心人物）',
-          detail: '收录战国初期与司马光等 44 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。',
+          title: 'persons_zhanguo.json（70 位核心人物）',
+          detail: '收录战国初至中期（卷一、卷二及卷三样本）与司马光等 70 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。',
         },
         {
           badge: '政权本末库',
@@ -180,8 +180,8 @@
         },
         {
           badge: '人物規範庫',
-          title: 'persons_zhanguo.json（44 位核心人物）',
-          detail: '收錄戰國初期與司馬光等 44 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。',
+          title: 'persons_zhanguo.json（70 位核心人物）',
+          detail: '收錄戰國初至中期（卷一、卷二及卷三樣本）與司馬光等 70 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。',
         },
         {
           badge: '政權本末庫',
@@ -275,8 +275,8 @@
         },
         {
           badge: 'Person Registry',
-          title: 'persons_zhanguo.json (44 Canonical Figures)',
-          detail: '44 early Warring States figures and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.',
+          title: 'persons_zhanguo.json (70 Canonical Figures)',
+          detail: '70 early-to-mid Warring States figures (Vol. 1–2 & Vol. 3 sample) and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.',
         },
         {
           badge: 'Faction Chronicles',

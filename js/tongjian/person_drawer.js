@@ -42,9 +42,18 @@
     yan: '#365880',
     zhou: '#2585a3',
     jin: '#6b5344',
+    lu: '#5b7052',
     wei_minor: '#5f7d8c',
     song_dyn: '#3c5a77',
   });
+
+  // Upstream Warring States journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
+  const LAZY_UPSTREAM_PERSON_KEYS = Object.freeze(new Set([
+    'sunbin',
+    'mengzi',
+    'quyuan',
+    'limu',
+  ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
     posthumous: '谥号',
@@ -269,6 +278,7 @@
 
   function hasUpstreamPersonProfile(upstreamKey) {
     if (!upstreamKey) return false;
+    if (LAZY_UPSTREAM_PERSON_KEYS.has(upstreamKey)) return true;
     if (
       typeof window !== 'undefined' &&
       window.HistoricalAtlasController &&
@@ -457,6 +467,7 @@
       person.factionId &&
       person.factionId !== 'jin' &&
       person.factionId !== 'wei_minor' &&
+      person.factionId !== 'lu' &&
       person.factionId !== 'song_dyn';
 
     view.innerHTML = [
@@ -624,6 +635,10 @@
       }
     }
     const app = getAtlasApp();
+    if (app && typeof app._openPerson === 'function') {
+      app._openPerson(upstreamKey, 0);
+      return true;
+    }
     if (app && typeof app.openPersonChronicle === 'function') {
       app.openPersonChronicle(upstreamKey, 0);
       return true;
@@ -876,10 +891,13 @@
 
   return {
     DEFAULT_PERSONS_URL,
+    FACTION_TINTS,
+    LAZY_UPSTREAM_PERSON_KEYS,
     ALIAS_KIND_LABELS,
     RELATION_KIND_LABELS,
     getAliasKindLabel,
     getRelationKindLabel,
+    hasUpstreamPersonProfile,
     resolvePersonByIdOrName,
     buildPersonAppearanceList,
     pushPersonHop,

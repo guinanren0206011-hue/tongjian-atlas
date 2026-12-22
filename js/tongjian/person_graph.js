@@ -147,9 +147,9 @@
     const cleaned = String(rawText || '').trim();
     if (!cleaned) return null;
 
-    const candidates = [];
+    const candidates = [cleaned];
     const base = cleaned.replace(/[（(][^）)]*[）)]/g, '').trim();
-    if (base) candidates.push(base);
+    if (base && base !== cleaned) candidates.push(base);
     const parens = cleaned.match(/[（(]([^）)]+)[）)]/g) || [];
     for (let i = 0; i < parens.length; i++) {
       const inner = parens[i].slice(1, -1).trim();
@@ -161,7 +161,6 @@
         }
       }
     }
-    candidates.push(cleaned);
 
     for (let c = 0; c < candidates.length; c++) {
       const q = candidates[c];
@@ -871,10 +870,25 @@
         }
       }
 
-      // Discover grand-teachers (e.g. 孔子 -> 卜商 -> 段干木) & co-disciples under clickable teachers
+      // Discover grand-teachers (e.g. 孔子 -> 卜商 -> 段干木) & co-disciples under clickable or shared masters
       for (let i = 0; i < teacherNodes.length; i++) {
         const tNode = teacherNodes[i];
-        if (!tNode.personId) continue;
+        if (!tNode.personId) {
+          const extBase = stripParenAnnotation(tNode.canonicalName);
+          const row0 = levelsMap.get(0);
+          if (extBase && extBase !== '孔子') {
+            for (const other of personsById.values()) {
+              if (row0.size >= 4) break;
+              if (!other || other.id === focal.id || nodeLevelByKey.has(`p:${other.id}`)) continue;
+              const oTeachers = other.clan && Array.isArray(other.clan.teachers) ? other.clan.teachers : [];
+              if (oTeachers.some((ot) => stripParenAnnotation(ot) === extBase)) {
+                const cNode = addNode(0, makeRegistrySpec(other, '同门'));
+                addEdge(tNode.key, cNode.key, 'vertical', '同门');
+              }
+            }
+          }
+          continue;
+        }
         const tObj = personsById.get(tNode.personId);
         if (!tObj) continue;
         if (tObj.clan && Array.isArray(tObj.clan.teachers)) {
