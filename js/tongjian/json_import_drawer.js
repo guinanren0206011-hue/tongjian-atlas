@@ -78,6 +78,31 @@
   /**
    * Built-in structural validator (mirrors js/tongjian/schema.js if schema.js is not loaded on page).
    */
+  const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+  const FUNC_COLOR_RE = /^(?:rgb|rgba|hsl|hsla)\(\s*[0-9.,%\s/]+\)$/i;
+  const VALID_PLACE_STATUSES = new Set(['verified', 'auto', 'ambiguous']);
+
+  function isSafeCssColor(val) {
+    if (typeof val !== 'string') return false;
+    const s = val.trim();
+    return HEX_COLOR_RE.test(s) || FUNC_COLOR_RE.test(s);
+  }
+
+  function isValidCoordTuple(val) {
+    return (
+      Array.isArray(val) &&
+      val.length === 2 &&
+      typeof val[0] === 'number' &&
+      typeof val[1] === 'number' &&
+      Number.isFinite(val[0]) &&
+      Number.isFinite(val[1]) &&
+      val[0] >= -180 &&
+      val[0] <= 180 &&
+      val[1] >= -90 &&
+      val[1] <= 90
+    );
+  }
+
   function validateVolumePayload(volumeObj) {
     if (typeof window !== 'undefined' && window.TongjianSchema && typeof window.TongjianSchema.validateVolume === 'function') {
       return window.TongjianSchema.validateVolume(volumeObj);
@@ -109,24 +134,58 @@
       if (!Array.isArray(b.segments) || !b.segments.some((s) => s && s.type === 'text' && typeof s.content === 'string' && s.content.trim())) {
         errors.push(`${p}.segments 须包含至少一段 text 正文`);
       }
-      if (!Array.isArray(b.places)) errors.push(`${p}.places 必须是数组`);
+      if (!Array.isArray(b.places)) {
+        errors.push(`${p}.places 必须是数组`);
+      } else {
+        for (let j = 0; j < b.places.length; j++) {
+          const pl = b.places[j];
+          if (!isPlainObject(pl) || typeof pl.name !== 'string' || !pl.name.trim()) {
+            errors.push(`${p}.places[${j}].name 缺失`);
+            continue;
+          }
+          if (!VALID_PLACE_STATUSES.has(pl.status)) {
+            errors.push(`${p}.places[${j}].status 须为 verified | auto | ambiguous`);
+          }
+          if (pl.resolvedCoord !== undefined && !isValidCoordTuple(pl.resolvedCoord)) {
+            errors.push(`${p}.places[${j}].resolvedCoord 须为有效 [lng, lat] 数值坐标`);
+          }
+        }
+      }
       if (Array.isArray(b.territoryPatches)) {
+        const seenPatchIds = new Set();
         for (let j = 0; j < b.territoryPatches.length; j++) {
           const tp = b.territoryPatches[j];
-          if (!isPlainObject(tp) || !tp.tint) errors.push(`${p}.territoryPatches[${j}].tint 缺失`);
-          if (tp && tp.mode === 'polygon' && (!Array.isArray(tp.polygon) || tp.polygon.length < 3 || tp.centerPlace !== undefined)) {
-            errors.push(`${p}.territoryPatches[${j}] polygon 模式须含 ≥3 顶点且不可与 centerPlace 共存`);
+          if (!isPlainObject(tp)) {
+            errors.push(`${p}.territoryPatches[${j}] 必须是对象`);
+            continue;
           }
-          if (tp && tp.mode === 'halo' && (!tp.centerPlace || tp.polygon !== undefined)) {
-            errors.push(`${p}.territoryPatches[${j}] halo 模式须含 centerPlace 且不可与 polygon 共存`);
+          if (typeof tp.id !== 'string' || !tp.id.trim()) errors.push(`${p}.territoryPatches[${j}].id 缺失`);
+          else if (seenPatchIds.has(tp.id)) errors.push(`${p}.territoryPatches[${j}].id 重复`);
+          else seenPatchIds.add(tp.id);
+          if (!isSafeCssColor(tp.tint)) errors.push(`${p}.territoryPatches[${j}].tint 须为有效 CSS 颜色`);
+          if (tp.mode !== 'polygon' && tp.mode !== 'halo') {
+            errors.push(`${p}.territoryPatches[${j}].mode 须为 polygon | halo`);
+          }
+          if (tp.mode === 'polygon') {
+            if (!Array.isArray(tp.polygon) || tp.polygon.length < 3 || tp.centerPlace !== undefined || !tp.polygon.every(isValidCoordTuple)) {
+              errors.push(`${p}.territoryPatches[${j}] polygon 模式须含 ≥3 有效顶点且不可与 centerPlace 共存`);
+            }
+          }
+          if (tp.mode === 'halo') {
+            if (!tp.centerPlace || tp.polygon !== undefined) {
+              errors.push(`${p}.territoryPatches[${j}] halo 模式须含 centerPlace 且不可与 polygon 共存`);
+            }
+            if (tp.radiusKm !== undefined && (typeof tp.radiusKm !== 'number' || !Number.isFinite(tp.radiusKm) || tp.radiusKm <= 0)) {
+              errors.push(`${p}.territoryPatches[${j}].radiusKm 须为正数`);
+            }
           }
         }
       }
       if (Array.isArray(b.arrows)) {
         for (let j = 0; j < b.arrows.length; j++) {
           const ar = b.arrows[j];
-          if (!isPlainObject(ar) || !ar.tint || !ar.fromPlace || !ar.toPlace || ar.fromPlace === ar.toPlace) {
-            errors.push(`${p}.arrows[${j}] 缺少 tint 或起止地名非法`);
+          if (!isPlainObject(ar) || !isSafeCssColor(ar.tint) || !ar.fromPlace || !ar.toPlace || ar.fromPlace === ar.toPlace) {
+            errors.push(`${p}.arrows[${j}] 缺少合法 tint 或起止地名非法`);
           }
         }
       }
@@ -428,7 +487,7 @@
       nameEl.textContent = p.name;
 
       const badge = document.createElement('span');
-      const status = p.status || 'auto';
+      const status = VALID_PLACE_STATUSES.has(p.status) ? p.status : 'auto';
       badge.className = `tj-coord-badge is-${status}`;
       badge.textContent = status === 'verified' ? '已核验' : status === 'ambiguous' ? '歧义待定' : '自动';
 

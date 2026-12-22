@@ -30,6 +30,22 @@ body.tj-studio-active #grp-milestones {
   display: none !important;
 }
 
+/* Keep upstream #genealogy-card clear of #tj-reader-panel, #tj-conquest-hud, and #map-key on desktop */
+body.tj-studio-active #genealogy-card {
+  left: 16px;
+  right: auto;
+  top: 146px;
+  max-height: calc(100dvh - 340px);
+  z-index: 52;
+}
+
+body.tj-studio-active.tj-dock-left #genealogy-card {
+  left: auto;
+  right: 16px;
+  top: 62px;
+  max-height: calc(100dvh - 140px);
+}
+
 /* Floating Reader Panel */
 .tj-reader-panel {
   position: fixed;
@@ -2011,7 +2027,7 @@ body.tj-about-modal-open {
   }
 
   .tj-year-input {
-    font-size: 13.5px;
+    font-size: 16px;
   }
 
   .tj-year-status {
@@ -2104,7 +2120,7 @@ body.tj-about-modal-open {
 
   /* Conquest HUD tucked cleanly beneath mobile search pill */
   #tj-conquest-hud {
-    top: 76px !important;
+    top: calc(88px + env(safe-area-inset-top, 0px)) !important;
     left: 8px !important;
     right: auto;
     max-width: calc(100vw - 16px);
@@ -2117,9 +2133,9 @@ body.tj-about-modal-open {
   }
 
   #tj-conquest-hud .tj-hud-btn {
-    height: 23px !important;
-    padding: 0 6px !important;
-    font-size: 11px !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 11.5px !important;
   }
 
   body.tj-mobile-sheet-full #tj-conquest-hud {
@@ -2137,14 +2153,32 @@ body.tj-about-modal-open {
   }
 
   body.tj-studio-active.tj-mobile-sheet-peek #map-key {
-    bottom: 146px !important;
+    bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
     left: 8px !important;
     max-width: calc(100vw - 112px) !important;
   }
 
   body.tj-studio-active.tj-mobile-sheet-peek #canvas-br-dock {
-    bottom: 146px !important;
+    bottom: calc(146px + env(safe-area-inset-bottom, 0px)) !important;
     right: 8px !important;
+  }
+
+  /* Keep upstream #genealogy-card visible above peek sheet on mobile, hidden when user expands sheet */
+  body.tj-studio-active.tj-mobile-sheet-peek #genealogy-card,
+  body.tj-studio-active.tj-dock-left.tj-mobile-sheet-peek #genealogy-card {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: calc(148px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: calc(100dvh - 230px);
+    z-index: 52;
+  }
+
+  body.tj-studio-active.tj-mobile-sheet-half #genealogy-card,
+  body.tj-studio-active.tj-mobile-sheet-full #genealogy-card {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
 
   /* Full-width JSON import drawer & pick banner on mobile */

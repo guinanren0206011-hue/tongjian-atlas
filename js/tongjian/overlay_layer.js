@@ -81,6 +81,13 @@
     return String(color || 'default').replace(/[^a-zA-Z0-9]/g, '');
   }
 
+  function withAssetVersion(url) {
+    if (!url || typeof window === 'undefined' || !window.TONGJIAN_ASSET_VERSIONS) return url;
+    const ver = window.TONGJIAN_ASSET_VERSIONS[url];
+    if (!ver || String(url).includes('?')) return url;
+    return `${url}?v=${ver}`;
+  }
+
   function formatYearShort(year) {
     if (!Number.isInteger(year) || year === 0) return '—';
     return year < 0 ? `公元前 ${-year} 年` : `公元 ${year} 年`;
@@ -3590,13 +3597,21 @@
     ensureConquestHudDom();
 
     if (typeof fetch === 'function') {
-      fetch(DEFAULT_DEMO_URL, { cache: 'no-cache' })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
-          if (beats.length && state.volumeBeats.length === 0) setVolumeBeats(beats);
-        })
-        .catch(() => {});
+      const fetchFallback = () => {
+        if (state.volumeBeats.length > 0) return;
+        fetch(withAssetVersion(DEFAULT_DEMO_URL), { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
+            if (beats.length && state.volumeBeats.length === 0) setVolumeBeats(beats);
+          })
+          .catch(() => {});
+      };
+      if (typeof window !== 'undefined' && window.TongjianReader) {
+        setTimeout(fetchFallback, 600);
+      } else {
+        fetchFallback();
+      }
     }
 
     window.addEventListener('tongjian:beat-change', (ev) => {

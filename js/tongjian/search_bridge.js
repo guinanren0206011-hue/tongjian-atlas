@@ -237,7 +237,7 @@
       body = body.replace(/\s*(?:bce|bc)$/i, '');
     }
     body = body.replace(/\s*年$/, '').trim();
-    if (!/^[+-]?\d{2,4}$/.test(body)) return null;
+    if (!/^[+-]?\d{1,4}$/.test(body)) return null;
     let num = Number(body);
     if (!Number.isSafeInteger(num) || num === 0) return null;
     if (isBce && num > 0) num = -num;
@@ -885,14 +885,19 @@
         }
         const volUrl = resolveVolumeUrl(item.volumeNumber, reader);
         if (volUrl && typeof reader.loadVolumeByUrl === 'function') {
-          reader.loadVolumeByUrl(volUrl, { syncMap: true }).then((ok) => {
-            if (!ok || typeof reader.getBeats !== 'function') return;
-            const loaded = reader.getBeats();
-            const idx = Array.isArray(loaded) ? loaded.findIndex((b) => b && b.id === item.beatId) : -1;
-            if (idx >= 0 && typeof reader.selectBeat === 'function') {
-              reader.selectBeat(idx);
-            }
-          });
+          reader
+            .loadVolumeByUrl(volUrl, { targetBeatId: item.beatId, syncMap: true })
+            .then((ok) => {
+              if (!ok || typeof reader.getBeats !== 'function') return;
+              const loaded = reader.getBeats();
+              const cur = typeof reader.getState === 'function' ? reader.getState().currentBeat : null;
+              if (cur && cur.id === item.beatId) return;
+              const idx = Array.isArray(loaded) ? loaded.findIndex((b) => b && b.id === item.beatId) : -1;
+              if (idx >= 0 && typeof reader.selectBeat === 'function') {
+                reader.selectBeat(idx);
+              }
+            })
+            .catch(() => {});
           return true;
         }
         if (Number.isInteger(item.year) && item.year !== 0 && typeof reader.setYear === 'function') {

@@ -23,6 +23,7 @@ const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
 
 const DIRECT_INDEX_ASSETS = [
   'css/tongjian_studio.css',
+  'js/tongjian/schema.js',
   'js/tongjian/catalog_data.js',
   'js/tongjian/reader_panel.js',
   'js/tongjian/overlay_layer.js',

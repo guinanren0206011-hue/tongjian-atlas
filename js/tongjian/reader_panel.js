@@ -1164,6 +1164,9 @@
     }
 
     updateYearDisplay(parsed, eraLabel);
+    if (state.els.panel) {
+      state.els.panel.setAttribute('data-current-year', String(parsed));
+    }
     if (state.els.yearInput) {
       state.els.yearInput.value = String(parsed);
     }
@@ -1209,13 +1212,22 @@
       rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">涉事人物</span>${pills}</div>`);
     }
 
+    const safeColor = (raw, fallback = '#6b645c') => {
+      if (typeof raw !== 'string') return fallback;
+      const s = raw.trim();
+      if (/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(s)) return s;
+      if (/^(?:rgb|rgba|hsl|hsla)\(\s*[0-9.,%\s/]+\)$/i.test(s)) return s;
+      return fallback;
+    };
+    const safeStatus = (raw) => (raw === 'verified' || raw === 'ambiguous' || raw === 'auto' ? raw : 'auto');
     if (Array.isArray(beat.places) && beat.places.length > 0) {
       const pills = beat.places
         .map((p) => {
+          const st = safeStatus(p.status);
           const coordAttr = Array.isArray(p.resolvedCoord)
             ? ` data-lng="${escapeHtml(p.resolvedCoord[0])}" data-lat="${escapeHtml(p.resolvedCoord[1])}"`
             : '';
-          return `<button type="button" class="tj-place-tag tj-place-${escapeHtml(p.status)}" data-place="${escapeHtml(p.name)}" data-status="${escapeHtml(p.status)}"${coordAttr}>${escapeHtml(p.name)}</button>`;
+          return `<button type="button" class="tj-place-tag tj-place-${st}" data-place="${escapeHtml(p.name)}" data-status="${st}"${coordAttr}>${escapeHtml(p.name)}</button>`;
         })
         .join('');
       rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">涉事地名</span>${pills}</div>`);
@@ -1225,7 +1237,7 @@
       const pills = beat.territoryPatches
         .map(
           (p) =>
-            `<button type="button" class="tj-meta-pill tj-patch-tag" data-patch-id="${escapeHtml(p.id)}" data-patch-mode="${escapeHtml(p.mode)}" title="点击在地图上脉冲高亮该疆域变动区"><span class="tj-swatch" style="background:${escapeHtml(p.tint)}"></span>${escapeHtml(p.label)}（${escapeHtml(p.fromFaction)}→${escapeHtml(p.toFaction)}）</button>`
+            `<button type="button" class="tj-meta-pill tj-patch-tag" data-patch-id="${escapeHtml(p.id)}" data-patch-mode="${escapeHtml(p.mode)}" title="点击在地图上脉冲高亮该疆域变动区"><span class="tj-swatch" style="background:${safeColor(p.tint)}"></span>${escapeHtml(p.label)}（${escapeHtml(p.fromFaction)}→${escapeHtml(p.toFaction)}）</button>`
         )
         .join('');
       rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">疆域变动</span>${pills}</div>`);
@@ -1235,7 +1247,7 @@
       const pills = beat.arrows
         .map(
           (a) =>
-            `<span class="tj-meta-pill"><span class="tj-swatch" style="background:${escapeHtml(a.tint)}"></span>${escapeHtml(a.fromPlace)} → ${escapeHtml(a.toPlace)}${a.label ? ` · ${escapeHtml(a.label)}` : ''}</span>`
+            `<span class="tj-meta-pill"><span class="tj-swatch" style="background:${safeColor(a.tint)}"></span>${escapeHtml(a.fromPlace)} → ${escapeHtml(a.toPlace)}${a.label ? ` · ${escapeHtml(a.label)}` : ''}</span>`
         )
         .join('');
       rows.push(`<div class="tj-meta-row"><span class="tj-meta-label">进军态势</span>${pills}</div>`);
@@ -1495,6 +1507,7 @@
       return Promise.resolve(false);
     }
     const initialIndex = Number.isInteger(options.initialIndex) ? options.initialIndex : 0;
+    const targetBeatId = typeof options.targetBeatId === 'string' ? options.targetBeatId : '';
     const syncMap = options.syncMap !== undefined ? Boolean(options.syncMap) : true;
     const seq = ++state.volumeFetchSeq;
     const selectEl = state.els.volumeSelect;
@@ -1507,7 +1520,13 @@
       })
       .then((data) => {
         if (seq !== state.volumeFetchSeq) return false;
-        return loadVolume(data, { initialIndex, syncMap, sourceUrl: url, custom: false });
+        let resolvedIndex = initialIndex;
+        if (targetBeatId) {
+          const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
+          const foundIdx = beats.findIndex((b) => b && b.id === targetBeatId);
+          if (foundIdx >= 0) resolvedIndex = foundIdx;
+        }
+        return loadVolume(data, { initialIndex: resolvedIndex, syncMap, sourceUrl: url, custom: false });
       })
       .catch((err) => {
         if (seq !== state.volumeFetchSeq) return false;
@@ -1624,6 +1643,9 @@
     const panel = state.els.panel;
     if (!panel || isMobileViewport()) return;
     state.dockSide = side === 'left' ? 'left' : 'right';
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('tj-dock-left', state.dockSide === 'left');
+    }
     const vw = window.innerWidth;
     const width = panel.offsetWidth || Math.round(Math.max(320, Math.min(600, vw * 0.34)));
     panel.style.right = 'auto';
@@ -1741,6 +1763,9 @@
         panel.classList.remove('is-dragging');
         const finalRect = panel.getBoundingClientRect();
         state.dockSide = finalRect.left + finalRect.width / 2 < window.innerWidth / 2 ? 'left' : 'right';
+        if (typeof document !== 'undefined' && document.body) {
+          document.body.classList.toggle('tj-dock-left', state.dockSide === 'left');
+        }
         if (state.els.btnDockToggle) {
           state.els.btnDockToggle.textContent = state.dockSide === 'left' ? '靠右' : '靠左';
         }

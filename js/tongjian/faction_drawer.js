@@ -601,6 +601,7 @@
     currentBeatIndex: 0,
     savedReaderScrollTop: 0,
     jumpHistory: [],
+    jumpSeq: 0,
     lastOpenMs: 0,
     lastPointerDown: null,
     lastDragEndAt: 0,
@@ -1726,13 +1727,11 @@
 
     // 2. Restore cross-volume origin instantaneously from saved volumeData snapshot
     if (origin.volumeData && Array.isArray(origin.volumeData.beats) && origin.volumeData.beats.length) {
+      state.jumpSeq += 1;
       const targetIdx = Math.max(
         0,
         origin.volumeData.beats.findIndex((b) => b && b.id === origin.beatId)
       );
-      if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
-        window.TongjianOverlay.setVolumeBeats(origin.volumeData.beats);
-      }
       reader.loadVolume(origin.volumeData, { initialIndex: targetIdx, syncMap: true });
       restoreScrollPosition(origin.scrollTop);
       window.dispatchEvent(
@@ -1743,26 +1742,20 @@
       return true;
     }
 
-    // 3. Fallback: fetch built-in volume URL for origin beat
+    // 3. Fallback: load built-in volume URL via reader.loadVolumeByUrl with sequence lock
     const dir = BUILTIN_BEAT_DIRECTORY[origin.beatId];
-    if (dir && dir.volumeUrl && typeof fetch === 'function') {
-      fetch(withAssetVersion(dir.volumeUrl), { cache: 'no-cache' })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .then((volData) => {
-          const beats = Array.isArray(volData) ? volData : volData && volData.beats;
-          if (!Array.isArray(beats) || !beats.length) return;
-          const targetIdx = Math.max(
-            0,
-            beats.findIndex((b) => b && b.id === origin.beatId)
-          );
-          if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
-            window.TongjianOverlay.setVolumeBeats(beats);
-          }
-          reader.loadVolume(volData, { initialIndex: targetIdx, syncMap: true });
+    if (dir && dir.volumeUrl && typeof reader.loadVolumeByUrl === 'function') {
+      const seq = ++state.jumpSeq;
+      reader
+        .loadVolumeByUrl(dir.volumeUrl, { targetBeatId: origin.beatId, syncMap: true })
+        .then((ok) => {
+          if (!ok || seq !== state.jumpSeq) return;
           restoreScrollPosition(origin.scrollTop);
+          window.dispatchEvent(
+            new CustomEvent('tongjian:backlink-return', {
+              detail: { origin, remainingDepth: state.jumpHistory.length },
+            })
+          );
         })
         .catch(() => {});
       return true;
@@ -1793,6 +1786,7 @@
     if (Array.isArray(state.currentBeats)) {
       const idx = state.currentBeats.findIndex((b) => b && b.id === beatId);
       if (idx >= 0) {
+        state.jumpSeq += 1;
         if (origin) {
           pushJumpHistory(state.jumpHistory, origin);
           renderBacklinkBar();
@@ -1803,30 +1797,19 @@
       }
     }
 
-    // 2. Load the matching built-in volume (Vol 1 or Vol 2) seamlessly
+    // 2. Load the matching built-in volume (Vol 1 or Vol 2) via reader.loadVolumeByUrl with sequence lock
     const dir = BUILTIN_BEAT_DIRECTORY[beatId];
-    if (dir && dir.volumeUrl && typeof fetch === 'function') {
-      fetch(withAssetVersion(dir.volumeUrl), { cache: 'no-cache' })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .then((volData) => {
-          const beats = Array.isArray(volData) ? volData : volData && volData.beats;
-          if (!Array.isArray(beats) || !beats.length) return;
-          const targetIdx = Math.max(
-            0,
-            beats.findIndex((b) => b && b.id === beatId)
-          );
+    if (dir && dir.volumeUrl && typeof reader.loadVolumeByUrl === 'function') {
+      const seq = ++state.jumpSeq;
+      reader
+        .loadVolumeByUrl(dir.volumeUrl, { targetBeatId: beatId, syncMap: true })
+        .then((ok) => {
+          if (!ok || seq !== state.jumpSeq) return;
           if (origin) {
             pushJumpHistory(state.jumpHistory, origin);
             renderBacklinkBar();
           }
-          if (window.TongjianOverlay && typeof window.TongjianOverlay.setVolumeBeats === 'function') {
-            window.TongjianOverlay.setVolumeBeats(beats);
-          }
           setMode('reader', { restoreScroll: false });
-          reader.loadVolume(volData, { initialIndex: targetIdx, syncMap: true });
         })
         .catch(() => {});
       return true;

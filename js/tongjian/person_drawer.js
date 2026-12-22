@@ -72,6 +72,7 @@
 
   const RELATION_KIND_LABELS = Object.freeze({
     monarch_minister: '君臣',
+    guest_advisor: '宾师',
     teacher_student: '师承',
     kin: '宗亲',
     ally: '同盟',
@@ -577,8 +578,8 @@
     const reader = getReaderApi();
     if (reader && typeof reader.getState === 'function' && typeof reader.setMobileSheet === 'function') {
       const rs = reader.getState();
-      if (rs.mobileSheet === 'full') {
-        reader.setMobileSheet('half', { syncCamera: false });
+      if (rs.mobileSheet === 'full' || rs.mobileSheet === 'half') {
+        reader.setMobileSheet('peek', { syncCamera: false });
       }
     }
     const app = getAtlasApp();

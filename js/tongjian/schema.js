@@ -30,6 +30,7 @@
   ]);
   const PERSON_RELATION_KINDS = Object.freeze([
     'monarch_minister',
+    'guest_advisor',
     'teacher_student',
     'kin',
     'ally',

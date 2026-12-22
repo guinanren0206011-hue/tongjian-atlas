@@ -197,8 +197,16 @@ class OpenCCConverter:
             "鄭": "郑",
             "鄰": "邻",
             "鄴": "邺",
-            "鄲": "单",
+            "鄲": "郸",
             "邯": "邯",
+            "愼": "慎",
+            "榖": "谷",
+            "陜": "陕",
+            "醜": "丑",
+            "敎": "教",
+            "擣": "捣",
+            "懽": "欢",
+            "\U000233cc": "杞",
             "鐵": "铁",
             "鎮": "镇",
             "鐘": "钟",
@@ -1030,7 +1038,9 @@ _ZH_DIGIT_MAP = {
     "八": "8",
     "九": "9",
 }
-_YEAR_HINT_RE = re.compile(r"(?:公元)?(前)?\s*(\d{1,4})\s*年?")
+_YEAR_HINT_RE = re.compile(
+    r"(?:(?:公元)?(前)\s*(\d{1,4})\s*年?|公元\s*(\d{1,4})\s*年?|(?<![卷第册条节页百千万])(\d{1,4})\s*年)"
+)
 _ZH_YEAR_BCE_RE = re.compile(r"(?:公元)?前\s*([〇○零一二三四五六七八九]{1,4})\s*年?")
 _ZH_YEAR_CE_RE = re.compile(
     r"(?:公元|[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][、，,\s]+)([〇○零一二三四五六七八九]{1,4})\s*年?"
@@ -1057,11 +1067,13 @@ def extract_year_from_text(text: str) -> Optional[int]:
     src = text or ""
     m = _YEAR_HINT_RE.search(src)
     if m:
-        val = int(m.group(2))
-        if val != 0:
-            year = -val if m.group(1) else val
-            if -403 <= year <= 2026:
-                return year
+        raw_digits = m.group(2) or m.group(3) or m.group(4)
+        if raw_digits:
+            val = int(raw_digits)
+            if val != 0:
+                year = -val if m.group(1) else val
+                if -403 <= year <= 2026:
+                    return year
 
     m_bce = _ZH_YEAR_BCE_RE.search(src)
     if m_bce:
@@ -1676,6 +1688,10 @@ def fetch_jy0284_volume_md(volume: int) -> str:
 def call_llm_extract(
     prompt: str, api_url: str, api_key: str, model: str, timeout: int = 90
 ) -> Dict[str, Any]:
+    parsed_url = urllib.parse.urlparse(api_url)
+    is_local = parsed_url.hostname in {"localhost", "127.0.0.1", "::1"}
+    if parsed_url.scheme != "https" and not (parsed_url.scheme == "http" and is_local):
+        raise ValueError(f"Refusing to send Authorization header over non-HTTPS URL: {api_url}")
     body = json.dumps(
         {
             "model": model,
@@ -1888,12 +1904,45 @@ def enrich_volume_beats(
             beat["translation"] = extra["translation"]
         if "places" in extra:
             beat["places"] = copy.deepcopy(extra["places"])
-        if extra.get("territoryPatches"):
+        if "territoryPatches" in extra:
             beat["territoryPatches"] = copy.deepcopy(extra["territoryPatches"])
-        if extra.get("arrows"):
+        if "arrows" in extra:
             beat["arrows"] = copy.deepcopy(extra["arrows"])
-        if extra.get("persons"):
+        if "persons" in extra:
             beat["persons"] = copy.deepcopy(extra["persons"])
+        if "segmentReplacements" in extra and isinstance(extra["segmentReplacements"], list):
+            for seg in beat.get("segments", []):
+                content = seg.get("content")
+                if not isinstance(content, str):
+                    continue
+                for pair in extra["segmentReplacements"]:
+                    if isinstance(pair, list) and len(pair) == 2:
+                        content = content.replace(pair[0], pair[1])
+                seg["content"] = content
+    return volume_obj
+
+
+_SAFE_VARIANT_REPLACEMENTS = (
+    ("\U000233cc", "杞"),
+    ("愼", "慎"),
+    ("榖", "谷"),
+    ("陜", "陕"),
+    ("醜", "丑"),
+    ("敎", "教"),
+    ("擣", "捣"),
+    ("懽", "欢"),
+)
+
+
+def normalize_volume_variants(volume_obj: Dict[str, Any]) -> Dict[str, Any]:
+    """Normalize known non-classical variant/garbled glyphs across segments and translations."""
+    for beat in volume_obj.get("beats", []):
+        for seg in beat.get("segments", []):
+            content = seg.get("content")
+            if isinstance(content, str):
+                for old, new in _SAFE_VARIANT_REPLACEMENTS:
+                    content = content.replace(old, new)
+                seg["content"] = content
     return volume_obj
 
 
@@ -1916,6 +1965,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--fetch", action="store_true", help="Fetch live text from Wikisource & JY0284/zizhitongjian")
     parser.add_argument("--wikisource-html", type=str, default="", help="Path to local Wikisource HTML file")
     parser.add_argument("--jy-md", type=str, default="", help="Path to local JY0284 Markdown file")
+    parser.add_argument("--base-json", type=str, default="", help="Path to existing volume JSON to re-enrich offline from curation")
     parser.add_argument("--out", type=str, default="", help="Output JSON path (default data/tongjian/vol_XXX.json)")
     parser.add_argument("--curation", type=str, default="", help="Optional path to volume curation JSON (default data/tongjian/curation/vol_XXX.json)")
     parser.add_argument("--prompt-out", type=str, default="", help="Optional output path for rendered prompt markdown")
@@ -1923,6 +1973,30 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--llm-model", type=str, default=os.environ.get("OPENAI_MODEL", "gpt-4o-mini"))
     parser.add_argument("--skip-validate", action="store_true", help="Skip automatic validate_volume.js check")
     args = parser.parse_args(argv)
+
+    if args.base_json:
+        t0 = time.perf_counter()
+        base_path = Path(args.base_json)
+        volume_obj = json.loads(base_path.read_text(encoding="utf-8"))
+        volume_obj = normalize_volume_variants(volume_obj)
+        volume_obj = enrich_volume_beats(
+            volume_obj,
+            volume=args.volume,
+            full_annals=True,
+            curation_path=args.curation or None,
+        )
+        t_parse_ms = (time.perf_counter() - t0) * 1000.0
+        out_path = Path(args.out) if args.out else (REPO_ROOT / "data" / "tongjian" / f"vol_{args.volume:03d}.json")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(volume_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"BUILT: {out_path} ({len(volume_obj.get('beats', []))} beats, offline re-enrich={t_parse_ms:.2f} ms)")
+        if not args.skip_validate:
+            code, out_s, err_s = validate_volume_file(out_path)
+            if code != 0:
+                print(f"VALIDATION FAILED:\n{err_s or out_s}", file=sys.stderr)
+                return code
+            print(f"VALIDATED: {out_s}")
+        return 0
 
     ws_html = ""
     jy_md = ""
