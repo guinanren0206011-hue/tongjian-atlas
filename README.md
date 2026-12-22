@@ -18,9 +18,11 @@ An interactive historical atlas for year-by-year reading of the *Zizhi Tongjian*
 - **精确年份与事件步进**。保留精确年份输入框、`-1 年` / `+1 年` 按钮与上下事件步进控件，支持键盘 `←` / `→` 切换事件节。
 - **事件驱动疆域演进**。随当前事件节同步渲染疆域变动图层，支持「对照变动前」与「重播易手」脉冲提示，且不改动上游 `data/atlas/` 目录下的 189 份原始历代底图快照。
 - **无重叠注记排布与底图去重**。`js/tongjian/overlay_layer.js` 在屏幕空间执行模拟退火布局（`solveLabelsSA`），自动避开底图文字、行军箭头与相邻注记，并隐藏与当前事件重名的底图城市标签。
-- **政权本末世系与跨卷返航**。点击地图政权色块可打开右侧「势力详情」面板，查阅国祚、都城、纪事本末与君主世系；跳转其他事件正文后，顶栏自动记录反向链接以便一键回到原阅读位置。
-- **按卷「搭积木」导入**。顶栏内置常驻选卷下拉框（已收录卷一 30 年全文与卷二秦伐巴蜀演示卷），可通过「积木/JSON」抽屉实时加载本地自定义单卷 JSON 文件。
-- **完整继承上游舆图能力**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹、舆图小试与古琴雅乐功能。
+- **人物志、异名考辨与关系图谱**。内置 44 位战国及通鉴核心人物规范库（`persons_zhanguo.json`），正文自动框选人名并按节消歧省称；点击人名展开「人物志」抽屉，查阅字号/谥号/异名考辨、交互式 SVG 自我中心关系图谱与氏族师承谱系树，并支持一键桥接地图生平行迹。
+- **政权本末世系与跨卷返航**。点击地图政权色块或图例可打开右侧「势力详情」面板，查阅国祚、都城、纪事本末与君主世系；跳转其他事件正文后，顶栏自动记录反向链接以便一键（或 `Alt + ←`）回到原阅读位置。
+- **全局快搜无缝融合**。`js/tongjian/search_bridge.js` 以零上游侵入方式将通鉴人物及别名（如「子夏」「魏文侯」「李悝」）、编年事件与胡注关键词（如「三家分晋」「烹阿」）、战国势力本末（如「田齐」「河西之争」）融入左上角全局快搜，同时完整保留上游古今地名、州府与帝王年号检索。
+- **按卷「搭积木」导入与站内关于指南**。顶栏内置常驻选卷下拉框（已收录卷一 30 年全文与卷二战国演示卷），可通过「积木/JSON」抽屉在本地浏览器实时加载并校验自定义单卷 JSON；「关于游目通鉴」与「数据源与声明」均以站内多语言弹窗呈现使用说明、卷目概况与开源许可信息。
+- **完整继承上游舆图能力与移动端适配**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹与古琴雅乐功能；手机端自动切换上地图、下三档可拖拽抽屉（`peek` / `half` / `full`）布局，并配备 `edgeone.json` 安全响应头与内容哈希防缓存机制。
 
 ## 本地运行
 
@@ -45,9 +47,12 @@ python scripts/tongjian/build_volume.py --volume 1 --title 周纪一 --fetch --o
 # 仅导出供大语言模型抽取地理事件的标准提示词
 python scripts/tongjian/build_volume.py --volume 2 --title 周纪二 --fetch --mode prompt --prompt-out tmp_vol002_prompt.md
 
-# 单独校验单卷 JSON 或政权本末数据是否符合结构规范
+# 单独校验单卷 JSON、政权本末、人物规范库及静态资源内容哈希
 node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
 node scripts/tongjian/validate_volume.js data/tongjian/factions_zhanguo.json --factions
+node scripts/tongjian/validate_volume.js data/tongjian/persons_zhanguo.json --persons
+node scripts/tongjian/test_schema.js
+node scripts/tongjian/stamp_asset_versions.js --check
 ```
 
 生成的单卷 JSON 可直接在页面顶栏「积木/JSON」抽屉中导入预览，确认无误后再登记至卷目目录。
@@ -58,22 +63,32 @@ node scripts/tongjian/validate_volume.js data/tongjian/factions_zhanguo.json --f
 
 ```text
 tongjian-atlas/
-├── css/tongjian_studio.css          # 伴读浮窗、胡注浮层、白话对照与注记胶囊样式
+├── .github/workflows/ci.yml         # Schema、资源哈希、安全响应头、XSS 与快搜桥 CI 门禁
+├── css/tongjian_studio.css          # 伴读浮窗、胡注浮层、白话对照、人物图谱、关于弹窗与移动端抽屉样式
 ├── js/tongjian/
-│   ├── schema.js                    # 单卷编年与政权本末 JSON 校验器
-│   ├── reader_panel.js              # 顶栏选卷、年份步进、正文伴读与品牌路由
+│   ├── schema.js                    # 单卷编年、政权本末与人物规范库 JSON 校验器
+│   ├── reader_panel.js              # 顶栏选卷、年份步进、正文伴读、三档移动抽屉与品牌路由
 │   ├── overlay_layer.js             # 事件驱动疆域层、行军箭头与 SA 屏幕空间避让
 │   ├── faction_drawer.js            # 势力本末、君主世系与跨卷反向链接
-│   └── json_import_drawer.js        # 单卷 JSON 导入与校验抽屉
+│   ├── person_drawer.js             # 人物名框选消歧、人物志抽屉与上游生平行迹桥接
+│   ├── person_graph.js              # 交互式 SVG 人物关系图谱与氏族师承谱系树
+│   ├── json_import_drawer.js        # 单卷 JSON 导入与校验抽屉
+│   ├── about_modal.js               # 站内三语（简/繁/英）关于、使用说明与开源许可弹窗
+│   └── search_bridge.js             # 零侵入顶栏全局快搜桥接（人物/别名/编年/胡注/势力）
 ├── data/tongjian/
 │   ├── vol_001.json                 # 卷一（周纪一）30 年完整编年、胡注与白话对照
-│   ├── vol_002_demo.json            # 卷二（秦伐巴蜀与丹阳蓝田）演示数据
+│   ├── vol_002_demo.json            # 卷二（商鞅河西、灭巴蜀、丹阳汉中）演示数据
 │   ├── factions_zhanguo.json        # 战国主要政权本末与君主世系
+│   ├── persons_zhanguo.json         # 44 位核心人物规范库（异名、氏族师承与关系网）
 │   └── LICENSE_MITNC.md             # 独立原创数据集 MITNC-1.0 许可文本
 ├── scripts/tongjian/
 │   ├── build_volume.py              # 维基文库与白话对照解析、对齐与构建脚本
 │   ├── validate_volume.js           # Node 命令行 Schema 校验入口
+│   ├── test_schema.js               # Schema 单元测试与性能回归套件
+│   ├── stamp_asset_versions.js      # 静态资源与数据文件 SHA-256 内容哈希防缓存打标脚本
 │   └── prompts/extract_beats.md     # 事件与地理标注抽取提示词模板
+├── edgeone.json                     # EdgeOne Pages 全站安全响应头（CSP / HSTS / Referrer / Permissions）
+├── SECURITY.md                      # 纯静态架构威胁模型与安全漏洞私密反馈策略
 └── robots.txt                       # 屏蔽 Anthropic 系列爬虫规则
 ```
 
@@ -84,8 +99,11 @@ tongjian-atlas/
 - [x] PR-01 至 PR-05（Schema 校验、伴读浮窗、双层动态疆域、按卷构建流水线、政权本末与跨卷返航）
 - [x] 卷一（周纪一）30 年完整编年、262 条胡注与逐段白话对照
 - [x] Wave 1（屏幕空间统一模拟退火注记排布与底图重名城市去重）
-- [ ] Wave 2（人物名框选、人物百科卡片、别名与避讳消歧及行迹联动）
-- [ ] Wave 3（人物关系图谱与氏族师承谱系树）
+- [x] Wave 2（人物名框选、人物百科卡片、别名与避讳消歧及行迹联动）
+- [x] Wave 3（交互式 SVG 人物关系图谱与氏族师承谱系树）
+- [x] 移动端三档底部抽屉适配（`peek` / `half` / `full`）与触控手势优化
+- [x] 安全加固与工程门禁（`edgeone.json` CSP/HSTS、`SECURITY.md`、内容哈希防缓存与 GitHub Actions CI）
+- [x] 站内三语「关于游目通鉴」弹窗与顶栏全局快搜桥接（人物/别名/史事/胡注/势力）
 - [ ] 持续扩充卷二及后续战国编年卷目
 
 ## 致谢与来源参考

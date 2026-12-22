@@ -1493,6 +1493,353 @@ body.tj-studio-active #grp-milestones {
   display: none;
 }
 
+/* Ensure expanded quick-search dropdown stays above Tongjian Studio overlays */
+body.tj-studio-active #map-search-box.is-expanded,
+body.tj-studio-active #map-search-box:focus-within {
+  z-index: 55;
+}
+
+/* ==========================================================================
+   Native In-Site About Modal (#tj-about-modal)
+   Song-edition parchment, ink & vermilion palette; strict CSP compliant.
+   ========================================================================== */
+body.tj-about-modal-open {
+  overflow: hidden;
+}
+
+.tj-about-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(31, 26, 21, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.tj-about-modal.is-hidden {
+  display: none;
+}
+
+.tj-about-dialog {
+  width: min(740px, 100%);
+  max-height: min(86vh, 840px);
+  max-height: min(86dvh, 840px);
+  display: flex;
+  flex-direction: column;
+  background: #f7f3ea;
+  color: var(--text-main, #2b2622);
+  border: 1px solid rgba(43, 38, 34, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(24, 19, 15, 0.34), 0 4px 12px rgba(24, 19, 15, 0.14);
+  font-family: var(--sans-stack, 'Noto Sans SC', 'Microsoft YaHei', sans-serif);
+  overflow: hidden;
+}
+
+.tj-about-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 14px;
+  background: linear-gradient(180deg, rgba(238, 230, 214, 0.98), rgba(245, 240, 229, 0.94));
+  border-bottom: 1px solid rgba(43, 38, 34, 0.14);
+}
+
+.tj-about-heading-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+
+.tj-about-seal {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  padding: 3px 8px;
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fffaf3;
+  background: var(--vermilion, #b5452f);
+  border-radius: 5px;
+}
+
+.tj-about-titles {
+  min-width: 0;
+}
+
+.tj-about-title {
+  margin: 0;
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-main, #2b2622);
+}
+
+.tj-about-subtitle {
+  margin: 3px 0 0;
+  font-size: 12.2px;
+  line-height: 1.5;
+  color: var(--text-secondary, #5d554c);
+}
+
+.tj-about-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(43, 38, 34, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.88);
+  color: #5d554c;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.tj-about-close:hover,
+.tj-about-close:focus-visible {
+  background: var(--vermilion, #b5452f);
+  border-color: var(--vermilion, #b5452f);
+  color: #fffaf3;
+  outline: none;
+}
+
+.tj-about-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tj-about-body:focus {
+  outline: none;
+}
+
+.tj-about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tj-about-sec-title {
+  margin: 0;
+  padding-bottom: 5px;
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #7c3523;
+  border-bottom: 1px dashed rgba(43, 38, 34, 0.16);
+}
+
+.tj-about-p {
+  margin: 0;
+  font-size: 13.3px;
+  line-height: 1.75;
+  color: #322c26;
+}
+
+.tj-about-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tj-about-guide-item {
+  padding: 9px 11px;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(43, 38, 34, 0.11);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tj-about-guide-label {
+  font-size: 12.6px;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.tj-about-guide-detail {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #534b42;
+}
+
+.tj-about-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tj-about-data-card {
+  padding: 9px 11px;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(43, 114, 112, 0.18);
+  border-left: 3px solid #2b7270;
+  border-radius: 0 9px 9px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tj-about-data-badge {
+  align-self: flex-start;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #215755;
+  background: rgba(43, 114, 112, 0.13);
+  border-radius: 4px;
+}
+
+.tj-about-data-title {
+  font-family: var(--serif-stack, 'Noto Serif SC', 'SimSun', serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.tj-about-data-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.58;
+  color: #534b42;
+}
+
+.tj-about-license-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tj-about-license-row {
+  padding: 9px 11px;
+  background: rgba(255, 253, 248, 0.85);
+  border: 1px solid rgba(43, 38, 34, 0.11);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tj-about-license-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tj-about-license-scope {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2b2622;
+}
+
+.tj-about-license-tag {
+  padding: 1px 7px;
+  font-size: 10.8px;
+  font-weight: 700;
+  color: #8c3c24;
+  background: rgba(181, 69, 47, 0.11);
+  border: 1px solid rgba(181, 69, 47, 0.24);
+  border-radius: 999px;
+}
+
+.tj-about-license-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.62;
+  color: #4f473f;
+}
+
+.tj-about-disclaimer {
+  margin: 2px 0 0;
+  padding: 7px 10px;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #6b5d4e;
+  background: rgba(235, 226, 208, 0.56);
+  border-radius: 7px;
+}
+
+.tj-about-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 20px;
+  background: rgba(239, 233, 221, 0.92);
+  border-top: 1px solid rgba(43, 38, 34, 0.12);
+}
+
+.tj-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tj-about-ext-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 11.2px;
+  font-weight: 600;
+  color: #4d453d;
+  text-decoration: none;
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(43, 38, 34, 0.16);
+  border-radius: 7px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.tj-about-ext-link:hover {
+  background: #ffffff;
+  border-color: rgba(181, 69, 47, 0.45);
+  color: var(--vermilion, #b5452f);
+}
+
+.tj-about-done-btn {
+  padding: 6px 15px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fffaf3;
+  background: var(--vermilion, #b5452f);
+  border: 1px solid var(--vermilion, #b5452f);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.tj-about-done-btn:hover {
+  background: #983622;
+}
+
 /* ==========================================================================
    Mobile Responsive Adaptation (<= 768px)
    Upper full-width map + 3-state bottom sheet (peek / half / full).
@@ -1847,6 +2194,66 @@ body.tj-studio-active #grp-milestones {
   .tj-pg-filter-pill {
     font-size: 10.5px;
     padding: 2px 6px;
+  }
+
+  /* Responsive Native About Modal on Mobile (390x844 etc.) */
+  .tj-about-modal {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .tj-about-dialog {
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+    border-radius: 14px;
+  }
+
+  .tj-about-header {
+    padding: 12px 14px 10px;
+    gap: 8px;
+  }
+
+  .tj-about-seal {
+    display: none;
+  }
+
+  .tj-about-title {
+    font-size: 16.5px;
+  }
+
+  .tj-about-subtitle {
+    font-size: 10.8px;
+  }
+
+  .tj-about-body {
+    padding: 12px 14px 14px;
+    gap: 13px;
+  }
+
+  .tj-about-guide-list,
+  .tj-about-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tj-about-footer {
+    padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 7px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tj-about-links {
+    gap: 5px;
+  }
+
+  .tj-about-ext-link {
+    font-size: 10.5px;
+    padding: 3px 7px;
+  }
+
+  .tj-about-done-btn {
+    width: 100%;
+    padding: 7px 14px;
   }
 }
 

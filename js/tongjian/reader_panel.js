@@ -54,9 +54,9 @@
     },
     aboutTitle: { zh: '关于游目通鉴', 'zh-tw': '關於遊目通鑑', en: 'About Youmu Tongjian' },
     aboutSub: {
-      zh: '使用说明 · 卷目数据与来源致谢',
-      'zh-tw': '使用說明 · 卷目資料與來源致謝',
-      en: 'Guide · Volumes, Data & Attribution',
+      zh: '站内使用说明 · 卷目数据与开源致谢',
+      'zh-tw': '站內使用說明 · 卷目資料與開源致謝',
+      en: 'In-site Guide · Volumes, Data & Credits',
     },
     feedbackTitle: { zh: '纠错与建议反馈', 'zh-tw': '糾錯與建議回饋', en: 'Feedback & Errata' },
     feedbackSub: {
@@ -695,6 +695,13 @@
       if (typeof ghBtn.setAttribute === 'function') {
         ghBtn.setAttribute('aria-label', ghTitle);
       }
+    }
+    if (
+      typeof window !== 'undefined' &&
+      window.TongjianAboutModal &&
+      typeof window.TongjianAboutModal.setLocale === 'function'
+    ) {
+      window.TongjianAboutModal.setLocale(loc);
     }
     return loc;
   }
@@ -2290,6 +2297,14 @@
           }
         }
         if (state.collapsed || !state.beats.length) return;
+        if (
+          typeof window !== 'undefined' &&
+          window.TongjianAboutModal &&
+          typeof window.TongjianAboutModal.isOpen === 'function' &&
+          window.TongjianAboutModal.isOpen()
+        ) {
+          return;
+        }
         if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
 

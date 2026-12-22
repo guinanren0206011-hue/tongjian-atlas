@@ -55,12 +55,15 @@ jobs:
             console.log('PASS: edgeone.json validated with', rule.headers.length, 'security headers');
           "
 
-      - name: Verify XSS escaping across reader and person graph modules
+      - name: Verify XSS escaping and search bridge across Tongjian modules
         run: |
           node -e "
             const assert = require('assert');
+            const fs = require('fs');
             const Reader = require('./js/tongjian/reader_panel.js');
             const Graph = require('./js/tongjian/person_graph.js');
+            const About = require('./js/tongjian/about_modal.js');
+            const Search = require('./js/tongjian/search_bridge.js');
             const res = Reader.renderSegmentsHtml([{ type: 'text', content: '<script>alert(1)</script>' }], []);
             assert(typeof res.html === 'string' && !res.html.includes('<script>') && res.html.includes('&lt;script&gt;'), 'XSS leaked in reader_panel.js');
             const xssMap = new Map([
@@ -69,5 +72,23 @@ jobs:
             ]);
             const svg = Graph.renderEgoSvg(Graph.buildEgoGraphLayout('a', xssMap));
             assert(!svg.includes('<script') && !svg.includes('<img') && !svg.includes('<svg onload'), 'XSS leaked in person_graph.js');
-            console.log('PASS: XSS escaping checks passed');
+            const aboutXss = About.renderModalInnerHtml('zh', { title: '<script>alert(1)</script>', subtitle: '<img src=x onerror=alert(1)>' });
+            assert(!aboutXss.includes('<script>') && !aboutXss.includes('<img ') && !/<[a-z][^>]*\son[a-z]+\s*=/i.test(aboutXss), 'XSS or inline handler leaked in about_modal.js');
+            for (const loc of ['zh', 'zh-tw', 'en']) {
+              const html = About.renderModalInnerHtml(loc);
+              assert(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html), 'Inline handler found in about_modal.js for ' + loc);
+              assert(html.includes('GPL') && html.includes('CHGIS') && html.includes('MITNC-1.0') && html.includes('DeanChensj/jiangshan-map'), 'Missing required attribution in about_modal.js for ' + loc);
+            }
+            const persons = JSON.parse(fs.readFileSync('data/tongjian/persons_zhanguo.json', 'utf8')).persons;
+            const vol1 = JSON.parse(fs.readFileSync('data/tongjian/vol_001.json', 'utf8')).beats;
+            const factions = JSON.parse(fs.readFileSync('data/tongjian/factions_zhanguo.json', 'utf8')).factions;
+            const catalog = { persons, beats: vol1, factions };
+            assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog)[0].personId, 'bu_shang');
+            assert.strictEqual(Search.searchTongjianCatalog('吳起', catalog)[0].personId, 'wu_qi');
+            assert.strictEqual(Search.searchTongjianCatalog('三家分晋', catalog)[0].beatId, 'tj_v001_b01');
+            assert.strictEqual(Search.searchTongjianCatalog('田齐', catalog)[0].factionId, 'qi');
+            assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog, { excludedPeople: new Set(['libai']) }).length, 0);
+            const merged = Search.mergeSearchResults([{ tongjianKind: 'tj_person', kind: 'person', titleZh: '卜商', score: 150 }], [{ kind: 'quiz', titleZh: 'Quiz', score: 200 }], 12);
+            assert(merged.every((item) => item.kind !== 'quiz'), 'quiz item leaked in mergeSearchResults');
+            console.log('PASS: XSS escaping and search bridge checks passed');
           "

@@ -2346,6 +2346,7 @@
     jumpToBeatById,
     returnToPreviousOrigin,
     clearJumpHistory,
+    getFactions: () => Array.from(state.factionsById.values()),
     getState: () => ({
       mounted: state.mounted,
       factionsLoaded: state.factionsLoaded,

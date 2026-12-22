@@ -437,7 +437,7 @@
   </script>
   <title>游目通鉴 · 《资治通鉴》编年动态历史地图（基于江山时序）</title>
   <link rel="stylesheet" href="css/style.css?v=296d4a3d" />
-  <link rel="stylesheet" href="css/tongjian_studio.css?v=a55d877c" />
+  <link rel="stylesheet" href="css/tongjian_studio.css?v=f83c77f9" />
   <script defer src="js/china_geo_data.js?v=aa50363b"></script>
   <script defer src="js/atlas_boot.js?v=cc9334f7"></script>
   <script defer src="js/map_data.js?v=a8d4fa62"></script>
@@ -458,12 +458,14 @@
   ></script>
   <script defer src="js/atlas_search.js?v=9003e755"></script>
   <script id="tongjian-asset-versions">window.TONGJIAN_ASSET_VERSIONS = {"data/tongjian/vol_001.json":"4a84bb66","data/tongjian/vol_002_demo.json":"30f70476","data/tongjian/factions_zhanguo.json":"69bdac6a","data/tongjian/persons_zhanguo.json":"792dde3d"};</script>
-  <script defer src="js/tongjian/reader_panel.js?v=2bd1e793"></script>
+  <script defer src="js/tongjian/reader_panel.js?v=f9b4ea40"></script>
   <script defer src="js/tongjian/overlay_layer.js?v=0d0355cb"></script>
   <script defer src="js/tongjian/json_import_drawer.js?v=ddcb4297"></script>
-  <script defer src="js/tongjian/faction_drawer.js?v=d099c2b8"></script>
+  <script defer src="js/tongjian/faction_drawer.js?v=b1e802cc"></script>
   <script defer src="js/tongjian/person_drawer.js?v=469cee96"></script>
   <script defer src="js/tongjian/person_graph.js?v=f93d8f99"></script>
+  <script defer src="js/tongjian/about_modal.js?v=8dbd1060"></script>
+  <script defer src="js/tongjian/search_bridge.js?v=46f9d4ba"></script>
   <meta name="description" id="meta-description" content="游目通鉴（Tongjian Atlas）：以《资治通鉴》编年原文、胡三省注、逐段白话对照、战国人物志与动态历史舆图深度联动的开源交互读史工具，基于江山时序（DeanChensj/jiangshan-map）构建。" />
   <meta name="keywords" content="游目通鉴,资治通鉴,资治通鉴地图,胡三省注,胡注,历史地图,编年史地图,战国地图,三家分晋,通鉴伴读,人物志,古今地名对照,Tongjian Atlas,Youmu Tongjian,Zizhi Tongjian" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -657,7 +659,7 @@
           <svg class="btn-svg" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.35"/><line x1="8" y1="7.2" x2="8" y2="11.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.9" fill="currentColor"/></svg>
           <span class="more-link-text">
             <span id="lbl-tj-about" class="more-link-title">关于游目通鉴</span>
-            <span id="sub-tj-about" class="more-link-sub">使用说明 · 卷目数据与来源致谢</span>
+            <span id="sub-tj-about" class="more-link-sub">站内使用说明 · 卷目数据与开源致谢</span>
           </span>
         </a>
         <a id="lnk-tj-feedback" class="more-pop-link" role="menuitem" href="https://github.com/guinanren0206011-hue/tongjian-atlas/issues" target="_blank" rel="noopener noreferrer">
@@ -777,7 +779,7 @@
           </script>
         </div>
 
-        <div id="map-search-box" role="search" aria-label="快速检索历史人物、古今地名、州府、帝王年号与舆图寻址挑战">
+        <div id="map-search-box" role="search" aria-label="快速检索通鉴人物、异名、编年史事、势力本末、古今地名、州府与帝王年号">
           <div class="search-input-wrap">
             <svg class="search-ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
               <circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
