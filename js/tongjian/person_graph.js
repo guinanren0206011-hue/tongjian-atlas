@@ -26,11 +26,12 @@
     teacher_student: { label: '师承', color: '#246867', dash: '', order: 1 },
     monarch_minister: { label: '君臣', color: '#6b4c8a', dash: '', order: 2 },
     guest_advisor: { label: '宾师', color: '#9c5a2b', dash: '4 2.5', order: 3 },
-    recommended: { label: '举荐', color: '#2e6b3e', dash: '', order: 4 },
-    ally: { label: '同盟', color: '#35678a', dash: '5 3', order: 5 },
-    colleague: { label: '同僚', color: '#70675c', dash: '2.2 2.6', order: 6 },
-    rival: { label: '敌对', color: '#b5382a', dash: '6 2.8', order: 7 },
-    commentary: { label: '史论', color: '#4b5d73', dash: '4 2.5', order: 8 },
+    successor: { label: '嗣承', color: '#5c6b3a', dash: '3 2.5', order: 4 },
+    recommended: { label: '举荐', color: '#2e6b3e', dash: '', order: 5 },
+    ally: { label: '同盟', color: '#35678a', dash: '5 3', order: 6 },
+    colleague: { label: '同僚', color: '#70675c', dash: '2.2 2.6', order: 7 },
+    rival: { label: '敌对', color: '#b5382a', dash: '6 2.8', order: 8 },
+    commentary: { label: '史论', color: '#4b5d73', dash: '4 2.5', order: 9 },
   });
 
   const KIND_ORDER = Object.freeze([
@@ -38,6 +39,7 @@
     'teacher_student',
     'monarch_minister',
     'guest_advisor',
+    'successor',
     'recommended',
     'ally',
     'colleague',

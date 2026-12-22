@@ -23,6 +23,10 @@ const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
 
 const DIRECT_INDEX_ASSETS = [
   'css/tongjian_studio.css',
+  'js/tongjian/boot_guard.js',
+  'js/tongjian/boot_preload.js',
+  'js/tongjian/boot_relief.js',
+  'js/tongjian/asset_versions.js',
   'js/tongjian/schema.js',
   'js/tongjian/catalog_data.js',
   'js/tongjian/reader_panel.js',
@@ -108,35 +112,40 @@ function main() {
     .digest('hex')
     .slice(0, 8);
 
-  // 2. Update index.html direct CSS/JS/icon/manifest links + window.TONGJIAN_ASSET_VERSIONS
+  // 2. Build/check js/tongjian/asset_versions.js before stamping index.html
+  const dataVersions = {};
+  for (const rel of DATA_ASSETS) {
+    dataVersions[rel] = shortHash(rel);
+  }
+  const assetVersionsPath = path.join(ROOT, 'js/tongjian/asset_versions.js');
+  const origAssetVersions = fs.existsSync(assetVersionsPath) ? fs.readFileSync(assetVersionsPath, 'utf8') : '';
+  const nextAssetVersions = `window.TONGJIAN_ASSET_VERSIONS = ${JSON.stringify(dataVersions)};\n`;
+  const assetVersionsChanged = origAssetVersions.replace(/\r\n/g, '\n') !== nextAssetVersions;
+  if (!checkOnly && assetVersionsChanged) {
+    fs.writeFileSync(assetVersionsPath, nextAssetVersions, 'utf8');
+  }
+
+  // 3. Update index.html direct CSS/JS/icon/manifest links
   const origIndex = fs.readFileSync(INDEX_PATH, 'utf8');
   let nextIndex = origIndex;
   const summary = {};
 
   for (const rel of DIRECT_INDEX_ASSETS) {
-    const h = shortHash(rel);
+    const h =
+      rel === 'js/tongjian/asset_versions.js'
+        ? crypto.createHash('sha256').update(Buffer.from(nextAssetVersions, 'utf8')).digest('hex').slice(0, 8)
+        : shortHash(rel);
     summary[rel] = h;
     nextIndex = stampUrlInText(nextIndex, rel, h);
   }
   summary['manifest.webmanifest'] = manifestHash;
   nextIndex = stampUrlInText(nextIndex, 'manifest.webmanifest', manifestHash);
 
-  const dataVersions = {};
-  for (const rel of DATA_ASSETS) {
-    dataVersions[rel] = shortHash(rel);
-  }
-  const versionsTagRe = /<script id="tongjian-asset-versions">[\s\S]*?<\/script>/;
-  if (!versionsTagRe.test(nextIndex)) {
-    throw new Error('Missing <script id="tongjian-asset-versions"> placeholder in index.html');
-  }
-  const nextVersionsTag = `<script id="tongjian-asset-versions">window.TONGJIAN_ASSET_VERSIONS = ${JSON.stringify(dataVersions)};</script>`;
-  nextIndex = nextIndex.replace(versionsTagRe, nextVersionsTag);
-
   const manifestChanged = nextManifest !== origManifest;
   const indexChanged = nextIndex !== origIndex;
 
   if (checkOnly) {
-    if (manifestChanged || indexChanged) {
+    if (manifestChanged || indexChanged || assetVersionsChanged) {
       console.error('STALE ASSET VERSIONS DETECTED. Run: node scripts/tongjian/stamp_asset_versions.js');
       process.exit(1);
     }

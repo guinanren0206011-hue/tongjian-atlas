@@ -215,8 +215,17 @@ function main() {
         typeof h.value === 'string' && h.value.length > 0 && h.value.length <= 1000 && !/[^\x20-\x7E]/.test(h.value),
         `Header "${h.key}" violates EdgeOne printable ASCII / <= 1000 char constraint`
       );
+      if (h.key === 'Content-Security-Policy') {
+        assert(!/script-src[^;]*'unsafe-inline'/i.test(h.value), 'CSP script-src must not allow unsafe-inline');
+      }
     }
-    return `${rule.headers.length} headers verified`;
+    const indexHtml = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
+    assert(
+      !/<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i.test(indexHtml),
+      'index.html must not contain executable inline <script> blocks'
+    );
+    assert(!/\bon[a-z]+\s*=\s*["']/i.test(indexHtml), 'index.html must not contain inline on*= event attributes');
+    return `${rule.headers.length} headers verified (strict script-src 'self')`;
   });
 
   // 4. Person registry integrity
@@ -362,7 +371,18 @@ function main() {
   });
 
   // 6. Beat-scoped homonym disambiguation invariants
-  check('6. Beat-scoped homonym disambiguation invariants (v1b14, v2b07, v2b23, v2b29, v2b40)', () => {
+  check('6. Beat-scoped homonym disambiguation invariants (v1b01, v1b14, v2b07, v2b23, v2b29, v2b40)', () => {
+    const b01 = renderBeatTags(beatById.get('tj_v001_b01'), personById);
+    assert.strictEqual(
+      b01.tags.filter((t) => t.id === 'wei_huanzi').length,
+      9,
+      'tj_v001_b01 must link exactly 9 Wei Huanzi occurrences (excluding Zhao Huanzi)'
+    );
+    assert(
+      b01.html.includes('弟桓子逐浣') && b01.html.includes('「桓子立非'),
+      'tj_v001_b01 must keep Zhao Huanzi (弟桓子 / 桓子立) unlinked'
+    );
+
     const b14 = renderBeatTags(beatById.get('tj_v001_b14'), personById);
     assert(b14.tags.some((t) => t.id === 'tian_wen_wei' && t.surface === '田文'), 'tj_v001_b14 田文 must map to tian_wen_wei');
     assert(!b14.tags.some((t) => t.id === 'tian_wen_mengchang'), 'tj_v001_b14 must not map to tian_wen_mengchang');
@@ -385,11 +405,44 @@ function main() {
       b40.tags.some((t) => t.id === 'tian_wen_mengchang' && t.surface === '孟尝君'),
       'tj_v002_b40 孟尝君 must map to tian_wen_mengchang'
     );
-    return '5 critical homonym beats verified';
+    return '6 critical homonym beats verified';
   });
 
   // 7. XSS escaping, About modal tri-locale attributions & Search bridge checks
   check('7. XSS escaping, About tri-locale attributions & Search bridge invariants', () => {
+    const ImportDrawer = require('../../js/tongjian/json_import_drawer.js');
+    const badImport = {
+      volume: 1,
+      title: 'xss-probe',
+      beats: [
+        {
+          id: 'probe_b1',
+          volume: 1,
+          year: -400,
+          eraLabel: 'test',
+          title: 'test',
+          segments: [{ type: 'text', content: 'abc' }],
+          places: [{ name: 'A', status: 'bogus', resolvedCoord: ['bad', 'coord'] }],
+          territoryPatches: [
+            {
+              id: 'p1',
+              label: 'x',
+              fromFaction: 'A',
+              toFaction: 'B',
+              tint: 'red;position:fixed;inset:0;z-index:99999',
+              mode: 'halo',
+              centerPlace: 'A',
+              radiusKm: -10,
+            },
+          ],
+        },
+      ],
+    };
+    assert.strictEqual(Schema.validateVolume(badImport).valid, false, 'Schema must reject CSS-injection tint & bogus fields');
+    assert.strictEqual(ImportDrawer.validateVolumePayload(badImport).valid, false, 'ImportDrawer fallback must reject CSS-injection tint & bogus fields');
+    assert.strictEqual(Search.parseYearQuery('1年'), 1, 'parseYearQuery must support 1-digit CE year');
+    assert.strictEqual(Search.parseYearQuery('前1年'), -1, 'parseYearQuery must support 1-digit BCE year');
+
     const segXss = Reader.renderSegmentsHtml([{ type: 'text', content: '<script>alert(1)</script>' }], []);
     assert(
       typeof segXss.html === 'string' && !segXss.html.includes('<script>') && segXss.html.includes('&lt;script&gt;'),

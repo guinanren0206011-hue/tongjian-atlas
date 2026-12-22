@@ -2574,6 +2574,7 @@
     activeCutoutD: '',
     flipPhase: 'after',
     flipTimer: null,
+    bootRetryTimer: null,
     flashTimer: null,
     flashCount: 0,
     flashingPatchId: null,
@@ -3463,15 +3464,21 @@
 
     const app = getAtlasApp();
     if (!app || !app.projector) {
+      if (state.bootRetryTimer) {
+        window.clearInterval(state.bootRetryTimer);
+        state.bootRetryTimer = null;
+      }
       let tries = 0;
-      const timer = window.setInterval(() => {
+      state.bootRetryTimer = window.setInterval(() => {
         tries++;
         const ready = getAtlasApp();
         if (ready && ready.projector) {
-          window.clearInterval(timer);
+          window.clearInterval(state.bootRetryTimer);
+          state.bootRetryTimer = null;
           if (state.currentBeat === beat) renderBeat(beat, options);
         } else if (tries >= 50) {
-          window.clearInterval(timer);
+          window.clearInterval(state.bootRetryTimer);
+          state.bootRetryTimer = null;
         }
       }, 40);
       return null;

@@ -186,10 +186,19 @@ function startCspServer(port) {
 
   return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
-      const cleanUrl = (req.url || '/').split('?')[0];
+      const rawUrl = (req.url || '/').split('?')[0];
+      let cleanUrl;
+      try {
+        cleanUrl = decodeURIComponent(rawUrl);
+      } catch {
+        res.writeHead(400, secHeaders);
+        res.end('Bad Request');
+        return;
+      }
       const rel = cleanUrl === '/' ? 'index.html' : cleanUrl.replace(/^\/+/, '');
       const full = path.resolve(REPO_ROOT, rel);
-      if (!full.startsWith(REPO_ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+      const relFromRoot = path.relative(REPO_ROOT, full);
+      if (relFromRoot.startsWith('..') || path.isAbsolute(relFromRoot) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
         res.writeHead(404, secHeaders);
         res.end('Not Found');
         return;
@@ -818,12 +827,16 @@ async function runSuite() {
         const yearRect = yearInp ? yearInp.getBoundingClientRect().toJSON() : null;
         window.TongjianReader.closeHuPopover();
         return {
+          hasSchema: Boolean(window.TongjianSchema && typeof window.TongjianSchema.validateVolume === 'function'),
           overflowX: document.documentElement.scrollWidth - window.innerWidth,
           scrubberHidden: getComputedStyle(document.getElementById('scrubber-dock')).display === 'none',
+          yearFontSize: yearInp ? getComputedStyle(yearInp).fontSize : null,
           yearRect,
           pop,
         };
       })()`);
+      assert.strictEqual(mobHu.hasSchema, true, 'Production page must load window.TongjianSchema');
+      assert.strictEqual(mobHu.yearFontSize, '16px', 'Mobile year input must be 16px to prevent iOS zoom');
       assert(mobHu.overflowX <= 1, 'Mobile horizontal overflow: ' + mobHu.overflowX);
       assert.strictEqual(mobHu.scrubberHidden, true, 'Mobile scrubber should be hidden');
       assert(mobHu.yearRect && mobHu.yearRect.width > 0 && mobHu.yearRect.height > 0, 'Mobile exact year input not visible');

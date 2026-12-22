@@ -616,6 +616,7 @@
     dockSide: 'right',
     mobileSheet: 'half',
     wasMobile: false,
+    atlasRetryTimer: null,
     personRegistry: new Map(),
     lastRenderMs: 0,
     els: {},
@@ -1039,14 +1040,19 @@
       }
       return true;
     }
-    // Retry briefly if atlasApp is still booting
+    // Retry briefly if atlasApp is still booting (singleton timer prevents duplicate intervals)
     if (typeof window !== 'undefined') {
+      if (state.atlasRetryTimer) {
+        window.clearInterval(state.atlasRetryTimer);
+        state.atlasRetryTimer = null;
+      }
       let attempts = 0;
-      const timer = window.setInterval(() => {
+      state.atlasRetryTimer = window.setInterval(() => {
         attempts++;
         const readyApp = getAtlasApp();
         if (readyApp && typeof readyApp.jumpToYear === 'function') {
-          window.clearInterval(timer);
+          window.clearInterval(state.atlasRetryTimer);
+          state.atlasRetryTimer = null;
           if (typeof readyApp.stopAutoplay === 'function') readyApp.stopAutoplay();
           readyApp.jumpToYear(state.currentYear, { revealScrubber: false });
           if (typeof readyApp.closeMilestoneBalloon === 'function') readyApp.closeMilestoneBalloon();
@@ -1056,7 +1062,8 @@
             state.els.panel.setAttribute('data-atlas-year', String(readyApp.year));
           }
         } else if (attempts >= 40) {
-          window.clearInterval(timer);
+          window.clearInterval(state.atlasRetryTimer);
+          state.atlasRetryTimer = null;
         }
       }, 50);
     }
@@ -1771,10 +1778,12 @@
         }
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
       };
 
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
     });
 
     // Edge resizing (left & right handles, desktop only)
@@ -1814,10 +1823,12 @@
           panel.classList.remove('is-resizing');
           window.removeEventListener('pointermove', onMove);
           window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
         };
 
         window.addEventListener('pointermove', onMove);
         window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
       });
     }
 
