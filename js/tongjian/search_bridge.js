@@ -71,10 +71,48 @@
     { id: 'tj_v001_b28', volume: 1, year: -371, eraLabel: '周烈王五年', title: '魏取楚鲁阳、严遂弑韩哀侯与魏国争立', enTitle: 'Wei Takes Luyang & Succession Crisis', places: ['鲁阳', '安邑'] },
     { id: 'tj_v001_b29', volume: 1, year: -370, eraLabel: '周烈王六年', title: '齐威王来朝与烹阿封即墨', enTitle: 'King Wei of Qi: Boils A & Enfeoffs Jimo', enAliases: ['peng a', 'jimo'], places: ['临淄', '即墨', '阿'] },
     { id: 'tj_v001_b30', volume: 1, year: -369, eraLabel: '周烈王七年', title: '周烈王崩与韩赵伐魏浊泽之战', enTitle: 'Battle of Zhuoze: Han & Zhao Besiege Wei', places: ['浊泽', '安邑'] },
-    { id: 'tj_v002_b01', volume: 2, year: -338, eraLabel: '周显王三十一年', title: '商鞅河西之战与魏徙大梁', enTitle: 'Shang Yang Hexi Campaign & Wei Moves to Daliang', enAliases: ['shang yang', 'hexi'], places: ['咸阳', '河西', '安邑', '大梁'] },
-    { id: 'tj_v002_b02', volume: 2, year: -332, eraLabel: '周显王三十七年', title: '赵伐卫取都鄙七十三', enTitle: 'Zhao Captures 73 Towns of Wey', places: ['邯郸', '濮阳'] },
-    { id: 'tj_v002_b03', volume: 2, year: -316, eraLabel: '周慎靓王五年', title: '秦司马错伐灭巴蜀', enTitle: 'Sima Cuo Conquers Ba and Shu', enAliases: ['ba shu', 'sima cuo'], places: ['咸阳', '成都', '江州', '阆中'] },
-    { id: 'tj_v002_b04', volume: 2, year: -312, eraLabel: '周赧王三年', title: '丹阳之战破楚取汉中', enTitle: 'Battle of Danyang & Qin Takes Hanzhong', enAliases: ['danyang', 'hanzhong'], places: ['咸阳', '丹阳', '蓝田', '汉中', '郢'] },
+    { id: 'tj_v002_b01', volume: 2, year: -368, eraLabel: '周显王元年', title: '齐伐魏取观津与赵侵齐取长城', enTitle: 'Qi Takes Guanjin & Zhao Raids Qi Wall', places: ['临淄', '观津', '邯郸', '长城'] },
+    { id: 'tj_v002_b02', volume: 2, year: -366, eraLabel: '周显王三年', title: '魏韩宅阳之会与秦败魏韩于洛阳', enTitle: 'Meeting at Zhaiyang & Battle of Luoyang', places: ['宅阳', '洛阳', '栎阳'] },
+    { id: 'tj_v002_b03', volume: 2, year: -365, eraLabel: '周显王四年', title: '魏伐宋', enTitle: 'Wei Attacks Song', places: ['安邑', '商丘'] },
+    { id: 'tj_v002_b04', volume: 2, year: -364, eraLabel: '周显王五年', title: '石门之战：秦献公大败三晋', enTitle: 'Battle of Shimen: Qin Defeats Three Jin', enAliases: ['shimen'], places: ['栎阳', '石门', '安邑', '洛阳'] },
+    { id: 'tj_v002_b05', volume: 2, year: -362, eraLabel: '周显王七年', title: '浍水与少梁之战、秦孝公即位', enTitle: 'Battles of Kuai & Shaoliang; Duke Xiao Ascends', places: ['安邑', '浍', '栎阳', '少梁', '蓟'] },
+    { id: 'tj_v002_b06', volume: 2, year: -361, eraLabel: '周显王八年', title: '秦孝公下求贤令与卫鞅西入秦', enTitle: 'Duke Xiao Edict & Wei Yang Enters Qin', enAliases: ['shang yang', 'wei yang'], places: ['栎阳', '雍', '安邑', '河西'] },
+    { id: 'tj_v002_b07', volume: 2, year: -359, eraLabel: '周显王十年', title: '商鞅变法与徙木立信', enTitle: 'Shang Yang Reforms & Moving the Pole', enAliases: ['shang yang', 'shang yang reform'], places: ['栎阳', '新郑'] },
+    { id: 'tj_v002_b08', volume: 2, year: -358, eraLabel: '周显王十一年', title: '秦败韩师于西山', enTitle: 'Qin Defeats Han at Xishan', places: ['栎阳', '西山', '宜阳', '新郑'] },
+    { id: 'tj_v002_b09', volume: 2, year: -357, eraLabel: '周显王十二年', title: '魏韩会于鄗', enTitle: 'Wei and Han Meet at Hao', places: ['安邑', '新郑', '鄗'] },
+    { id: 'tj_v002_b10', volume: 2, year: -356, eraLabel: '周显王十三年', title: '赵燕会于阿与赵齐宋会于平陆', enTitle: 'Conferences at E and Pinglu', places: ['邯郸', '阿', '平陆'] },
+    { id: 'tj_v002_b11', volume: 2, year: -355, eraLabel: '周显王十四年', title: '齐威王与魏惠王会田论宝', enTitle: 'King Wei of Qi & King Hui Discuss Treasures', places: ['临淄', '南城', '高唐', '徐州', '杜平', '曲阜'] },
+    { id: 'tj_v002_b12', volume: 2, year: -354, eraLabel: '周显王十五年', title: '秦取魏少梁与魏伐赵围邯郸', enTitle: 'Qin Takes Shaoliang & Wei Besieges Handan', places: ['栎阳', '元里', '少梁', '安邑', '邯郸', '郢'] },
+    { id: 'tj_v002_b13', volume: 2, year: -353, eraLabel: '周显王十六年', title: '桂陵之战：孙膑田忌围魏救赵', enTitle: 'Battle of Guiling: Besiege Wei to Rescue Zhao', enAliases: ['guiling', 'sun bin', 'tian ji'], places: ['临淄', '大梁', '桂陵', '邯郸', '新郑', '陵观', '廪丘', '洛阳'] },
+    { id: 'tj_v002_b14', volume: 2, year: -352, eraLabel: '周显王十七年', title: '秦大良造伐魏与诸侯围襄陵', enTitle: 'Qin Attacks Wei & Siege of Xiangling', places: ['栎阳', '安邑', '襄陵', '新郑'] },
+    { id: 'tj_v002_b15', volume: 2, year: -351, eraLabel: '周显王十八年', title: '卫鞅降固阳、魏归邯郸与申不害相韩', enTitle: 'Wei Yang Takes Guyang & Shen Buhai Serves Han', enAliases: ['shen buhai'], places: ['栎阳', '固阳', '邯郸', '漳水', '新郑'] },
+    { id: 'tj_v002_b16', volume: 2, year: -350, eraLabel: '周显王十九年', title: '秦徙都咸阳、废井田开阡陌与置三十一县', enTitle: 'Qin Moves Capital to Xianyang & County System', enAliases: ['shang yang', 'xianyang'], places: ['栎阳', '咸阳', '彤', '邯郸', '新郑'] },
+    { id: 'tj_v002_b17', volume: 2, year: -348, eraLabel: '周显王二十一年', title: '商鞅更为赋税法', enTitle: 'Shang Yang Tax Reform', enAliases: ['shang yang'], places: ['咸阳'] },
+    { id: 'tj_v002_b18', volume: 2, year: -347, eraLabel: '周显王二十二年', title: '赵公子范袭邯郸败死', enTitle: 'Prince Fan of Zhao Fails Raid on Handan', places: ['邯郸'] },
+    { id: 'tj_v002_b19', volume: 2, year: -346, eraLabel: '周显王二十三年', title: '卫贬号曰侯服属三晋与鲁景公立', enTitle: 'Wey Demoted to Marquis Under Three Jin', places: ['濮阳', '临淄', '曲阜'] },
+    { id: 'tj_v002_b20', volume: 2, year: -344, eraLabel: '周显王二十五年', title: '诸侯会于京师', enTitle: 'Lords Assemble at Royal Capital', places: ['京师'] },
+    { id: 'tj_v002_b21', volume: 2, year: -343, eraLabel: '周显王二十六年', title: '周显王致伯于秦与秦会诸侯于逢泽', enTitle: 'Zhou Grants Hegemony to Qin at Fengze', places: ['咸阳', '逢泽', '洛阳'] },
+    { id: 'tj_v002_b22', volume: 2, year: -341, eraLabel: '周显王二十八年', title: '马陵之战：孙膑减灶破庞涓', enTitle: 'Battle of Maling: Sun Bin Defeats Pang Juan', enAliases: ['maling', 'sun bin', 'pang juan'], places: ['临淄', '大梁', '新郑', '马陵', '郢'] },
+    { id: 'tj_v002_b23', volume: 2, year: -340, eraLabel: '周显王二十九年', title: '商鞅河西之战与魏徙大梁', enTitle: 'Shang Yang Hexi Campaign & Wei Moves to Daliang', enAliases: ['shang yang', 'hexi'], places: ['咸阳', '河西', '安邑', '大梁', '商于', '临淄', '邯郸'] },
+    { id: 'tj_v002_b24', volume: 2, year: -338, eraLabel: '周显王三十一年', title: '秦孝公薨与商鞅车裂', enTitle: 'Death of Duke Xiao & Execution of Shang Yang', enAliases: ['shang yang'], places: ['咸阳', '大梁', '商于', '郑'] },
+    { id: 'tj_v002_b25', volume: 2, year: -337, eraLabel: '周显王三十二年', title: '韩相申不害卒', enTitle: 'Death of Chancellor Shen Buhai', places: ['新郑'] },
+    { id: 'tj_v002_b26', volume: 2, year: -336, eraLabel: '周显王三十三年', title: '孟子见梁惠王论仁义与利', enTitle: 'Mencius Meets King Hui of Liang', enAliases: ['mencius', 'mengzi'], places: ['邹', '大梁', '太丘'] },
+    { id: 'tj_v002_b27', volume: 2, year: -335, eraLabel: '周显王三十四年', title: '秦伐韩拔宜阳', enTitle: 'Qin Captures Yiyang from Han', places: ['咸阳', '宜阳', '新郑'] },
+    { id: 'tj_v002_b28', volume: 2, year: -334, eraLabel: '周显王三十五年', title: '齐魏徐州相王与楚大败越尽取吴故地', enTitle: 'Xuzhou Mutual Kingship & Chu Conquers Yue', enAliases: ['xuzhou'], places: ['徐州', '临淄', '大梁', '郢', '浙江', '会稽', '新郑'] },
+    { id: 'tj_v002_b29', volume: 2, year: -333, eraLabel: '周显王三十六年', title: '楚围徐州与苏秦合纵六国', enTitle: 'Chu Besieges Xuzhou & Su Qin Vertical Alliance', enAliases: ['su qin', 'xuzhou', 'vertical alliance', 'diaoyin'], places: ['咸阳', '雕阴', '郢', '徐州', '洛阳', '蓟', '邯郸', '新郑', '大梁', '临淄', '洹水', '函谷关'] },
+    { id: 'tj_v002_b30', volume: 2, year: -332, eraLabel: '周显王三十七年', title: '犀首破合纵与魏献阴晋于秦', enTitle: 'Gongsun Yan Breaks Alliance & Wei Cedes Yinjin', places: ['咸阳', '阴晋', '大梁', '邯郸', '临淄', '蓟'] },
+    { id: 'tj_v002_b31', volume: 2, year: -330, eraLabel: '周显王三十九年', title: '秦围焦曲沃与魏尽入河西地于秦', enTitle: 'Wei Cedes All Hexi Territory to Qin', enAliases: ['hexi'], places: ['咸阳', '少梁', '河西', '焦', '曲沃'] },
+    { id: 'tj_v002_b32', volume: 2, year: -329, eraLabel: '周显王四十年', title: '秦渡河取汾阴皮氏拔焦与楚怀王立', enTitle: 'Qin Crosses Yellow River & King Huai Ascends', places: ['咸阳', '汾阴', '皮氏', '焦', '郢', '商丘', '临淄'] },
+    { id: 'tj_v002_b33', volume: 2, year: -328, eraLabel: '周显王四十一年', title: '张仪取蒲阳、魏尽入上郡十五县于秦', enTitle: 'Zhang Yi Takes Puyang & Wei Cedes Shangjun', enAliases: ['zhang yi', 'shangjun'], places: ['咸阳', '蒲阳', '上郡', '大梁'] },
+    { id: 'tj_v002_b34', volume: 2, year: -327, eraLabel: '周显王四十二年', title: '秦县义渠与归焦曲沃于魏', enTitle: 'Qin Makes Yiqu a County', places: ['咸阳', '义渠', '焦', '曲沃'] },
+    { id: 'tj_v002_b35', volume: 2, year: -326, eraLabel: '周显王四十三年', title: '赵武灵王即位尊礼肥义', enTitle: 'King Wuling of Zhao Ascends', places: ['邯郸'] },
+    { id: 'tj_v002_b36', volume: 2, year: -325, eraLabel: '周显王四十四年', title: '秦惠文王初称王与卫嗣君严法', enTitle: 'King Huiwen of Qin Assumes Royal Title', places: ['咸阳', '濮阳', '大梁'] },
+    { id: 'tj_v002_b37', volume: 2, year: -324, eraLabel: '周显王四十五年', title: '张仪伐魏取陕与苏秦奔齐反间', enTitle: 'Zhang Yi Takes Shan & Su Qin Flees to Qi', enAliases: ['zhang yi', 'su qin'], places: ['咸阳', '陕', '蓟', '临淄'] },
+    { id: 'tj_v002_b38', volume: 2, year: -323, eraLabel: '周显王四十六年', title: '张仪会齐楚于啮桑与韩燕称王', enTitle: 'Meeting at Niesang & Han/Yan Assume Kingship', enAliases: ['zhang yi'], places: ['咸阳', '啮桑', '新郑', '蓟', '邯郸'] },
+    { id: 'tj_v002_b39', volume: 2, year: -322, eraLabel: '周显王四十七年', title: '张仪相魏与秦伐魏取曲沃平周', enTitle: 'Zhang Yi Serves Wei & Qin Takes Quwo', enAliases: ['zhang yi'], places: ['咸阳', '大梁', '曲沃', '平周'] },
+    { id: 'tj_v002_b40', volume: 2, year: -321, eraLabel: '周显王四十八年', title: '周显王崩、田婴封薛与孟尝君养士', enTitle: 'Death of King Xian & Lord Mengchang Retainers', enAliases: ['mengchang'], places: ['洛阳', '蓟', '临淄', '薛', '郢', '新郑'] },
+    { id: 'tj_v003_b01', volume: 3, year: -316, eraLabel: '周慎靓王五年', title: '秦司马错伐灭巴蜀', enTitle: 'Sima Cuo Conquers Ba and Shu', enAliases: ['ba shu', 'sima cuo'], places: ['咸阳', '成都', '江州'] },
+    { id: 'tj_v003_b02', volume: 3, year: -312, eraLabel: '周赧王三年', title: '丹阳之战破楚取汉中', enTitle: 'Battle of Danyang & Qin Takes Hanzhong', enAliases: ['danyang', 'hanzhong'], places: ['咸阳', '丹阳', '蓝田', '汉中'] },
   ]);
 
   const FACTION_SEARCH_META = Object.freeze({
@@ -848,7 +886,8 @@
       const hit = reader.VOLUMES_CATALOG.find((v) => v && v.volume === volumeNumber);
       if (hit && hit.url) return hit.url;
     }
-    if (volumeNumber === 2) return 'data/tongjian/vol_002_demo.json';
+    if (volumeNumber === 2) return 'data/tongjian/vol_002.json';
+    if (volumeNumber === 3) return 'data/tongjian/vol_003_demo.json';
     return 'data/tongjian/vol_001.json';
   }
 

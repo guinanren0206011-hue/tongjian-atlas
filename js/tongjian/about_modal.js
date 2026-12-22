@@ -74,9 +74,14 @@
           detail: '完整收录 30 个年度事件节、262 条胡三省原注与逐段对齐白话译文，涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。',
         },
         {
-          badge: '卷二 · 样本卷',
-          title: '周纪二战国样本（公元前 338—前 312 年）',
-          detail: '收录商鞅河西之战、赵伐卫取都鄙七十三、司马错灭巴蜀与秦楚丹阳汉中之战 4 个动态疆域演示节。',
+          badge: '卷二 · 完整版',
+          title: '周纪二（公元前 368—前 321 年）',
+          detail: '完整收录 40 个年度事件节、321 条胡三省原注与逐段对齐白话译文，涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。',
+        },
+        {
+          badge: '卷三 · 样本卷',
+          title: '周纪三战国样本（公元前 316—前 312 年）',
+          detail: '收录秦司马错伐灭巴蜀与秦楚丹阳之战取汉中 2 个动态疆域演示节。',
         },
         {
           badge: '人物规范库',
@@ -164,9 +169,14 @@
           detail: '完整收錄 30 個年度事件節、262 條胡三省原注與逐段對齊白話譯文，涵蓋三家分晉、魏文侯變法、田氏代齊與吳起變法。',
         },
         {
-          badge: '卷二 · 樣本卷',
-          title: '周紀二戰國樣本（公元前 338—前 312 年）',
-          detail: '收錄商鞅河西之戰、趙伐衛取都鄙七十三、司馬錯滅巴蜀與秦楚丹陽漢中之戰 4 個動態疆域演示節。',
+          badge: '卷二 · 完整版',
+          title: '周紀二（公元前 368—前 321 年）',
+          detail: '完整收錄 40 個年度事件節、321 條胡三省原注與逐段對齊白話譯文，涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。',
+        },
+        {
+          badge: '卷三 · 樣本卷',
+          title: '周紀三戰國樣本（公元前 316—前 312 年）',
+          detail: '收錄秦司馬錯伐滅巴蜀與秦楚丹陽之戰取漢中 2 個動態疆域演示節。',
         },
         {
           badge: '人物規範庫',
@@ -254,9 +264,14 @@
           detail: '30 annual beats, 262 Hu Sanxing commentaries, and paragraph-aligned translations covering the Partition of Jin, Marquis Wen of Wei, Tian replacing Qi, and Wu Qi’s reforms.',
         },
         {
-          badge: 'Vol. 2 · Demo',
-          title: 'Zhou Chronicle II Sample (338–312 BCE)',
-          detail: '4 dynamic territorial beats: Shang Yang’s Hexi campaign, Zhao vs. Wey, Sima Cuo’s conquest of Ba-Shu, and the Battle of Danyang & Hanzhong.',
+          badge: 'Vol. 2 · Complete',
+          title: 'Zhou Chronicle II (368–321 BCE)',
+          detail: '40 annual beats, 321 Hu Sanxing commentaries, and paragraph-aligned translations covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign.',
+        },
+        {
+          badge: 'Vol. 3 · Demo',
+          title: 'Zhou Chronicle III Sample (316–312 BCE)',
+          detail: '2 dynamic territorial beats: Sima Cuo’s conquest of Ba-Shu and the Battle of Danyang & Hanzhong.',
         },
         {
           badge: 'Person Registry',

@@ -32,6 +32,8 @@ jobs:
       - name: Validate volume, faction, and person datasets
         run: |
           node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
+          node scripts/tongjian/validate_volume.js data/tongjian/vol_002.json
+          node scripts/tongjian/validate_volume.js data/tongjian/vol_003_demo.json
           node scripts/tongjian/validate_volume.js data/tongjian/vol_002_demo.json
           node scripts/tongjian/validate_volume.js --factions data/tongjian/factions_zhanguo.json
           node scripts/tongjian/validate_volume.js --persons data/tongjian/persons_zhanguo.json
@@ -81,11 +83,15 @@ jobs:
             }
             const persons = JSON.parse(fs.readFileSync('data/tongjian/persons_zhanguo.json', 'utf8')).persons;
             const vol1 = JSON.parse(fs.readFileSync('data/tongjian/vol_001.json', 'utf8')).beats;
+            const vol2 = JSON.parse(fs.readFileSync('data/tongjian/vol_002.json', 'utf8')).beats;
+            const vol3 = JSON.parse(fs.readFileSync('data/tongjian/vol_003_demo.json', 'utf8')).beats;
             const factions = JSON.parse(fs.readFileSync('data/tongjian/factions_zhanguo.json', 'utf8')).factions;
-            const catalog = { persons, beats: vol1, factions };
+            const catalog = { persons, beats: vol1.concat(vol2, vol3), factions };
             assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog)[0].personId, 'bu_shang');
             assert.strictEqual(Search.searchTongjianCatalog('吳起', catalog)[0].personId, 'wu_qi');
             assert.strictEqual(Search.searchTongjianCatalog('三家分晋', catalog)[0].beatId, 'tj_v001_b01');
+            assert.strictEqual(Search.searchTongjianCatalog('桂陵之战', catalog)[0].beatId, 'tj_v002_b13');
+            assert.strictEqual(Search.searchTongjianCatalog('丹阳之战', catalog)[0].beatId, 'tj_v003_b02');
             assert.strictEqual(Search.searchTongjianCatalog('田齐', catalog)[0].factionId, 'qi');
             assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog, { excludedPeople: new Set(['libai']) }).length, 0);
             const merged = Search.mergeSearchResults([{ tongjianKind: 'tj_person', kind: 'person', titleZh: '卜商', score: 150 }], [{ kind: 'quiz', titleZh: 'Quiz', score: 200 }], 12);

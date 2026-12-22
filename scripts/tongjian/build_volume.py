@@ -707,6 +707,15 @@ class OpenCCConverter:
             "羣": "群",
             "衞": "卫",
             "敍": "叙",
+            "愼": "慎",
+            "陜": "陕",
+            "鎭": "镇",
+            "敎": "教",
+            "歎": "叹",
+            "醜": "丑",
+            "陿": "狭",
+            "驩": "欢",
+            "淩": "凌",
         }
         for tc, sc in extra_classical.items():
             mapping.setdefault(tc, sc)
@@ -2571,6 +2580,1157 @@ def enrich_vol001_beats(volume_obj: Dict[str, Any], full_annals: Optional[bool] 
     return volume_obj
 
 
+VOL002_ANNALS_ENRICHMENT: Dict[int, Dict[str, Any]] = {
+    -368: {
+        "title": "齐伐魏取观津与赵侵齐取长城",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "观津", "resolvedCoord": [115.05, 35.95], "status": "ambiguous"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "长城", "resolvedCoord": [116.73, 36.48], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_guanjin_to_qi",
+                "label": "魏观津入齐",
+                "fromFaction": "魏",
+                "toFaction": "齐",
+                "tint": "#2b7270",
+                "mode": "halo",
+                "centerPlace": "观津",
+                "radiusKm": 50,
+                "note": "前368年齐伐魏，魏惠王献观（观津/畔观）以和。",
+            },
+            {
+                "id": "patch_changcheng_to_zhao",
+                "label": "齐长城入赵",
+                "fromFaction": "齐",
+                "toFaction": "赵",
+                "tint": "#b54434",
+                "mode": "halo",
+                "centerPlace": "长城",
+                "radiusKm": 48,
+                "note": "前368年赵乘齐魏交兵，南侵齐境并夺取济北卢县一带齐长城要隘。",
+            },
+        ],
+        "arrows": [
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "观津",
+                "label": "齐伐魏取观津",
+            },
+            {
+                "faction": "赵",
+                "tint": "#b54434",
+                "fromPlace": "邯郸",
+                "toPlace": "长城",
+                "label": "赵侵齐取长城",
+            },
+        ],
+    },
+    -366: {
+        "title": "魏韩宅阳之会与秦败魏韩于洛阳",
+        "places": [
+            {"name": "宅阳", "resolvedCoord": [113.48, 34.81], "status": "verified"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "洛阳",
+                "label": "秦败魏韩于洛阳",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "宅阳",
+                "toPlace": "洛阳",
+                "label": "魏韩合师西抵洛阳",
+            },
+        ],
+    },
+    -365: {
+        "title": "魏伐宋",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "商丘", "resolvedCoord": [115.65, 34.42], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "商丘",
+                "label": "魏师东伐宋",
+            }
+        ],
+    },
+    -364: {
+        "title": "石门之战：秦献公大败三晋",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "石门", "resolvedCoord": [108.92, 34.72], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "石门",
+                "label": "石门之战秦败三晋",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "石门",
+                "label": "三晋西进战于石门",
+            },
+        ],
+    },
+    -362: {
+        "title": "浍水与少梁之战、秦孝公即位",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "浍", "resolvedCoord": [111.71, 35.63], "status": "verified"},
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "少梁", "resolvedCoord": [110.44, 35.48], "status": "verified"},
+            {"name": "蓟", "resolvedCoord": [116.401, 39.901], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "浍",
+                "label": "魏败韩赵于浍",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "少梁",
+                "label": "少梁之战获公孙痤",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "少梁",
+                "label": "魏师西战少梁败绩",
+            },
+        ],
+    },
+    -361: {
+        "title": "秦孝公下求贤令与卫鞅西入秦",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "雍", "resolvedCoord": [107.39, 34.48], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "河西", "resolvedCoord": [110.12, 34.95], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "安邑",
+                "toPlace": "栎阳",
+                "label": "卫鞅辞魏西入秦",
+            }
+        ],
+    },
+    -359: {
+        "title": "商鞅变法与徙木立信",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_shangyang_reform_1",
+                "label": "商鞅初行变法（徙木立信）",
+                "fromFaction": "秦",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "栎阳",
+                "radiusKm": 80,
+                "note": "前359年秦孝公任卫鞅为左庶长，定什伍连坐、军功爵制与耕战之令，秦国由是大治。",
+            }
+        ],
+    },
+    -358: {
+        "title": "秦败韩师于西山",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "西山", "resolvedCoord": [112.22, 34.42], "status": "verified"},
+            {"name": "宜阳", "resolvedCoord": [112.10, 34.52], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "西山",
+                "label": "秦败韩师于西山",
+            },
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "新郑",
+                "toPlace": "西山",
+                "label": "韩师西御于西山",
+            },
+        ],
+    },
+    -357: {
+        "title": "魏韩会于鄗",
+        "places": [
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "鄗", "resolvedCoord": [114.61, 37.61], "status": "verified"},
+        ],
+    },
+    -356: {
+        "title": "赵燕会于阿与赵齐宋会于平陆",
+        "places": [
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "阿", "resolvedCoord": [116.25, 36.33], "status": "verified"},
+            {"name": "平陆", "resolvedCoord": [116.49, 35.72], "status": "verified"},
+        ],
+    },
+    -355: {
+        "title": "齐威王与魏惠王会田论宝",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "南城", "resolvedCoord": [117.63, 35.33], "status": "verified"},
+            {"name": "高唐", "resolvedCoord": [116.23, 36.86], "status": "verified"},
+            {"name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified"},
+            {"name": "杜平", "resolvedCoord": [109.91, 35.12], "status": "verified"},
+            {"name": "曲阜", "resolvedCoord": [116.99, 35.60], "status": "verified"},
+        ],
+    },
+    -354: {
+        "title": "秦取魏少梁与魏伐赵围邯郸",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "元里", "resolvedCoord": [109.94, 35.18], "status": "verified"},
+            {"name": "少梁", "resolvedCoord": [110.44, 35.48], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_shaoliang_to_qin",
+                "label": "秦破元里取少梁",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "少梁",
+                "radiusKm": 55,
+                "note": "前354年秦败魏师于元里，斩首七千级，攻取河西要邑少梁。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "少梁",
+                "label": "秦伐少梁破元里",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "邯郸",
+                "label": "魏伐赵围邯郸",
+            },
+            {
+                "faction": "楚",
+                "tint": "#2d6b3f",
+                "fromPlace": "郢",
+                "toPlace": "邯郸",
+                "label": "楚使景舍救赵",
+            },
+        ],
+    },
+    -353: {
+        "title": "桂陵之战：孙膑田忌围魏救赵",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "桂陵", "resolvedCoord": [114.62, 35.24], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "陵观", "resolvedCoord": [112.88, 34.75], "status": "ambiguous"},
+            {"name": "廪丘", "resolvedCoord": [113.18, 34.94], "status": "ambiguous"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_handan_to_wei",
+                "label": "十月邯郸降魏",
+                "fromFaction": "赵",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "halo",
+                "centerPlace": "邯郸",
+                "radiusKm": 46,
+                "note": "前353年十月，魏军久围终克赵都邯郸；随即回师救魏，于桂陵为齐师所破。",
+            },
+            {
+                "id": "patch_lingguan_to_han",
+                "label": "东周陵观廪丘入韩",
+                "fromFaction": "周",
+                "toFaction": "韩",
+                "tint": "#d46b27",
+                "mode": "halo",
+                "centerPlace": "陵观",
+                "radiusKm": 40,
+                "note": "前353年韩乘中原大战伐东周，取陵观、廪丘二邑（胡注：史无所考，廪丘《史记》作邢丘）。",
+            },
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "大梁",
+                "toPlace": "邯郸",
+                "label": "魏伐赵克邯郸",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "邯郸",
+                "toPlace": "桂陵",
+                "label": "魏师还救桂陵",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "大梁",
+                "label": "齐救赵直趋大梁",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "大梁",
+                "toPlace": "桂陵",
+                "label": "桂陵大败魏师",
+            },
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "新郑",
+                "toPlace": "陵观",
+                "label": "韩伐东周取陵观廪丘",
+            },
+        ],
+    },
+    -352: {
+        "title": "秦大良造伐魏与诸侯围襄陵",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "襄陵", "resolvedCoord": [111.43, 35.87], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "安邑",
+                "label": "秦大良造伐魏",
+            },
+            {
+                "faction": "韩",
+                "tint": "#d46b27",
+                "fromPlace": "新郑",
+                "toPlace": "襄陵",
+                "label": "诸侯合围魏襄陵",
+            },
+        ],
+    },
+    -351: {
+        "title": "卫鞅降固阳、魏归邯郸与申不害相韩",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "固阳", "resolvedCoord": [110.22, 38.80], "status": "ambiguous"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "漳水", "resolvedCoord": [114.45, 36.32], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_guyang_to_qin",
+                "label": "秦卫鞅围降魏固阳",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "固阳",
+                "radiusKm": 65,
+                "note": "前351年秦卫鞅北围魏上郡北塞固阳并迫降之，动摇魏国河西北翼。",
+            },
+            {
+                "id": "patch_handan_return_zhao",
+                "label": "魏归邯郸于赵",
+                "fromFaction": "魏",
+                "toFaction": "赵",
+                "tint": "#b54434",
+                "mode": "halo",
+                "centerPlace": "邯郸",
+                "radiusKm": 46,
+                "note": "前351年魏因东西受敌，遂将前353年所克邯郸归还赵国，并与赵盟于漳水上。",
+            },
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "固阳",
+                "label": "卫鞅围降固阳",
+            }
+        ],
+    },
+    -350: {
+        "title": "秦徙都咸阳、废井田开阡陌与置三十一县",
+        "places": [
+            {"name": "栎阳", "resolvedCoord": [109.25, 34.62], "status": "verified"},
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "彤", "resolvedCoord": [109.76, 34.51], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_xianyang_capital",
+                "label": "秦徙都咸阳（二次变法）",
+                "fromFaction": "秦",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "咸阳",
+                "radiusKm": 75,
+                "note": "前350年商鞅筑冀阙宫庭于咸阳，徙都行县制（三十一县）、废井田开阡陌、平度量衡。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "栎阳",
+                "toPlace": "咸阳",
+                "label": "秦徙都咸阳",
+            },
+            {
+                "faction": "赵",
+                "tint": "#b54434",
+                "fromPlace": "邯郸",
+                "toPlace": "新郑",
+                "label": "赵公子緤争立败奔韩",
+            },
+        ],
+    },
+    -348: {
+        "title": "商鞅更为赋税法",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+        ],
+    },
+    -347: {
+        "title": "赵公子范袭邯郸败死",
+        "places": [
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+        ],
+    },
+    -346: {
+        "title": "卫贬号曰侯服属三晋与鲁景公立",
+        "places": [
+            {"name": "濮阳", "resolvedCoord": [115.03, 35.76], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "曲阜", "resolvedCoord": [116.99, 35.60], "status": "verified"},
+        ],
+    },
+    -344: {
+        "title": "诸侯会于京师",
+        "places": [
+            {"name": "京师", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+        ],
+    },
+    -343: {
+        "title": "周显王致伯于秦与秦会诸侯于逢泽",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "逢泽", "resolvedCoord": [114.42, 34.74], "status": "verified"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "逢泽",
+                "label": "公子少官会诸侯于逢泽",
+            }
+        ],
+    },
+    -341: {
+        "title": "马陵之战：孙膑减灶破庞涓",
+        "places": [
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "马陵", "resolvedCoord": [115.48, 35.83], "status": "ambiguous"},
+            {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "大梁",
+                "toPlace": "新郑",
+                "label": "魏庞涓伐韩",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "大梁",
+                "label": "齐师救韩直走魏都",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "新郑",
+                "toPlace": "马陵",
+                "label": "庞涓撤韩追击入伏",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "大梁",
+                "toPlace": "马陵",
+                "label": "马陵伏击破魏",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "郢",
+                "label": "田忌不克出奔楚",
+            },
+        ],
+    },
+    -340: {
+        "title": "商鞅河西之战与魏徙大梁",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "河西", "resolvedCoord": [110.12, 34.95], "status": "verified"},
+            {"name": "安邑", "resolvedCoord": [110.951, 35.121], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "商于", "resolvedCoord": [110.33, 33.70], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_hexi_to_qin",
+                "label": "魏献河西入秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "polygon",
+                "polygon": [
+                    [109.52, 34.55],
+                    [110.28, 34.62],
+                    [110.48, 35.25],
+                    [110.56, 35.92],
+                    [109.95, 36.12],
+                    [109.42, 35.58],
+                    [109.38, 34.92],
+                ],
+                "note": "前340年商鞅诈盟袭虏魏公子卬、大破魏师，魏惠王献河西地以和，遂去安邑徙都大梁。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "安邑",
+                "label": "商鞅伐魏破公子卬",
+            },
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "安邑",
+                "toPlace": "大梁",
+                "label": "魏东徙大梁",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "大梁",
+                "label": "齐乘虚伐魏",
+            },
+            {
+                "faction": "赵",
+                "tint": "#b54434",
+                "fromPlace": "邯郸",
+                "toPlace": "大梁",
+                "label": "赵乘虚伐魏",
+            },
+        ],
+    },
+    -338: {
+        "title": "秦孝公薨与商鞅车裂",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "商于", "resolvedCoord": [110.33, 33.70], "status": "verified"},
+            {"name": "郑", "resolvedCoord": [109.76, 34.51], "status": "verified"},
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "大梁",
+                "label": "商君亡魏不受",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "大梁",
+                "toPlace": "商于",
+                "label": "魏复内之还商于",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "商于",
+                "toPlace": "郑",
+                "label": "商君北击郑兵败",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "郑",
+                "label": "秦师攻杀商君",
+            },
+        ],
+    },
+    -337: {
+        "title": "韩相申不害卒",
+        "places": [
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+    },
+    -336: {
+        "title": "孟子见梁惠王论仁义与利",
+        "places": [
+            {"name": "邹", "resolvedCoord": [116.97, 35.40], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "太丘", "resolvedCoord": [116.22, 34.05], "status": "verified"},
+        ],
+    },
+    -335: {
+        "title": "秦伐韩拔宜阳",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "宜阳", "resolvedCoord": [112.10, 34.52], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_yiyang_to_qin",
+                "label": "韩宜阳入秦",
+                "fromFaction": "韩",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "宜阳",
+                "radiusKm": 50,
+                "note": "前335年秦军东出函谷攻拔韩国重镇宜阳。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "宜阳",
+                "label": "秦伐韩拔宜阳",
+            }
+        ],
+    },
+    -334: {
+        "title": "齐魏徐州相王与楚大败越尽取吴故地",
+        "places": [
+            {"name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
+            {"name": "浙江", "resolvedCoord": [120.16, 30.25], "status": "verified"},
+            {"name": "会稽", "resolvedCoord": [120.58, 30.00], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_wuyue_to_chu",
+                "label": "楚败越尽取吴故地至浙江",
+                "fromFaction": "越",
+                "toFaction": "楚",
+                "tint": "#2d6b3f",
+                "mode": "polygon",
+                "polygon": [
+                    [117.35, 32.15],
+                    [119.35, 32.45],
+                    [121.25, 31.35],
+                    [120.45, 30.08],
+                    [119.25, 29.55],
+                    [117.65, 29.75],
+                    [116.85, 30.85],
+                ],
+                "note": "前334年越王无彊听齐说伐楚，楚威王大败之，乘胜尽取吴故地东至浙江。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "越",
+                "tint": "#4f7d6e",
+                "fromPlace": "会稽",
+                "toPlace": "郢",
+                "label": "越王无彊伐楚",
+            },
+            {
+                "faction": "楚",
+                "tint": "#2d6b3f",
+                "fromPlace": "郢",
+                "toPlace": "浙江",
+                "label": "楚大败越尽取吴故地",
+            },
+        ],
+    },
+    -333: {
+        "title": "楚围徐州与苏秦合纵六国",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "雕阴", "resolvedCoord": [109.42, 35.98], "status": "verified"},
+            {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
+            {"name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified"},
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "蓟", "resolvedCoord": [116.401, 39.901], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "洹水", "resolvedCoord": [114.35, 36.11], "status": "verified"},
+            {"name": "函谷关", "resolvedCoord": [110.92, 34.64], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_diaoyin_to_qin",
+                "label": "魏雕阴归秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "雕阴",
+                "radiusKm": 55,
+                "note": "前333年秦使公孙衍（犀首）伐魏，大败其师四万余人，禽将龙贾，攻取上郡重镇雕阴。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "楚",
+                "tint": "#2d6b3f",
+                "fromPlace": "郢",
+                "toPlace": "徐州",
+                "label": "楚伐齐围徐州",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "雕阴",
+                "label": "秦犀首破魏取雕阴",
+            },
+        ],
+    },
+    -332: {
+        "title": "犀首破合纵与魏献阴晋于秦",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "阴晋", "resolvedCoord": [110.08, 34.56], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "蓟", "resolvedCoord": [116.401, 39.901], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_yinjin_to_qin",
+                "label": "魏献阴晋于秦（更名宁秦）",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "阴晋",
+                "radiusKm": 48,
+                "note": "前332年魏以关中东门阴晋（华阴）求和于秦，秦惠文王改名宁秦。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "魏",
+                "tint": "#7a4988",
+                "fromPlace": "大梁",
+                "toPlace": "邯郸",
+                "label": "魏从犀首伐赵",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "邯郸",
+                "label": "齐从犀首伐赵",
+            },
+            {
+                "faction": "齐",
+                "tint": "#2b7270",
+                "fromPlace": "临淄",
+                "toPlace": "蓟",
+                "label": "齐伐燕取十城复归之",
+            },
+        ],
+    },
+    -330: {
+        "title": "秦围焦曲沃与魏尽入河西地于秦",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "少梁", "resolvedCoord": [110.44, 35.48], "status": "verified"},
+            {"name": "河西", "resolvedCoord": [110.12, 34.95], "status": "verified"},
+            {"name": "焦", "resolvedCoord": [111.18, 34.78], "status": "verified"},
+            {"name": "曲沃", "resolvedCoord": [111.02, 34.62], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_hexi_complete_to_qin",
+                "label": "魏尽入少梁河西地于秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "polygon",
+                "polygon": [
+                    [109.45, 34.50],
+                    [110.35, 34.60],
+                    [110.58, 35.35],
+                    [110.62, 36.15],
+                    [109.85, 36.30],
+                    [109.32, 35.62],
+                    [109.32, 34.88],
+                ],
+                "note": "前330年秦伐魏围焦、曲沃，魏正式将少梁与河西余地全部交割归秦。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "焦",
+                "label": "秦围焦曲沃",
+            }
+        ],
+    },
+    -329: {
+        "title": "秦渡河取汾阴皮氏拔焦与楚怀王立",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "汾阴", "resolvedCoord": [110.45, 35.36], "status": "verified"},
+            {"name": "皮氏", "resolvedCoord": [110.71, 35.59], "status": "verified"},
+            {"name": "焦", "resolvedCoord": [111.18, 34.78], "status": "verified"},
+            {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
+            {"name": "商丘", "resolvedCoord": [115.65, 34.42], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_fenyin_to_qin",
+                "label": "汾阴皮氏入秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "汾阴",
+                "radiusKm": 52,
+                "note": "前329年秦军东渡黄河，攻取魏河东重邑汾阴、皮氏，立足河东。",
+            },
+            {
+                "id": "patch_jiao_to_qin",
+                "label": "魏焦城入秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "焦",
+                "radiusKm": 40,
+                "note": "前329年秦师同役攻拔崤函要津焦城。",
+            },
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "汾阴",
+                "label": "秦渡河取汾阴皮氏",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "焦",
+                "label": "秦攻拔魏焦城",
+            },
+            {
+                "faction": "宋",
+                "tint": "#9a6b32",
+                "fromPlace": "商丘",
+                "toPlace": "临淄",
+                "label": "宋剔成出奔齐",
+            },
+        ],
+    },
+    -328: {
+        "title": "张仪取蒲阳、魏尽入上郡十五县于秦",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "蒲阳", "resolvedCoord": [110.94, 36.70], "status": "verified"},
+            {"name": "上郡", "resolvedCoord": [109.781, 38.051], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_shangjun_to_qin",
+                "label": "魏尽入上郡十五县于秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "polygon",
+                "polygon": [
+                    [108.60, 35.65],
+                    [110.42, 35.95],
+                    [110.55, 37.80],
+                    [110.45, 39.15],
+                    [109.15, 39.10],
+                    [108.55, 37.35],
+                ],
+                "note": "前328年张仪取蒲阳复归之以示恩，魏遂尽献陕北上郡十五县于秦，秦北界直抵河套。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "蒲阳",
+                "label": "张仪围取魏蒲阳",
+            }
+        ],
+    },
+    -327: {
+        "title": "秦县义渠与归焦曲沃于魏",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "义渠", "resolvedCoord": [107.64, 35.71], "status": "verified"},
+            {"name": "焦", "resolvedCoord": [111.18, 34.78], "status": "verified"},
+            {"name": "曲沃", "resolvedCoord": [111.02, 34.62], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_yiqu_to_qin",
+                "label": "秦县义渠（义渠称臣）",
+                "fromFaction": "义渠",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "义渠",
+                "radiusKm": 65,
+                "note": "前327年秦在陇东置义渠县并臣服义渠君，西北部边患大减。",
+            },
+            {
+                "id": "patch_jiao_return_wei",
+                "label": "秦归焦曲沃于魏",
+                "fromFaction": "秦",
+                "toFaction": "魏",
+                "tint": "#7a4988",
+                "mode": "halo",
+                "centerPlace": "焦",
+                "radiusKm": 45,
+                "note": "前327年秦在尽得河西、上郡后，将前329年所拔焦、曲沃二邑暂归魏国以示笼络。",
+            },
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "义渠",
+                "label": "秦县义渠",
+            }
+        ],
+    },
+    -326: {
+        "title": "赵武灵王即位尊礼肥义",
+        "places": [
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+        ],
+    },
+    -325: {
+        "title": "秦惠文王初称王与卫嗣君严法",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "濮阳", "resolvedCoord": [115.03, 35.76], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+        ],
+    },
+    -324: {
+        "title": "张仪伐魏取陕与苏秦奔齐反间",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "陕", "resolvedCoord": [111.15, 34.77], "status": "verified"},
+            {"name": "蓟", "resolvedCoord": [116.401, 39.901], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_shan_to_qin",
+                "label": "魏陕邑入秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "陕",
+                "radiusKm": 50,
+                "note": "前324年秦相张仪帅师东出伐魏，攻取崤函咽喉陕邑。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "陕",
+                "label": "张仪伐魏取陕",
+            },
+            {
+                "faction": "燕",
+                "tint": "#3e628a",
+                "fromPlace": "蓟",
+                "toPlace": "临淄",
+                "label": "苏秦伪罪奔齐反间",
+            },
+        ],
+    },
+    -323: {
+        "title": "张仪会齐楚于啮桑与韩燕称王",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "啮桑", "resolvedCoord": [116.55, 34.72], "status": "ambiguous"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+            {"name": "蓟", "resolvedCoord": [116.401, 39.901], "status": "verified"},
+            {"name": "邯郸", "resolvedCoord": [114.491, 36.611], "status": "verified"},
+        ],
+    },
+    -322: {
+        "title": "张仪相魏与秦伐魏取曲沃平周",
+        "places": [
+            {"name": "咸阳", "resolvedCoord": [108.701, 34.331], "status": "verified"},
+            {"name": "大梁", "resolvedCoord": [114.351, 34.791], "status": "verified"},
+            {"name": "曲沃", "resolvedCoord": [111.22, 35.36], "status": "verified"},
+            {"name": "平周", "resolvedCoord": [111.82, 37.02], "status": "verified"},
+        ],
+        "territoryPatches": [
+            {
+                "id": "patch_quwo_pingzhou_to_qin",
+                "label": "曲沃平周入秦",
+                "fromFaction": "魏",
+                "toFaction": "秦",
+                "tint": "#3d3934",
+                "mode": "halo",
+                "centerPlace": "曲沃",
+                "radiusKm": 58,
+                "note": "前322年张仪免秦相而相魏，欲令魏先事秦；魏王不听，秦师东攻取河东曲沃与汾水平周。",
+            }
+        ],
+        "arrows": [
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "曲沃",
+                "label": "秦伐魏取曲沃平周",
+            },
+            {
+                "faction": "秦",
+                "tint": "#3d3934",
+                "fromPlace": "咸阳",
+                "toPlace": "大梁",
+                "label": "张仪免秦相而相魏",
+            },
+        ],
+    },
+    -321: {
+        "title": "周显王崩、田婴封薛与孟尝君养士",
+        "places": [
+            {"name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified"},
+            {"name": "蓟", "resolvedCoord": [116.401, 39.901], "status": "verified"},
+            {"name": "临淄", "resolvedCoord": [118.351, 36.821], "status": "verified"},
+            {"name": "薛", "resolvedCoord": [117.24, 34.98], "status": "verified"},
+            {"name": "郢", "resolvedCoord": [112.21, 30.42], "status": "verified"},
+            {"name": "新郑", "resolvedCoord": [113.741, 34.401], "status": "verified"},
+        ],
+    },
+}
+
+
+def enrich_vol002_beats(volume_obj: Dict[str, Any]) -> Dict[str, Any]:
+    """Attach historically accurate titles, places, patches, and arrows for Vol 2."""
+    for beat in volume_obj.get("beats", []):
+        yr = beat.get("year")
+        extra = VOL002_ANNALS_ENRICHMENT.get(yr)
+        if not extra:
+            continue
+        if extra.get("title"):
+            beat["title"] = extra["title"]
+        if "places" in extra:
+            beat["places"] = [dict(p) for p in extra["places"]]
+        if extra.get("territoryPatches"):
+            beat["territoryPatches"] = extra["territoryPatches"]
+        if extra.get("arrows"):
+            beat["arrows"] = extra["arrows"]
+    return volume_obj
+
+
 # ---------------------------------------------------------------------------
 # 6. CLI Entrypoint
 # ---------------------------------------------------------------------------
@@ -2654,6 +3814,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         if args.volume == 1:
             is_full_annals = bool(args.fetch or args.wikisource_html or args.jy_md)
             volume_obj = enrich_vol001_beats(volume_obj, full_annals=is_full_annals)
+        elif args.volume == 2:
+            volume_obj = enrich_vol002_beats(volume_obj)
 
     out_path = Path(args.out) if args.out else (REPO_ROOT / "data" / "tongjian" / f"vol_{args.volume:03d}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)

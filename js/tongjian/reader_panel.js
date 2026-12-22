@@ -29,7 +29,8 @@
   const MOBILE_BREAKPOINT_PX = 768;
   const VOLUMES_CATALOG = Object.freeze([
     { id: 'vol_001', volume: 1, label: '卷一 · 周纪一（30年）', url: 'data/tongjian/vol_001.json' },
-    { id: 'vol_002', volume: 2, label: '卷二 · 周纪二（战国样本）', url: 'data/tongjian/vol_002_demo.json' },
+    { id: 'vol_002', volume: 2, label: '卷二 · 周纪二（40节完整）', url: 'data/tongjian/vol_002.json' },
+    { id: 'vol_003', volume: 3, label: '卷三 · 周纪三（巴蜀丹阳样本）', url: 'data/tongjian/vol_003_demo.json' },
   ]);
   const DEFAULT_DEMO_URL = VOLUMES_CATALOG[0].url;
   const TONGJIAN_BRAND = Object.freeze({
