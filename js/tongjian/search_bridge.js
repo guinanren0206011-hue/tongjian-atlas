@@ -485,6 +485,17 @@
       const yrEn = formatYearEn(beat.year);
       const titleNorm = applyFallbackT2S(beat.title).toLowerCase();
       const titleLead = titleNorm.split(/[：:]/)[0];
+      const rawShortTitle =
+        (typeof beat.shortTitle === 'string' && beat.shortTitle.trim()) ||
+        (fb && typeof fb.shortTitle === 'string' && fb.shortTitle.trim()) ||
+        '';
+      const shortNorm = rawShortTitle ? applyFallbackT2S(rawShortTitle).toLowerCase() : '';
+      const shortParts = shortNorm
+        ? shortNorm
+            .split(/[·：:]/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
       const eraNorm = applyFallbackT2S(beat.eraLabel || '').toLowerCase();
 
       let score = 0;
@@ -495,11 +506,19 @@
       }
 
       if (!isAscii) {
-        if (titleNorm === normQ || (titleLead && titleLead === normQ)) {
+        if (
+          titleNorm === normQ ||
+          (titleLead && titleLead === normQ) ||
+          (shortNorm && (shortNorm === normQ || shortParts.includes(normQ)))
+        ) {
           score = Math.max(score, 154);
-        } else if (normQ.length >= 2 && titleNorm.startsWith(normQ)) {
+        } else if (
+          normQ.length >= 2 &&
+          (titleNorm.startsWith(normQ) ||
+            (shortNorm && (shortNorm.startsWith(normQ) || shortParts.some((p) => p.startsWith(normQ)))))
+        ) {
           score = Math.max(score, 144);
-        } else if (normQ.length >= 2 && titleNorm.includes(normQ)) {
+        } else if (normQ.length >= 2 && (titleNorm.includes(normQ) || (shortNorm && shortNorm.includes(normQ)))) {
           score = Math.max(score, 134);
         } else if (normQ.length >= 2 && eraNorm && eraNorm.includes(normQ)) {
           score = Math.max(score, 112);
@@ -849,7 +868,7 @@
       if (hit && hit.url) return hit.url;
     }
     if (volumeNumber === 2) return 'data/tongjian/vol_002.json';
-    if (volumeNumber === 3) return 'data/tongjian/vol_003_demo.json';
+    if (volumeNumber === 3) return 'data/tongjian/vol_003.json';
     return 'data/tongjian/vol_001.json';
   }
 

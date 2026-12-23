@@ -12,9 +12,10 @@
  *   4. Person registry integrity (zero dangling targetId/relatedBeatIds, no self-loops, Sima Guang commentary-only,
  *      zero forbidden ambiguous short titles / duplicate global autoMatchForms, zero leaked dev jargon)
  *   5. All N persons x 3 SVG graph views (ego, clan, lineage): 0 node overlaps, 0 pill overlaps, 0 out-of-bounds
- *   6. Beat-scoped homonym disambiguation invariants (tj_v001_b14, tj_v002_b07, b23, b29, b40)
+ *   6. Beat-scoped homonym disambiguation invariants (tj_v001_b01, b14, tj_v002_b07, b23, b29, b40, tj_v003_b04, b10, b22)
  *   7. XSS escaping, About tri-locale attributions, Search bridge & Reader Unit 0 deep-link/storage/cross-volume API
  *   8. Cross-volume place coordinate consistency (<= 0.05 deg tolerance, excluding documented homonymous places)
+ *   9. Beat shortTitle Chunqiu completeness & adaptive chip invariants
  *   Advisory: Non-blocking [ADVISORY] martial-verb beats lacking arrows & territoryPatches (--strict-advisory turns fatal)
  *
  * Usage:
@@ -67,14 +68,18 @@ const FORBIDDEN_GLOBAL_FORMS = new Set([
 const DEV_JARGON_RE =
   /[`]|tj_v\d+_b\d+|tian_wen_|懒加载|全局匹配|匹配表|按节匹配|按节消歧|按节严格隔离|JSON|registry/i;
 
+const SHORT_TITLE_EDGE_PUNCT_RE = /^[：:、，,；;·]|[：:、，,；;·]$/;
+const SHORT_TITLE_CTRL_RE = /[\r\n\t]/;
+
 const MARTIAL_VERB_RE = /[伐攻围拔克灭]/g;
 
 const MAX_PLACE_COORD_SPREAD_DEG = 0.05;
 
 const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   桑丘: '楚北桑丘 (tj_v001_b04) vs 燕地桑丘 (tj_v001_b20)',
-  浊泽: '魏地浊泽/今长葛 (tj_v001_b13) vs 晋地浊泽/今解州 (tj_v001_b30)',
-  曲沃: '河南陕县焦曲沃 (tj_v002_b31/b34) vs 山西河东晋故曲沃 (tj_v002_b39)',
+  浊泽: '魏地浊泽/今长葛 (tj_v001_b13) vs 晋地浊泽/今解州 (tj_v001_b30) vs 顿丘观泽 (tj_v003_b04)',
+  曲沃: '河南陕县焦曲沃 (tj_v002_b31/b34, tj_v003_b07) vs 山西河东晋故曲沃 (tj_v002_b39)',
+  晋阳: '赵并州晋阳/太原 (tj_v001_b01等) vs 魏河东晋阳/阳晋·蒲州虞乡西 (tj_v003_b18)',
 });
 
 function readJson(relPath) {
@@ -376,7 +381,7 @@ function main() {
   });
 
   // 6. Beat-scoped homonym disambiguation invariants
-  check('6. Beat-scoped homonym disambiguation invariants (v1b01, v1b14, v2b07, v2b23, v2b29, v2b40)', () => {
+  check('6. Beat-scoped homonym disambiguation invariants (v1b01, v1b14, v2b07, v2b23, v2b29, v2b40, v3b04, v3b10, v3b22)', () => {
     const b01 = renderBeatTags(beatById.get('tj_v001_b01'), personById);
     assert.strictEqual(
       b01.tags.filter((t) => t.id === 'wei_huanzi').length,
@@ -410,7 +415,38 @@ function main() {
       b40.tags.some((t) => t.id === 'tian_wen_mengchang' && t.surface === '孟尝君'),
       'tj_v002_b40 孟尝君 must map to tian_wen_mengchang'
     );
-    return '6 critical homonym beats verified';
+
+    const v3b04 = renderBeatTags(beatById.get('tj_v003_b04'), personById);
+    assert(
+      v3b04.tags.some((t) => t.id === 'su_qin' && t.surface === '苏秦'),
+      'tj_v003_b04 苏秦 must map to su_qin'
+    );
+    assert(
+      !v3b04.tags.some((t) => t.id === 'su_qin' && t.surface === '秦'),
+      'tj_v003_b04 bare 秦 must NOT be tagged as su_qin'
+    );
+
+    const v3b10 = renderBeatTags(beatById.get('tj_v003_b10'), personById);
+    assert(
+      v3b10.html.includes('与秦王有隙'),
+      'tj_v003_b10 与秦王有隙 must remain plain text (not mislinked to qin_huiwenwang)'
+    );
+    assert.strictEqual(
+      v3b10.tags.filter((t) => t.id === 'qin_huiwenwang' && t.surface === '秦王').length,
+      3,
+      'tj_v003_b10 must link exactly 3 秦王 occurrences to qin_huiwenwang'
+    );
+
+    const v3b22 = renderBeatTags(beatById.get('tj_v003_b22'), personById);
+    assert(
+      !v3b22.tags.some((t) => t.id === 'qin_huiwenwang'),
+      'tj_v003_b22 秦王 (King Zhaoxiang) must NOT mislink to qin_huiwenwang'
+    );
+    assert(
+      !v3b22.tags.some((t) => t.id === 'qi_xuanwang'),
+      'tj_v003_b22 齐王 (King Min) must NOT mislink to qi_xuanwang'
+    );
+    return '9 critical homonym beats verified';
   });
 
   check('7. XSS escaping, About tri-locale attributions, Search bridge & Unit 0 Reader API', () => {
@@ -486,6 +522,8 @@ function main() {
       assert(html.includes(String(CatalogData.STATS.personCount)), `Missing dynamic personCount in about_modal.js (${loc})`);
       assert(html.includes(String(CatalogData.STATS.perVolume[2].beatCount)), `Missing dynamic Vol 2 beatCount in about_modal.js (${loc})`);
       assert(html.includes(String(CatalogData.STATS.perVolume[2].huNoteCount)), `Missing dynamic Vol 2 huNoteCount in about_modal.js (${loc})`);
+      assert(html.includes(String(CatalogData.STATS.perVolume[3].beatCount)), `Missing dynamic Vol 3 beatCount in about_modal.js (${loc})`);
+      assert(html.includes(String(CatalogData.STATS.perVolume[3].huNoteCount)), `Missing dynamic Vol 3 huNoteCount in about_modal.js (${loc})`);
     }
 
     const catalog = { persons, beats: allBeats, factions };
@@ -508,7 +546,9 @@ function main() {
     );
     assert.strictEqual(Search.searchTongjianCatalog('三家分晋', catalog)[0].beatId, 'tj_v001_b01');
     assert.strictEqual(Search.searchTongjianCatalog('桂陵之战', catalog)[0].beatId, 'tj_v002_b13');
-    assert.strictEqual(Search.searchTongjianCatalog('丹阳之战', catalog)[0].beatId, 'tj_v003_b02');
+    assert.strictEqual(Search.searchTongjianCatalog('丹阳之战', catalog)[0].beatId, 'tj_v003_b09');
+    assert.strictEqual(Search.searchTongjianCatalog('胡服骑射', catalog)[0].beatId, 'tj_v003_b14');
+    assert.strictEqual(Search.searchTongjianCatalog('司马错', catalog)[0].personId, 'sima_cuo');
     assert.strictEqual(Search.searchTongjianCatalog('田齐', catalog)[0].factionId, 'qi');
     assert.strictEqual(
       Search.searchTongjianCatalog('子夏', catalog, { excludedPeople: new Set(['libai']) }).length,
@@ -684,7 +724,7 @@ function main() {
       { kind: 'none' }
     );
 
-    return 'XSS + 3-locale About + 14 Search bridge + Unit 0 Reader API assertions';
+    return 'XSS + 3-locale About + 16 Search bridge + Unit 0 Reader API assertions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {
@@ -749,6 +789,110 @@ function main() {
     }
 
     return `${checkedPlaces} unique places verified (max spread ${maxObservedSpread.toFixed(4)} deg; ${allowlistedSeen} homonyms allowlisted)`;
+  });
+
+  check('9. Beat shortTitle Chunqiu completeness & adaptive chip invariants', () => {
+    const nonDemoVolumes = liveVolumes.filter((entry) => !entry.spec.isDemo);
+    let checkedBeats = 0;
+    let maxObservedLen = 0;
+
+    for (const { label, data: volObj } of nonDemoVolumes) {
+      for (const b of volObj.beats) {
+        checkedBeats++;
+        assert(
+          typeof b.shortTitle === 'string' && b.shortTitle.trim().length > 0,
+          `${label}/${b.id}: missing non-empty shortTitle`
+        );
+        const st = b.shortTitle.trim();
+        assert.strictEqual(
+          b.shortTitle,
+          st,
+          `${label}/${b.id}: shortTitle must not contain leading/trailing whitespace ("${b.shortTitle}")`
+        );
+        assert(
+          !SHORT_TITLE_CTRL_RE.test(st),
+          `${label}/${b.id}: shortTitle contains control characters ("${st}")`
+        );
+        assert(
+          st.length >= Schema.SHORT_TITLE_MIN_LEN && st.length <= 10,
+          `${label}/${b.id}: shortTitle "${st}" length ${st.length} must be within [2, 10]`
+        );
+        assert(
+          !SHORT_TITLE_EDGE_PUNCT_RE.test(st),
+          `${label}/${b.id}: shortTitle "${st}" has leading/trailing broken punctuation`
+        );
+        assert(
+          !DEV_JARGON_RE.test(st),
+          `${label}/${b.id}: leaked dev jargon in shortTitle "${st}"`
+        );
+        if (st.length > maxObservedLen) maxObservedLen = st.length;
+      }
+    }
+
+    assert.strictEqual(
+      typeof Reader.formatBeatChipLabel,
+      'function',
+      'Reader.formatBeatChipLabel must be exported'
+    );
+    assert.strictEqual(
+      Reader.formatBeatChipLabel({
+        title: '赵武灵王传国自号主父与楚怀王入秦被扣',
+        shortTitle: '主父传国·怀王入秦',
+      }),
+      '主父传国·怀王入秦',
+      'formatBeatChipLabel must prefer shortTitle verbatim'
+    );
+    assert.strictEqual(
+      Reader.formatBeatChipLabel({ title: '三家分晋：初命韩赵魏为诸侯' }),
+      '三家分晋',
+      'formatBeatChipLabel must split cleanly on colon'
+    );
+    assert.strictEqual(
+      Reader.formatBeatChipLabel({ title: '司马错伐灭巴蜀与燕王哙让国子之' }),
+      '司马错伐灭巴蜀',
+      'formatBeatChipLabel must split cleanly on conjunction 与'
+    );
+    assert.strictEqual(
+      Reader.formatBeatChipLabel({ title: '魏伐宋' }),
+      '魏伐宋',
+      'formatBeatChipLabel must preserve short full titles'
+    );
+    assert.strictEqual(
+      Reader.formatBeatChipLabel({ title: '三家分晋：' }),
+      '三家分晋',
+      'formatBeatChipLabel must strip trailing punctuation'
+    );
+    const indivisible = Reader.formatBeatChipLabel({ title: '秦初置丞相以樗里疾为右丞相' });
+    assert.strictEqual(
+      indivisible,
+      '秦初置丞相以樗里疾为右丞相',
+      'formatBeatChipLabel must not chop indivisible clauses mid-word'
+    );
+    assert(
+      !SHORT_TITLE_EDGE_PUNCT_RE.test(indivisible),
+      'formatBeatChipLabel must never return leading/trailing punctuation'
+    );
+
+    const shortSearchHits = Search.searchTongjianCatalog('主父传国', {
+      persons: [],
+      factions: [],
+      beats: [
+        {
+          id: 'probe_short_1',
+          volume: 3,
+          year: -299,
+          eraLabel: '周赧王十六年',
+          title: '赵武灵王传国自号主父与楚怀王入秦被扣',
+          shortTitle: '主父传国·怀王入秦',
+        },
+      ],
+    });
+    assert(
+      shortSearchHits.some((h) => h.beatId === 'probe_short_1' && h.score >= 150),
+      'Search bridge must match beat.shortTitle aliases (e.g. 主父传国)'
+    );
+
+    return `${checkedBeats} live beats verified (max len ${maxObservedLen}), formatBeatChipLabel & shortTitle search OK`;
   });
 
   const completeVolumes = liveVolumes.filter((entry) => !entry.spec.isDemo);

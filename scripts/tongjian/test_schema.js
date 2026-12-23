@@ -279,6 +279,42 @@ runTest('Invalid segment type, place status, coord range, identical arrow endpoi
   assert.ok(dupVolume.errors.some((e) => e.includes('duplicate beat id')));
 });
 
+// 8b. Optional beat.shortTitle contract
+runTest('Optional beat.shortTitle validates Chunqiu length [2..14], no control chars, and no edge punctuation', () => {
+  assert.strictEqual(schema.SHORT_TITLE_MIN_LEN, 2);
+  assert.strictEqual(schema.SHORT_TITLE_MAX_LEN, 14);
+
+  const validRes = schema.validateBeat(makeValidBeat({ shortTitle: '主父传国·怀王入秦' }));
+  assert.strictEqual(validRes.valid, true, validRes.errors.join('; '));
+
+  const maxLenRes = schema.validateBeat(makeValidBeat({ shortTitle: '赵武灵王传国自号主父与楚怀王' }));
+  assert.strictEqual(maxLenRes.valid, true, maxLenRes.errors.join('; '));
+
+  for (const emptyVal of ['', '   ', '\t']) {
+    const res = schema.validateBeat(makeValidBeat({ shortTitle: emptyVal }));
+    assert.strictEqual(res.valid, false, `Expected empty/whitespace shortTitle=${JSON.stringify(emptyVal)} to fail`);
+    assert.ok(res.errors.some((e) => e.includes('.shortTitle')));
+  }
+
+  const tooShort = schema.validateBeat(makeValidBeat({ shortTitle: '秦' }));
+  assert.strictEqual(tooShort.valid, false);
+  assert.ok(tooShort.errors.some((e) => e.includes('.shortTitle')));
+
+  const tooLong = schema.validateBeat(makeValidBeat({ shortTitle: '赵武灵王传国自号主父与楚怀王入' }));
+  assert.strictEqual(tooLong.valid, false);
+  assert.ok(tooLong.errors.some((e) => e.includes('.shortTitle')));
+
+  for (const badPunct of ['三家分晋：', '·三家分晋', '三家分晋，', '三家分晋·']) {
+    const res = schema.validateBeat(makeValidBeat({ shortTitle: badPunct }));
+    assert.strictEqual(res.valid, false, `Expected edge-punct shortTitle=${JSON.stringify(badPunct)} to fail`);
+    assert.ok(res.errors.some((e) => e.includes('.shortTitle')));
+  }
+
+  const withCtrl = schema.validateBeat(makeValidBeat({ shortTitle: '三家\n分晋' }));
+  assert.strictEqual(withCtrl.valid, false);
+  assert.ok(withCtrl.errors.some((e) => e.includes('.shortTitle')));
+});
+
 // 9. FactionWiki schema validation
 runTest('FactionWiki validator accepts valid wiki and rejects inverted/zero year ranges', () => {
   const validWiki = {

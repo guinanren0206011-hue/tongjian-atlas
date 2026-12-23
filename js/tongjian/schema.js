@@ -15,6 +15,8 @@
   const YEAR_MAX = 2026;
   const VOLUME_MIN = 1;
   const VOLUME_MAX = 294;
+  const SHORT_TITLE_MIN_LEN = 2;
+  const SHORT_TITLE_MAX_LEN = 14;
 
   const SEGMENT_TYPES = Object.freeze(['text', 'hu_note']);
   const PLACE_STATUSES = Object.freeze(['verified', 'auto', 'ambiguous']);
@@ -43,6 +45,8 @@
 
   const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
   const FUNC_COLOR_RE = /^(?:rgb|rgba|hsl|hsla)\(\s*[0-9.,%\s/]+\)$/i;
+  const SHORT_TITLE_CTRL_RE = /[\r\n\t]/;
+  const SHORT_TITLE_EDGE_PUNCT_RE = /^[：:、，,；;·]|[：:、，,；;·]$/;
 
   function isPlainObject(val) {
     return val !== null && typeof val === 'object' && !Array.isArray(val);
@@ -234,6 +238,23 @@
     }
     if (!isNonEmptyString(beat.title)) {
       errors.push(`${prefix}.title: must be a non-empty string`);
+    }
+    if (beat.shortTitle !== undefined) {
+      if (typeof beat.shortTitle !== 'string') {
+        errors.push(`${prefix}.shortTitle: must be a string when provided`);
+      } else {
+        const trimmedShort = beat.shortTitle.trim();
+        if (SHORT_TITLE_CTRL_RE.test(beat.shortTitle)) {
+          errors.push(`${prefix}.shortTitle: must not contain control characters`);
+        }
+        if (trimmedShort.length < SHORT_TITLE_MIN_LEN || trimmedShort.length > SHORT_TITLE_MAX_LEN) {
+          errors.push(
+            `${prefix}.shortTitle: trimmed length must be between ${SHORT_TITLE_MIN_LEN} and ${SHORT_TITLE_MAX_LEN} characters`
+          );
+        } else if (SHORT_TITLE_EDGE_PUNCT_RE.test(trimmedShort)) {
+          errors.push(`${prefix}.shortTitle: must not start or end with dangling punctuation`);
+        }
+      }
     }
 
     if (!Array.isArray(beat.segments) || beat.segments.length === 0) {
@@ -650,6 +671,8 @@
     YEAR_MAX,
     VOLUME_MIN,
     VOLUME_MAX,
+    SHORT_TITLE_MIN_LEN,
+    SHORT_TITLE_MAX_LEN,
     SEGMENT_TYPES,
     PLACE_STATUSES,
     PATCH_MODES,

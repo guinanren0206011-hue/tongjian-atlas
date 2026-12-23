@@ -1046,7 +1046,7 @@ _ZH_YEAR_CE_RE = re.compile(
     r"(?:公元|[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][、，,\s]+)([〇○零一二三四五六七八九]{1,4})\s*年?"
 )
 _KING_HEADER_RE = re.compile(
-    r"^(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主)$"
+    r"^((?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主))(?:[上中下]|之上|之中|之下)?$"
 )
 _YEAR_HEADER_TEXT_RE = re.compile(
     r"^(?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,6})?([元一二三四五六七八九十廿卅]+年)$"
@@ -1139,8 +1139,9 @@ def _is_king_reign_para(para: Dict[str, Any]) -> Tuple[bool, str]:
     body = "".join(text_parts).strip()
     if not body or len(body) > 8 or any(p in body for p in "。，；：？！「」『』①②③④⑤⑥⑦⑧⑨⑩年"):
         return False, ""
-    if _KING_HEADER_RE.match(body):
-        return True, body
+    m = _KING_HEADER_RE.match(body)
+    if m:
+        return True, m.group(1)
     return False, ""
 
 
@@ -1720,6 +1721,64 @@ def call_llm_extract(
     return json.loads(content)
 
 
+_SHORT_TITLE_EDGE_PUNCT_RE = re.compile(r"^[：:、，,；;·\s]+|[：:、，,；;·\s]+$")
+_SHORT_TITLE_COLON_RE = re.compile(r"[：:]")
+_SHORT_TITLE_CLAUSE_RE = re.compile(r"[：:，,、；;与及]")
+_SHORT_TITLE_BING_RE = re.compile(r"并")
+_SHORT_TITLE_YEAR_PAREN_RE = re.compile(r"[（(](?:公元)?前?\s*\d{1,4}\s*年?[）)]$")
+
+
+def derive_short_title(title: str, max_len: int = 10) -> str:
+    """Derive a concise Chunqiu-style shortTitle from a full beat title without mid-word slicing."""
+    cleaned = _SHORT_TITLE_EDGE_PUNCT_RE.sub("", (title or "").strip())
+    if not cleaned or len(cleaned) <= max_len:
+        return cleaned
+
+    no_year_paren = _SHORT_TITLE_EDGE_PUNCT_RE.sub(
+        "", _SHORT_TITLE_YEAR_PAREN_RE.sub("", cleaned)
+    )
+    if no_year_paren and len(no_year_paren) <= max_len:
+        return no_year_paren
+    if no_year_paren:
+        cleaned = no_year_paren
+
+    if _SHORT_TITLE_COLON_RE.search(cleaned):
+        colon_parts = [
+            _SHORT_TITLE_EDGE_PUNCT_RE.sub("", p)
+            for p in _SHORT_TITLE_COLON_RE.split(cleaned)
+        ]
+        colon_parts = [p for p in colon_parts if p]
+        if colon_parts and 2 <= len(colon_parts[0]) <= max_len:
+            return colon_parts[0]
+
+    parts = [
+        _SHORT_TITLE_EDGE_PUNCT_RE.sub("", p)
+        for p in _SHORT_TITLE_CLAUSE_RE.split(cleaned)
+    ]
+    parts = [p for p in parts if p]
+
+    # Split on 并 only when higher-order breaks are absent so verb forms like "尽并齐" stay whole.
+    if len(parts) <= 1 and "并" in cleaned:
+        bing_parts = [
+            _SHORT_TITLE_EDGE_PUNCT_RE.sub("", p)
+            for p in _SHORT_TITLE_BING_RE.split(cleaned)
+        ]
+        bing_parts = [p for p in bing_parts if p]
+        if len(bing_parts) > 1 and len(bing_parts[0]) >= 2:
+            parts = bing_parts
+
+    if not parts:
+        return cleaned
+
+    first = parts[0]
+    if len(parts) >= 2:
+        second = parts[1]
+        combined = f"{first}·{second}"
+        if len(combined) <= max_len and (len(second) >= 2 or len(first) < 2):
+            return combined
+    return first
+
+
 def build_volume_from_passages(
     volume: int,
     volume_title: str,
@@ -1746,15 +1805,23 @@ def build_volume_from_passages(
         heading = item.get("heading") or body_text[:14]
         places = extract_places_for_text(body_text, gazetteer)
 
+        raw_short = item.get("shortTitle")
+        if isinstance(raw_short, str) and raw_short.strip():
+            short_title = raw_short.strip()
+        else:
+            short_title = derive_short_title(heading)
+
         beat: Dict[str, Any] = {
             "id": f"tj_v{volume:03d}_b{idx:02d}",
             "volume": volume,
             "year": year,
             "eraLabel": era_label,
             "title": heading,
-            "segments": item["segments"],
-            "places": places,
         }
+        if 2 <= len(short_title) <= 14:
+            beat["shortTitle"] = short_title
+        beat["segments"] = item["segments"]
+        beat["places"] = places
         if item.get("translation"):
             beat["translation"] = item["translation"]
         if item.get("territoryPatches"):
@@ -1896,8 +1963,17 @@ def enrich_volume_beats(
         extra = table.get(str(yr))
         if not isinstance(extra, dict):
             continue
+        old_title = beat.get("title")
         if extra.get("title"):
             beat["title"] = extra["title"]
+        if isinstance(extra.get("shortTitle"), str) and extra["shortTitle"].strip():
+            beat["shortTitle"] = extra["shortTitle"].strip()
+        elif extra.get("title") and extra["title"] != old_title:
+            derived_short = derive_short_title(beat["title"])
+            if 2 <= len(derived_short) <= 14:
+                beat["shortTitle"] = derived_short
+            else:
+                beat.pop("shortTitle", None)
         if extra.get("eraLabel"):
             beat["eraLabel"] = extra["eraLabel"]
         if extra.get("translation"):
@@ -1924,6 +2000,8 @@ def enrich_volume_beats(
 
 _SAFE_VARIANT_REPLACEMENTS = (
     ("\U000233cc", "杞"),
+    ("\U00021334", "垕"),
+    ("\U000216b1", "妃"),
     ("愼", "慎"),
     ("榖", "谷"),
     ("陜", "陕"),
@@ -1988,7 +2066,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         t_parse_ms = (time.perf_counter() - t0) * 1000.0
         out_path = Path(args.out) if args.out else (REPO_ROOT / "data" / "tongjian" / f"vol_{args.volume:03d}.json")
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(json.dumps(volume_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        out_path.write_text(json.dumps(volume_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"BUILT: {out_path} ({len(volume_obj.get('beats', []))} beats, offline re-enrich={t_parse_ms:.2f} ms)")
         if not args.skip_validate:
             code, out_s, err_s = validate_volume_file(out_path)
@@ -2034,7 +2112,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.prompt_out:
         p_out = Path(args.prompt_out)
         p_out.parent.mkdir(parents=True, exist_ok=True)
-        p_out.write_text(prompt_text, encoding="utf-8")
+        p_out.write_text(prompt_text, encoding="utf-8", newline="\n")
 
     if args.mode == "prompt":
         if not args.prompt_out:
@@ -2052,6 +2130,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         gazetteer = load_atlas_gazetteer()
         volume_obj = build_volume_from_passages(args.volume, args.title, aligned, gazetteer)
+        volume_obj = normalize_volume_variants(volume_obj)
         is_full_annals = bool(args.fetch or args.wikisource_html or args.jy_md)
         volume_obj = enrich_volume_beats(
             volume_obj,
@@ -2062,7 +2141,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     out_path = Path(args.out) if args.out else (REPO_ROOT / "data" / "tongjian" / f"vol_{args.volume:03d}.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(volume_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(volume_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     print(
         f"BUILT: {out_path} ({len(volume_obj.get('beats', []))} beats, parse+convert={t_parse_ms:.2f} ms, converter={converter.backend})"

@@ -40,6 +40,12 @@
   const SHARE_BTN_COPIED_LABEL = '已复制链接';
   const SHARE_BTN_MANUAL_LABEL = '请复制地址栏';
   const SHARE_BTN_FEEDBACK_MS = 1800;
+  const SHORT_TITLE_MAX_DEFAULT = 10;
+  const SHORT_TITLE_EDGE_PUNCT_RE = /^[：:、，,；;·\s]+|[：:、，,；;·\s]+$/g;
+  const SHORT_TITLE_COLON_RE = /[：:]/;
+  const SHORT_TITLE_CLAUSE_RE = /[：:，,、；;与及]/;
+  const SHORT_TITLE_BING_RE = /并/;
+  const SHORT_TITLE_YEAR_PAREN_RE = /[（(](?:公元)?前?\s*\d{1,4}\s*年?[）)]$/;
   const VOLUMES_CATALOG = (CATALOG_DATA && CATALOG_DATA.VOLUMES_CATALOG) || Object.freeze([]);
   const DEFAULT_DEMO_URL = (VOLUMES_CATALOG[0] && VOLUMES_CATALOG[0].url) || 'data/tongjian/vol_001.json';
   const TONGJIAN_BRAND = Object.freeze({
@@ -177,6 +183,67 @@
   function formatYearLabel(year) {
     if (!Number.isInteger(year) || year === 0) return '—';
     return year < 0 ? `公元前 ${-year} 年` : `公元 ${year} 年`;
+  }
+
+  function stripShortTitleEdgePunct(raw) {
+    return String(raw || '').replace(SHORT_TITLE_EDGE_PUNCT_RE, '');
+  }
+
+  function formatBeatChipLabel(beat) {
+    if (beat && typeof beat.shortTitle === 'string' && beat.shortTitle.trim()) {
+      return beat.shortTitle.trim();
+    }
+    const rawTitle = beat && typeof beat.title === 'string' ? beat.title.trim() : '';
+    let cleaned = stripShortTitleEdgePunct(rawTitle);
+    if (!cleaned || cleaned.length <= SHORT_TITLE_MAX_DEFAULT) {
+      return cleaned;
+    }
+
+    const noYearParen = stripShortTitleEdgePunct(cleaned.replace(SHORT_TITLE_YEAR_PAREN_RE, ''));
+    if (noYearParen && noYearParen.length <= SHORT_TITLE_MAX_DEFAULT) {
+      return noYearParen;
+    }
+    if (noYearParen) {
+      cleaned = noYearParen;
+    }
+
+    if (SHORT_TITLE_COLON_RE.test(cleaned)) {
+      const colonParts = cleaned
+        .split(SHORT_TITLE_COLON_RE)
+        .map(stripShortTitleEdgePunct)
+        .filter(Boolean);
+      if (colonParts.length > 0 && colonParts[0].length >= 2 && colonParts[0].length <= SHORT_TITLE_MAX_DEFAULT) {
+        return colonParts[0];
+      }
+    }
+
+    let parts = cleaned
+      .split(SHORT_TITLE_CLAUSE_RE)
+      .map(stripShortTitleEdgePunct)
+      .filter(Boolean);
+
+    // Split on 并 only as a last resort so verb uses like "田氏尽并齐" stay intact when higher-order breaks exist.
+    if (parts.length <= 1 && cleaned.includes('并')) {
+      const bingParts = cleaned
+        .split(SHORT_TITLE_BING_RE)
+        .map(stripShortTitleEdgePunct)
+        .filter(Boolean);
+      if (bingParts.length > 1 && bingParts[0].length >= 2) {
+        parts = bingParts;
+      }
+    }
+
+    if (!parts.length) return cleaned;
+
+    const first = parts[0];
+    if (parts.length >= 2) {
+      const second = parts[1];
+      const combined = `${first}·${second}`;
+      if (combined.length <= SHORT_TITLE_MAX_DEFAULT && (second.length >= 2 || first.length < 2)) {
+        return combined;
+      }
+    }
+    return first;
   }
 
   /**
@@ -1421,8 +1488,9 @@
     for (let i = 0; i < state.beats.length; i++) {
       const b = state.beats[i];
       const yrTag = b.year < 0 ? `前${-b.year}` : `${b.year}`;
+      const chipLabel = formatBeatChipLabel(b);
       const activeCls = i === state.currentIndex ? ' is-active' : '';
-      html += `<button type="button" class="tj-beat-chip${activeCls}" data-beat-idx="${i}" title="${escapeHtml(b.title)}">${escapeHtml(yrTag)} · ${escapeHtml(b.title.slice(0, 7))}</button>`;
+      html += `<button type="button" class="tj-beat-chip${activeCls}" data-beat-idx="${i}" title="${escapeHtml(b.title)}">${escapeHtml(yrTag)} · ${escapeHtml(chipLabel)}</button>`;
     }
     strip.innerHTML = html;
   }
@@ -1868,7 +1936,7 @@
     if (state.els.beatTitle) state.els.beatTitle.textContent = beat.title;
     if (state.els.peekTitle) {
       const yrTag = beat.year < 0 ? `前${-beat.year}` : `${beat.year}`;
-      state.els.peekTitle.textContent = `${yrTag} · ${beat.title}`;
+      state.els.peekTitle.textContent = `${yrTag} · ${formatBeatChipLabel(beat)}`;
       state.els.peekTitle.title = `${yrTag} · ${beat.title}`;
     }
     if (state.els.readingToolbar) {
@@ -2742,6 +2810,17 @@
       if (Number.isInteger(idx)) selectBeat(idx);
     });
 
+    beatStrip.addEventListener(
+      'wheel',
+      (e) => {
+        if (beatStrip.scrollWidth > beatStrip.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          beatStrip.scrollLeft += e.deltaY;
+        }
+      },
+      { passive: false }
+    );
+
     translationToggle.addEventListener('click', () => {
       const body = state.els.classicalBody;
       const transEls = body ? body.querySelectorAll('.tj-para-trans') : [];
@@ -3015,6 +3094,7 @@
     stepYear,
     findBeatIndexByYear,
     formatYearLabel,
+    formatBeatChipLabel,
     clampBeatIndex,
     resolveKeyboardBeatStep,
     parseBeatDeepLink,

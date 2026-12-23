@@ -37,7 +37,7 @@
   };
   const V1 = (STATS.perVolume && STATS.perVolume[1]) || { beatCount: 0, huNoteCount: 0, yearStart: -403, yearEnd: -369 };
   const V2 = (STATS.perVolume && STATS.perVolume[2]) || { beatCount: 0, huNoteCount: 0, yearStart: -368, yearEnd: -321 };
-  const V3 = (STATS.perVolume && STATS.perVolume[3]) || { beatCount: 0, huNoteCount: 0, yearStart: -316, yearEnd: -312 };
+  const V3 = (STATS.perVolume && STATS.perVolume[3]) || { beatCount: 0, huNoteCount: 0, yearStart: -320, yearEnd: -298 };
 
   function formatSpanZh(start, end) {
     const s = start < 0 ? `公元前 ${-start}` : `公元 ${start}`;
@@ -108,14 +108,14 @@
           detail: `完整收录 ${V2.beatCount} 个年度事件节、${V2.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。`,
         },
         {
-          badge: '卷三 · 样本卷',
-          title: `周纪三战国样本（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
-          detail: `收录秦司马错伐灭巴蜀与秦楚丹阳之战取汉中 ${V3.beatCount} 个动态疆域演示节（含 ${V3.huNoteCount} 条胡注）。`,
+          badge: '卷三 · 完整版',
+          title: `周纪三（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
+          detail: `完整收录 ${V3.beatCount} 个年度事件节、${V3.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖五国攻秦、司马错灭巴蜀、丹阳蓝田取汉中、甘茂拔宜阳、赵武灵王胡服骑射、楚怀王入秦与孟尝君脱函谷关。`,
         },
         {
           badge: '人物规范库',
           title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
-          detail: `收录战国初至中期（卷一、卷二及卷三样本）与司马光等 ${STATS.personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
+          detail: `收录战国初至中期（卷一至卷三）与司马光等 ${STATS.personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
         },
         {
           badge: '政权本末库',
@@ -203,14 +203,14 @@
           detail: `完整收錄 ${V2.beatCount} 個年度事件節、${V2.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。`,
         },
         {
-          badge: '卷三 · 樣本卷',
-          title: `周紀三戰國樣本（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
-          detail: `收錄秦司馬錯伐滅巴蜀與秦楚丹陽之戰取漢中 ${V3.beatCount} 個動態疆域演示節（含 ${V3.huNoteCount} 條胡注）。`,
+          badge: '卷三 · 完整版',
+          title: `周紀三（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
+          detail: `完整收錄 ${V3.beatCount} 個年度事件節、${V3.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋五國攻秦、司馬錯滅巴蜀、丹陽藍田取漢中、甘茂拔宜陽、趙武靈王胡服騎射、楚懷王入秦與孟嘗君脫函谷關。`,
         },
         {
           badge: '人物規範庫',
           title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
-          detail: `收錄戰國初至中期（卷一、卷二及卷三樣本）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
+          detail: `收錄戰國初至中期（卷一至卷三）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
         },
         {
           badge: '政權本末庫',
@@ -298,14 +298,14 @@
           detail: `${V2.beatCount} annual beats, ${V2.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign.`,
         },
         {
-          badge: 'Vol. 3 · Demo',
-          title: `Zhou Chronicle III Sample (${formatSpanEn(V3.yearStart, V3.yearEnd)})`,
-          detail: `${V3.beatCount} dynamic territorial beats (${V3.huNoteCount} Hu Sanxing notes): Sima Cuo’s conquest of Ba-Shu and the Battle of Danyang & Hanzhong.`,
+          badge: 'Vol. 3 · Complete',
+          title: `Zhou Chronicle III (${formatSpanEn(V3.yearStart, V3.yearEnd)})`,
+          detail: `${V3.beatCount} annual beats, ${V3.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Five-State attack on Hangu Pass, Sima Cuo’s conquest of Ba-Shu, Danyang & Lantian (Hanzhong), Gan Mao taking Yiyang, King Wuling’s nomad cavalry reforms, King Huai of Chu detained in Qin, and Lord Mengchang’s escape from Hangu Pass.`,
         },
         {
           badge: 'Person Registry',
           title: `persons_zhanguo.json (${STATS.personCount} Canonical Figures)`,
-          detail: `${STATS.personCount} early-to-mid Warring States figures (Vol. 1–2 & Vol. 3 sample) and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
+          detail: `${STATS.personCount} early-to-mid Warring States figures (Vol. 1–3) and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
         },
         {
           badge: 'Faction Chronicles',

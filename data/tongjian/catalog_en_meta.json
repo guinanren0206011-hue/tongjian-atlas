@@ -19,9 +19,9 @@
     {
       "id": "vol_003",
       "volume": 3,
-      "url": "data/tongjian/vol_003_demo.json",
-      "labelTemplate": "卷三 · 巴蜀与丹阳样本（{beatCount}节）",
-      "isDemo": true
+      "url": "data/tongjian/vol_003.json",
+      "labelTemplate": "卷三 · 周纪三（{beatCount}节完整）",
+      "isDemo": false
     }
   ],
   "beats": {
@@ -259,12 +259,96 @@
       "enAliases": ["mengchang"]
     },
     "tj_v003_b01": {
-      "enTitle": "Sima Cuo Conquers Ba and Shu",
-      "enAliases": ["ba shu", "sima cuo"]
+      "enTitle": "State of Wey Further Demotes Title to Lord",
+      "enAliases": ["wey demoted", "wei jun"]
     },
     "tj_v003_b02": {
-      "enTitle": "Battle of Danyang & Qin Takes Hanzhong",
-      "enAliases": ["danyang", "hanzhong"]
+      "enTitle": "Qin Takes Yan from Han & Mencius on Unification",
+      "enAliases": ["mencius", "ding yu yi", "wei xiangwang"]
+    },
+    "tj_v003_b03": {
+      "enTitle": "Five-State Coalition Attacks Hangu Pass & Song Claims Kingship",
+      "enAliases": ["hangu pass", "five state alliance", "song king"]
+    },
+    "tj_v003_b04": {
+      "enTitle": "Battle of Xiuyu, Assassination of Su Qin & Wei Leaves Alliance",
+      "enAliases": ["xiuyu", "su qin", "zhang yi"]
+    },
+    "tj_v003_b05": {
+      "enTitle": "Sima Cuo Conquers Ba and Shu & King Kuai of Yan Abdicates to Zizhi",
+      "enAliases": ["ba shu", "sima cuo", "yan kuai", "zizhi"]
+    },
+    "tj_v003_b06": {
+      "enTitle": "Death of King Shenjing of Zhou & King Nan Ascends",
+      "enAliases": ["king nan of zhou", "zhou nanwang"]
+    },
+    "tj_v003_b07": {
+      "enTitle": "Qin Raids Yiqu, Quwo & Anmen; King Xuan of Qi Conquers Yan",
+      "enAliases": ["anmen", "qi invades yan", "mencius", "zizhi"]
+    },
+    "tj_v003_b08": {
+      "enTitle": "Qin Captures Lin from Zhao & Zhang Yi Deceives Chu Over Shangyu",
+      "enAliases": ["shangyu", "zhang yi", "chu huaiwang", "lin"]
+    },
+    "tj_v003_b09": {
+      "enTitle": "Battles of Danyang & Lantian, Qin Takes Hanzhong & King Zhao of Yan Recruits Worthies",
+      "enAliases": ["danyang", "lantian", "hanzhong", "yan zhaowang", "guo wei", "yue yi"]
+    },
+    "tj_v003_b10": {
+      "enTitle": "Zhang Yi Horizontal Alliance Tour & Death of King Huiwen of Qin",
+      "enAliases": ["zhang yi", "horizontal alliance", "lianheng", "zheng xiu"]
+    },
+    "tj_v003_b11": {
+      "enTitle": "Zhang Yi Serves Wei & Dies, Mencius on Great Men & Gan Mao Executes Chen Zhuang",
+      "enAliases": ["zhang yi", "mencius", "da zhangfu", "gan mao", "gongsun yan"]
+    },
+    "tj_v003_b12": {
+      "enTitle": "Qin Institutes the Office of Chancellor (Chuli Ji Appointed Right Chancellor)",
+      "enAliases": ["chancellor", "chengxiang", "chuli ji"]
+    },
+    "tj_v003_b13": {
+      "enTitle": "Qin-Wei Meeting at Ying & Gan Mao's Oath at Xirang",
+      "enAliases": ["xirang", "gan mao", "yiyang"]
+    },
+    "tj_v003_b14": {
+      "enTitle": "Gan Mao Takes Yiyang, Death of King Wu & Zhao's Nomad Cavalry Reforms",
+      "enAliases": ["yiyang", "hufu qishe", "king wuling of zhao", "gan mao"]
+    },
+    "tj_v003_b15": {
+      "enTitle": "Qin Returns Wusui, Gan Mao Flees to Qi & Zhao Campaigns to Yuzhong",
+      "enAliases": ["gan mao", "wusui", "yuzhong"]
+    },
+    "tj_v003_b16": {
+      "enTitle": "Zhao Attacks Zhongshan & Queen Dowager Xuan and Wei Ran Take Power",
+      "enAliases": ["zhongshan", "wei ran", "queen dowager xuan"]
+    },
+    "tj_v003_b17": {
+      "enTitle": "Qin-Chu Alliance at Huangji & Return of Shangyong",
+      "enAliases": ["huangji", "shangyong"]
+    },
+    "tj_v003_b18": {
+      "enTitle": "Qin Seizes Puban and Wusui; Qi, Han & Wei Invade Chu",
+      "enAliases": ["puban", "wusui"]
+    },
+    "tj_v003_b19": {
+      "enTitle": "Meeting at Linjin, Return of Puban & Chu Crown Prince Flees Qin",
+      "enAliases": ["linjin", "puban"]
+    },
+    "tj_v003_b20": {
+      "enTitle": "Battle of Chongqiu (Chuisha), Sima Cuo Pacifies Shu & Zhao Routs Zhongshan",
+      "enAliases": ["chongqiu", "chuisha", "tang mo", "sima cuo", "zhongshan"]
+    },
+    "tj_v003_b21": {
+      "enTitle": "Lord Huayang Takes Xiangcheng from Chu & Lou Huan Becomes Qin Chancellor",
+      "enAliases": ["xiangcheng", "huayang", "lou huan"]
+    },
+    "tj_v003_b22": {
+      "enTitle": "King Wuling Becomes Zhufu & King Huai of Chu Detained in Qin",
+      "enAliases": ["zhufu", "wuguan", "king huai of chu", "king wuling"]
+    },
+    "tj_v003_b23": {
+      "enTitle": "Lord Mengchang's Escape from Qin, Qin Strikes Chu & Lord Pingyuan's Debaters",
+      "enAliases": ["lord mengchang", "hangu pass", "lord pingyuan", "gongsun long", "white horse"]
     }
   }
 }

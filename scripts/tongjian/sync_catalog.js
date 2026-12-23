@@ -39,9 +39,9 @@ const DEFAULT_VOLUME_SPECS = [
   {
     id: 'vol_003',
     volume: 3,
-    url: 'data/tongjian/vol_003_demo.json',
-    labelTemplate: '卷三 · 巴蜀与丹阳样本（{beatCount}节）',
-    isDemo: true,
+    url: 'data/tongjian/vol_003.json',
+    labelTemplate: '卷三 · 周纪三（{beatCount}节完整）',
+    isDemo: false,
   },
 ];
 
@@ -168,6 +168,8 @@ function buildCatalogModel() {
         ? enMeta.enAliases.filter((a) => typeof a === 'string' && a.trim().length > 0)
         : [];
 
+      const shortTitle = typeof b.shortTitle === 'string' ? b.shortTitle.trim() : '';
+
       beatsIndex.push({
         id: b.id,
         volume: volumeNum,
@@ -175,6 +177,7 @@ function buildCatalogModel() {
         year: b.year,
         eraLabel: b.eraLabel || '',
         title: b.title || '',
+        shortTitle,
         enTitle,
         enAliases,
         places: extractPlaceNames(b.places),
@@ -225,7 +228,7 @@ function generateCatalogSource(model) {
     ' * Verify parity via: node scripts/tongjian/sync_catalog.js --check',
     ' *',
     ' * Derived deterministically from data/tongjian/vol_001.json, vol_002.json,',
-    ' * vol_003_demo.json, factions_zhanguo.json, persons_zhanguo.json, and catalog_en_meta.json.',
+    ' * vol_003.json, factions_zhanguo.json, persons_zhanguo.json, and catalog_en_meta.json.',
     ' * Pure zero-dependency UMD module (Browser: window.TongjianCatalogData | Node: CommonJS).',
     ' */',
     '(function (root, factory) {',

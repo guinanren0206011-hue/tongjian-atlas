@@ -21,7 +21,7 @@ An interactive historical atlas for year-by-year reading of the *Zizhi Tongjian*
 - **人物志、异名考辨与关系图谱**。内置 70 位战国及通鉴核心人物规范库（`persons_zhanguo.json`），正文自动框选人名并按节消歧省称；点击人名展开「人物志」抽屉，查阅字号/谥号/异名考辨、交互式 SVG 自我中心关系图谱与氏族师承谱系树，并支持一键桥接地图生平行迹。
 - **政权本末世系与跨卷返航**。点击地图政权色块或图例可打开右侧「势力详情」面板，查阅国祚、都城、纪事本末与君主世系；跳转其他事件正文后，顶栏自动记录反向链接以便一键（或 `Alt + ←`）回到原阅读位置。
 - **全局快搜无缝融合**。`js/tongjian/search_bridge.js` 以零上游侵入方式将通鉴人物及别名（如「子夏」「魏文侯」「李悝」）、编年事件与胡注关键词（如「三家分晋」「烹阿」）、战国势力本末（如「田齐」「河西之争」）融入左上角全局快搜，同时完整保留上游古今地名、州府与帝王年号检索。
-- **按卷「搭积木」导入与站内关于指南**。顶栏内置常驻选卷下拉框（已收录卷一 30 年全文、卷二 40 年全文及卷三灭巴蜀/丹阳样本），可通过「积木/JSON」抽屉在本地浏览器实时加载并校验自定义单卷 JSON；「关于游目通鉴」与「数据源与声明」均以站内多语言弹窗呈现使用说明、卷目概况与开源许可信息。
+- **按卷「搭积木」导入与站内关于指南**。顶栏内置常驻选卷下拉框（已收录卷一 30 年全文、卷二 40 年全文及卷三 23 年全文），可通过「积木/JSON」抽屉在本地浏览器实时加载并校验自定义单卷 JSON；「关于游目通鉴」与「数据源与声明」均以站内多语言弹窗呈现使用说明、卷目概况与开源许可信息。
 - **完整继承上游舆图能力、严格 CSP 与移动端适配**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹与古琴雅乐功能；手机端自动切换上地图、下三档可拖拽抽屉（`peek` / `half` / `full`）布局，并配备严格 CSP（`script-src 'self'`，无 `unsafe-inline`、`edgeone.json` 安全响应头）、外置启动模块与内容哈希防缓存机制。
 
 ## 本地运行
@@ -41,9 +41,10 @@ python -m http.server 8000
 新增其他卷次的编年数据时，可使用内置 Python 流水线解析维基文库胡注 HTML 与白话对照 Markdown，并自动执行 JSON Schema 校验。
 
 ```bash
-# 从线上拉取并构建单卷编年 JSON（支持卷一、卷二完整精校）
+# 从线上拉取并构建单卷编年 JSON（支持卷一、卷二、卷三完整精校）
 python scripts/tongjian/build_volume.py --volume 1 --title 周纪一 --fetch --out data/tongjian/vol_001.json
 python scripts/tongjian/build_volume.py --volume 2 --title 周纪二 --fetch --out data/tongjian/vol_002.json
+python scripts/tongjian/build_volume.py --volume 3 --title 周纪三 --fetch --out data/tongjian/vol_003.json
 
 # 同步单源目录 js/tongjian/catalog_data.js（含卷目、节次索引与统计数）
 node scripts/tongjian/sync_catalog.js
@@ -56,6 +57,7 @@ node scripts/tongjian/stamp_asset_versions.js --check
 # 单独校验单卷 JSON 或运行统一确定性仓库与学术完整性审计（含跨卷同名古地名坐标一致性检查）
 node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_002.json
+node scripts/tongjian/validate_volume.js data/tongjian/vol_003.json
 node scripts/tongjian/test_schema.js
 node scripts/tongjian/audit_tongjian.js
 
@@ -92,12 +94,12 @@ tongjian-atlas/
 ├── data/tongjian/
 │   ├── vol_001.json                 # 卷一（周纪一）30 年完整编年、胡注与白话对照
 │   ├── vol_002.json                 # 卷二（周纪二）40 年完整编年、321 条胡注、白话对照与动态疆域
-│   ├── vol_003_demo.json            # 卷三（周纪三）秦灭巴蜀与丹阳汉中样本数据
+│   ├── vol_003.json                 # 卷三（周纪三）23 年完整编年、355 条胡注、白话对照与动态疆域
 │   ├── vol_002_demo.json            # PR-01 Schema 回归黄金测试夹具
 │   ├── factions_zhanguo.json        # 战国主要政权本末与君主世系
 │   ├── persons_zhanguo.json         # 70 位核心人物规范库（异名、氏族师承与关系网）
 │   ├── catalog_en_meta.json         # 编年英文检索标题、别名与卷目展示模板元数据
-│   ├── curation/                    # 分卷精校配置（地名定标、疆域补丁、行军箭头与按节人物消歧）
+│   ├── curation/                    # 分卷精校配置（vol_001.json / vol_002.json / vol_003.json：地名定标、疆域补丁、行军箭头与按节人物消歧）
 │   └── LICENSE_MITNC.md             # 独立原创数据集 MITNC-1.0 许可文本
 ├── scripts/tongjian/
 │   ├── build_volume.py              # 维基文库与白话对照解析、对齐与构建脚本
@@ -129,7 +131,8 @@ tongjian-atlas/
 - [x] 卷二人物志扩充至 70 位核心人物（按节消歧省称、氏族师承谱系与孙膑/孟子等懒加载地图行迹桥接）
 - [x] 严格 CSP 加固（外置启动脚本消除 `unsafe-inline`）、史地校勘与全卷坐标定标
 - [x] 伴读体验与多卷工程基建（`localStorage` 续读记忆、`#beat=` 一键直链分享、跨卷无缝翻页、跨卷同名古地名坐标一致性审计与 `verify_live.js --vols all`）
-- [ ] 持续扩充卷三及后续战国编年卷目与人物志
+- [x] 卷三（周纪三，前 320—前 298 年）23 年完整编年、355 条胡注、逐段白话对照与动态疆域上线
+- [ ] 扩充卷三核心人物志及后续战国编年卷目
 
 ## 致谢与来源参考
 

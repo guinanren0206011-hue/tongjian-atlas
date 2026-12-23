@@ -490,6 +490,37 @@ async function runSuite() {
         }
         const reader = window.TongjianReader;
         const beats = reader.getBeats();
+        const chipEls = Array.from(document.querySelectorAll('#tj-beat-strip .tj-beat-chip'));
+        const chipMismatches = [];
+        const chipClipped = [];
+        const chipTooWide = [];
+        let maxChipWidth = 0;
+
+        for (let ci = 0; ci < chipEls.length; ci++) {
+          const el = chipEls[ci];
+          const beat = beats[ci];
+          if (!beat) continue;
+          const yrTag = beat.year < 0 ? '前' + (-beat.year) : String(beat.year);
+          const expectedLabel =
+            (typeof beat.shortTitle === 'string' && beat.shortTitle.trim()) ||
+            (typeof reader.formatBeatChipLabel === 'function' ? reader.formatBeatChipLabel(beat) : '');
+          const expectedText = yrTag + ' · ' + expectedLabel;
+          const actualText = (el.textContent || '').trim();
+          if (actualText !== expectedText) {
+            chipMismatches.push({ idx: ci, id: beat.id, expectedText, actualText });
+          }
+          const sw = el.scrollWidth;
+          const cw = el.clientWidth;
+          if (sw > cw + 1.5) {
+            chipClipped.push({ idx: ci, id: beat.id, text: actualText, scrollWidth: sw, clientWidth: cw });
+          }
+          const rectW = el.getBoundingClientRect().width;
+          if (rectW > maxChipWidth) maxChipWidth = rectW;
+          if (rectW > 215) {
+            chipTooWide.push({ idx: ci, id: beat.id, text: actualText, width: Number(rectW.toFixed(1)) });
+          }
+        }
+
         let maxRenderMs = 0;
         let totalRenderMs = 0;
         let totalHuBadges = 0;
@@ -584,6 +615,11 @@ async function runSuite() {
         return {
           volNumber: reader.getState().volumeNumber,
           count: beats.length,
+          chipCount: chipEls.length,
+          maxChipWidth: Number(maxChipWidth.toFixed(1)),
+          chipMismatches,
+          chipClipped,
+          chipTooWide,
           avgRenderMs: totalRenderMs / beats.length,
           maxRenderMs,
           totalHuBadges,
@@ -597,6 +633,26 @@ async function runSuite() {
 
       assert.strictEqual(sweep.volNumber, volNum, `Failed to load Volume ${volNum}`);
       assert.strictEqual(sweep.count, volMeta.beatCount, `Vol ${volNum} beat count mismatch`);
+      assert.strictEqual(
+        sweep.chipCount,
+        volMeta.beatCount,
+        `Vol ${volNum} rendered .tj-beat-chip count mismatch: expected ${volMeta.beatCount}, got ${sweep.chipCount}`
+      );
+      assert.strictEqual(
+        sweep.chipMismatches.length,
+        0,
+        `Vol ${volNum} beat chip label mismatches: ${JSON.stringify(sweep.chipMismatches.slice(0, 5))}`
+      );
+      assert.strictEqual(
+        sweep.chipClipped.length,
+        0,
+        `Vol ${volNum} beat chip internal clipping detected: ${JSON.stringify(sweep.chipClipped.slice(0, 5))}`
+      );
+      assert.strictEqual(
+        sweep.chipTooWide.length,
+        0,
+        `Vol ${volNum} beat chips exceed 215px width cap: ${JSON.stringify(sweep.chipTooWide.slice(0, 5))}`
+      );
       assert.strictEqual(
         sweep.totalHuBadges,
         volMeta.huNoteCount,
@@ -616,7 +672,7 @@ async function runSuite() {
       );
       grandTotalPairs += sweep.totalLabelPairsChecked;
       console.log(
-        `[PASS] Vol ${volNum} sweep (${sweep.count} beats, ${sweep.totalHuBadges} Hu badges, ${sweep.totalTransBtns} [译] btns, 0 overlaps across ${sweep.totalLabelPairsChecked} label pairs, avg=${sweep.avgRenderMs.toFixed(2)}ms max=${sweep.maxRenderMs.toFixed(2)}ms)`
+        `[PASS] Vol ${volNum} sweep (${sweep.count} beats, ${sweep.chipCount} chips maxW=${sweep.maxChipWidth}px, ${sweep.totalHuBadges} Hu badges, ${sweep.totalTransBtns} [译] btns, 0 overlaps across ${sweep.totalLabelPairsChecked} label pairs, avg=${sweep.avgRenderMs.toFixed(2)}ms max=${sweep.maxRenderMs.toFixed(2)}ms)`
       );
     }
     assert(grandTotalPairs > 0, 'Non-vacuous check failed: 0 overlay label pairs checked overall');
