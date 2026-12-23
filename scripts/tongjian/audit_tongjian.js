@@ -12,7 +12,7 @@
  *   4. Person registry integrity (zero dangling targetId/relatedBeatIds, no self-loops, Sima Guang commentary-only,
  *      zero forbidden ambiguous short titles / duplicate global autoMatchForms, zero leaked dev jargon)
  *   5. All N persons x 3 SVG graph views (ego, clan, lineage): 0 node overlaps, 0 pill overlaps, 0 out-of-bounds
- *   6. Beat-scoped homonym disambiguation invariants (tj_v001_b01, b14, tj_v002_b07, b23, b29, b40, tj_v003_b04, b05, b07, b09, b10, b14, b15, b16, b22, b23, tj_v004_b02, b03, b14, b15, b19, b25)
+ *   6. Beat-scoped homonym disambiguation invariants (tj_v001_b01, b14, tj_v002_b07, b23, b29, b40, tj_v003_b04, b05, b07, b09, b10, b14, b15, b16, b22, b23, tj_v004_b02, b03, b14, b15, b19, b25, tj_v005_b03, b08, b11, b12, b14, b15)
  *   7. XSS escaping, About tri-locale attributions, Search bridge & Reader Unit 0 deep-link/storage/cross-volume API
  *   8. Cross-volume place coordinate consistency (<= 0.05 deg tolerance, excluding documented homonymous places)
  *   9. Beat shortTitle Chunqiu completeness & adaptive chip invariants
@@ -75,6 +75,10 @@ const FORBIDDEN_GLOBAL_FORMS = new Set([
   '武安君',
   '厘王',
   '釐王',
+  '薛公',
+  '孝王',
+  '太后',
+  '华阳君',
 ]);
 
 const DEV_JARGON_RE =
@@ -398,7 +402,7 @@ function main() {
 
   // 6. Beat-scoped homonym disambiguation invariants
   check(
-    '6. Beat-scoped homonym disambiguation invariants (v1b01, v1b14, v2b07, v2b23, v2b29, v2b40, v3b04, v3b05, v3b07, v3b09, v3b10, v3b14, v3b15, v3b16, v3b22, v3b23, v4b02, v4b03, v4b14, v4b15, v4b19, v4b25)',
+    '6. Beat-scoped homonym disambiguation invariants (v1b01, v1b14, v2b07, v2b23, v2b29, v2b40, v3b04, v3b05, v3b07, v3b09, v3b10, v3b14, v3b15, v3b16, v3b22, v3b23, v4b02, v4b03, v4b14, v4b15, v4b19, v4b25, v5b03, v5b08, v5b11, v5b12, v5b14, v5b15)',
     () => {
       const b01 = renderBeatTags(beatById.get('tj_v001_b01'), personById);
       assert.strictEqual(
@@ -727,7 +731,128 @@ function main() {
         'tj_v004_b25 社稷 must NOT tag qin_zhaoxiangwang'
       );
 
-      return '22 critical homonym beats verified';
+      const v5b03 = renderBeatTags(beatById.get('tj_v005_b03'), personById);
+      assert(v5b03.tags.some((t) => t.id === 'zhao_she' && t.surface === '赵奢'), 'tj_v005_b03 赵奢 must map to zhao_she');
+      assert(v5b03.tags.some((t) => t.id === 'xu_li' && t.surface === '许历'), 'tj_v005_b03 许历 must map to xu_li');
+      assert(v5b03.tags.some((t) => t.id === 'fan_ju' && t.surface === '范睢'), 'tj_v005_b03 范睢 must map to fan_ju');
+      assert(v5b03.tags.some((t) => t.id === 'fan_ju' && t.surface === '张禄'), 'tj_v005_b03 张禄 must map to fan_ju');
+      assert(v5b03.tags.some((t) => t.id === 'xu_jia' && t.surface === '须贾'), 'tj_v005_b03 须贾 must map to xu_jia');
+      assert(v5b03.tags.some((t) => t.id === 'wang_ji' && t.surface === '王稽'), 'tj_v005_b03 王稽 must map to wang_ji');
+      assert(v5b03.tags.some((t) => t.id === 'xuan_taihou' && t.surface === '太后'), 'tj_v005_b03 太后 must map to xuan_taihou');
+
+      const v5b08 = renderBeatTags(beatById.get('tj_v005_b08'), personById);
+      assert(
+        v5b08.tags.some((t) => t.id === 'xuan_taihou' && t.surface === '宣太后'),
+        'tj_v005_b08 宣太后 must map to xuan_taihou'
+      );
+      assert(
+        !v5b08.tags.some((t) => t.id === 'xuan_taihou' && t.surface === '太后'),
+        'tj_v005_b08 bare 太后 must NOT map to xuan_taihou'
+      );
+      assert(
+        v5b08.tags.some((t) => t.id === 'zhao_taihou' && t.surface === '太后'),
+        'tj_v005_b08 bare 太后 must map to zhao_taihou'
+      );
+      assert(v5b08.tags.some((t) => t.id === 'chu_long' && t.surface === '触龙'), 'tj_v005_b08 触龙 must map to chu_long');
+      assert(
+        v5b08.tags.some((t) => t.id === 'tian_dan' && t.surface === '安平君'),
+        'tj_v005_b08 安平君 must map to tian_dan'
+      );
+      assert(
+        !v5b08.tags.some((t) => t.id === 'gongzi_cheng_zhao'),
+        'tj_v005_b08 安平君 (Tian Dan) must NOT mislink to gongzi_cheng_zhao'
+      );
+      assert(
+        v5b08.tags.some((t) => t.id === 'qi_xiangwang' && t.surface === '齐襄王'),
+        'tj_v005_b08 齐襄王 must map to qi_xiangwang'
+      );
+      assert(
+        v5b08.tags.some((t) => t.id === 'junwang_hou' && t.surface === '君王后'),
+        'tj_v005_b08 君王后 must map to junwang_hou'
+      );
+      assert(
+        v5b08.tags.some((t) => t.id === 'qi_wangjian' && t.surface === '建'),
+        'tj_v005_b08 建 must map to qi_wangjian'
+      );
+      assert(!v5b08.tags.some((t) => t.id === 'zi_zhi'), 'tj_v005_b08 must NOT tag zi_zhi');
+
+      const v5b11 = renderBeatTags(beatById.get('tj_v005_b11'), personById);
+      assert(v5b11.tags.some((t) => t.id === 'bai_qi' && t.surface === '武安君'), 'tj_v005_b11 武安君 must map to bai_qi');
+      assert(v5b11.tags.some((t) => t.id === 'feng_ting' && t.surface === '冯亭'), 'tj_v005_b11 冯亭 must map to feng_ting');
+      assert(
+        v5b11.tags.some((t) => t.id === 'feng_ting' && t.surface === '华阳君'),
+        'tj_v005_b11 华阳君 (Zhao enfeoffment of Feng Ting) must map to feng_ting'
+      );
+      assert(
+        !v5b11.tags.some((t) => t.id === 'mi_rong'),
+        'tj_v005_b11 华阳君 must NOT mislink to mi_rong'
+      );
+      assert(
+        v5b11.tags.some((t) => t.id === 'zhao_sheng_pingyuan' && t.surface === '平原君'),
+        'tj_v005_b11 平原君 must map to zhao_sheng_pingyuan'
+      );
+
+      const v5b12 = renderBeatTags(beatById.get('tj_v005_b12'), personById);
+      assert(v5b12.tags.some((t) => t.id === 'wang_he' && t.surface === '王龁'), 'tj_v005_b12 王龁 must map to wang_he');
+      assert(v5b12.tags.some((t) => t.id === 'lian_po' && t.surface === '廉颇'), 'tj_v005_b12 廉颇 must map to lian_po');
+      assert(v5b12.tags.some((t) => t.id === 'zhao_kuo' && t.surface === '赵括'), 'tj_v005_b12 赵括 must map to zhao_kuo');
+      assert(v5b12.tags.some((t) => t.id === 'yu_qing' && t.surface === '虞卿'), 'tj_v005_b12 虞卿 must map to yu_qing');
+      assert(v5b12.tags.some((t) => t.id === 'bai_qi' && t.surface === '武安君'), 'tj_v005_b12 武安君 must map to bai_qi');
+      assert(v5b12.tags.some((t) => t.id === 'fan_ju' && t.surface === '应侯'), 'tj_v005_b12 应侯 must map to fan_ju');
+
+      const v5b14 = renderBeatTags(beatById.get('tj_v005_b14'), personById);
+      assert(v5b14.tags.some((t) => t.id === 'mao_sui' && t.surface === '毛遂'), 'tj_v005_b14 毛遂 must map to mao_sui');
+      assert(
+        v5b14.tags.some((t) => t.id === 'xinyuan_yan' && t.surface === '新垣衍'),
+        'tj_v005_b14 新垣衍 must map to xinyuan_yan'
+      );
+      assert(
+        v5b14.tags.some((t) => t.id === 'lu_zhonglian' && t.surface === '鲁仲连'),
+        'tj_v005_b14 鲁仲连 must map to lu_zhonglian'
+      );
+      assert(v5b14.tags.some((t) => t.id === 'hou_ying' && t.surface === '侯嬴'), 'tj_v005_b14 侯嬴 must map to hou_ying');
+      assert(v5b14.tags.some((t) => t.id === 'zhu_hai' && t.surface === '朱亥'), 'tj_v005_b14 朱亥 must map to zhu_hai');
+      assert(v5b14.tags.some((t) => t.id === 'jin_bi' && t.surface === '晋鄙'), 'tj_v005_b14 晋鄙 must map to jin_bi');
+      assert(v5b14.tags.some((t) => t.id === 'ru_ji' && t.surface === '如姬'), 'tj_v005_b14 如姬 must map to ru_ji');
+      assert(
+        v5b14.tags.some((t) => t.id === 'yan_xiaowang' && t.surface === '孝王'),
+        'tj_v005_b14 孝王 must map to yan_xiaowang'
+      );
+      assert(v5b14.html.includes('再战而烧夷陵'), 'tj_v005_b14 夷陵 must remain plain text (not split by 陵)');
+      assert(v5b14.html.includes('谨奉社稷以从'), 'tj_v005_b14 社稷 must remain plain text');
+      assert(!v5b14.tags.some((t) => t.id === 'zi_zhi'), 'tj_v005_b14 must NOT tag zi_zhi');
+
+      const v5b15 = renderBeatTags(beatById.get('tj_v005_b15'), personById);
+      assert(
+        v5b15.tags.some((t) => t.id === 'bai_qi' && t.surface === '武安君') &&
+          v5b15.tags.some((t) => t.id === 'bai_qi' && t.surface === '白起'),
+        'tj_v005_b15 武安君 & 白起 must map to bai_qi'
+      );
+      assert(
+        v5b15.tags.some((t) => t.id === 'zheng_anping' && t.surface === '郑安平'),
+        'tj_v005_b15 郑安平 must map to zheng_anping'
+      );
+      assert(v5b15.tags.some((t) => t.id === 'lu_buwei' && t.surface === '吕不韦'), 'tj_v005_b15 吕不韦 must map to lu_buwei');
+      assert(
+        v5b15.tags.some((t) => t.id === 'qin_zhuangxiangwang' && t.surface === '异人'),
+        'tj_v005_b15 异人 must map to qin_zhuangxiangwang'
+      );
+      assert(
+        v5b15.tags.some((t) => t.id === 'huayang_furen' && t.surface === '华阳夫人'),
+        'tj_v005_b15 华阳夫人 must map to huayang_furen'
+      );
+      assert(
+        v5b15.html.includes('遂以为夫人'),
+        'tj_v005_b15 异人遂以为夫人 must remain plain text (not mislinked to huayang_furen)'
+      );
+      assert(
+        !v5b15.tags.some((t) => t.id === 'tian_wen_mengchang'),
+        'tj_v005_b15 薛公 (Zhao recluse) must NOT mislink to tian_wen_mengchang'
+      );
+      assert(v5b15.html.includes('薛公隐于卖浆家'), 'tj_v005_b15 薛公隐于卖浆家 must remain plain text');
+      assert(!v5b15.tags.some((t) => t.id === 'zi_zhi'), 'tj_v005_b15 must NOT tag zi_zhi');
+
+      return '28 critical homonym beats verified';
     }
   );
 
@@ -841,7 +966,7 @@ function main() {
     assert.strictEqual(Search.searchTongjianCatalog('白起拔郢', catalog)[0].beatId, 'tj_v004_b20');
     assert.strictEqual(Search.searchTongjianCatalog('华阳之战', catalog)[0].beatId, 'tj_v004_b25');
     assert.strictEqual(Search.searchTongjianCatalog('阏与之战', catalog)[0].beatId, 'tj_v005_b03');
-    assert.strictEqual(Search.searchTongjianCatalog('触龙', catalog)[0].beatId, 'tj_v005_b08');
+    assert.strictEqual(Search.searchTongjianCatalog('触龙说赵太后', catalog)[0].beatId, 'tj_v005_b08');
     assert.strictEqual(Search.searchTongjianCatalog('长平之战', catalog)[0].beatId, 'tj_v005_b12');
     assert.strictEqual(Search.searchTongjianCatalog('窃符救赵', catalog)[0].beatId, 'tj_v005_b14');
     assert.strictEqual(Search.searchTongjianCatalog('奇货可居', catalog)[0].beatId, 'tj_v005_b15');
@@ -859,6 +984,12 @@ function main() {
     assert.strictEqual(Search.searchTongjianCatalog('田单', catalog)[0].personId, 'tian_dan');
     assert.strictEqual(Search.searchTongjianCatalog('信陵君', catalog)[0].personId, 'wei_wuji_xinling');
     assert.strictEqual(Search.searchTongjianCatalog('春申君', catalog)[0].personId, 'huang_xie_chunshen');
+    assert.strictEqual(Search.searchTongjianCatalog('范雎', catalog)[0].personId, 'fan_ju');
+    assert.strictEqual(Search.searchTongjianCatalog('赵奢', catalog)[0].personId, 'zhao_she');
+    assert.strictEqual(Search.searchTongjianCatalog('赵括', catalog)[0].personId, 'zhao_kuo');
+    assert.strictEqual(Search.searchTongjianCatalog('触龙', catalog)[0].personId, 'chu_long');
+    assert.strictEqual(Search.searchTongjianCatalog('毛遂', catalog)[0].personId, 'mao_sui');
+    assert.strictEqual(Search.searchTongjianCatalog('吕不韦', catalog)[0].personId, 'lu_buwei');
     assert.strictEqual(Search.searchTongjianCatalog('田齐', catalog)[0].factionId, 'qi');
     assert.strictEqual(
       Search.searchTongjianCatalog('子夏', catalog, { excludedPeople: new Set(['libai']) }).length,
@@ -1034,7 +1165,7 @@ function main() {
       { kind: 'none' }
     );
 
-    return 'XSS + 3-locale About + 40 Search bridge + Unit 0 Reader API assertions';
+    return 'XSS + 3-locale About + 46 Search bridge + Unit 0 Reader API assertions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

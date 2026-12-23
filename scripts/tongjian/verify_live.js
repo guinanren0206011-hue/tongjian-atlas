@@ -988,6 +988,139 @@ async function runSuite() {
     await cdp.evalExpr(`window.TongjianPersonDrawer.closePerson({ restoreScroll: false })`);
     console.log('[PASS] Vol 4 Person Wiki DOM disambiguation (-295 安平君=赵成, -279 安平君=田单/子之隔离, -273 武安君=白起/黄歇)');
 
+    const vol5PersonCheck = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_005.json', { initialIndex: 7, syncMap: true });
+      await new Promise((r) => setTimeout(r, 200));
+      const b08Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b08XuanTaihouIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-surface="宣太后"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b08TaihouIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-surface="太后"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b08AnpingIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-surface="安平君"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b08ChuLong = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="chu_long"]').length;
+
+      window.TongjianReader.selectBeat(10);
+      await new Promise((r) => setTimeout(r, 180));
+      const b11HuayangIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-surface="华阳君"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b11MiRongCount = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="mi_rong"]').length;
+      const b11FengTing = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="feng_ting"]').length;
+
+      window.TongjianReader.selectBeat(13);
+      await new Promise((r) => setTimeout(r, 180));
+      const b14Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b14MaoSui = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="mao_sui"]').length;
+      const b14HouYing = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="hou_ying"]').length;
+      const b14ZhuHai = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zhu_hai"]').length;
+      const b14ZizhiCount = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zi_zhi"]').length;
+
+      window.TongjianReader.selectBeat(14);
+      await new Promise((r) => setTimeout(r, 180));
+      const b15Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b15LuBuwei = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="lu_buwei"]').length;
+      const b15Yiren = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="qin_zhuangxiangwang"]').length;
+      const b15HuayangFuren = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="huayang_furen"]').length;
+      const b15ZizhiCount = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zi_zhi"]').length;
+      const b15MengchangCount = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="tian_wen_mengchang"]').length;
+
+      const fanBtn = document.querySelector('#tj-reader-scroll .tj-person-tag[data-person-id="fan_ju"]');
+      if (!fanBtn) throw new Error('Missing fan_ju tag in tj_v005_b15');
+      fanBtn.click();
+      await new Promise((r) => setTimeout(r, 140));
+      const fanSvg = document.querySelector('#tj-person-graph-slot svg');
+
+      return {
+        b08XuanTaihouIds,
+        b08TaihouIds,
+        b08AnpingIds,
+        b08ChuLong,
+        b08HasPlainZhaowangZisun: b08Html.includes('至于赵王之子孙'),
+        b11HuayangIds,
+        b11MiRongCount,
+        b11FengTing,
+        b14MaoSui,
+        b14HouYing,
+        b14ZhuHai,
+        b14ZizhiCount,
+        b14HasPlainYiling: b14Html.includes('再战而烧夷陵'),
+        b15LuBuwei,
+        b15Yiren,
+        b15HuayangFuren,
+        b15ZizhiCount,
+        b15MengchangCount,
+        b15HasPlainYiweiFuren: b15Html.includes('遂以为夫人'),
+        b15HasPlainXuegong: b15Html.includes('薛公隐于卖浆家'),
+        fanActiveId: window.TongjianPersonDrawer.getState().activePersonId,
+        fanHasSvg: Boolean(fanSvg),
+      };
+    })()`);
+    assert(
+      vol5PersonCheck.b08XuanTaihouIds.length >= 1 &&
+        vol5PersonCheck.b08XuanTaihouIds.every((id) => id === 'xuan_taihou'),
+      'Vol 5 -265 宣太后 must map to xuan_taihou: ' + JSON.stringify(vol5PersonCheck.b08XuanTaihouIds)
+    );
+    assert(
+      vol5PersonCheck.b08TaihouIds.length >= 10 &&
+        vol5PersonCheck.b08TaihouIds.every((id) => id === 'zhao_taihou'),
+      'Vol 5 -265 bare 太后 must map to zhao_taihou: ' + JSON.stringify(vol5PersonCheck.b08TaihouIds)
+    );
+    assert(
+      vol5PersonCheck.b08AnpingIds.length >= 1 &&
+        vol5PersonCheck.b08AnpingIds.every((id) => id === 'tian_dan'),
+      'Vol 5 -265 安平君 must map to tian_dan: ' + JSON.stringify(vol5PersonCheck.b08AnpingIds)
+    );
+    assert(vol5PersonCheck.b08ChuLong >= 1, 'Vol 5 -265 missing chu_long tag');
+    assert.strictEqual(vol5PersonCheck.b08HasPlainZhaowangZisun, true, 'Vol 5 -265 至于赵王之子孙 split in DOM');
+    assert(
+      vol5PersonCheck.b11HuayangIds.length >= 1 &&
+        vol5PersonCheck.b11HuayangIds.every((id) => id === 'feng_ting'),
+      'Vol 5 -262 华阳君 must map to feng_ting: ' + JSON.stringify(vol5PersonCheck.b11HuayangIds)
+    );
+    assert.strictEqual(vol5PersonCheck.b11MiRongCount, 0, 'Vol 5 -262 must not tag mi_rong');
+    assert(vol5PersonCheck.b11FengTing >= 1, 'Vol 5 -262 missing feng_ting tag');
+    assert(
+      vol5PersonCheck.b14MaoSui >= 1 && vol5PersonCheck.b14HouYing >= 1 && vol5PersonCheck.b14ZhuHai >= 1,
+      'Vol 5 -258 missing 毛遂/侯嬴/朱亥 tags'
+    );
+    assert.strictEqual(vol5PersonCheck.b14ZizhiCount, 0, 'Vol 5 -258 must not tag zi_zhi');
+    assert.strictEqual(vol5PersonCheck.b14HasPlainYiling, true, 'Vol 5 -258 再战而烧夷陵 split in DOM');
+    assert(
+      vol5PersonCheck.b15LuBuwei >= 1 && vol5PersonCheck.b15Yiren >= 1 && vol5PersonCheck.b15HuayangFuren >= 1,
+      'Vol 5 -257 missing 吕不韦/异人/华阳夫人 tags'
+    );
+    assert.strictEqual(vol5PersonCheck.b15ZizhiCount, 0, 'Vol 5 -257 must not tag zi_zhi');
+    assert.strictEqual(vol5PersonCheck.b15MengchangCount, 0, 'Vol 5 -257 must not tag tian_wen_mengchang');
+    assert.strictEqual(vol5PersonCheck.b15HasPlainYiweiFuren, true, 'Vol 5 -257 遂以为夫人 split in DOM');
+    assert.strictEqual(vol5PersonCheck.b15HasPlainXuegong, true, 'Vol 5 -257 薛公隐于卖浆家 split in DOM');
+    assert.strictEqual(vol5PersonCheck.fanActiveId, 'fan_ju');
+    assert.strictEqual(vol5PersonCheck.fanHasSvg, true);
+    await maybeShot(cdp, 'desktop_vol5_fanju_ego.png');
+
+    await cdp.evalExpr(`(async () => {
+      window.TongjianPersonDrawer.openPerson('zhao_she');
+      await new Promise((r) => setTimeout(r, 120));
+      const btn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (btn) btn.click();
+      await new Promise((r) => setTimeout(r, 120));
+    })()`);
+    await maybeShot(cdp, 'desktop_vol5_zhaoshe_clan.png');
+
+    await cdp.evalExpr(`(async () => {
+      window.TongjianPersonDrawer.openPerson('qin_zhuangxiangwang');
+      await new Promise((r) => setTimeout(r, 120));
+      const btn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (btn) btn.click();
+      await new Promise((r) => setTimeout(r, 120));
+    })()`);
+    await maybeShot(cdp, 'desktop_vol5_yiren_clan.png');
+    await cdp.evalExpr(`window.TongjianPersonDrawer.closePerson({ restoreScroll: false })`);
+    console.log('[PASS] Vol 5 Person Wiki DOM disambiguation (-265 宣太后/赵太后/触龙, -262 华阳君=冯亭, -258 毛遂/侯嬴/夷陵, -257 吕不韦/华阳夫人/薛公隔离)');
+
     // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
     const chainCheck = await cdp.evalExpr(`(async () => {
       await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_001.json', { initialIndex: 0, syncMap: true });
