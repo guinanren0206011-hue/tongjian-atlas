@@ -255,7 +255,27 @@ function main() {
       'index.html must not contain executable inline <script> blocks'
     );
     assert(!/\bon[a-z]+\s*=\s*["']/i.test(indexHtml), 'index.html must not contain inline on*= event attributes');
-    return `${rule.headers.length} headers verified (strict script-src 'self')`;
+
+    const cacheRuleBySource = new Map();
+    for (const entry of cfg.headers || []) {
+      const cc = (entry.headers || []).find((h) => h.key === 'Cache-Control');
+      if (cc) cacheRuleBySource.set(entry.source, cc.value);
+    }
+    for (const src of ['/', '/index.html', '/manifest.webmanifest']) {
+      assert.strictEqual(
+        cacheRuleBySource.get(src),
+        'public, max-age=0, must-revalidate',
+        `edgeone.json must revalidate ${src}`
+      );
+    }
+    for (const src of ['/js/*', '/css/*', '/data/*', '/assets/*']) {
+      assert.strictEqual(
+        cacheRuleBySource.get(src),
+        'public, max-age=31536000, immutable',
+        `edgeone.json must set immutable cache on ${src}`
+      );
+    }
+    return `${rule.headers.length} security + ${cacheRuleBySource.size} Cache-Control rules verified (strict script-src 'self')`;
   });
 
   // 4. Person registry integrity
@@ -395,6 +415,27 @@ function main() {
         }
       }
     }
+
+    const zhaoJiClan = Graph.buildLineageTreeLayout('zhao_ji', personById, 'clan');
+    assert(
+      !zhaoJiClan.nodes.some((n) => n.personId === 'zhao_zhang_anyang'),
+      'zhao_ji Clan Tree must not mislink 赵敬侯（赵章） to zhao_zhang_anyang'
+    );
+    const zhaoJianziClan = Graph.buildLineageTreeLayout('zhao_jianzi', personById, 'clan');
+    assert(
+      !zhaoJianziClan.nodes.some((n) => n.personId === 'gongzi_cheng_zhao'),
+      'zhao_jianzi Clan Tree must not mislink 赵景子（赵成） to gongzi_cheng_zhao'
+    );
+    const zhaoWuxuClan = Graph.buildLineageTreeLayout('zhao_wuxu', personById, 'clan');
+    assert(
+      !zhaoWuxuClan.nodes.some((n) => n.personId === 'gongzi_cheng_zhao'),
+      'zhao_wuxu Clan Tree must not inherit anachronistic gongzi_cheng_zhao'
+    );
+    assert.strictEqual(
+      Graph.matchRegistryName('乐间（昌国君）', personById),
+      null,
+      '乐间（昌国君） must not resolve back to yue_yi'
+    );
 
     const ms = (performance.now() - t0).toFixed(1);
     return `${persons.length * 3} layouts in ${ms}ms, ${totalPills} pills, ${clanTrees} clan trees, ${lineageTrees} lineage trees`;
@@ -1012,12 +1053,82 @@ function main() {
     assert.strictEqual(Reader.stepYear(5, -10), -6, 'stepYear(5, -10) must skip year 0 across CE->BCE');
     assert.strictEqual(Reader.stepYear(-403, -10, -403, 2026), -403, 'stepYear must clamp at minYear');
     assert.strictEqual(Reader.stepYear(2020, 10, -403, 2026), 2026, 'stepYear must clamp at maxYear');
-    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=tj_v002_b14'), { beatId: 'tj_v002_b14', volume: null });
-    assert.deepStrictEqual(Reader.parseBeatDeepLink('?vol=2'), { beatId: null, volume: 2 });
-    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=<script>alert(1)</script>'), { beatId: null, volume: null });
-    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=%E0%A4%A'), { beatId: null, volume: null });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=tj_v002_b14'), {
+      beatId: 'tj_v002_b14',
+      volume: null,
+      year: null,
+    });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('?vol=2'), { beatId: null, volume: 2, year: null });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('?year=-368'), { beatId: null, volume: null, year: -368 });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#year=-316'), { beatId: null, volume: null, year: -316 });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=<script>alert(1)</script>'), {
+      beatId: null,
+      volume: null,
+      year: null,
+    });
+    assert.deepStrictEqual(Reader.parseBeatDeepLink('#beat=%E0%A4%A'), { beatId: null, volume: null, year: null });
     assert.strictEqual(Reader.formatBeatDeepLinkHash('tj_v002_b14'), '#beat=tj_v002_b14');
     assert.strictEqual(Reader.formatBeatDeepLinkHash('bad<script>'), '');
+
+    const bootFromYearBeat = Reader.resolveBootTarget({
+      hash: '',
+      search: '?year=-368',
+      storedState: null,
+      catalog: CatalogData.VOLUMES_CATALOG,
+      beatById: CatalogData.BEAT_BY_ID,
+      beatsIndex: CatalogData.BEATS_INDEX,
+      defaultUrl: Reader.DEFAULT_DEMO_URL,
+    });
+    assert.strictEqual(bootFromYearBeat.source, 'url');
+    assert.strictEqual(bootFromYearBeat.volumeUrl, 'data/tongjian/vol_002.json');
+    assert.strictEqual(bootFromYearBeat.targetBeatId, 'tj_v002_b01');
+
+    const bootFromNonBeatYear = Reader.resolveBootTarget({
+      hash: '',
+      search: '?year=1000',
+      storedState: null,
+      catalog: CatalogData.VOLUMES_CATALOG,
+      beatById: CatalogData.BEAT_BY_ID,
+      beatsIndex: CatalogData.BEATS_INDEX,
+      defaultUrl: Reader.DEFAULT_DEMO_URL,
+    });
+    assert.strictEqual(bootFromNonBeatYear.source, 'url');
+    assert.strictEqual(bootFromNonBeatYear.syncMapOnBoot, false, 'Non-Tongjian ?year= must not clobber upstream map');
+
+    const sampleBeat = beatById.get('tj_v001_b01');
+    const sampleMatchers = Reader.buildBeatPersonMatchers(sampleBeat, personById);
+    const compiledSample = Reader.compileEntityMatcher(sampleBeat.places, sampleMatchers.matchers, sampleMatchers.skipForms);
+    const sampleSegText = sampleBeat.segments.find((s) => s.type === 'text' && s.content.length > 20).content;
+    assert.strictEqual(
+      Reader.highlightEntitiesInText(sampleSegText, sampleBeat.places, sampleMatchers.matchers, sampleMatchers.skipForms, null, compiledSample),
+      Reader.highlightEntitiesInText(sampleSegText, sampleBeat.places, sampleMatchers.matchers, sampleMatchers.skipForms),
+      'Hoisted compileEntityMatcher output must match direct highlightEntitiesInText'
+    );
+
+    const v1b04 = beatById.get('tj_v001_b04');
+    assert(
+      (v1b04.arrows || []).some((a) => a.faction === '赵' && a.fromPlace === '中牟'),
+      'tj_v001_b04 (-400) Zhao arrow must originate from 中牟 (not anachronistic 邯郸)'
+    );
+    const v1b22 = beatById.get('tj_v001_b22');
+    assert(
+      (v1b22.arrows || []).some((a) => a.faction === '韩' && a.fromPlace === '阳翟'),
+      'tj_v001_b22 (-378) Han arrow must originate from 阳翟 (not anachronistic 新郑)'
+    );
+    const v5b12Text = (beatById.get('tj_v005_b12').segments || []).map((s) => s.content || '').join('');
+    assert(v5b12Text.includes('亡一裨将、四尉') && !v5b12Text.includes('止一裨将'), 'tj_v005_b12 must read 亡一裨将、四尉');
+    for (const { data: volObj } of liveVolumes) {
+      if (volObj.volume !== 4 && volObj.volume !== 5) continue;
+      for (const b of volObj.beats) {
+        const tr = b.translation || '';
+        assert(!/[\u4e00-\u9fff][ \t]+[\u4e00-\u9fff]/.test(tr), `Stray CJK space in ${b.id} translation`);
+        assert(!/[a-zA-Z\u00C0-\u024F]/.test(tr), `Stray Latin/pinyin character in ${b.id} translation`);
+        assert(!tr.includes('、、'), `Dropped-char double comma in ${b.id} translation`);
+      }
+    }
+    assert(!(beatById.get('tj_v004_b14').translation || '').includes('封乐为昌国君'), 'tj_v004_b14 must read 乐毅');
+    assert(!(beatById.get('tj_v004_b15').translation || '').includes('杀王之乱'), 'tj_v004_b15 must read 杀湣王之乱');
+    assert(!(beatById.get('tj_v004_b21').translation || '').includes('魏安王'), 'tj_v004_b21 must read 魏安厘王');
 
     const parsedStored = Reader.parseStoredReaderState(
       '{"version":1,"beatId":"tj_v002_b14","volumeUrl":"data/tongjian/vol_002.json","translationExpanded":true}'

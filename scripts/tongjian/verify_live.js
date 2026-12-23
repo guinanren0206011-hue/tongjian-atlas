@@ -1121,6 +1121,62 @@ async function runSuite() {
     await cdp.evalExpr(`window.TongjianPersonDrawer.closePerson({ restoreScroll: false })`);
     console.log('[PASS] Vol 5 Person Wiki DOM disambiguation (-265 宣太后/赵太后/触龙, -262 华阳君=冯亭, -258 毛遂/侯嬴/夷陵, -257 吕不韦/华阳夫人/薛公隔离)');
 
+    const p0LiveRegCheck = await cdp.evalExpr(`(async () => {
+      window.TongjianPersonDrawer.openPerson('zhao_ji');
+      await new Promise((r) => setTimeout(r, 100));
+      const clanBtn1 = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (clanBtn1) clanBtn1.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const zhaoJiBadLink = document.querySelectorAll('#tj-person-graph-slot [data-pg-person="zhao_zhang_anyang"]').length;
+
+      window.TongjianPersonDrawer.openPerson('zhao_jianzi');
+      await new Promise((r) => setTimeout(r, 100));
+      const clanBtn2 = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (clanBtn2) clanBtn2.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const zhaoJianziBadLink = document.querySelectorAll('#tj-person-graph-slot [data-pg-person="gongzi_cheng_zhao"]').length;
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      window.TongjianFactionDrawer.openFaction('qin');
+      await new Promise((r) => setTimeout(r, 120));
+      const modeInFaction = window.TongjianFactionDrawer.getState().viewMode;
+      window.TongjianPersonDrawer.openPerson('shang_yang');
+      await new Promise((r) => setTimeout(r, 100));
+      const modeAfterPersonOpen = window.TongjianFactionDrawer.getState().viewMode;
+      const personOpenBeforeEsc = window.TongjianPersonDrawer.getState().open;
+
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 80));
+      const personOpenAfterEsc = window.TongjianPersonDrawer.getState().open;
+      const modeAfterEsc = window.TongjianFactionDrawer.getState().viewMode;
+
+      const facTab = document.getElementById('tj-tab-faction');
+      if (facTab) facTab.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const modeAfterReclick = window.TongjianFactionDrawer.getState().viewMode;
+      window.TongjianFactionDrawer.setMode('reader', { restoreScroll: false });
+
+      return {
+        zhaoJiBadLink,
+        zhaoJianziBadLink,
+        modeInFaction,
+        modeAfterPersonOpen,
+        personOpenBeforeEsc,
+        personOpenAfterEsc,
+        modeAfterEsc,
+        modeAfterReclick,
+      };
+    })()`);
+    assert.strictEqual(p0LiveRegCheck.zhaoJiBadLink, 0, 'zhao_ji Clan Tree mislinked zhao_zhang_anyang in DOM');
+    assert.strictEqual(p0LiveRegCheck.zhaoJianziBadLink, 0, 'zhao_jianzi Clan Tree mislinked gongzi_cheng_zhao in DOM');
+    assert.strictEqual(p0LiveRegCheck.modeInFaction, 'faction', 'Faction drawer did not enter faction mode');
+    assert.strictEqual(p0LiveRegCheck.modeAfterPersonOpen, 'reader', 'Opening person left faction_drawer stuck in faction mode');
+    assert.strictEqual(p0LiveRegCheck.personOpenBeforeEsc, true, 'Person drawer did not open from faction mode');
+    assert.strictEqual(p0LiveRegCheck.personOpenAfterEsc, false, 'Escape key did not close Person drawer');
+    assert.strictEqual(p0LiveRegCheck.modeAfterEsc, 'reader', 'Faction drawer viewMode drifted after Escape');
+    assert.strictEqual(p0LiveRegCheck.modeAfterReclick, 'faction', 'Clicking #tj-tab-faction became a dead no-op after person handoff');
+    console.log('[PASS] P0 live regressions (Clan Tree isolation, Faction->Person->Escape->Faction handoff)');
+
     // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
     const chainCheck = await cdp.evalExpr(`(async () => {
       await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_001.json', { initialIndex: 0, syncMap: true });
@@ -1193,10 +1249,14 @@ async function runSuite() {
 
     const aboutCheck = await cdp.evalExpr(`(async () => {
       const urlBefore = location.href;
+      const originPathBefore = location.origin + location.pathname;
+      const hashBefore = location.hash;
       document.getElementById('act-more-menu').click();
       await new Promise((r) => setTimeout(r, 40));
       document.getElementById('lnk-tj-about').click();
       await new Promise((r) => setTimeout(r, 80));
+      const navigatedOnClick =
+        (location.origin + location.pathname) !== originPathBefore || location.hash !== hashBefore;
       const zhTitle = (document.getElementById('tj-about-title') || {}).textContent || '';
       const waitTitle = async (substr) => {
         for (let i = 0; i < 40; i++) {
@@ -1212,9 +1272,22 @@ async function runSuite() {
       const enTitle = await waitTitle('About Youmu Tongjian');
       document.querySelector('#locale-popover .locale-pop-item[data-locale="zh"]').click();
       const backZh = await waitTitle('关于游目通鉴');
-      return { navigated: location.href !== urlBefore, open: window.TongjianAboutModal.isOpen(), zhTitle, twTitle, enTitle, backZh };
+      return {
+        navigated: navigatedOnClick || (location.origin + location.pathname) !== originPathBefore,
+        urlBefore,
+        urlAfter: location.href,
+        open: window.TongjianAboutModal.isOpen(),
+        zhTitle,
+        twTitle,
+        enTitle,
+        backZh,
+      };
     })()`);
-    assert.strictEqual(aboutCheck.navigated, false, '#lnk-tj-about navigated away');
+    assert.strictEqual(
+      aboutCheck.navigated,
+      false,
+      `#lnk-tj-about navigated away: before=${aboutCheck.urlBefore} after=${aboutCheck.urlAfter}`
+    );
     assert.strictEqual(aboutCheck.open, true, 'About modal did not open');
     assert(aboutCheck.zhTitle.includes('关于游目通鉴'));
     assert(aboutCheck.twTitle.includes('關於遊目通鑑'));
@@ -1445,6 +1518,21 @@ async function runSuite() {
     console.log(
       '[PASS] Cross-volume stepping (Vol 1 <-> Vol 2), share link copy, localStorage restore & #beat= deep-link override'
     );
+
+    await collectDomCsp();
+    await navigateFresh(cdp, `http://127.0.0.1:${httpPort}/?year=-368`);
+    const yearLinkState = await cdp.evalExpr(`(() => {
+      const st = window.TongjianReader.getState();
+      return {
+        volumeNumber: st.volumeNumber,
+        beatId: st.currentBeat ? st.currentBeat.id : null,
+        currentYear: st.currentYear,
+      };
+    })()`);
+    assert.strictEqual(yearLinkState.volumeNumber, 2, '?year=-368 did not boot into Vol 2');
+    assert.strictEqual(yearLinkState.beatId, 'tj_v002_b01', '?year=-368 did not select tj_v002_b01');
+    assert.strictEqual(yearLinkState.currentYear, -368, '?year=-368 was clobbered back to -403');
+    console.log('[PASS] ?year=-368 deep-link boots directly into Vol 2 (-368, tj_v002_b01)');
 
     await collectDomCsp();
     await cdp.evalExpr(`(() => {

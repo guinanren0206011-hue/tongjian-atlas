@@ -1575,10 +1575,10 @@
           "status": "ambiguous"
         },
         {
-          "name": "邯郸",
+          "name": "中牟",
           "resolvedCoord": [
-            114.491,
-            36.611
+            114.17,
+            35.92
           ],
           "status": "verified"
         }
@@ -1602,7 +1602,7 @@
         {
           "faction": "赵",
           "tint": "#b54434",
-          "fromPlace": "邯郸",
+          "fromPlace": "中牟",
           "toPlace": "桑丘",
           "label": "三晋伐楚至桑丘（赵）"
         },
@@ -2993,10 +2993,10 @@
           "status": "verified"
         },
         {
-          "name": "新郑",
+          "name": "阳翟",
           "resolvedCoord": [
-            113.741,
-            34.401
+            113.471,
+            34.211
           ],
           "status": "verified"
         },
@@ -3028,7 +3028,7 @@
         {
           "faction": "韩",
           "tint": "#d46b27",
-          "fromPlace": "新郑",
+          "fromPlace": "阳翟",
           "toPlace": "灵丘",
           "label": "三晋伐齐至灵丘（韩）"
         },

@@ -143,6 +143,23 @@
     return `${str.slice(0, maxChars - 1)}…`;
   }
 
+  const GENERIC_CLAN_BASE_RE =
+    /^(?:父|母|祖|祖父|先祖|子|长子|次子|少子|太子|世子|嫡子|庶子|孙|曾孙|兄|弟|师|先师|国师|弟子|门人|传人|后裔)$/;
+
+  function personMatchesToken(p, q) {
+    if (!p || !q || q.length < 2) return false;
+    if (p.id === q || p.canonicalName === q) return true;
+    if (p.posthumousTitle && p.posthumousTitle === q) return true;
+    if (Array.isArray(p.autoMatchForms) && p.autoMatchForms.includes(q)) return true;
+    if (Array.isArray(p.aliases)) {
+      for (let a = 0; a < p.aliases.length; a++) {
+        if (p.aliases[a] && p.aliases[a].name === q) return true;
+      }
+    }
+    if (p.surname && p.givenName && `${p.surname}${p.givenName}` === q) return true;
+    return false;
+  }
+
   /**
    * Match a free-text clan/teacher entry like "魏击（魏武侯）" or "卜子夏" back to canonical registry person.
    */
@@ -151,9 +168,13 @@
     const cleaned = String(rawText || '').trim();
     if (!cleaned) return null;
 
-    const candidates = [cleaned];
+    if (map.has(cleaned)) return map.get(cleaned);
+    for (const p of map.values()) {
+      if (personMatchesToken(p, cleaned)) return p;
+    }
+
     const base = cleaned.replace(/[（(][^）)]*[）)]/g, '').trim();
-    if (base && base !== cleaned) candidates.push(base);
+    const innerTokens = [];
     const parens = cleaned.match(/[（(]([^）)]+)[）)]/g) || [];
     for (let i = 0; i < parens.length; i++) {
       const inner = parens[i].slice(1, -1).trim();
@@ -161,23 +182,39 @@
       for (let k = 0; k < parts.length; k++) {
         const token = parts[k].trim();
         if (token.length >= 2 && !/^(?:祖父|一说|孙|子|传|协修|举主|太子傅|后裔|未立|还位)/.test(token)) {
-          candidates.push(token);
+          innerTokens.push(token);
         }
       }
     }
 
-    for (let c = 0; c < candidates.length; c++) {
-      const q = candidates[c];
-      if (!q || q.length < 2) continue;
-      if (map.has(q)) return map.get(q);
+    if (base && base !== cleaned && base.length >= 2) {
+      if (map.has(base)) return map.get(base);
+      const baseMatches = [];
       for (const p of map.values()) {
-        if (p.canonicalName === q) return p;
-        if (p.posthumousTitle && p.posthumousTitle === q) return p;
-        if (Array.isArray(p.autoMatchForms) && p.autoMatchForms.includes(q)) return p;
-        if (Array.isArray(p.aliases)) {
-          for (let a = 0; a < p.aliases.length; a++) {
-            if (p.aliases[a] && p.aliases[a].name === q) return p;
-          }
+        if (personMatchesToken(p, base)) baseMatches.push(p);
+      }
+      if (baseMatches.length === 1) return baseMatches[0];
+      if (baseMatches.length > 1) {
+        for (let i = 0; i < innerTokens.length; i++) {
+          const hit = baseMatches.find((p) => personMatchesToken(p, innerTokens[i]));
+          if (hit) return hit;
+        }
+        return baseMatches[0];
+      }
+    }
+
+    // Only accept inner parenthetical tokens when base is empty/generic or corroborated by the candidate,
+    // preventing anachronistic homonym links (e.g. "赵敬侯（赵章）" -> 安阳君赵章, "赵景子（赵成）" -> 安平君赵成).
+    const allowParenFallback = !base || GENERIC_CLAN_BASE_RE.test(base);
+    for (let i = 0; i < innerTokens.length; i++) {
+      const q = innerTokens[i];
+      if (map.has(q)) {
+        const direct = map.get(q);
+        if (allowParenFallback || personMatchesToken(direct, base)) return direct;
+      }
+      for (const p of map.values()) {
+        if (personMatchesToken(p, q) && (allowParenFallback || personMatchesToken(p, base))) {
+          return p;
         }
       }
     }

@@ -300,12 +300,24 @@
             target.volume = num;
           }
         }
+      } else if (key === 'year' && target.year === null) {
+        if (/^[+-]?\d+$/.test(val)) {
+          const num = Number(val);
+          if (
+            Number.isSafeInteger(num) &&
+            num !== 0 &&
+            num >= DEFAULT_MIN_YEAR &&
+            num <= DEFAULT_MAX_YEAR
+          ) {
+            target.year = num;
+          }
+        }
       }
     }
   }
 
   function parseBeatDeepLink(hashOrSearch) {
-    const result = { beatId: null, volume: null };
+    const result = { beatId: null, volume: null, year: null };
     if (typeof hashOrSearch !== 'string') return result;
     const raw = hashOrSearch.trim();
     if (!raw) return result;
@@ -373,14 +385,17 @@
     storedState = null,
     catalog = VOLUMES_CATALOG,
     beatById = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || {},
+    beatsIndex = (CATALOG_DATA && CATALOG_DATA.BEATS_INDEX) || [],
     defaultUrl = DEFAULT_DEMO_URL,
   } = {}) {
     const fromHash = parseBeatDeepLink(hash);
     const fromSearch = parseBeatDeepLink(search);
     const urlBeatId = fromHash.beatId || fromSearch.beatId;
     const urlVolume = fromHash.volume !== null ? fromHash.volume : fromSearch.volume;
+    const urlYear = fromHash.year !== null ? fromHash.year : fromSearch.year;
     const translationExpanded = Boolean(storedState && storedState.translationExpanded);
     const catalogList = Array.isArray(catalog) ? catalog : [];
+    const indexList = Array.isArray(beatsIndex) ? beatsIndex : [];
 
     const urlBeatEntry = lookupBeatEntry(beatById, urlBeatId);
     if (urlBeatEntry) {
@@ -404,6 +419,31 @@
           translationExpanded,
         };
       }
+    }
+
+    if (urlYear !== null) {
+      const yearBeat = indexList.find(
+        (b) => b && b.year === urlYear && typeof b.volumeUrl === 'string' && b.volumeUrl && typeof b.id === 'string' && b.id
+      );
+      if (yearBeat) {
+        return {
+          source: 'url',
+          volumeUrl: yearBeat.volumeUrl,
+          targetBeatId: yearBeat.id,
+          initialIndex: 0,
+          targetYear: urlYear,
+          translationExpanded,
+        };
+      }
+      return {
+        source: 'url',
+        volumeUrl: defaultUrl,
+        targetBeatId: '',
+        initialIndex: 0,
+        targetYear: urlYear,
+        syncMapOnBoot: false,
+        translationExpanded,
+      };
     }
 
     const storedBeatId = storedState && typeof storedState.beatId === 'string' ? storedState.beatId : '';
@@ -591,13 +631,10 @@
   }
 
   /**
-   * Single-pass, longest-match-first, XSS-safe highlighter for both places and historical persons.
-   * Guarantees zero nested or overlapping HTML tags; skipForms shield longer non-target names (e.g. 赵武侯).
+   * Compile the longest-match-first entity matcher once per beat/render call so multi-segment beats
+   * avoid recompiling the alternation RegExp on every text segment.
    */
-  function highlightEntitiesInText(plainText, places, personMatchers, skipForms, matchCollector) {
-    const text = String(plainText === null || plainText === undefined ? '' : plainText);
-    if (!text) return '';
-
+  function compileEntityMatcher(places, personMatchers, skipForms) {
     const tokenMap = new Map();
     const surfaces = [];
 
@@ -632,10 +669,31 @@
       }
     }
 
-    if (surfaces.length === 0) return escapeHtml(text);
+    if (surfaces.length === 0) return null;
 
     surfaces.sort((a, b) => b.length - a.length);
-    const re = new RegExp(surfaces.map(escapeRegex).join('|'), 'g');
+    return {
+      tokenMap,
+      regex: new RegExp(surfaces.map(escapeRegex).join('|'), 'g'),
+    };
+  }
+
+  /**
+   * Single-pass, longest-match-first, XSS-safe highlighter for both places and historical persons.
+   * Guarantees zero nested or overlapping HTML tags; skipForms shield longer non-target names (e.g. 赵武侯).
+   */
+  function highlightEntitiesInText(plainText, places, personMatchers, skipForms, matchCollector, compiledMatcher) {
+    const text = String(plainText === null || plainText === undefined ? '' : plainText);
+    if (!text) return '';
+
+    const compiled =
+      compiledMatcher === undefined
+        ? compileEntityMatcher(places, personMatchers, skipForms)
+        : compiledMatcher;
+    if (!compiled || !compiled.regex || !compiled.tokenMap) return escapeHtml(text);
+
+    const { tokenMap, regex: re } = compiled;
+    re.lastIndex = 0;
 
     let out = '';
     let lastIndex = 0;
@@ -701,6 +759,7 @@
    */
   function renderSegmentsHtml(segments, places) {
     const segs = Array.isArray(segments) ? segments : [];
+    const compiledMatcher = compileEntityMatcher(places, [], []);
     const notes = [];
     let html = '';
 
@@ -708,7 +767,7 @@
       const seg = segs[i];
       if (!seg || typeof seg.content !== 'string') continue;
       if (seg.type === 'text') {
-        html += highlightPlacesInText(seg.content, places);
+        html += highlightEntitiesInText(seg.content, places, [], [], null, compiledMatcher);
       } else if (seg.type === 'hu_note') {
         const noteIdx = notes.length;
         notes.push(seg.content);
@@ -799,6 +858,7 @@
     const expandAll = Boolean(options && options.expandAll);
     const personMatchers = Array.isArray(options && options.personMatchers) ? options.personMatchers : [];
     const skipForms = Array.isArray(options && options.skipForms) ? options.skipForms : [];
+    const compiledMatcher = compileEntityMatcher(places, personMatchers, skipForms);
     const matchedPersonsMap = new Map();
     const built = buildInterleavedParagraphs(segments, translation);
     const notes = [];
@@ -812,7 +872,14 @@
         const seg = para.segments[j];
         if (!seg || typeof seg.content !== 'string') continue;
         if (seg.type === 'text') {
-          classicalHtml += highlightEntitiesInText(seg.content, places, personMatchers, skipForms, matchedPersonsMap);
+          classicalHtml += highlightEntitiesInText(
+            seg.content,
+            places,
+            personMatchers,
+            skipForms,
+            matchedPersonsMap,
+            compiledMatcher
+          );
         } else if (seg.type === 'hu_note') {
           const noteIdx = notes.length;
           notes.push(seg.content);
@@ -886,6 +953,8 @@
     volumeUrl: DEFAULT_DEMO_URL,
     isCustomVolume: false,
     volumeFetchSeq: 0,
+    activeVolumeAbortController: null,
+    mapSyncedToBeat: true,
     beats: [],
     currentIndex: 0,
     currentYear: -403,
@@ -1462,6 +1531,7 @@
       }
     }
 
+    cancelPendingVolumeFetch();
     updateYearDisplay(parsed, eraLabel);
     if (state.els.panel) {
       state.els.panel.setAttribute('data-current-year', String(parsed));
@@ -1748,6 +1818,7 @@
       const parsedUrl = new URL(href);
       parsedUrl.searchParams.delete('beat');
       parsedUrl.searchParams.delete('vol');
+      parsedUrl.searchParams.delete('year');
       parsedUrl.hash = hash;
       return parsedUrl.toString();
     } catch (_) {
@@ -1903,11 +1974,20 @@
         return;
       }
       loadVolumeByUrl(volEntry.url, { initialIndex: 0, syncMap: true });
+      return;
+    }
+
+    if (parsed.year !== null) {
+      setYear(parsed.year, { syncMap: true });
     }
   }
 
-  function selectBeat(index, { syncMap = true, emitEvent = true, persist = true, syncUrl = true } = {}) {
+  function selectBeat(
+    index,
+    { syncMap = true, emitEvent = true, persist = true, syncUrl = true, _fromLoadVolume = false } = {}
+  ) {
     if (!state.beats.length) return null;
+    if (!_fromLoadVolume) cancelPendingVolumeFetch();
     const clamped = clampBeatIndex(index, state.beats.length);
     const beat = state.beats[clamped];
     if (!beat) return null;
@@ -2040,6 +2120,7 @@
       }
     }
 
+    state.mapSyncedToBeat = Boolean(syncMap);
     if (syncMap) {
       syncAtlasToYear(beat.year, beat);
     }
@@ -2052,19 +2133,24 @@
         total: state.beats.length,
         volume: beat.volume,
         renderMs: state.lastRenderMs,
+        syncMap: Boolean(syncMap),
       });
     }
 
     return beat;
   }
 
-  function loadVolume(volumeData, { initialIndex = 0, syncMap = true, sourceUrl = '', custom = false } = {}) {
+  function loadVolume(
+    volumeData,
+    { initialIndex = 0, syncMap = true, sourceUrl = '', custom = false, persist = true, syncUrl = true, _fromFetch = false } = {}
+  ) {
     const beats = Array.isArray(volumeData)
       ? volumeData
       : volumeData && Array.isArray(volumeData.beats)
         ? volumeData.beats
         : [];
     if (!beats.length) return false;
+    if (!_fromFetch) cancelPendingVolumeFetch();
 
     state.beats = beats;
     state.volumeTitle =
@@ -2090,7 +2176,7 @@
     }
 
     renderBeatChips();
-    selectBeat(initialIndex, { syncMap, emitEvent: true });
+    selectBeat(initialIndex, { syncMap, emitEvent: true, persist, syncUrl, _fromLoadVolume: true });
     return true;
   }
 
@@ -2101,26 +2187,66 @@
     return `${url}?v=${ver}`;
   }
 
+  function fetchOptionsForUrl(versionedUrl, rawUrl) {
+    const isVersioned =
+      typeof versionedUrl === 'string' &&
+      (versionedUrl !== rawUrl || /[?&]v=[^&]+/.test(versionedUrl));
+    return isVersioned ? {} : { cache: 'no-cache' };
+  }
+
+  function cancelPendingVolumeFetch() {
+    const controller = state.activeVolumeAbortController;
+    state.activeVolumeAbortController = null;
+    state.volumeFetchSeq += 1;
+    if (controller && typeof controller.abort === 'function') {
+      try {
+        controller.abort();
+      } catch (_) {}
+    }
+    if (state.els.volumeSelect) {
+      state.els.volumeSelect.disabled = false;
+    }
+  }
+
+  function resolveVolumeLabelForUrl(url) {
+    const entry = VOLUMES_CATALOG.find((item) => item && item.url === url);
+    if (entry && entry.title) return entry.title;
+    if (entry && entry.label) return `《资治通鉴》${entry.label}`;
+    return '《资治通鉴》卷次数据';
+  }
+
   function loadVolumeByUrl(url, options = {}) {
     if (!url || url === '__custom__' || typeof fetch !== 'function') {
       return Promise.resolve(false);
     }
+    cancelPendingVolumeFetch();
     const initialIndex = Number.isInteger(options.initialIndex) ? options.initialIndex : 0;
     const targetBeatId = typeof options.targetBeatId === 'string' ? options.targetBeatId : '';
     const targetPosition =
       options.targetPosition === 'last' ? 'last' : options.targetPosition === 'first' ? 'first' : '';
     const syncMap = options.syncMap !== undefined ? Boolean(options.syncMap) : true;
+    const persist = options.persist !== undefined ? Boolean(options.persist) : true;
+    const syncUrl = options.syncUrl !== undefined ? Boolean(options.syncUrl) : true;
     const seq = ++state.volumeFetchSeq;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    state.activeVolumeAbortController = controller;
     const selectEl = state.els.volumeSelect;
     if (selectEl) selectEl.disabled = true;
 
-    return fetch(withAssetVersion(url), { cache: 'no-cache' })
+    const versionedUrl = withAssetVersion(url);
+    const fetchOpts = fetchOptionsForUrl(versionedUrl, url);
+    if (controller) fetchOpts.signal = controller.signal;
+
+    return fetch(versionedUrl, fetchOpts)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data) => {
         if (seq !== state.volumeFetchSeq) return false;
+        if (state.activeVolumeAbortController === controller) {
+          state.activeVolumeAbortController = null;
+        }
         const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
         let resolvedIndex = initialIndex;
         if (targetBeatId) {
@@ -2131,10 +2257,18 @@
         } else if (targetPosition === 'first') {
           resolvedIndex = 0;
         }
-        return loadVolume(data, { initialIndex: resolvedIndex, syncMap, sourceUrl: url, custom: false });
+        return loadVolume(data, {
+          initialIndex: resolvedIndex,
+          syncMap,
+          sourceUrl: url,
+          custom: false,
+          persist,
+          syncUrl,
+          _fromFetch: true,
+        });
       })
       .catch((err) => {
-        if (seq !== state.volumeFetchSeq) return false;
+        if ((err && err.name === 'AbortError') || seq !== state.volumeFetchSeq) return false;
         if (typeof options.onError === 'function') {
           options.onError(err);
         } else if (state.els.yearFeedback) {
@@ -2144,6 +2278,9 @@
         return false;
       })
       .finally(() => {
+        if (state.activeVolumeAbortController === controller) {
+          state.activeVolumeAbortController = null;
+        }
         if (selectEl && seq === state.volumeFetchSeq) {
           selectEl.disabled = false;
         }
@@ -3046,6 +3183,7 @@
       let bootUrl;
       let bootTargetBeatId = '';
       let bootInitialIndex = 0;
+      let bootSyncMap = true;
 
       if (hasExplicitDemoUrl) {
         bootUrl = options.demoUrl;
@@ -3056,27 +3194,54 @@
           storedState: readStoredReaderState(),
           catalog: VOLUMES_CATALOG,
           beatById: CATALOG_DATA ? CATALOG_DATA.BEAT_BY_ID : {},
+          beatsIndex: CATALOG_DATA ? CATALOG_DATA.BEATS_INDEX : [],
           defaultUrl: DEFAULT_DEMO_URL,
         });
         state.translationExpanded = Boolean(target.translationExpanded);
         bootUrl = target.volumeUrl || DEFAULT_DEMO_URL;
         bootTargetBeatId = target.targetBeatId || '';
         bootInitialIndex = Number.isInteger(target.initialIndex) ? target.initialIndex : 0;
+        bootSyncMap = target.syncMapOnBoot !== false;
       }
 
-      loadVolumeByUrl(bootUrl, {
-        initialIndex: bootInitialIndex,
-        targetBeatId: bootTargetBeatId,
-        syncMap: true,
-        onError: (err) => {
-          if (state.els.beatTitle) {
-            state.els.beatTitle.textContent = '未能自动载入《资治通鉴》卷一';
-          }
-          if (state.els.classicalBody) {
-            state.els.classicalBody.textContent = `加载 ${bootUrl} 失败（${err.message}）。请通过本地 HTTP 服务打开本页。`;
-          }
-        },
-      });
+      const bootLabel = resolveVolumeLabelForUrl(bootUrl);
+      const runBootLoad = () => {
+        if (state.els.beatTitle) {
+          state.els.beatTitle.textContent = `正在载入 ${bootLabel}…`;
+        }
+        loadVolumeByUrl(bootUrl, {
+          initialIndex: bootInitialIndex,
+          targetBeatId: bootTargetBeatId,
+          syncMap: bootSyncMap,
+          syncUrl: bootSyncMap,
+          persist: bootSyncMap,
+          onError: (err) => {
+            if (state.els.beatTitle) {
+              state.els.beatTitle.textContent = `未能载入 ${bootLabel}`;
+            }
+            if (state.els.classicalBody) {
+              const body = state.els.classicalBody;
+              body.textContent = '';
+              const msg = document.createElement('p');
+              msg.className = 'tj-load-error-msg';
+              const detail = err && err.message ? err.message : '网络异常';
+              msg.textContent = `加载 ${bootLabel} 失败（${detail}）。请检查网络连接后重试。`;
+              const retryBtn = document.createElement('button');
+              retryBtn.type = 'button';
+              retryBtn.className = 'tj-retry-load-btn tj-step-btn';
+              retryBtn.textContent = '重试加载';
+              retryBtn.addEventListener('click', () => {
+                retryBtn.disabled = true;
+                retryBtn.textContent = '正在重试…';
+                runBootLoad();
+              });
+              body.appendChild(msg);
+              body.appendChild(retryBtn);
+            }
+          },
+        });
+      };
+      runBootLoad();
     }
   }
 
@@ -3107,6 +3272,7 @@
     resolveViewportFocusFracs,
     resolveMobileSheetSnap,
     buildBeatPersonMatchers,
+    compileEntityMatcher,
     highlightEntitiesInText,
     highlightPlacesInText,
     renderSegmentsHtml,
@@ -3117,6 +3283,7 @@
     mount,
     loadVolume,
     loadVolumeByUrl,
+    isVolumeLoading: () => Boolean(state.activeVolumeAbortController),
     setPersonRegistry,
     selectBeat,
     stepBeat,
@@ -3150,6 +3317,7 @@
       collapsed: state.collapsed,
       dockSide: state.dockSide,
       mobileSheet: state.mobileSheet,
+      mapSyncedToBeat: state.mapSyncedToBeat,
       lastRenderMs: state.lastRenderMs,
       shareUrl: getCurrentBeatShareUrl(),
     }),

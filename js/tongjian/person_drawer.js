@@ -198,6 +198,8 @@
   const state = {
     mounted: false,
     loaded: false,
+    loadingPromise: null,
+    personsUrl: DEFAULT_PERSONS_URL,
     open: false,
     personsList: [],
     personsById: new Map(),
@@ -488,6 +490,14 @@
 
   function openPerson(idOrName, options = {}) {
     const t0 = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+    if (!state.loaded && state.personsById.size === 0 && state.mounted && typeof fetch === 'function') {
+      loadPersons(state.personsUrl).then((ok) => {
+        if (ok && idOrName) {
+          openPerson(idOrName, options);
+        }
+      });
+      return null;
+    }
     const person = resolvePersonByIdOrName(idOrName, state.personsById);
     if (!person) return null;
 
@@ -502,19 +512,34 @@
       }
     }
 
-    // Save reader scrollTop when entering Person Wiki from Reader mode
+    // Save reader scrollTop when entering Person Wiki from Reader (or inherit from Faction mode)
     const panel = state.els.panel;
-    const wasInFaction = Boolean(panel && panel.classList.contains('tj-faction-mode'));
-    if (!state.open && !wasInFaction) {
-      const readerScroll = document.getElementById('tj-reader-scroll');
-      if (readerScroll) state.savedReaderScrollTop = readerScroll.scrollTop;
+    const fac = getFactionApi();
+    const wasInFaction = Boolean(
+      (panel && panel.classList.contains('tj-faction-mode')) ||
+        (fac && typeof fac.getState === 'function' && fac.getState().viewMode === 'faction')
+    );
+    if (!state.open) {
+      if (wasInFaction && fac && typeof fac.getState === 'function') {
+        const fs = fac.getState();
+        if (Number.isFinite(fs.savedReaderScrollTop)) {
+          state.savedReaderScrollTop = fs.savedReaderScrollTop;
+        }
+      } else {
+        const readerScroll = document.getElementById('tj-reader-scroll');
+        if (readerScroll) state.savedReaderScrollTop = readerScroll.scrollTop;
+      }
     }
 
-    // Quietly exit faction mode if it was active so modes stay mutually exclusive
-    if (wasInFaction && panel) {
-      panel.classList.remove('tj-faction-mode');
-      const facView = document.getElementById('tj-faction-view');
-      if (facView) facView.setAttribute('data-open', 'false');
+    // Hand off cleanly via FactionDrawer API so its internal state.viewMode never drifts from DOM
+    if (wasInFaction) {
+      if (fac && typeof fac.setMode === 'function') {
+        fac.setMode('reader', { restoreScroll: false });
+      } else if (panel) {
+        panel.classList.remove('tj-faction-mode');
+        const facView = document.getElementById('tj-faction-view');
+        if (facView) facView.setAttribute('data-open', 'false');
+      }
     }
 
     if (options.pushHop && state.open && state.activePerson && state.activePerson.id !== person.id) {
@@ -679,10 +704,18 @@
         if (state.activePerson) {
           if (!state.open) openPerson(state.activePerson.id, { surface: state.activeSurface, keepHistory: true });
         } else {
-          // Pick first matched person in current beat, or fallback to Wei Si
-          const firstTag = document.querySelector('#tj-reader-scroll .tj-person-tag');
-          const pid = (firstTag && firstTag.getAttribute('data-person-id')) || (state.personsList[0] && state.personsList[0].id);
-          if (pid) openPerson(pid);
+          const openFirstAvailable = () => {
+            const firstTag = document.querySelector('#tj-reader-scroll .tj-person-tag');
+            const pid = (firstTag && firstTag.getAttribute('data-person-id')) || (state.personsList[0] && state.personsList[0].id);
+            if (pid) openPerson(pid);
+          };
+          if (!state.loaded && state.personsList.length === 0) {
+            loadPersons(state.personsUrl).then((ok) => {
+              if (ok) openFirstAvailable();
+            });
+          } else {
+            openFirstAvailable();
+          }
         }
       });
     }
@@ -774,6 +807,35 @@
         state.currentBeats = d.beats;
       }
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !state.open) return;
+      const target = e.target;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const huPop = document.getElementById('tj-hu-popover');
+      if (huPop && !huPop.classList.contains('is-hidden')) return;
+      const aboutModal = document.getElementById('tj-about-modal');
+      if (aboutModal && !aboutModal.classList.contains('is-hidden')) return;
+      if (
+        typeof window !== 'undefined' &&
+        window.TongjianAboutModal &&
+        typeof window.TongjianAboutModal.isOpen === 'function' &&
+        window.TongjianAboutModal.isOpen()
+      ) {
+        return;
+      }
+      const impDrawer = document.getElementById('tj-import-drawer');
+      if (impDrawer && !impDrawer.classList.contains('is-hidden')) return;
+      closePerson({ restoreScroll: true });
+    });
   }
 
   function withAssetVersion(url) {
@@ -783,9 +845,17 @@
     return `${url}?v=${ver}`;
   }
 
-  function loadPersons(url = DEFAULT_PERSONS_URL) {
+  function loadPersons(url = state.personsUrl || DEFAULT_PERSONS_URL) {
     if (typeof fetch !== 'function') return Promise.resolve(false);
-    return fetch(withAssetVersion(url), { cache: 'no-cache' })
+    const resolvedUrl = url || DEFAULT_PERSONS_URL;
+    state.personsUrl = resolvedUrl;
+    if (state.loadingPromise) return state.loadingPromise;
+
+    const versionedUrl = withAssetVersion(resolvedUrl);
+    const fetchOpts =
+      versionedUrl !== resolvedUrl || /[?&]v=[^&]+/.test(versionedUrl) ? undefined : { cache: 'no-cache' };
+
+    state.loadingPromise = fetch(versionedUrl, fetchOpts)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -811,7 +881,14 @@
         }
         return true;
       })
-      .catch(() => false);
+      .catch(() => {
+        state.loaded = false;
+        return false;
+      })
+      .finally(() => {
+        state.loadingPromise = null;
+      });
+    return state.loadingPromise;
   }
 
   function mount(options = {}) {

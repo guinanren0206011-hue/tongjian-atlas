@@ -1082,7 +1082,11 @@
 
   function loadFactionsData(url) {
     if (typeof fetch !== 'function') return Promise.resolve(false);
-    return fetch(withAssetVersion(url || DEFAULT_FACTIONS_URL), { cache: 'no-cache' })
+    const rawUrl = url || DEFAULT_FACTIONS_URL;
+    const versionedUrl = withAssetVersion(rawUrl);
+    const fetchOpts =
+      versionedUrl !== rawUrl || /[?&]v=[^&]+/.test(versionedUrl) ? undefined : { cache: 'no-cache' };
+    return fetch(versionedUrl, fetchOpts)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -1173,6 +1177,22 @@
     };
   }
 
+  function ensureUpstreamGenealogyHydrated(record) {
+    const app = getAtlasApp();
+    if (!app || !record) return;
+    const needsGenealogy =
+      typeof app._isGenealogyLoaded === 'function'
+        ? !app._isGenealogyLoaded()
+        : typeof app._resolvePolity !== 'function';
+    const needsLore = typeof app._isLoreDetailLoaded === 'function' ? !app._isLoreDetailLoaded() : true;
+    if (!needsGenealogy && !needsLore) return;
+    preloadUpstreamGenealogy().then((ok) => {
+      if (ok && state.viewMode === 'faction' && state.activeRecord === record) {
+        renderFactionView(record);
+      }
+    });
+  }
+
   function setSubtab(subtab) {
     const next = subtab === 'genealogy' ? 'genealogy' : 'jishibenmo';
     state.activeSubtab = next;
@@ -1188,6 +1208,9 @@
     if (paneJsbm) paneJsbm.classList.toggle('is-hidden', next !== 'jishibenmo');
     if (paneGen) paneGen.classList.toggle('is-hidden', next !== 'genealogy');
     if (view) view.setAttribute('data-subtab', next);
+    if (next === 'genealogy' && state.activeRecord) {
+      ensureUpstreamGenealogyHydrated(state.activeRecord);
+    }
   }
 
   function syncModeTabsUi() {
@@ -1204,12 +1227,13 @@
     } = state.els;
     if (!panel) return;
     const isFaction = state.viewMode === 'faction';
+    const isPerson = panel.classList.contains('tj-person-mode');
     panel.classList.toggle('tj-faction-mode', isFaction);
     panel.setAttribute('data-view-mode', state.viewMode);
 
     if (tabReader) {
-      tabReader.classList.toggle('is-active', !isFaction);
-      tabReader.setAttribute('aria-selected', String(!isFaction));
+      tabReader.classList.toggle('is-active', !isFaction && !isPerson);
+      tabReader.setAttribute('aria-selected', String(!isFaction && !isPerson));
     }
     if (tabFactionGroup) {
       tabFactionGroup.classList.toggle('is-active', isFaction);
@@ -1559,15 +1583,8 @@
       state.els.view.setAttribute('data-open-ms', String(state.lastOpenMs));
     }
 
-    // If upstream genealogy / lore detail wasn't ready yet, hydrate silently in background
-    const app = getAtlasApp();
-    if (app && (!app._isLoreDetailLoaded || !app._isLoreDetailLoaded() || typeof app._resolvePolity !== 'function')) {
-      preloadUpstreamGenealogy().then((ok) => {
-        if (ok && state.viewMode === 'faction' && state.activeRecord === record) {
-          renderFactionView(record);
-        }
-      });
-    }
+    // Lazily hydrate upstream genealogy & lore detail on demand instead of contending with initial boot
+    ensureUpstreamGenealogyHydrated(record);
 
     window.dispatchEvent(
       new CustomEvent('tongjian:faction-open', {
@@ -1701,6 +1718,7 @@
   }
 
   function returnToPreviousOrigin() {
+    state.jumpSeq += 1;
     const origin = popJumpHistory(state.jumpHistory);
     renderBacklinkBar();
     if (!origin) return false;
@@ -2164,6 +2182,12 @@
       }
     });
 
+    window.addEventListener('tongjian:person-open', () => {
+      if (state.viewMode === 'faction') {
+        setMode('reader', { restoreScroll: false });
+      }
+    });
+
     // Escape closes Faction Wiki tab; Alt + ArrowLeft returns to Obsidian-style backlink origin
     window.addEventListener('keydown', (e) => {
       if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.key === 'ArrowLeft') {
@@ -2285,10 +2309,6 @@
         }
         bindEvents();
         loadFactionsData(options.factionsUrl || DEFAULT_FACTIONS_URL);
-        // Warm up upstream atlas_genealogy.js + lore_detail.js in background so click-to-open is < 5 ms
-        setTimeout(() => {
-          preloadUpstreamGenealogy();
-        }, 200);
         return;
       }
       if (attempt < 40) {

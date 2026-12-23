@@ -3603,22 +3603,19 @@
     hookAtlasTypographySync(getAtlasApp());
     ensureConquestHudDom();
 
-    if (typeof fetch === 'function') {
-      const fetchFallback = () => {
-        if (state.volumeBeats.length > 0) return;
-        fetch(withAssetVersion(DEFAULT_DEMO_URL), { cache: 'no-cache' })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
-            if (beats.length && state.volumeBeats.length === 0) setVolumeBeats(beats);
-          })
-          .catch(() => {});
-      };
-      if (typeof window !== 'undefined' && window.TongjianReader) {
-        setTimeout(fetchFallback, 600);
-      } else {
-        fetchFallback();
-      }
+    // Standalone overlay mode only: when TongjianReader is present, it owns initial volume loading
+    // and delivers beats via setVolumeBeats() + tongjian:beat-change, avoiding duplicate Slow-4G fetches.
+    if (typeof fetch === 'function' && !(typeof window !== 'undefined' && window.TongjianReader)) {
+      const versionedUrl = withAssetVersion(DEFAULT_DEMO_URL);
+      const fetchOpts =
+        versionedUrl !== DEFAULT_DEMO_URL || /[?&]v=[^&]+/.test(versionedUrl) ? undefined : { cache: 'no-cache' };
+      fetch(versionedUrl, fetchOpts)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const beats = Array.isArray(data) ? data : data && Array.isArray(data.beats) ? data.beats : [];
+          if (beats.length && state.volumeBeats.length === 0) setVolumeBeats(beats);
+        })
+        .catch(() => {});
     }
 
     window.addEventListener('tongjian:beat-change', (ev) => {
@@ -3627,6 +3624,7 @@
       if (Array.isArray(detail.beats) && detail.beats.length) {
         state.volumeBeats = detail.beats;
       }
+      if (detail.syncMap === false) return;
       if (detail.beat) renderBeat(detail.beat, { animate: true });
     });
 
@@ -3676,8 +3674,14 @@
     });
 
     if (window.TongjianReader && typeof window.TongjianReader.getState === 'function') {
+      if (state.volumeBeats.length === 0 && typeof window.TongjianReader.getBeats === 'function') {
+        const existingBeats = window.TongjianReader.getBeats();
+        if (Array.isArray(existingBeats) && existingBeats.length) {
+          state.volumeBeats = existingBeats;
+        }
+      }
       const rs = window.TongjianReader.getState();
-      if (rs && rs.currentBeat) {
+      if (rs && rs.currentBeat && rs.mapSyncedToBeat !== false) {
         renderBeat(rs.currentBeat, { animate: true });
       }
     }
