@@ -180,7 +180,30 @@
           "label": "秦伐韩取鄢"
         }
       ],
-      "shortTitle": "秦取鄢·孟子论定于一"
+      "shortTitle": "秦取鄢·孟子论定于一",
+      "persons": [
+        {
+          "personId": "wei_ying",
+          "surfaceForms": [
+            "魏惠王"
+          ],
+          "roleInBeat": "薨逝，子魏襄王嗣立"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "襄王"
+          ],
+          "roleInBeat": "嗣立为魏王 · 见孟子问天下恶乎定"
+        },
+        {
+          "personId": "meng_ke",
+          "surfaceForms": [
+            "孟子"
+          ],
+          "roleInBeat": "入见魏襄王 · 论天下定于一与不嗜杀人"
+        }
+      ]
     },
     {
       "id": "tj_v003_b03",
@@ -502,8 +525,24 @@
       ],
       "persons": [
         {
+          "personId": "su_qin",
+          "surfaceForms": [
+            "苏秦"
+          ],
+          "roleInBeat": "在齐与大夫争宠遇刺而卒"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "魏襄王",
+            "魏王"
+          ],
+          "roleInBeat": "听张仪游说背弃从约 · 请成于秦"
+        },
+        {
           "personId": "zhang_yi",
           "surfaceForms": [
+            "张仪",
             "仪"
           ],
           "roleInBeat": "说魏襄王背从请成 · 归复相秦"
@@ -956,8 +995,16 @@
       ],
       "persons": [
         {
+          "personId": "qin_huiwenwang",
+          "surfaceForms": [
+            "秦惠王"
+          ],
+          "roleInBeat": "廷议采司马错计 · 起兵伐灭巴蜀"
+        },
+        {
           "personId": "sima_cuo",
           "surfaceForms": [
+            "司马错",
             "错"
           ],
           "roleInBeat": "廷辩胜张仪 · 率师伐灭巴蜀"
@@ -965,9 +1012,40 @@
         {
           "personId": "zhang_yi",
           "surfaceForms": [
+            "张仪",
             "仪"
           ],
           "roleInBeat": "主张伐韩临二周 · 计未获采"
+        },
+        {
+          "personId": "su_qin",
+          "surfaceForms": [
+            "苏秦"
+          ],
+          "roleInBeat": "既死，弟苏代、苏厉继以游说显于诸侯"
+        },
+        {
+          "personId": "su_dai",
+          "surfaceForms": [
+            "苏代"
+          ],
+          "roleInBeat": "与子之结姻 · 使齐归而激燕王哙专任子之"
+        },
+        {
+          "personId": "yan_wangkuai",
+          "surfaceForms": [
+            "燕王哙",
+            "燕王",
+            "哙"
+          ],
+          "roleInBeat": "惑于苏代、鹿毛寿之言 · 让国于相子之而反为臣"
+        },
+        {
+          "personId": "zi_zhi",
+          "surfaceForms": [
+            "子之"
+          ],
+          "roleInBeat": "由燕相受禅南面行王事 · 专决燕政"
         },
         {
           "personId": "qi_xuanwang",
@@ -1002,7 +1080,16 @@
         }
       ],
       "translation": "[1]周慎靓王去世，其子姬延即位为周赧王。",
-      "shortTitle": "周慎靓王崩·赧王立"
+      "shortTitle": "周慎靓王崩·赧王立",
+      "persons": [
+        {
+          "personId": "zhou_nanwang",
+          "surfaceForms": [
+            "赧王延"
+          ],
+          "roleInBeat": "嗣周慎靓王立为东周末代天子"
+        }
+      ]
     },
     {
       "id": "tj_v003_b07",
@@ -1354,11 +1441,58 @@
       ],
       "persons": [
         {
+          "personId": "han_xiangwang",
+          "surfaceForms": [
+            "韩太子仓"
+          ],
+          "roleInBeat": "岸门败后以韩国太子入质于秦以和"
+        },
+        {
+          "personId": "zi_zhi",
+          "surfaceForms": [
+            "子之"
+          ],
+          "excludeForms": [
+            "父子之位"
+          ],
+          "roleInBeat": "为燕王三年国大乱 · 齐破燕时被执遭醢"
+        },
+        {
+          "personId": "yan_wangkuai",
+          "surfaceForms": [
+            "燕王哙"
+          ],
+          "roleInBeat": "让国致燕大乱 · 齐军破燕时被杀"
+        },
+        {
+          "personId": "yan_zhaowang",
+          "surfaceForms": [
+            "太子平",
+            "太子"
+          ],
+          "roleInBeat": "与将军市被谋攻子之不克"
+        },
+        {
           "personId": "qi_xuanwang",
           "surfaceForms": [
+            "齐宣王",
             "齐王"
           ],
-          "roleInBeat": "命章子五旬破燕 · 不听孟子谏而致燕叛"
+          "roleInBeat": "命章子五旬破燕 · 不听孟子谏而致燕叛 · 是岁薨逝"
+        },
+        {
+          "personId": "meng_ke",
+          "surfaceForms": [
+            "孟子"
+          ],
+          "roleInBeat": "以文武仁政谏齐宣王勿毁燕宗庙 · 折陈贾周公之喻"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "湣王地"
+          ],
+          "roleInBeat": "齐宣王薨，嗣立为齐湣王"
         }
       ],
       "shortTitle": "秦侵义渠·齐破燕"
@@ -1643,6 +1777,13 @@
       ],
       "persons": [
         {
+          "personId": "chuli_ji",
+          "surfaceForms": [
+            "右更疾"
+          ],
+          "roleInBeat": "以秦右更帅师伐赵拔蔺，虏赵将庄豹"
+        },
+        {
           "personId": "qin_huiwenwang",
           "surfaceForms": [
             "秦王"
@@ -1657,11 +1798,35 @@
           "roleInBeat": "贪商于六百里绝齐 · 怒遣屈匄伐秦"
         },
         {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "遭楚使宋遗北骂大怒 · 折节事秦合交"
+        },
+        {
           "personId": "zhang_yi",
           "surfaceForms": [
+            "张仪",
             "仪"
           ],
           "roleInBeat": "诈献商于六百里离间齐楚"
+        },
+        {
+          "personId": "chen_zhen",
+          "surfaceForms": [
+            "陈轸",
+            "陈子",
+            "轸"
+          ],
+          "roleInBeat": "独弔商于之诈 · 屡谏楚怀王勿绝齐攻秦皆不听"
+        },
+        {
+          "personId": "qu_gai",
+          "surfaceForms": [
+            "屈匄"
+          ],
+          "roleInBeat": "奉楚怀王命帅师西伐秦"
         }
       ],
       "shortTitle": "秦拔赵蔺·商于欺楚"
@@ -1970,6 +2135,50 @@
             "楚王"
           ],
           "roleInBeat": "丹阳蓝田连败失汉中 · 割两城请平于秦"
+        },
+        {
+          "personId": "qu_gai",
+          "surfaceForms": [
+            "屈匄"
+          ],
+          "roleInBeat": "丹阳之战兵败被秦所虏"
+        },
+        {
+          "personId": "yan_zhaowang",
+          "surfaceForms": [
+            "太子平",
+            "昭王"
+          ],
+          "roleInBeat": "破燕之后嗣立 · 卑身厚币师事郭隗，任乐毅以国政"
+        },
+        {
+          "personId": "guo_wei",
+          "surfaceForms": [
+            "郭隗",
+            "隗"
+          ],
+          "roleInBeat": "以千金市马骨之喻劝燕昭王招贤 · 获尊为师"
+        },
+        {
+          "personId": "yue_yi",
+          "surfaceForms": [
+            "乐毅"
+          ],
+          "roleInBeat": "闻燕昭王招贤自魏往投 · 拜为亚卿任国政"
+        },
+        {
+          "personId": "han_xuanhuiwang",
+          "surfaceForms": [
+            "韩宣惠王"
+          ],
+          "roleInBeat": "薨逝，子韩襄王仓嗣立"
+        },
+        {
+          "personId": "han_xiangwang",
+          "surfaceForms": [
+            "襄王仓"
+          ],
+          "roleInBeat": "嗣韩宣惠王立为韩襄王"
         }
       ],
       "shortTitle": "丹阳取汉中·燕筑台"
@@ -2562,6 +2771,7 @@
         {
           "personId": "qin_huiwenwang",
           "surfaceForms": [
+            "秦惠王",
             "秦王"
           ],
           "excludeForms": [
@@ -2570,11 +2780,57 @@
           "roleInBeat": "封张仪为武信君遣说六国 · 是岁薨逝"
         },
         {
+          "personId": "qin_wuwang",
+          "surfaceForms": [
+            "武王"
+          ],
+          "roleInBeat": "嗣秦惠王立 · 素不悦张仪，致诸侯畔衡复从"
+        },
+        {
           "personId": "chu_huaiwang",
           "surfaceForms": [
+            "楚怀王",
             "楚王"
           ],
           "roleInBeat": "囚张仪旋听郑袖赦之 · 复许连横"
+        },
+        {
+          "personId": "zhang_yi",
+          "surfaceForms": [
+            "张仪",
+            "仪",
+            "武信君"
+          ],
+          "roleInBeat": "游说楚韩齐赵燕行连横 · 惠王薨而纵约复兴"
+        },
+        {
+          "personId": "jin_shang",
+          "surfaceForms": [
+            "靳尚"
+          ],
+          "roleInBeat": "楚怀王嬖臣 · 以秦女夺宠之说动郑袖营救张仪"
+        },
+        {
+          "personId": "zheng_xiu",
+          "surfaceForms": [
+            "郑袖",
+            "袖"
+          ],
+          "roleInBeat": "楚怀王幸姬 · 听靳尚言日夜泣谏赦免张仪"
+        },
+        {
+          "personId": "han_xiangwang",
+          "surfaceForms": [
+            "韩王"
+          ],
+          "roleInBeat": "受张仪威吓暂许事秦连横"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "听张仪连横之说暂许事秦"
         },
         {
           "personId": "zhao_wulingwang",
@@ -2584,11 +2840,11 @@
           "roleInBeat": "闻张仪虚声恐吓暂许连横"
         },
         {
-          "personId": "zhang_yi",
+          "personId": "yan_zhaowang",
           "surfaceForms": [
-            "仪"
+            "燕王"
           ],
-          "roleInBeat": "游说楚韩齐赵燕行连横 · 惠王薨而纵约复兴"
+          "roleInBeat": "受张仪游说请献常山之尾五城以和"
         }
       ],
       "shortTitle": "张仪连横·秦惠王薨"
@@ -2933,18 +3189,93 @@
       ],
       "persons": [
         {
+          "personId": "qin_wuwang",
+          "surfaceForms": [
+            "秦武王",
+            "秦王"
+          ],
+          "roleInBeat": "遣张仪之魏 · 命甘茂诛蜀相陈庄并与魏襄王会于临晋"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "憎张仪而伐魏 · 闻楚使之言乃解兵还"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "梁王",
+            "魏王"
+          ],
+          "roleInBeat": "任张仪相魏以解齐师 · 与秦武王会于临晋"
+        },
+        {
           "personId": "zhang_yi",
           "surfaceForms": [
+            "张仪",
             "仪"
           ],
           "roleInBeat": "辞秦相魏并遣舍人借楚使退齐 · 卒于魏"
         },
         {
+          "personId": "su_qin",
+          "surfaceForms": [
+            "苏秦"
+          ],
+          "roleInBeat": "与张仪、公孙衍并称纵横名家，孟子与扬雄皆论其术"
+        },
+        {
           "personId": "gongsun_yan",
           "surfaceForms": [
+            "公孙衍",
+            "犀首",
             "衍"
           ],
           "roleInBeat": "纵横名家 · 与张仪苏秦并著"
+        },
+        {
+          "personId": "su_dai",
+          "surfaceForms": [
+            "苏代"
+          ],
+          "roleInBeat": "列举战国后期游说辩士"
+        },
+        {
+          "personId": "lou_huan",
+          "surfaceForms": [
+            "楼缓"
+          ],
+          "roleInBeat": "列举战国后期游说辩士"
+        },
+        {
+          "personId": "meng_ke",
+          "surfaceForms": [
+            "孟子"
+          ],
+          "roleInBeat": "驳公孙衍张仪为大丈夫之说 · 阐富贵不能淫之义"
+        },
+        {
+          "personId": "gan_mao",
+          "surfaceForms": [
+            "甘茂"
+          ],
+          "roleInBeat": "奉秦武王命入蜀诛杀蜀相陈庄"
+        },
+        {
+          "personId": "zhao_wulingwang",
+          "surfaceForms": [
+            "赵武灵王"
+          ],
+          "roleInBeat": "纳吴广女孟姚为惠后，生少子赵何"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "子何"
+          ],
+          "roleInBeat": "赵武灵王与惠后孟姚所生之少子"
         }
       ],
       "shortTitle": "张仪卒·甘茂平蜀"
@@ -2976,7 +3307,16 @@
         }
       ],
       "translation": "[1]秦国初次设置丞相官职，任命樗里疾为右丞相。",
-      "shortTitle": "秦初置丞相"
+      "shortTitle": "秦初置丞相",
+      "persons": [
+        {
+          "personId": "chuli_ji",
+          "surfaceForms": [
+            "樗里疾"
+          ],
+          "roleInBeat": "秦初置丞相，拜为右丞相"
+        }
+      ]
     },
     {
       "id": "tj_v003_b13",
@@ -3160,8 +3500,44 @@
       ],
       "persons": [
         {
+          "personId": "qin_wuwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "迎甘茂于息壤定盟 · 遣其帅师伐韩宜阳"
+        },
+        {
+          "personId": "gan_mao",
+          "surfaceForms": [
+            "甘茂"
+          ],
+          "roleInBeat": "引曾参杀人、魏文侯任乐羊之喻与秦武王盟于息壤 · 帅师伐宜阳"
+        },
+        {
+          "personId": "chuli_ji",
+          "surfaceForms": [
+            "樗里子"
+          ],
+          "roleInBeat": "甘茂虑其与公孙奭在朝挟韩议己"
+        },
+        {
+          "personId": "gongzhong_chi",
+          "surfaceForms": [
+            "公仲侈"
+          ],
+          "roleInBeat": "韩国执政重臣 · 甘茂恐伐韩不成反受其怨"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "魏王"
+          ],
+          "roleInBeat": "应甘茂之约合谋伐韩"
+        },
+        {
           "personId": "wei_si",
           "surfaceForms": [
+            "魏文侯",
             "文侯"
           ],
           "roleInBeat": "甘茂追述其示乐羊谤书一箧而专任不疑之旧事"
@@ -3557,12 +3933,56 @@
       ],
       "persons": [
         {
+          "personId": "gan_mao",
+          "surfaceForms": [
+            "甘茂"
+          ],
+          "roleInBeat": "以「息壤在彼」坚请增兵 · 斩首六万攻拔宜阳"
+        },
+        {
+          "personId": "chuli_ji",
+          "surfaceForms": [
+            "樗里子"
+          ],
+          "roleInBeat": "见攻宜阳五月不拔，与公孙奭争请罢兵"
+        },
+        {
+          "personId": "gongzhong_chi",
+          "surfaceForms": [
+            "公仲侈"
+          ],
+          "roleInBeat": "宜阳既拔，代表韩国入秦谢罪请平"
+        },
+        {
+          "personId": "qin_wuwang",
+          "surfaceForms": [
+            "秦武王",
+            "武王",
+            "秦王"
+          ],
+          "roleInBeat": "践息壤之盟助甘茂拔宜阳 · 八月举鼎绝脉而薨"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "昭襄王"
+          ],
+          "roleInBeat": "秦武王无子而薨 · 自燕质子迎归嗣立"
+        },
+        {
+          "personId": "xuan_taihou",
+          "surfaceForms": [
+            "宣太后",
+            "芈八子"
+          ],
+          "roleInBeat": "秦昭襄王生母，楚女，后称宣太后"
+        },
+        {
           "personId": "zhao_wulingwang",
           "surfaceForms": [
-            "赵武灵王",
-            "武灵王"
+            "赵武灵王"
           ],
-          "roleInBeat": "北略中山与代地，力排众议说服公子成推行胡服骑射"
+          "roleInBeat": "北略中山与代地 · 力排众议说服公子成推行胡服骑射"
         },
         {
           "personId": "fei_yi",
@@ -3570,6 +3990,14 @@
             "肥义"
           ],
           "roleInBeat": "赞襄赵武灵王谋划胡服骑射变法"
+        },
+        {
+          "personId": "gongzi_cheng_zhao",
+          "surfaceForms": [
+            "公子成",
+            "公叔"
+          ],
+          "roleInBeat": "赵武灵王叔父 · 初称疾反对胡服，终听命服而朝"
         }
       ],
       "shortTitle": "秦拔宜阳·胡服骑射"
@@ -3790,11 +4218,40 @@
       ],
       "persons": [
         {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦昭王"
+          ],
+          "roleInBeat": "遣向寿平宜阳，采甘茂言归武遂于韩"
+        },
+        {
+          "personId": "chuli_ji",
+          "surfaceForms": [
+            "樗里子"
+          ],
+          "roleInBeat": "奉命伐魏，甘茂亡去后与魏讲和罢兵"
+        },
+        {
+          "personId": "gan_mao",
+          "surfaceForms": [
+            "甘茂",
+            "茂"
+          ],
+          "roleInBeat": "请归武遂于韩遭向寿公孙奭谗毁 · 惧而亡奔齐国"
+        },
+        {
           "personId": "zhao_wulingwang",
           "surfaceForms": [
             "赵王"
           ],
           "roleInBeat": "东略中山至宁葭，西略胡地至榆中并遣使通联列国"
+        },
+        {
+          "personId": "lou_huan",
+          "surfaceForms": [
+            "楼缓"
+          ],
+          "roleInBeat": "奉赵武灵王命出使秦国"
         },
         {
           "personId": "chu_huaiwang",
@@ -3972,6 +4429,46 @@
             "惠王"
           ],
           "roleInBeat": "追述魏冉自秦惠文王以来即任职用事"
+        },
+        {
+          "personId": "qin_wuwang",
+          "surfaceForms": [
+            "武王"
+          ],
+          "excludeForms": [
+            "悼武王后"
+          ],
+          "roleInBeat": "追述其薨后诸弟争立，魏冉力立秦昭襄王"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "昭王"
+          ],
+          "roleInBeat": "由魏冉拥立即位 · 年少由宣太后与魏冉辅政"
+        },
+        {
+          "personId": "xuan_taihou",
+          "surfaceForms": [
+            "宣太后"
+          ],
+          "roleInBeat": "秦昭襄王年少 · 临朝自治事并任异父弟魏冉为政"
+        },
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "魏冉",
+            "穰侯"
+          ],
+          "roleInBeat": "力立秦昭襄王 · 拜将军诛季君之乱并执掌秦政"
+        },
+        {
+          "personId": "mi_rong",
+          "surfaceForms": [
+            "芈戎",
+            "华阳君"
+          ],
+          "roleInBeat": "宣太后同父弟，封华阳君，与魏冉同为秦国贵戚"
         }
       ],
       "shortTitle": "赵伐中山·魏冉执政"
@@ -4049,6 +4546,13 @@
         }
       ],
       "persons": [
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "与楚怀王盟于黄棘，复归楚上庸之地"
+        },
         {
           "personId": "chu_huaiwang",
           "surfaceForms": [
@@ -4251,6 +4755,13 @@
             "楚王"
           ],
           "roleInBeat": "遭齐韩魏合兵讨伐，遣太子横质秦请救"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "太子横"
+          ],
+          "roleInBeat": "以楚国太子入质于秦，请秦发兵解齐韩魏三国之围"
         }
       ],
       "shortTitle": "秦取蒲阪·三国伐楚"
@@ -4336,7 +4847,35 @@
           "label": "楚太子杀大夫亡归"
         }
       ],
-      "shortTitle": "临晋会·楚太子亡归"
+      "shortTitle": "临晋会·楚太子亡归",
+      "persons": [
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "与魏襄王、韩太子婴会于临晋，复归魏蒲阪"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "魏王"
+          ],
+          "roleInBeat": "与秦昭襄王会于临晋，收回蒲阪之地"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚太子",
+            "太子"
+          ],
+          "excludeForms": [
+            "韩太子婴",
+            "韩太子"
+          ],
+          "roleInBeat": "在秦为质时私斗杀秦大夫，遂亡归楚国"
+        }
+      ]
     },
     {
       "id": "tj_v003_b20",
@@ -4661,6 +5200,13 @@
       ],
       "persons": [
         {
+          "personId": "mi_rong",
+          "surfaceForms": [
+            "华阳君"
+          ],
+          "roleInBeat": "帅秦师大破楚师于襄城，斩首三万杀景缺"
+        },
+        {
           "personId": "chu_huaiwang",
           "surfaceForms": [
             "楚王"
@@ -4668,11 +5214,39 @@
           "roleInBeat": "襄城兵败景缺阵亡，恐而遣太子质齐请平"
         },
         {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "太子"
+          ],
+          "roleInBeat": "楚师败于襄城后，奉命入质于齐以请平"
+        },
+        {
+          "personId": "chuli_ji",
+          "surfaceForms": [
+            "樗里疾"
+          ],
+          "roleInBeat": "秦右丞相卒于任上"
+        },
+        {
+          "personId": "lou_huan",
+          "surfaceForms": [
+            "楼缓"
+          ],
+          "roleInBeat": "樗里疾卒后，以赵人拜为秦国丞相"
+        },
+        {
           "personId": "zhao_wulingwang",
           "surfaceForms": [
             "赵武灵王"
           ],
           "roleInBeat": "钟爱少子赵何，意欲生前传位"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "少子何"
+          ],
+          "roleInBeat": "赵武灵王所钟爱之少子，意欲生前立之为君"
         }
       ],
       "shortTitle": "秦取襄城·楼缓相秦"
@@ -5052,7 +5626,7 @@
             "武灵王",
             "主父"
           ],
-          "roleInBeat": "传国于少子赵何自号主父，西北略胡并诈使入秦侦察"
+          "roleInBeat": "传国于少子赵何自号主父 · 西北略胡并诈使入秦侦察"
         },
         {
           "personId": "fei_yi",
@@ -5062,12 +5636,49 @@
           "roleInBeat": "拜为相国，兼傅新君赵惠文王"
         },
         {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "惊闻赵主父入秦侦察 · 诈约武关劫扣楚怀王，又请孟尝君为相"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐湣王",
+            "齐王"
+          ],
+          "roleInBeat": "与魏襄王会于韩 · 采齐相计放归楚太子熊横"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "魏王"
+          ],
+          "roleInBeat": "与齐湣王会于韩"
+        },
+        {
           "personId": "chu_huaiwang",
           "surfaceForms": [
             "楚王",
             "怀王"
           ],
           "roleInBeat": "误信秦约赴武关被伏劫至咸阳，怒拒割巫、黔中郡"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚太子",
+            "太子"
+          ],
+          "roleInBeat": "原质于齐 · 楚怀王被扣后获齐湣王放归，由楚人迎立为王"
+        },
+        {
+          "personId": "zhao_sui",
+          "surfaceForms": [
+            "昭睢"
+          ],
+          "roleInBeat": "谏楚怀王勿赴武关不听 · 怀王被扣后力拒另立庶子，诈赴于齐迎归太子"
         },
         {
           "personId": "tian_wen_mengchang",
@@ -5376,11 +5987,66 @@
       ],
       "persons": [
         {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "改以楼缓为相并欲杀孟尝君 · 闻楚立新王怒发兵出武关取十六城"
+        },
+        {
+          "personId": "lou_huan",
+          "surfaceForms": [
+            "楼缓"
+          ],
+          "roleInBeat": "代孟尝君复任秦国丞相"
+        },
+        {
           "personId": "tian_wen_mengchang",
           "surfaceForms": [
             "孟尝君"
           ],
           "roleInBeat": "在秦遭囚欲被杀，赖门客狗盗鸡鸣脱出函谷关归齐"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "封弟赵胜为平原君"
+        },
+        {
+          "personId": "zhao_sheng_pingyuan",
+          "surfaceForms": [
+            "平原君"
+          ],
+          "roleInBeat": "受封平原君，好士养客数千 · 礼敬公孙龙，复听孔穿与邹衍折其诡辩"
+        },
+        {
+          "personId": "gongsun_long",
+          "surfaceForms": [
+            "公孙龙",
+            "公孙",
+            "龙"
+          ],
+          "roleInBeat": "名家辩士，客于平原君门下 · 以臧三耳、白马非马之说与孔穿、邹衍相辩而受诎"
+        },
+        {
+          "personId": "kong_chuan",
+          "surfaceForms": [
+            "孔穿",
+            "孔子高",
+            "子高"
+          ],
+          "roleInBeat": "自鲁适赵，以理胜辞破公孙龙「臧三耳」之辩"
+        },
+        {
+          "personId": "zou_yan",
+          "surfaceForms": [
+            "邹衍",
+            "邹子",
+            "衍"
+          ],
+          "roleInBeat": "过赵拒与公孙龙论「白马非马」 · 斥巧譬饰辞害大道，令公孙龙遂诎"
         }
       ],
       "shortTitle": "鸡鸣狗盗·秦破楚"

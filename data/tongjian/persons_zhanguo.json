@@ -1586,7 +1586,9 @@
         "surname": "乐氏",
         "lineage": "魏将 · 乐毅先祖",
         "father": "",
-        "children": [],
+        "children": [
+          "乐毅（后裔）"
+        ],
         "teachers": [],
         "disciples": []
       },
@@ -1600,6 +1602,11 @@
           "targetId": "zhai_huang",
           "label": "由翟璜举荐",
           "kind": "recommended"
+        },
+        {
+          "targetId": "yue_yi",
+          "label": "族祖孙 · 乐羊为燕国名将乐毅先祖",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -2202,6 +2209,11 @@
           "targetId": "meng_ke",
           "label": "传授牧民仁义之道（《史记》作受业于子思门人，年代较合）",
           "kind": "teacher_student"
+        },
+        {
+          "targetId": "kong_chuan",
+          "label": "族祖孙 · 玄孙孔穿适赵以实理折服公孙龙",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -2380,7 +2392,7 @@
         "father": "魏击（魏武侯）",
         "children": [
           "魏申（太子申）",
-          "魏襄王（魏嗣）"
+          "魏嗣（魏襄王）"
         ],
         "teachers": [],
         "disciples": []
@@ -2425,6 +2437,11 @@
           "targetId": "gongsun_yan",
           "label": "本魏阴晋人 · 入秦为犀首破魏雕阴",
           "kind": "rival"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "父子 · 前319年惠王薨，子襄王嗣立",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -2578,7 +2595,8 @@
         "lineage": "秦献公师隰之子",
         "father": "嬴师隰（秦献公）",
         "children": [
-          "秦惠文王（嬴驷）"
+          "嬴驷（秦惠文王）",
+          "樗里疾（嬴疾）"
         ],
         "teachers": [],
         "disciples": []
@@ -2608,6 +2626,11 @@
           "targetId": "gongzi_qian",
           "label": "太子傅 · 变法受刑而与商鞅结怨",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chuli_ji",
+          "label": "父子 · 庶子樗里疾以智谋显称「智囊」",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -2652,7 +2675,7 @@
         {
           "name": "秦王",
           "kind": "short_name",
-          "note": "卷二前316年伐蜀之辩中省称"
+          "note": "卷三前316年伐蜀之辩及前313至前311年段落省称"
         }
       ],
       "summary": "秦孝公之子。虽车裂商鞅而全承其法，前325年称王；前316年采纳司马错之策伐灭巴蜀获天府粮仓，前312年大破楚师取汉中六百里，奠定秦一统天下之地理格局。",
@@ -2662,8 +2685,8 @@
         "lineage": "秦孝公渠梁之子",
         "father": "秦孝公（嬴渠梁）",
         "children": [
-          "秦武王（嬴荡）",
-          "秦昭襄王（嬴稷）"
+          "嬴荡（秦武王）",
+          "嬴稷（秦昭襄王）"
         ],
         "teachers": [],
         "disciples": []
@@ -2702,6 +2725,31 @@
         {
           "targetId": "gongsun_yan",
           "label": "任大良造破魏雕阴 · 欺齐魏败合纵",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_wuwang",
+          "label": "父子 · 前311年薨，子武王荡立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "父子 · 庶子稷后自燕归立为昭襄王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "xuan_taihou",
+          "label": "妃嫔配偶 · 宫中号芈八子，生秦昭襄王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "chuli_ji",
+          "label": "异母兄弟 · 任右更伐赵拔蔺",
+          "kind": "kin"
+        },
+        {
+          "targetId": "wei_ran",
+          "label": "自惠文王朝即已任职用事",
           "kind": "monarch_minister"
         }
       ],
@@ -2756,6 +2804,11 @@
           "targetId": "zhang_yi",
           "label": "朝堂战略论战（伐蜀 vs 伐韩）",
           "kind": "colleague"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "前301年奉昭襄王命入蜀诛平蜀守煇之叛",
+          "kind": "monarch_minister"
         }
       ],
       "relatedBeatIds": [
@@ -2818,6 +2871,46 @@
           "targetId": "gongsun_yan",
           "label": "秦魏政争对手 · 并称「仪衍」",
           "kind": "rival"
+        },
+        {
+          "targetId": "qin_wuwang",
+          "label": "武王素不悦仪 · 前310年辞秦相魏并退齐师",
+          "kind": "rival"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "前317年说魏背纵和秦 · 前310年相魏一岁卒",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "han_xiangwang",
+          "label": "前311年西来游说韩襄王许事秦攻楚",
+          "kind": "rival"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "前311年东说齐王许连横 · 齐王素憎张仪",
+          "kind": "rival"
+        },
+        {
+          "targetId": "yan_zhaowang",
+          "label": "前311年北说燕昭王请献常山之尾五城以和",
+          "kind": "rival"
+        },
+        {
+          "targetId": "chen_zhen",
+          "label": "商于六百里之诈为陈轸一眼看破",
+          "kind": "rival"
+        },
+        {
+          "targetId": "jin_shang",
+          "label": "善楚嬖臣靳尚 · 借其通郑袖脱楚囚",
+          "kind": "ally"
+        },
+        {
+          "targetId": "zheng_xiu",
+          "label": "前311年楚怀王囚仪欲杀 · 赖郑袖泣请获释",
+          "kind": "ally"
         }
       ],
       "relatedBeatIds": [
@@ -2869,7 +2962,7 @@
         "lineage": "楚威王熊商之子",
         "father": "熊商（楚威王）",
         "children": [
-          "楚顷襄王（熊横）"
+          "熊横（楚顷襄王）"
         ],
         "teachers": [],
         "disciples": []
@@ -2894,6 +2987,41 @@
           "targetId": "chu_weiwang",
           "label": "父子 · 前329年继位为楚怀王",
           "kind": "kin"
+        },
+        {
+          "targetId": "chu_qingxiangwang",
+          "label": "父子 · 怀王被扣秦国后太子横自齐归立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "chen_zhen",
+          "label": "商于之约陈轸独吊切谏 · 怀王斥而不听",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "jin_shang",
+          "label": "近幸嬖臣 · 结张仪通郑袖以误楚政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zheng_xiu",
+          "label": "宠妃配偶 · 轻听郑袖泣言赦还张仪",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_sui",
+          "label": "力谏不可入秦武关 · 怀王不听终遭劫留",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "mi_rong",
+          "label": "前300年遭秦华阳君大破楚师取襄城",
+          "kind": "rival"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "黄棘盟后复被诱赴武关劫留咸阳",
+          "kind": "rival"
         }
       ],
       "relatedBeatIds": [
@@ -3181,7 +3309,7 @@
         "lineage": "齐太公和—田齐桓公午—齐威王因齐—齐宣王辟疆",
         "father": "田因齐（齐威王）",
         "children": [
-          "齐湣王（田地）"
+          "田地（齐湣王）"
         ],
         "teachers": [],
         "disciples": []
@@ -3211,6 +3339,31 @@
           "targetId": "su_qin",
           "label": "前324年礼为客卿 · 不知其为燕反间",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "父子 · 前314年宣王薨，子湣王地立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "yan_wangkuai",
+          "label": "前314年乘子之之乱命章子五旬破燕杀哙",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zi_zhi",
+          "label": "前314年发兵伐燕，捕子之而醢之",
+          "kind": "rival"
+        },
+        {
+          "targetId": "yan_zhaowang",
+          "label": "伐燕失政致燕人叛齐 · 昭王立后誓雪破国之耻",
+          "kind": "rival"
+        },
+        {
+          "targetId": "meng_ke",
+          "label": "前314年伐燕问策于孟子 · 弗听仁政之谏而燕叛",
+          "kind": "guest_advisor"
         }
       ],
       "relatedBeatIds": [
@@ -3341,6 +3494,26 @@
           "targetId": "tian_ying",
           "label": "父子 · 嗣为薛公并承继养士之风",
           "kind": "kin"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "从兄弟君臣 · 齐湣王朝任齐相",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "前299年应请相秦 · 旋遭囚欲杀，赖鸡鸣狗盗脱归",
+          "kind": "rival"
+        },
+        {
+          "targetId": "lou_huan",
+          "label": "前298年秦王囚孟尝君而以楼缓代相",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zhao_sheng_pingyuan",
+          "label": "同列战国四公子 · 皆以好士养客数千名重诸侯",
+          "kind": "colleague"
         }
       ],
       "relatedBeatIds": [
@@ -3512,6 +3685,11 @@
           "targetId": "pang_juan",
           "label": "马陵之战同领魏师御齐惨败",
           "kind": "colleague"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "兄弟 · 太子申败虏马陵后，弟魏嗣继立为襄王",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -3991,7 +4169,7 @@
         "lineage": "韩昭侯之子 · 韩襄王之父",
         "father": "韩武（韩昭侯）",
         "children": [
-          "韩襄王（韩仓）"
+          "韩仓（韩襄王）"
         ],
         "teachers": [],
         "disciples": []
@@ -4006,6 +4184,16 @@
           "targetId": "su_qin",
           "label": "听「宁为鸡口，无为牛后」之说加入合纵",
           "kind": "guest_advisor"
+        },
+        {
+          "targetId": "han_xiangwang",
+          "label": "父子 · 前312年宣惠王薨，子襄王仓立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "gongzhong_chi",
+          "label": "宣惠王朝重臣 · 王尝欲与公叔两用为政",
+          "kind": "monarch_minister"
         }
       ],
       "relatedBeatIds": [
@@ -4102,6 +4290,11 @@
           "targetId": "gongsun_yan",
           "label": "前332年遭犀首欺齐魏伐赵 · 合纵遂解",
           "kind": "rival"
+        },
+        {
+          "targetId": "su_dai",
+          "label": "兄弟 · 战国三苏，秦死后弟代、厉以游说显名",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -4174,6 +4367,16 @@
         {
           "targetId": "wei_ying",
           "label": "以宾师游说梁惠王「何必曰利，亦有仁义而已矣」",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "前319年入见梁襄王论「天下定于一」 · 叹其望之不似人君",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "qi_xuanwang",
+          "label": "前314年齐伐燕时谏以「燕民悦则取之」行仁政，王不听而惭",
           "kind": "guest_advisor"
         }
       ],
@@ -4273,7 +4476,7 @@
         "lineage": "燕文公之子 · 燕王哙之父",
         "father": "燕文公",
         "children": [
-          "燕王哙"
+          "姬哙（燕王哙）"
         ],
         "teachers": [],
         "disciples": []
@@ -4288,6 +4491,11 @@
           "targetId": "su_qin",
           "label": "听苏秦伪罪奔齐行反间以敝齐",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "yan_wangkuai",
+          "label": "父子 · 前321年易王薨，子哙立",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -4352,6 +4560,11 @@
           "targetId": "fei_yi",
           "label": "先君贵臣 · 遗留辅佐武灵王",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "gongzi_cheng_zhao",
+          "label": "兄弟 · 同为赵成侯之子，宗室重臣",
+          "kind": "kin"
         }
       ],
       "relatedBeatIds": [
@@ -4402,7 +4615,8 @@
         "lineage": "赵肃侯之子",
         "father": "赵语（赵肃侯）",
         "children": [
-          "赵惠文王（赵何）",
+          "赵何（赵惠文王）",
+          "赵胜（平原君）",
           "公子章（安阳君）"
         ],
         "teachers": [],
@@ -4418,6 +4632,31 @@
           "targetId": "fei_yi",
           "label": "即位首问先君贵臣肥义并加其秩",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhao_huiwenwang",
+          "label": "父子 · 宠爱少子何，前299年大朝东宫传位自号主父",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_sheng_pingyuan",
+          "label": "父子 · 赵武灵王诸子，后封平原君",
+          "kind": "kin"
+        },
+        {
+          "targetId": "gongzi_cheng_zhao",
+          "label": "叔侄 · 亲往说服公叔首服胡服以行骑射变法",
+          "kind": "kin"
+        },
+        {
+          "targetId": "lou_huan",
+          "label": "前306年西略榆中后遣楼缓出使秦国",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "前299年诈自为使者入秦观地形与秦王为人",
+          "kind": "rival"
         }
       ],
       "relatedBeatIds": [
@@ -4459,7 +4698,9 @@
         "father": "",
         "children": [],
         "teachers": [],
-        "disciples": []
+        "disciples": [
+          "赵何（赵惠文王）"
+        ]
       },
       "relations": [
         {
@@ -4471,6 +4712,16 @@
           "targetId": "zhao_wulingwang",
           "label": "受武灵王尊礼加秩 · 日后力佐胡服骑射",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhao_huiwenwang",
+          "label": "前299年武灵王传国，拜肥义为相国并傅新王",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "gongzi_cheng_zhao",
+          "label": "同为武灵王朝重臣 · 协力推行胡服骑射",
+          "kind": "colleague"
         }
       ],
       "relatedBeatIds": [
@@ -4541,6 +4792,2193 @@
         "tj_v002_b28",
         "tj_v002_b29",
         "tj_v002_b32"
+      ]
+    },
+    {
+      "id": "qin_wuwang",
+      "canonicalName": "嬴荡",
+      "surname": "嬴",
+      "givenName": "荡",
+      "courtesyName": "",
+      "posthumousTitle": "秦武王",
+      "factionId": "qin",
+      "factionLabel": "秦",
+      "activeSpan": "前310—前307在位",
+      "roles": [
+        "秦国君主",
+        "秦惠文王之子"
+      ],
+      "autoMatchForms": [
+        "秦武王"
+      ],
+      "aliases": [
+        {
+          "name": "秦武王",
+          "kind": "posthumous",
+          "note": "《资治通鉴》卷三常用谥号，前311年继位，在位四年"
+        },
+        {
+          "name": "悼武王",
+          "kind": "alternate_record",
+          "note": "《史记·秦本纪》及卷三前305年「悼武王后」并称「悼武王」"
+        },
+        {
+          "name": "武王",
+          "kind": "short_name",
+          "note": "卷三秦国叙事省称，阅读时须与周武王严格区分"
+        }
+      ],
+      "summary": "秦惠文王之子。为太子时已厌恶张仪，前311年即位后纵张仪去秦相魏，遂令六国叛衡复合从。前309年初置左右丞相，以樗里疾为右丞相、甘茂为左丞相；前308年与甘茂盟于息壤，次年悉兵佐甘茂拔韩宜阳，开秦东通周室之门。然好以力戏，任鄙、乌获、孟说皆至大官，前307年八月于周王城与孟说举鼎绝脉而薨，无子，异母弟稷由燕归立。",
+      "scholarlyNotes": "卷三前311年胡三省注引《史记索隐》云「武王，名荡」；前307年举鼎绝脉条胡注按《史记》称「脉」作「膑」（胫骨断折），所举者乃周室九鼎（《世家》作龙文赤鼎）。前305年追叙「悼武王后出居于魏」，即秦武王之王后。",
+      "clan": {
+        "surname": "嬴姓赵氏（秦公室）",
+        "lineage": "秦孝公渠梁—秦惠文王驷—秦武王荡",
+        "father": "嬴驷（秦惠文王）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_huiwenwang",
+          "label": "父子 · 前311年惠文王薨，子武王立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "异母兄弟 · 武王无子而薨，弟稷自燕归立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "chuli_ji",
+          "label": "叔侄君臣 · 前309年初置丞相拜为右丞相",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "gan_mao",
+          "label": "息壤之盟笃信左丞相 · 悉兵佐拔宜阳",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "为太子时已不悦张仪 · 即位纵仪去秦相魏",
+          "kind": "rival"
+        },
+        {
+          "targetId": "wei_ran",
+          "label": "魏冉自惠王、武王两朝即任职用事",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "临晋与应两会魏王 · 约魏共伐韩宜阳",
+          "kind": "ally"
+        },
+        {
+          "targetId": "zhou_nanwang",
+          "label": "前307年入周王城举九鼎绝脉而薨",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b10",
+        "tj_v003_b11",
+        "tj_v003_b12",
+        "tj_v003_b13",
+        "tj_v003_b14",
+        "tj_v003_b16"
+      ]
+    },
+    {
+      "id": "qin_zhaoxiangwang",
+      "canonicalName": "嬴稷",
+      "surname": "嬴",
+      "givenName": "稷",
+      "courtesyName": "",
+      "posthumousTitle": "秦昭襄王",
+      "factionId": "qin",
+      "factionLabel": "秦",
+      "activeSpan": "前306—前251在位",
+      "roles": [
+        "秦国君主",
+        "在位五十六年雄主"
+      ],
+      "autoMatchForms": [
+        "秦昭襄王",
+        "秦昭王",
+        "昭襄王"
+      ],
+      "aliases": [
+        {
+          "name": "秦昭襄王",
+          "kind": "posthumous",
+          "note": "全谥「昭襄」，在位五十六年，奠定秦一统天下之压倒性优势"
+        },
+        {
+          "name": "秦昭王",
+          "kind": "posthumous",
+          "note": "史书常用省谥，卷三前306年作「秦昭王使向寿平宜阳」"
+        },
+        {
+          "name": "昭襄王",
+          "kind": "posthumous",
+          "note": "卷三前307年即位段落称谓"
+        },
+        {
+          "name": "嬴则",
+          "kind": "alternate_record",
+          "note": "《世本》及《史记索隐》云昭襄王一名「则」，《史记》《通鉴》通作「稷」"
+        },
+        {
+          "name": "秦王",
+          "kind": "short_name",
+          "note": "卷三前304至前298年黄棘之盟、武关劫楚、相孟尝君等节省称"
+        }
+      ],
+      "summary": "秦惠文王庶子、宣太后芈八子所生。前307年秦武王举鼎无子而薨，稷本为质于燕，赖母舅魏冉力排众议逆立回国，是为昭襄王。初年王少，由宣太后临朝听政、魏冉平季君之乱并执国柄；此后秦外结黄棘之盟、内诛蜀守煇之叛，前300年遣华阳君破楚取襄城，前299年伏兵武关劫留楚怀王，前298年复相楼缓、出武关取楚十六城，揭开秦压制关东六国之大幕。",
+      "scholarlyNotes": "卷三内同时出现「秦惠王（惠文王）」「秦武王」「秦昭王（昭襄王）」三代秦君，且前306年「秦昭王」与前312年「燕昭王」同谥「昭王」，阅读时须依纪年与上下文严格区分。",
+      "clan": {
+        "surname": "嬴姓赵氏（秦公室）",
+        "lineage": "秦孝公渠梁—秦惠文王驷—秦昭襄王稷",
+        "father": "嬴驷（秦惠文王）",
+        "children": [
+          "嬴柱（秦孝文王）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_huiwenwang",
+          "label": "父子 · 惠文王庶子，自燕归立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "xuan_taihou",
+          "label": "母子 · 王少，宣太后临朝自治国事",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_wuwang",
+          "label": "异母兄弟 · 武王无子薨，由燕逆立承位",
+          "kind": "kin"
+        },
+        {
+          "targetId": "wei_ran",
+          "label": "母舅重臣 · 力定继位并平庶长壮之乱，任为执政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "mi_rong",
+          "label": "母舅大将 · 前300年命伐楚破景缺取襄城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chuli_ji",
+          "label": "先朝叔父右丞相 · 辅政至前300年卒",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "gan_mao",
+          "label": "左丞相 · 因归武遂遭向寿公孙奭谗而奔齐",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "lou_huan",
+          "label": "前300年与前298年两度拜为秦丞相",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "sima_cuo",
+          "label": "前301年命入蜀诛平蜀守煇之叛",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chu_huaiwang",
+          "label": "先盟黄棘 · 前299年武关伏兵劫留咸阳",
+          "kind": "rival"
+        },
+        {
+          "targetId": "chu_qingxiangwang",
+          "label": "太子横质秦杀大夫亡归 · 即位后秦出武关击楚",
+          "kind": "rival"
+        },
+        {
+          "targetId": "tian_wen_mengchang",
+          "label": "迎为秦相旋听谗囚之 · 孟尝君鸡鸣狗盗脱归",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zhao_wulingwang",
+          "label": "前299年赵主父诈使入秦窥地形，秦王惊追不及",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zhou_nanwang",
+          "label": "在位五十六年与周赧王相终始 · 终令九鼎入秦",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b14",
+        "tj_v003_b15",
+        "tj_v003_b16",
+        "tj_v003_b17",
+        "tj_v003_b18",
+        "tj_v003_b19",
+        "tj_v003_b20",
+        "tj_v003_b21",
+        "tj_v003_b22",
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "xuan_taihou",
+      "canonicalName": "宣太后",
+      "surname": "芈",
+      "givenName": "（史佚）",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "楚 → 秦 · 太后",
+      "activeSpan": "约前338—前265",
+      "roles": [
+        "秦惠文王姬妾（芈八子）",
+        "秦昭襄王生母",
+        "秦国首位临朝太后"
+      ],
+      "autoMatchForms": [
+        "宣太后",
+        "芈八子"
+      ],
+      "aliases": [
+        {
+          "name": "芈八子",
+          "kind": "title_name",
+          "note": "楚女，秦惠文王后宫位号「八子」，卷三前307年初出作「昭襄王母芈八子」"
+        },
+        {
+          "name": "秦宣太后",
+          "kind": "title_name",
+          "note": "昭襄王立后尊为太后，号「宣」，为中国史上「太后」专称及太后称制之始"
+        }
+      ],
+      "summary": "楚国芈姓宗女，入秦为秦惠文王姬妾，位号「八子」，生秦昭襄王嬴稷及高陵君、泾阳君。前307年秦武王无子而薨，赖异父弟魏冉扶立嬴稷即位，芈八子尊为宣太后。前305年平定庶长壮及诸公子作乱后，因昭襄王年少，宣太后自治国事、专任魏冉执政，联同同父弟华阳君芈戎及二子高陵、泾阳共掌秦政四十余年，威震列国。",
+      "scholarlyNotes": "卷三前307年胡三省注详释秦汉后宫秩次：「嫡称皇后，次称夫人，又有美人、良人、八子、七子、长使、少使之号……八子视千石，比中更。」又「宣太后」系生前尊号而非死后谥号，史佚其本名，后世通以「宣太后」「芈八子」称之。",
+      "clan": {
+        "surname": "芈姓（楚女）",
+        "lineage": "楚国芈姓宗女 · 秦昭襄王生母",
+        "father": "",
+        "children": [
+          "嬴稷（秦昭襄王）",
+          "嬴显（高陵君）",
+          "嬴悝（泾阳君）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_huiwenwang",
+          "label": "妃嫔配偶 · 惠文王宫中号芈八子",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "母子 · 昭襄王年少，太后临朝自治国事",
+          "kind": "kin"
+        },
+        {
+          "targetId": "wei_ran",
+          "label": "异父兄弟 · 任为执政威震秦国",
+          "kind": "kin"
+        },
+        {
+          "targetId": "mi_rong",
+          "label": "同父兄弟 · 楚出芈氏，封华阳君",
+          "kind": "kin"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b14",
+        "tj_v003_b16"
+      ]
+    },
+    {
+      "id": "wei_ran",
+      "canonicalName": "魏冉",
+      "surname": "魏",
+      "givenName": "冉",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 权相/外戚",
+      "activeSpan": "约前335—前265",
+      "roles": [
+        "秦国丞相（四任）",
+        "将军",
+        "穰侯"
+      ],
+      "autoMatchForms": [
+        "魏冉",
+        "穰侯"
+      ],
+      "aliases": [
+        {
+          "name": "穰侯",
+          "kind": "title_name",
+          "note": "初封于穰（今河南邓州），益封定陶，号「穰侯」，卷三前305年作「穰侯魏冉」"
+        }
+      ],
+      "summary": "秦宣太后异父弟，自秦惠文王、秦武王两朝即已任职用事，诸外戚中唯魏冉最贤。前307年武王薨而诸弟争立，唯魏冉力能定立昭襄王；昭王即位拜之为将军、宿卫咸阳。前305年庶长壮与大臣、诸公子谋乱，魏冉尽诛乱党并肃清不善之宗室兄弟，遂受宣太后专任执政，威震秦国，日后四度相秦并举用白起。",
+      "scholarlyNotes": "卷三前305年胡三省注据《水经注》辨明穰侯封邑地理：初封于南阳穰县，后益封济阴定陶，免相后出就陶邑而卒。胡注并点出「王少，宣太后自治事，任魏冉为政」一句，正是「为范睢间魏冉张本」。",
+      "clan": {
+        "surname": "魏氏（宣太后异父弟）",
+        "lineage": "秦国强势外戚 · 四贵之首",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xuan_taihou",
+          "label": "异父兄弟 · 宣太后临朝专任魏冉为政",
+          "kind": "kin"
+        },
+        {
+          "targetId": "mi_rong",
+          "label": "异父兄弟 · 同为宣太后弟，并称秦廷四贵",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "定策立昭王 · 平庶长壮之乱，任将军并执秦政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_wuwang",
+          "label": "自惠文、武王两朝即任职用事",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_huiwenwang",
+          "label": "自秦惠文王朝即已入仕任职",
+          "kind": "monarch_minister"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b16"
+      ]
+    },
+    {
+      "id": "mi_rong",
+      "canonicalName": "芈戎",
+      "surname": "芈",
+      "givenName": "戎",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "楚 → 秦 · 外戚名将",
+      "activeSpan": "约前335—前262",
+      "roles": [
+        "秦国大将",
+        "华阳君",
+        "秦廷四贵之一"
+      ],
+      "autoMatchForms": [
+        "芈戎",
+        "华阳君"
+      ],
+      "aliases": [
+        {
+          "name": "华阳君",
+          "kind": "title_name",
+          "note": "封于华阳，号「华阳君」，卷三前305、前300年均以此爵称见载"
+        },
+        {
+          "name": "新城君",
+          "kind": "title_name",
+          "note": "后改封新城，亦称「新城君」"
+        },
+        {
+          "name": "辛戎",
+          "kind": "taboo_or_variant",
+          "note": "《战国策》《史记》偶因字形相近讹作「辛戎」"
+        }
+      ],
+      "summary": "楚人，秦宣太后同父弟，与异父兄魏冉同受宣太后重用，封于华阳，号华阳君，与穰侯、高陵君、泾阳君并称秦廷「四贵」。公元前300年奉命率秦师南下伐楚，大破楚军、斩首三万、击杀楚将景缺并攻取楚重镇襄城，迫使楚怀王恐而遣太子横入质于齐以求平。",
+      "scholarlyNotes": "「芈」读 mǐ，为楚国国姓，卷三胡三省注作「亡氏翻」或「眉婢翻」，并引《水经注》考定华阳在洛水上洛东北阳华之山。芈戎后改封新城君，与魏冉同在昭襄王晚年因范睢「强公室、杜私门」之策被逐出关。",
+      "clan": {
+        "surname": "芈姓（楚人）",
+        "lineage": "宣太后同父弟 · 秦廷四贵之一",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xuan_taihou",
+          "label": "同父兄弟 · 宣太后执政时封华阳君",
+          "kind": "kin"
+        },
+        {
+          "targetId": "wei_ran",
+          "label": "异父兄弟 · 同掌秦廷外戚权柄",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "母舅大将 · 前300年奉命伐楚取襄城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chu_huaiwang",
+          "label": "前300年大破楚师斩首三万、杀景缺取襄城",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b16",
+        "tj_v003_b21"
+      ]
+    },
+    {
+      "id": "gan_mao",
+      "canonicalName": "甘茂",
+      "surname": "甘",
+      "givenName": "茂",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "楚 → 秦 → 齐 · 左丞相",
+      "activeSpan": "约前350—约前295",
+      "roles": [
+        "秦武王朝左丞相",
+        "宜阳破韩主帅"
+      ],
+      "autoMatchForms": [
+        "甘茂"
+      ],
+      "aliases": [
+        {
+          "name": "茂",
+          "kind": "short_name",
+          "note": "卷三前306年遭向寿、公孙奭怨谗段落单名省称「茂惧」"
+        }
+      ],
+      "summary": "楚国下蔡人，入秦仕惠文、武、昭三朝，与樗里疾同为秦初左右丞相。前310年受秦武王命诛蜀相陈庄；前308年约魏伐韩，自陈羁旅之臣恐遇「曾母投杼」，引魏文侯不疑乐羊旧事与武王定下「息壤之盟」；次年攻宜阳五月未下、樗里子等果争罢兵，甘茂以「息壤在彼」一言促武王增兵，斩首六万遂拔宜阳。前306年昭王初因建言以武遂归韩遭向寿、公孙奭怨谗，遂辍伐蒲阪而出奔齐国。",
+      "scholarlyNotes": "卷三前308年甘茂所言「宜阳大县，其实郡也」为战国「郡大县小」体制转型之重要史证；胡三省注特引杜佑《通典》对比春秋「县大郡小」与战国「郡大县小」之变，并注甘茂系楚下蔡人、故自称「羁旅之臣」。其孙即十二岁为秦上卿之甘罗。",
+      "clan": {
+        "surname": "甘氏（楚下蔡人）",
+        "lineage": "楚下蔡羁旅入秦 · 甘罗祖父",
+        "father": "",
+        "children": [
+          "甘罗（孙·后裔）"
+        ],
+        "teachers": [
+          "史举（下蔡监门）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_wuwang",
+          "label": "受命诛蜀相庄 · 息壤之盟后拔韩宜阳",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "昭王初建议归韩武遂 · 遭向寿公孙奭谗而奔齐",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chuli_ji",
+          "label": "秦廷左右丞相 · 宜阳之役樗里疾屡争罢兵",
+          "kind": "rival"
+        },
+        {
+          "targetId": "gongzhong_chi",
+          "label": "息壤誓师克宜阳 · 迫韩相公仲侈入秦谢平",
+          "kind": "rival"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "前308年奉秦武王命约魏共伐韩宜阳",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b11",
+        "tj_v003_b13",
+        "tj_v003_b14",
+        "tj_v003_b15"
+      ]
+    },
+    {
+      "id": "chuli_ji",
+      "canonicalName": "樗里疾",
+      "surname": "嬴（以居樗里称樗里氏）",
+      "givenName": "疾",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 宗室右丞相",
+      "activeSpan": "约前355—前300",
+      "roles": [
+        "秦国宗室重臣",
+        "秦首位右丞相",
+        "严君"
+      ],
+      "autoMatchForms": [
+        "樗里疾",
+        "樗里子",
+        "右更疾"
+      ],
+      "aliases": [
+        {
+          "name": "樗里子",
+          "kind": "title_name",
+          "note": "居渭南阴乡之樗里，秦人尊称「樗里子」，以滑稽多智号称「智囊」"
+        },
+        {
+          "name": "右更疾",
+          "kind": "title_name",
+          "note": "卷三前313年以秦爵第十四等「右更」率师伐赵拔蔺，正文作「秦右更疾」"
+        },
+        {
+          "name": "嬴疾",
+          "kind": "clan_name",
+          "note": "秦孝公庶子、秦惠文王异母弟，本姓嬴、名疾"
+        },
+        {
+          "name": "严君",
+          "kind": "title_name",
+          "note": "秦惠文王封之于蜀郡严道，号「严君」"
+        }
+      ],
+      "summary": "秦孝公庶子、秦惠文王异母弟，因居渭南樗里而号「樗里子」，秦人称其多智为「智囊」。前313年以右更将兵伐赵，攻拔西河外重邑蔺并虏赵将庄豹；前309年秦武王初置丞相，以樗里疾为右丞相。宜阳之役中与公孙奭挟韩力争罢兵以掣甘茂；前306年昭王初与甘茂同伐魏，甘茂亡去后独与魏讲和罢兵；前300年卒于相位，秦以楼缓代之。",
+      "scholarlyNotes": "「樗」读 chū（木名臭椿）。卷三前313年作「右更疾」，前309与前300年作「樗里疾」，前308至前306年作「樗里子」，三名实指同一人，串联起秦孝、惠文、武、昭襄四世宗室重臣的一生。",
+      "clan": {
+        "surname": "嬴姓（秦公室，居樗里称樗里氏）",
+        "lineage": "秦孝公庶子 · 秦惠文王异母弟",
+        "father": "嬴渠梁（秦孝公）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_xiaogong",
+          "label": "父子 · 秦孝公庶子，母为韩女",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_huiwenwang",
+          "label": "异母兄弟 · 惠文王朝任右更伐赵拔蔺",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_wuwang",
+          "label": "叔侄君臣 · 前309年秦初置丞相拜为右丞相",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "三朝宗室元老 · 昭王朝任右丞相至前300年卒",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "gan_mao",
+          "label": "同为左右丞相 · 挟韩议止甘茂攻宜阳",
+          "kind": "rival"
+        },
+        {
+          "targetId": "lou_huan",
+          "label": "前300年樗里疾卒 · 秦以赵人楼缓代为丞相",
+          "kind": "successor"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b08",
+        "tj_v003_b12",
+        "tj_v003_b13",
+        "tj_v003_b14",
+        "tj_v003_b15",
+        "tj_v003_b21"
+      ]
+    },
+    {
+      "id": "lou_huan",
+      "canonicalName": "楼缓",
+      "surname": "楼",
+      "givenName": "缓",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "赵 → 秦 · 纵横家/秦相",
+      "activeSpan": "约前345—约前255",
+      "roles": [
+        "赵国谋臣",
+        "秦昭襄王朝丞相",
+        "战国纵横家"
+      ],
+      "autoMatchForms": [
+        "楼缓"
+      ],
+      "aliases": [],
+      "summary": "赵国人，与苏代、苏厉、周最同以纵横辩说闻于列国。前306年赵武灵王东略中山、西略胡地至榆中后，遣楼缓出使秦国通联大国；前300年秦右丞相樗里疾卒，秦昭襄王即拜楼缓为秦丞相；前298年齐孟尝君相秦遭谗被囚，秦王复任楼缓为相。",
+      "scholarlyNotes": "楼缓为战国中后期典型的跨国游士权相，先佐赵武灵王胡服通秦，继入秦两度拜相，晚年复归赵并于长平之战后与虞卿争论割地和秦之计。",
+      "clan": {
+        "surname": "楼氏（赵人）",
+        "lineage": "赵国公族支脉楼氏 · 战国纵横策士",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_wulingwang",
+          "label": "前306年奉武灵王命出使秦国",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "前300年继樗里疾相秦 · 前298年代孟尝君复相秦",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chuli_ji",
+          "label": "前300年樗里疾卒后接任秦丞相",
+          "kind": "successor"
+        },
+        {
+          "targetId": "tian_wen_mengchang",
+          "label": "前298年孟尝君遭谗被囚 · 楼缓复任秦相",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b11",
+        "tj_v003_b15",
+        "tj_v003_b21",
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "yan_wangkuai",
+      "canonicalName": "姬哙",
+      "surname": "姬",
+      "givenName": "哙",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "燕",
+      "activeSpan": "前320—前314在位",
+      "roles": [
+        "燕国君主",
+        "让国禅位之君"
+      ],
+      "autoMatchForms": [
+        "燕王哙"
+      ],
+      "aliases": [
+        {
+          "name": "燕王哙",
+          "kind": "title_name",
+          "note": "亡国被杀无谥，史书连国号与本名称「燕王哙」"
+        },
+        {
+          "name": "子哙",
+          "kind": "short_name",
+          "note": "卷二前321年即位句作「燕易王薨，子哙立」"
+        },
+        {
+          "name": "哙",
+          "kind": "short_name",
+          "note": "卷三前316年让国后作「而哙老，不听政，顾为臣」"
+        },
+        {
+          "name": "燕王",
+          "kind": "short_name",
+          "note": "卷三前316年问苏代「齐王其霸乎」段落省称"
+        }
+      ],
+      "summary": "燕易王之子，前321年继位。前316年受苏代激语与鹿毛寿「与尧同名」之说蛊惑，竟效法上古禅让，将燕国政权与三百石以上官吏印绶悉数交付燕相子之，自退为臣不听政。子之为王三年国内大乱，将军市被与太子平攻子之不克反相残杀；前314年齐宣王遣章子乘乱五旬破燕，醢子之而杀燕王哙，燕国几亡。",
+      "scholarlyNotes": "「哙」读 kuài（胡三省注「苦夬翻」）。燕王哙因亡国身死未获谥号，史书径称「燕王哙」。关于其后嗣，《史记》《通鉴》载燕人立太子平为昭王，而《古本竹书纪年》《战国策》多考太子平已死于内乱，继立者实为质于韩之公子职。",
+      "clan": {
+        "surname": "姬姓（召公奭之后）",
+        "lineage": "燕文公—燕易王—燕王哙",
+        "father": "燕易王",
+        "children": [
+          "姬职（燕昭王）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yan_yiwang",
+          "label": "父子 · 前321年易王薨，子哙立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "yan_zhaowang",
+          "label": "父子 · 燕破身死后子昭王继立中兴",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zi_zhi",
+          "label": "专任燕相子之 · 效尧舜禅让反致大乱身死",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "su_dai",
+          "label": "前316年误信苏代激语而专任子之",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "qi_xuanwang",
+          "label": "前314年齐宣王乘燕乱命章子五旬破燕杀哙",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v002_b40",
+        "tj_v003_b05",
+        "tj_v003_b07"
+      ]
+    },
+    {
+      "id": "zi_zhi",
+      "canonicalName": "子之",
+      "surname": "（史佚）",
+      "givenName": "子之",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "燕 · 权相/僭王",
+      "activeSpan": "？—前314",
+      "roles": [
+        "燕国国相",
+        "受禅行王事者"
+      ],
+      "autoMatchForms": [],
+      "aliases": [
+        {
+          "name": "燕子之",
+          "kind": "title_name",
+          "note": "卷三前314年作「燕子之为王三年，国内大乱」"
+        }
+      ],
+      "summary": "燕王哙朝国相，与游士苏代结为姻亲，阴谋攫取燕国大权。前316年借苏代出使齐国归报之语，辅以鹿毛寿等人游说，诱使燕王哙效尧禅舜、收缴三百石以上官吏印绶尽效子之；子之遂南面行王事而哙反为臣。然僭王三年国内大乱，将军市被与太子平举兵相攻、死者数万；前314年齐宣王遣章子五旬破燕，捕子之剁为肉酱。",
+      "scholarlyNotes": "辨析提示：先秦古汉语中「天子之职」「竖子之名」「王子之在国者」「君子之养士」等语频繁出现虚词组合「子之」，与燕国权相人名「子之」字面相同而语义迥异，阅读《通鉴》各卷时须据上下文严格区分。",
+      "clan": {
+        "surname": "史佚其氏（与苏代结姻亲）",
+        "lineage": "燕王哙朝权相",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yan_wangkuai",
+          "label": "燕相受禅南面行王事 · 终致燕乱同死齐手",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "su_dai",
+          "label": "姻亲同谋 · 借苏代游说促燕王哙专任己",
+          "kind": "ally"
+        },
+        {
+          "targetId": "yan_zhaowang",
+          "label": "收太子吏印引发太子平与市被举兵攻伐",
+          "kind": "rival"
+        },
+        {
+          "targetId": "qi_xuanwang",
+          "label": "前314年齐军破燕 · 捕子之而醢之",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b05",
+        "tj_v003_b07"
+      ]
+    },
+    {
+      "id": "yan_zhaowang",
+      "canonicalName": "姬职",
+      "surname": "姬",
+      "givenName": "职",
+      "courtesyName": "",
+      "posthumousTitle": "燕昭王",
+      "factionId": "yan",
+      "factionLabel": "燕",
+      "activeSpan": "前311—前279在位",
+      "roles": [
+        "燕国中兴雄主",
+        "筑台招贤之君"
+      ],
+      "autoMatchForms": [
+        "燕昭王"
+      ],
+      "aliases": [
+        {
+          "name": "燕昭王",
+          "kind": "posthumous",
+          "note": "谥号「昭」，于破燕之后励精图治、雪耻中兴"
+        },
+        {
+          "name": "太子平",
+          "kind": "alternate_record",
+          "note": "《史记·燕召公世家》与《通鉴》作「燕人共立太子平，是为昭王」；《古本竹书纪年》及《战国策》考太子平死于内乱，立者实为质于韩之公子职"
+        },
+        {
+          "name": "昭王",
+          "kind": "short_name",
+          "note": "卷三前312年筑宫师事郭隗段落省称，须与秦昭王区分"
+        },
+        {
+          "name": "燕王",
+          "kind": "short_name",
+          "note": "卷三前311年张仪北说燕王段落省称"
+        }
+      ],
+      "summary": "燕国中兴雄主。齐破燕杀燕王哙后，燕人叛齐而于前312年共立新君为燕昭王。即位后吊死问孤、与百姓同甘苦，卑身厚币广招贤士，纳郭隗「千金市马骨、请自隗始」之策，为隗改筑宫室而师事之。由是乐毅自魏来归、剧辛自赵赴燕，昭王任乐毅为亚卿委以国政，前311年暂忍张仪连横献五城之辱，积二十八年之功终成五国破齐大业。",
+      "scholarlyNotes": "重要名讳考辨：《资治通鉴》卷三前314与前312年承袭《史记·燕召公世家》，称燕昭王即起兵攻子之的「太子平」；然《古本竹书纪年》及《战国策·燕策》皆载太子平与将军市被在攻子之之乱中已死，后由赵武灵王自韩迎归燕公子「职」立为燕昭王。学术界今多从《竹书纪年》定其本名为「姬职」。",
+      "clan": {
+        "surname": "姬姓（召公奭之后）",
+        "lineage": "燕易王—燕王哙—燕昭王职",
+        "father": "姬哙（燕王哙）",
+        "children": [
+          "燕惠王"
+        ],
+        "teachers": [
+          "郭隗"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yan_wangkuai",
+          "label": "父子 · 破燕之后继位图雪先王之耻",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zi_zhi",
+          "label": "《通鉴》依《史记》以太子平攻子之，后立为昭王",
+          "kind": "rival"
+        },
+        {
+          "targetId": "guo_wei",
+          "label": "听「千金市马骨」之喻 · 改筑宫室师事郭隗",
+          "kind": "teacher_student"
+        },
+        {
+          "targetId": "yue_yi",
+          "label": "礼聘自魏来归之乐毅为亚卿，委以国政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "前311年迫于张仪连横威吓，请献常山之尾五城以和",
+          "kind": "rival"
+        },
+        {
+          "targetId": "qi_xuanwang",
+          "label": "齐破燕杀先王 · 昭王即位励精图治誓雪齐耻",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b07",
+        "tj_v003_b09",
+        "tj_v003_b10"
+      ]
+    },
+    {
+      "id": "guo_wei",
+      "canonicalName": "郭隗",
+      "surname": "郭",
+      "givenName": "隗",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "燕 · 贤臣/国师",
+      "activeSpan": "前4世纪后期",
+      "roles": [
+        "燕昭王师",
+        "千金市骨典故献策者"
+      ],
+      "autoMatchForms": [
+        "郭隗"
+      ],
+      "aliases": [
+        {
+          "name": "隗",
+          "kind": "short_name",
+          "note": "卷三前312年对燕昭王自称「先从隗始」"
+        }
+      ],
+      "summary": "燕国贤士。前312年燕昭王于破国之后卑身厚币访求贤才以雪齐耻，郭隗进以古人「五百金买死千里马首、不期年千里马至者三」之寓言，建言「王必欲致士，先从隗始，况贤于隗者，岂远千里哉」。昭王深然其说，为郭隗改筑宫室而师事之（后世称黄金台），四方英才由是争赴燕国，乐毅、剧辛皆闻风而至。",
+      "scholarlyNotes": "「隗」读 wěi。「千金市骨」「请自隗始」成为中国政治史上君主礼贤下士的最高典范，卷三胡三省注直指此节乃「为燕用乐毅破齐张本」。",
+      "clan": {
+        "surname": "郭氏（燕人）",
+        "lineage": "燕国贤士 · 昭王尊为国师",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": [
+          "姬职（燕昭王）"
+        ]
+      },
+      "relations": [
+        {
+          "targetId": "yan_zhaowang",
+          "label": "献「千金市马骨」之策 · 受昭王筑宫师事",
+          "kind": "teacher_student"
+        },
+        {
+          "targetId": "yue_yi",
+          "label": "「请自隗始」开招贤之风 · 乐毅闻风自魏来归",
+          "kind": "recommended"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b09"
+      ]
+    },
+    {
+      "id": "yue_yi",
+      "canonicalName": "乐毅",
+      "surname": "乐",
+      "givenName": "毅",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "魏 → 燕 → 赵 · 名将",
+      "activeSpan": "约前340—约前275",
+      "roles": [
+        "燕国亚卿",
+        "上将军",
+        "昌国君"
+      ],
+      "autoMatchForms": [
+        "乐毅"
+      ],
+      "aliases": [
+        {
+          "name": "昌国君",
+          "kind": "title_name",
+          "note": "后以统五国联军破齐七十余城之功封「昌国君」"
+        },
+        {
+          "name": "望诸君",
+          "kind": "title_name",
+          "note": "燕惠王即位猜忌乐毅，毅奔赵，赵封之于观津号「望诸君」"
+        }
+      ],
+      "summary": "灵寿人，魏文侯朝灭中山名将乐羊之后裔，素好兵法。前312年闻燕昭王于破燕后为郭隗筑宫招贤，遂自魏入燕（《史记》载先为魏使于燕而获昭王客礼），昭王即拜为亚卿、委以国政。此后整军经武、运筹外交，终在前284年统率五国联军大破齐师、连下七十余城，名震战国。",
+      "scholarlyNotes": "姓氏读音：「乐」作姓氏读 yuè（与魏将乐羊同宗）。卷三前312年将乐毅自魏赴燕与郭隗筑宫相接，胡三省注评曰「为燕用乐毅破齐张本」，体现《通鉴》前后伏脉之法。",
+      "clan": {
+        "surname": "乐氏（灵寿人，魏将乐羊后裔）",
+        "lineage": "魏名将乐羊后世子孙",
+        "father": "",
+        "children": [
+          "乐间（昌国君）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yue_yang",
+          "label": "族孙 · 魏国灭中山先祖乐羊之后裔",
+          "kind": "kin"
+        },
+        {
+          "targetId": "yan_zhaowang",
+          "label": "前312年自魏赴燕 · 拜为亚卿任以国政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "guo_wei",
+          "label": "慕昭王师事郭隗招贤之风自魏归燕",
+          "kind": "recommended"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "任燕国政整军经武 · 日后统五国联军破齐雪耻",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b09"
+      ]
+    },
+    {
+      "id": "zou_yan",
+      "canonicalName": "邹衍",
+      "surname": "邹",
+      "givenName": "衍",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qi",
+      "factionLabel": "齐 · 阴阳家宗师",
+      "activeSpan": "约前324—约前250",
+      "roles": [
+        "阴阳家创始人",
+        "稷下学宫大师",
+        "五德终始说创制者"
+      ],
+      "autoMatchForms": [
+        "邹衍"
+      ],
+      "aliases": [
+        {
+          "name": "邹子",
+          "kind": "title_name",
+          "note": "卷三前298年过赵论辩作「邹子曰」，《史记》称齐人颂为「谈天衍」"
+        },
+        {
+          "name": "驺衍",
+          "kind": "taboo_or_variant",
+          "note": "《史记·孟子荀卿列传》作「驺衍」，「邹」「驺」古通"
+        }
+      ],
+      "summary": "齐国人，稷下学宫领袖、先秦阴阳家宗师，创立「五德终始说」与「大九州说」。前298年游历过赵，平原君请其与门客公孙龙辩论「白马非马」之说；邹衍婉拒诡辩，正言「辩者别殊类使不相害、抒意通指不务相迷」，痛斥「烦文相假、巧譬相移」足以害大道、损君子，满座称善，公孙龙由是遂诎。",
+      "scholarlyNotes": "「邹」「驺」古通，齐威王朝国相邹忌与阴阳家邹衍在《史记》中多作「驺」，《通鉴》统作「邹」。司马光于前298年末并录孔穿辩「臧三耳」与邹衍折「白马非马」，意在借儒家与阴阳家之公论纠偏名家诡辩之流弊。",
+      "clan": {
+        "surname": "邹氏（一作驺氏，齐人）",
+        "lineage": "稷下学宫阴阳家宗师",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_sheng_pingyuan",
+          "label": "前298年过赵 · 应平原君之请评议「白马非马」",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "gongsun_long",
+          "label": "斥「饰辞巧譬害大道」 · 辩折公孙龙使之遂诎",
+          "kind": "rival"
+        },
+        {
+          "targetId": "kong_chuan",
+          "label": "同于平原君门下以大道实理折服公孙龙诡辩",
+          "kind": "colleague"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "chu_qingxiangwang",
+      "canonicalName": "熊横",
+      "surname": "芈（熊氏）",
+      "givenName": "横",
+      "courtesyName": "",
+      "posthumousTitle": "楚顷襄王",
+      "factionId": "chu",
+      "factionLabel": "楚",
+      "activeSpan": "前298—前263在位",
+      "roles": [
+        "楚国君主",
+        "楚怀王太子"
+      ],
+      "autoMatchForms": [
+        "楚顷襄王",
+        "顷襄王",
+        "太子横"
+      ],
+      "aliases": [
+        {
+          "name": "楚顷襄王",
+          "kind": "posthumous",
+          "note": "全谥「顷襄」，前299年自齐归楚即位"
+        },
+        {
+          "name": "顷襄王",
+          "kind": "posthumous",
+          "note": "史书简称"
+        },
+        {
+          "name": "楚襄王",
+          "kind": "posthumous",
+          "note": "卷三胡三省注及《战国策》亦省称「楚襄王」"
+        },
+        {
+          "name": "太子横",
+          "kind": "title_name",
+          "note": "卷三前303年入质秦国请救称「太子横」"
+        },
+        {
+          "name": "楚太子",
+          "kind": "title_name",
+          "note": "卷三前302年杀秦大夫亡归、前299年齐归楚太子诸节称谓"
+        }
+      ],
+      "summary": "楚怀王之太子。前303年齐、韩、魏合兵伐楚，怀王遣太子横入质秦国以请救兵；次年秦大夫与太子横私斗，横杀之而逃归，由此招致秦昭襄王大怒连年攻楚。前300年华阳君破楚取襄城，怀王复遣横入质于齐以请平；前299年怀王被秦劫留咸阳，楚大臣昭睢诈赴于齐，齐湣王遂放归太子横，楚人立为顷襄王，次年秦即怒出武关击楚取十六城。",
+      "scholarlyNotes": "楚怀王被扣后楚国一度危殆，赖昭睢力阻别立庶子、诈告齐廷迎归太子横，方免于内乱与齐秦夹胁。卷三前299年胡三省注并考楚襄王终怀王丧后于周赧王二十三年（前292年）始逆妇于秦以成旧约。",
+      "clan": {
+        "surname": "芈姓熊氏",
+        "lineage": "楚威王熊商—楚怀王熊槐—楚顷襄王熊横",
+        "father": "熊槐（楚怀王）",
+        "children": [
+          "熊完（楚考烈王）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chu_huaiwang",
+          "label": "父子 · 怀王被扣秦国后自齐归楚继位",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_sui",
+          "label": "怀王被扣时昭睢力阻别立庶子 · 诈赴齐迎归太子立为王",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "前300年入质于齐 · 前299年齐湣王归太子立之",
+          "kind": "ally"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "质秦杀秦大夫亡归 · 即位后秦出武关击楚取十六城",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b18",
+        "tj_v003_b19",
+        "tj_v003_b21",
+        "tj_v003_b22",
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "chen_zhen",
+      "canonicalName": "陈轸",
+      "surname": "陈",
+      "givenName": "轸",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu",
+      "factionLabel": "秦 → 楚 · 纵横家",
+      "activeSpan": "约前355—约前295",
+      "roles": [
+        "楚国谋臣",
+        "战国纵横家"
+      ],
+      "autoMatchForms": [
+        "陈轸"
+      ],
+      "aliases": [
+        {
+          "name": "陈子",
+          "kind": "title_name",
+          "note": "卷三前313年楚怀王盛怒斥责时呼「愿陈子闭口」"
+        }
+      ],
+      "summary": "战国纵横策士，尝与张仪同仕秦而深悉其诈，后南仕楚国。前313年张仪以「商于之地六百里」诱楚怀王绝齐，群臣皆贺而陈轸独吊，洞言「秦所重楚者以其有齐也，绝齐则楚孤，必不得地而齐秦合」，请阴合阳绝于齐以验秦诚，反遭怀王喝止；及张仪仅予六里、怀王怒欲伐秦，陈轸再谏不如赂秦一名都并力攻齐以取偿，怀王仍不听，终酿丹阳、蓝田大败。",
+      "scholarlyNotes": "陈轸在商于之役前后的两番对策，堪称战国地缘博弈的清醒范本：《史记·张仪列传》附载其生平，并记其早年「画蛇添足」谏昭阳等名篇。",
+      "clan": {
+        "surname": "陈氏（夏人，一说齐人）",
+        "lineage": "战国纵横策士 · 尝与张仪同仕秦，后奔楚",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chu_huaiwang",
+          "label": "独吊商于六百里之约 · 两度切谏均未获纳",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "洞穿张仪欺楚离间齐楚之诈谋",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b08"
+      ]
+    },
+    {
+      "id": "zhao_sui",
+      "canonicalName": "昭睢",
+      "surname": "芈（昭氏）",
+      "givenName": "睢",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu",
+      "factionLabel": "楚 · 宗室重臣",
+      "activeSpan": "约前350—约前285",
+      "roles": [
+        "楚国重臣",
+        "楚三闾公族"
+      ],
+      "autoMatchForms": [
+        "昭睢"
+      ],
+      "aliases": [],
+      "summary": "楚国公族昭氏重臣。前299年秦昭襄王致书楚怀王邀会武关，昭睢洞悉秦谋，力谏「毋行而发兵自守，秦虎狼也，有并诸侯之心，不可信」，怀王偏听子兰之劝入秦，果被伏劫留咸阳。当楚国大臣惶恐欲别立在国内之庶子时，昭睢复力排众议曰「倍王命而立其庶子不宜」，亲以怀王薨讯诈赴齐廷，迫使齐湣王归还质齐之太子横，安定楚国社稷。",
+      "scholarlyNotes": "「睢」读 suī（不可误读作「雎」）。昭氏与屈氏、景氏合称楚王室「三闾」公族；昭睢于武关之变前后「明谋于前、定危于后」，是战国晚期楚廷少有的栋梁之臣。",
+      "clan": {
+        "surname": "芈姓昭氏（楚公族三闾之一）",
+        "lineage": "楚昭王后裔 · 楚国宗室重臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chu_huaiwang",
+          "label": "谏阻怀王入武关曰「秦虎狼也不可信」",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chu_qingxiangwang",
+          "label": "怀王被扣后力拒立庶子 · 诈赴于齐迎太子横归立",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "以怀王薨讯诈赴齐廷 · 迫齐归楚太子横",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b22"
+      ]
+    },
+    {
+      "id": "jin_shang",
+      "canonicalName": "靳尚",
+      "surname": "靳",
+      "givenName": "尚",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu",
+      "factionLabel": "楚 · 嬖臣",
+      "activeSpan": "约前350—约前305",
+      "roles": [
+        "楚怀王宠臣",
+        "楚国大夫"
+      ],
+      "autoMatchForms": [
+        "靳尚"
+      ],
+      "aliases": [],
+      "summary": "楚怀王朝近幸嬖臣，与秦相张仪友善，并深得怀王宠姬郑袖信任。前311年秦欲以武关外易楚黔中地，楚怀王不愿易地而独求得张仪甘心；张仪恃与靳尚交厚，慨然入楚被囚。靳尚遂以「秦王将以上庸六县及美女赎仪，秦女必贵而夫人斥」游说郑袖，借郑袖日夜泣劝令怀王赦还张仪并厚礼之，致使楚复堕秦连横之计。",
+      "scholarlyNotes": "《史记·屈原贾生列传》载靳尚与上官大夫争宠谗害屈原（《索隐》一说靳尚即上官大夫，亦有学者辨为二人），其与郑袖里应外合纵释张仪一节，集中呈现了楚怀王朝内宠干政之弊。",
+      "clan": {
+        "surname": "靳氏（楚大夫）",
+        "lineage": "楚怀王朝近幸嬖臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chu_huaiwang",
+          "label": "楚怀王近幸嬖臣 · 受张仪结交误国",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zheng_xiu",
+          "label": "事幸姬郑袖 · 以秦女争宠之言动之赦张仪",
+          "kind": "ally"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "与张仪友善 · 前311年助张仪脱楚囚禁",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b10"
+      ]
+    },
+    {
+      "id": "zheng_xiu",
+      "canonicalName": "郑袖",
+      "surname": "郑",
+      "givenName": "袖",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu",
+      "factionLabel": "楚 · 宠妃",
+      "activeSpan": "约前335—约前295",
+      "roles": [
+        "楚怀王幸姬"
+      ],
+      "autoMatchForms": [
+        "郑袖"
+      ],
+      "aliases": [
+        {
+          "name": "袖",
+          "kind": "short_name",
+          "note": "卷三前311年张仪称「袖之言，王无不听者」"
+        },
+        {
+          "name": "南后",
+          "kind": "title_name",
+          "note": "《战国策·楚策》称楚怀王宠妃「南后郑袖」"
+        }
+      ],
+      "summary": "楚怀王最为宠幸之姬妾，言无不听。前311年楚怀王囚禁张仪将杀之以雪商于、丹阳之耻，嬖臣靳尚受张仪厚赂，向郑袖危言「秦王将以上庸六县及美女赎张仪，秦女必贵而夫人见斥」。郑袖深惧失宠，日夜泣于怀王前请毋杀仪以免母子遭秦鱼肉；怀王果为所动，立赦张仪而厚礼之，反听张仪游说复许连横。",
+      "scholarlyNotes": "《战国策·楚策》另载郑袖巧计割魏美人之鼻的故事，与《通鉴》所录泣赦张仪之事互证其工于心计与对楚怀王决策之深远影响。",
+      "clan": {
+        "surname": "郑氏",
+        "lineage": "楚怀王宠姬",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chu_huaiwang",
+          "label": "宠妃配偶 · 日夜泣劝怀王赦张仪而厚礼之",
+          "kind": "kin"
+        },
+        {
+          "targetId": "jin_shang",
+          "label": "听靳尚游说惧秦女争宠 · 力保张仪出囚",
+          "kind": "ally"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "因惧秦以美女赎仪，泣请楚王释之",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b10"
+      ]
+    },
+    {
+      "id": "zhao_huiwenwang",
+      "canonicalName": "赵何",
+      "surname": "嬴（赵氏）",
+      "givenName": "何",
+      "courtesyName": "",
+      "posthumousTitle": "赵惠文王",
+      "factionId": "zhao",
+      "factionLabel": "赵",
+      "activeSpan": "前298—前266在位",
+      "roles": [
+        "赵国君主",
+        "赵武灵王少子"
+      ],
+      "autoMatchForms": [
+        "赵惠文王"
+      ],
+      "aliases": [
+        {
+          "name": "赵惠文王",
+          "kind": "posthumous",
+          "note": "全谥「惠文」，前299年受父赵武灵王传国即位"
+        },
+        {
+          "name": "惠文王",
+          "kind": "short_name",
+          "note": "史书简称，须与卷二前338年即位的秦惠文王（嬴驷）严格区分"
+        },
+        {
+          "name": "何",
+          "kind": "short_name",
+          "note": "卷三前310年「生子何」、前300年「少子何」、前299年「传国于何」单名书之"
+        },
+        {
+          "name": "赵王",
+          "kind": "short_name",
+          "note": "卷三前298年「赵王封其弟为平原君」段落省称"
+        }
+      ],
+      "summary": "赵武灵王与宠妃吴娃（惠后孟姚）所生之少子，前310年生。因武灵王宠爱孟姚，废长子章而独爱少子何，前299年五月戊申大朝东宫，生前传国于何，拜元老肥义为相国并傅新王，武灵王自号「主父」。前298年即位元年，封弟赵胜为平原君，日后任用廉颇、蔺相如、赵奢等名将贤臣，将赵国推向战国后期抗秦最强盛之世。",
+      "scholarlyNotes": "同谥辨析：战国时期「惠文王」一谥凡两见——卷二前338年秦孝公薨「子惠文王立」为秦惠文王嬴驷，而前299年受武灵王禅位之赵何则是赵惠文王，二者国别、年代均异，读史切忌相混。",
+      "clan": {
+        "surname": "嬴姓赵氏",
+        "lineage": "赵肃侯语—赵武灵王雍—赵惠文王何",
+        "father": "赵雍（赵武灵王）",
+        "children": [
+          "赵丹（赵孝成王）"
+        ],
+        "teachers": [
+          "肥义（相国兼傅）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_wulingwang",
+          "label": "父子 · 前299年大朝东宫受父传国即位",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_sheng_pingyuan",
+          "label": "兄弟 · 前298年封弟赵胜为平原君",
+          "kind": "kin"
+        },
+        {
+          "targetId": "fei_yi",
+          "label": "即位拜肥义为相国并傅己",
+          "kind": "monarch_minister"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b11",
+        "tj_v003_b21",
+        "tj_v003_b22",
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "gongzi_cheng_zhao",
+      "canonicalName": "赵成",
+      "surname": "嬴（赵氏）",
+      "givenName": "成",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 宗室重臣",
+      "activeSpan": "约前365—前295",
+      "roles": [
+        "赵国宗室",
+        "赵武灵王季父",
+        "安平君"
+      ],
+      "autoMatchForms": [],
+      "aliases": [
+        {
+          "name": "公子成",
+          "kind": "title_name",
+          "note": "卷三前307年胡服骑射之议作「公子成称疾不朝」"
+        },
+        {
+          "name": "公叔",
+          "kind": "short_name",
+          "note": "武灵王尊称叔父为「公叔」，须与魏相公叔痤、韩权臣公叔伯婴严格区分"
+        },
+        {
+          "name": "安平君",
+          "kind": "title_name",
+          "note": "后以宗室辅政之功受封「安平君」（与齐田单同号异人）"
+        }
+      ],
+      "summary": "赵成侯之子、赵肃侯之弟、赵武灵王之叔父。前307年武灵王与肥义谋行「胡服骑射」，国人皆不欲，公子成以宗室尊长称疾不朝，直言「中国者圣贤之所教、礼乐之所用，舍此而袭远方之服，变古之道、逆人之心」。武灵王亲往其府，历陈四境强敌与先君鄗城被围之耻以动之，公子成乃听命受赐胡服、明日服而朝，胡服令由此得以颁行全国。",
+      "scholarlyNotes": "同称辨析：《资治通鉴》战国三卷先后三见「公叔」——卷二前361与前340年为魏相公叔痤，卷二前321年为韩权臣公叔伯婴，卷三前307年「公叔不服」则是赵武灵王尊称其叔父公子成（赵成）的亲属称谓，三者毫无干系。日后前295年沙丘之乱，亦由公子成与李兑发兵平乱并围主父于沙丘宫。",
+      "clan": {
+        "surname": "嬴姓赵氏",
+        "lineage": "赵成侯之子 · 赵肃侯之弟 · 赵武灵王之叔父",
+        "father": "赵成侯（赵种）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_suhou",
+          "label": "兄弟 · 同为赵成侯之子",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_wulingwang",
+          "label": "叔侄 · 初阻胡服称疾不朝，经武灵王亲请乃首服胡服",
+          "kind": "kin"
+        },
+        {
+          "targetId": "fei_yi",
+          "label": "同为赵武灵王朝宗室与元老重臣",
+          "kind": "colleague"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b14"
+      ]
+    },
+    {
+      "id": "zhao_sheng_pingyuan",
+      "canonicalName": "赵胜",
+      "surname": "嬴（赵氏）",
+      "givenName": "胜",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 战国四公子",
+      "activeSpan": "约前308—前251",
+      "roles": [
+        "战国四公子之一",
+        "平原君",
+        "赵国国相"
+      ],
+      "autoMatchForms": [
+        "平原君",
+        "赵胜"
+      ],
+      "aliases": [
+        {
+          "name": "平原君",
+          "kind": "title_name",
+          "note": "前298年赵惠文王封弟胜于东武城，号「平原君」，战国四公子之一"
+        }
+      ],
+      "summary": "赵武灵王之子、赵惠文王之弟。前298年受兄惠文王封为平原君，喜宾客、好养士，门下食客常数千人，与齐孟尝君、魏信陵君、楚春申君并称战国四公子。曾客待名家辩者公孙龙，然在前298年闻鲁儒孔穿以「从易而是」破「臧三耳」之辩后，即嘱公孙龙勿复与孔子高辩事；旋又请过赵之邹衍评「白马非马」，公孙龙由是遂诎。",
+      "scholarlyNotes": "卷三前298年胡三省注特考其封地：「胜封于东武城，号平原君，非封于平原也」，清河东武城以别于定襄武城而加「东」字。日后赵胜三度相赵，并在邯郸之围中倚毛遂、联楚魏以救赵亡。",
+      "clan": {
+        "surname": "嬴姓赵氏",
+        "lineage": "赵武灵王之子 · 赵惠文王之弟",
+        "father": "赵雍（赵武灵王）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_wulingwang",
+          "label": "父子 · 赵武灵王诸子之一",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_huiwenwang",
+          "label": "兄弟 · 前298年受兄惠文王封为平原君",
+          "kind": "kin"
+        },
+        {
+          "targetId": "gongsun_long",
+          "label": "好士养客数千 · 客待名家辩者公孙龙",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "kong_chuan",
+          "label": "前298年孔穿自鲁适赵论「臧三耳」 · 折服平原君",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "zou_yan",
+          "label": "前298年邹衍过赵 · 请与公孙龙论「白马非马」",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "tian_wen_mengchang",
+          "label": "同列战国四公子 · 皆以好客养士数千名重天下",
+          "kind": "colleague"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "gongsun_long",
+      "canonicalName": "公孙龙",
+      "surname": "公孙",
+      "givenName": "龙",
+      "courtesyName": "子秉",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 名家大师",
+      "activeSpan": "约前325—约前250",
+      "roles": [
+        "名家代表人物",
+        "平原君门客",
+        "《公孙龙子》作者"
+      ],
+      "autoMatchForms": [
+        "公孙龙"
+      ],
+      "aliases": [
+        {
+          "name": "子秉",
+          "kind": "courtesy",
+          "note": "《庄子》注疏载其字「子秉」"
+        },
+        {
+          "name": "龙",
+          "kind": "short_name",
+          "note": "卷三前298年与孔穿论「臧三耳」段落单名省称"
+        }
+      ],
+      "summary": "赵国人，先秦名家「离坚白」一派代表人物，著有《公孙龙子》，善为「坚白同异」「白马非马」之辩，受平原君赵胜厚礼客待。前298年与自鲁适赵之孔穿辩论「臧三耳」，虽辞锋甚锐，却被孔穿以「三耳甚难而实非、两耳甚易而实是」破于平原君前，平原君评其「辞胜于理」；旋与过赵之邹衍论「白马非马」，复遭邹衍斥「烦文巧譬害大道」，由是遂诎。",
+      "scholarlyNotes": "复姓「公孙」，名「龙」，切勿与孔子弟子卫人公孙龙（字子石，春秋末人物）混淆。卷三前298年胡三省注引《汉书·艺文志》录《公孙龙子》十四篇（今存六篇），并引成玄英《庄子疏》解「坚白同异」之旨。",
+      "clan": {
+        "surname": "公孙氏（复姓，赵人）",
+        "lineage": "先秦名家学派代表 · 坚白同异之辩",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_sheng_pingyuan",
+          "label": "以善「坚白同异之辩」受平原君客待",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "kong_chuan",
+          "label": "前298年辩论「臧三耳」 · 平原君评其「辞胜于理」",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zou_yan",
+          "label": "前298年论「白马非马」遭邹衍斥「害大道」遂诎",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "kong_chuan",
+      "canonicalName": "孔穿",
+      "surname": "孔",
+      "givenName": "穿",
+      "courtesyName": "子高",
+      "posthumousTitle": "",
+      "factionId": "lu",
+      "factionLabel": "鲁 · 儒家学者",
+      "activeSpan": "约前330—约前270",
+      "roles": [
+        "鲁国儒者",
+        "孔子六世孙"
+      ],
+      "autoMatchForms": [
+        "孔穿"
+      ],
+      "aliases": [
+        {
+          "name": "子高",
+          "kind": "courtesy",
+          "note": "卷三前298年《通鉴》作「子高弗应，俄而辞出」"
+        },
+        {
+          "name": "孔子高",
+          "kind": "courtesy",
+          "note": "卷三平原君称「公无复与孔子高辩事也」"
+        }
+      ],
+      "summary": "鲁国儒者，字子高，孔子六世孙、子思（孔伋）之玄孙。前298年自鲁适赵，于平原君门下与公孙龙辩论「臧三耳」；公孙龙极尽辩析，孔穿从容不竞口舌而辞出，次日复见平原君，直言「谓三耳甚难而实非，谓两耳甚易而实是，不知君将从易而是者乎，其亦从难而非者乎？」一言令平原君无以应，遂戒公孙龙曰「其人理胜于辞，公辞胜于理，终必受诎」。",
+      "scholarlyNotes": "卷三前298年胡三省注按《孔丛子》明其为孔子后裔、字子高；据《史记·孔子世家》世系，由孔子—孔鲤—孔伋（子思）—孔白—孔求—孔箕—孔穿，恰为孔子六世孙，其子孔顺（孔斌）尝为魏相。",
+      "clan": {
+        "surname": "子姓孔氏（鲁人）",
+        "lineage": "孔子—孔鲤—孔伋（子思）—孔白—孔求—孔箕—孔穿",
+        "father": "孔箕（子京）",
+        "children": [
+          "孔顺（孔斌·魏相）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "kong_ji",
+          "label": "族孙 · 孔子六世孙、子思玄孙",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_sheng_pingyuan",
+          "label": "前298年自鲁适赵见平原君 · 获赞「理胜于辞」",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "gongsun_long",
+          "label": "前298年辩「臧三耳」 · 以「从易而是」折其诡辩",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zou_yan",
+          "label": "同于赵廷辩折公孙龙名辩之风",
+          "kind": "colleague"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b23"
+      ]
+    },
+    {
+      "id": "wei_xiangwang",
+      "canonicalName": "魏嗣",
+      "surname": "姬（魏氏）",
+      "givenName": "嗣",
+      "courtesyName": "",
+      "posthumousTitle": "魏襄王",
+      "factionId": "wei",
+      "factionLabel": "魏",
+      "activeSpan": "前318—前296在位",
+      "roles": [
+        "魏国君主",
+        "魏惠王之子"
+      ],
+      "autoMatchForms": [
+        "魏襄王"
+      ],
+      "aliases": [
+        {
+          "name": "魏襄王",
+          "kind": "posthumous",
+          "note": "谥号「襄」，前319年魏惠王薨后继位"
+        },
+        {
+          "name": "魏赫",
+          "kind": "alternate_record",
+          "note": "《古本竹书纪年》及部分注疏记其名「赫」或称「今王」；《世本》《史记索隐》及《通鉴》作「嗣」"
+        },
+        {
+          "name": "襄王",
+          "kind": "short_name",
+          "note": "卷三前319年孟子入见段落省称，需与前312年韩襄王仓区分"
+        },
+        {
+          "name": "魏王",
+          "kind": "short_name",
+          "note": "卷三前317至前299年背纵和秦、临晋之会、会齐于韩诸节省称"
+        },
+        {
+          "name": "梁王",
+          "kind": "short_name",
+          "note": "魏都大梁故称梁，卷三前310年齐伐梁段落作「梁王恐」"
+        }
+      ],
+      "summary": "魏惠王之子，原太子申败殁马陵后嗣立为君。前319年即位初，孟子入见而出，评其「望之不似人君」，并以「天下定于一，不嗜杀人者能一之」对答。在位期间魏国夹处秦齐之间，前317年听张仪游说背弃合纵、遣仪请成于秦；前310年迎张仪相魏以解齐兵，先后与秦武王会临晋、会应，与秦昭王会临晋复得蒲阪，前299年复与齐湣王会于韩。",
+      "scholarlyNotes": "著名《通鉴考异》公案：司马光于卷三前319年舍《史记·魏世家》「惠王—襄王—哀王」三世之说，独采《古本竹书纪年》与《世本》，考定魏惠王三十六年改元为后元凡五十二年、惠王下唯生魏襄王而无「魏哀王」，《竹书纪年》所称「今王」即魏襄王（本名《世本》作「嗣」，《竹书纪年》异作「赫」）。",
+      "clan": {
+        "surname": "姬姓魏氏",
+        "lineage": "魏武侯击—魏惠王罃—魏襄王嗣",
+        "father": "魏罃（魏惠王）",
+        "children": [
+          "魏遫（魏昭王）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wei_ying",
+          "label": "父子 · 太子申败殁马陵后嗣立为魏襄王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "wei_shen",
+          "label": "兄弟 · 兄太子申死于马陵，嗣遂继位",
+          "kind": "kin"
+        },
+        {
+          "targetId": "meng_ke",
+          "label": "前319年孟子入见论「天下定于一」 · 孟子叹其望之不似人君",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "前317年听张仪说背纵和秦 · 前310年迎张仪相魏退齐",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_wuwang",
+          "label": "前310年会于临晋 · 前308年会于应约共伐韩",
+          "kind": "ally"
+        },
+        {
+          "targetId": "gan_mao",
+          "label": "前308年秦遣甘茂约魏共伐韩宜阳",
+          "kind": "ally"
+        },
+        {
+          "targetId": "qi_minwang",
+          "label": "前310年遭齐伐梁 · 前299年复与齐王会于韩",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b02",
+        "tj_v003_b04",
+        "tj_v003_b11",
+        "tj_v003_b13",
+        "tj_v003_b19",
+        "tj_v003_b22"
+      ]
+    },
+    {
+      "id": "han_xiangwang",
+      "canonicalName": "韩仓",
+      "surname": "姬（韩氏）",
+      "givenName": "仓",
+      "courtesyName": "",
+      "posthumousTitle": "韩襄王",
+      "factionId": "han",
+      "factionLabel": "韩",
+      "activeSpan": "前311—前296在位",
+      "roles": [
+        "韩国君主",
+        "韩宣惠王太子"
+      ],
+      "autoMatchForms": [
+        "韩襄王",
+        "韩太子仓"
+      ],
+      "aliases": [
+        {
+          "name": "韩襄王",
+          "kind": "posthumous",
+          "note": "谥号「襄」（《史记·韩世家》亦作「襄哀王」），前312年继位"
+        },
+        {
+          "name": "韩太子仓",
+          "kind": "title_name",
+          "note": "卷三前314年岸门兵败后入质秦国称「韩太子仓」"
+        },
+        {
+          "name": "襄王仓",
+          "kind": "posthumous",
+          "note": "卷三前312年即位句作「韩宣惠王薨，子襄王仓立」"
+        },
+        {
+          "name": "韩王",
+          "kind": "short_name",
+          "note": "卷三前311年张仪游说事秦攻楚段落省称"
+        }
+      ],
+      "summary": "韩宣惠王之子。前314年秦师大败韩军于岸门，太子仓被迫入质于秦以求和；前312年宣惠王薨，仓归国继位，是为韩襄王。即位次年即遇张仪西来以「千钧垂鸟卵」之辞威吓，被迫许诺事秦攻楚；在位期间韩国首当秦军东出兵锋，屡失宜阳、武遂、穰等重邑，依靠国相公仲侈周旋秦齐之间以图存。",
+      "scholarlyNotes": "同谥辨析：卷三同时出现魏襄王（魏嗣，前319年立）与韩襄王（韩仓，前312年立），且前307年又立秦昭襄王、前299年立楚顷襄王，阅读时须依国别与年代辨识各「襄王」所指。",
+      "clan": {
+        "surname": "姬姓韩氏",
+        "lineage": "韩昭侯武—韩宣惠王康—韩襄王仓",
+        "father": "韩康（韩宣惠王）",
+        "children": [
+          "韩咎（韩厘王）",
+          "韩婴（太子婴）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_xuanhuiwang",
+          "label": "父子 · 岸门败后入质秦国，前312年归立为韩襄王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "gongzhong_chi",
+          "label": "襄王朝国相 · 宜阳陷落后入秦谢平",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "前311年迫于张仪连横威吓许事秦攻楚",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b07",
+        "tj_v003_b09",
+        "tj_v003_b10"
+      ]
+    },
+    {
+      "id": "gongzhong_chi",
+      "canonicalName": "公仲侈",
+      "surname": "姬（韩氏 · 公仲氏）",
+      "givenName": "侈",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han",
+      "factionLabel": "韩 · 国相",
+      "activeSpan": "约前355—约前295",
+      "roles": [
+        "韩国国相",
+        "韩宗室重臣"
+      ],
+      "autoMatchForms": [
+        "公仲侈"
+      ],
+      "aliases": [
+        {
+          "name": "公仲",
+          "kind": "short_name",
+          "note": "卷二前321年韩宣惠王欲两用公仲、公叔为政段落省称「公仲」"
+        },
+        {
+          "name": "公仲朋",
+          "kind": "alternate_record",
+          "note": "《史记·韩世家》《战国策》多作「公仲朋」「公仲倗」或「韩朋」，《通鉴》作「公仲侈」（一作韩侈）"
+        },
+        {
+          "name": "韩侈",
+          "kind": "clan_name",
+          "note": "韩国宗室大臣，又称韩侈"
+        }
+      ],
+      "summary": "韩国宗室重臣，历仕韩宣惠王、韩襄王两朝为国相。前321年韩宣惠王欲两用公仲与公叔伯婴为政，遭缪留切谏「内树党而外借权，国必危」。前308至前307年秦武王遣甘茂伐韩宜阳，公仲侈力守五月并尝结秦廷樗里子、公孙奭图阻秦兵；宜阳终陷、斩首六万，公仲侈被迫亲入咸阳谢罪请平，次年复借甘茂之议一度收回武遂。",
+      "scholarlyNotes": "异名考辨：《史记·甘茂列传》与《资治通鉴》卷三作「公仲侈」（胡三省注「公仲侈，韩相也」），《韩世家》《战国策》则通作「公仲朋」「公仲倗」，学界多考「侈」「朋」皆韩相公仲之名或形音异写。",
+      "clan": {
+        "surname": "姬姓韩氏（公仲氏）",
+        "lineage": "韩国宗室大臣 · 历事宣惠、襄王两朝",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_xuanhuiwang",
+          "label": "宣惠王朝重臣 · 王尝欲与公叔两用为政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "han_xiangwang",
+          "label": "襄王朝国相 · 宜阳之战后入秦谢罪请平",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "gan_mao",
+          "label": "前308至前307年宜阳之役对手 · 甘茂克宜阳后被迫入秦求和",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v002_b40",
+        "tj_v003_b13",
+        "tj_v003_b14"
+      ]
+    },
+    {
+      "id": "qi_minwang",
+      "canonicalName": "田地",
+      "surname": "妫（田氏）",
+      "givenName": "地",
+      "courtesyName": "",
+      "posthumousTitle": "齐湣王",
+      "factionId": "qi",
+      "factionLabel": "齐（田齐）",
+      "activeSpan": "前300—前284在位（《通鉴》系前313—前284）",
+      "roles": [
+        "田齐君主",
+        "战国后期齐国雄主"
+      ],
+      "autoMatchForms": [
+        "齐湣王"
+      ],
+      "aliases": [
+        {
+          "name": "齐湣王",
+          "kind": "posthumous",
+          "note": "谥号「湣」，前314年齐宣王薨后继位"
+        },
+        {
+          "name": "齐闵王",
+          "kind": "taboo_or_variant",
+          "note": "「湣」「闵」古通，《史记·田敬仲完世家》多作「湣王」或「闵王」"
+        },
+        {
+          "name": "湣王地",
+          "kind": "posthumous",
+          "note": "卷三前314年即位句作「是岁，齐宣王薨，子湣王地立」"
+        },
+        {
+          "name": "齐王",
+          "kind": "short_name",
+          "note": "卷三前313至前299年宋遗骂齐、张仪说齐、伐梁、会魏于韩诸节省称"
+        }
+      ],
+      "summary": "齐宣王之子。前314年继位之初，即遭楚怀王遣勇士宋遗借宋符北骂，怒而折节事秦、瓦解齐楚纵约；前311年听张仪连横之说，次年因素憎张仪而发兵伐梁，旋中张仪借楚使反间之计而罢兵。前299年会魏襄王于韩，并于楚怀王被扣秦国之际采纳齐相之计，礼归质齐之楚太子横，暂存大义；然晚年穷兵灭宋、骄盈失道，终在前284年遭乐毅合五国联军破临淄而亡。",
+      "scholarlyNotes": "年代考辨：《资治通鉴》为调和齐宣王伐燕与孟子游齐年代，改系齐湣王即位于前314年（前313—前284年在位）；近世学者据《古本竹书纪年》多考订齐宣王卒于前301年、齐湣王实际在位为前300—前284年。",
+      "clan": {
+        "surname": "妫姓田氏",
+        "lineage": "齐威王因齐—齐宣王辟疆—齐湣王地",
+        "father": "田辟疆（齐宣王）",
+        "children": [
+          "田法章（齐襄王）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qi_xuanwang",
+          "label": "父子 · 前314年宣王薨，子湣王地立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "tian_wen_mengchang",
+          "label": "从兄弟君臣 · 齐湣王朝任齐相",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhang_yi",
+          "label": "前311年为张仪连横所说 · 前310年因憎仪伐梁旋中计罢兵",
+          "kind": "rival"
+        },
+        {
+          "targetId": "chu_qingxiangwang",
+          "label": "前299年纳齐相之计归还质齐之楚太子横",
+          "kind": "ally"
+        },
+        {
+          "targetId": "zhao_sui",
+          "label": "前299年遭昭睢诈赴之计所动而归楚太子",
+          "kind": "rival"
+        },
+        {
+          "targetId": "wei_xiangwang",
+          "label": "前310年因张仪伐梁 · 前299年与魏王会于韩",
+          "kind": "ally"
+        },
+        {
+          "targetId": "yue_yi",
+          "label": "前284年遭乐毅合五国联军攻破临淄 · 兵败遇害于莒",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b07",
+        "tj_v003_b08",
+        "tj_v003_b10",
+        "tj_v003_b11",
+        "tj_v003_b22"
+      ]
+    },
+    {
+      "id": "su_dai",
+      "canonicalName": "苏代",
+      "surname": "苏",
+      "givenName": "代",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "东周 → 燕 · 纵横家",
+      "activeSpan": "约前345—约前280",
+      "roles": [
+        "战国纵横家",
+        "战国三苏之一",
+        "燕国策士"
+      ],
+      "autoMatchForms": [
+        "苏代"
+      ],
+      "aliases": [
+        {
+          "name": "代",
+          "kind": "short_name",
+          "note": "卷三前316年作「苏秦既死，秦弟代、厉亦以游说显于诸侯」"
+        }
+      ],
+      "summary": "东周洛阳人，苏秦之弟，与兄苏秦、弟苏厉并称「战国三苏」。苏秦在齐遇刺后，苏代与苏厉俱以纵横游说显于诸侯。苏代与燕相子之结为姻亲，前316年出使齐国归燕，燕王哙问「齐王其霸乎」，苏代故意对以「不信其臣，不能霸」，以此激诱燕王哙专任子之，直接触发让国禅位与齐破燕之大乱；《通鉴》前310年亦列其与张仪、公孙衍并显于纵横之林。",
+      "scholarlyNotes": "1973年长沙马王堆汉墓帛书《战国纵横家书》出土后，学界对苏秦、苏代兄弟活动年代及若干策谋归属多有重订，然《资治通鉴》承袭《史记·苏秦列传》系统，仍将苏代助子之专权系于苏秦遇刺之后一年（前316年）。",
+      "clan": {
+        "surname": "苏氏（东周洛阳人）",
+        "lineage": "洛阳苏氏 · 与兄苏秦、弟苏厉并称战国三苏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "su_qin",
+          "label": "兄弟 · 战国三苏，继兄以纵横游说显于诸侯",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zi_zhi",
+          "label": "姻亲同谋 · 借使齐归答激燕王哙专任子之",
+          "kind": "ally"
+        },
+        {
+          "targetId": "yan_wangkuai",
+          "label": "前316年使齐归燕，以齐王不信其臣之语激哙让权于子之",
+          "kind": "guest_advisor"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b05",
+        "tj_v003_b11"
+      ]
+    },
+    {
+      "id": "zhou_nanwang",
+      "canonicalName": "姬延",
+      "surname": "姬",
+      "givenName": "延",
+      "courtesyName": "",
+      "posthumousTitle": "周赧王",
+      "factionId": "zhou",
+      "factionLabel": "东周（周王室）",
+      "activeSpan": "前314—前256在位",
+      "roles": [
+        "东周最后一位天子",
+        "周朝末代君主"
+      ],
+      "autoMatchForms": [
+        "周赧王"
+      ],
+      "aliases": [
+        {
+          "name": "周赧王",
+          "kind": "posthumous",
+          "note": "谥号「赧」，前315年即位，在位五十九年，为东周在位最久亦最后一位天子"
+        },
+        {
+          "name": "赧王延",
+          "kind": "posthumous",
+          "note": "卷三前315年即位句作「王崩，子赧王延立」"
+        },
+        {
+          "name": "赧王",
+          "kind": "short_name",
+          "note": "卷三纪年通作「周赧王元年」至「十七年」"
+        },
+        {
+          "name": "周隐王",
+          "kind": "alternate_record",
+          "note": "《古本竹书纪年》及《史记索隐》亦称「王赧」或「隐王」，本名「延」（一作「诞」）"
+        }
+      ],
+      "summary": "周慎靓王之子，前315年慎靓王崩后继位，次年改元为周赧王元年，在位长达五十九年，为东周最后一位有纪年的周天子。其世东西周分裂益甚，王室徙居西周王城而寄食于西周公；前307年秦武王竟入周王城举九鼎，周室威仪尽失。前256年赧王债台高筑（避债台），秦军攻破西周、迁九鼎入咸阳，同年赧王崩，延续近八百年的周天子统绪告终。",
+      "scholarlyNotes": "「赧」读 nǎn（本义因惭愧而脸红，皇甫谧《帝王世纪》谓其「虽居天子之位，为诸侯所侵逼，与家人无异，名负于秦，故号曰赧」）。《史记·周本纪》直称「王赧」，司马贞《索隐》考其本名延、一作诞，《竹书纪年》称「隐王」。",
+      "clan": {
+        "surname": "姬姓（周王室）",
+        "lineage": "周显王扁—周慎靓王定—周赧王延",
+        "father": "姬定（周慎靓王）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_wuwang",
+          "label": "前307年秦武王入周王城举九鼎绝脉而薨 · 周室威仪扫地",
+          "kind": "rival"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "在位五十九年与秦昭襄王相终始 · 终致九鼎入秦周室覆亡",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v003_b06"
       ]
     }
   ]

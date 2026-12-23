@@ -809,6 +809,97 @@ async function runSuite() {
     assert(b29Dom.zouTags.includes('成侯') && b29Dom.suTags.includes('苏君'));
     console.log('[PASS] Mencius lineage, Mengchang Tian Qi clan, Guigu 4-disciple lineage & -333 DOM disambiguation');
 
+    const vol3PersonCheck = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_003.json', { initialIndex: 13, syncMap: true });
+      await new Promise((r) => setTimeout(r, 200));
+      const b14Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b14GongshuIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-surface="公叔"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const xuanBtn = document.querySelector('#tj-reader-scroll .tj-person-tag[data-person-id="xuan_taihou"]');
+      if (!xuanBtn) throw new Error('Missing xuan_taihou tag in tj_v003_b14');
+      xuanBtn.click();
+      await new Promise((r) => setTimeout(r, 140));
+      const xuanClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (!xuanClanBtn) throw new Error('Missing xuan_taihou clan button');
+      xuanClanBtn.click();
+      await new Promise((r) => setTimeout(r, 120));
+      const xuanSvgText = (document.querySelector('#tj-person-graph-slot svg') || {}).textContent || '';
+
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+      window.TongjianReader.selectBeat(21);
+      await new Promise((r) => setTimeout(r, 150));
+      const b22Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b22ZizhiCount = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zi_zhi"]').length;
+      const b22ZhaoSui = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zhao_sui"]').length;
+
+      window.TongjianReader.selectBeat(22);
+      await new Promise((r) => setTimeout(r, 150));
+      const b23Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b23Pingyuan = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zhao_sheng_pingyuan"]').length;
+      const b23Gongsun = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="gongsun_long"]').length;
+      const b23Zouyan = document.querySelectorAll('#tj-reader-scroll .tj-person-tag[data-person-id="zou_yan"]').length;
+      const b23ShejiMislink = document.querySelectorAll(
+        '#tj-reader-scroll .tj-person-tag[data-person-id="qin_zhaoxiangwang"][data-surface="稷"]'
+      ).length;
+
+      return {
+        b14HasPlainSheji: b14Html.includes('社稷'),
+        b14GongshuIds,
+        xuanSvgText,
+        b22HasPlainWangzizhi: b22Html.includes('欲立王子之在国者'),
+        b22ZizhiCount,
+        b22ZhaoSui,
+        b23HasPlainSheji: b23Html.includes('赖社稷神灵'),
+        b23Pingyuan,
+        b23Gongsun,
+        b23Zouyan,
+        b23ShejiMislink,
+      };
+    })()`);
+    assert.strictEqual(vol3PersonCheck.b14HasPlainSheji, true, 'Vol 3 -307 社稷 was split in DOM');
+    assert(
+      vol3PersonCheck.b14GongshuIds.length === 2 &&
+        vol3PersonCheck.b14GongshuIds.every((id) => id === 'gongzi_cheng_zhao'),
+      'Vol 3 -307 公叔 must map to gongzi_cheng_zhao: ' + JSON.stringify(vol3PersonCheck.b14GongshuIds)
+    );
+    assert(
+      vol3PersonCheck.xuanSvgText.includes('宣太后') && vol3PersonCheck.xuanSvgText.includes('嬴稷'),
+      'xuan_taihou clan tree missing 宣太后/嬴稷: ' + vol3PersonCheck.xuanSvgText
+    );
+    assert.strictEqual(vol3PersonCheck.b22HasPlainWangzizhi, true, 'Vol 3 -299 欲立王子之在国者 was split in DOM');
+    assert.strictEqual(vol3PersonCheck.b22ZizhiCount, 0, 'Vol 3 -299 must not tag zi_zhi');
+    assert(vol3PersonCheck.b22ZhaoSui >= 1, 'Vol 3 -299 missing zhao_sui tag');
+    assert.strictEqual(vol3PersonCheck.b23HasPlainSheji, true, 'Vol 3 -298 赖社稷神灵 was split in DOM');
+    assert(vol3PersonCheck.b23Pingyuan >= 1 && vol3PersonCheck.b23Gongsun >= 1 && vol3PersonCheck.b23Zouyan >= 1);
+    assert.strictEqual(vol3PersonCheck.b23ShejiMislink, 0, 'Vol 3 -298 社稷 mislinked to qin_zhaoxiangwang');
+
+    await cdp.evalExpr(`(async () => {
+      window.TongjianPersonDrawer.openPerson('xuan_taihou');
+      await new Promise((r) => setTimeout(r, 120));
+      const btn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (btn) btn.click();
+      await new Promise((r) => setTimeout(r, 120));
+    })()`);
+    await maybeShot(cdp, 'desktop_vol3_xuan_taihou_clan.png');
+
+    await cdp.evalExpr(`(async () => {
+      window.TongjianPersonDrawer.openPerson('zhao_sheng_pingyuan');
+      await new Promise((r) => setTimeout(r, 140));
+    })()`);
+    await maybeShot(cdp, 'desktop_vol3_pingyuan_ego.png');
+
+    await cdp.evalExpr(`(async () => {
+      window.TongjianPersonDrawer.openPerson('yan_zhaowang');
+      await new Promise((r) => setTimeout(r, 120));
+      const btn = document.querySelector('#tj-person-graph-slot [data-pg-mode="lineage"]');
+      if (btn) btn.click();
+      await new Promise((r) => setTimeout(r, 120));
+    })()`);
+    await maybeShot(cdp, 'desktop_vol3_yan_zhaowang_lineage.png');
+    await cdp.evalExpr(`window.TongjianPersonDrawer.closePerson({ restoreScroll: false })`);
+    console.log('[PASS] Vol 3 Person Wiki DOM disambiguation (-307 公叔/宣太后, -299 欲立王子之在国者, -298 平原君/公孙龙/邹衍)');
+
     // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
     const chainCheck = await cdp.evalExpr(`(async () => {
       await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_001.json', { initialIndex: 0, syncMap: true });
