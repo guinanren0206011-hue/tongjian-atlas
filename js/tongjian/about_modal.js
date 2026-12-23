@@ -28,7 +28,7 @@
       : (root && root.TongjianCatalogData) || null;
 
   const STATS = (CATALOG_DATA && CATALOG_DATA.STATS) || {
-    volumeCount: 4,
+    volumeCount: 5,
     totalBeats: 0,
     totalHuNotes: 0,
     personCount: 0,
@@ -39,6 +39,7 @@
   const V2 = (STATS.perVolume && STATS.perVolume[2]) || { beatCount: 0, huNoteCount: 0, yearStart: -368, yearEnd: -321 };
   const V3 = (STATS.perVolume && STATS.perVolume[3]) || { beatCount: 0, huNoteCount: 0, yearStart: -320, yearEnd: -298 };
   const V4 = (STATS.perVolume && STATS.perVolume[4]) || { beatCount: 0, huNoteCount: 0, yearStart: -297, yearEnd: -273 };
+  const V5 = (STATS.perVolume && STATS.perVolume[5]) || { beatCount: 0, huNoteCount: 0, yearStart: -272, yearEnd: -256 };
 
   function formatSpanZh(start, end) {
     const s = start < 0 ? `公元前 ${-start}` : `公元 ${start}`;
@@ -119,9 +120,14 @@
           detail: `完整收录 ${V4.beatCount} 个年度事件节、${V4.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖赵灭中山与沙丘之乱、白起伊阙大破韩魏、秦齐东西称帝、乐毅五国破齐、蔺相如完璧归赵、渑池将相和与田单火牛复齐、白起拔郢、封信陵君及华阳之战。`,
         },
         {
+          badge: '卷五 · 完整版',
+          title: `周纪五（${formatSpanZh(V5.yearStart, V5.yearEnd)}）`,
+          detail: `完整收录 ${V5.beatCount} 个年度事件节、${V5.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖阏与之战与范雎远交近攻、触龙说太后、上党之变与长平之战、毛遂自荐、鲁仲连义不帝秦、信陵君窃符救赵解邯郸围、吕不韦奇货可居及秦灭西周（《周纪》全五卷完结）。`,
+        },
+        {
           badge: '人物规范库',
           title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
-          detail: `收录战国初至中期（卷一至卷三）与司马光等 ${STATS.personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
+          detail: `收录战国编年（卷一至卷五）与司马光等 ${STATS.personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
         },
         {
           badge: '政权本末库',
@@ -219,9 +225,14 @@
           detail: `完整收錄 ${V4.beatCount} 個年度事件節、${V4.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋趙滅中山與沙丘之亂、白起伊闕大破韓魏、秦齊東西稱帝、樂毅五國破齊、藺相如完璧歸趙、澠池將相和與田單火牛復齊、白起拔郢、封信陵君及華陽之戰。`,
         },
         {
+          badge: '卷五 · 完整版',
+          title: `周紀五（${formatSpanZh(V5.yearStart, V5.yearEnd)}）`,
+          detail: `完整收錄 ${V5.beatCount} 個年度事件節、${V5.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋閼與之戰與范雎遠交近攻、觸龍說太后、上黨之變與長平之戰、毛遂自薦、魯仲連義不帝秦、信陵君竊符救趙解邯鄲圍、呂不韋奇貨可居及秦滅西周（《周紀》全五卷完結）。`,
+        },
+        {
           badge: '人物規範庫',
           title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
-          detail: `收錄戰國初至中期（卷一至卷三）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
+          detail: `收錄戰國編年（卷一至卷五）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
         },
         {
           badge: '政權本末庫',
@@ -319,9 +330,14 @@
           detail: `${V4.beatCount} annual beats, ${V4.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Shaqiu Coup, Bai Qi’s Battle of Yique, Qin-Qi Western & Eastern Emperors, Yue Yi’s Five-State coalition against Qi, Lin Xiangru’s intact jade & Mianchi reconciliation, Tian Dan’s fire oxen, Bai Qi’s capture of Ying, Lord Xinling, and the Battle of Huayang.`,
         },
         {
+          badge: 'Vol. 5 · Complete',
+          title: `Zhou Chronicle V (${formatSpanEn(V5.yearStart, V5.yearEnd)})`,
+          detail: `${V5.beatCount} annual beats, ${V5.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Battle of Eyu, Fan Ju’s distant-allies strategy, Chu Long advising Queen Dowager Zhao, Shangdang & the Battle of Changping, Mao Sui, Lu Zhonglian, Lord Xinling’s relief of Handan, Lu Buwei backing Yiren, and Qin’s conquest of Western Zhou (completing all five Zhou Chronicles).`,
+        },
+        {
           badge: 'Person Registry',
           title: `persons_zhanguo.json (${STATS.personCount} Canonical Figures)`,
-          detail: `${STATS.personCount} early-to-mid Warring States figures (Vol. 1–3) and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
+          detail: `${STATS.personCount} Warring States figures across Vol. 1–5 and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
         },
         {
           badge: 'Faction Chronicles',

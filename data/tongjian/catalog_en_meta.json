@@ -29,6 +29,13 @@
       "url": "data/tongjian/vol_004.json",
       "labelTemplate": "卷四 · 周纪四（{beatCount}节完整）",
       "isDemo": false
+    },
+    {
+      "id": "vol_005",
+      "volume": 5,
+      "url": "data/tongjian/vol_005.json",
+      "labelTemplate": "卷五 · 周纪五（{beatCount}节完整）",
+      "isDemo": false
     }
   ],
   "beats": {
@@ -441,6 +448,64 @@
     "tj_v004_b25": {
       "enTitle": "Bai Qi Crushes Zhao & Wei at Huayang & Huang Xie Dissuades Qin",
       "enAliases": ["battle of huayang", "huayang", "huang xie", "lord chunshen"]
+    },
+    "tj_v005_b01": {
+      "enTitle": "Huang Xie Escorts Prince Wan to Qin & Qin Establishes Nanyang Commandery"
+    },
+    "tj_v005_b02": {
+      "enTitle": "Lin Xiangru Strikes Qi at Pingyi & Zhao She Enforces Tax Law"
+    },
+    "tj_v005_b03": {
+      "enTitle": "Battle of Eyu (Zhao She Defeats Qin) & Fan Ju Enters Qin",
+      "enAliases": ["battle of eyu", "zhao she", "fan ju", "yuanjiao jingong"]
+    },
+    "tj_v005_b04": {
+      "enTitle": "Hu Shang Fails to Take Eyu from Zhao"
+    },
+    "tj_v005_b05": {
+      "enTitle": "Qin Follows Fan Ju's Strategy to Capture Huai from Wei"
+    },
+    "tj_v005_b06": {
+      "enTitle": "Crown Prince Dao of Qin Dies as Hostage in Wei"
+    },
+    "tj_v005_b07": {
+      "enTitle": "Fan Ju Named Chancellor (Lord Ying), Humiliates Xu Jia & King Xiaocheng Ascends",
+      "enAliases": ["fan ju", "xu jia", "lord ying"]
+    },
+    "tj_v005_b08": {
+      "enTitle": "Queen Dowager Xuan Dies, Wei Ran Exiled to Tao & Chu Long Advises Queen Dowager Zhao",
+      "enAliases": ["chu long", "queen dowager zhao", "wei ran"]
+    },
+    "tj_v005_b09": {
+      "enTitle": "Bai Qi Captures Nine Han Cities & Tian Dan Becomes Zhao Chancellor"
+    },
+    "tj_v005_b10": {
+      "enTitle": "Bai Qi Cuts Taihang Road & Huang Xie Smuggles Prince Wan Back to Chu",
+      "enAliases": ["king kaolie", "huang xie", "lord chunshen"]
+    },
+    "tj_v005_b11": {
+      "enTitle": "Bai Qi Captures Yewang & Feng Ting Cedes Shangdang to Zhao",
+      "enAliases": ["shangdang", "feng ting", "yewang"]
+    },
+    "tj_v005_b12": {
+      "enTitle": "Battle of Changping: Bai Qi Destroys Zhao Kuo and Buries 400,000 Captives",
+      "enAliases": ["battle of changping", "changping", "zhao kuo", "bai qi"]
+    },
+    "tj_v005_b13": {
+      "enTitle": "Qin Takes Taiyuan & Shangdang, Su Dai Halts Bai Qi & Wei Qi Commits Suicide",
+      "enAliases": ["kong bin", "yu qing", "wei qi"]
+    },
+    "tj_v005_b14": {
+      "enTitle": "Siege of Handan: Mao Sui Volunteers, Lu Zhonglian Rejects Qin Emperor & Lord Xinling Steals Tally",
+      "enAliases": ["siege of handan", "mao sui", "lord xinling", "hou ying", "zhu hai", "lu zhonglian"]
+    },
+    "tj_v005_b15": {
+      "enTitle": "Bai Qi Ordered to Die at Duyou, Handan Siege Broken & Lu Buwei Backs Yiren",
+      "enAliases": ["duyou", "lu buwei", "yiren", "king zhuangxiang"]
+    },
+    "tj_v005_b16": {
+      "enTitle": "Qin Conquers Western Zhou & King Nan Dies (End of Zhou Dynasty)",
+      "enAliases": ["fall of zhou", "king nan", "western zhou"]
     }
   }
 }

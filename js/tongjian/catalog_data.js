@@ -75,6 +75,18 @@
       "yearStart": -297,
       "yearEnd": -273,
       "isDemo": false
+    },
+    {
+      "id": "vol_005",
+      "url": "data/tongjian/vol_005.json",
+      "volume": 5,
+      "title": "资治通鉴 · 卷5 · 周纪五",
+      "label": "卷五 · 周纪五（16节完整）",
+      "beatCount": 16,
+      "huNoteCount": 331,
+      "yearStart": -272,
+      "yearEnd": -256,
+      "isDemo": false
     }
   ]);
 
@@ -2364,6 +2376,341 @@
         "邯郸",
         "陈"
       ]
+    },
+    {
+      "id": "tj_v005_b01",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -272,
+      "eraLabel": "周赧王四十三年",
+      "title": "楚太子完黄歇质秦、秦置南阳郡与燕易君",
+      "shortTitle": "黄歇质秦·秦置南阳",
+      "enTitle": "Huang Xie Escorts Prince Wan to Qin & Qin Establishes Nanyang Commandery",
+      "enAliases": [],
+      "places": [
+        "陈",
+        "咸阳",
+        "南阳",
+        "大梁",
+        "蓟"
+      ]
+    },
+    {
+      "id": "tj_v005_b02",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -271,
+      "eraLabel": "周赧王四十四年",
+      "title": "蔺相如伐齐至平邑与赵奢依法收平原君租",
+      "shortTitle": "相如伐齐·赵奢执法",
+      "enTitle": "Lin Xiangru Strikes Qi at Pingyi & Zhao She Enforces Tax Law",
+      "enAliases": [],
+      "places": [
+        "邯郸",
+        "平邑",
+        "临淄"
+      ]
+    },
+    {
+      "id": "tj_v005_b03",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -270,
+      "eraLabel": "周赧王四十五年",
+      "title": "赵奢阏与大破秦师、穰侯伐齐取刚寿与范睢入秦献远交近攻",
+      "shortTitle": "阏与之战·范睢入秦",
+      "enTitle": "Battle of Eyu (Zhao She Defeats Qin) & Fan Ju Enters Qin",
+      "enAliases": [
+        "battle of eyu",
+        "zhao she",
+        "fan ju",
+        "yuanjiao jingong"
+      ],
+      "places": [
+        "咸阳",
+        "邯郸",
+        "武安",
+        "阏与",
+        "陶",
+        "寿",
+        "刚"
+      ]
+    },
+    {
+      "id": "tj_v005_b04",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -269,
+      "eraLabel": "周赧王四十六年",
+      "title": "秦中更胡伤再攻赵阏与不拔",
+      "shortTitle": "胡伤再攻阏与不拔",
+      "enTitle": "Hu Shang Fails to Take Eyu from Zhao",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "阏与",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v005_b05",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -268,
+      "eraLabel": "周赧王四十七年",
+      "title": "秦用范睢策伐魏拔怀",
+      "shortTitle": "秦用范睢伐魏拔怀",
+      "enTitle": "Qin Follows Fan Ju's Strategy to Capture Huai from Wei",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "怀",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v005_b06",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -267,
+      "eraLabel": "周赧王四十八年",
+      "title": "秦悼太子质魏而卒",
+      "shortTitle": "秦悼太子卒于魏",
+      "enTitle": "Crown Prince Dao of Qin Dies as Hostage in Wei",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v005_b07",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -266,
+      "eraLabel": "周赧王四十九年",
+      "title": "秦拔邢丘、范睢相秦封应侯折须贾与赵孝成王立",
+      "shortTitle": "范睢相秦·绨袍恋恋",
+      "enTitle": "Fan Ju Named Chancellor (Lord Ying), Humiliates Xu Jia & King Xiaocheng Ascends",
+      "enAliases": [
+        "fan ju",
+        "xu jia",
+        "lord ying"
+      ],
+      "places": [
+        "咸阳",
+        "邢丘",
+        "应",
+        "大梁",
+        "陶",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v005_b08",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -265,
+      "eraLabel": "周赧王五十年",
+      "title": "宣太后卒穰侯出陶、触龙说赵太后与齐王建立",
+      "shortTitle": "穰侯出陶·触龙说太后",
+      "enTitle": "Queen Dowager Xuan Dies, Wei Ran Exiled to Tao & Chu Long Advises Queen Dowager Zhao",
+      "enAliases": [
+        "chu long",
+        "queen dowager zhao",
+        "wei ran"
+      ],
+      "places": [
+        "咸阳",
+        "陶",
+        "邯郸",
+        "临淄",
+        "中阳",
+        "注人"
+      ]
+    },
+    {
+      "id": "tj_v005_b09",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -264,
+      "eraLabel": "周赧王五十一年",
+      "title": "白起伐韩拔九城斩首五万与田单相赵",
+      "shortTitle": "白起破韩·田单相赵",
+      "enTitle": "Bai Qi Captures Nine Han Cities & Tian Dan Becomes Zhao Chancellor",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "新郑",
+        "临淄",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v005_b10",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -263,
+      "eraLabel": "周赧王五十二年",
+      "title": "白起取南阳绝太行道与黄歇奇谋归楚太子完立考烈王",
+      "shortTitle": "绝太行道·黄歇归楚储",
+      "enTitle": "Bai Qi Cuts Taihang Road & Huang Xie Smuggles Prince Wan Back to Chu",
+      "enAliases": [
+        "king kaolie",
+        "huang xie",
+        "lord chunshen"
+      ],
+      "places": [
+        "咸阳",
+        "南阳",
+        "太行道",
+        "陈",
+        "淮北"
+      ]
+    },
+    {
+      "id": "tj_v005_b11",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -262,
+      "eraLabel": "周赧王五十三年",
+      "title": "楚纳州求和、白起拔野王与冯亭献上党于赵",
+      "shortTitle": "秦拔野王·冯亭献上党",
+      "enTitle": "Bai Qi Captures Yewang & Feng Ting Cedes Shangdang to Zhao",
+      "enAliases": [
+        "shangdang",
+        "feng ting",
+        "yewang"
+      ],
+      "places": [
+        "咸阳",
+        "野王",
+        "新郑",
+        "上党",
+        "邯郸",
+        "州"
+      ]
+    },
+    {
+      "id": "tj_v005_b12",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -260,
+      "eraLabel": "周赧王五十五年",
+      "title": "长平之战赵括代廉颇、白起大破赵军坑降卒四十万",
+      "shortTitle": "长平之战·白起坑赵卒",
+      "enTitle": "Battle of Changping: Bai Qi Destroys Zhao Kuo and Buries 400,000 Captives",
+      "enAliases": [
+        "battle of changping",
+        "changping",
+        "zhao kuo",
+        "bai qi"
+      ],
+      "places": [
+        "咸阳",
+        "上党",
+        "长平",
+        "河内",
+        "邯郸",
+        "临淄"
+      ]
+    },
+    {
+      "id": "tj_v005_b13",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -259,
+      "eraLabel": "周赧王五十六年",
+      "title": "秦取太原上党、苏代止白起、孔斌论魏唇齿与魏齐自杀",
+      "shortTitle": "苏代止白起·魏齐自杀",
+      "enTitle": "Qin Takes Taiyuan & Shangdang, Su Dai Halts Bai Qi & Wei Qi Commits Suicide",
+      "enAliases": [
+        "kong bin",
+        "yu qing",
+        "wei qi"
+      ],
+      "places": [
+        "咸阳",
+        "皮牢",
+        "上党",
+        "太原",
+        "武安",
+        "邯郸",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v005_b14",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -258,
+      "eraLabel": "周赧王五十七年",
+      "title": "秦围邯郸、毛遂自荐、鲁仲连义不帝秦与信陵君窃符救赵",
+      "shortTitle": "毛遂自荐·窃符救赵",
+      "enTitle": "Siege of Handan: Mao Sui Volunteers, Lu Zhonglian Rejects Qin Emperor & Lord Xinling Steals Tally",
+      "enAliases": [
+        "siege of handan",
+        "mao sui",
+        "lord xinling",
+        "hou ying",
+        "zhu hai",
+        "lu zhonglian"
+      ],
+      "places": [
+        "咸阳",
+        "邯郸",
+        "邺",
+        "大梁",
+        "陈"
+      ]
+    },
+    {
+      "id": "tj_v005_b15",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -257,
+      "eraLabel": "周赧王五十八年",
+      "title": "白起赐死杜邮、信陵君破秦解邯郸围与吕不韦奇货可居",
+      "shortTitle": "白起死杜邮·奇货可居",
+      "enTitle": "Bai Qi Ordered to Die at Duyou, Handan Siege Broken & Lu Buwei Backs Yiren",
+      "enAliases": [
+        "duyou",
+        "lu buwei",
+        "yiren",
+        "king zhuangxiang"
+      ],
+      "places": [
+        "咸阳",
+        "杜邮",
+        "阴密",
+        "汾城",
+        "邯郸",
+        "大梁",
+        "阳翟"
+      ]
+    },
+    {
+      "id": "tj_v005_b16",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -256,
+      "eraLabel": "周赧王五十九年",
+      "title": "秦将摎攻西周、周赧王献邑归卒西周亡",
+      "shortTitle": "秦灭西周·赧王归卒",
+      "enTitle": "Qin Conquers Western Zhou & King Nan Dies (End of Zhou Dynasty)",
+      "enAliases": [
+        "fall of zhou",
+        "king nan",
+        "western zhou"
+      ],
+      "places": [
+        "咸阳",
+        "西周",
+        "伊阙",
+        "负黍",
+        "阳城",
+        "邯郸"
+      ]
     }
   ]);
 
@@ -3311,13 +3658,141 @@
       "year": -273,
       "eraLabel": "周赧王四十二年",
       "title": "白起华阳大破赵魏与黄歇上书止秦伐楚"
+    },
+    "tj_v005_b01": {
+      "id": "tj_v005_b01",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -272,
+      "eraLabel": "周赧王四十三年",
+      "title": "楚太子完黄歇质秦、秦置南阳郡与燕易君"
+    },
+    "tj_v005_b02": {
+      "id": "tj_v005_b02",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -271,
+      "eraLabel": "周赧王四十四年",
+      "title": "蔺相如伐齐至平邑与赵奢依法收平原君租"
+    },
+    "tj_v005_b03": {
+      "id": "tj_v005_b03",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -270,
+      "eraLabel": "周赧王四十五年",
+      "title": "赵奢阏与大破秦师、穰侯伐齐取刚寿与范睢入秦献远交近攻"
+    },
+    "tj_v005_b04": {
+      "id": "tj_v005_b04",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -269,
+      "eraLabel": "周赧王四十六年",
+      "title": "秦中更胡伤再攻赵阏与不拔"
+    },
+    "tj_v005_b05": {
+      "id": "tj_v005_b05",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -268,
+      "eraLabel": "周赧王四十七年",
+      "title": "秦用范睢策伐魏拔怀"
+    },
+    "tj_v005_b06": {
+      "id": "tj_v005_b06",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -267,
+      "eraLabel": "周赧王四十八年",
+      "title": "秦悼太子质魏而卒"
+    },
+    "tj_v005_b07": {
+      "id": "tj_v005_b07",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -266,
+      "eraLabel": "周赧王四十九年",
+      "title": "秦拔邢丘、范睢相秦封应侯折须贾与赵孝成王立"
+    },
+    "tj_v005_b08": {
+      "id": "tj_v005_b08",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -265,
+      "eraLabel": "周赧王五十年",
+      "title": "宣太后卒穰侯出陶、触龙说赵太后与齐王建立"
+    },
+    "tj_v005_b09": {
+      "id": "tj_v005_b09",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -264,
+      "eraLabel": "周赧王五十一年",
+      "title": "白起伐韩拔九城斩首五万与田单相赵"
+    },
+    "tj_v005_b10": {
+      "id": "tj_v005_b10",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -263,
+      "eraLabel": "周赧王五十二年",
+      "title": "白起取南阳绝太行道与黄歇奇谋归楚太子完立考烈王"
+    },
+    "tj_v005_b11": {
+      "id": "tj_v005_b11",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -262,
+      "eraLabel": "周赧王五十三年",
+      "title": "楚纳州求和、白起拔野王与冯亭献上党于赵"
+    },
+    "tj_v005_b12": {
+      "id": "tj_v005_b12",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -260,
+      "eraLabel": "周赧王五十五年",
+      "title": "长平之战赵括代廉颇、白起大破赵军坑降卒四十万"
+    },
+    "tj_v005_b13": {
+      "id": "tj_v005_b13",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -259,
+      "eraLabel": "周赧王五十六年",
+      "title": "秦取太原上党、苏代止白起、孔斌论魏唇齿与魏齐自杀"
+    },
+    "tj_v005_b14": {
+      "id": "tj_v005_b14",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -258,
+      "eraLabel": "周赧王五十七年",
+      "title": "秦围邯郸、毛遂自荐、鲁仲连义不帝秦与信陵君窃符救赵"
+    },
+    "tj_v005_b15": {
+      "id": "tj_v005_b15",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -257,
+      "eraLabel": "周赧王五十八年",
+      "title": "白起赐死杜邮、信陵君破秦解邯郸围与吕不韦奇货可居"
+    },
+    "tj_v005_b16": {
+      "id": "tj_v005_b16",
+      "volume": 5,
+      "volumeUrl": "data/tongjian/vol_005.json",
+      "year": -256,
+      "eraLabel": "周赧王五十九年",
+      "title": "秦将摎攻西周、周赧王献邑归卒西周亡"
     }
   });
 
   const STATS = deepFreeze({
-    "volumeCount": 4,
-    "totalBeats": 118,
-    "totalHuNotes": 1304,
+    "volumeCount": 5,
+    "totalBeats": 134,
+    "totalHuNotes": 1635,
     "personCount": 130,
     "factionCount": 10,
     "perVolume": {
@@ -3363,6 +3838,17 @@
         "huNoteCount": 366,
         "yearStart": -297,
         "yearEnd": -273,
+        "isDemo": false
+      },
+      "5": {
+        "id": "vol_005",
+        "url": "data/tongjian/vol_005.json",
+        "volume": 5,
+        "title": "资治通鉴 · 卷5 · 周纪五",
+        "beatCount": 16,
+        "huNoteCount": 331,
+        "yearStart": -272,
+        "yearEnd": -256,
         "isDemo": false
       }
     }

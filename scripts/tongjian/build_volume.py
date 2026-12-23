@@ -1051,6 +1051,9 @@ _KING_HEADER_RE = re.compile(
 _YEAR_HEADER_TEXT_RE = re.compile(
     r"^(?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,6})?([元一二三四五六七八九十廿卅]+年)$"
 )
+_HEADING_YEAR_PREFIX_RE = re.compile(
+    r"^((?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,6})?[元一二三四五六七八九十廿卅]+年)"
+)
 _LEADING_GANZHI_PAREN_RE = re.compile(r"^[（(][^）)]*[）)]\s*")
 _DYNASTY_FROM_TITLE_RE = re.compile(r"^(后梁|后唐|后晋|后汉|后周|周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)纪")
 
@@ -1171,16 +1174,67 @@ def _append_paragraph_segments(target: List[Dict[str, str]], incoming: List[Dict
             target.append({"type": seg_type, "content": content})
 
 
+def _parse_annalistic_year_heading(heading: str) -> Tuple[bool, Optional[int], str]:
+    """Detect Wikisource `<h3>` annalistic year headings like `四十三年己丑、前二七二`."""
+    raw = (heading or "").strip()
+    if not raw or len(raw) > 36:
+        return False, None, ""
+    m = _HEADING_YEAR_PREFIX_RE.match(raw)
+    if not m:
+        return False, None, ""
+    yr = extract_year_from_text(raw)
+    if yr is None:
+        return False, None, ""
+    return True, yr, m.group(1)
+
+
 def group_passages_by_year(
     ws_paragraphs: List[Dict[str, Any]], volume_title: str = ""
 ) -> List[Dict[str, Any]]:
     """Group Wikisource annalistic paragraphs into 1 passage per recorded year (Shape A).
 
-    Preserves `<h3>`-style curated inputs unchanged when no annalistic `<p>` year headers exist.
+    Supports both `<p>`-level year headers (Vol 1-4) and `<h3>`-level annalistic year headings
+    (Vol 5+), while preserving single-paragraph curated `<h3>` fixtures unchanged.
     """
     has_annal_headers = any(_is_annalistic_year_para(p)[0] for p in ws_paragraphs)
     if not has_annal_headers:
-        return ws_paragraphs
+        heading_years = [_parse_annalistic_year_heading(p.get("heading", "")) for p in ws_paragraphs]
+        has_heading_years = any(h[0] for h in heading_years)
+        has_king_banner = any(_is_king_reign_para(p)[0] for p in ws_paragraphs)
+        seen_yrs = [h[1] for h in heading_years if h[0] and h[1] is not None]
+        has_repeated_year = len(seen_yrs) > len(set(seen_yrs))
+        if not (has_heading_years and (has_repeated_year or has_king_banner)):
+            return ws_paragraphs
+
+        dynasty_prefix = _extract_dynasty_prefix(volume_title)
+        current_king = ""
+        grouped_h: List[Dict[str, Any]] = []
+        cur_bucket_h: Optional[Dict[str, Any]] = None
+        cur_yr_h: Optional[int] = None
+
+        for para, (is_hy, yr, yr_text) in zip(ws_paragraphs, heading_years):
+            is_king, king_name = _is_king_reign_para(para)
+            if is_king:
+                current_king = king_name
+                continue
+
+            if is_hy and yr is not None:
+                if cur_bucket_h is None or cur_yr_h != yr:
+                    era_label = _build_era_label(dynasty_prefix, current_king, yr_text)
+                    yr_disp = f"前{-yr}年" if yr < 0 else f"公元{yr}年"
+                    cur_bucket_h = {
+                        "heading": f"{era_label}（{yr_disp}）",
+                        "eraLabel": era_label,
+                        "year": yr,
+                        "segments": [],
+                    }
+                    grouped_h.append(cur_bucket_h)
+                    cur_yr_h = yr
+                _append_paragraph_segments(cur_bucket_h["segments"], para["segments"])
+            elif cur_bucket_h is not None:
+                _append_paragraph_segments(cur_bucket_h["segments"], para["segments"])
+
+        return [b for b in grouped_h if any(s["type"] == "text" for s in b["segments"])]
 
     dynasty_prefix = _extract_dynasty_prefix(volume_title)
     current_king = ""
@@ -1995,6 +2049,13 @@ def enrich_volume_beats(
                     if isinstance(pair, list) and len(pair) == 2:
                         content = content.replace(pair[0], pair[1])
                 seg["content"] = content
+        if "translationReplacements" in extra and isinstance(extra["translationReplacements"], list):
+            tr = beat.get("translation")
+            if isinstance(tr, str):
+                for pair in extra["translationReplacements"]:
+                    if isinstance(pair, list) and len(pair) == 2:
+                        tr = tr.replace(pair[0], pair[1])
+                beat["translation"] = tr
     return volume_obj
 
 
