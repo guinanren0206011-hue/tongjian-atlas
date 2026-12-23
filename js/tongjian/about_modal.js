@@ -28,7 +28,7 @@
       : (root && root.TongjianCatalogData) || null;
 
   const STATS = (CATALOG_DATA && CATALOG_DATA.STATS) || {
-    volumeCount: 3,
+    volumeCount: 4,
     totalBeats: 0,
     totalHuNotes: 0,
     personCount: 0,
@@ -38,6 +38,7 @@
   const V1 = (STATS.perVolume && STATS.perVolume[1]) || { beatCount: 0, huNoteCount: 0, yearStart: -403, yearEnd: -369 };
   const V2 = (STATS.perVolume && STATS.perVolume[2]) || { beatCount: 0, huNoteCount: 0, yearStart: -368, yearEnd: -321 };
   const V3 = (STATS.perVolume && STATS.perVolume[3]) || { beatCount: 0, huNoteCount: 0, yearStart: -320, yearEnd: -298 };
+  const V4 = (STATS.perVolume && STATS.perVolume[4]) || { beatCount: 0, huNoteCount: 0, yearStart: -297, yearEnd: -273 };
 
   function formatSpanZh(start, end) {
     const s = start < 0 ? `公元前 ${-start}` : `公元 ${start}`;
@@ -111,6 +112,11 @@
           badge: '卷三 · 完整版',
           title: `周纪三（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
           detail: `完整收录 ${V3.beatCount} 个年度事件节、${V3.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖五国攻秦、司马错灭巴蜀、丹阳蓝田取汉中、甘茂拔宜阳、赵武灵王胡服骑射、楚怀王入秦与孟尝君脱函谷关。`,
+        },
+        {
+          badge: '卷四 · 完整版',
+          title: `周纪四（${formatSpanZh(V4.yearStart, V4.yearEnd)}）`,
+          detail: `完整收录 ${V4.beatCount} 个年度事件节、${V4.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖赵灭中山与沙丘之乱、白起伊阙大破韩魏、秦齐东西称帝、乐毅五国破齐、蔺相如完璧归赵、渑池将相和与田单火牛复齐、白起拔郢、封信陵君及华阳之战。`,
         },
         {
           badge: '人物规范库',
@@ -208,6 +214,11 @@
           detail: `完整收錄 ${V3.beatCount} 個年度事件節、${V3.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋五國攻秦、司馬錯滅巴蜀、丹陽藍田取漢中、甘茂拔宜陽、趙武靈王胡服騎射、楚懷王入秦與孟嘗君脫函谷關。`,
         },
         {
+          badge: '卷四 · 完整版',
+          title: `周紀四（${formatSpanZh(V4.yearStart, V4.yearEnd)}）`,
+          detail: `完整收錄 ${V4.beatCount} 個年度事件節、${V4.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋趙滅中山與沙丘之亂、白起伊闕大破韓魏、秦齊東西稱帝、樂毅五國破齊、藺相如完璧歸趙、澠池將相和與田單火牛復齊、白起拔郢、封信陵君及華陽之戰。`,
+        },
+        {
           badge: '人物規範庫',
           title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
           detail: `收錄戰國初至中期（卷一至卷三）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
@@ -301,6 +312,11 @@
           badge: 'Vol. 3 · Complete',
           title: `Zhou Chronicle III (${formatSpanEn(V3.yearStart, V3.yearEnd)})`,
           detail: `${V3.beatCount} annual beats, ${V3.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Five-State attack on Hangu Pass, Sima Cuo’s conquest of Ba-Shu, Danyang & Lantian (Hanzhong), Gan Mao taking Yiyang, King Wuling’s nomad cavalry reforms, King Huai of Chu detained in Qin, and Lord Mengchang’s escape from Hangu Pass.`,
+        },
+        {
+          badge: 'Vol. 4 · Complete',
+          title: `Zhou Chronicle IV (${formatSpanEn(V4.yearStart, V4.yearEnd)})`,
+          detail: `${V4.beatCount} annual beats, ${V4.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Shaqiu Coup, Bai Qi’s Battle of Yique, Qin-Qi Western & Eastern Emperors, Yue Yi’s Five-State coalition against Qi, Lin Xiangru’s intact jade & Mianchi reconciliation, Tian Dan’s fire oxen, Bai Qi’s capture of Ying, Lord Xinling, and the Battle of Huayang.`,
         },
         {
           badge: 'Person Registry',

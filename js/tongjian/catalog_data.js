@@ -63,6 +63,18 @@
       "yearStart": -320,
       "yearEnd": -298,
       "isDemo": false
+    },
+    {
+      "id": "vol_004",
+      "url": "data/tongjian/vol_004.json",
+      "volume": 4,
+      "title": "资治通鉴 · 卷4 · 周纪四",
+      "label": "卷四 · 周纪四（25节完整）",
+      "beatCount": 25,
+      "huNoteCount": 366,
+      "yearStart": -297,
+      "yearEnd": -273,
+      "isDemo": false
     }
   ]);
 
@@ -1850,6 +1862,508 @@
         "邯郸",
         "曲阜"
       ]
+    },
+    {
+      "id": "tj_v004_b01",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -297,
+      "eraLabel": "周赧王十八年",
+      "title": "楚怀王逃秦走赵未遂复被执归",
+      "shortTitle": "楚怀王逃秦未遂",
+      "enTitle": "King Huai of Chu's Failed Escape from Qin",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "邯郸",
+        "代",
+        "大梁",
+        "曲阜"
+      ]
+    },
+    {
+      "id": "tj_v004_b02",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -296,
+      "eraLabel": "周赧王十九年",
+      "title": "楚怀王卒于秦、五国攻秦至盐氏与魏韩易君",
+      "shortTitle": "怀王卒秦·五国击秦",
+      "enTitle": "Death of King Huai & Five-State Coalition Strikes Qin at Yanshi",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "盐氏",
+        "武遂",
+        "封陵",
+        "临淄",
+        "代",
+        "西河"
+      ]
+    },
+    {
+      "id": "tj_v004_b03",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -295,
+      "eraLabel": "周赧王二十年",
+      "title": "赵灭中山与沙丘宫之乱主父饿死",
+      "shortTitle": "赵灭中山·沙丘之乱",
+      "enTitle": "Zhao Conquers Zhongshan & Shaqiu Palace Coup",
+      "enAliases": [
+        "shaqiu coup",
+        "zhongshan",
+        "king wuling"
+      ],
+      "places": [
+        "邯郸",
+        "中山",
+        "肤施",
+        "沙丘",
+        "代",
+        "咸阳",
+        "襄城"
+      ]
+    },
+    {
+      "id": "tj_v004_b04",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -294,
+      "eraLabel": "周赧王二十一年",
+      "title": "秦败魏师于解",
+      "shortTitle": "秦败魏师于解",
+      "enTitle": "Qin Defeats Wei at Xie",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "解",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v004_b05",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -293,
+      "eraLabel": "周赧王二十二年",
+      "title": "白起伊阙大破韩魏斩首二十四万与秦胁楚和",
+      "shortTitle": "白起伊阙破韩魏",
+      "enTitle": "Bai Qi Crushes Han & Wei at Battle of Yique",
+      "enAliases": [
+        "battle of yique",
+        "yique",
+        "bai qi"
+      ],
+      "places": [
+        "咸阳",
+        "伊阙",
+        "新郑",
+        "大梁",
+        "郢"
+      ]
+    },
+    {
+      "id": "tj_v004_b06",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -292,
+      "eraLabel": "周赧王二十三年",
+      "title": "楚顷襄王迎妇于秦与司马光引荀卿论道",
+      "shortTitle": "楚婚仇秦·司马论道",
+      "enTitle": "Chu Marries into Qin & Sima Guang Cites Xunzi",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "郢"
+      ]
+    },
+    {
+      "id": "tj_v004_b07",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -291,
+      "eraLabel": "周赧王二十四年",
+      "title": "秦拔韩宛与魏冉复相封穰陶",
+      "shortTitle": "秦拔宛·魏冉复相",
+      "enTitle": "Qin Takes Wan & Wei Ran Reappointed as Chancellor",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "宛",
+        "新郑",
+        "穰",
+        "陶",
+        "邓"
+      ]
+    },
+    {
+      "id": "tj_v004_b08",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -290,
+      "eraLabel": "周赧王二十五年",
+      "title": "魏献河东韩献武遂于秦与芒卯见重",
+      "shortTitle": "魏韩割地·芒卯见重",
+      "enTitle": "Wei Cedes Hedong, Han Cedes Wusui & Mang Mao Rises",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "河东",
+        "武遂",
+        "大梁",
+        "新郑"
+      ]
+    },
+    {
+      "id": "tj_v004_b09",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -289,
+      "eraLabel": "周赧王二十六年",
+      "title": "白起司马错伐魏至轵取六十一城",
+      "shortTitle": "白起伐魏取六十一城",
+      "enTitle": "Bai Qi & Sima Cuo Take 61 Cities in Wei to Zhi",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "轵",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v004_b10",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -288,
+      "eraLabel": "周赧王二十七年",
+      "title": "秦齐称东西帝旋去帝号与秦拔赵杜阳",
+      "shortTitle": "秦齐称东西帝",
+      "enTitle": "Qin & Qi Claim Western and Eastern Emperor Titles",
+      "enAliases": [
+        "western emperor",
+        "eastern emperor",
+        "dongdi",
+        "xidi"
+      ],
+      "places": [
+        "咸阳",
+        "临淄",
+        "蓟",
+        "邯郸",
+        "商丘",
+        "杜阳"
+      ]
+    },
+    {
+      "id": "tj_v004_b11",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -287,
+      "eraLabel": "周赧王二十八年",
+      "title": "秦攻赵拔新垣曲阳",
+      "shortTitle": "秦拔赵新垣曲阳",
+      "enTitle": "Qin Captures Xinyuan & Quyang from Zhao",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "新垣",
+        "曲阳",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v004_b12",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -286,
+      "eraLabel": "周赧王二十九年",
+      "title": "魏献安邑与齐湣王伐灭宋康王",
+      "shortTitle": "魏献安邑·齐灭宋",
+      "enTitle": "Wei Cedes Anyi & King Min of Qi Destroys Song",
+      "enAliases": [
+        "qi destroys song",
+        "king kang of song"
+      ],
+      "places": [
+        "咸阳",
+        "安邑",
+        "温",
+        "夏山",
+        "商丘",
+        "滕",
+        "临淄"
+      ]
+    },
+    {
+      "id": "tj_v004_b13",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -285,
+      "eraLabel": "周赧王三十年",
+      "title": "秦拔齐九城与燕昭王乐毅谋联军伐齐",
+      "shortTitle": "燕昭王乐毅谋伐齐",
+      "enTitle": "Qin Takes Nine Qi Cities & Yan Plots Coalition Against Qi",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "宛",
+        "中阳",
+        "临淄",
+        "蓟",
+        "邯郸",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v004_b14",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -284,
+      "eraLabel": "周赧王三十一年",
+      "title": "乐毅统五国济西破齐下七十余城与淖齿弑湣王",
+      "shortTitle": "乐毅五国破齐",
+      "enTitle": "Yue Yi Leads Five-State Coalition to Crush Qi at Jixi",
+      "enAliases": [
+        "yue yi",
+        "jixi",
+        "five states attack qi"
+      ],
+      "places": [
+        "蓟",
+        "邯郸",
+        "济西",
+        "临淄",
+        "莒",
+        "大梁",
+        "京师",
+        "郢"
+      ]
+    },
+    {
+      "id": "tj_v004_b15",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -283,
+      "eraLabel": "周赧王三十二年",
+      "title": "王孙贾诛淖齿立齐襄王与蔺相如完璧归赵",
+      "shortTitle": "诛淖齿·完璧归赵",
+      "enTitle": "Wangsun Jia Slays Nao Chi & Lin Xiangru Returns the Jade Intact",
+      "enAliases": [
+        "lin xiangru",
+        "hesheng bi",
+        "jade disc",
+        "wanbi guizhao"
+      ],
+      "places": [
+        "咸阳",
+        "邯郸",
+        "穰",
+        "安城",
+        "大梁",
+        "莒",
+        "濮阳"
+      ]
+    },
+    {
+      "id": "tj_v004_b16",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -282,
+      "eraLabel": "周赧王三十三年",
+      "title": "秦伐赵拔两城",
+      "shortTitle": "秦伐赵拔两城",
+      "enTitle": "Qin Captures Two Cities from Zhao",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v004_b17",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -281,
+      "eraLabel": "周赧王三十四年",
+      "title": "秦拔赵石城与东周武公说楚止图周",
+      "shortTitle": "秦拔石城·楚止图周",
+      "enTitle": "Qin Takes Shicheng & Eastern Zhou Dissuades Chu",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "石城",
+        "邯郸",
+        "洛阳",
+        "郢"
+      ]
+    },
+    {
+      "id": "tj_v004_b18",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -280,
+      "eraLabel": "周赧王三十五年",
+      "title": "白起取赵光狼城与司马错拔黔中取汉北上庸",
+      "shortTitle": "白起取光狼·错拔黔中",
+      "enTitle": "Bai Qi Takes Guanglang & Sima Cuo Captures Qianzhong",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "光狼城",
+        "陇西",
+        "成都",
+        "黔中",
+        "上庸",
+        "汉北",
+        "郢"
+      ]
+    },
+    {
+      "id": "tj_v004_b19",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -279,
+      "eraLabel": "周赧王三十六年",
+      "title": "渑池之会廉蔺将相和、乐毅去燕与田单火牛阵复齐",
+      "shortTitle": "渑池之会·田单复齐",
+      "enTitle": "Meeting at Mianchi, Lian Po & Lin Xiangru Reconcile, & Tian Dan's Fire Oxen Restore Qi",
+      "enAliases": [
+        "mianchi",
+        "tian dan",
+        "fire oxen",
+        "lian po",
+        "lin xiangru"
+      ],
+      "places": [
+        "咸阳",
+        "渑池",
+        "邯郸",
+        "鄢",
+        "西陵",
+        "即墨",
+        "临淄",
+        "莒"
+      ]
+    },
+    {
+      "id": "tj_v004_b20",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -278,
+      "eraLabel": "周赧王三十七年",
+      "title": "白起拔郢烧夷陵、楚徙陈都与封武安君",
+      "shortTitle": "白起拔郢·封武安君",
+      "enTitle": "Bai Qi Captures Ying, Burns Yiling & Chu Moves Capital to Chen",
+      "enAliases": [
+        "battle of yan and ying",
+        "bai qi",
+        "ying",
+        "lord wu'an"
+      ],
+      "places": [
+        "咸阳",
+        "郢",
+        "夷陵",
+        "陈"
+      ]
+    },
+    {
+      "id": "tj_v004_b21",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -277,
+      "eraLabel": "周赧王三十八年",
+      "title": "白起定巫黔中置郡与魏安厘王立",
+      "shortTitle": "秦置黔中郡·魏易君",
+      "enTitle": "Bai Qi Pacifies Wu & Qianzhong Commandery; King Anli of Wei Ascends",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "郢",
+        "巫",
+        "黔中",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v004_b22",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -276,
+      "eraLabel": "周赧王三十九年",
+      "title": "白起伐魏拔两城、楚复江南十五邑与魏封信陵君",
+      "shortTitle": "楚复江南·封信陵君",
+      "enTitle": "Chu Recovers Jiangnan & Wei Enfeoffs Lord Xinling",
+      "enAliases": [
+        "lord xinling",
+        "wei wuji"
+      ],
+      "places": [
+        "咸阳",
+        "大梁",
+        "陈",
+        "江南"
+      ]
+    },
+    {
+      "id": "tj_v004_b23",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -275,
+      "eraLabel": "周赧王四十年",
+      "title": "魏冉破韩暴鸢走芒卯入北宅魏割温",
+      "shortTitle": "魏冉破暴鸢·魏割温",
+      "enTitle": "Wei Ran Crushes Bao Yuan & Forces Wei to Cede Wen",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "新郑",
+        "开封",
+        "北宅",
+        "温"
+      ]
+    },
+    {
+      "id": "tj_v004_b24",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -274,
+      "eraLabel": "周赧王四十一年",
+      "title": "魏齐合纵与魏冉再伐魏拔四城",
+      "shortTitle": "魏冉再伐魏拔四城",
+      "enTitle": "Wei-Qi Alliance & Wei Ran Takes Four Wei Cities",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "大梁",
+        "临淄",
+        "曲阜"
+      ]
+    },
+    {
+      "id": "tj_v004_b25",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -273,
+      "eraLabel": "周赧王四十二年",
+      "title": "白起华阳大破赵魏与黄歇上书止秦伐楚",
+      "shortTitle": "华阳之战·黄歇止秦",
+      "enTitle": "Bai Qi Crushes Zhao & Wei at Huayang & Huang Xie Dissuades Qin",
+      "enAliases": [
+        "battle of huayang",
+        "huayang",
+        "huang xie",
+        "lord chunshen"
+      ],
+      "places": [
+        "咸阳",
+        "华阳",
+        "脩武",
+        "大梁",
+        "邯郸",
+        "陈"
+      ]
     }
   ]);
 
@@ -2597,13 +3111,213 @@
       "year": -298,
       "eraLabel": "周赧王十七年",
       "title": "孟尝君鸡鸣狗盗脱秦、秦出武关破楚与平原君养士"
+    },
+    "tj_v004_b01": {
+      "id": "tj_v004_b01",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -297,
+      "eraLabel": "周赧王十八年",
+      "title": "楚怀王逃秦走赵未遂复被执归"
+    },
+    "tj_v004_b02": {
+      "id": "tj_v004_b02",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -296,
+      "eraLabel": "周赧王十九年",
+      "title": "楚怀王卒于秦、五国攻秦至盐氏与魏韩易君"
+    },
+    "tj_v004_b03": {
+      "id": "tj_v004_b03",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -295,
+      "eraLabel": "周赧王二十年",
+      "title": "赵灭中山与沙丘宫之乱主父饿死"
+    },
+    "tj_v004_b04": {
+      "id": "tj_v004_b04",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -294,
+      "eraLabel": "周赧王二十一年",
+      "title": "秦败魏师于解"
+    },
+    "tj_v004_b05": {
+      "id": "tj_v004_b05",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -293,
+      "eraLabel": "周赧王二十二年",
+      "title": "白起伊阙大破韩魏斩首二十四万与秦胁楚和"
+    },
+    "tj_v004_b06": {
+      "id": "tj_v004_b06",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -292,
+      "eraLabel": "周赧王二十三年",
+      "title": "楚顷襄王迎妇于秦与司马光引荀卿论道"
+    },
+    "tj_v004_b07": {
+      "id": "tj_v004_b07",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -291,
+      "eraLabel": "周赧王二十四年",
+      "title": "秦拔韩宛与魏冉复相封穰陶"
+    },
+    "tj_v004_b08": {
+      "id": "tj_v004_b08",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -290,
+      "eraLabel": "周赧王二十五年",
+      "title": "魏献河东韩献武遂于秦与芒卯见重"
+    },
+    "tj_v004_b09": {
+      "id": "tj_v004_b09",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -289,
+      "eraLabel": "周赧王二十六年",
+      "title": "白起司马错伐魏至轵取六十一城"
+    },
+    "tj_v004_b10": {
+      "id": "tj_v004_b10",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -288,
+      "eraLabel": "周赧王二十七年",
+      "title": "秦齐称东西帝旋去帝号与秦拔赵杜阳"
+    },
+    "tj_v004_b11": {
+      "id": "tj_v004_b11",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -287,
+      "eraLabel": "周赧王二十八年",
+      "title": "秦攻赵拔新垣曲阳"
+    },
+    "tj_v004_b12": {
+      "id": "tj_v004_b12",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -286,
+      "eraLabel": "周赧王二十九年",
+      "title": "魏献安邑与齐湣王伐灭宋康王"
+    },
+    "tj_v004_b13": {
+      "id": "tj_v004_b13",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -285,
+      "eraLabel": "周赧王三十年",
+      "title": "秦拔齐九城与燕昭王乐毅谋联军伐齐"
+    },
+    "tj_v004_b14": {
+      "id": "tj_v004_b14",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -284,
+      "eraLabel": "周赧王三十一年",
+      "title": "乐毅统五国济西破齐下七十余城与淖齿弑湣王"
+    },
+    "tj_v004_b15": {
+      "id": "tj_v004_b15",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -283,
+      "eraLabel": "周赧王三十二年",
+      "title": "王孙贾诛淖齿立齐襄王与蔺相如完璧归赵"
+    },
+    "tj_v004_b16": {
+      "id": "tj_v004_b16",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -282,
+      "eraLabel": "周赧王三十三年",
+      "title": "秦伐赵拔两城"
+    },
+    "tj_v004_b17": {
+      "id": "tj_v004_b17",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -281,
+      "eraLabel": "周赧王三十四年",
+      "title": "秦拔赵石城与东周武公说楚止图周"
+    },
+    "tj_v004_b18": {
+      "id": "tj_v004_b18",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -280,
+      "eraLabel": "周赧王三十五年",
+      "title": "白起取赵光狼城与司马错拔黔中取汉北上庸"
+    },
+    "tj_v004_b19": {
+      "id": "tj_v004_b19",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -279,
+      "eraLabel": "周赧王三十六年",
+      "title": "渑池之会廉蔺将相和、乐毅去燕与田单火牛阵复齐"
+    },
+    "tj_v004_b20": {
+      "id": "tj_v004_b20",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -278,
+      "eraLabel": "周赧王三十七年",
+      "title": "白起拔郢烧夷陵、楚徙陈都与封武安君"
+    },
+    "tj_v004_b21": {
+      "id": "tj_v004_b21",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -277,
+      "eraLabel": "周赧王三十八年",
+      "title": "白起定巫黔中置郡与魏安厘王立"
+    },
+    "tj_v004_b22": {
+      "id": "tj_v004_b22",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -276,
+      "eraLabel": "周赧王三十九年",
+      "title": "白起伐魏拔两城、楚复江南十五邑与魏封信陵君"
+    },
+    "tj_v004_b23": {
+      "id": "tj_v004_b23",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -275,
+      "eraLabel": "周赧王四十年",
+      "title": "魏冉破韩暴鸢走芒卯入北宅魏割温"
+    },
+    "tj_v004_b24": {
+      "id": "tj_v004_b24",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -274,
+      "eraLabel": "周赧王四十一年",
+      "title": "魏齐合纵与魏冉再伐魏拔四城"
+    },
+    "tj_v004_b25": {
+      "id": "tj_v004_b25",
+      "volume": 4,
+      "volumeUrl": "data/tongjian/vol_004.json",
+      "year": -273,
+      "eraLabel": "周赧王四十二年",
+      "title": "白起华阳大破赵魏与黄歇上书止秦伐楚"
     }
   });
 
   const STATS = deepFreeze({
-    "volumeCount": 3,
-    "totalBeats": 93,
-    "totalHuNotes": 938,
+    "volumeCount": 4,
+    "totalBeats": 118,
+    "totalHuNotes": 1304,
     "personCount": 100,
     "factionCount": 10,
     "perVolume": {
@@ -2638,6 +3352,17 @@
         "huNoteCount": 355,
         "yearStart": -320,
         "yearEnd": -298,
+        "isDemo": false
+      },
+      "4": {
+        "id": "vol_004",
+        "url": "data/tongjian/vol_004.json",
+        "volume": 4,
+        "title": "资治通鉴 · 卷4 · 周纪四",
+        "beatCount": 25,
+        "huNoteCount": 366,
+        "yearStart": -297,
+        "yearEnd": -273,
         "isDemo": false
       }
     }

@@ -88,6 +88,8 @@ const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   浊泽: '魏地浊泽/今长葛 (tj_v001_b13) vs 晋地浊泽/今解州 (tj_v001_b30) vs 顿丘观泽 (tj_v003_b04)',
   曲沃: '河南陕县焦曲沃 (tj_v002_b31/b34, tj_v003_b07) vs 山西河东晋故曲沃 (tj_v002_b39)',
   晋阳: '赵并州晋阳/太原 (tj_v001_b01等) vs 魏河东晋阳/阳晋·蒲州虞乡西 (tj_v003_b18)',
+  鄢: '韩颍川鄢陵 (tj_v003_b02) vs 楚别都鄢/今湖北宜城东南 (tj_v004_b19)',
+  西河: '魏西河/今陕西韩城合阳 (tj_v001_b01/b14) vs 汉西河郡/赵北鄂尔多斯黄河东缘 (tj_v004_b02)',
 });
 
 function readJson(relPath) {
@@ -647,6 +649,8 @@ function main() {
       assert(html.includes(String(CatalogData.STATS.perVolume[2].huNoteCount)), `Missing dynamic Vol 2 huNoteCount in about_modal.js (${loc})`);
       assert(html.includes(String(CatalogData.STATS.perVolume[3].beatCount)), `Missing dynamic Vol 3 beatCount in about_modal.js (${loc})`);
       assert(html.includes(String(CatalogData.STATS.perVolume[3].huNoteCount)), `Missing dynamic Vol 3 huNoteCount in about_modal.js (${loc})`);
+      assert(html.includes(String(CatalogData.STATS.perVolume[4].beatCount)), `Missing dynamic Vol 4 beatCount in about_modal.js (${loc})`);
+      assert(html.includes(String(CatalogData.STATS.perVolume[4].huNoteCount)), `Missing dynamic Vol 4 huNoteCount in about_modal.js (${loc})`);
     }
 
     const catalog = { persons, beats: allBeats, factions };
@@ -671,6 +675,12 @@ function main() {
     assert.strictEqual(Search.searchTongjianCatalog('桂陵之战', catalog)[0].beatId, 'tj_v002_b13');
     assert.strictEqual(Search.searchTongjianCatalog('丹阳之战', catalog)[0].beatId, 'tj_v003_b09');
     assert.strictEqual(Search.searchTongjianCatalog('胡服骑射', catalog)[0].beatId, 'tj_v003_b14');
+    assert.strictEqual(Search.searchTongjianCatalog('伊阙', catalog)[0].beatId, 'tj_v004_b05');
+    assert.strictEqual(Search.searchTongjianCatalog('乐毅五国破齐', catalog)[0].beatId, 'tj_v004_b14');
+    assert.strictEqual(Search.searchTongjianCatalog('完璧归赵', catalog)[0].beatId, 'tj_v004_b15');
+    assert.strictEqual(Search.searchTongjianCatalog('田单复齐', catalog)[0].beatId, 'tj_v004_b19');
+    assert.strictEqual(Search.searchTongjianCatalog('白起拔郢', catalog)[0].beatId, 'tj_v004_b20');
+    assert.strictEqual(Search.searchTongjianCatalog('华阳之战', catalog)[0].beatId, 'tj_v004_b25');
     assert.strictEqual(Search.searchTongjianCatalog('司马错', catalog)[0].personId, 'sima_cuo');
     assert.strictEqual(Search.searchTongjianCatalog('平原君', catalog)[0].personId, 'zhao_sheng_pingyuan');
     assert.strictEqual(Search.searchTongjianCatalog('宣太后', catalog)[0].personId, 'xuan_taihou');
@@ -853,7 +863,7 @@ function main() {
       { kind: 'none' }
     );
 
-    return 'XSS + 3-locale About + 22 Search bridge + Unit 0 Reader API assertions';
+    return 'XSS + 3-locale About + 28 Search bridge + Unit 0 Reader API assertions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

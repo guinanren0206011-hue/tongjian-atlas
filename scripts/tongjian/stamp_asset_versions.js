@@ -52,6 +52,7 @@ const DATA_ASSETS = [
   'data/tongjian/vol_001.json',
   'data/tongjian/vol_002.json',
   'data/tongjian/vol_003.json',
+  'data/tongjian/vol_004.json',
   'data/tongjian/vol_002_demo.json',
   'data/tongjian/factions_zhanguo.json',
   'data/tongjian/persons_zhanguo.json',

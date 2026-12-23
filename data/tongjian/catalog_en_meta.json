@@ -22,6 +22,13 @@
       "url": "data/tongjian/vol_003.json",
       "labelTemplate": "卷三 · 周纪三（{beatCount}节完整）",
       "isDemo": false
+    },
+    {
+      "id": "vol_004",
+      "volume": 4,
+      "url": "data/tongjian/vol_004.json",
+      "labelTemplate": "卷四 · 周纪四（{beatCount}节完整）",
+      "isDemo": false
     }
   ],
   "beats": {
@@ -349,6 +356,91 @@
     "tj_v003_b23": {
       "enTitle": "Lord Mengchang's Escape from Qin, Qin Strikes Chu & Lord Pingyuan's Debaters",
       "enAliases": ["lord mengchang", "hangu pass", "lord pingyuan", "gongsun long", "white horse"]
+    },
+    "tj_v004_b01": {
+      "enTitle": "King Huai of Chu's Failed Escape from Qin"
+    },
+    "tj_v004_b02": {
+      "enTitle": "Death of King Huai & Five-State Coalition Strikes Qin at Yanshi"
+    },
+    "tj_v004_b03": {
+      "enTitle": "Zhao Conquers Zhongshan & Shaqiu Palace Coup",
+      "enAliases": ["shaqiu coup", "zhongshan", "king wuling"]
+    },
+    "tj_v004_b04": {
+      "enTitle": "Qin Defeats Wei at Xie"
+    },
+    "tj_v004_b05": {
+      "enTitle": "Bai Qi Crushes Han & Wei at Battle of Yique",
+      "enAliases": ["battle of yique", "yique", "bai qi"]
+    },
+    "tj_v004_b06": {
+      "enTitle": "Chu Marries into Qin & Sima Guang Cites Xunzi"
+    },
+    "tj_v004_b07": {
+      "enTitle": "Qin Takes Wan & Wei Ran Reappointed as Chancellor"
+    },
+    "tj_v004_b08": {
+      "enTitle": "Wei Cedes Hedong, Han Cedes Wusui & Mang Mao Rises"
+    },
+    "tj_v004_b09": {
+      "enTitle": "Bai Qi & Sima Cuo Take 61 Cities in Wei to Zhi"
+    },
+    "tj_v004_b10": {
+      "enTitle": "Qin & Qi Claim Western and Eastern Emperor Titles",
+      "enAliases": ["western emperor", "eastern emperor", "dongdi", "xidi"]
+    },
+    "tj_v004_b11": {
+      "enTitle": "Qin Captures Xinyuan & Quyang from Zhao"
+    },
+    "tj_v004_b12": {
+      "enTitle": "Wei Cedes Anyi & King Min of Qi Destroys Song",
+      "enAliases": ["qi destroys song", "king kang of song"]
+    },
+    "tj_v004_b13": {
+      "enTitle": "Qin Takes Nine Qi Cities & Yan Plots Coalition Against Qi"
+    },
+    "tj_v004_b14": {
+      "enTitle": "Yue Yi Leads Five-State Coalition to Crush Qi at Jixi",
+      "enAliases": ["yue yi", "jixi", "five states attack qi"]
+    },
+    "tj_v004_b15": {
+      "enTitle": "Wangsun Jia Slays Nao Chi & Lin Xiangru Returns the Jade Intact",
+      "enAliases": ["lin xiangru", "hesheng bi", "jade disc", "wanbi guizhao"]
+    },
+    "tj_v004_b16": {
+      "enTitle": "Qin Captures Two Cities from Zhao"
+    },
+    "tj_v004_b17": {
+      "enTitle": "Qin Takes Shicheng & Eastern Zhou Dissuades Chu"
+    },
+    "tj_v004_b18": {
+      "enTitle": "Bai Qi Takes Guanglang & Sima Cuo Captures Qianzhong"
+    },
+    "tj_v004_b19": {
+      "enTitle": "Meeting at Mianchi, Lian Po & Lin Xiangru Reconcile, & Tian Dan's Fire Oxen Restore Qi",
+      "enAliases": ["mianchi", "tian dan", "fire oxen", "lian po", "lin xiangru"]
+    },
+    "tj_v004_b20": {
+      "enTitle": "Bai Qi Captures Ying, Burns Yiling & Chu Moves Capital to Chen",
+      "enAliases": ["battle of yan and ying", "bai qi", "ying", "lord wu'an"]
+    },
+    "tj_v004_b21": {
+      "enTitle": "Bai Qi Pacifies Wu & Qianzhong Commandery; King Anli of Wei Ascends"
+    },
+    "tj_v004_b22": {
+      "enTitle": "Chu Recovers Jiangnan & Wei Enfeoffs Lord Xinling",
+      "enAliases": ["lord xinling", "wei wuji"]
+    },
+    "tj_v004_b23": {
+      "enTitle": "Wei Ran Crushes Bao Yuan & Forces Wei to Cede Wen"
+    },
+    "tj_v004_b24": {
+      "enTitle": "Wei-Qi Alliance & Wei Ran Takes Four Wei Cities"
+    },
+    "tj_v004_b25": {
+      "enTitle": "Bai Qi Crushes Zhao & Wei at Huayang & Huang Xie Dissuades Qin",
+      "enAliases": ["battle of huayang", "huayang", "huang xie", "lord chunshen"]
     }
   }
 }

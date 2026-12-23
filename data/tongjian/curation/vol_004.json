@@ -1,0 +1,2496 @@
+{
+  "volume": 4,
+  "title": "周纪四",
+  "annals": {
+    "-297": {
+      "title": "楚怀王逃秦走赵未遂复被执归",
+      "shortTitle": "楚怀王逃秦未遂",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲阜",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "咸阳",
+          "toPlace": "邯郸",
+          "label": "怀王间道亡走赵"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "邯郸",
+          "toPlace": "咸阳",
+          "label": "秦追执怀王归秦"
+        }
+      ]
+    },
+    "-296": {
+      "title": "楚怀王卒于秦、五国攻秦至盐氏与魏韩易君",
+      "shortTitle": "怀王卒秦·五国击秦",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盐氏",
+          "resolvedCoord": [
+            111.01,
+            35.03
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武遂",
+          "resolvedCoord": [
+            111.35,
+            35.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "封陵",
+          "resolvedCoord": [
+            110.29,
+            34.61
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wusui_return_han_296",
+          "label": "秦归武遂于韩",
+          "fromFaction": "秦",
+          "toFaction": "韩",
+          "tint": "#d46b27",
+          "mode": "halo",
+          "centerPlace": "武遂",
+          "radiusKm": 42,
+          "note": "前296年齐、韩、魏、赵、宋五国同击秦至盐氏（今山西运城盐池北司盐城），秦归还前303年所夺武遂于韩以求和。"
+        },
+        {
+          "id": "patch_fengling_return_wei_296",
+          "label": "秦归封陵于魏",
+          "fromFaction": "秦",
+          "toFaction": "魏",
+          "tint": "#7a4988",
+          "mode": "halo",
+          "centerPlace": "封陵",
+          "radiusKm": 40,
+          "note": "前296年五国击秦至盐氏，秦归还前303年所夺黄河东岸要津封陵于魏以和。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "临淄",
+          "toPlace": "盐氏",
+          "label": "五国同击秦至盐氏"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "代",
+          "toPlace": "西河",
+          "label": "主父出代西致楼烦兵"
+        }
+      ]
+    },
+    "-295": {
+      "title": "赵灭中山与沙丘宫之乱主父饿死",
+      "shortTitle": "赵灭中山·沙丘之乱",
+      "places": [
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "肤施",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沙丘",
+          "resolvedCoord": [
+            115.151,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄城",
+          "resolvedCoord": [
+            113.48,
+            33.85
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhongshan_to_zhao",
+          "label": "赵灭中山（全境归赵）",
+          "fromFaction": "中山",
+          "toFaction": "赵",
+          "tint": "#b54434",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.85,
+              38.92
+            ],
+            [
+              114.06,
+              38.7
+            ],
+            [
+              114.18,
+              38.48
+            ],
+            [
+              114.23,
+              38.22
+            ],
+            [
+              114.26,
+              37.98
+            ],
+            [
+              114.35,
+              37.82
+            ],
+            [
+              114.48,
+              37.75
+            ],
+            [
+              114.69,
+              37.77
+            ],
+            [
+              114.9,
+              37.78
+            ],
+            [
+              115.11,
+              37.8
+            ],
+            [
+              115.32,
+              37.85
+            ],
+            [
+              115.31,
+              38.05
+            ],
+            [
+              115.31,
+              38.25
+            ],
+            [
+              115.35,
+              38.45
+            ],
+            [
+              115.23,
+              38.61
+            ],
+            [
+              115.1,
+              38.78
+            ],
+            [
+              114.95,
+              38.92
+            ],
+            [
+              114.77,
+              38.97
+            ],
+            [
+              114.58,
+              38.98
+            ],
+            [
+              114.42,
+              39.08
+            ],
+            [
+              114.27,
+              39.03
+            ],
+            [
+              114.12,
+              39.02
+            ],
+            [
+              113.98,
+              38.99
+            ]
+          ],
+          "note": "前295年赵主父联齐、燕彻底灭亡中山国，迁中山王于上郡肤施（今陕西榆林东南），赵国南北版图贯通。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "中山",
+          "label": "赵联齐燕灭中山"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "中山",
+          "toPlace": "肤施",
+          "label": "迁中山王于肤施"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "沙丘",
+          "label": "公子成李兑平乱围沙丘"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "襄城",
+          "label": "秦尉错伐魏襄城"
+        }
+      ]
+    },
+    "-294": {
+      "title": "秦败魏师于解",
+      "shortTitle": "秦败魏师于解",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "解",
+          "resolvedCoord": [
+            110.85,
+            34.91
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "解",
+          "label": "秦渡河东败魏师于解"
+        },
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "大梁",
+          "toPlace": "解",
+          "label": "魏师西援战败于解"
+        }
+      ]
+    },
+    "-293": {
+      "title": "白起伊阙大破韩魏斩首二十四万与秦胁楚和",
+      "shortTitle": "白起伊阙破韩魏",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "伊阙",
+          "resolvedCoord": [
+            112.47,
+            34.55
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yique_five_cities_to_qin",
+          "label": "伊阙大捷秦拔五城",
+          "fromFaction": "韩",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "伊阙",
+          "radiusKm": 52,
+          "note": "前293年秦左更白起于伊阙（今河南洛阳龙门）大破韩魏联军，斩首二十四万级、虏公孙喜、连拔五城，东出中原门户大开。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "伊阙",
+          "label": "白起伊阙破韩魏斩首二十四万"
+        },
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "新郑",
+          "toPlace": "伊阙",
+          "label": "公孙喜帅韩师西伐"
+        },
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "大梁",
+          "toPlace": "伊阙",
+          "label": "魏师会韩进屯伊阙"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "郢",
+          "label": "秦遗书胁楚复和亲"
+        }
+      ]
+    },
+    "-292": {
+      "title": "楚顷襄王迎妇于秦与司马光引荀卿论道",
+      "shortTitle": "楚婚仇秦·司马论道",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "郢",
+          "toPlace": "咸阳",
+          "label": "楚襄王忍耻迎妇于秦"
+        }
+      ]
+    },
+    "-291": {
+      "title": "秦拔韩宛与魏冉复相封穰陶",
+      "shortTitle": "秦拔宛·魏冉复相",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "穰",
+          "resolvedCoord": [
+            112.09,
+            32.68
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邓",
+          "resolvedCoord": [
+            112.14,
+            32.12
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wan_to_qin",
+          "label": "韩宛邑入秦（南阳要冲）",
+          "fromFaction": "韩",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "宛",
+          "radiusKm": 50,
+          "note": "前291年秦伐韩攻拔宛城（今河南南阳），与穰、邓连为南阳郡重镇，封公子巿于宛、公子悝于邓、魏冉于穰与陶。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "宛",
+          "label": "秦伐韩拔宛"
+        }
+      ]
+    },
+    "-290": {
+      "title": "魏献河东韩献武遂于秦与芒卯见重",
+      "shortTitle": "魏韩割地·芒卯见重",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武遂",
+          "resolvedCoord": [
+            111.35,
+            35.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hedong_400li_to_qin",
+          "label": "魏献河东四百里于秦",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "河东",
+          "radiusKm": 65,
+          "note": "前290年魏被迫献河东濒河之地四百里（蒲阪、解县、大阳一带）于秦，河东屏障几尽失守。"
+        },
+        {
+          "id": "patch_wusui_200li_to_qin",
+          "label": "韩献武遂二百里于秦",
+          "fromFaction": "韩",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "武遂",
+          "radiusKm": 48,
+          "note": "前290年韩被迫复献前296年秦所归还之武遂地二百里于秦，秦势力进一步楔入晋南。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "河东",
+          "label": "魏入河东地四百里于秦"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "武遂",
+          "label": "韩入武遂地二百里于秦"
+        }
+      ]
+    },
+    "-289": {
+      "title": "白起司马错伐魏至轵取六十一城",
+      "shortTitle": "白起伐魏取六十一城",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "轵",
+          "resolvedCoord": [
+            112.69,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhi_61_cities_to_qin",
+          "label": "秦拔魏至轵六十一城",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "轵",
+          "radiusKm": 62,
+          "note": "前289年大良造白起、客卿司马错伐魏长驱至河内轵城（今河南济源东南），连取大小六十一城，直逼太行南麓。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "轵",
+          "label": "白起司马错伐魏至轵"
+        }
+      ]
+    },
+    "-288": {
+      "title": "秦齐称东西帝旋去帝号与秦拔赵杜阳",
+      "shortTitle": "秦齐称东西帝",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "商丘",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "杜阳",
+          "resolvedCoord": [
+            112.35,
+            37.6
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_duyang_to_qin",
+          "label": "秦攻赵拔杜阳（梗阳）",
+          "fromFaction": "赵",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "杜阳",
+          "radiusKm": 42,
+          "note": "前288年秦齐东西称帝旋罢，秦攻赵拔杜阳（胡注引徐广作「梗阳」，属太原榆次界，今山西清徐南）。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "临淄",
+          "label": "秦遣魏冉致东帝号约伐赵"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "蓟",
+          "toPlace": "临淄",
+          "label": "苏代自燕说齐释帝伐宋"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "杜阳",
+          "label": "秦攻赵拔杜阳（梗阳）"
+        }
+      ]
+    },
+    "-287": {
+      "title": "秦攻赵拔新垣曲阳",
+      "shortTitle": "秦拔赵新垣曲阳",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新垣",
+          "resolvedCoord": [
+            111.85,
+            35.11
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲阳",
+          "resolvedCoord": [
+            112.36,
+            35.1
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xinyuan_quyang_to_qin",
+          "label": "秦拔新垣曲阳",
+          "fromFaction": "赵",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "曲阳",
+          "radiusKm": 48,
+          "note": "前287年秦攻赵，连拔王屋山南麓之新垣（胡注即河东垣县，今山西垣曲东南）与曲阳（济源西四十里，今河南济源西）。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "新垣",
+          "label": "秦军东进拔新垣"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "新垣",
+          "toPlace": "曲阳",
+          "label": "连克曲阳逼近河内"
+        }
+      ]
+    },
+    "-286": {
+      "title": "魏献安邑与齐湣王伐灭宋康王",
+      "shortTitle": "魏献安邑·齐灭宋",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            111.174,
+            35.184
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "温",
+          "resolvedCoord": [
+            113.02,
+            34.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夏山",
+          "resolvedCoord": [
+            113.35,
+            34.28
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "商丘",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "滕",
+          "resolvedCoord": [
+            117.09,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_anyi_to_qin",
+          "label": "魏献安邑于秦（河东尽失）",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "安邑",
+          "radiusKm": 52,
+          "note": "前286年司马错击魏河内，魏被迫献故都安邑（今山西夏县西北）以求和，秦尽有河东并出其民归魏。"
+        },
+        {
+          "id": "patch_song_to_qi",
+          "label": "齐湣王伐灭宋国",
+          "fromFaction": "宋",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "polygon",
+          "polygon": [
+            [
+              116.48,
+              35.62
+            ],
+            [
+              116.36,
+              35.49
+            ],
+            [
+              116.22,
+              35.4
+            ],
+            [
+              116.02,
+              35.45
+            ],
+            [
+              115.85,
+              35.42
+            ],
+            [
+              115.76,
+              35.34
+            ],
+            [
+              115.65,
+              35.3
+            ],
+            [
+              115.48,
+              35.22
+            ],
+            [
+              115.42,
+              35.11
+            ],
+            [
+              115.31,
+              35
+            ],
+            [
+              115.29,
+              34.88
+            ],
+            [
+              115.35,
+              34.74
+            ],
+            [
+              115.28,
+              34.59
+            ],
+            [
+              115.15,
+              34.44
+            ],
+            [
+              115.13,
+              34.29
+            ],
+            [
+              115.23,
+              34.13
+            ],
+            [
+              115.29,
+              33.97
+            ],
+            [
+              115.28,
+              33.82
+            ],
+            [
+              115.66,
+              33.96
+            ],
+            [
+              116.06,
+              33.88
+            ],
+            [
+              116.44,
+              33.66
+            ],
+            [
+              116.82,
+              33.54
+            ],
+            [
+              117.2,
+              33.58
+            ],
+            [
+              117.56,
+              33.7
+            ],
+            [
+              117.9,
+              33.72
+            ],
+            [
+              118.22,
+              33.65
+            ],
+            [
+              118.24,
+              33.81
+            ],
+            [
+              118.27,
+              33.97
+            ],
+            [
+              118.32,
+              34.12
+            ],
+            [
+              118.3,
+              34.29
+            ],
+            [
+              118.29,
+              34.46
+            ],
+            [
+              118.25,
+              34.62
+            ],
+            [
+              118.04,
+              34.66
+            ],
+            [
+              117.81,
+              34.65
+            ],
+            [
+              117.58,
+              34.59
+            ],
+            [
+              117.35,
+              34.56
+            ],
+            [
+              117.14,
+              34.64
+            ],
+            [
+              116.95,
+              34.78
+            ],
+            [
+              116.75,
+              34.86
+            ],
+            [
+              116.68,
+              35.01
+            ],
+            [
+              116.59,
+              35.14
+            ],
+            [
+              116.48,
+              35.26
+            ],
+            [
+              116.45,
+              35.44
+            ]
+          ],
+          "note": "前286年宋康王暴虐四出、天下谓之「桀宋」，齐湣王兴兵伐灭之，宋王奔魏死于温，宋地并入于齐，诸侯大恐。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "安邑",
+          "label": "司马错击河内魏献安邑"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "夏山",
+          "label": "秦败韩师于夏山"
+        },
+        {
+          "faction": "宋",
+          "tint": "#5f7d8c",
+          "fromPlace": "商丘",
+          "toPlace": "滕",
+          "label": "宋康王起兵灭滕伐薛"
+        },
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "临淄",
+          "toPlace": "商丘",
+          "label": "齐湣王大举伐灭桀宋"
+        },
+        {
+          "faction": "宋",
+          "tint": "#5f7d8c",
+          "fromPlace": "商丘",
+          "toPlace": "温",
+          "label": "宋康王奔魏死于温"
+        }
+      ]
+    },
+    "-285": {
+      "title": "秦拔齐九城与燕昭王乐毅谋联军伐齐",
+      "shortTitle": "燕昭王乐毅谋伐齐",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中阳",
+          "resolvedCoord": [
+            111.78,
+            37.14
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "临淄",
+          "label": "秦蒙武击齐拔九城"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "蓟",
+          "toPlace": "邯郸",
+          "label": "乐毅奉命约赵谋伐齐"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "蓟",
+          "toPlace": "大梁",
+          "label": "燕别遣使连魏楚"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "咸阳",
+          "label": "赵嚪秦以伐齐之利"
+        }
+      ]
+    },
+    "-284": {
+      "title": "乐毅统五国济西破齐下七十余城与淖齿弑湣王",
+      "shortTitle": "乐毅五国破齐",
+      "places": [
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济西",
+          "resolvedCoord": [
+            116.15,
+            36.45
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "莒",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_qi_70cities_to_yan",
+          "label": "乐毅下齐七十余城（唯莒、即墨未下）",
+          "fromFaction": "齐",
+          "toFaction": "燕",
+          "tint": "#365880",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.65,
+              35.65
+            ],
+            [
+              115.85,
+              36.65
+            ],
+            [
+              116.75,
+              37.55
+            ],
+            [
+              118.15,
+              37.8
+            ],
+            [
+              119.55,
+              37.35
+            ],
+            [
+              119.85,
+              36.85
+            ],
+            [
+              119.25,
+              36.15
+            ],
+            [
+              118.35,
+              35.85
+            ],
+            [
+              117.15,
+              35.75
+            ],
+            [
+              116.2,
+              35.55
+            ]
+          ],
+          "note": "前284年乐毅统燕、秦、魏、韩、赵五国之师大破齐军于济西，率燕师长驱入临淄，分遣五军六月之间下齐七十余城，皆为郡县，齐唯余莒与即墨二城。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "蓟",
+          "toPlace": "济西",
+          "label": "乐毅统五国破齐于济西"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "济西",
+          "toPlace": "临淄",
+          "label": "燕师长驱破临淄下七十城"
+        },
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "临淄",
+          "toPlace": "莒",
+          "label": "齐湣王出亡辗转奔莒"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "郢",
+          "toPlace": "莒",
+          "label": "淖齿救齐反弑湣王于莒"
+        }
+      ]
+    },
+    "-283": {
+      "title": "王孙贾诛淖齿立齐襄王与蔺相如完璧归赵",
+      "shortTitle": "诛淖齿·完璧归赵",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "穰",
+          "resolvedCoord": [
+            112.09,
+            32.68
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安城",
+          "resolvedCoord": [
+            114.46,
+            32.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "莒",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "濮阳",
+          "resolvedCoord": [
+            115.03,
+            35.76
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_ancheng_to_qin",
+          "label": "秦拔魏安城",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "安城",
+          "radiusKm": 42,
+          "note": "前283年秦、赵会于穰后，秦师出武关攻拔魏南境汝南安城（今河南汝南东南），兵抵大梁乃还。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "穰",
+          "toPlace": "安城",
+          "label": "秦拔魏汝南安城"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "安城",
+          "toPlace": "大梁",
+          "label": "秦师北逼大梁而还"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "咸阳",
+          "label": "蔺相如奉璧入秦旋完璧归"
+        }
+      ]
+    },
+    "-282": {
+      "title": "秦伐赵拔两城",
+      "shortTitle": "秦伐赵拔两城",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "邯郸",
+          "label": "秦伐赵拔两城"
+        }
+      ]
+    },
+    "-281": {
+      "title": "秦拔赵石城与东周武公说楚止图周",
+      "shortTitle": "秦拔石城·楚止图周",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "石城",
+          "resolvedCoord": [
+            111.15,
+            37.52
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shicheng_to_qin",
+          "label": "秦拔赵石城",
+          "fromFaction": "赵",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "石城",
+          "radiusKm": 42,
+          "note": "前281年秦伐赵攻拔石城（胡三省考为汉西河离石县城，今山西吕梁离石区），进一步压迫赵西境。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "石城",
+          "label": "秦伐赵拔石城"
+        },
+        {
+          "faction": "周",
+          "tint": "#2585a3",
+          "fromPlace": "洛阳",
+          "toPlace": "郢",
+          "label": "东周武公说楚止图周"
+        }
+      ]
+    },
+    "-280": {
+      "title": "白起取赵光狼城与司马错拔黔中取汉北上庸",
+      "shortTitle": "白起取光狼·错拔黔中",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "光狼城",
+          "resolvedCoord": [
+            112.8,
+            35.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "黔中",
+          "resolvedCoord": [
+            110.28,
+            28.44
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上庸",
+          "resolvedCoord": [
+            110.22,
+            32.22
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉北",
+          "resolvedCoord": [
+            112.48,
+            32.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_guanglang_to_qin",
+          "label": "白起取赵光狼城",
+          "fromFaction": "赵",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "光狼城",
+          "radiusKm": 38,
+          "note": "前280年白起败赵军斩首二万，取代光狼城（《史记正义》谓在泽州高平西二十里，今山西高平西；胡注亦辨其或属代地而阙疑）。"
+        },
+        {
+          "id": "patch_hanbei_shangyong_to_qin",
+          "label": "楚献汉北及上庸入秦",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              109.55,
+              32.15
+            ],
+            [
+              110.45,
+              31.85
+            ],
+            [
+              111.75,
+              31.95
+            ],
+            [
+              112.95,
+              32.15
+            ],
+            [
+              113.2,
+              32.85
+            ],
+            [
+              112.45,
+              33.35
+            ],
+            [
+              111.05,
+              33.38
+            ],
+            [
+              109.75,
+              32.95
+            ]
+          ],
+          "note": "司马错拔楚黔中后，楚迫割汉水以北宛、叶、樊、邓、随、唐之地及上庸（今湖北竹山、房县一带）入秦，秦汉中郡遂与南阳盆地连成一片。"
+        },
+        {
+          "id": "patch_qianzhong_initial_to_qin",
+          "label": "司马错拔楚黔中",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "黔中",
+          "radiusKm": 62,
+          "note": "前280年司马错发陇西兵因蜀出巴郡枳县路攻拔楚黔中（今湖南沅陵西），震动楚国西南腹地。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "光狼城",
+          "label": "白起破赵取光狼城"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "陇西",
+          "toPlace": "成都",
+          "label": "司马错发陇西兵入蜀"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "成都",
+          "toPlace": "黔中",
+          "label": "因蜀出巴攻拔黔中"
+        }
+      ]
+    },
+    "-279": {
+      "title": "渑池之会廉蔺将相和、乐毅去燕与田单火牛阵复齐",
+      "shortTitle": "渑池之会·田单复齐",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "渑池",
+          "resolvedCoord": [
+            111.7,
+            34.77
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鄢",
+          "resolvedCoord": [
+            112.26,
+            31.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西陵",
+          "resolvedCoord": [
+            111.286,
+            30.692
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "即墨",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "莒",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_qi_recovery_tiandan",
+          "label": "田单火牛阵收复齐七十余城",
+          "fromFaction": "燕",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.65,
+              35.65
+            ],
+            [
+              115.85,
+              36.65
+            ],
+            [
+              116.75,
+              37.55
+            ],
+            [
+              118.15,
+              37.8
+            ],
+            [
+              119.55,
+              37.35
+            ],
+            [
+              119.85,
+              36.85
+            ],
+            [
+              119.25,
+              36.15
+            ],
+            [
+              118.35,
+              35.85
+            ],
+            [
+              117.15,
+              35.75
+            ],
+            [
+              116.2,
+              35.55
+            ]
+          ],
+          "note": "前279年燕惠王中反间以骑劫代乐毅，乐毅奔赵封观津；田单于即墨摆火牛阵大破燕军、杀骑劫，乘胜尽复齐七十余城，迎齐襄王自莒还临淄。"
+        },
+        {
+          "id": "patch_yan_deng_xiling_to_qin",
+          "label": "白起拔楚鄢、邓、西陵",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "鄢",
+          "radiusKm": 55,
+          "note": "前279年白起伐楚，拔楚别都鄢（今湖北宜城南）及邓（今襄阳北）、西陵（即夷陵，今宜昌），楚郢都北西门户尽失。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "鄢",
+          "label": "白起伐楚拔鄢邓"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "鄢",
+          "toPlace": "西陵",
+          "label": "秦师克西陵逼郢都"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "渑池",
+          "label": "赵王蔺相如会秦渑池"
+        },
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "即墨",
+          "toPlace": "临淄",
+          "label": "田单火牛阵破燕复齐"
+        }
+      ]
+    },
+    "-278": {
+      "title": "白起拔郢烧夷陵、楚徙陈都与封武安君",
+      "shortTitle": "白起拔郢·封武安君",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夷陵",
+          "resolvedCoord": [
+            111.286,
+            30.692
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_nanjun_to_qin",
+          "label": "秦拔郢都置南郡",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              109.75,
+              30.65
+            ],
+            [
+              110.95,
+              30.15
+            ],
+            [
+              112.55,
+              29.95
+            ],
+            [
+              113.25,
+              30.45
+            ],
+            [
+              113.15,
+              31.45
+            ],
+            [
+              112.65,
+              32
+            ],
+            [
+              111.2,
+              31.95
+            ],
+            [
+              110.05,
+              31.65
+            ]
+          ],
+          "note": "前278年大良造白起伐楚拔郢（今湖北荆州纪南城）、烧夷陵先王墓，秦以郢置南郡、封白起为武安君；楚顷襄王兵散东北徙都于陈（今河南淮阳）。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "郢",
+          "label": "白起破郢置南郡"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "郢",
+          "toPlace": "夷陵",
+          "label": "烧夷陵楚先王墓"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "郢",
+          "toPlace": "陈",
+          "label": "楚顷襄王东北徙都于陈"
+        }
+      ]
+    },
+    "-277": {
+      "title": "白起定巫黔中置郡与魏安厘王立",
+      "shortTitle": "秦置黔中郡·魏易君",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郢",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巫",
+          "resolvedCoord": [
+            109.88,
+            31.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "黔中",
+          "resolvedCoord": [
+            110.28,
+            28.44
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wu_qianzhong_jun_to_qin",
+          "label": "秦定巫、黔中初置黔中郡",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              108.95,
+              28.35
+            ],
+            [
+              109.95,
+              27.65
+            ],
+            [
+              111.15,
+              28.05
+            ],
+            [
+              111.75,
+              29.15
+            ],
+            [
+              111.35,
+              30.15
+            ],
+            [
+              110.35,
+              31.25
+            ],
+            [
+              109.45,
+              31.2
+            ],
+            [
+              108.9,
+              29.85
+            ]
+          ],
+          "note": "前277年武安君白起平定巫郡（今重庆巫山一带）与黔中（胡注据宋白考在今湘西鄂西南，治沅陵西二十里），秦初置黔中郡。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "郢",
+          "toPlace": "巫",
+          "label": "白起西定巫郡"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "巫",
+          "toPlace": "黔中",
+          "label": "南定黔中初置郡"
+        }
+      ]
+    },
+    "-276": {
+      "title": "白起伐魏拔两城、楚复江南十五邑与魏封信陵君",
+      "shortTitle": "楚复江南·封信陵君",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江南",
+          "resolvedCoord": [
+            111.7,
+            29.45
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jiangnan15_return_chu",
+          "label": "楚复江南十五邑",
+          "fromFaction": "秦",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "江南",
+          "radiusKm": 68,
+          "note": "前276年楚顷襄王收东地（淮、汝之间）兵十余万西进反攻，自秦军手中收复江南（长江中游南岸洞庭、澧沅流域）十五邑。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "大梁",
+          "label": "白起伐魏拔两城"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "陈",
+          "toPlace": "江南",
+          "label": "楚收东地兵复江南十五邑"
+        }
+      ]
+    },
+    "-275": {
+      "title": "魏冉破韩暴鸢走芒卯入北宅魏割温",
+      "shortTitle": "魏冉破暴鸢·魏割温",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新郑",
+          "resolvedCoord": [
+            113.741,
+            34.401
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "开封",
+          "resolvedCoord": [
+            114.33,
+            34.55
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北宅",
+          "resolvedCoord": [
+            113.48,
+            34.81
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "温",
+          "resolvedCoord": [
+            113.02,
+            34.92
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wei_eight_cities_to_qin",
+          "label": "魏纳八城以和",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "开封",
+          "radiusKm": 38,
+          "note": "前275年秦相穰侯魏冉伐魏，大破救魏韩将暴鸢、斩首四万，暴鸢走开封（今河南开封南朱仙镇古城），魏被迫纳八城以和。"
+        },
+        {
+          "id": "patch_wen_to_qin",
+          "label": "魏割温邑入秦",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "温",
+          "radiusKm": 36,
+          "note": "穰侯旋复伐魏，走芒卯、入北宅（即宅阳，今河南荥阳东南），魏被迫割让河内重邑温（今河南温县西南）以和。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "开封",
+          "label": "魏冉破韩暴鸢走开封"
+        },
+        {
+          "faction": "韩",
+          "tint": "#d46b27",
+          "fromPlace": "新郑",
+          "toPlace": "开封",
+          "label": "韩将暴鸢救魏兵败"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "开封",
+          "toPlace": "北宅",
+          "label": "穰侯复伐走芒卯入北宅"
+        }
+      ]
+    },
+    "-274": {
+      "title": "魏齐合纵与魏冉再伐魏拔四城",
+      "shortTitle": "魏冉再伐魏拔四城",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲阜",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "大梁",
+          "toPlace": "临淄",
+          "label": "魏复与齐合纵"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "大梁",
+          "label": "魏冉再伐魏拔四城"
+        }
+      ]
+    },
+    "-273": {
+      "title": "白起华阳大破赵魏与黄歇上书止秦伐楚",
+      "shortTitle": "华阳之战·黄歇止秦",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "华阳",
+          "resolvedCoord": [
+            113.71,
+            34.54
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "脩武",
+          "resolvedCoord": [
+            113.44,
+            35.23
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_nanyang_xiuwu_to_qin",
+          "label": "华阳大捷·魏割南阳（脩武）入秦",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "脩武",
+          "radiusKm": 45,
+          "note": "前273年白起、魏冉八日疾驰救韩，大破赵、魏联军于华阳（今河南新郑北），斩首十三万、沈赵卒二万于河；魏王不听苏代「抱薪救火」之谏，割河内南阳（实脩武，今河南修武）予秦以和。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "邯郸",
+          "toPlace": "华阳",
+          "label": "赵师南下合魏伐韩华阳"
+        },
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "大梁",
+          "toPlace": "华阳",
+          "label": "魏将芒卯攻华阳兵败"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "华阳",
+          "label": "白起魏冉八日疾驰大破赵魏"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "陈",
+          "toPlace": "咸阳",
+          "label": "黄歇西使上书止秦伐楚"
+        }
+      ]
+    }
+  }
+}
