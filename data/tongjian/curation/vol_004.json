@@ -62,6 +62,23 @@
           "toPlace": "咸阳",
           "label": "秦追执怀王归秦"
         }
+      ],
+      "persons": [
+        {
+          "personId": "chu_huaiwang",
+          "surfaceForms": [
+            "楚怀王",
+            "怀王"
+          ],
+          "roleInBeat": "自秦亡归走赵遭拒，欲奔魏复为秦人追执归咸阳"
+        },
+        {
+          "personId": "zhao_wulingwang",
+          "surfaceForms": [
+            "赵主父"
+          ],
+          "roleInBeat": "时在代地，赵人畏秦不敢纳楚怀王"
+        }
       ]
     },
     "-296": {
@@ -163,6 +180,50 @@
           "fromPlace": "代",
           "toPlace": "西河",
           "label": "主父出代西致楼烦兵"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "chu_huaiwang",
+          "surfaceForms": [
+            "楚怀王"
+          ],
+          "roleInBeat": "发病薨于秦，秦归其丧，楚人哀怜而诸侯不直秦"
+        },
+        {
+          "personId": "zhao_wulingwang",
+          "surfaceForms": [
+            "赵主父"
+          ],
+          "roleInBeat": "巡行新地出代，西遇楼烦王于西河而致其兵"
+        },
+        {
+          "personId": "wei_xiangwang",
+          "surfaceForms": [
+            "魏襄王"
+          ],
+          "roleInBeat": "薨逝，子魏昭王嗣立"
+        },
+        {
+          "personId": "wei_zhaowang",
+          "surfaceForms": [
+            "昭王"
+          ],
+          "roleInBeat": "嗣魏襄王立为魏王"
+        },
+        {
+          "personId": "han_xiangwang",
+          "surfaceForms": [
+            "韩襄王"
+          ],
+          "roleInBeat": "薨逝，子韩厘王咎嗣立"
+        },
+        {
+          "personId": "han_liwang",
+          "surfaceForms": [
+            "厘王咎"
+          ],
+          "roleInBeat": "嗣韩襄王立为韩王"
         }
       ]
     },
@@ -361,6 +422,94 @@
           "toPlace": "襄城",
           "label": "秦尉错伐魏襄城"
         }
+      ],
+      "persons": [
+        {
+          "personId": "sima_cuo",
+          "surfaceForms": [
+            "尉错"
+          ],
+          "roleInBeat": "以秦国尉率师伐魏襄城"
+        },
+        {
+          "personId": "zhao_wulingwang",
+          "surfaceForms": [
+            "赵主父",
+            "主父"
+          ],
+          "roleInBeat": "联齐燕灭中山 · 怜故太子章欲分赵而王之，沙丘乱起被围饿死宫中"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "惠文王",
+            "子何"
+          ],
+          "excludeForms": [
+            "子何不"
+          ],
+          "roleInBeat": "年少即位，沙丘遇公子章作乱赖肥义先死、成兑平乱得免"
+        },
+        {
+          "personId": "zhao_zhang_anyang",
+          "surfaceForms": [
+            "公子章",
+            "安阳君",
+            "长子章",
+            "太子章",
+            "章"
+          ],
+          "roleInBeat": "赵主父废太子，封代号安阳君 · 与田不礼于沙丘作乱兵败被杀"
+        },
+        {
+          "personId": "tian_buli",
+          "surfaceForms": [
+            "田不礼",
+            "不礼"
+          ],
+          "roleInBeat": "相安阳君公子章，忍杀而骄，同谋沙丘之乱伏诛"
+        },
+        {
+          "personId": "li_dui",
+          "surfaceForms": [
+            "李兑",
+            "兑"
+          ],
+          "roleInBeat": "预察公子章之谋，与公子成起兵平沙丘之乱，任司寇并围杀主父专政"
+        },
+        {
+          "personId": "fei_yi",
+          "surfaceForms": [
+            "肥义",
+            "义"
+          ],
+          "roleInBeat": "以身徇命坚守主父之托，沙丘之变先入代王受死"
+        },
+        {
+          "personId": "gongzi_cheng_zhao",
+          "surfaceForms": [
+            "公子成",
+            "安平君"
+          ],
+          "roleInBeat": "与李兑自国起四邑兵诛章及田不礼，拜相号安平君，围主父而专赵政"
+        },
+        {
+          "personId": "lou_huan",
+          "surfaceForms": [
+            "楼缓"
+          ],
+          "roleInBeat": "免秦丞相之职"
+        },
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "魏冉"
+          ],
+          "excludeForms": [
+            "代之"
+          ],
+          "roleInBeat": "代楼缓为秦国丞相"
+        }
       ]
     },
     "-294": {
@@ -496,6 +645,43 @@
           "toPlace": "郢",
           "label": "秦遗书胁楚复和亲"
         }
+      ],
+      "persons": [
+        {
+          "personId": "gongsun_xi",
+          "surfaceForms": [
+            "公孙喜"
+          ],
+          "roleInBeat": "帅韩魏联军西伐秦，伊阙兵败为白起所虏"
+        },
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "穰侯"
+          ],
+          "roleInBeat": "荐左更白起代向寿将秦兵，促成伊阙大捷"
+        },
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "白起"
+          ],
+          "roleInBeat": "由左更将兵破韩魏联军于伊阙，斩首二十四万级、虏公孙喜、拔五城，升国尉"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "拜白起为国尉 · 遗书胁楚顷襄王复和亲"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚王"
+          ],
+          "roleInBeat": "畏秦书胁迫，复与秦和亲"
+        }
       ]
     },
     "-292": {
@@ -526,6 +712,36 @@
           "fromPlace": "郢",
           "toPlace": "咸阳",
           "label": "楚襄王忍耻迎妇于秦"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚襄王"
+          ],
+          "roleInBeat": "忍父仇迎妇于秦，为司马光所讥"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "谴责秦无道与楚不竞，引荀卿论道以戒人主"
+        },
+        {
+          "personId": "xun_kuang",
+          "surfaceForms": [
+            "荀卿"
+          ],
+          "roleInBeat": "司马光引其「善用道则百里独立，不善用则楚六千里为役」之论"
+        },
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "魏冉"
+          ],
+          "roleInBeat": "谢病免秦丞相，由客卿烛寿继任"
         }
       ]
     },
@@ -602,6 +818,16 @@
           "fromPlace": "咸阳",
           "toPlace": "宛",
           "label": "秦伐韩拔宛"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "魏冉",
+            "穰侯"
+          ],
+          "roleInBeat": "烛寿免后复为秦丞相，封于穰与陶，号曰穰侯"
         }
       ]
     },
@@ -689,6 +915,15 @@
           "toPlace": "武遂",
           "label": "韩入武遂地二百里于秦"
         }
+      ],
+      "persons": [
+        {
+          "personId": "mang_mao",
+          "surfaceForms": [
+            "芒卯"
+          ],
+          "roleInBeat": "始以诈谋见重于魏国"
+        }
       ]
     },
     "-289": {
@@ -740,6 +975,22 @@
           "fromPlace": "咸阳",
           "toPlace": "轵",
           "label": "白起司马错伐魏至轵"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "白起"
+          ],
+          "roleInBeat": "以大良造与司马错伐魏至轵，连取大小六十一城"
+        },
+        {
+          "personId": "sima_cuo",
+          "surfaceForms": [
+            "客卿错"
+          ],
+          "roleInBeat": "以客卿会同白起伐魏至轵，取六十一城"
         }
       ]
     },
@@ -830,6 +1081,36 @@
           "fromPlace": "咸阳",
           "toPlace": "杜阳",
           "label": "秦攻赵拔杜阳（梗阳）"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "称西帝并遣魏冉致东帝号于齐，旋因齐去帝号亦复称王"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "受秦东帝号，听苏代谏称帝二日即释帝，以收天下之望而谋伐宋"
+        },
+        {
+          "personId": "su_dai",
+          "surfaceForms": [
+            "苏代"
+          ],
+          "roleInBeat": "自燕入齐说齐湣王释帝号、伐桀宋，以名尊秦而令天下憎之"
+        },
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "魏冉"
+          ],
+          "roleInBeat": "奉秦王命使齐致东帝号"
         }
       ]
     },
@@ -1193,6 +1474,30 @@
           "toPlace": "温",
           "label": "宋康王奔魏死于温"
         }
+      ],
+      "persons": [
+        {
+          "personId": "sima_cuo",
+          "surfaceForms": [
+            "司马错"
+          ],
+          "roleInBeat": "率秦军击魏河内，迫魏献故都安邑以和"
+        },
+        {
+          "personId": "song_kangwang",
+          "surfaceForms": [
+            "宋康王",
+            "宋王"
+          ],
+          "roleInBeat": "灭滕伐薛、射天笞地，天下谓之「桀宋」 · 齐伐之国灭，奔魏死于温"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐湣王"
+          ],
+          "roleInBeat": "兴兵伐灭宋国，宋民溃散"
+        }
       ]
     },
     "-285": {
@@ -1284,6 +1589,51 @@
           "fromPlace": "邯郸",
           "toPlace": "咸阳",
           "label": "赵嚪秦以伐齐之利"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "会楚王于宛、会赵王于中阳"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚王"
+          ],
+          "roleInBeat": "与秦昭襄王会于宛"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "与秦昭襄王会于中阳"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐湣王",
+            "齐王"
+          ],
+          "roleInBeat": "灭宋益骄，杀直臣狐咺、陈举，南侵楚西侵三晋，招致诸侯合谋伐齐"
+        },
+        {
+          "personId": "yan_zhaowang",
+          "surfaceForms": [
+            "燕昭王"
+          ],
+          "roleInBeat": "日夜抚民富实，与乐毅谋约赵、楚、魏、秦共伐齐"
+        },
+        {
+          "personId": "yue_yi",
+          "surfaceForms": [
+            "乐毅"
+          ],
+          "roleInBeat": "献合纵伐齐之策，奉燕昭王命出使约赵并联动诸侯"
         }
       ]
     },
@@ -1438,6 +1788,104 @@
           "toPlace": "莒",
           "label": "淖齿救齐反弑湣王于莒"
         }
+      ],
+      "persons": [
+        {
+          "personId": "yan_zhaowang",
+          "surfaceForms": [
+            "燕王"
+          ],
+          "roleInBeat": "拜乐毅为上将军破齐，亲至济上劳军，封乐毅为昌国君"
+        },
+        {
+          "personId": "yue_yi",
+          "surfaceForms": [
+            "乐毅",
+            "昌国君"
+          ],
+          "roleInBeat": "统五国之师破齐于济西，长驱入临淄，严纪礼贤，六月下齐七十余城，封昌国君"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "以赵相国印授乐毅，合五国之兵伐齐"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐湣王",
+            "湣王",
+            "齐湣",
+            "齐王"
+          ],
+          "roleInBeat": "济西惨败出亡卫、邹、鲁而走莒，为楚将淖齿所执弑于鼓里"
+        },
+        {
+          "personId": "ju_xin",
+          "surfaceForms": [
+            "剧辛"
+          ],
+          "roleInBeat": "燕将，谏乐毅及时攻取齐边城勿孤军深入，乐毅不从"
+        },
+        {
+          "personId": "nao_chi",
+          "surfaceForms": [
+            "淖齿"
+          ],
+          "roleInBeat": "楚将救齐为齐相，谋与燕分齐地，数罪弑齐湣王于鼓里"
+        },
+        {
+          "personId": "xun_kuang",
+          "surfaceForms": [
+            "荀子"
+          ],
+          "roleInBeat": "以「义立而王、信立而霸、权谋立而亡」评齐湣、宋献、薛公之败亡"
+        },
+        {
+          "personId": "song_kangwang",
+          "surfaceForms": [
+            "宋献"
+          ],
+          "roleInBeat": "荀子论国家危亡时与齐湣王并举为戒（胡注：宋献即宋康王）"
+        },
+        {
+          "personId": "tian_wen_mengchang",
+          "surfaceForms": [
+            "薛公"
+          ],
+          "roleInBeat": "荀子指其与齐湣王崇权谋而弃礼义，终致危削"
+        },
+        {
+          "personId": "wang_zhu",
+          "surfaceForms": [
+            "王蠋",
+            "蠋"
+          ],
+          "roleInBeat": "昼邑贤士，拒燕军兵劫，言「忠臣不事二君」自经绝脰而死，乐毅封其墓"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "与魏王、韩王会于京师"
+        },
+        {
+          "personId": "wei_zhaowang",
+          "surfaceForms": [
+            "魏王"
+          ],
+          "roleInBeat": "与秦王、韩王会于京师"
+        },
+        {
+          "personId": "han_liwang",
+          "surfaceForms": [
+            "韩王"
+          ],
+          "roleInBeat": "与秦王、魏王会于京师"
+        }
       ]
     },
     "-283": {
@@ -1535,6 +1983,75 @@
           "fromPlace": "邯郸",
           "toPlace": "咸阳",
           "label": "蔺相如奉璧入秦旋完璧归"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "湣王"
+          ],
+          "roleInBeat": "为淖齿所杀，王孙贾号召市人诛淖齿，齐亡臣求立其子法章"
+        },
+        {
+          "personId": "nao_chi",
+          "surfaceForms": [
+            "淖齿"
+          ],
+          "roleInBeat": "乱齐杀湣王，为王孙贾率市人四百攻杀"
+        },
+        {
+          "personId": "qi_xiangwang",
+          "surfaceForms": [
+            "法章",
+            "齐王"
+          ],
+          "roleInBeat": "湣王子，变姓名佣于莒太史敫家，淖齿既诛遂获拥立为齐王保莒拒燕"
+        },
+        {
+          "personId": "wangsun_jia",
+          "surfaceForms": [
+            "王孙贾"
+          ],
+          "roleInBeat": "受母责勉，入市袒右号召四百人攻诛淖齿"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "得和氏璧，采蔺相如策遣使入秦，完璧归赵后拜相如为上大夫"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦昭王",
+            "秦王"
+          ],
+          "roleInBeat": "欲以十五城易和氏璧而无偿城之意，见蔺相如智勇乃礼而归之"
+        },
+        {
+          "personId": "lin_xiangru",
+          "surfaceForms": [
+            "蔺相如",
+            "相如"
+          ],
+          "roleInBeat": "奉和氏璧入秦，识破秦王无意偿城，智取璧间行归赵，以身待命，拜上大夫"
+        },
+        {
+          "personId": "wei_sijun",
+          "surfaceForms": [
+            "卫嗣君",
+            "嗣君"
+          ],
+          "roleInBeat": "薨逝，子怀君立 · 好察微隐、以薄疑魏妃相参防壅蔽，为荀子所评"
+        },
+        {
+          "personId": "xun_kuang",
+          "surfaceForms": [
+            "荀子"
+          ],
+          "roleInBeat": "评卫成侯、卫嗣君为「聚敛计数之君」，不及子产、管仲与修礼者"
         }
       ]
     },
@@ -1641,6 +2158,15 @@
           "fromPlace": "洛阳",
           "toPlace": "郢",
           "label": "东周武公说楚止图周"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "穰侯"
+          ],
+          "roleInBeat": "复为秦国丞相"
         }
       ]
     },
@@ -1801,6 +2327,22 @@
           "fromPlace": "成都",
           "toPlace": "黔中",
           "label": "因蜀出巴攻拔黔中"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "白起"
+          ],
+          "roleInBeat": "败赵军斩首二万，取代光狼城"
+        },
+        {
+          "personId": "sima_cuo",
+          "surfaceForms": [
+            "司马错"
+          ],
+          "roleInBeat": "发陇西兵因蜀攻拔楚黔中，迫楚献汉北及上庸地"
         }
       ]
     },
@@ -1966,6 +2508,148 @@
           "toPlace": "临淄",
           "label": "田单火牛阵破燕复齐"
         }
+      ],
+      "persons": [
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "白起"
+          ],
+          "roleInBeat": "伐楚攻取鄢、邓、西陵"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "与赵王会于渑池，逼赵王鼓瑟，反为蔺相如廷叱迫击缶，终不敢加兵于赵"
+        },
+        {
+          "personId": "zhao_huiwenwang",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "赴渑池之会，归拜蔺相如为上卿 · 乐毅奔赵后封之于观津"
+        },
+        {
+          "personId": "lian_po",
+          "surfaceForms": [
+            "廉颇",
+            "廉将军"
+          ],
+          "roleInBeat": "送赵王赴渑池并设三十日之备 · 初羞居蔺相如下，闻先公后私之语肉袒负荆谢罪"
+        },
+        {
+          "personId": "lin_xiangru",
+          "surfaceForms": [
+            "蔺相如",
+            "相如"
+          ],
+          "roleInBeat": "从赵王会渑池迫秦王击缶，拜上卿 · 引车避廉颇，以先国家之急成刎颈之交"
+        },
+        {
+          "personId": "tian_dan",
+          "surfaceForms": [
+            "田单",
+            "安平君"
+          ],
+          "roleInBeat": "守即墨纵反间去乐毅、托神师激民怒、摆火牛阵大破燕军复齐七十余城，拜相封安平君 · 攻狄听鲁仲连言克之"
+        },
+        {
+          "personId": "yue_yi",
+          "surfaceForms": [
+            "乐毅",
+            "乐君",
+            "望诸君"
+          ],
+          "roleInBeat": "围莒、即墨三年安抚齐民 · 燕惠王中反间以骑劫代将乃奔赵，报燕王书传诵千古，卒号望诸君"
+        },
+        {
+          "personId": "yan_zhaowang",
+          "surfaceForms": [
+            "燕昭王",
+            "昭王"
+          ],
+          "roleInBeat": "斩谗言者，深信乐毅，赐后服、公子服遣相立以为齐王，寻薨"
+        },
+        {
+          "personId": "wei_zhaowang",
+          "surfaceForms": [
+            "魏昭王"
+          ],
+          "roleInBeat": "孟尝君奔魏时以为相，合诸侯伐破齐"
+        },
+        {
+          "personId": "yan_huiwang",
+          "surfaceForms": [
+            "燕惠王",
+            "惠王",
+            "燕王"
+          ],
+          "roleInBeat": "嗣燕昭王立，素不快于乐毅，中田单反间以骑劫代将致燕军惨败 · 复遣使谢乐毅并封其子闲为昌国君"
+        },
+        {
+          "personId": "qi_jie",
+          "surfaceForms": [
+            "骑劫"
+          ],
+          "roleInBeat": "受燕惠王命代乐毅攻即墨，中田单诈降计军懈，败走为齐人所杀"
+        },
+        {
+          "personId": "qi_minwang",
+          "surfaceForms": [
+            "齐湣王",
+            "湣王"
+          ],
+          "roleInBeat": "追述其灭宋欲去孟尝君及国破身死旧事"
+        },
+        {
+          "personId": "qi_xiangwang",
+          "surfaceForms": [
+            "襄王",
+            "齐王"
+          ],
+          "excludeForms": [
+            "为齐王",
+            "齐王已死"
+          ],
+          "roleInBeat": "田单复齐后自莒迎还临淄，封田单安平君、立君王后 · 听贯珠者及貂勃谏弭猜忌，与孟尝君连和"
+        },
+        {
+          "personId": "junwang_hou",
+          "surfaceForms": [
+            "君王后"
+          ],
+          "roleInBeat": "太史敫女，齐襄王立为王后、生太子建，父怒终身不见而仍守人子之礼"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚王"
+          ],
+          "roleInBeat": "曾遣将军佐齐，貂勃奉齐命来谢，受而觞之数月"
+        },
+        {
+          "personId": "diao_bo",
+          "surfaceForms": [
+            "貂勃"
+          ],
+          "roleInBeat": "田单所任，使楚归遭幸臣九人构陷，廷斥齐襄王直呼「单」之失，劝杀九子益封安平君"
+        },
+        {
+          "personId": "lu_zhonglian",
+          "surfaceForms": [
+            "鲁仲连"
+          ],
+          "roleInBeat": "预言田单攻狄不下，以「昔有死之心、今有生之乐」点醒田单遂克狄"
+        },
+        {
+          "personId": "tian_wen_mengchang",
+          "surfaceForms": [
+            "孟尝君"
+          ],
+          "roleInBeat": "奔魏相魏昭王破齐，襄王复国后中立薛邑为诸侯，卒后诸子争立而齐魏灭薛绝嗣"
+        }
       ]
     },
     "-278": {
@@ -2071,6 +2755,23 @@
           "fromPlace": "郢",
           "toPlace": "陈",
           "label": "楚顷襄王东北徙都于陈"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "白起",
+            "武安君"
+          ],
+          "roleInBeat": "以大良造伐楚拔郢、烧夷陵，秦置南郡并封为武安君"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚襄王"
+          ],
+          "roleInBeat": "郢都既破兵散不复战，东北徙都于陈"
         }
       ]
     },
@@ -2179,6 +2880,29 @@
           "toPlace": "黔中",
           "label": "南定黔中初置郡"
         }
+      ],
+      "persons": [
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "武安君"
+          ],
+          "roleInBeat": "平定巫郡、黔中，秦初置黔中郡"
+        },
+        {
+          "personId": "wei_zhaowang",
+          "surfaceForms": [
+            "魏昭王"
+          ],
+          "roleInBeat": "薨逝，子魏安厘王嗣立"
+        },
+        {
+          "personId": "wei_anliwang",
+          "surfaceForms": [
+            "安厘王"
+          ],
+          "roleInBeat": "嗣魏昭王立为魏王"
+        }
       ]
     },
     "-276": {
@@ -2245,6 +2969,37 @@
           "fromPlace": "陈",
           "toPlace": "江南",
           "label": "楚收东地兵复江南十五邑"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "武安君"
+          ],
+          "roleInBeat": "率秦军伐魏，拔两城"
+        },
+        {
+          "personId": "chu_qingxiangwang",
+          "surfaceForms": [
+            "楚王"
+          ],
+          "roleInBeat": "收东地兵十余万西进，复取江南十五邑"
+        },
+        {
+          "personId": "wei_anliwang",
+          "surfaceForms": [
+            "魏安厘王"
+          ],
+          "roleInBeat": "封其弟魏无忌为信陵君"
+        },
+        {
+          "personId": "wei_wuji_xinling",
+          "surfaceForms": [
+            "信陵君",
+            "无忌"
+          ],
+          "roleInBeat": "魏安厘王之弟，始受封为信陵君"
         }
       ]
     },
@@ -2339,6 +3094,29 @@
           "toPlace": "北宅",
           "label": "穰侯复伐走芒卯入北宅"
         }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "穰侯"
+          ],
+          "roleInBeat": "以秦相国伐魏，大破韩将暴鸢斩首四万，复走芒卯入北宅，迫魏割温以和"
+        },
+        {
+          "personId": "bao_yuan",
+          "surfaceForms": [
+            "暴鸢"
+          ],
+          "roleInBeat": "韩将救魏，为穰侯大破斩首四万，败走开封"
+        },
+        {
+          "personId": "mang_mao",
+          "surfaceForms": [
+            "芒卯"
+          ],
+          "roleInBeat": "魏将迎战穰侯失利败走"
+        }
       ]
     },
     "-274": {
@@ -2392,6 +3170,15 @@
           "fromPlace": "咸阳",
           "toPlace": "大梁",
           "label": "魏冉再伐魏拔四城"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "穰侯"
+          ],
+          "roleInBeat": "再率秦师伐魏，拔四城、斩首四万"
         }
       ]
     },
@@ -2489,6 +3276,85 @@
           "fromPlace": "陈",
           "toPlace": "咸阳",
           "label": "黄歇西使上书止秦伐楚"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "chen_shi",
+          "surfaceForms": [
+            "陈筮"
+          ],
+          "roleInBeat": "韩使抱病一宿入秦，反激穰侯速发兵救华阳之急"
+        },
+        {
+          "personId": "wei_ran",
+          "surfaceForms": [
+            "穰侯"
+          ],
+          "roleInBeat": "为陈筮所激，与武安君、胡阳八日驰救韩华阳大破魏赵"
+        },
+        {
+          "personId": "qin_zhaoxiangwang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "初弗救韩，华阳胜后欲使武安君合韩魏伐楚，览黄歇上书乃止兵约亲于楚"
+        },
+        {
+          "personId": "bai_qi",
+          "surfaceForms": [
+            "武安君"
+          ],
+          "roleInBeat": "救韩大破魏军于华阳，走芒卯、斩首十三万，又沉赵卒二万于河 · 旋止伐楚之师"
+        },
+        {
+          "personId": "mang_mao",
+          "surfaceForms": [
+            "芒卯"
+          ],
+          "roleInBeat": "华阳之下为白起大破败走"
+        },
+        {
+          "personId": "wei_anliwang",
+          "surfaceForms": [
+            "魏王"
+          ],
+          "roleInBeat": "不听苏代「抱薪救火」之谏，终割南阳（实脩武）予秦以和"
+        },
+        {
+          "personId": "su_dai",
+          "surfaceForms": [
+            "苏代"
+          ],
+          "roleInBeat": "以「以地事秦犹抱薪救火」及博弈用枭谏魏安厘王勿割南阳，不听"
+        },
+        {
+          "personId": "han_liwang",
+          "surfaceForms": [
+            "韩厘王"
+          ],
+          "roleInBeat": "薨逝，子韩桓惠王嗣立"
+        },
+        {
+          "personId": "han_huanhuiwang",
+          "surfaceForms": [
+            "桓惠王"
+          ],
+          "roleInBeat": "嗣韩厘王立为韩王"
+        },
+        {
+          "personId": "huang_xie_chunshen",
+          "surfaceForms": [
+            "黄歇"
+          ],
+          "roleInBeat": "楚使入秦，上书极陈毁楚强韩魏之患与合楚制天下之利，说止秦王伐楚并约亲归国"
+        },
+        {
+          "personId": "zhi_yao",
+          "surfaceForms": [
+            "智伯瑶"
+          ],
+          "roleInBeat": "黄歇上书引韩魏叛智氏、杀智伯瑶于凿台之下，以喻三晋不可信"
         }
       ]
     }

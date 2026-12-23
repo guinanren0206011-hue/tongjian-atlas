@@ -3318,7 +3318,7 @@
     "volumeCount": 4,
     "totalBeats": 118,
     "totalHuNotes": 1304,
-    "personCount": 100,
+    "personCount": 130,
     "factionCount": 10,
     "perVolume": {
       "1": {
