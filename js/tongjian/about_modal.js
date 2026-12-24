@@ -27,30 +27,219 @@
       ? require('./catalog_data.js')
       : (root && root.TongjianCatalogData) || null;
 
-  const STATS = (CATALOG_DATA && CATALOG_DATA.STATS) || {
-    volumeCount: 5,
-    totalBeats: 0,
-    totalHuNotes: 0,
-    personCount: 0,
-    factionCount: 0,
-    perVolume: {},
-  };
-  const V1 = (STATS.perVolume && STATS.perVolume[1]) || { beatCount: 0, huNoteCount: 0, yearStart: -403, yearEnd: -369 };
-  const V2 = (STATS.perVolume && STATS.perVolume[2]) || { beatCount: 0, huNoteCount: 0, yearStart: -368, yearEnd: -321 };
-  const V3 = (STATS.perVolume && STATS.perVolume[3]) || { beatCount: 0, huNoteCount: 0, yearStart: -320, yearEnd: -298 };
-  const V4 = (STATS.perVolume && STATS.perVolume[4]) || { beatCount: 0, huNoteCount: 0, yearStart: -297, yearEnd: -273 };
-  const V5 = (STATS.perVolume && STATS.perVolume[5]) || { beatCount: 0, huNoteCount: 0, yearStart: -272, yearEnd: -256 };
+  const CN_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
+  function formatChineseNumeral(n) {
+    if (!Number.isInteger(n) || n <= 0) return String(n === null || n === undefined ? '' : n);
+    if (n < 10) return CN_DIGITS[n];
+    if (n < 20) return n === 10 ? '十' : `十${CN_DIGITS[n % 10]}`;
+    if (n < 100) {
+      const tens = Math.floor(n / 10);
+      const ones = n % 10;
+      return `${CN_DIGITS[tens]}十${ones ? CN_DIGITS[ones] : ''}`;
+    }
+    if (n < 1000) {
+      const hundreds = Math.floor(n / 100);
+      const rem = n % 100;
+      if (rem === 0) return `${CN_DIGITS[hundreds]}百`;
+      if (rem < 10) return `${CN_DIGITS[hundreds]}百零${CN_DIGITS[rem]}`;
+      const tens = Math.floor(rem / 10);
+      const ones = rem % 10;
+      return `${CN_DIGITS[hundreds]}百${CN_DIGITS[tens]}十${ones ? CN_DIGITS[ones] : ''}`;
+    }
+    return String(n);
+  }
 
   function formatSpanZh(start, end) {
+    if (!Number.isInteger(start) || !Number.isInteger(end)) return '';
     const s = start < 0 ? `公元前 ${-start}` : `公元 ${start}`;
     const e = end < 0 ? `前 ${-end} 年` : `${end} 年`;
     return `${s}—${e}`;
   }
 
   function formatSpanEn(start, end) {
+    if (!Number.isInteger(start) || !Number.isInteger(end)) return '';
     if (start < 0 && end < 0) return `${-start}–${-end} BCE`;
     if (start > 0 && end > 0) return `${start}–${end} CE`;
     return `${start < 0 ? `${-start} BCE` : `${start} CE`}–${end < 0 ? `${-end} BCE` : `${end} CE`}`;
+  }
+
+  function extractSubtitleFromTitle(title) {
+    if (typeof title !== 'string' || !title.trim()) return '';
+    const parts = title
+      .split(/[·・]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 1] : parts[0] || '';
+  }
+
+  function toTwChronicleLabel(raw) {
+    return String(raw || '')
+      .replace(/纪/g, '紀')
+      .replace(/汉/g, '漢')
+      .replace(/齐/g, '齊')
+      .replace(/赵/g, '趙')
+      .replace(/韩/g, '韓')
+      .replace(/晋/g, '晉')
+      .replace(/国/g, '國');
+  }
+
+  function formatVolumeDetail(v, loc) {
+    const beats = Number.isFinite(v && v.beatCount) ? v.beatCount : 0;
+    const notes = Number.isFinite(v && v.huNoteCount) ? v.huNoteCount : 0;
+    const raw =
+      loc === 'en'
+        ? v && v.aboutDetailEn
+        : loc === 'zh-tw'
+          ? (v && (v.aboutDetailTw || v.aboutDetailZh))
+          : v && v.aboutDetailZh;
+    const prefix =
+      loc === 'en'
+        ? `${beats} annual beats, ${notes} Hu Sanxing commentaries, and paragraph-aligned translations`
+        : loc === 'zh-tw'
+          ? `完整收錄 ${beats} 個年度事件節、${notes} 條胡三省原注與逐段對齊白話譯文`
+          : `完整收录 ${beats} 个年度事件节、${notes} 条胡三省原注与逐段对齐白话译文`;
+
+    if (typeof raw === 'string' && raw.trim()) {
+      const expanded = raw
+        .trim()
+        .replace(/\{beatCount\}/g, String(beats))
+        .replace(/\{huNoteCount\}/g, String(notes));
+      if (expanded.includes(String(beats)) && expanded.includes(String(notes))) {
+        return expanded;
+      }
+      if (loc === 'en') {
+        const joiner = /^[a-z]/.test(expanded) ? ' ' : ': ';
+        return `${prefix}${joiner}${expanded}`;
+      }
+      return `${prefix}，${expanded}`;
+    }
+
+    return loc === 'en' ? `${prefix}.` : `${prefix}。`;
+  }
+
+  function buildDataItems(locale, catalogData) {
+    const loc = resolveLocale(locale);
+    const source = catalogData && typeof catalogData === 'object' ? catalogData : CATALOG_DATA;
+    const volumes = source && Array.isArray(source.VOLUMES_CATALOG) ? source.VOLUMES_CATALOG : [];
+    const stats = (source && source.STATS) || {
+      volumeCount: volumes.length,
+      personCount: 0,
+      factionCount: 0,
+    };
+
+    const items = volumes.map((v) => {
+      const volNum = Number.isInteger(v && v.volume) ? v.volume : 1;
+      const volCn = formatChineseNumeral(volNum);
+      const isDemo = Boolean(v && v.isDemo);
+
+      if (loc === 'en') {
+        const badge =
+          (v && typeof v.badgeEn === 'string' && v.badgeEn.trim()) ||
+          `Vol. ${volNum} · ${isDemo ? 'Demo' : 'Complete'}`;
+        const rawSub =
+          (v && typeof v.subtitleEn === 'string' && v.subtitleEn.trim()) || `Volume ${volNum}`;
+        const span = formatSpanEn(v && v.yearStart, v && v.yearEnd);
+        const title = span && !/[（(].*\d/.test(rawSub) ? `${rawSub} (${span})` : rawSub;
+        return {
+          badge,
+          title,
+          detail: formatVolumeDetail(v, 'en'),
+        };
+      }
+
+      if (loc === 'zh-tw') {
+        const badge =
+          (v && typeof v.badgeTw === 'string' && v.badgeTw.trim()) ||
+          `卷${volCn} · ${isDemo ? '示例版' : '完整版'}`;
+        const fallbackSub = toTwChronicleLabel(extractSubtitleFromTitle(v && v.title) || `卷${volCn}`);
+        const rawSub =
+          (v && typeof v.subtitleTw === 'string' && v.subtitleTw.trim()) ||
+          (v && typeof v.subtitleZh === 'string' && v.subtitleZh.trim()
+            ? toTwChronicleLabel(v.subtitleZh.trim())
+            : fallbackSub);
+        const span = formatSpanZh(v && v.yearStart, v && v.yearEnd);
+        const title = span && !/[（(].*\d/.test(rawSub) ? `${rawSub}（${span}）` : rawSub;
+        return {
+          badge,
+          title,
+          detail: formatVolumeDetail(v, 'zh-tw'),
+        };
+      }
+
+      const badge =
+        (v && typeof v.badgeZh === 'string' && v.badgeZh.trim()) ||
+        `卷${volCn} · ${isDemo ? '示例版' : '完整版'}`;
+      const rawSub =
+        (v && typeof v.subtitleZh === 'string' && v.subtitleZh.trim()) ||
+        extractSubtitleFromTitle(v && v.title) ||
+        `卷${volCn}`;
+      const span = formatSpanZh(v && v.yearStart, v && v.yearEnd);
+      const title = span && !/[（(].*\d/.test(rawSub) ? `${rawSub}（${span}）` : rawSub;
+      return {
+        badge,
+        title,
+        detail: formatVolumeDetail(v, 'zh'),
+      };
+    });
+
+    const volNums = volumes.map((v) => v && v.volume).filter((n) => Number.isInteger(n));
+    const minVol = volNums.length ? Math.min.apply(null, volNums) : 1;
+    const maxVol = volNums.length ? Math.max.apply(null, volNums) : 1;
+    const personCount = Number.isFinite(stats.personCount) ? stats.personCount : 0;
+    const factionCount = Number.isFinite(stats.factionCount) ? stats.factionCount : 0;
+
+    if (loc === 'en') {
+      const volSpanEn = minVol === maxVol ? `Vol. ${minVol}` : `Vol. ${minVol}–${maxVol}`;
+      items.push(
+        {
+          badge: 'Person Registry',
+          title: `persons_zhanguo.json (${personCount} Canonical Figures)`,
+          detail: `${personCount} historical figures across ${volSpanEn} and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
+        },
+        {
+          badge: 'Faction Chronicles',
+          title: `factions_zhanguo.json (${factionCount} Major Polities)`,
+          detail: `Thematic Jishibenmo entries for ${factionCount} major polities, paired with upstream monarch genealogy timelines.`,
+        }
+      );
+    } else if (loc === 'zh-tw') {
+      const volSpanTw =
+        minVol === maxVol
+          ? `卷${formatChineseNumeral(minVol)}`
+          : `卷${formatChineseNumeral(minVol)}至卷${formatChineseNumeral(maxVol)}`;
+      items.push(
+        {
+          badge: '人物規範庫',
+          title: `persons_zhanguo.json（${personCount} 位核心人物）`,
+          detail: `收錄編年（${volSpanTw}）與司馬光等 ${personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
+        },
+        {
+          badge: '政權本末庫',
+          title: `factions_zhanguo.json（${factionCount} 個主要政權）`,
+          detail: `收錄 ${factionCount} 個主要政權的紀事本末綱目，並複用上游世系引擎展示歷代君主在位年表。`,
+        }
+      );
+    } else {
+      const volSpanZh =
+        minVol === maxVol
+          ? `卷${formatChineseNumeral(minVol)}`
+          : `卷${formatChineseNumeral(minVol)}至卷${formatChineseNumeral(maxVol)}`;
+      items.push(
+        {
+          badge: '人物规范库',
+          title: `persons_zhanguo.json（${personCount} 位核心人物）`,
+          detail: `收录编年（${volSpanZh}）与司马光等 ${personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
+        },
+        {
+          badge: '政权本末库',
+          title: `factions_zhanguo.json（${factionCount} 个主要政权）`,
+          detail: `收录 ${factionCount} 个主要政权的纪事本末纲目，并复用上游世系引擎展示历代君主在位年表。`,
+        }
+      );
+    }
+
+    return items;
   }
 
   const EXTERNAL_LINKS = Object.freeze({
@@ -98,43 +287,7 @@
         },
       ],
       dataHeading: '当前上线卷目与数据集',
-      dataItems: [
-        {
-          badge: '卷一 · 完整版',
-          title: `周纪一（${formatSpanZh(V1.yearStart, V1.yearEnd)}）`,
-          detail: `完整收录 ${V1.beatCount} 个年度事件节、${V1.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。`,
-        },
-        {
-          badge: '卷二 · 完整版',
-          title: `周纪二（${formatSpanZh(V2.yearStart, V2.yearEnd)}）`,
-          detail: `完整收录 ${V2.beatCount} 个年度事件节、${V2.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。`,
-        },
-        {
-          badge: '卷三 · 完整版',
-          title: `周纪三（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
-          detail: `完整收录 ${V3.beatCount} 个年度事件节、${V3.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖五国攻秦、司马错灭巴蜀、丹阳蓝田取汉中、甘茂拔宜阳、赵武灵王胡服骑射、楚怀王入秦与孟尝君脱函谷关。`,
-        },
-        {
-          badge: '卷四 · 完整版',
-          title: `周纪四（${formatSpanZh(V4.yearStart, V4.yearEnd)}）`,
-          detail: `完整收录 ${V4.beatCount} 个年度事件节、${V4.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖赵灭中山与沙丘之乱、白起伊阙大破韩魏、秦齐东西称帝、乐毅五国破齐、蔺相如完璧归赵、渑池将相和与田单火牛复齐、白起拔郢、封信陵君及华阳之战。`,
-        },
-        {
-          badge: '卷五 · 完整版',
-          title: `周纪五（${formatSpanZh(V5.yearStart, V5.yearEnd)}）`,
-          detail: `完整收录 ${V5.beatCount} 个年度事件节、${V5.huNoteCount} 条胡三省原注与逐段对齐白话译文，涵盖阏与之战与范雎远交近攻、触龙说太后、上党之变与长平之战、毛遂自荐、鲁仲连义不帝秦、信陵君窃符救赵解邯郸围、吕不韦奇货可居及秦灭西周（《周纪》全五卷完结）。`,
-        },
-        {
-          badge: '人物规范库',
-          title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
-          detail: `收录战国编年（卷一至卷五）与司马光等 ${STATS.personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
-        },
-        {
-          badge: '政权本末库',
-          title: `factions_zhanguo.json（${STATS.factionCount} 个主要政权）`,
-          detail: '收录秦、楚、赵、魏、韩、齐、燕、东周、古蜀、巴的纪事本末纲目，并复用上游世系引擎展示历代君主在位年表。',
-        },
-      ],
+      dataItems: buildDataItems('zh', CATALOG_DATA),
       licenseHeading: '来源致谢与许可声明',
       licenseRows: [
         {
@@ -203,43 +356,7 @@
         },
       ],
       dataHeading: '當前上線卷目與資料集',
-      dataItems: [
-        {
-          badge: '卷一 · 完整版',
-          title: `周紀一（${formatSpanZh(V1.yearStart, V1.yearEnd)}）`,
-          detail: `完整收錄 ${V1.beatCount} 個年度事件節、${V1.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋三家分晉、魏文侯變法、田氏代齊與吳起變法。`,
-        },
-        {
-          badge: '卷二 · 完整版',
-          title: `周紀二（${formatSpanZh(V2.yearStart, V2.yearEnd)}）`,
-          detail: `完整收錄 ${V2.beatCount} 個年度事件節、${V2.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。`,
-        },
-        {
-          badge: '卷三 · 完整版',
-          title: `周紀三（${formatSpanZh(V3.yearStart, V3.yearEnd)}）`,
-          detail: `完整收錄 ${V3.beatCount} 個年度事件節、${V3.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋五國攻秦、司馬錯滅巴蜀、丹陽藍田取漢中、甘茂拔宜陽、趙武靈王胡服騎射、楚懷王入秦與孟嘗君脫函谷關。`,
-        },
-        {
-          badge: '卷四 · 完整版',
-          title: `周紀四（${formatSpanZh(V4.yearStart, V4.yearEnd)}）`,
-          detail: `完整收錄 ${V4.beatCount} 個年度事件節、${V4.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋趙滅中山與沙丘之亂、白起伊闕大破韓魏、秦齊東西稱帝、樂毅五國破齊、藺相如完璧歸趙、澠池將相和與田單火牛復齊、白起拔郢、封信陵君及華陽之戰。`,
-        },
-        {
-          badge: '卷五 · 完整版',
-          title: `周紀五（${formatSpanZh(V5.yearStart, V5.yearEnd)}）`,
-          detail: `完整收錄 ${V5.beatCount} 個年度事件節、${V5.huNoteCount} 條胡三省原注與逐段對齊白話譯文，涵蓋閼與之戰與范雎遠交近攻、觸龍說太后、上黨之變與長平之戰、毛遂自薦、魯仲連義不帝秦、信陵君竊符救趙解邯鄲圍、呂不韋奇貨可居及秦滅西周（《周紀》全五卷完結）。`,
-        },
-        {
-          badge: '人物規範庫',
-          title: `persons_zhanguo.json（${STATS.personCount} 位核心人物）`,
-          detail: `收錄戰國編年（卷一至卷五）與司馬光等 ${STATS.personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
-        },
-        {
-          badge: '政權本末庫',
-          title: `factions_zhanguo.json（${STATS.factionCount} 個主要政權）`,
-          detail: '收錄秦、楚、趙、魏、韓、齊、燕、東周、古蜀、巴的紀事本末綱目，並複用上游世系引擎展示歷代君主在位年表。',
-        },
-      ],
+      dataItems: buildDataItems('zh-tw', CATALOG_DATA),
       licenseHeading: '來源致謝與授權聲明',
       licenseRows: [
         {
@@ -308,43 +425,7 @@
         },
       ],
       dataHeading: 'Current Volumes & Datasets',
-      dataItems: [
-        {
-          badge: 'Vol. 1 · Complete',
-          title: `Zhou Chronicle I (${formatSpanEn(V1.yearStart, V1.yearEnd)})`,
-          detail: `${V1.beatCount} annual beats, ${V1.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Partition of Jin, Marquis Wen of Wei, Tian replacing Qi, and Wu Qi’s reforms.`,
-        },
-        {
-          badge: 'Vol. 2 · Complete',
-          title: `Zhou Chronicle II (${formatSpanEn(V2.yearStart, V2.yearEnd)})`,
-          detail: `${V2.beatCount} annual beats, ${V2.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign.`,
-        },
-        {
-          badge: 'Vol. 3 · Complete',
-          title: `Zhou Chronicle III (${formatSpanEn(V3.yearStart, V3.yearEnd)})`,
-          detail: `${V3.beatCount} annual beats, ${V3.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Five-State attack on Hangu Pass, Sima Cuo’s conquest of Ba-Shu, Danyang & Lantian (Hanzhong), Gan Mao taking Yiyang, King Wuling’s nomad cavalry reforms, King Huai of Chu detained in Qin, and Lord Mengchang’s escape from Hangu Pass.`,
-        },
-        {
-          badge: 'Vol. 4 · Complete',
-          title: `Zhou Chronicle IV (${formatSpanEn(V4.yearStart, V4.yearEnd)})`,
-          detail: `${V4.beatCount} annual beats, ${V4.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Shaqiu Coup, Bai Qi’s Battle of Yique, Qin-Qi Western & Eastern Emperors, Yue Yi’s Five-State coalition against Qi, Lin Xiangru’s intact jade & Mianchi reconciliation, Tian Dan’s fire oxen, Bai Qi’s capture of Ying, Lord Xinling, and the Battle of Huayang.`,
-        },
-        {
-          badge: 'Vol. 5 · Complete',
-          title: `Zhou Chronicle V (${formatSpanEn(V5.yearStart, V5.yearEnd)})`,
-          detail: `${V5.beatCount} annual beats, ${V5.huNoteCount} Hu Sanxing commentaries, and paragraph-aligned translations covering the Battle of Eyu, Fan Ju’s distant-allies strategy, Chu Long advising Queen Dowager Zhao, Shangdang & the Battle of Changping, Mao Sui, Lu Zhonglian, Lord Xinling’s relief of Handan, Lu Buwei backing Yiren, and Qin’s conquest of Western Zhou (completing all five Zhou Chronicles).`,
-        },
-        {
-          badge: 'Person Registry',
-          title: `persons_zhanguo.json (${STATS.personCount} Canonical Figures)`,
-          detail: `${STATS.personCount} Warring States figures across Vol. 1–5 and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
-        },
-        {
-          badge: 'Faction Chronicles',
-          title: `factions_zhanguo.json (${STATS.factionCount} Major Polities)`,
-          detail: 'Thematic Jishibenmo entries for Qin, Chu, Zhao, Wei, Han, Qi, Yan, Eastern Zhou, Shu, and Ba, paired with upstream monarch genealogy timelines.',
-        },
-      ],
+      dataItems: buildDataItems('en', CATALOG_DATA),
       licenseHeading: 'Attribution, Data Sources & Licensing',
       licenseRows: [
         {
@@ -411,8 +492,12 @@
   }
 
   function renderModalInnerHtml(locale, overrides = null) {
-    const base = getLocaleCopy(locale);
-    const copy = overrides && typeof overrides === 'object' ? Object.assign({}, base, overrides) : base;
+    const loc = resolveLocale(locale);
+    const base = getLocaleCopy(loc);
+    const copy = overrides && typeof overrides === 'object' ? Object.assign({}, base, overrides) : Object.assign({}, base);
+    if (overrides && overrides.catalog && !Array.isArray(overrides.dataItems)) {
+      copy.dataItems = buildDataItems(loc, overrides.catalog);
+    }
 
     const introHtml = (Array.isArray(copy.introParagraphs) ? copy.introParagraphs : [])
       .map((p) => `<p class="tj-about-p">${escapeHtml(p)}</p>`)
@@ -665,6 +750,7 @@
     escapeHtml,
     resolveLocale,
     getLocaleCopy,
+    buildDataItems,
     renderModalInnerHtml,
     mount,
     open,

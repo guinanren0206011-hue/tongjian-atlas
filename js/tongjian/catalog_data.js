@@ -3,8 +3,8 @@
  * Regenerate via: node scripts/tongjian/sync_catalog.js
  * Verify parity via: node scripts/tongjian/sync_catalog.js --check
  *
- * Derived deterministically from data/tongjian/vol_001.json, vol_002.json,
- * vol_003.json, factions_zhanguo.json, persons_zhanguo.json, and catalog_en_meta.json.
+ * Derived deterministically from data/tongjian/vol_*.json, factions_zhanguo.json,
+ * persons_zhanguo.json, and catalog_en_meta.json.
  * Pure zero-dependency UMD module (Browser: window.TongjianCatalogData | Node: CommonJS).
  */
 (function (root, factory) {
@@ -38,7 +38,16 @@
       "huNoteCount": 262,
       "yearStart": -403,
       "yearEnd": -369,
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪一",
+      "subtitleTw": "周紀一",
+      "subtitleEn": "Zhou Chronicle I",
+      "badgeZh": "卷一 · 完整版",
+      "badgeTw": "卷一 · 完整版",
+      "badgeEn": "Vol. 1 · Complete",
+      "aboutDetailZh": "涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。",
+      "aboutDetailTw": "涵蓋三家分晉、魏文侯變法、田氏代齊與吳起變法。",
+      "aboutDetailEn": "covering the Partition of Jin, Marquis Wen of Wei, Tian replacing Qi, and Wu Qi’s reforms."
     },
     {
       "id": "vol_002",
@@ -50,7 +59,16 @@
       "huNoteCount": 321,
       "yearStart": -368,
       "yearEnd": -321,
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪二",
+      "subtitleTw": "周紀二",
+      "subtitleEn": "Zhou Chronicle II",
+      "badgeZh": "卷二 · 完整版",
+      "badgeTw": "卷二 · 完整版",
+      "badgeEn": "Vol. 2 · Complete",
+      "aboutDetailZh": "涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。",
+      "aboutDetailTw": "涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。",
+      "aboutDetailEn": "covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign."
     },
     {
       "id": "vol_003",
@@ -62,7 +80,16 @@
       "huNoteCount": 355,
       "yearStart": -320,
       "yearEnd": -298,
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪三",
+      "subtitleTw": "周紀三",
+      "subtitleEn": "Zhou Chronicle III",
+      "badgeZh": "卷三 · 完整版",
+      "badgeTw": "卷三 · 完整版",
+      "badgeEn": "Vol. 3 · Complete",
+      "aboutDetailZh": "涵盖五国攻秦、司马错灭巴蜀、丹阳蓝田取汉中、甘茂拔宜阳、赵武灵王胡服骑射、楚怀王入秦与孟尝君脱函谷关。",
+      "aboutDetailTw": "涵蓋五國攻秦、司馬錯滅巴蜀、丹陽藍田取漢中、甘茂拔宜陽、趙武靈王胡服騎射、楚懷王入秦與孟嘗君脫函谷關。",
+      "aboutDetailEn": "covering the Five-State attack on Hangu Pass, Sima Cuo’s conquest of Ba-Shu, Danyang & Lantian (Hanzhong), Gan Mao taking Yiyang, King Wuling’s nomad cavalry reforms, King Huai of Chu detained in Qin, and Lord Mengchang’s escape from Hangu Pass."
     },
     {
       "id": "vol_004",
@@ -74,7 +101,16 @@
       "huNoteCount": 366,
       "yearStart": -297,
       "yearEnd": -273,
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪四",
+      "subtitleTw": "周紀四",
+      "subtitleEn": "Zhou Chronicle IV",
+      "badgeZh": "卷四 · 完整版",
+      "badgeTw": "卷四 · 完整版",
+      "badgeEn": "Vol. 4 · Complete",
+      "aboutDetailZh": "涵盖赵灭中山与沙丘之乱、白起伊阙大破韩魏、秦齐东西称帝、乐毅五国破齐、蔺相如完璧归赵、渑池将相和与田单火牛复齐、白起拔郢、封信陵君及华阳之战。",
+      "aboutDetailTw": "涵蓋趙滅中山與沙丘之亂、白起伊闕大破韓魏、秦齊東西稱帝、樂毅五國破齊、藺相如完璧歸趙、澠池將相和與田單火牛復齊、白起拔郢、封信陵君及華陽之戰。",
+      "aboutDetailEn": "covering the Shaqiu Coup, Bai Qi’s Battle of Yique, Qin-Qi Western & Eastern Emperors, Yue Yi’s Five-State coalition against Qi, Lin Xiangru’s intact jade & Mianchi reconciliation, Tian Dan’s fire oxen, Bai Qi’s capture of Ying, Lord Xinling, and the Battle of Huayang."
     },
     {
       "id": "vol_005",
@@ -86,7 +122,16 @@
       "huNoteCount": 331,
       "yearStart": -272,
       "yearEnd": -256,
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪五",
+      "subtitleTw": "周紀五",
+      "subtitleEn": "Zhou Chronicle V",
+      "badgeZh": "卷五 · 完整版",
+      "badgeTw": "卷五 · 完整版",
+      "badgeEn": "Vol. 5 · Complete",
+      "aboutDetailZh": "涵盖阏与之战与范雎远交近攻、触龙说太后、上党之变与长平之战、毛遂自荐、鲁仲连义不帝秦、信陵君窃符救赵解邯郸围、吕不韦奇货可居及秦灭西周（《周纪》全五卷完结）。",
+      "aboutDetailTw": "涵蓋閼與之戰與范雎遠交近攻、觸龍說太后、上黨之變與長平之戰、毛遂自薦、魯仲連義不帝秦、信陵君竊符救趙解邯鄲圍、呂不韋奇貨可居及秦滅西周（《周紀》全五卷完結）。",
+      "aboutDetailEn": "covering the Battle of Eyu, Fan Ju’s distant-allies strategy, Chu Long advising Queen Dowager Zhao, Shangdang & the Battle of Changping, Mao Sui, Lu Zhonglian, Lord Xinling’s relief of Handan, Lu Buwei backing Yiren, and Qin’s conquest of Western Zhou (completing all five Zhou Chronicles)."
     }
   ]);
 
@@ -2714,1079 +2759,49 @@
     }
   ]);
 
-  const BEAT_BY_ID = deepFreeze({
-    "tj_v001_b01": {
-      "id": "tj_v001_b01",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -403,
-      "eraLabel": "周威烈王二十三年",
-      "title": "三家分晋：初命韩赵魏为诸侯"
-    },
-    "tj_v001_b02": {
-      "id": "tj_v001_b02",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -402,
-      "eraLabel": "周威烈王二十四年",
-      "title": "周威烈王崩与盗杀楚声王"
-    },
-    "tj_v001_b03": {
-      "id": "tj_v001_b03",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -401,
-      "eraLabel": "周安王元年",
-      "title": "秦伐魏至阳孤"
-    },
-    "tj_v001_b04": {
-      "id": "tj_v001_b04",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -400,
-      "eraLabel": "周安王二年",
-      "title": "三晋伐楚、郑围阳翟与三君易位"
-    },
-    "tj_v001_b05": {
-      "id": "tj_v001_b05",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -399,
-      "eraLabel": "周安王三年",
-      "title": "王子定奔晋与虢山崩壅河"
-    },
-    "tj_v001_b06": {
-      "id": "tj_v001_b06",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -398,
-      "eraLabel": "周安王四年",
-      "title": "楚围郑与郑人杀相驷子阳"
-    },
-    "tj_v001_b07": {
-      "id": "tj_v001_b07",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -397,
-      "eraLabel": "周安王五年",
-      "title": "聂政刺杀韩相侠累"
-    },
-    "tj_v001_b08": {
-      "id": "tj_v001_b08",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -396,
-      "eraLabel": "周安王六年",
-      "title": "郑弑繻公与宋悼公薨"
-    },
-    "tj_v001_b09": {
-      "id": "tj_v001_b09",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -394,
-      "eraLabel": "周安王八年",
-      "title": "齐伐鲁取最与郑负黍归韩"
-    },
-    "tj_v001_b10": {
-      "id": "tj_v001_b10",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -393,
-      "eraLabel": "周安王九年",
-      "title": "魏伐郑与晋烈公薨"
-    },
-    "tj_v001_b11": {
-      "id": "tj_v001_b11",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -391,
-      "eraLabel": "周安王十一年",
-      "title": "秦取韩宜阳六邑与田和迁齐康公"
-    },
-    "tj_v001_b12": {
-      "id": "tj_v001_b12",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -390,
-      "eraLabel": "周安王十二年",
-      "title": "秦晋武城之战与鲁败齐于平陆"
-    },
-    "tj_v001_b13": {
-      "id": "tj_v001_b13",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -389,
-      "eraLabel": "周安王十三年",
-      "title": "田和浊泽之会请为诸侯"
-    },
-    "tj_v001_b14": {
-      "id": "tj_v001_b14",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -387,
-      "eraLabel": "周安王十五年",
-      "title": "秦取南郑、魏文侯薨与吴起奔楚"
-    },
-    "tj_v001_b15": {
-      "id": "tj_v001_b15",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -386,
-      "eraLabel": "周安王十六年",
-      "title": "田氏代齐：初命田和为诸侯"
-    },
-    "tj_v001_b16": {
-      "id": "tj_v001_b16",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -385,
-      "eraLabel": "周安王十七年",
-      "title": "秦献公归立与韩取郑阳城"
-    },
-    "tj_v001_b17": {
-      "id": "tj_v001_b17",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -383,
-      "eraLabel": "周安王十九年",
-      "title": "魏败赵师于兔台"
-    },
-    "tj_v001_b18": {
-      "id": "tj_v001_b18",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -382,
-      "eraLabel": "周安王二十年",
-      "title": "日全食"
-    },
-    "tj_v001_b19": {
-      "id": "tj_v001_b19",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -381,
-      "eraLabel": "周安王二十一年",
-      "title": "楚悼王薨与吴起变法遇害"
-    },
-    "tj_v001_b20": {
-      "id": "tj_v001_b20",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -380,
-      "eraLabel": "周安王二十二年",
-      "title": "齐伐燕取桑丘与三晋伐齐"
-    },
-    "tj_v001_b21": {
-      "id": "tj_v001_b21",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -379,
-      "eraLabel": "周安王二十三年",
-      "title": "姜齐绝祀、田氏尽并齐与齐威王立"
-    },
-    "tj_v001_b22": {
-      "id": "tj_v001_b22",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -378,
-      "eraLabel": "周安王二十四年",
-      "title": "狄败魏于浍与三晋伐齐至灵丘"
-    },
-    "tj_v001_b23": {
-      "id": "tj_v001_b23",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -377,
-      "eraLabel": "周安王二十五年",
-      "title": "蜀取楚兹方与子思论卫政"
-    },
-    "tj_v001_b24": {
-      "id": "tj_v001_b24",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -376,
-      "eraLabel": "周安王二十六年",
-      "title": "周安王崩与三晋废晋靖公分其地"
-    },
-    "tj_v001_b25": {
-      "id": "tj_v001_b25",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -375,
-      "eraLabel": "周烈王元年",
-      "title": "韩哀侯灭郑徙都新郑"
-    },
-    "tj_v001_b26": {
-      "id": "tj_v001_b26",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -373,
-      "eraLabel": "周烈王三年",
-      "title": "燕鲁魏三路伐齐与三国君薨"
-    },
-    "tj_v001_b27": {
-      "id": "tj_v001_b27",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -372,
-      "eraLabel": "周烈王四年",
-      "title": "赵伐卫取都鄙七十三与魏败赵于北蔺"
-    },
-    "tj_v001_b28": {
-      "id": "tj_v001_b28",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -371,
-      "eraLabel": "周烈王五年",
-      "title": "魏取楚鲁阳、严遂弑韩哀侯与魏国争立"
-    },
-    "tj_v001_b29": {
-      "id": "tj_v001_b29",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -370,
-      "eraLabel": "周烈王六年",
-      "title": "齐威王来朝与烹阿封即墨"
-    },
-    "tj_v001_b30": {
-      "id": "tj_v001_b30",
-      "volume": 1,
-      "volumeUrl": "data/tongjian/vol_001.json",
-      "year": -369,
-      "eraLabel": "周烈王七年",
-      "title": "周烈王崩与韩赵伐魏浊泽之战"
-    },
-    "tj_v002_b01": {
-      "id": "tj_v002_b01",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -368,
-      "eraLabel": "周显王元年",
-      "title": "齐伐魏取观津与赵侵齐取长城"
-    },
-    "tj_v002_b02": {
-      "id": "tj_v002_b02",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -366,
-      "eraLabel": "周显王三年",
-      "title": "魏韩宅阳之会与秦败魏韩于洛阳"
-    },
-    "tj_v002_b03": {
-      "id": "tj_v002_b03",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -365,
-      "eraLabel": "周显王四年",
-      "title": "魏伐宋"
-    },
-    "tj_v002_b04": {
-      "id": "tj_v002_b04",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -364,
-      "eraLabel": "周显王五年",
-      "title": "石门之战：秦献公大败三晋"
-    },
-    "tj_v002_b05": {
-      "id": "tj_v002_b05",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -362,
-      "eraLabel": "周显王七年",
-      "title": "浍水与少梁之战、秦孝公即位"
-    },
-    "tj_v002_b06": {
-      "id": "tj_v002_b06",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -361,
-      "eraLabel": "周显王八年",
-      "title": "秦孝公下求贤令与卫鞅西入秦"
-    },
-    "tj_v002_b07": {
-      "id": "tj_v002_b07",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -359,
-      "eraLabel": "周显王十年",
-      "title": "商鞅变法与徙木立信"
-    },
-    "tj_v002_b08": {
-      "id": "tj_v002_b08",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -358,
-      "eraLabel": "周显王十一年",
-      "title": "秦败韩师于西山"
-    },
-    "tj_v002_b09": {
-      "id": "tj_v002_b09",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -357,
-      "eraLabel": "周显王十二年",
-      "title": "魏韩会于鄗"
-    },
-    "tj_v002_b10": {
-      "id": "tj_v002_b10",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -356,
-      "eraLabel": "周显王十三年",
-      "title": "赵燕会于阿与赵齐宋会于平陆"
-    },
-    "tj_v002_b11": {
-      "id": "tj_v002_b11",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -355,
-      "eraLabel": "周显王十四年",
-      "title": "齐威王与魏惠王会田论宝"
-    },
-    "tj_v002_b12": {
-      "id": "tj_v002_b12",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -354,
-      "eraLabel": "周显王十五年",
-      "title": "秦取魏少梁与魏伐赵围邯郸"
-    },
-    "tj_v002_b13": {
-      "id": "tj_v002_b13",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -353,
-      "eraLabel": "周显王十六年",
-      "title": "桂陵之战：孙膑田忌围魏救赵"
-    },
-    "tj_v002_b14": {
-      "id": "tj_v002_b14",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -352,
-      "eraLabel": "周显王十七年",
-      "title": "秦大良造伐魏与诸侯围襄陵"
-    },
-    "tj_v002_b15": {
-      "id": "tj_v002_b15",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -351,
-      "eraLabel": "周显王十八年",
-      "title": "卫鞅降固阳、魏归邯郸与申不害相韩"
-    },
-    "tj_v002_b16": {
-      "id": "tj_v002_b16",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -350,
-      "eraLabel": "周显王十九年",
-      "title": "秦徙都咸阳、废井田开阡陌与置三十一县"
-    },
-    "tj_v002_b17": {
-      "id": "tj_v002_b17",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -348,
-      "eraLabel": "周显王二十一年",
-      "title": "商鞅更为赋税法"
-    },
-    "tj_v002_b18": {
-      "id": "tj_v002_b18",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -347,
-      "eraLabel": "周显王二十二年",
-      "title": "赵公子范袭邯郸败死"
-    },
-    "tj_v002_b19": {
-      "id": "tj_v002_b19",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -346,
-      "eraLabel": "周显王二十三年",
-      "title": "卫贬号曰侯服属三晋与鲁景公立"
-    },
-    "tj_v002_b20": {
-      "id": "tj_v002_b20",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -344,
-      "eraLabel": "周显王二十五年",
-      "title": "诸侯会于京师"
-    },
-    "tj_v002_b21": {
-      "id": "tj_v002_b21",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -343,
-      "eraLabel": "周显王二十六年",
-      "title": "周显王致伯于秦与秦会诸侯于逢泽"
-    },
-    "tj_v002_b22": {
-      "id": "tj_v002_b22",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -341,
-      "eraLabel": "周显王二十八年",
-      "title": "马陵之战：孙膑减灶破庞涓"
-    },
-    "tj_v002_b23": {
-      "id": "tj_v002_b23",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -340,
-      "eraLabel": "周显王二十九年",
-      "title": "商鞅河西之战与魏徙大梁"
-    },
-    "tj_v002_b24": {
-      "id": "tj_v002_b24",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -338,
-      "eraLabel": "周显王三十一年",
-      "title": "秦孝公薨与商鞅车裂"
-    },
-    "tj_v002_b25": {
-      "id": "tj_v002_b25",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -337,
-      "eraLabel": "周显王三十二年",
-      "title": "韩相申不害卒"
-    },
-    "tj_v002_b26": {
-      "id": "tj_v002_b26",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -336,
-      "eraLabel": "周显王三十三年",
-      "title": "孟子见梁惠王论仁义与利"
-    },
-    "tj_v002_b27": {
-      "id": "tj_v002_b27",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -335,
-      "eraLabel": "周显王三十四年",
-      "title": "秦伐韩拔宜阳"
-    },
-    "tj_v002_b28": {
-      "id": "tj_v002_b28",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -334,
-      "eraLabel": "周显王三十五年",
-      "title": "齐魏徐州相王与楚大败越尽取吴故地"
-    },
-    "tj_v002_b29": {
-      "id": "tj_v002_b29",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -333,
-      "eraLabel": "周显王三十六年",
-      "title": "楚围徐州与苏秦合纵六国"
-    },
-    "tj_v002_b30": {
-      "id": "tj_v002_b30",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -332,
-      "eraLabel": "周显王三十七年",
-      "title": "犀首破合纵与魏献阴晋于秦"
-    },
-    "tj_v002_b31": {
-      "id": "tj_v002_b31",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -330,
-      "eraLabel": "周显王三十九年",
-      "title": "秦围焦曲沃与魏尽入河西地于秦"
-    },
-    "tj_v002_b32": {
-      "id": "tj_v002_b32",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -329,
-      "eraLabel": "周显王四十年",
-      "title": "秦渡河取汾阴皮氏拔焦与楚怀王立"
-    },
-    "tj_v002_b33": {
-      "id": "tj_v002_b33",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -328,
-      "eraLabel": "周显王四十一年",
-      "title": "张仪取蒲阳、魏尽入上郡十五县于秦"
-    },
-    "tj_v002_b34": {
-      "id": "tj_v002_b34",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -327,
-      "eraLabel": "周显王四十二年",
-      "title": "秦县义渠与归焦曲沃于魏"
-    },
-    "tj_v002_b35": {
-      "id": "tj_v002_b35",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -326,
-      "eraLabel": "周显王四十三年",
-      "title": "赵武灵王即位尊礼肥义"
-    },
-    "tj_v002_b36": {
-      "id": "tj_v002_b36",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -325,
-      "eraLabel": "周显王四十四年",
-      "title": "秦惠文王初称王与卫嗣君严法"
-    },
-    "tj_v002_b37": {
-      "id": "tj_v002_b37",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -324,
-      "eraLabel": "周显王四十五年",
-      "title": "张仪伐魏取陕与苏秦奔齐反间"
-    },
-    "tj_v002_b38": {
-      "id": "tj_v002_b38",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -323,
-      "eraLabel": "周显王四十六年",
-      "title": "张仪会齐楚于啮桑与韩燕称王"
-    },
-    "tj_v002_b39": {
-      "id": "tj_v002_b39",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -322,
-      "eraLabel": "周显王四十七年",
-      "title": "张仪相魏与秦伐魏取曲沃平周"
-    },
-    "tj_v002_b40": {
-      "id": "tj_v002_b40",
-      "volume": 2,
-      "volumeUrl": "data/tongjian/vol_002.json",
-      "year": -321,
-      "eraLabel": "周显王四十八年",
-      "title": "周显王崩、田婴封薛与孟尝君养士"
-    },
-    "tj_v003_b01": {
-      "id": "tj_v003_b01",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -320,
-      "eraLabel": "周慎靓王元年",
-      "title": "卫更贬号曰君"
-    },
-    "tj_v003_b02": {
-      "id": "tj_v003_b02",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -319,
-      "eraLabel": "周慎靓王二年",
-      "title": "秦伐韩取鄢与孟子论天下定于一"
-    },
-    "tj_v003_b03": {
-      "id": "tj_v003_b03",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -318,
-      "eraLabel": "周慎靓王三年",
-      "title": "五国合纵攻秦函谷关与宋初称王"
-    },
-    "tj_v003_b04": {
-      "id": "tj_v003_b04",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -317,
-      "eraLabel": "周慎靓王四年",
-      "title": "脩鱼之战秦破韩师、苏秦遇刺与魏背纵和秦"
-    },
-    "tj_v003_b05": {
-      "id": "tj_v003_b05",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -316,
-      "eraLabel": "周慎靓王五年",
-      "title": "司马错伐灭巴蜀与燕王哙让国子之"
-    },
-    "tj_v003_b06": {
-      "id": "tj_v003_b06",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -315,
-      "eraLabel": "周慎靓王六年",
-      "title": "周慎靓王崩、周赧王即位"
-    },
-    "tj_v003_b07": {
-      "id": "tj_v003_b07",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -314,
-      "eraLabel": "周赧王元年",
-      "title": "秦侵义渠取曲沃岸门与齐宣王伐燕"
-    },
-    "tj_v003_b08": {
-      "id": "tj_v003_b08",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -313,
-      "eraLabel": "周赧王二年",
-      "title": "秦拔赵蔺与张仪商于六百里欺楚"
-    },
-    "tj_v003_b09": {
-      "id": "tj_v003_b09",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -312,
-      "eraLabel": "周赧王三年",
-      "title": "丹阳之战破楚取汉中、蓝田再捷与燕昭王筑台招贤"
-    },
-    "tj_v003_b10": {
-      "id": "tj_v003_b10",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -311,
-      "eraLabel": "周赧王四年",
-      "title": "张仪游说六国连横与秦惠王薨纵约复兴"
-    },
-    "tj_v003_b11": {
-      "id": "tj_v003_b11",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -310,
-      "eraLabel": "周赧王五年",
-      "title": "张仪去秦相魏卒、孟子论大丈夫与甘茂平蜀"
-    },
-    "tj_v003_b12": {
-      "id": "tj_v003_b12",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -309,
-      "eraLabel": "周赧王六年",
-      "title": "秦初置丞相以樗里疾为右丞相"
-    },
-    "tj_v003_b13": {
-      "id": "tj_v003_b13",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -308,
-      "eraLabel": "周赧王七年",
-      "title": "秦魏会应与甘茂息壤之盟"
-    },
-    "tj_v003_b14": {
-      "id": "tj_v003_b14",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -307,
-      "eraLabel": "周赧王八年",
-      "title": "甘茂拔宜阳、秦武王举鼎绝脉与赵武灵王胡服骑射"
-    },
-    "tj_v003_b15": {
-      "id": "tj_v003_b15",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -306,
-      "eraLabel": "周赧王九年",
-      "title": "秦归韩武遂甘茂奔齐与赵西略榆中"
-    },
-    "tj_v003_b16": {
-      "id": "tj_v003_b16",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -305,
-      "eraLabel": "周赧王十年",
-      "title": "赵伐中山取四邑与秦宣太后魏冉执政"
-    },
-    "tj_v003_b17": {
-      "id": "tj_v003_b17",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -304,
-      "eraLabel": "周赧王十一年",
-      "title": "秦楚黄棘之盟与复归上庸"
-    },
-    "tj_v003_b18": {
-      "id": "tj_v003_b18",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -303,
-      "eraLabel": "周赧王十二年",
-      "title": "秦取蒲阪武遂与齐韩魏合兵伐楚"
-    },
-    "tj_v003_b19": {
-      "id": "tj_v003_b19",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -302,
-      "eraLabel": "周赧王十三年",
-      "title": "临晋之会秦归蒲阪与楚太子亡归"
-    },
-    "tj_v003_b20": {
-      "id": "tj_v003_b20",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -301,
-      "eraLabel": "周赧王十四年",
-      "title": "垂沙重丘之战杀唐昩、司马错定蜀与赵破中山"
-    },
-    "tj_v003_b21": {
-      "id": "tj_v003_b21",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -300,
-      "eraLabel": "周赧王十五年",
-      "title": "华阳君破楚取襄城、楼缓相秦与武灵王欲立赵何"
-    },
-    "tj_v003_b22": {
-      "id": "tj_v003_b22",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -299,
-      "eraLabel": "周赧王十六年",
-      "title": "赵武灵王传国自号主父与楚怀王入秦被扣"
-    },
-    "tj_v003_b23": {
-      "id": "tj_v003_b23",
-      "volume": 3,
-      "volumeUrl": "data/tongjian/vol_003.json",
-      "year": -298,
-      "eraLabel": "周赧王十七年",
-      "title": "孟尝君鸡鸣狗盗脱秦、秦出武关破楚与平原君养士"
-    },
-    "tj_v004_b01": {
-      "id": "tj_v004_b01",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -297,
-      "eraLabel": "周赧王十八年",
-      "title": "楚怀王逃秦走赵未遂复被执归"
-    },
-    "tj_v004_b02": {
-      "id": "tj_v004_b02",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -296,
-      "eraLabel": "周赧王十九年",
-      "title": "楚怀王卒于秦、五国攻秦至盐氏与魏韩易君"
-    },
-    "tj_v004_b03": {
-      "id": "tj_v004_b03",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -295,
-      "eraLabel": "周赧王二十年",
-      "title": "赵灭中山与沙丘宫之乱主父饿死"
-    },
-    "tj_v004_b04": {
-      "id": "tj_v004_b04",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -294,
-      "eraLabel": "周赧王二十一年",
-      "title": "秦败魏师于解"
-    },
-    "tj_v004_b05": {
-      "id": "tj_v004_b05",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -293,
-      "eraLabel": "周赧王二十二年",
-      "title": "白起伊阙大破韩魏斩首二十四万与秦胁楚和"
-    },
-    "tj_v004_b06": {
-      "id": "tj_v004_b06",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -292,
-      "eraLabel": "周赧王二十三年",
-      "title": "楚顷襄王迎妇于秦与司马光引荀卿论道"
-    },
-    "tj_v004_b07": {
-      "id": "tj_v004_b07",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -291,
-      "eraLabel": "周赧王二十四年",
-      "title": "秦拔韩宛与魏冉复相封穰陶"
-    },
-    "tj_v004_b08": {
-      "id": "tj_v004_b08",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -290,
-      "eraLabel": "周赧王二十五年",
-      "title": "魏献河东韩献武遂于秦与芒卯见重"
-    },
-    "tj_v004_b09": {
-      "id": "tj_v004_b09",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -289,
-      "eraLabel": "周赧王二十六年",
-      "title": "白起司马错伐魏至轵取六十一城"
-    },
-    "tj_v004_b10": {
-      "id": "tj_v004_b10",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -288,
-      "eraLabel": "周赧王二十七年",
-      "title": "秦齐称东西帝旋去帝号与秦拔赵杜阳"
-    },
-    "tj_v004_b11": {
-      "id": "tj_v004_b11",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -287,
-      "eraLabel": "周赧王二十八年",
-      "title": "秦攻赵拔新垣曲阳"
-    },
-    "tj_v004_b12": {
-      "id": "tj_v004_b12",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -286,
-      "eraLabel": "周赧王二十九年",
-      "title": "魏献安邑与齐湣王伐灭宋康王"
-    },
-    "tj_v004_b13": {
-      "id": "tj_v004_b13",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -285,
-      "eraLabel": "周赧王三十年",
-      "title": "秦拔齐九城与燕昭王乐毅谋联军伐齐"
-    },
-    "tj_v004_b14": {
-      "id": "tj_v004_b14",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -284,
-      "eraLabel": "周赧王三十一年",
-      "title": "乐毅统五国济西破齐下七十余城与淖齿弑湣王"
-    },
-    "tj_v004_b15": {
-      "id": "tj_v004_b15",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -283,
-      "eraLabel": "周赧王三十二年",
-      "title": "王孙贾诛淖齿立齐襄王与蔺相如完璧归赵"
-    },
-    "tj_v004_b16": {
-      "id": "tj_v004_b16",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -282,
-      "eraLabel": "周赧王三十三年",
-      "title": "秦伐赵拔两城"
-    },
-    "tj_v004_b17": {
-      "id": "tj_v004_b17",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -281,
-      "eraLabel": "周赧王三十四年",
-      "title": "秦拔赵石城与东周武公说楚止图周"
-    },
-    "tj_v004_b18": {
-      "id": "tj_v004_b18",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -280,
-      "eraLabel": "周赧王三十五年",
-      "title": "白起取赵光狼城与司马错拔黔中取汉北上庸"
-    },
-    "tj_v004_b19": {
-      "id": "tj_v004_b19",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -279,
-      "eraLabel": "周赧王三十六年",
-      "title": "渑池之会廉蔺将相和、乐毅去燕与田单火牛阵复齐"
-    },
-    "tj_v004_b20": {
-      "id": "tj_v004_b20",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -278,
-      "eraLabel": "周赧王三十七年",
-      "title": "白起拔郢烧夷陵、楚徙陈都与封武安君"
-    },
-    "tj_v004_b21": {
-      "id": "tj_v004_b21",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -277,
-      "eraLabel": "周赧王三十八年",
-      "title": "白起定巫黔中置郡与魏安厘王立"
-    },
-    "tj_v004_b22": {
-      "id": "tj_v004_b22",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -276,
-      "eraLabel": "周赧王三十九年",
-      "title": "白起伐魏拔两城、楚复江南十五邑与魏封信陵君"
-    },
-    "tj_v004_b23": {
-      "id": "tj_v004_b23",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -275,
-      "eraLabel": "周赧王四十年",
-      "title": "魏冉破韩暴鸢走芒卯入北宅魏割温"
-    },
-    "tj_v004_b24": {
-      "id": "tj_v004_b24",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -274,
-      "eraLabel": "周赧王四十一年",
-      "title": "魏齐合纵与魏冉再伐魏拔四城"
-    },
-    "tj_v004_b25": {
-      "id": "tj_v004_b25",
-      "volume": 4,
-      "volumeUrl": "data/tongjian/vol_004.json",
-      "year": -273,
-      "eraLabel": "周赧王四十二年",
-      "title": "白起华阳大破赵魏与黄歇上书止秦伐楚"
-    },
-    "tj_v005_b01": {
-      "id": "tj_v005_b01",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -272,
-      "eraLabel": "周赧王四十三年",
-      "title": "楚太子完黄歇质秦、秦置南阳郡与燕易君"
-    },
-    "tj_v005_b02": {
-      "id": "tj_v005_b02",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -271,
-      "eraLabel": "周赧王四十四年",
-      "title": "蔺相如伐齐至平邑与赵奢依法收平原君租"
-    },
-    "tj_v005_b03": {
-      "id": "tj_v005_b03",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -270,
-      "eraLabel": "周赧王四十五年",
-      "title": "赵奢阏与大破秦师、穰侯伐齐取刚寿与范睢入秦献远交近攻"
-    },
-    "tj_v005_b04": {
-      "id": "tj_v005_b04",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -269,
-      "eraLabel": "周赧王四十六年",
-      "title": "秦中更胡伤再攻赵阏与不拔"
-    },
-    "tj_v005_b05": {
-      "id": "tj_v005_b05",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -268,
-      "eraLabel": "周赧王四十七年",
-      "title": "秦用范睢策伐魏拔怀"
-    },
-    "tj_v005_b06": {
-      "id": "tj_v005_b06",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -267,
-      "eraLabel": "周赧王四十八年",
-      "title": "秦悼太子质魏而卒"
-    },
-    "tj_v005_b07": {
-      "id": "tj_v005_b07",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -266,
-      "eraLabel": "周赧王四十九年",
-      "title": "秦拔邢丘、范睢相秦封应侯折须贾与赵孝成王立"
-    },
-    "tj_v005_b08": {
-      "id": "tj_v005_b08",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -265,
-      "eraLabel": "周赧王五十年",
-      "title": "宣太后卒穰侯出陶、触龙说赵太后与齐王建立"
-    },
-    "tj_v005_b09": {
-      "id": "tj_v005_b09",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -264,
-      "eraLabel": "周赧王五十一年",
-      "title": "白起伐韩拔九城斩首五万与田单相赵"
-    },
-    "tj_v005_b10": {
-      "id": "tj_v005_b10",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -263,
-      "eraLabel": "周赧王五十二年",
-      "title": "白起取南阳绝太行道与黄歇奇谋归楚太子完立考烈王"
-    },
-    "tj_v005_b11": {
-      "id": "tj_v005_b11",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -262,
-      "eraLabel": "周赧王五十三年",
-      "title": "楚纳州求和、白起拔野王与冯亭献上党于赵"
-    },
-    "tj_v005_b12": {
-      "id": "tj_v005_b12",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -260,
-      "eraLabel": "周赧王五十五年",
-      "title": "长平之战赵括代廉颇、白起大破赵军坑降卒四十万"
-    },
-    "tj_v005_b13": {
-      "id": "tj_v005_b13",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -259,
-      "eraLabel": "周赧王五十六年",
-      "title": "秦取太原上党、苏代止白起、孔斌论魏唇齿与魏齐自杀"
-    },
-    "tj_v005_b14": {
-      "id": "tj_v005_b14",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -258,
-      "eraLabel": "周赧王五十七年",
-      "title": "秦围邯郸、毛遂自荐、鲁仲连义不帝秦与信陵君窃符救赵"
-    },
-    "tj_v005_b15": {
-      "id": "tj_v005_b15",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -257,
-      "eraLabel": "周赧王五十八年",
-      "title": "白起赐死杜邮、信陵君破秦解邯郸围与吕不韦奇货可居"
-    },
-    "tj_v005_b16": {
-      "id": "tj_v005_b16",
-      "volume": 5,
-      "volumeUrl": "data/tongjian/vol_005.json",
-      "year": -256,
-      "eraLabel": "周赧王五十九年",
-      "title": "秦将摎攻西周、周赧王献邑归卒西周亡"
-    }
+  const BEAT_BY_ID = {};
+  for (let i = 0; i < BEATS_INDEX.length; i++) {
+    const b = BEATS_INDEX[i];
+    BEAT_BY_ID[b.id] = {
+      id: b.id,
+      volume: b.volume,
+      volumeUrl: b.volumeUrl,
+      year: b.year,
+      eraLabel: b.eraLabel,
+      title: b.title,
+    };
+  }
+  deepFreeze(BEAT_BY_ID);
+
+  const FACTION_TINTS = deepFreeze({
+    "qin": "#3d3934",
+    "chu": "#2d6b3f",
+    "chu_zhangchu": "#3c7a4e",
+    "chu_xichu": "#205b46",
+    "han_empire": "#a8362a",
+    "zhao": "#b54434",
+    "wei": "#7a4988",
+    "han": "#d46b27",
+    "qi": "#2b7270",
+    "yan": "#365880",
+    "zhou": "#2585a3",
+    "shu": "#8c6239",
+    "ba": "#52788a",
+    "zheng": "#1c7eb2",
+    "lu": "#c4516c",
+    "song": "#8a5a36",
+    "song_state": "#8a5a36",
+    "yue": "#4e6da6",
+    "zhongshan": "#4f8f44",
+    "yiqu": "#c4942b",
+    "wei_minor": "#5f7d8c",
+    "jin": "#6b5344",
+    "song_dyn": "#3c5a77",
+    "xiongnu": "#8f6b32",
+    "nanyue": "#2f7f67",
+    "minyue": "#3d7c82",
+    "sanqin": "#5d534a",
+    "dai": "#9c5244"
   });
 
   const STATS = deepFreeze({
@@ -3858,6 +2873,7 @@
     VOLUMES_CATALOG,
     BEATS_INDEX,
     BEAT_BY_ID,
+    FACTION_TINTS,
     STATS,
   });
 });

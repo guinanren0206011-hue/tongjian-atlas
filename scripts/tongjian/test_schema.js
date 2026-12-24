@@ -344,6 +344,26 @@ runTest('FactionWiki validator accepts valid wiki and rejects inverted/zero year
   assert.strictEqual(schema.validateFactionWiki(zeroYearWiki).valid, false);
 });
 
+runTest('PersonProfile validator accepts valid activeVolumes and rejects invalid/duplicate values', () => {
+  const basePerson = {
+    id: 'qin_shihuang',
+    canonicalName: '嬴政',
+    factionId: 'qin',
+    factionLabel: '秦 · 皇帝',
+    roles: ['秦始皇帝'],
+    autoMatchForms: ['秦始皇', '始皇帝'],
+    summary: '秦始皇帝，统一六国。',
+    relatedBeatIds: [],
+  };
+  assert.strictEqual(schema.validatePersonProfile(basePerson).valid, true);
+  assert.strictEqual(schema.validatePersonProfile({ ...basePerson, activeVolumes: [6, 7, 8] }).valid, true);
+  assert.strictEqual(schema.validatePersonProfile({ ...basePerson, activeVolumes: [] }).valid, false);
+  assert.strictEqual(schema.validatePersonProfile({ ...basePerson, activeVolumes: [0] }).valid, false);
+  assert.strictEqual(schema.validatePersonProfile({ ...basePerson, activeVolumes: [295] }).valid, false);
+  assert.strictEqual(schema.validatePersonProfile({ ...basePerson, activeVolumes: [6, 6] }).valid, false);
+  assert.strictEqual(schema.validatePersonProfile({ ...basePerson, activeVolumes: '6' }).valid, false);
+});
+
 // 10. CLI exit code & output tests
 runTest('CLI validate_volume.js outputs "PASS (4 beats)" and exit code 0 on demo', () => {
   const proc = spawnSync(process.execPath, [VALIDATOR_CLI, DEMO_PATH], { encoding: 'utf8' });

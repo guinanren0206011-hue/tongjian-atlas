@@ -618,6 +618,26 @@
       errors.push(`${prefix}.clan: must be an object when provided`);
     }
 
+    if (person.activeVolumes !== undefined) {
+      if (!Array.isArray(person.activeVolumes) || person.activeVolumes.length === 0) {
+        errors.push(
+          `${prefix}.activeVolumes: must be a non-empty array of unique integers between ${VOLUME_MIN} and ${VOLUME_MAX}`
+        );
+      } else {
+        const seenVols = new Set();
+        for (let i = 0; i < person.activeVolumes.length; i++) {
+          const v = person.activeVolumes[i];
+          if (typeof v !== 'number' || !Number.isInteger(v) || v < VOLUME_MIN || v > VOLUME_MAX) {
+            errors.push(`${prefix}.activeVolumes[${i}]: must be an integer between ${VOLUME_MIN} and ${VOLUME_MAX}`);
+          } else if (seenVols.has(v)) {
+            errors.push(`${prefix}.activeVolumes[${i}]: duplicate volume number ${v}`);
+          } else {
+            seenVols.add(v);
+          }
+        }
+      }
+    }
+
     if (!Array.isArray(person.relatedBeatIds)) {
       errors.push(`${prefix}.relatedBeatIds: must be an array of beat IDs`);
     } else {

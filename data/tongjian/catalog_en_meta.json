@@ -1,41 +1,91 @@
 {
   "schemaVersion": 1,
   "description": "Static English search titles, aliases, and display label templates for Tongjian Atlas single-source catalog generation (scripts/tongjian/sync_catalog.js).",
+  "registries": {
+    "factions": ["data/tongjian/factions_zhanguo.json"],
+    "persons": ["data/tongjian/persons_zhanguo.json"],
+    "fixtures": ["data/tongjian/vol_002_demo.json"]
+  },
   "volumes": [
     {
       "id": "vol_001",
       "volume": 1,
       "url": "data/tongjian/vol_001.json",
       "labelTemplate": "卷一 · 周纪一（{beatCount}节完整）",
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪一",
+      "subtitleTw": "周紀一",
+      "subtitleEn": "Zhou Chronicle I",
+      "badgeZh": "卷一 · 完整版",
+      "badgeTw": "卷一 · 完整版",
+      "badgeEn": "Vol. 1 · Complete",
+      "aboutDetailZh": "涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。",
+      "aboutDetailTw": "涵蓋三家分晉、魏文侯變法、田氏代齊與吳起變法。",
+      "aboutDetailEn": "covering the Partition of Jin, Marquis Wen of Wei, Tian replacing Qi, and Wu Qi’s reforms."
     },
     {
       "id": "vol_002",
       "volume": 2,
       "url": "data/tongjian/vol_002.json",
       "labelTemplate": "卷二 · 周纪二（{beatCount}节完整）",
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪二",
+      "subtitleTw": "周紀二",
+      "subtitleEn": "Zhou Chronicle II",
+      "badgeZh": "卷二 · 完整版",
+      "badgeTw": "卷二 · 完整版",
+      "badgeEn": "Vol. 2 · Complete",
+      "aboutDetailZh": "涵盖商鞅变法、桂陵与马陵之战、河西之争、徐州相王、苏秦合纵与张仪取上郡。",
+      "aboutDetailTw": "涵蓋商鞅變法、桂陵與馬陵之戰、河西之爭、徐州相王、蘇秦合縱與張儀取上郡。",
+      "aboutDetailEn": "covering Shang Yang’s reforms, Guiling & Maling, Hexi, Xuzhou, Su Qin’s Vertical Alliance, and Zhang Yi’s Shangjun campaign."
     },
     {
       "id": "vol_003",
       "volume": 3,
       "url": "data/tongjian/vol_003.json",
       "labelTemplate": "卷三 · 周纪三（{beatCount}节完整）",
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪三",
+      "subtitleTw": "周紀三",
+      "subtitleEn": "Zhou Chronicle III",
+      "badgeZh": "卷三 · 完整版",
+      "badgeTw": "卷三 · 完整版",
+      "badgeEn": "Vol. 3 · Complete",
+      "aboutDetailZh": "涵盖五国攻秦、司马错灭巴蜀、丹阳蓝田取汉中、甘茂拔宜阳、赵武灵王胡服骑射、楚怀王入秦与孟尝君脱函谷关。",
+      "aboutDetailTw": "涵蓋五國攻秦、司馬錯滅巴蜀、丹陽藍田取漢中、甘茂拔宜陽、趙武靈王胡服騎射、楚懷王入秦與孟嘗君脫函谷關。",
+      "aboutDetailEn": "covering the Five-State attack on Hangu Pass, Sima Cuo’s conquest of Ba-Shu, Danyang & Lantian (Hanzhong), Gan Mao taking Yiyang, King Wuling’s nomad cavalry reforms, King Huai of Chu detained in Qin, and Lord Mengchang’s escape from Hangu Pass."
     },
     {
       "id": "vol_004",
       "volume": 4,
       "url": "data/tongjian/vol_004.json",
       "labelTemplate": "卷四 · 周纪四（{beatCount}节完整）",
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪四",
+      "subtitleTw": "周紀四",
+      "subtitleEn": "Zhou Chronicle IV",
+      "badgeZh": "卷四 · 完整版",
+      "badgeTw": "卷四 · 完整版",
+      "badgeEn": "Vol. 4 · Complete",
+      "aboutDetailZh": "涵盖赵灭中山与沙丘之乱、白起伊阙大破韩魏、秦齐东西称帝、乐毅五国破齐、蔺相如完璧归赵、渑池将相和与田单火牛复齐、白起拔郢、封信陵君及华阳之战。",
+      "aboutDetailTw": "涵蓋趙滅中山與沙丘之亂、白起伊闕大破韓魏、秦齊東西稱帝、樂毅五國破齊、藺相如完璧歸趙、澠池將相和與田單火牛復齊、白起拔郢、封信陵君及華陽之戰。",
+      "aboutDetailEn": "covering the Shaqiu Coup, Bai Qi’s Battle of Yique, Qin-Qi Western & Eastern Emperors, Yue Yi’s Five-State coalition against Qi, Lin Xiangru’s intact jade & Mianchi reconciliation, Tian Dan’s fire oxen, Bai Qi’s capture of Ying, Lord Xinling, and the Battle of Huayang."
     },
     {
       "id": "vol_005",
       "volume": 5,
       "url": "data/tongjian/vol_005.json",
       "labelTemplate": "卷五 · 周纪五（{beatCount}节完整）",
-      "isDemo": false
+      "isDemo": false,
+      "subtitleZh": "周纪五",
+      "subtitleTw": "周紀五",
+      "subtitleEn": "Zhou Chronicle V",
+      "badgeZh": "卷五 · 完整版",
+      "badgeTw": "卷五 · 完整版",
+      "badgeEn": "Vol. 5 · Complete",
+      "aboutDetailZh": "涵盖阏与之战与范雎远交近攻、触龙说太后、上党之变与长平之战、毛遂自荐、鲁仲连义不帝秦、信陵君窃符救赵解邯郸围、吕不韦奇货可居及秦灭西周（《周纪》全五卷完结）。",
+      "aboutDetailTw": "涵蓋閼與之戰與范雎遠交近攻、觸龍說太后、上黨之變與長平之戰、毛遂自薦、魯仲連義不帝秦、信陵君竊符救趙解邯鄲圍、呂不韋奇貨可居及秦滅西周（《周紀》全五卷完結）。",
+      "aboutDetailEn": "covering the Battle of Eyu, Fan Ju’s distant-allies strategy, Chu Long advising Queen Dowager Zhao, Shangdang & the Battle of Changping, Mao Sui, Lu Zhonglian, Lord Xinling’s relief of Handan, Lu Buwei backing Yiren, and Qin’s conquest of Western Zhou (completing all five Zhou Chronicles)."
     }
   ],
   "beats": {

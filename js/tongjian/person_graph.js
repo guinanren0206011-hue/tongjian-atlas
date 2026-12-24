@@ -5,7 +5,7 @@
  *   - Node.js: exports deterministic pure layout & tree-builder helpers for unit/perf testing
  */
 (function (root, factory) {
-  const exported = factory();
+  const exported = factory(root);
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
@@ -18,8 +18,13 @@
       }
     }
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
+
+  const CATALOG_DATA =
+    typeof module === 'object' && module.exports
+      ? require('./catalog_data.js')
+      : (root && root.TongjianCatalogData) || null;
 
   const KIND_META = Object.freeze({
     kin: { label: '宗亲', color: '#8a5a18', dash: '', order: 0 },
@@ -47,7 +52,7 @@
     'commentary',
   ]);
 
-  const FACTION_TINTS = Object.freeze({
+  const DEFAULT_FACTION_TINTS = {
     qin: '#c84b31',
     chu: '#2e7d6f',
     qi: '#3b6ea5',
@@ -64,7 +69,25 @@
     lu: '#5b7052',
     zheng: '#8a6b48',
     wei_minor: '#7d7468',
-  });
+    chu_zhangchu: '#3c7a4e',
+    chu_xichu: '#205b46',
+    han_empire: '#a8362a',
+    xiongnu: '#8f6b32',
+    nanyue: '#2f7f67',
+    minyue: '#3d7c82',
+    sanqin: '#5d534a',
+    dai: '#9c5244',
+  };
+
+  const FACTION_TINTS = Object.freeze(
+    Object.assign(
+      {},
+      DEFAULT_FACTION_TINTS,
+      CATALOG_DATA && CATALOG_DATA.FACTION_TINTS && typeof CATALOG_DATA.FACTION_TINTS === 'object'
+        ? CATALOG_DATA.FACTION_TINTS
+        : null
+    )
+  );
 
   /* --------------------------------------------------------------------------
      Pure Helpers (deterministic & unit-testable in Node)
@@ -1567,6 +1590,7 @@
   return {
     KIND_META,
     KIND_ORDER,
+    FACTION_TINTS,
     getFactionTint,
     getKindMeta,
     boxesOverlap,

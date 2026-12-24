@@ -23,6 +23,108 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Verify Python volume builder compiles cleanly
+        run: python3 -m py_compile scripts/tongjian/build_volume.py
+
+      - name: Verify protected upstream files & UTF-8/LF hygiene
+        run: |
+          node <<'EOF'
+          'use strict';
+          const fs = require('fs');
+          const path = require('path');
+          const { execFileSync } = require('child_process');
+
+          const upstreamJs = [
+            'js/app.js',
+            'js/atlas_search.js',
+            'js/lore_core.js',
+            'js/lore_detail.js',
+            'js/atlas_person.js',
+          ];
+          for (const rel of upstreamJs) {
+            if (!fs.existsSync(rel) || fs.statSync(rel).size === 0) {
+              throw new Error('Missing or empty protected upstream JS: ' + rel);
+            }
+            execFileSync(process.execPath, ['--check', rel]);
+          }
+
+          if (!fs.existsSync('css/style.css') || fs.statSync('css/style.css').size === 0) {
+            throw new Error('Missing or empty protected upstream CSS: css/style.css');
+          }
+          if (!fs.existsSync('LICENSE') || !fs.readFileSync('LICENSE', 'utf8').includes('GNU GENERAL PUBLIC LICENSE')) {
+            throw new Error('Missing or invalid protected upstream LICENSE');
+          }
+          if (!fs.existsSync('data/atlas') || !fs.statSync('data/atlas').isDirectory()) {
+            throw new Error('Missing protected upstream data/atlas directory');
+          }
+
+          let geojsonCount = 0;
+          let atlasJsonCount = 0;
+          (function walkAtlas(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, entry.name);
+              if (entry.isDirectory()) walkAtlas(p);
+              else if (p.endsWith('.geojson') || p.endsWith('.json')) {
+                JSON.parse(fs.readFileSync(p, 'utf8'));
+                atlasJsonCount++;
+                if (p.endsWith('.geojson')) geojsonCount++;
+              }
+            }
+          })('data/atlas');
+          if (geojsonCount < 189) {
+            throw new Error('Expected >= 189 upstream GeoJSON snapshots in data/atlas, found ' + geojsonCount);
+          }
+
+          const decoder = new TextDecoder('utf-8', { fatal: true });
+          const hygieneRoots = [
+            'js/tongjian',
+            'scripts/tongjian',
+            'data/tongjian',
+            'css/tongjian_studio.css',
+            'index.html',
+            'manifest.webmanifest',
+            'edgeone.json',
+            '.github/workflows/ci.yml',
+          ];
+          const textExtRe = /\.(js|json|py|css|yml|yaml|md|html|webmanifest)$/i;
+          const issues = [];
+          let checked = 0;
+          function checkFile(filePath) {
+            if (!textExtRe.test(filePath)) return;
+            checked++;
+            const buf = fs.readFileSync(filePath);
+            if (buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF) {
+              issues.push(filePath + ': UTF-8 BOM detected');
+            }
+            try {
+              decoder.decode(buf);
+            } catch (err) {
+              issues.push(filePath + ': invalid UTF-8');
+            }
+            if (buf.includes(0x0D)) {
+              issues.push(filePath + ': CRLF line ending detected');
+            }
+          }
+          for (const root of hygieneRoots) {
+            if (!fs.existsSync(root)) continue;
+            if (fs.statSync(root).isDirectory()) {
+              (function walkText(d) {
+                for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+                  const p = path.join(d, entry.name);
+                  if (entry.isDirectory()) walkText(p);
+                  else checkFile(p);
+                }
+              })(root);
+            } else {
+              checkFile(root);
+            }
+          }
+          if (issues.length > 0) {
+            throw new Error('UTF-8/LF hygiene failed:\n' + issues.join('\n'));
+          }
+          console.log('OK: Protected upstream files valid (' + upstreamJs.length + ' JS, ' + atlasJsonCount + ' data/atlas JSON/GeoJSON) & ' + checked + ' Tongjian files passed UTF-8/LF hygiene.');
+          EOF
+
       - name: Verify content-hash cache-busting stamps are up to date
         run: node scripts/tongjian/stamp_asset_versions.js --check
 

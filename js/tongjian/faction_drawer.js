@@ -37,7 +37,7 @@
 
   const DEFAULT_FACTIONS_URL = 'data/tongjian/factions_zhanguo.json';
 
-  const FACTION_TINTS = Object.freeze({
+  const DEFAULT_FACTION_TINTS = {
     qin: '#3d3934',
     chu: '#2d6b3f',
     zhao: '#b54434',
@@ -55,7 +55,25 @@
     zhongshan: '#4f8f44',
     yiqu: '#c4942b',
     wei_minor: '#5f7d8c',
-  });
+    chu_zhangchu: '#3c7a4e',
+    chu_xichu: '#205b46',
+    han_empire: '#a8362a',
+    xiongnu: '#8f6b32',
+    nanyue: '#2f7f67',
+    minyue: '#3d7c82',
+    sanqin: '#5d534a',
+    dai: '#9c5244',
+  };
+
+  const FACTION_TINTS = Object.freeze(
+    Object.assign(
+      {},
+      DEFAULT_FACTION_TINTS,
+      CATALOG_DATA && CATALOG_DATA.FACTION_TINTS && typeof CATALOG_DATA.FACTION_TINTS === 'object'
+        ? CATALOG_DATA.FACTION_TINTS
+        : null
+    )
+  );
 
   const KNOWN_GENEALOGY_KEYS = Object.freeze({
     qin: 'qin_state',
@@ -74,6 +92,10 @@
     yue: 'yue_state',
     zhongshan: 'zhongshan',
     yiqu: 'yiqu',
+    chu_zhangchu: 'zhangchu',
+    chu_xichu: 'xichu',
+    nanyue: 'nanyue',
+    minyue: 'minyue',
   });
 
   const CANONICAL_MAP_TITLES = Object.freeze({
@@ -94,9 +116,50 @@
     zhongshan: '中山',
     yiqu: '义渠',
     wei_minor: '卫',
+    chu_zhangchu: '楚（张楚 · 怀王）',
+    chu_xichu: '西楚',
+    han_empire: '汉',
+    xiongnu: '匈奴',
+    nanyue: '南越',
+    minyue: '闽越',
+    sanqin: '三秦',
+    dai: '代',
   });
 
   const FACTION_ALIAS_TABLE = Object.freeze({
+    '楚（张楚 · 怀王）': 'chu_zhangchu',
+    '楚(张楚 · 怀王)': 'chu_zhangchu',
+    张楚: 'chu_zhangchu',
+    chu_zhangchu: 'chu_zhangchu',
+    zhangchu: 'chu_zhangchu',
+    '楚（怀王 · 项羽）': 'chu_xichu',
+    '楚(怀王 · 项羽)': 'chu_xichu',
+    西楚: 'chu_xichu',
+    西楚霸王: 'chu_xichu',
+    chu_xichu: 'chu_xichu',
+    xichu: 'chu_xichu',
+    汉: 'han_empire',
+    汉国: 'han_empire',
+    西汉: 'han_empire',
+    汉朝: 'han_empire',
+    han_empire: 'han_empire',
+    匈奴: 'xiongnu',
+    xiongnu: 'xiongnu',
+    南越: 'nanyue',
+    南粤: 'nanyue',
+    南越国: 'nanyue',
+    nanyue: 'nanyue',
+    闽越: 'minyue',
+    闽越国: 'minyue',
+    minyue: 'minyue',
+    三秦: 'sanqin',
+    sanqin: 'sanqin',
+    '赵、代': 'dai',
+    '常山、代': 'dai',
+    代: 'dai',
+    代国: 'dai',
+    dai: 'dai',
+    三齐: 'qi',
     qin: 'qin',
     qin_state: 'qin',
     秦: 'qin',
@@ -196,7 +259,10 @@
         { key: '昭襄王', name: '秦昭襄王', from: -306, to: -251, note: '在位五十六年，用范雎白起破楚拔郢、长平大胜、九鼎入秦' },
         { key: '孝文王', name: '秦孝文王', from: -250, to: -250, note: '正式即位三日而薨，传位子楚' },
         { key: '庄襄王', name: '秦庄襄王', from: -249, to: -247, note: '任吕不韦为相，灭东周公、置三川与太原郡' },
-        { key: '秦王政', name: '秦王政（始皇帝）', from: -246, to: -221, note: '前230—前221年次第灭六国，海内一统' },
+        { key: '秦王政', name: '秦王政（未统一前）', from: -246, to: -222, note: '前238年亲政平嫪毐、罢吕不韦，前230—前222年次第灭韩赵魏楚燕' },
+        { key: '始皇帝', name: '秦始皇帝（嬴政）', from: -221, to: -210, note: '前221年灭齐一统海内，称始皇帝、废分封置郡县、北击匈奴南定百越' },
+        { key: '秦二世', name: '秦二世（胡亥）', from: -209, to: -207, note: '沙丘矫诏嗣立，任赵高行严刑峻法，陈胜吴广起义及巨鹿之败后被弑于望夷宫' },
+        { key: '子婴', name: '秦王子婴', from: -207, to: -207, note: '诛杀赵高，在位四十六日，降刘邦于轵道旁，秦亡' },
       ],
     },
     chu_state: {
@@ -343,7 +409,7 @@
   /**
    * Standardize a raw polity/map title or alias into a canonical factionId (or null if unknown).
    */
-  function normalizeFactionId(rawTitle) {
+  function normalizeFactionId(rawTitle, year) {
     if (typeof rawTitle !== 'string') return null;
     const trimmed = rawTitle.trim();
     if (!trimmed) return null;
@@ -355,6 +421,10 @@
     if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, lower)) {
       return FACTION_ALIAS_TABLE[lower];
     }
+
+    // Route Chu-Han parenthetical Chu titles before paren-stripping so they never collapse into Warring States chu
+    if (/^楚[（(][^）)]*张楚/.test(trimmed)) return 'chu_zhangchu';
+    if (/^楚[（(][^）)]*(?:项羽|西楚)/.test(trimmed)) return 'chu_xichu';
 
     // Strip parenthetical annotations, e.g. "秦（战国）" or "齐国(田齐)"
     const bare = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim();
@@ -375,9 +445,9 @@
    * Resolve a raw polity title against the loaded faction Map, with safe graceful degradation.
    * Never throws on unknown, empty, or malformed input.
    */
-  function resolveFactionRecord(rawTitle, factionMap, fallbackTint) {
+  function resolveFactionRecord(rawTitle, factionMap, fallbackTint, year) {
     const cleanRaw = typeof rawTitle === 'string' ? rawTitle.trim() : '';
-    const factionId = normalizeFactionId(cleanRaw);
+    const factionId = normalizeFactionId(cleanRaw, year);
     const wiki =
       factionId && factionMap && typeof factionMap.get === 'function'
         ? factionMap.get(factionId) || null
@@ -502,16 +572,21 @@
     if (rawTokens.length > 0) {
       const prefix = tableEntry ? tableEntry.prefix : '';
       const rulersDict = tableEntry ? tableEntry.rulers : [];
+      let lastMatchedIdx = -1;
+      const matchedIndices = new Set();
 
-      return rawTokens.map((tok) => {
-        const matched = rulersDict.find(
+      const mapped = rawTokens.map((tok) => {
+        const matchedIdx = rulersDict.findIndex(
           (r) =>
             r.name === tok ||
             r.key === tok ||
             tok.includes(r.key) ||
             r.name.includes(tok)
         );
-        if (matched) {
+        if (matchedIdx >= 0) {
+          const matched = rulersDict[matchedIdx];
+          if (matchedIdx > lastMatchedIdx) lastMatchedIdx = matchedIdx;
+          matchedIndices.add(matchedIdx);
           return {
             name: matched.name,
             from: matched.from,
@@ -536,6 +611,24 @@
           source: 'atlas_genealogy_rulers',
         };
       });
+
+      if (lastMatchedIdx >= 0 && lastMatchedIdx < rulersDict.length - 1) {
+        for (let idx = lastMatchedIdx + 1; idx < rulersDict.length; idx++) {
+          if (matchedIndices.has(idx)) continue;
+          const r = rulersDict[idx];
+          mapped.push({
+            name: r.name,
+            from: r.from,
+            to: r.to,
+            note: r.note || '',
+            personKey: null,
+            isCurrent: yr >= r.from && yr <= r.to,
+            source: 'atlas_genealogy_rulers',
+          });
+        }
+      }
+
+      return mapped;
     }
 
     // 3. Instant fallback while lore_detail.js is still lazy-loading
@@ -1561,7 +1654,7 @@
       }
     }
 
-    const record = resolveFactionRecord(rawTitle, state.factionsById, options.tint);
+    const record = resolveFactionRecord(rawTitle, state.factionsById, options.tint, state.currentYear);
     state.activeRecord = record;
 
     // Switch panel into faction mode (captures savedReaderScrollTop on reader -> faction transition)
@@ -2321,6 +2414,9 @@
 
   return {
     // Pure helpers (unit-testable in Node)
+    FACTION_TINTS,
+    CANONICAL_MAP_TITLES,
+    KNOWN_GENEALOGY_KEYS,
     FACTION_ALIAS_TABLE,
     ZHANGUO_REIGN_TABLE,
     escapeHtml,

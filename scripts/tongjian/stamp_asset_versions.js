@@ -20,6 +20,7 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..', '..');
 const INDEX_PATH = path.join(ROOT, 'index.html');
 const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
+const META_PATH = path.join(ROOT, 'data', 'tongjian', 'catalog_en_meta.json');
 
 const DIRECT_INDEX_ASSETS = [
   'css/tongjian_studio.css',
@@ -48,16 +49,72 @@ const MANIFEST_ICON_ASSETS = [
   'assets/icons/icon-512-maskable.png',
 ];
 
-const DATA_ASSETS = [
+const DEFAULT_REGISTRIES = Object.freeze({
+  fixtures: ['data/tongjian/vol_002_demo.json'],
+  factions: ['data/tongjian/factions_zhanguo.json'],
+  persons: ['data/tongjian/persons_zhanguo.json'],
+});
+
+const FALLBACK_DATA_ASSETS = Object.freeze([
   'data/tongjian/vol_001.json',
   'data/tongjian/vol_002.json',
   'data/tongjian/vol_003.json',
   'data/tongjian/vol_004.json',
   'data/tongjian/vol_005.json',
-  'data/tongjian/vol_002_demo.json',
-  'data/tongjian/factions_zhanguo.json',
-  'data/tongjian/persons_zhanguo.json',
-];
+  ...DEFAULT_REGISTRIES.fixtures,
+  ...DEFAULT_REGISTRIES.factions,
+  ...DEFAULT_REGISTRIES.persons,
+]);
+
+function getDataAssets(metaSource = META_PATH) {
+  let meta = null;
+  if (metaSource && typeof metaSource === 'object') {
+    meta = metaSource;
+  } else {
+    const filePath = typeof metaSource === 'string' && metaSource ? metaSource : META_PATH;
+    if (!fs.existsSync(filePath)) {
+      return FALLBACK_DATA_ASSETS.slice();
+    }
+    meta = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  }
+
+  if (!meta || typeof meta !== 'object') {
+    return FALLBACK_DATA_ASSETS.slice();
+  }
+
+  const out = [];
+  const seen = new Set();
+  const pushUnique = (rel) => {
+    if (typeof rel !== 'string') return;
+    const trimmed = rel.trim();
+    if (!trimmed || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    out.push(trimmed);
+  };
+
+  const volumes = Array.isArray(meta.volumes) ? meta.volumes : [];
+  if (volumes.length === 0) {
+    return FALLBACK_DATA_ASSETS.slice();
+  }
+  for (let i = 0; i < volumes.length; i++) {
+    const v = volumes[i];
+    if (v && typeof v.url === 'string') {
+      pushUnique(v.url);
+    }
+  }
+
+  const registries = meta.registries && typeof meta.registries === 'object' ? meta.registries : null;
+  const groups = ['fixtures', 'factions', 'persons'];
+  for (let g = 0; g < groups.length; g++) {
+    const key = groups[g];
+    const items = registries && Array.isArray(registries[key]) ? registries[key] : DEFAULT_REGISTRIES[key];
+    for (let j = 0; j < items.length; j++) {
+      pushUnique(items[j]);
+    }
+  }
+
+  return out;
+}
 
 const TEXT_EXTS = new Set(['.js', '.css', '.json', '.svg', '.webmanifest', '.html', '.txt', '.md']);
 
@@ -115,8 +172,9 @@ function main() {
     .slice(0, 8);
 
   // 2. Build/check js/tongjian/asset_versions.js before stamping index.html
+  const dataAssets = getDataAssets();
   const dataVersions = {};
-  for (const rel of DATA_ASSETS) {
+  for (const rel of dataAssets) {
     dataVersions[rel] = shortHash(rel);
   }
   const assetVersionsPath = path.join(ROOT, 'js/tongjian/asset_versions.js');
@@ -174,4 +232,18 @@ function main() {
   );
 }
 
-main();
+if (require.main === module) {
+  main();
+} else {
+  module.exports = {
+    ROOT,
+    META_PATH,
+    DIRECT_INDEX_ASSETS,
+    MANIFEST_ICON_ASSETS,
+    DEFAULT_REGISTRIES,
+    FALLBACK_DATA_ASSETS,
+    getDataAssets,
+    shortHash,
+    stampUrlInText,
+  };
+}

@@ -37,7 +37,7 @@
 
   const DEFAULT_PERSONS_URL = 'data/tongjian/persons_zhanguo.json';
 
-  const FACTION_TINTS = Object.freeze({
+  const DEFAULT_FACTION_TINTS = {
     qin: '#3d3934',
     chu: '#2d6b3f',
     zhao: '#b54434',
@@ -46,11 +46,40 @@
     qi: '#2b7270',
     yan: '#365880',
     zhou: '#2585a3',
+    shu: '#8c6239',
+    ba: '#52788a',
     jin: '#6b5344',
     lu: '#5b7052',
+    song: '#8a5a36',
+    zheng: '#1c7eb2',
+    yue: '#4e6da6',
+    zhongshan: '#4f8f44',
+    yiqu: '#c4942b',
     wei_minor: '#5f7d8c',
     song_dyn: '#3c5a77',
-  });
+    chu_zhangchu: '#3c7a4e',
+    chu_xichu: '#205b46',
+    han_empire: '#a8362a',
+    xiongnu: '#8f6b32',
+    nanyue: '#2f7f67',
+    minyue: '#3d7c82',
+    sanqin: '#5d534a',
+    dai: '#9c5244',
+  };
+
+  const FACTION_TINTS = Object.freeze(
+    Object.assign(
+      {},
+      DEFAULT_FACTION_TINTS,
+      CATALOG_DATA && CATALOG_DATA.FACTION_TINTS && typeof CATALOG_DATA.FACTION_TINTS === 'object'
+        ? CATALOG_DATA.FACTION_TINTS
+        : null
+    )
+  );
+
+  const KNOWN_WIKI_FACTIONS = Object.freeze(
+    new Set(['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba'])
+  );
 
   // Upstream Warring States journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
   const LAZY_UPSTREAM_PERSON_KEYS = Object.freeze(new Set([
@@ -113,6 +142,22 @@
 
   function getFactionTint(factionId) {
     return FACTION_TINTS[factionId] || '#7d4e1d';
+  }
+
+  function canJumpToFaction(factionId, factionApi) {
+    if (typeof factionId !== 'string' || !factionId.trim()) return false;
+    const fid = factionId.trim();
+    const api = factionApi !== undefined ? factionApi : getFactionApi();
+    if (api && typeof api.getState === 'function' && typeof api.getFactions === 'function') {
+      const fs = api.getState();
+      if (fs && fs.factionsLoaded) {
+        const list = api.getFactions();
+        if (Array.isArray(list)) {
+          return list.some((f) => f && f.factionId === fid);
+        }
+      }
+    }
+    return KNOWN_WIKI_FACTIONS.has(fid);
   }
 
   function resolvePersonByIdOrName(query, personsById) {
@@ -413,12 +458,7 @@
       })
       .join('');
 
-    const canJumpFaction =
-      person.factionId &&
-      person.factionId !== 'jin' &&
-      person.factionId !== 'wei_minor' &&
-      person.factionId !== 'lu' &&
-      person.factionId !== 'song_dyn';
+    const canJumpFaction = canJumpToFaction(person.factionId);
 
     view.innerHTML = [
       `<div class="tj-per-hero" style="border-left: 4px solid ${escapeHtml(tint)}">`,
@@ -474,7 +514,7 @@
       appearances.length
         ? [
             '  <section class="tj-per-card">',
-            `    <h3 class="tj-per-sec-title">本卷出场编年（${appearances.length} 节）</h3>`,
+            `    <h3 class="tj-per-sec-title">已收录出场编年（${appearances.length} 节）</h3>`,
             `    <div class="tj-per-beat-list">${appHtml}</div>`,
             '  </section>',
           ].join('\n')
@@ -917,11 +957,14 @@
   return {
     DEFAULT_PERSONS_URL,
     FACTION_TINTS,
+    KNOWN_WIKI_FACTIONS,
     LAZY_UPSTREAM_PERSON_KEYS,
     ALIAS_KIND_LABELS,
     RELATION_KIND_LABELS,
     getAliasKindLabel,
     getRelationKindLabel,
+    getFactionTint,
+    canJumpToFaction,
     hasUpstreamPersonProfile,
     resolvePersonByIdOrName,
     buildPersonAppearanceList,

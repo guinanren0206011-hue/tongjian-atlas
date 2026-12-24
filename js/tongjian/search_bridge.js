@@ -43,7 +43,28 @@
     }
   }
 
-  const VOL_NUM_ZH = Object.freeze({ 1: '一', 2: '二', 3: '三', 4: '四', 5: '五' });
+  const CN_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
+  function formatChineseNumeral(n) {
+    if (!Number.isInteger(n) || n <= 0) return String(n === null || n === undefined ? '' : n);
+    if (n < 10) return CN_DIGITS[n];
+    if (n < 20) return n === 10 ? '十' : `十${CN_DIGITS[n % 10]}`;
+    if (n < 100) {
+      const tens = Math.floor(n / 10);
+      const ones = n % 10;
+      return `${CN_DIGITS[tens]}十${ones ? CN_DIGITS[ones] : ''}`;
+    }
+    if (n < 1000) {
+      const hundreds = Math.floor(n / 100);
+      const rem = n % 100;
+      if (rem === 0) return `${CN_DIGITS[hundreds]}百`;
+      if (rem < 10) return `${CN_DIGITS[hundreds]}百零${CN_DIGITS[rem]}`;
+      const tens = Math.floor(rem / 10);
+      const ones = rem % 10;
+      return `${CN_DIGITS[hundreds]}百${CN_DIGITS[tens]}十${ones ? CN_DIGITS[ones] : ''}`;
+    }
+    return String(n);
+  }
 
   const VOL_BEAT_INDEX = (CATALOG_DATA && CATALOG_DATA.BEATS_INDEX) || Object.freeze([]);
   const BUILTIN_BEAT_FALLBACK = VOL_BEAT_INDEX;
@@ -118,6 +139,41 @@
       aliases: ['巴', '巴国', '巴子国'],
       capitals: ['江州', '阆中'],
       enAliases: ['ba', 'state of ba'],
+    },
+    chu_zhangchu: {
+      title: '楚（张楚 · 怀王）',
+      enTitle: 'Zhangchu / King Huai of Chu',
+      aliases: ['张楚', '楚（张楚 · 怀王）', '楚怀王熊心', '后楚'],
+      capitals: ['陈县', '盱眙', '彭城'],
+      enAliases: ['zhangchu', 'king huai of chu'],
+    },
+    chu_xichu: {
+      title: '西楚',
+      enTitle: 'Western Chu (Xiang Yu)',
+      aliases: ['西楚', '西楚霸王', '楚（怀王 · 项羽）'],
+      capitals: ['彭城'],
+      enAliases: ['xichu', 'western chu'],
+    },
+    han_empire: {
+      title: '汉（西汉）',
+      enTitle: 'Han Dynasty (Western Han)',
+      aliases: ['汉', '汉国', '西汉', '汉朝'],
+      capitals: ['南郑', '栎阳', '长安'],
+      enAliases: ['han dynasty', 'western han', 'xihan'],
+    },
+    xiongnu: {
+      title: '匈奴',
+      enTitle: 'Xiongnu',
+      aliases: ['匈奴'],
+      capitals: ['头曼城', '龙城'],
+      enAliases: ['xiongnu'],
+    },
+    nanyue: {
+      title: '南越',
+      enTitle: 'Nanyue Kingdom',
+      aliases: ['南越', '南粤', '南越国'],
+      capitals: ['番禺'],
+      enAliases: ['nanyue'],
     },
   });
 
@@ -480,7 +536,7 @@
       if (!beat || !beat.id || !beat.title) continue;
       const fb = fbById.get(beat.id) || null;
       const vol = Number.isInteger(beat.volume) ? beat.volume : (fb && fb.volume) || 1;
-      const volCn = VOL_NUM_ZH[vol] || String(vol);
+      const volCn = formatChineseNumeral(vol);
       const yrZh = formatYearZh(beat.year);
       const yrEn = formatYearEn(beat.year);
       const titleNorm = applyFallbackT2S(beat.title).toLowerCase();
@@ -860,15 +916,20 @@
   }
 
   function resolveVolumeUrl(volumeNumber, reader) {
-    const catalog =
-      (reader && Array.isArray(reader.VOLUMES_CATALOG) && reader.VOLUMES_CATALOG) ||
-      (CATALOG_DATA && Array.isArray(CATALOG_DATA.VOLUMES_CATALOG) ? CATALOG_DATA.VOLUMES_CATALOG : null);
-    if (catalog) {
-      const hit = catalog.find((v) => v && v.volume === volumeNumber);
+    const catalogs = [];
+    if (CATALOG_DATA && Array.isArray(CATALOG_DATA.VOLUMES_CATALOG)) {
+      catalogs.push(CATALOG_DATA.VOLUMES_CATALOG);
+    }
+    if (reader && Array.isArray(reader.VOLUMES_CATALOG)) {
+      catalogs.push(reader.VOLUMES_CATALOG);
+    }
+    for (let i = 0; i < catalogs.length; i++) {
+      const hit = catalogs[i].find((v) => v && v.volume === volumeNumber);
       if (hit && hit.url) return hit.url;
     }
-    if (volumeNumber === 2) return 'data/tongjian/vol_002.json';
-    if (volumeNumber === 3) return 'data/tongjian/vol_003.json';
+    if (Number.isInteger(volumeNumber) && volumeNumber >= 1) {
+      return `data/tongjian/vol_${String(volumeNumber).padStart(3, '0')}.json`;
+    }
     return 'data/tongjian/vol_001.json';
   }
 
@@ -1037,6 +1098,8 @@
     FACTION_SEARCH_META,
     EN_PERSON_OVERRIDES,
     escapeHtml,
+    formatChineseNumeral,
+    resolveVolumeUrl,
     normalizeQuery,
     parseYearQuery,
     extractSnippet,

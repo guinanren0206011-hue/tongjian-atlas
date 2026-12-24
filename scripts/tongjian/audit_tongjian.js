@@ -32,9 +32,12 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const DATA_DIR = path.join(REPO_ROOT, 'data', 'tongjian');
 
 const SyncCatalog = require('./sync_catalog.js');
+const StampAssets = require('./stamp_asset_versions.js');
 const Schema = require('../../js/tongjian/schema.js');
 const CatalogData = require('../../js/tongjian/catalog_data.js');
 const Reader = require('../../js/tongjian/reader_panel.js');
+const Overlay = require('../../js/tongjian/overlay_layer.js');
+const Faction = require('../../js/tongjian/faction_drawer.js');
 const Graph = require('../../js/tongjian/person_graph.js');
 const About = require('../../js/tongjian/about_modal.js');
 const Search = require('../../js/tongjian/search_bridge.js');
@@ -210,7 +213,10 @@ function main() {
       for (let i = 0; i < beats.length; i++) {
         const b = beats[i];
         if (i > 0) {
-          assert(b.year > beats[i - 1].year, `${label}: non-monotonic year at ${b.id} (${b.year} <= ${beats[i - 1].year})`);
+          assert(
+            b.year >= beats[i - 1].year,
+            `${label}: out-of-order year at ${b.id} (${b.year} < ${beats[i - 1].year})`
+          );
         }
         const placeNames = new Set((b.places || []).map((p) => p && p.name));
         for (const ar of b.arrows || []) {
@@ -340,6 +346,11 @@ function main() {
         for (const bid of j.relatedBeatIds || []) {
           totalFactionBeatLinks++;
           assert(beatById.has(bid), `Dangling relatedBeatId "${bid}" in faction ${f.factionId}/${j.title}`);
+          const beatYear = beatById.get(bid).year;
+          assert(
+            beatYear >= j.yearStart && beatYear <= j.yearEnd,
+            `Faction ${f.factionId}/${j.title} span [${j.yearStart}..${j.yearEnd}] excludes ${bid} (${beatYear})`
+          );
         }
       }
     }
@@ -477,6 +488,10 @@ function main() {
       assert(
         b40.tags.some((t) => t.id === 'tian_wen_mengchang' && t.surface === '孟尝君'),
         'tj_v002_b40 孟尝君 must map to tian_wen_mengchang'
+      );
+      assert(
+        b40.tags.some((t) => t.id === 'tian_wen_mengchang' && t.surface === '薛公'),
+        'tj_v002_b40 薛公 must map to tian_wen_mengchang (not split by 1-char place 薛)'
       );
 
       const v3b04 = renderBeatTags(beatById.get('tj_v003_b04'), personById);
@@ -1276,7 +1291,90 @@ function main() {
       { kind: 'none' }
     );
 
-    return 'XSS + 3-locale About + 46 Search bridge + Unit 0 Reader API assertions';
+    assert(
+      CatalogData.FACTION_TINTS &&
+        CatalogData.FACTION_TINTS.chu_zhangchu &&
+        CatalogData.FACTION_TINTS.chu_xichu &&
+        CatalogData.FACTION_TINTS.han_empire &&
+        CatalogData.FACTION_TINTS.xiongnu,
+      'CatalogData.FACTION_TINTS must expose unified Qin/Chu-Han palette'
+    );
+    assert.strictEqual(
+      Object.keys(CatalogData.BEAT_BY_ID).length,
+      CatalogData.BEATS_INDEX.length,
+      'Derived BEAT_BY_ID length must match BEATS_INDEX'
+    );
+
+    const scopedPersons = new Map([
+      [
+        'chen_sheng_mock',
+        {
+          id: 'chen_sheng_mock',
+          canonicalName: '陈胜',
+          factionId: 'chu_zhangchu',
+          autoMatchForms: ['陈胜'],
+          activeVolumes: [8],
+        },
+      ],
+    ]);
+    const v1Matchers = Reader.buildBeatPersonMatchers({ volume: 1, persons: [] }, scopedPersons);
+    assert.strictEqual(v1Matchers.matchers.length, 0, 'activeVolumes:[8] person must not auto-match in Vol 1');
+    const v8Matchers = Reader.buildBeatPersonMatchers({ volume: 8, persons: [] }, scopedPersons);
+    assert.strictEqual(v8Matchers.matchers.length, 1, 'activeVolumes:[8] person must auto-match in Vol 8');
+    const v1Override = Reader.buildBeatPersonMatchers(
+      { volume: 1, persons: [{ personId: 'chen_sheng_mock', surfaceForms: ['陈胜'] }] },
+      scopedPersons
+    );
+    assert.strictEqual(v1Override.matchers.length, 1, 'Explicit beat.persons override must work across activeVolumes');
+
+    const poly = [
+      [114, 34],
+      [115, 34],
+      [115, 35],
+    ];
+    const mockVol8 = [
+      { id: 'v8_1', year: -209, territoryPatches: [{ id: 'p_daze', mode: 'polygon', fromFaction: '秦', toFaction: '张楚', polygon: poly }] },
+      { id: 'v8_2', year: -209, territoryPatches: [{ id: 'p_zhao', mode: 'polygon', fromFaction: '秦', toFaction: '赵', polygon: poly }] },
+      { id: 'v8_3', year: -209, territoryPatches: [{ id: 'p_qi', mode: 'polygon', fromFaction: '秦', toFaction: '齐', polygon: poly }] },
+    ];
+    assert.deepStrictEqual(
+      Overlay.computeSettledPatches(-209, mockVol8[1], mockVol8).map((p) => p.sourcePatchId),
+      ['p_daze'],
+      'Same-year earlier beat patch must be settled for later same-year beat'
+    );
+    assert.deepStrictEqual(
+      Overlay.computePreConquestMasks(mockVol8[0], mockVol8).map((p) => p.sourcePatchId),
+      ['p_zhao', 'p_qi'],
+      'Same-year later beat patches must be anti-spoiler masked for earlier same-year beat'
+    );
+
+    assert.strictEqual(Faction.normalizeFactionId('楚（张楚 · 怀王）'), 'chu_zhangchu');
+    assert.strictEqual(Faction.normalizeFactionId('楚（怀王 · 项羽）'), 'chu_xichu');
+    assert.strictEqual(Faction.normalizeFactionId('西楚'), 'chu_xichu');
+    assert.strictEqual(Faction.normalizeFactionId('汉'), 'han_empire');
+    assert.strictEqual(Faction.normalizeFactionId('匈奴'), 'xiongnu');
+    assert.strictEqual(Faction.normalizeFactionId('南越'), 'nanyue');
+    assert.strictEqual(Faction.normalizeFactionId('三秦'), 'sanqin');
+    assert.strictEqual(Faction.normalizeFactionId('赵、代'), 'dai');
+    assert.strictEqual(Faction.normalizeFactionId('楚'), 'chu');
+    const qin220 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -220 });
+    assert(qin220.some((m) => m.isCurrent && m.name.includes('始皇帝')), 'Qin -220 must highlight 秦始皇帝');
+    const qin208 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -208 });
+    assert(qin208.some((m) => m.isCurrent && m.name.includes('二世')), 'Qin -208 must highlight 秦二世');
+    const qin207 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -207 });
+    assert(qin207.some((m) => m.isCurrent && m.name.includes('子婴')), 'Qin -207 must highlight 子婴');
+
+    assert.strictEqual(Search.formatChineseNumeral(6), '六');
+    assert.strictEqual(Search.formatChineseNumeral(11), '十一');
+    assert.strictEqual(Search.formatChineseNumeral(105), '一百零五');
+    assert.strictEqual(Search.formatChineseNumeral(294), '二百九十四');
+    assert.strictEqual(Search.resolveVolumeUrl(6), 'data/tongjian/vol_006.json');
+    assert(
+      StampAssets.getDataAssets().includes('data/tongjian/vol_005.json'),
+      'stamp_asset_versions.js must dynamically derive DATA_ASSETS from catalog_en_meta.json'
+    );
+
+    return 'XSS + 3-locale About + 46 Search bridge + Unit 0 & Qin Prep readiness assertions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

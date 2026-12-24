@@ -19,7 +19,7 @@
  * Pure zero-dependency UMD module (Browser: window.TongjianOverlay; Node: CommonJS exports).
  */
 (function (root, factory) {
-  const exported = factory();
+  const exported = factory(root);
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
@@ -32,8 +32,13 @@
       }
     }
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
+
+  const CATALOG_DATA =
+    typeof module === 'object' && module.exports
+      ? require('./catalog_data.js')
+      : (root && root.TongjianCatalogData) || null;
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const MAX_MERCATOR_LAT = 85;
@@ -43,33 +48,83 @@
   const SETTLED_WINDOW_YEARS = 40;
   const CUTOUT_WORLD_RECT = 'M-2000 -2000 H4000 V4000 H-2000 Z';
 
-  // Canonical faction palette aligned verbatim with jiangshan-map's atlas_boot.js
-  const FACTION_TINTS = Object.freeze({
-    秦: '#3d3934',
-    魏: '#7a4988',
-    赵: '#b54434',
-    韩: '#d46b27',
-    齐: '#2b7270',
-    楚: '#2d6b3f',
-    燕: '#365880',
-    蜀: '#8c6239',
-    巴: '#52788a',
-    卫: '#5f7d8c',
-    宋: '#8a5a36',
-    周: '#2585a3',
-    鲁: '#c4516c',
-    郑: '#1c7eb2',
-    越: '#4e6da6',
-    中山: '#4f8f44',
-    义渠: '#c4942b',
-    汉: '#9e352b',
-    西汉: '#9e352b',
-    东汉: '#9e352b',
-    唐: '#b8762c',
-    宋朝: '#3c6e71',
-    明: '#a6382e',
-    清: '#2e5266',
-  });
+  const CATALOG_TINTS =
+    CATALOG_DATA && CATALOG_DATA.FACTION_TINTS && typeof CATALOG_DATA.FACTION_TINTS === 'object'
+      ? CATALOG_DATA.FACTION_TINTS
+      : null;
+
+  const LOCAL_FACTION_TINTS = Object.assign(
+    {
+      qin: '#3d3934',
+      wei: '#7a4988',
+      zhao: '#b54434',
+      han: '#d46b27',
+      qi: '#2b7270',
+      chu: '#2d6b3f',
+      yan: '#365880',
+      shu: '#8c6239',
+      ba: '#52788a',
+      wei_minor: '#5f7d8c',
+      song: '#8a5a36',
+      zhou: '#2585a3',
+      lu: '#c4516c',
+      zheng: '#1c7eb2',
+      yue: '#4e6da6',
+      zhongshan: '#4f8f44',
+      yiqu: '#c4942b',
+      chu_zhangchu: '#3c7a4e',
+      chu_xichu: '#205b46',
+      han_empire: '#a8362a',
+      xiongnu: '#8f6b32',
+      nanyue: '#2f7f67',
+      minyue: '#3d7c82',
+      sanqin: '#5d534a',
+      dai: '#9c5244',
+    },
+    CATALOG_TINTS
+  );
+
+  // Canonical faction palette aligned verbatim with jiangshan-map snapshots and CATALOG_DATA.FACTION_TINTS
+  const FACTION_TINTS = Object.freeze(
+    Object.assign({}, LOCAL_FACTION_TINTS, {
+      秦: LOCAL_FACTION_TINTS.qin,
+      魏: LOCAL_FACTION_TINTS.wei,
+      赵: LOCAL_FACTION_TINTS.zhao,
+      韩: LOCAL_FACTION_TINTS.han,
+      齐: LOCAL_FACTION_TINTS.qi,
+      三齐: LOCAL_FACTION_TINTS.qi,
+      楚: LOCAL_FACTION_TINTS.chu,
+      燕: LOCAL_FACTION_TINTS.yan,
+      蜀: LOCAL_FACTION_TINTS.shu,
+      巴: LOCAL_FACTION_TINTS.ba,
+      卫: LOCAL_FACTION_TINTS.wei_minor,
+      宋: LOCAL_FACTION_TINTS.song,
+      周: LOCAL_FACTION_TINTS.zhou,
+      鲁: LOCAL_FACTION_TINTS.lu,
+      郑: LOCAL_FACTION_TINTS.zheng,
+      越: LOCAL_FACTION_TINTS.yue,
+      中山: LOCAL_FACTION_TINTS.zhongshan,
+      义渠: LOCAL_FACTION_TINTS.yiqu,
+      张楚: LOCAL_FACTION_TINTS.chu_zhangchu,
+      '楚（张楚 · 怀王）': LOCAL_FACTION_TINTS.chu_zhangchu,
+      西楚: LOCAL_FACTION_TINTS.chu_xichu,
+      '楚（怀王 · 项羽）': LOCAL_FACTION_TINTS.chu_xichu,
+      汉: LOCAL_FACTION_TINTS.han_empire,
+      西汉: LOCAL_FACTION_TINTS.han_empire,
+      东汉: '#9e352b',
+      匈奴: LOCAL_FACTION_TINTS.xiongnu,
+      南越: LOCAL_FACTION_TINTS.nanyue,
+      闽越: LOCAL_FACTION_TINTS.minyue,
+      三秦: LOCAL_FACTION_TINTS.sanqin,
+      代: LOCAL_FACTION_TINTS.dai,
+      '赵、代': LOCAL_FACTION_TINTS.dai,
+      '常山、代': LOCAL_FACTION_TINTS.dai,
+      唐: '#b8762c',
+      宋朝: '#3c6e71',
+      明: '#a6382e',
+      清: '#2e5266',
+    })
+  );
 
   function getFactionTint(factionName, fallback = '#6b645c') {
     if (!factionName || typeof factionName !== 'string') return fallback;
@@ -306,6 +361,7 @@
 
   /**
    * Compute settled past conquests (baked natively into base map, no highlight cue).
+   * Supports multiple beats sharing the same year via original array order (_idx).
    */
   function computeSettledPatches(referenceYear, currentBeat, volumeBeats, windowYears = SETTLED_WINDOW_YEARS) {
     if (!Number.isInteger(referenceYear) || !Array.isArray(volumeBeats)) {
@@ -318,17 +374,29 @@
     );
     const currentBeatId = currentBeat && currentBeat.id ? currentBeat.id : null;
 
-    const sorted = volumeBeats
-      .filter((b) => b && Number.isInteger(b.year))
-      .slice()
-      .sort((a, b) => a.year - b.year);
+    const sorted = [];
+    for (let idx = 0; idx < volumeBeats.length; idx++) {
+      const b = volumeBeats[idx];
+      if (b && Number.isInteger(b.year)) {
+        sorted.push({ beat: b, _idx: idx });
+      }
+    }
+    sorted.sort((a, b) => (a.beat.year - b.beat.year) || (a._idx - b._idx));
+
+    const currentIdx = currentBeat
+      ? sorted.findIndex((entry) =>
+          currentBeatId ? entry.beat.id === currentBeatId : entry.beat === currentBeat
+        )
+      : -1;
 
     const byId = new Map();
     for (let i = 0; i < sorted.length; i++) {
-      const pastBeat = sorted[i];
+      const pastBeat = sorted[i].beat;
       if (currentBeatId && pastBeat.id === currentBeatId) continue;
+      if (currentBeat && pastBeat === currentBeat) continue;
       const dt = referenceYear - pastBeat.year;
-      if (currentBeat ? (dt <= 0 || dt > windowYears) : (dt < 0 || dt > windowYears)) continue;
+      if (dt < 0 || dt > windowYears) continue;
+      if (currentBeat && dt === 0 && !(currentIdx >= 0 && i < currentIdx)) continue;
       if (!Array.isArray(pastBeat.territoryPatches)) continue;
 
       for (let j = 0; j < pastBeat.territoryPatches.length; j++) {
@@ -351,6 +419,7 @@
   /**
    * Compute anti-spoiler pre-conquest native base-map regions (territories not yet conquered
    * at referenceYear, painted cleanly in original owner's base color with ZERO stickers).
+   * Supports same-year later beats when rendering a beat directly (referenceYearOverride === null).
    */
   function computePreConquestMasks(currentBeat, volumeBeats, windowYears = SPOILER_WINDOW_YEARS, referenceYearOverride = null) {
     const refYear = Number.isInteger(referenceYearOverride)
@@ -366,14 +435,21 @@
         .map((p) => p && p.id)
         .filter(Boolean)
     );
+    const currentBeatId = currentBeat && currentBeat.id ? currentBeat.id : null;
+    const currentIdx = currentBeat
+      ? volumeBeats.findIndex((b) => b && (currentBeatId ? b.id === currentBeatId : b === currentBeat))
+      : -1;
 
     const masks = [];
     const seenIds = new Set();
     for (let i = 0; i < volumeBeats.length; i++) {
       const futureBeat = volumeBeats[i];
       if (!futureBeat || !Number.isInteger(futureBeat.year)) continue;
+      if (currentBeatId && futureBeat.id === currentBeatId) continue;
+      if (currentBeat && futureBeat === currentBeat) continue;
       const dt = futureBeat.year - refYear;
-      if (dt <= 0 || dt > windowYears) continue;
+      if (dt < 0 || dt > windowYears) continue;
+      if (dt === 0 && !(referenceYearOverride === null && currentIdx >= 0 && i > currentIdx)) continue;
       if (!Array.isArray(futureBeat.territoryPatches)) continue;
 
       for (let j = 0; j < futureBeat.territoryPatches.length; j++) {

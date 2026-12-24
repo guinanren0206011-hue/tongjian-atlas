@@ -1278,7 +1278,7 @@ _JY_EXPLICIT_MARKER_RE = re.compile(
 )
 _JY_HEADER_PAREN_YEAR_RE = re.compile(r"[（(][^）)]*(?:前\s*\d+|公元\s*\d+)[^）)]*[）)]\s*$")
 _JY_ERA_IN_HEADER_RE = re.compile(
-    r"(?:周纪[一二三四五六七八九十]+\s+)?((?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,6})?[元一二三四五六七八九十廿卅]+年)"
+    r"(?:[\u4e00-\u9fff]{1,2}纪[一二三四五六七八九十百]+\s+)?((?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,6})?[元一二三四五六七八九十廿卅]+年)"
 )
 _JY_KING_PREFIX_RE = re.compile(
     r"^((?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主))[元一二三四五六七八九十廿卅]+年$"
@@ -1492,26 +1492,31 @@ def _group_jy_by_year(jy_blocks: List[Dict[str, Any]]) -> Dict[int, Dict[str, An
 
 
 def align_passages(
-    ws_paragraphs: List[Dict[str, Any]], jy_blocks: List[Dict[str, Any]]
+    ws_paragraphs: List[Dict[str, Any]],
+    jy_blocks: List[Dict[str, Any]],
+    allow_duplicate_years: bool = False,
 ) -> List[Dict[str, Any]]:
     """Align Wikisource paragraphs (with Hu notes) with JY0284 vernacular translations.
 
     Uses exact year alignment (aggregating all JY0284 translations per year) when Wikisource
-    passages have unique years; falls back to 1-to-1 bigram alignment otherwise.
+    passages have unique years; when `allow_duplicate_years=True`, preserves multi-beat-per-year
+    passage order while distributing same-year JY0284 blocks by classical bigram containment;
+    falls back to 1-to-1 bigram alignment otherwise.
     """
     if not ws_paragraphs and jy_blocks:
-        by_year = _group_jy_by_year(jy_blocks)
-        if by_year:
-            return [
-                {
-                    "heading": item["heading"],
-                    "eraLabel": item["eraLabel"],
-                    "year": item["year"],
-                    "segments": [{"type": "text", "content": item["classical"]}],
-                    "translation": item["translation"],
-                }
-                for _, item in sorted(by_year.items(), key=lambda kv: kv[0])
-            ]
+        if not allow_duplicate_years:
+            by_year = _group_jy_by_year(jy_blocks)
+            if by_year:
+                return [
+                    {
+                        "heading": item["heading"],
+                        "eraLabel": item["eraLabel"],
+                        "year": item["year"],
+                        "segments": [{"type": "text", "content": item["classical"]}],
+                        "translation": item["translation"],
+                    }
+                    for _, item in sorted(by_year.items(), key=lambda kv: kv[0])
+                ]
         return [
             {
                 "heading": b.get("heading", ""),
@@ -1523,34 +1528,114 @@ def align_passages(
             for b in jy_blocks
         ]
 
-    # Exact-year fast path when every Wikisource passage maps to a distinct historical year
+    # Exact-year fast path when every Wikisource passage maps to a historical year
     ws_years = [
         p.get("year") if p.get("year") is not None else extract_year_from_text(p.get("heading", ""))
         for p in ws_paragraphs
     ]
     jy_by_year = _group_jy_by_year(jy_blocks)
+    has_unique_years = len(set(ws_years)) == len(ws_years)
     if (
         ws_years
         and all(y is not None for y in ws_years)
-        and len(set(ws_years)) == len(ws_years)
+        and (has_unique_years or allow_duplicate_years)
         and jy_by_year
         and any(y in jy_by_year for y in ws_years)
     ):
-        aligned_by_year: List[Dict[str, Any]] = []
-        for para, yr in zip(ws_paragraphs, ws_years):
-            matched = jy_by_year.get(yr)  # type: ignore[arg-type]
-            heading = para.get("heading", "") or (matched.get("heading", "") if matched else "")
-            era_label = para.get("eraLabel", "") or (matched.get("eraLabel", "") if matched else "")
-            aligned_by_year.append(
+        if has_unique_years:
+            aligned_by_year: List[Dict[str, Any]] = []
+            for para, yr in zip(ws_paragraphs, ws_years):
+                matched = jy_by_year.get(yr)  # type: ignore[arg-type]
+                heading = para.get("heading", "") or (matched.get("heading", "") if matched else "")
+                era_label = para.get("eraLabel", "") or (matched.get("eraLabel", "") if matched else "")
+                aligned_by_year.append(
+                    {
+                        "heading": heading,
+                        "eraLabel": era_label,
+                        "year": yr,
+                        "segments": para["segments"],
+                        "translation": matched.get("translation", "") if matched else "",
+                    }
+                )
+            return aligned_by_year
+
+        # Multi-beat-per-year alignment: preserve input order cleanly; unique years use full year
+        # translations, while duplicate-year passages distribute same-year JY blocks in order.
+        indices_by_year: Dict[int, List[int]] = {}
+        for idx, yr in enumerate(ws_years):
+            indices_by_year.setdefault(yr, []).append(idx)  # type: ignore[arg-type]
+
+        jy_list_by_year: Dict[int, List[Dict[str, Any]]] = {}
+        for b in jy_blocks:
+            y = b.get("year")
+            if y is not None:
+                jy_list_by_year.setdefault(y, []).append(b)
+
+        trans_by_ws_idx: Dict[int, List[str]] = {i: [] for i in range(len(ws_paragraphs))}
+        meta_by_ws_idx: Dict[int, Dict[str, Any]] = {}
+
+        for yr, ws_idxs in indices_by_year.items():
+            if len(ws_idxs) == 1:
+                matched = jy_by_year.get(yr)
+                if matched:
+                    meta_by_ws_idx[ws_idxs[0]] = matched
+                    if matched.get("translation"):
+                        trans_by_ws_idx[ws_idxs[0]].append(matched["translation"])
+                continue
+
+            yr_jy_blocks = jy_list_by_year.get(yr, [])
+            if not yr_jy_blocks:
+                continue
+
+            ws_grams_list = [
+                _char_bigrams(
+                    "".join(s["content"] for s in ws_paragraphs[i]["segments"] if s["type"] == "text")
+                )
+                for i in ws_idxs
+            ]
+            last_slot = 0
+            for j_pos, jb in enumerate(yr_jy_blocks):
+                j_grams = _char_bigrams(jb.get("classical", ""))
+                best_slot = -1
+                best_score = 0.0
+                if j_grams:
+                    for slot, p_grams in enumerate(ws_grams_list):
+                        if not p_grams:
+                            continue
+                        inter = len(j_grams & p_grams)
+                        score = inter / max(1, len(j_grams))
+                        if score > best_score or (
+                            score > 0.0 and score == best_score and slot >= last_slot and best_slot < last_slot
+                        ):
+                            best_score = score
+                            best_slot = slot
+                if best_slot < 0 or best_score < 0.15:
+                    if len(yr_jy_blocks) == len(ws_idxs):
+                        best_slot = j_pos
+                    else:
+                        best_slot = last_slot
+                last_slot = best_slot
+                target_ws_idx = ws_idxs[best_slot]
+                if target_ws_idx not in meta_by_ws_idx:
+                    meta_by_ws_idx[target_ws_idx] = jb
+                if jb.get("translation"):
+                    trans_by_ws_idx[target_ws_idx].append(jb["translation"])
+
+        aligned_multi: List[Dict[str, Any]] = []
+        for idx, (para, yr) in enumerate(zip(ws_paragraphs, ws_years)):
+            meta_src = meta_by_ws_idx.get(idx) or jy_by_year.get(yr)  # type: ignore[arg-type]
+            heading = para.get("heading", "") or (meta_src.get("heading", "") if meta_src else "")
+            era_label = para.get("eraLabel", "") or (meta_src.get("eraLabel", "") if meta_src else "")
+            aligned_multi.append(
                 {
                     "heading": heading,
                     "eraLabel": era_label,
                     "year": yr,
                     "segments": para["segments"],
-                    "translation": matched.get("translation", "") if matched else "",
+                    "translation": "\n\n".join(trans_by_ws_idx[idx]),
                 }
             )
-        return aligned_by_year
+        return aligned_multi
 
     jy_grams = [_char_bigrams(b["classical"]) for b in jy_blocks]
     used_jy = set()
@@ -2011,10 +2096,11 @@ def enrich_volume_beats(
         return volume_obj
 
     for beat in volume_obj.get("beats", []):
+        beat_id = beat.get("id")
         yr = beat.get("year")
-        if yr is None:
-            continue
-        extra = table.get(str(yr))
+        extra = table.get(str(beat_id)) if beat_id else None
+        if not isinstance(extra, dict) and yr is not None:
+            extra = table.get(str(yr))
         if not isinstance(extra, dict):
             continue
         old_title = beat.get("title")
@@ -2110,6 +2196,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--prompt-out", type=str, default="", help="Optional output path for rendered prompt markdown")
     parser.add_argument("--llm-api-url", type=str, default=os.environ.get("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions"))
     parser.add_argument("--llm-model", type=str, default=os.environ.get("OPENAI_MODEL", "gpt-4o-mini"))
+    parser.add_argument("--allow-duplicate-years", action="store_true", help="Preserve multi-beat-per-year ordering during passage alignment")
     parser.add_argument("--skip-validate", action="store_true", help="Skip automatic validate_volume.js check")
     args = parser.parse_args(argv)
 
@@ -2166,7 +2253,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ws_paragraphs = parse_wikisource_html(ws_html, converter) if ws_html else []
     ws_grouped = group_passages_by_year(ws_paragraphs, volume_title=args.title) if ws_paragraphs else []
     jy_blocks = parse_jy0284_markdown(jy_md, converter) if jy_md else []
-    aligned = align_passages(ws_grouped, jy_blocks)
+    aligned = align_passages(ws_grouped, jy_blocks, allow_duplicate_years=args.allow_duplicate_years)
     t_parse_ms = (time.perf_counter() - t0) * 1000.0
 
     prompt_text = render_extraction_prompt(args.volume, args.title, aligned)

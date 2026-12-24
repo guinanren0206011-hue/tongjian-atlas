@@ -17,39 +17,98 @@ const path = require('path');
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const DATA_DIR = path.join(REPO_ROOT, 'data', 'tongjian');
 const META_PATH = path.join(DATA_DIR, 'catalog_en_meta.json');
-const FACTIONS_PATH = path.join(DATA_DIR, 'factions_zhanguo.json');
-const PERSONS_PATH = path.join(DATA_DIR, 'persons_zhanguo.json');
+const DEFAULT_FACTION_REGISTRIES = ['data/tongjian/factions_zhanguo.json'];
+const DEFAULT_PERSON_REGISTRIES = ['data/tongjian/persons_zhanguo.json'];
 const OUTPUT_PATH = path.join(REPO_ROOT, 'js', 'tongjian', 'catalog_data.js');
 
-const DEFAULT_VOLUME_SPECS = [
-  {
-    id: 'vol_001',
-    volume: 1,
-    url: 'data/tongjian/vol_001.json',
-    labelTemplate: '卷一 · 周纪一（{beatCount}节完整）',
-    isDemo: false,
-  },
-  {
-    id: 'vol_002',
-    volume: 2,
-    url: 'data/tongjian/vol_002.json',
-    labelTemplate: '卷二 · 周纪二（{beatCount}节完整）',
-    isDemo: false,
-  },
-  {
-    id: 'vol_003',
-    volume: 3,
-    url: 'data/tongjian/vol_003.json',
-    labelTemplate: '卷三 · 周纪三（{beatCount}节完整）',
-    isDemo: false,
-  },
-];
+const OPTIONAL_VOLUME_ABOUT_FIELDS = Object.freeze([
+  'subtitleZh',
+  'subtitleTw',
+  'subtitleEn',
+  'badgeZh',
+  'badgeTw',
+  'badgeEn',
+  'aboutDetailZh',
+  'aboutDetailTw',
+  'aboutDetailEn',
+]);
+
+const FACTION_TINTS = Object.freeze({
+  qin: '#3d3934',
+  chu: '#2d6b3f',
+  chu_zhangchu: '#3c7a4e',
+  chu_xichu: '#205b46',
+  han_empire: '#a8362a',
+  zhao: '#b54434',
+  wei: '#7a4988',
+  han: '#d46b27',
+  qi: '#2b7270',
+  yan: '#365880',
+  zhou: '#2585a3',
+  shu: '#8c6239',
+  ba: '#52788a',
+  zheng: '#1c7eb2',
+  lu: '#c4516c',
+  song: '#8a5a36',
+  song_state: '#8a5a36',
+  yue: '#4e6da6',
+  zhongshan: '#4f8f44',
+  yiqu: '#c4942b',
+  wei_minor: '#5f7d8c',
+  jin: '#6b5344',
+  song_dyn: '#3c5a77',
+  xiongnu: '#8f6b32',
+  nanyue: '#2f7f67',
+  minyue: '#3d7c82',
+  sanqin: '#5d534a',
+  dai: '#9c5244',
+});
+
+function discoverFallbackVolumeSpecs() {
+  if (!fs.existsSync(DATA_DIR)) return [];
+  return fs
+    .readdirSync(DATA_DIR)
+    .filter((name) => /^vol_\d{3}\.json$/.test(name))
+    .sort()
+    .map((name) => {
+      const m = /^vol_(\d{3})\.json$/.exec(name);
+      const volume = parseInt(m[1], 10);
+      return {
+        id: `vol_${m[1]}`,
+        volume,
+        url: `data/tongjian/${name}`,
+        labelTemplate: `卷${volume}（{beatCount}节完整）`,
+        isDemo: false,
+      };
+    });
+}
 
 function readJson(filePath) {
   if (!fs.existsSync(filePath)) {
     throw new Error(`Missing required data file: ${path.relative(REPO_ROOT, filePath)}`);
   }
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+function readRegistryItems(relPaths, wrapperKey, idKey) {
+  const out = [];
+  const seenIds = new Set();
+  for (let i = 0; i < relPaths.length; i++) {
+    const rel = relPaths[i];
+    if (typeof rel !== 'string' || !rel.trim()) continue;
+    const obj = readJson(path.join(REPO_ROOT, rel.trim()));
+    const list = Array.isArray(obj) ? obj : Array.isArray(obj[wrapperKey]) ? obj[wrapperKey] : [];
+    for (let j = 0; j < list.length; j++) {
+      const item = list[j];
+      const itemId = item && typeof item[idKey] === 'string' ? item[idKey].trim() : '';
+      if (itemId) {
+        if (seenIds.has(itemId)) continue;
+        seenIds.add(itemId);
+      }
+      out.push(item);
+    }
+  }
+  return out;
 }
 
 function countHuNotes(beats) {
@@ -77,24 +136,24 @@ function extractPlaceNames(places) {
   return out;
 }
 
-function buildCatalogModel() {
-  const meta = readJson(META_PATH);
-  const factionsObj = readJson(FACTIONS_PATH);
-  const personsObj = readJson(PERSONS_PATH);
+function buildCatalogModel(options = null) {
+  const meta = options && options.meta && typeof options.meta === 'object' ? options.meta : readJson(META_PATH);
+  const registries = meta.registries && typeof meta.registries === 'object' ? meta.registries : null;
+  const factionPaths =
+    registries && Array.isArray(registries.factions) && registries.factions.length > 0
+      ? registries.factions
+      : DEFAULT_FACTION_REGISTRIES;
+  const personPaths =
+    registries && Array.isArray(registries.persons) && registries.persons.length > 0
+      ? registries.persons
+      : DEFAULT_PERSON_REGISTRIES;
 
-  const volumeSpecs = Array.isArray(meta.volumes) && meta.volumes.length > 0 ? meta.volumes : DEFAULT_VOLUME_SPECS;
+  const factionsList = readRegistryItems(factionPaths, 'factions', 'factionId');
+  const personsList = readRegistryItems(personPaths, 'persons', 'id');
+
+  const volumeSpecs =
+    Array.isArray(meta.volumes) && meta.volumes.length > 0 ? meta.volumes : discoverFallbackVolumeSpecs();
   const beatMetaMap = meta.beats && typeof meta.beats === 'object' ? meta.beats : {};
-
-  const factionsList = Array.isArray(factionsObj)
-    ? factionsObj
-    : Array.isArray(factionsObj.factions)
-      ? factionsObj.factions
-      : [];
-  const personsList = Array.isArray(personsObj)
-    ? personsObj
-    : Array.isArray(personsObj.persons)
-      ? personsObj.persons
-      : [];
 
   const volumesCatalog = [];
   const beatsIndex = [];
@@ -137,6 +196,12 @@ function buildCatalogModel() {
       yearEnd,
       isDemo,
     };
+    for (let k = 0; k < OPTIONAL_VOLUME_ABOUT_FIELDS.length; k++) {
+      const field = OPTIONAL_VOLUME_ABOUT_FIELDS[k];
+      if (typeof spec[field] === 'string' && spec[field].trim().length > 0) {
+        volEntry[field] = spec[field].trim();
+      }
+    }
     volumesCatalog.push(volEntry);
 
     perVolume[volumeNum] = {
@@ -207,6 +272,7 @@ function buildCatalogModel() {
     VOLUMES_CATALOG: volumesCatalog,
     BEATS_INDEX: beatsIndex,
     BEAT_BY_ID: beatById,
+    FACTION_TINTS: Object.assign({}, FACTION_TINTS),
     STATS: stats,
   };
 }
@@ -221,14 +287,15 @@ function indentJson(value, spaces) {
 
 function generateCatalogSource(model) {
   const data = model || buildCatalogModel();
+  const factionTints = data.FACTION_TINTS && typeof data.FACTION_TINTS === 'object' ? data.FACTION_TINTS : FACTION_TINTS;
   const lines = [
     '/**',
     ' * AUTO-GENERATED SINGLE-SOURCE CATALOG — DO NOT EDIT BY HAND.',
     ' * Regenerate via: node scripts/tongjian/sync_catalog.js',
     ' * Verify parity via: node scripts/tongjian/sync_catalog.js --check',
     ' *',
-    ' * Derived deterministically from data/tongjian/vol_001.json, vol_002.json,',
-    ' * vol_003.json, factions_zhanguo.json, persons_zhanguo.json, and catalog_en_meta.json.',
+    ' * Derived deterministically from data/tongjian/vol_*.json, factions_zhanguo.json,',
+    ' * persons_zhanguo.json, and catalog_en_meta.json.',
     ' * Pure zero-dependency UMD module (Browser: window.TongjianCatalogData | Node: CommonJS).',
     ' */',
     '(function (root, factory) {',
@@ -255,7 +322,21 @@ function generateCatalogSource(model) {
     '',
     `  const BEATS_INDEX = deepFreeze(${indentJson(data.BEATS_INDEX, 2)});`,
     '',
-    `  const BEAT_BY_ID = deepFreeze(${indentJson(data.BEAT_BY_ID, 2)});`,
+    '  const BEAT_BY_ID = {};',
+    '  for (let i = 0; i < BEATS_INDEX.length; i++) {',
+    '    const b = BEATS_INDEX[i];',
+    '    BEAT_BY_ID[b.id] = {',
+    '      id: b.id,',
+    '      volume: b.volume,',
+    '      volumeUrl: b.volumeUrl,',
+    '      year: b.year,',
+    '      eraLabel: b.eraLabel,',
+    '      title: b.title,',
+    '    };',
+    '  }',
+    '  deepFreeze(BEAT_BY_ID);',
+    '',
+    `  const FACTION_TINTS = deepFreeze(${indentJson(factionTints, 2)});`,
     '',
     `  const STATS = deepFreeze(${indentJson(data.STATS, 2)});`,
     '',
@@ -263,6 +344,7 @@ function generateCatalogSource(model) {
     '    VOLUMES_CATALOG,',
     '    BEATS_INDEX,',
     '    BEAT_BY_ID,',
+    '    FACTION_TINTS,',
     '    STATS,',
     '  });',
     '});',
@@ -315,6 +397,8 @@ if (require.main === module) {
     REPO_ROOT,
     OUTPUT_PATH,
     META_PATH,
+    FACTION_TINTS,
+    OPTIONAL_VOLUME_ABOUT_FIELDS,
     buildCatalogModel,
     generateCatalogSource,
   };

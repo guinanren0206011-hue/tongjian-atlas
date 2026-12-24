@@ -581,8 +581,18 @@
       return { matchers: [], skipForms: [] };
     }
 
+    const beatVolume = beat && Number.isInteger(beat.volume) ? beat.volume : null;
+
     // 1. Unambiguous global autoMatchForms
     byId.forEach((person) => {
+      if (
+        beatVolume !== null &&
+        Array.isArray(person.activeVolumes) &&
+        person.activeVolumes.length > 0 &&
+        !person.activeVolumes.includes(beatVolume)
+      ) {
+        return;
+      }
       const forms = Array.isArray(person.autoMatchForms) ? person.autoMatchForms : [];
       for (let i = 0; i < forms.length; i++) {
         const surface = typeof forms[i] === 'string' ? forms[i].trim() : '';
