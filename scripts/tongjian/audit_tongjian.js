@@ -102,7 +102,11 @@ const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   鄢: '韩颍川鄢陵 (tj_v003_b02) vs 楚别都鄢/今湖北宜城东南 (tj_v004_b19)',
   西河: '魏西河/今陕西韩城合阳 (tj_v001_b01/b14) vs 汉西河郡/赵北鄂尔多斯黄河东缘 (tj_v004_b02)',
   中阳: '西河郡中阳/今山西孝义 (tj_v004_b13) vs 燕属中阳(中人亭)/今河北唐县西北 (tj_v005_b08)',
-  南阳: '秦南阳郡/治宛·今河南南阳 (tj_v005_b01) vs 韩河内南阳/脩武野王一带 (tj_v005_b10)',
+  南阳: '秦南阳郡/治宛·今河南南阳 (tj_v005_b01) vs 韩河内南阳/脩武野王一带 (tj_v005_b10, tj_v006_b25)',
+  武遂: '韩河东武遂/今山西垣曲临汾界 (tj_v003_b12/v4) vs 燕易州武遂/今河北徐水西 (tj_v006_b12)',
+  长平: '赵上党长平/今山西高平 (tj_v005_b12) vs 魏汝南长平/今河南西华东北 (tj_v006_b14)',
+  平阳: '晋河东平阳/今山西临汾 (tj_v001..v5) vs 赵魏郡平阳/今河北临漳西 (tj_v006_b22/b23)',
+  武城: '秦魏河西武城/今陕西华州东 (tj_v001..v5) vs 赵邺县武城/今河北磁县西南 (tj_v006_b23)',
 });
 
 function readJson(relPath) {
@@ -983,14 +987,10 @@ function main() {
         assert(html.includes(token), `Missing required attribution "${token}" in about_modal.js (${loc})`);
       }
       assert(html.includes(String(CatalogData.STATS.personCount)), `Missing dynamic personCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[2].beatCount)), `Missing dynamic Vol 2 beatCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[2].huNoteCount)), `Missing dynamic Vol 2 huNoteCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[3].beatCount)), `Missing dynamic Vol 3 beatCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[3].huNoteCount)), `Missing dynamic Vol 3 huNoteCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[4].beatCount)), `Missing dynamic Vol 4 beatCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[4].huNoteCount)), `Missing dynamic Vol 4 huNoteCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[5].beatCount)), `Missing dynamic Vol 5 beatCount in about_modal.js (${loc})`);
-      assert(html.includes(String(CatalogData.STATS.perVolume[5].huNoteCount)), `Missing dynamic Vol 5 huNoteCount in about_modal.js (${loc})`);
+      for (const volStats of Object.values(CatalogData.STATS.perVolume)) {
+        assert(html.includes(String(volStats.beatCount)), `Missing dynamic Vol ${volStats.volume} beatCount in about_modal.js (${loc})`);
+        assert(html.includes(String(volStats.huNoteCount)), `Missing dynamic Vol ${volStats.volume} huNoteCount in about_modal.js (${loc})`);
+      }
     }
 
     const catalog = { persons, beats: allBeats, factions };
@@ -1027,6 +1027,12 @@ function main() {
     assert.strictEqual(Search.searchTongjianCatalog('窃符救赵', catalog)[0].beatId, 'tj_v005_b14');
     assert.strictEqual(Search.searchTongjianCatalog('奇货可居', catalog)[0].beatId, 'tj_v005_b15');
     assert.strictEqual(Search.searchTongjianCatalog('秦灭西周', catalog)[0].beatId, 'tj_v005_b16');
+    assert.strictEqual(Search.searchTongjianCatalog('郑国渠', catalog)[0].beatId, 'tj_v006_b10');
+    assert.strictEqual(Search.searchTongjianCatalog('谏逐客书', catalog)[0].beatId, 'tj_v006_b19');
+    assert.strictEqual(Search.searchTongjianCatalog('内史腾灭韩', catalog)[0].beatId, 'tj_v006_b26');
+    assert.strictEqual(Search.searchTongjianCatalog('王翦灭赵', catalog)[0].beatId, 'tj_v006_b28');
+    assert.strictEqual(Search.searchTongjianCatalog('Zhengguo Canal', catalog, { locale: 'en' })[0].beatId, 'tj_v006_b10');
+    assert.strictEqual(Search.searchTongjianCatalog('Conquest of Han', catalog, { locale: 'en' })[0].beatId, 'tj_v006_b26');
     assert.strictEqual(Search.searchTongjianCatalog('司马错', catalog)[0].personId, 'sima_cuo');
     assert.strictEqual(Search.searchTongjianCatalog('平原君', catalog)[0].personId, 'zhao_sheng_pingyuan');
     assert.strictEqual(Search.searchTongjianCatalog('宣太后', catalog)[0].personId, 'xuan_taihou');
@@ -1133,14 +1139,19 @@ function main() {
     const v5b12Text = (beatById.get('tj_v005_b12').segments || []).map((s) => s.content || '').join('');
     assert(v5b12Text.includes('亡一裨将、四尉') && !v5b12Text.includes('止一裨将'), 'tj_v005_b12 must read 亡一裨将、四尉');
     for (const { data: volObj } of liveVolumes) {
-      if (volObj.volume !== 4 && volObj.volume !== 5) continue;
+      if (volObj.volume < 4) continue;
       for (const b of volObj.beats) {
+        const segText = (b.segments || []).map((s) => s.content || '').join('');
+        assert(!segText.includes('□') && !segText.includes('\ufffd'), `Unresolved OCR box/replacement glyph in ${b.id} segments`);
         const tr = b.translation || '';
         assert(!/[\u4e00-\u9fff][ \t]+[\u4e00-\u9fff]/.test(tr), `Stray CJK space in ${b.id} translation`);
         assert(!/[a-zA-Z\u00C0-\u024F]/.test(tr), `Stray Latin/pinyin character in ${b.id} translation`);
         assert(!tr.includes('、、'), `Dropped-char double comma in ${b.id} translation`);
       }
     }
+    const v6b01 = renderBeatTags(beatById.get('tj_v006_b01'), personById);
+    assert(!v6b01.tags.some((t) => t.id === 'chu_long'), 'tj_v006_b01 曹触龙 must NOT mislink to chu_long');
+    assert(v6b01.html.includes('曹触龙断于军'), 'tj_v006_b01 曹触龙断于军 must remain unsplit plain text');
     assert(!(beatById.get('tj_v004_b14').translation || '').includes('封乐为昌国君'), 'tj_v004_b14 must read 乐毅');
     assert(!(beatById.get('tj_v004_b15').translation || '').includes('杀王之乱'), 'tj_v004_b15 must read 杀湣王之乱');
     assert(!(beatById.get('tj_v004_b21').translation || '').includes('魏安王'), 'tj_v004_b21 must read 魏安厘王');
@@ -1344,8 +1355,13 @@ function main() {
     );
     assert.deepStrictEqual(
       Overlay.computePreConquestMasks(mockVol8[0], mockVol8).map((p) => p.sourcePatchId),
-      ['p_zhao', 'p_qi'],
-      'Same-year later beat patches must be anti-spoiler masked for earlier same-year beat'
+      ['p_qi', 'p_zhao'],
+      'Same-year later beat patches must be anti-spoiler masked farthest-first so nearer event owner wins'
+    );
+    assert.deepStrictEqual(
+      Overlay.buildPolityCutoutPaths(['M0 0L1 1Z', '', 'M0 0L1 1Z', 'M2 2L3 3Z']),
+      ['M0 0L1 1Z', 'M2 2L3 3Z'],
+      'buildPolityCutoutPaths must deduplicate and drop empty cutout paths'
     );
 
     assert.strictEqual(Faction.normalizeFactionId('楚（张楚 · 怀王）'), 'chu_zhangchu');
@@ -1370,11 +1386,11 @@ function main() {
     assert.strictEqual(Search.formatChineseNumeral(294), '二百九十四');
     assert.strictEqual(Search.resolveVolumeUrl(6), 'data/tongjian/vol_006.json');
     assert(
-      StampAssets.getDataAssets().includes('data/tongjian/vol_005.json'),
-      'stamp_asset_versions.js must dynamically derive DATA_ASSETS from catalog_en_meta.json'
+      StampAssets.getDataAssets().includes('data/tongjian/vol_006.json'),
+      'stamp_asset_versions.js must dynamically derive vol_006.json from catalog_en_meta.json'
     );
 
-    return 'XSS + 3-locale About + 46 Search bridge + Unit 0 & Qin Prep readiness assertions';
+    return 'XSS + 3-locale About + 52 Search bridge + Unit 0 & Qin Prep readiness assertions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

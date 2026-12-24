@@ -1177,6 +1177,83 @@ async function runSuite() {
     assert.strictEqual(p0LiveRegCheck.modeAfterReclick, 'faction', 'Clicking #tj-tab-faction became a dead no-op after person handoff');
     console.log('[PASS] P0 live regressions (Clan Tree isolation, Faction->Person->Escape->Faction handoff)');
 
+    // 3b. Base-territory boolean-union <mask> & single-pass group compositing (no double-multiply overlaps)
+    const compCheck = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_006.json', { initialIndex: 0, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v006_b01') break;
+        await new Promise((r) => setTimeout(r, 80));
+      }
+      await new Promise((r) => setTimeout(r, 650));
+
+      const inspect = () => {
+        const baseGrp = document.getElementById('tongjian-base-territory');
+        const grpStyle = baseGrp ? getComputedStyle(baseGrp) : null;
+        const paths = baseGrp ? Array.from(baseGrp.querySelectorAll('path')) : [];
+        const stages = paths.map((p) =>
+          p.classList.contains('tj-base-prespoiler') ? 0 : p.classList.contains('tj-base-settled') ? 1 : 2
+        );
+        let stageMonotonic = true;
+        for (let i = 1; i < stages.length; i++) {
+          if (stages[i] < stages[i - 1]) stageMonotonic = false;
+        }
+        const badChildStyle = paths.some((p) => {
+          const cs = getComputedStyle(p);
+          return cs.fillOpacity !== '1' || cs.mixBlendMode !== 'normal' || cs.stroke !== 'none';
+        });
+        const holes = document.querySelectorAll('#tj-polity-cutout-holes path').length;
+        const pols = Array.from(document.querySelectorAll('#grp-polities .polity-shape'));
+        const maskedPols = pols.filter((p) => p.getAttribute('mask') === 'url(#tj-polity-cutout-mask)').length;
+        const clippedPols = pols.filter((p) => p.hasAttribute('clip-path')).length;
+        return {
+          grpOpacity: grpStyle ? parseFloat(grpStyle.opacity) : null,
+          grpBlend: grpStyle ? grpStyle.mixBlendMode : null,
+          pathCount: paths.length,
+          stageMonotonic,
+          badChildStyle,
+          holes,
+          polTotal: pols.length,
+          maskedPols,
+          clippedPols,
+        };
+      };
+
+      const b01 = inspect();
+      window.TongjianOverlay.setFlipPhase('before');
+      await new Promise((r) => setTimeout(r, 60));
+      const activeBeforeFill = (document.querySelector('#tongjian-base-territory .tj-base-active') || {}).getAttribute
+        ? document.querySelector('#tongjian-base-territory .tj-base-active').getAttribute('fill')
+        : null;
+      window.TongjianOverlay.setFlipPhase('after');
+      await new Promise((r) => setTimeout(r, 60));
+      const activeAfterFill = (document.querySelector('#tongjian-base-territory .tj-base-active') || {}).getAttribute
+        ? document.querySelector('#tongjian-base-territory .tj-base-active').getAttribute('fill')
+        : null;
+
+      window.TongjianReader.selectBeat(14);
+      await new Promise((r) => setTimeout(r, 650));
+      const b15 = inspect();
+      return { b01, b15, activeBeforeFill, activeAfterFill };
+    })()`);
+    for (const [tag, res] of [
+      ['Vol 6 -255', compCheck.b01],
+      ['Vol 6 -241', compCheck.b15],
+    ]) {
+      assert(Math.abs(res.grpOpacity - 0.3) < 0.02, `${tag}: expected group opacity ~0.30, got ${res.grpOpacity}`);
+      assert.strictEqual(res.grpBlend, 'multiply', `${tag}: expected group mix-blend-mode multiply, got ${res.grpBlend}`);
+      assert.strictEqual(res.badChildStyle, false, `${tag}: child .polity-shape must render opaque/normal/no-stroke`);
+      assert.strictEqual(res.stageMonotonic, true, `${tag}: base territory paint order must be prespoiler -> settled -> active`);
+      assert(res.holes >= 9, `${tag}: expected >= 9 boolean-union mask holes, got ${res.holes}`);
+      assert(res.polTotal > 0 && res.maskedPols === res.polTotal, `${tag}: all upstream polities must bind #tj-polity-cutout-mask`);
+      assert.strictEqual(res.clippedPols, 0, `${tag}: legacy even-odd clip-path must not be attached`);
+    }
+    assert(
+      compCheck.activeBeforeFill && compCheck.activeAfterFill && compCheck.activeBeforeFill !== compCheck.activeAfterFill,
+      `setFlipPhase before/after must switch active polygon fill (${compCheck.activeBeforeFill} -> ${compCheck.activeAfterFill})`
+    );
+    console.log('[PASS] Base-territory boolean-union <mask> & single-pass group compositing (0 overlap stacking)');
+
     // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
     const chainCheck = await cdp.evalExpr(`(async () => {
       await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_001.json', { initialIndex: 0, syncMap: true });

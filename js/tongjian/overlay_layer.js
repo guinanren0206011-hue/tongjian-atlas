@@ -4,11 +4,11 @@
  * Dual-layer SVG architecture (ZERO modifications to data/atlas/ snapshots):
  *   1. Event-Driven Native Base Territory Layer (<g id="tongjian-base-territory">):
  *      - Inserted directly after <g id="grp-polities"> (BELOW rivers, prefectures, polity labels, and cities)
- *      - Uses an even-odd <clipPath id="tj-polity-cutout-clip"> on upstream .polity-shape paths so
- *        overridden territories reveal pristine terrain relief underneath without double-multiply artifacts
- *      - Paints settled past conquests, active flipping territories, and future un-annexed territories
- *        using upstream's exact native `.polity-shape` fill/multiply styling so the BASE MAP ITSELF
- *        evolves per event instead of per coarse upstream multi-year phase
+ *      - Uses a boolean-union SVG <mask id="tj-polity-cutout-mask"> on upstream .polity-shape paths so
+ *        overlapping polygon cutouts never suffer even-odd parity inversion
+ *      - Paints opaque child polygons in strict ownership order (prespoiler farthest->nearest, settled
+ *        oldest->newest, active topmost) and applies group-level opacity + multiply ONCE on
+ *        #tongjian-base-territory so overlapping territory patches never double-multiply or bleed through
  *   2. Transient Tactical Overlay Layer (<g id="tongjian-overlay">):
  *      - Mounted at top of #camera-rig; appears ONLY for the active event and vanishes completely
  *        once the event passes
@@ -461,22 +461,39 @@
           id: `prespoiler_${p.id}`,
           sourcePatchId: p.id,
           futureYear: futureBeat.year,
+          _beatIdx: i,
+          _patchIdx: j,
           faction: p.fromFaction,
           tint: getFactionTint(p.fromFaction),
           polygon: p.polygon,
         });
       }
     }
-    return masks;
+    // Paint farthest-future prespoilers first so the nearest future beat's pre-conquest owner wins
+    masks.sort((a, b) => (b.futureYear - a.futureYear) || (b._beatIdx - a._beatIdx) || (a._patchIdx - b._patchIdx));
+    return masks.map(({ _beatIdx, _patchIdx, ...entry }) => entry);
   }
 
   /**
-   * Build the combined even-odd SVG cutout path string for <clipPath id="tj-polity-cutout-clip">.
-   * Returns empty string when there are no polygon cutouts (so upstream polities stay unclipped).
+   * Deduplicate non-empty SVG path strings for the boolean-union <mask id="tj-polity-cutout-mask">.
    */
+  function buildPolityCutoutPaths(pathDList) {
+    if (!Array.isArray(pathDList) || pathDList.length === 0) return [];
+    const seen = new Set();
+    const out = [];
+    for (let i = 0; i < pathDList.length; i++) {
+      const d = typeof pathDList[i] === 'string' ? pathDList[i].trim() : '';
+      if (!d || seen.has(d)) continue;
+      seen.add(d);
+      out.push(d);
+    }
+    return out;
+  }
+
   function buildPolityCutoutPath(pathDList) {
-    if (!Array.isArray(pathDList) || pathDList.length === 0) return '';
-    return `${CUTOUT_WORLD_RECT} ${pathDList.join(' ')}`;
+    const unique = buildPolityCutoutPaths(pathDList);
+    if (unique.length === 0) return '';
+    return `${CUTOUT_WORLD_RECT} ${unique.join(' ')}`;
   }
 
   /* --------------------------------------------------------------------------
@@ -2059,25 +2076,6 @@
     suppressDuplicateBaseCities(doc, summary.activePlaces);
 
     if (!preserveBaseTerritory) {
-      const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
-      for (let i = 0; i < settledList.length; i++) {
-        const item = settledList[i];
-        const geom = buildPolygonGeometry(projector, item.polygon);
-        if (!geom) continue;
-        summary.cutoutPaths.push(geom.pathD);
-        createSvgEl(doc, 'path', {
-          d: geom.pathD,
-          class: 'polity-shape rival tj-base-settled',
-          'data-settled-id': item.id,
-          'data-source-patch-id': item.sourcePatchId,
-          'data-faction': item.faction,
-          'data-conquered-year': String(item.conqueredYear),
-          fill: item.tint,
-          stroke: item.tint,
-        }, baseHost);
-        summary.settledCount++;
-      }
-
       const preMasks = computePreConquestMasks(beat, volumeBeats);
       for (let i = 0; i < preMasks.length; i++) {
         const mask = preMasks[i];
@@ -2092,9 +2090,28 @@
           'data-faction': mask.faction,
           'data-future-year': String(mask.futureYear),
           fill: mask.tint,
-          stroke: mask.tint,
+          stroke: 'none',
         }, baseHost);
         summary.preSpoilerCount++;
+      }
+
+      const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
+      for (let i = 0; i < settledList.length; i++) {
+        const item = settledList[i];
+        const geom = buildPolygonGeometry(projector, item.polygon);
+        if (!geom) continue;
+        summary.cutoutPaths.push(geom.pathD);
+        createSvgEl(doc, 'path', {
+          d: geom.pathD,
+          class: 'polity-shape rival tj-base-settled',
+          'data-settled-id': item.id,
+          'data-source-patch-id': item.sourcePatchId,
+          'data-faction': item.faction,
+          'data-conquered-year': String(item.conqueredYear),
+          fill: item.tint,
+          stroke: 'none',
+        }, baseHost);
+        summary.settledCount++;
       }
     }
 
@@ -2634,7 +2651,8 @@
     mounted: false,
     overlayRoot: null,
     baseTerritoryGroup: null,
-    cutoutClipPathEl: null,
+    cutoutMaskEl: null,
+    cutoutHolesGroup: null,
     defsGroup: null,
     patchesGroup: null,
     arrowsGroup: null,
@@ -2647,7 +2665,7 @@
     volumeBeats: [],
     currentBeat: null,
     currentYear: null,
-    activeCutoutD: '',
+    activeCutoutPaths: [],
     flipPhase: 'after',
     flipTimer: null,
     bootRetryTimer: null,
@@ -2683,11 +2701,29 @@
       '#grp-settlements .settlement-node.tj-base-suppressed .pass-gate-icon {',
       '  display: none !important;',
       '}',
-      '#tongjian-base-territory { pointer-events: none; }',
-      '#tongjian-base-territory .tj-base-settled,',
-      '#tongjian-base-territory .tj-base-prespoiler { stroke-opacity: 0.25; }',
+      '#tongjian-base-territory {',
+      '  pointer-events: none;',
+      '  opacity: 0.35;',
+      '  mix-blend-mode: normal;',
+      '}',
+      '#atlas-svg.terrain-active #tongjian-base-territory {',
+      '  opacity: 0.30;',
+      '  mix-blend-mode: multiply;',
+      '}',
+      '#atlas-svg.has-corridor-focus #tongjian-base-territory {',
+      '  opacity: 0.20;',
+      '}',
+      '#tongjian-base-territory.has-polity-focus {',
+      '  opacity: 0.56;',
+      '}',
+      '#tongjian-base-territory .polity-shape {',
+      '  fill-opacity: 1 !important;',
+      '  mix-blend-mode: normal !important;',
+      '  stroke: none !important;',
+      '  stroke-opacity: 0 !important;',
+      '}',
       '#tongjian-base-territory .tj-base-active {',
-      '  transition: fill 0.68s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.68s cubic-bezier(0.22, 1, 0.36, 1);',
+      '  transition: fill 0.68s cubic-bezier(0.22, 1, 0.36, 1);',
       '}',
       '#tongjian-overlay { pointer-events: none; }',
       '#tongjian-overlay .tj-ov-place { pointer-events: auto; cursor: pointer; }',
@@ -2877,29 +2913,44 @@
     );
   }
 
-  /**
-   * Apply even-odd clipPath cutout directly onto leaf `.polity-shape` paths inside #grp-polities
-   * so mix-blend-mode: multiply with #grp-terrain remains 100% intact (no group isolation!).
-   */
-  function applyPolityCutoutClip(cutoutD) {
-    state.activeCutoutD = cutoutD || '';
+  function syncPolityMaskAttributes() {
     if (typeof document === 'undefined') return;
-
-    if (state.cutoutClipPathEl) {
-      state.cutoutClipPathEl.setAttribute('d', state.activeCutoutD);
-    }
-
     const grpPolities = document.getElementById('grp-polities');
     if (!grpPolities) return;
 
+    const hasMask = state.activeCutoutPaths.length > 0;
     const shapes = grpPolities.querySelectorAll('.polity-shape');
     for (let i = 0; i < shapes.length; i++) {
-      if (state.activeCutoutD) {
-        shapes[i].setAttribute('clip-path', 'url(#tj-polity-cutout-clip)');
+      shapes[i].removeAttribute('clip-path');
+      if (hasMask) {
+        shapes[i].setAttribute('mask', 'url(#tj-polity-cutout-mask)');
       } else {
-        shapes[i].removeAttribute('clip-path');
+        shapes[i].removeAttribute('mask');
       }
     }
+  }
+
+  /**
+   * Apply a boolean-union SVG <mask> cutout onto leaf `.polity-shape` paths inside #grp-polities.
+   * Painting each polygon black inside a white mask produces an exact geometric union regardless of
+   * winding order or overlap count, eliminating even-odd parity inversions.
+   */
+  function applyPolityCutoutMask(cutoutPaths) {
+    state.activeCutoutPaths = buildPolityCutoutPaths(cutoutPaths);
+    if (typeof document === 'undefined') return;
+
+    if (state.cutoutHolesGroup) {
+      clearGroup(state.cutoutHolesGroup);
+      for (let i = 0; i < state.activeCutoutPaths.length; i++) {
+        createSvgEl(document, 'path', {
+          d: state.activeCutoutPaths[i],
+          fill: '#000000',
+          stroke: 'none',
+        }, state.cutoutHolesGroup);
+      }
+    }
+
+    syncPolityMaskAttributes();
   }
 
   /**
@@ -2946,7 +2997,7 @@
     const grpPolities = document.getElementById('grp-polities');
     if (grpPolities) {
       const polObs = new MutationObserver(() => {
-        if (state.activeCutoutD) applyPolityCutoutClip(state.activeCutoutD);
+        if (state.activeCutoutPaths.length > 0) syncPolityMaskAttributes();
       });
       polObs.observe(grpPolities, { childList: true, subtree: true });
     }
@@ -3166,27 +3217,40 @@
     const host = cameraRig || svg;
     if (!host) return false;
 
-    // 1. Ensure <clipPath id="tj-polity-cutout-clip"> exists in #atlas-svg > defs
-    if (svg && !state.cutoutClipPathEl) {
+    // 1. Ensure boolean-union <mask id="tj-polity-cutout-mask"> exists in #atlas-svg > defs
+    if (svg && !state.cutoutHolesGroup) {
       let svgDefs = svg.querySelector('defs');
       if (!svgDefs) {
         svgDefs = createSvgEl(document, 'defs', {}, null);
         svg.insertBefore(svgDefs, svg.firstChild);
       }
-      let clip = document.getElementById('tj-polity-cutout-clip');
-      if (!clip) {
-        clip = createSvgEl(document, 'clipPath', {
-          id: 'tj-polity-cutout-clip',
-          clipPathUnits: 'userSpaceOnUse',
+      let mask = document.getElementById('tj-polity-cutout-mask');
+      if (!mask) {
+        mask = createSvgEl(document, 'mask', {
+          id: 'tj-polity-cutout-mask',
+          maskUnits: 'userSpaceOnUse',
+          maskContentUnits: 'userSpaceOnUse',
+          x: '-2000',
+          y: '-2000',
+          width: '6000',
+          height: '6000',
         }, svgDefs);
-        state.cutoutClipPathEl = createSvgEl(document, 'path', {
-          id: 'tj-polity-cutout-path',
-          'clip-rule': 'evenodd',
-          d: '',
-        }, clip);
+        createSvgEl(document, 'rect', {
+          x: '-2000',
+          y: '-2000',
+          width: '6000',
+          height: '6000',
+          fill: '#ffffff',
+        }, mask);
+        state.cutoutHolesGroup = createSvgEl(document, 'g', {
+          id: 'tj-polity-cutout-holes',
+        }, mask);
       } else {
-        state.cutoutClipPathEl = clip.querySelector('#tj-polity-cutout-path') || clip.firstChild;
+        state.cutoutHolesGroup = mask.querySelector('#tj-polity-cutout-holes') || createSvgEl(document, 'g', {
+          id: 'tj-polity-cutout-holes',
+        }, mask);
       }
+      state.cutoutMaskEl = mask;
     }
 
     // 2. Ensure <g id="tongjian-base-territory"> is mounted RIGHT AFTER #grp-polities (below rivers/cities!)
@@ -3439,26 +3503,6 @@
 
     const cutoutPaths = [];
 
-    const settledList = computeSettledPatches(year, null, state.volumeBeats);
-    let settledCount = 0;
-    for (let i = 0; i < settledList.length; i++) {
-      const item = settledList[i];
-      const geom = buildPolygonGeometry(app.projector, item.polygon);
-      if (!geom) continue;
-      cutoutPaths.push(geom.pathD);
-      createSvgEl(document, 'path', {
-        d: geom.pathD,
-        class: 'polity-shape rival tj-base-settled',
-        'data-settled-id': item.id,
-        'data-source-patch-id': item.sourcePatchId,
-        'data-faction': item.faction,
-        'data-conquered-year': String(item.conqueredYear),
-        fill: item.tint,
-        stroke: item.tint,
-      }, state.baseTerritoryGroup);
-      settledCount++;
-    }
-
     const preMasks = computePreConquestMasks(null, state.volumeBeats, SPOILER_WINDOW_YEARS, year);
     let preCount = 0;
     for (let i = 0; i < preMasks.length; i++) {
@@ -3474,12 +3518,32 @@
         'data-faction': mask.faction,
         'data-future-year': String(mask.futureYear),
         fill: mask.tint,
-        stroke: mask.tint,
+        stroke: 'none',
       }, state.baseTerritoryGroup);
       preCount++;
     }
 
-    applyPolityCutoutClip(buildPolityCutoutPath(cutoutPaths));
+    const settledList = computeSettledPatches(year, null, state.volumeBeats);
+    let settledCount = 0;
+    for (let i = 0; i < settledList.length; i++) {
+      const item = settledList[i];
+      const geom = buildPolygonGeometry(app.projector, item.polygon);
+      if (!geom) continue;
+      cutoutPaths.push(geom.pathD);
+      createSvgEl(document, 'path', {
+        d: geom.pathD,
+        class: 'polity-shape rival tj-base-settled',
+        'data-settled-id': item.id,
+        'data-source-patch-id': item.sourcePatchId,
+        'data-faction': item.faction,
+        'data-conquered-year': String(item.conqueredYear),
+        fill: item.tint,
+        stroke: 'none',
+      }, state.baseTerritoryGroup);
+      settledCount++;
+    }
+
+    applyPolityCutoutMask(cutoutPaths);
     syncMapKeyEventHeader();
 
     if (state.overlayRoot) {
@@ -3588,7 +3652,7 @@
       viewportWidth: vw,
     });
 
-    applyPolityCutoutClip(buildPolityCutoutPath(summary.cutoutPaths));
+    applyPolityCutoutMask(summary.cutoutPaths);
     syncMapKeyEventHeader();
 
     state.placeNodesByName = summary.placeNodesByName;
@@ -3657,7 +3721,7 @@
     if (typeof document !== 'undefined') {
       suppressDuplicateBaseCities(document, []);
     }
-    applyPolityCutoutClip('');
+    applyPolityCutoutMask([]);
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
@@ -3774,6 +3838,7 @@
     resolvePlaceCoordSync,
     computeSettledPatches,
     computePreConquestMasks,
+    buildPolityCutoutPaths,
     buildPolityCutoutPath,
     estimatePillWidth,
     makeBox,

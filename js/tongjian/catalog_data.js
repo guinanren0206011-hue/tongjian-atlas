@@ -132,6 +132,27 @@
       "aboutDetailZh": "涵盖阏与之战与范雎远交近攻、触龙说太后、上党之变与长平之战、毛遂自荐、鲁仲连义不帝秦、信陵君窃符救赵解邯郸围、吕不韦奇货可居及秦灭西周（《周纪》全五卷完结）。",
       "aboutDetailTw": "涵蓋閼與之戰與范雎遠交近攻、觸龍說太后、上黨之變與長平之戰、毛遂自薦、魯仲連義不帝秦、信陵君竊符救趙解邯鄲圍、呂不韋奇貨可居及秦滅西周（《周紀》全五卷完結）。",
       "aboutDetailEn": "covering the Battle of Eyu, Fan Ju’s distant-allies strategy, Chu Long advising Queen Dowager Zhao, Shangdang & the Battle of Changping, Mao Sui, Lu Zhonglian, Lord Xinling’s relief of Handan, Lu Buwei backing Yiren, and Qin’s conquest of Western Zhou (completing all five Zhou Chronicles)."
+    },
+    {
+      "id": "vol_006",
+      "url": "data/tongjian/vol_006.json",
+      "volume": 6,
+      "title": "资治通鉴 · 卷6 · 秦纪一",
+      "label": "卷六 · 秦纪一（28节完整）",
+      "beatCount": 28,
+      "huNoteCount": 371,
+      "yearStart": -255,
+      "yearEnd": -228,
+      "isDemo": false,
+      "subtitleZh": "秦纪一",
+      "subtitleTw": "秦紀一",
+      "subtitleEn": "Qin Chronicles I",
+      "badgeZh": "卷六 · 完整版",
+      "badgeTw": "卷六 · 完整版",
+      "badgeEn": "Vol. 6 · Full",
+      "aboutDetailZh": "涵盖蔡泽代范雎、荀卿论兵、吕不韦灭东周置三川郡、信陵君河外破秦、郑国渠、李牧破匈奴与宜安败秦、秦王政亲政平嫪毐、李斯《谏逐客书》、韩非使秦遇害、内史腾灭韩、王翦克邯郸灭赵及荆轲入秦。",
+      "aboutDetailTw": "涵蓋蔡澤代范雎、荀卿論兵、呂不韋滅東周置三川郡、信陵君河外破秦、鄭國渠、李牧破匈奴與宜安敗秦、秦王政親政平嫪毐、李斯《諫逐客書》、韓非使秦遇害、內史騰滅韓、王翦克邯鄲滅趙及荊軻入秦。",
+      "aboutDetailEn": "Covers Cai Ze succeeding Fan Ju, Xunzi on warfare, Lu Buwei ending Eastern Zhou, Xinling's victory outside Hangu, the Zhengguo Canal, Li Mu routing the Xiongnu and Qin at Yi'an, Ying Zheng suppressing Lao Ai, Li Si's Memorial Against Expelling Guests, Han Fei's death, Qin's conquests of Han and Zhao, and Jing Ke's mission to Qin."
     }
   ]);
 
@@ -2756,6 +2777,695 @@
         "阳城",
         "邯郸"
       ]
+    },
+    {
+      "id": "tj_v006_b01",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -255,
+      "eraLabel": "秦昭襄王五十二年",
+      "title": "蔡泽代范睢相秦、荀卿议兵任兰陵令、秦迁西周公与楚迁鲁于莒",
+      "shortTitle": "蔡泽相秦·楚迁鲁于莒",
+      "enTitle": "Cai Ze Succeeds Fan Ju, Xunzi on Warfare & Qin Takes Zhou Treasures",
+      "enAliases": [
+        "cai ze",
+        "fan ju",
+        "xunzi",
+        "xun kuang",
+        "chunshen",
+        "lanling"
+      ],
+      "places": [
+        "咸阳",
+        "河东",
+        "邯郸",
+        "兰陵",
+        "蓟",
+        "西周",
+        "𢠸狐",
+        "曲阜",
+        "莒"
+      ]
+    },
+    {
+      "id": "tj_v006_b02",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -254,
+      "eraLabel": "秦昭襄王五十三年",
+      "title": "秦将摎伐魏取吴城与韩魏朝服听令",
+      "shortTitle": "摎伐魏取吴城",
+      "enTitle": "Qin Takes Wucheng from Wei & Han Pays Court to Qin",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "吴城",
+        "大梁",
+        "新郑"
+      ]
+    },
+    {
+      "id": "tj_v006_b03",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -253,
+      "eraLabel": "秦昭襄王五十四年",
+      "title": "秦昭襄王郊见上帝于雍与楚迁都巨阳",
+      "shortTitle": "秦郊雍·楚迁巨阳",
+      "enTitle": "King Zhaoxiang Sacrifices at Yong & Chu Moves to Juyang",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "雍",
+        "陈",
+        "巨阳"
+      ]
+    },
+    {
+      "id": "tj_v006_b04",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -252,
+      "eraLabel": "秦昭襄王五十五年",
+      "title": "魏执杀卫怀君并立魏婿卫元君",
+      "shortTitle": "魏杀卫怀君立元君",
+      "enTitle": "Wei Kills Lord Huai of Wey & Installs Lord Yuan",
+      "enAliases": [],
+      "places": [
+        "大梁",
+        "濮阳"
+      ]
+    },
+    {
+      "id": "tj_v006_b05",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -251,
+      "eraLabel": "秦昭襄王五十六年",
+      "title": "秦昭襄王薨孝文王立、廉颇大破燕栗腹围蓟与平原君卒",
+      "shortTitle": "昭王薨·廉颇破燕围蓟",
+      "enTitle": "Death of King Zhaoxiang, Lian Po Crushes Yan Invasion & Death of Lord Pingyuan",
+      "enAliases": [
+        "lian po",
+        "li fu",
+        "jiang qu",
+        "lord pingyuan",
+        "king xiaowen"
+      ],
+      "places": [
+        "咸阳",
+        "蓟",
+        "鄗",
+        "代",
+        "宋子",
+        "邯郸",
+        "新郑"
+      ]
+    },
+    {
+      "id": "tj_v006_b06",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -250,
+      "eraLabel": "秦孝文王元年",
+      "title": "秦孝文王三日薨庄襄王立与鲁仲连射书助田单克聊城",
+      "shortTitle": "鲁仲连射书克聊城",
+      "enTitle": "King Zhuangxiang Ascends & Lu Zhonglian's Arrow Letter at Liaocheng",
+      "enAliases": [
+        "king zhuangxiang",
+        "lu zhonglian",
+        "liaocheng",
+        "tian dan",
+        "zishun"
+      ],
+      "places": [
+        "咸阳",
+        "临淄",
+        "聊城",
+        "蓟",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v006_b07",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -249,
+      "eraLabel": "秦庄襄王元年",
+      "title": "吕不韦灭东周、蒙骜取成皋荥阳置三川郡与楚灭鲁",
+      "shortTitle": "灭东周置三川·楚灭鲁",
+      "enTitle": "Lu Buwei Ends Eastern Zhou, Qin Creates Sanchuan Commandery & Chu Conquers Lu",
+      "enAliases": [
+        "eastern zhou",
+        "lu buwei",
+        "marquis wenxin",
+        "sanchuan",
+        "end of zhou",
+        "chu conquers lu"
+      ],
+      "places": [
+        "咸阳",
+        "洛阳",
+        "巩",
+        "阳人聚",
+        "成皋",
+        "荥阳",
+        "新郑",
+        "陈",
+        "曲阜",
+        "卞"
+      ]
+    },
+    {
+      "id": "tj_v006_b08",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -248,
+      "eraLabel": "秦庄襄王二年",
+      "title": "蒙骜伐赵取榆次狼孟三十七城与春申君改封江东城吴",
+      "shortTitle": "蒙骜取榆次·春申城吴",
+      "enTitle": "Meng Ao Takes 37 Zhao Cities & Lord Chunshen Moves Fief to Wu",
+      "enAliases": [
+        "meng ao",
+        "chunshen",
+        "lord chunshen",
+        "jiangdong"
+      ],
+      "places": [
+        "咸阳",
+        "晋阳",
+        "榆次",
+        "狼孟",
+        "邯郸",
+        "淮北",
+        "吴"
+      ]
+    },
+    {
+      "id": "tj_v006_b09",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -247,
+      "eraLabel": "秦庄襄王三年",
+      "title": "王龁置太原郡、信陵君五国河外破秦与秦王政即位",
+      "shortTitle": "信陵破秦·秦王政立",
+      "enTitle": "Lord Xinling Routs Qin Outside Hangu Pass & Ying Zheng Ascends Qin Throne",
+      "enAliases": [
+        "lord xinling",
+        "hewai",
+        "hangu pass",
+        "ying zheng",
+        "qin shi huang",
+        "taiyuan",
+        "suo gao"
+      ],
+      "places": [
+        "咸阳",
+        "上党",
+        "太原",
+        "晋阳",
+        "高都",
+        "汲",
+        "大梁",
+        "河外",
+        "函谷关",
+        "管",
+        "安陵",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v006_b10",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -246,
+      "eraLabel": "秦始皇帝元年",
+      "title": "蒙骜击定晋阳与水工郑国凿泾洛修郑国渠",
+      "shortTitle": "定晋阳·凿郑国渠",
+      "enTitle": "Jinyang Pacified & Construction of the Zhengguo Canal",
+      "enAliases": [
+        "zhengguo canal",
+        "zheng guo",
+        "guanzhong"
+      ],
+      "places": [
+        "咸阳",
+        "晋阳",
+        "新郑",
+        "仲山",
+        "泾水",
+        "洛水"
+      ]
+    },
+    {
+      "id": "tj_v006_b11",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -245,
+      "eraLabel": "秦始皇帝二年",
+      "title": "秦麃公攻卷、廉颇取繁阳奔魏与郭开毁颇老死寿春",
+      "shortTitle": "麃公攻卷·廉颇奔魏",
+      "enTitle": "Lian Po Flees to Wei, Guo Kai Slanders Him & Death at Shouchun",
+      "enAliases": [
+        "lian po",
+        "guo kai",
+        "king daoxiang"
+      ],
+      "places": [
+        "咸阳",
+        "卷",
+        "邯郸",
+        "繁阳",
+        "大梁",
+        "寿春"
+      ]
+    },
+    {
+      "id": "tj_v006_b12",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -244,
+      "eraLabel": "秦始皇帝三年",
+      "title": "蒙骜伐韩十二城、李牧取燕武遂方城与雁门大破匈奴",
+      "shortTitle": "李牧破匈奴·取燕二城",
+      "enTitle": "Li Mu Crushes the Xiongnu & Northern Great Walls of Qin, Zhao and Yan",
+      "enAliases": [
+        "li mu",
+        "xiongnu",
+        "great wall",
+        "yanmen",
+        "yiqu",
+        "qin kai"
+      ],
+      "places": [
+        "咸阳",
+        "新郑",
+        "邯郸",
+        "武遂",
+        "方城",
+        "蓟",
+        "鴈门",
+        "代郡",
+        "云中",
+        "阴山",
+        "高阙",
+        "陇西",
+        "上郡",
+        "上谷",
+        "襄平"
+      ]
+    },
+    {
+      "id": "tj_v006_b13",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -243,
+      "eraLabel": "秦始皇帝四年",
+      "title": "蒙骜伐魏取畼有诡、秦蝗疫纳粟拜爵与魏景湣王立",
+      "shortTitle": "蒙骜取畼·纳粟拜爵",
+      "enTitle": "Meng Ao Strikes Wei, Qin Grain-for-Rank Edict & King Jingmin of Wei Ascends",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "畼",
+        "有诡",
+        "大梁",
+        "邯郸"
+      ]
+    },
+    {
+      "id": "tj_v006_b14",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -242,
+      "eraLabel": "秦始皇帝五年",
+      "title": "蒙骜取魏三十城置东郡与赵庞煖破杀燕将剧辛",
+      "shortTitle": "秦置东郡·庞煖杀剧辛",
+      "enTitle": "Qin Creates Eastern Commandery from Wei & Zhao's Pang Nuan Slays Ju Xin",
+      "enAliases": [
+        "dongjun",
+        "eastern commandery",
+        "pang nuan",
+        "ju xin"
+      ],
+      "places": [
+        "咸阳",
+        "酸枣",
+        "南燕",
+        "雍丘",
+        "长平",
+        "山阳",
+        "东郡",
+        "濮阳",
+        "大梁",
+        "邯郸",
+        "鄗",
+        "蓟"
+      ]
+    },
+    {
+      "id": "tj_v006_b15",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -241,
+      "eraLabel": "秦始皇帝六年",
+      "title": "五国最后合纵攻函谷败归、楚徙都寿春与秦拔朝歌濮阳",
+      "shortTitle": "五国攻秦·楚徙寿春",
+      "enTitle": "Five-State Coalition Fails at Hangu Pass & Chu Moves Capital to Shouchun",
+      "enAliases": [
+        "chunshen",
+        "shouchun",
+        "hangu pass",
+        "zhu ying",
+        "vertical alliance"
+      ],
+      "places": [
+        "陈",
+        "寿春",
+        "吴",
+        "寿陵",
+        "函谷关",
+        "咸阳",
+        "朝歌",
+        "濮阳",
+        "野王",
+        "河内",
+        "邯郸",
+        "大梁",
+        "新郑"
+      ]
+    },
+    {
+      "id": "tj_v006_b16",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -240,
+      "eraLabel": "秦始皇帝七年",
+      "title": "秦伐魏取汲、夏太后薨与蒙骜卒",
+      "shortTitle": "秦伐魏取汲·蒙骜卒",
+      "enTitle": "Qin Takes Ji from Wei & Deaths of Queen Dowager Xia and Meng Ao",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "汲",
+        "大梁"
+      ]
+    },
+    {
+      "id": "tj_v006_b17",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -239,
+      "eraLabel": "秦始皇帝八年",
+      "title": "魏与赵邺及韩桓惠王薨子安立",
+      "shortTitle": "魏与赵邺·韩王安立",
+      "enTitle": "Wei Cedes Ye to Zhao & King An of Han Ascends",
+      "enAliases": [],
+      "places": [
+        "大梁",
+        "邺",
+        "邯郸",
+        "新郑"
+      ]
+    },
+    {
+      "id": "tj_v006_b18",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -238,
+      "eraLabel": "秦始皇帝九年",
+      "title": "秦王政加冠平嫪毐之乱、杨端和取衍氏与楚李园刺春申君",
+      "shortTitle": "平嫪毐之乱·棘门之变",
+      "enTitle": "Ying Zheng Crushes Lao Ai, Mao Jiao Remonstrates & Li Yuan Slays Lord Chunshen",
+      "enAliases": [
+        "lao ai",
+        "mao jiao",
+        "chunshen",
+        "lord chunshen",
+        "li yuan",
+        "ying zheng"
+      ],
+      "places": [
+        "咸阳",
+        "雍",
+        "蕲年宫",
+        "萯阳宫",
+        "太原",
+        "垣",
+        "蒲",
+        "衍氏",
+        "寿春",
+        "棘门"
+      ]
+    },
+    {
+      "id": "tj_v006_b19",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -237,
+      "eraLabel": "秦始皇帝十年",
+      "title": "吕不韦免相就国与李斯上《谏逐客书》定离间兼并之策",
+      "shortTitle": "不韦免相·谏逐客书",
+      "enTitle": "Lu Buwei Dismissed & Li Si's Memorial Against Expelling Guests",
+      "enAliases": [
+        "li si",
+        "jian zhuke shu",
+        "expelling guests",
+        "lu buwei"
+      ],
+      "places": [
+        "咸阳",
+        "骊邑",
+        "洛阳"
+      ]
+    },
+    {
+      "id": "tj_v006_b20",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -236,
+      "eraLabel": "秦始皇帝十一年",
+      "title": "赵伐燕取貍阳、王翦桓齮破赵取邺九城与赵幽缪王迁立",
+      "shortTitle": "王翦桓齮取邺九城",
+      "enTitle": "Wang Jian & Huan Yi Take Ye from Zhao; Lu Buwei Banished to Shu",
+      "enAliases": [
+        "wang jian",
+        "huan yi",
+        "ye",
+        "lu buwei",
+        "king youmiu"
+      ],
+      "places": [
+        "邯郸",
+        "貍阳",
+        "蓟",
+        "咸阳",
+        "邺",
+        "安阳",
+        "阏与",
+        "轑阳",
+        "洛阳"
+      ]
+    },
+    {
+      "id": "tj_v006_b21",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -235,
+      "eraLabel": "秦始皇帝十二年",
+      "title": "吕不韦饮酖自杀、秦旱与发四郡兵助魏伐楚",
+      "shortTitle": "不韦饮酖·秦助魏伐楚",
+      "enTitle": "Lu Buwei Commits Suicide & Qin Aids Wei Against Chu",
+      "enAliases": [
+        "lu buwei"
+      ],
+      "places": [
+        "咸阳",
+        "洛阳",
+        "大梁",
+        "陈",
+        "寿春"
+      ]
+    },
+    {
+      "id": "tj_v006_b22",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -234,
+      "eraLabel": "秦始皇帝十三年",
+      "title": "桓齮平阳斩首十万杀扈辄与李牧宜安肥下大破秦军",
+      "shortTitle": "平阳之败·李牧破秦",
+      "enTitle": "Huan Yi Slays Hu Zhe at Pingyang & Li Mu Routs Qin at Yi'an",
+      "enAliases": [
+        "li mu",
+        "yi'an",
+        "feixia",
+        "huan yi",
+        "hu zhe",
+        "pingyang"
+      ],
+      "places": [
+        "咸阳",
+        "平阳",
+        "邯郸",
+        "宜安",
+        "肥下",
+        "武安"
+      ]
+    },
+    {
+      "id": "tj_v006_b23",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -233,
+      "eraLabel": "秦始皇帝十四年",
+      "title": "桓齮再伐赵取宜安平阳武城、韩非使秦见杀与司马光论忠",
+      "shortTitle": "桓齮取宜安·韩非死秦",
+      "enTitle": "Huan Yi Strikes Zhao & Envoy Han Fei Poisoned in Qin",
+      "enAliases": [
+        "han fei",
+        "han feizi",
+        "li si",
+        "legalism",
+        "shuinan"
+      ],
+      "places": [
+        "咸阳",
+        "平阳",
+        "武城",
+        "宜安",
+        "邯郸",
+        "新郑"
+      ]
+    },
+    {
+      "id": "tj_v006_b24",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -232,
+      "eraLabel": "秦始皇帝十五年",
+      "title": "秦两路伐赵取狼孟番吾遇李牧而还与燕太子丹亡归",
+      "shortTitle": "番吾遇李牧·燕丹亡归",
+      "enTitle": "Li Mu Halts Qin at Fanwu & Crown Prince Dan Flees Qin",
+      "enAliases": [
+        "li mu",
+        "fanwu",
+        "prince dan",
+        "crown prince dan"
+      ],
+      "places": [
+        "咸阳",
+        "邺",
+        "太原",
+        "狼孟",
+        "番吾",
+        "邯郸",
+        "蓟"
+      ]
+    },
+    {
+      "id": "tj_v006_b25",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -231,
+      "eraLabel": "秦始皇帝十六年",
+      "title": "韩献南阳地、魏人献地与代郡大地震",
+      "shortTitle": "韩献南阳·代地大震",
+      "enTitle": "Han Cedes Nanyang, Wei Cedes Land & Earthquake in Dai",
+      "enAliases": [],
+      "places": [
+        "咸阳",
+        "新郑",
+        "南阳",
+        "大梁",
+        "代",
+        "乐徐",
+        "平阴"
+      ]
+    },
+    {
+      "id": "tj_v006_b26",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -230,
+      "eraLabel": "秦始皇帝十七年",
+      "title": "内史腾灭韩虏韩王安置颍川郡、赵大饥与卫元君薨",
+      "shortTitle": "内史腾灭韩置颍川",
+      "enTitle": "Neishi Teng Conquers Han & Qin Creates Yingchuan Commandery",
+      "enAliases": [
+        "conquest of han",
+        "fall of han",
+        "neishi teng",
+        "neishi sheng",
+        "yingchuan",
+        "king an of han"
+      ],
+      "places": [
+        "咸阳",
+        "新郑",
+        "阳翟",
+        "颍川",
+        "邯郸",
+        "野王"
+      ]
+    },
+    {
+      "id": "tj_v006_b27",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -229,
+      "eraLabel": "秦始皇帝十八年",
+      "title": "王翦下井陉、杨端和出河内共伐赵与赵王中反间杀李牧",
+      "shortTitle": "王翦伐赵·赵杀李牧",
+      "enTitle": "Wang Jian Invades Zhao & Guo Kai's Slander Leads to Li Mu's Execution",
+      "enAliases": [
+        "li mu",
+        "wang jian",
+        "guo kai",
+        "jingxing",
+        "sima shang"
+      ],
+      "places": [
+        "上地",
+        "井陉",
+        "河内",
+        "邯郸",
+        "咸阳"
+      ]
+    },
+    {
+      "id": "tj_v006_b28",
+      "volume": 6,
+      "volumeUrl": "data/tongjian/vol_006.json",
+      "year": -228,
+      "eraLabel": "秦始皇帝十九年",
+      "title": "王翦克邯郸虏赵王迁、公子嘉奔代自立与燕丹遣荆轲入秦",
+      "shortTitle": "王翦灭赵·荆轲入秦",
+      "enTitle": "Wang Jian Captures Handan (Conquest of Zhao) & Prince Dan Sends Jing Ke to Qin",
+      "enAliases": [
+        "conquest of zhao",
+        "fall of zhao",
+        "handan",
+        "wang jian",
+        "jing ke",
+        "prince dan",
+        "fan yuqi",
+        "king of dai"
+      ],
+      "places": [
+        "井陉",
+        "邯郸",
+        "中山",
+        "代",
+        "上谷",
+        "太原",
+        "上郡",
+        "蓟",
+        "督亢",
+        "咸阳",
+        "寿春",
+        "大梁"
+      ]
     }
   ]);
 
@@ -2805,9 +3515,9 @@
   });
 
   const STATS = deepFreeze({
-    "volumeCount": 5,
-    "totalBeats": 134,
-    "totalHuNotes": 1635,
+    "volumeCount": 6,
+    "totalBeats": 162,
+    "totalHuNotes": 2006,
     "personCount": 160,
     "factionCount": 10,
     "perVolume": {
@@ -2864,6 +3574,17 @@
         "huNoteCount": 331,
         "yearStart": -272,
         "yearEnd": -256,
+        "isDemo": false
+      },
+      "6": {
+        "id": "vol_006",
+        "url": "data/tongjian/vol_006.json",
+        "volume": 6,
+        "title": "资治通鉴 · 卷6 · 秦纪一",
+        "beatCount": 28,
+        "huNoteCount": 371,
+        "yearStart": -255,
+        "yearEnd": -228,
         "isDemo": false
       }
     }
