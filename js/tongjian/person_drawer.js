@@ -87,6 +87,10 @@
     'mengzi',
     'quyuan',
     'limu',
+    'lisi',
+    'lvbuwei',
+    'qinzhaoxiangwang',
+    'qinxiaogong',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({

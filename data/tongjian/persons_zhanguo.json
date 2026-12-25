@@ -102,6 +102,11 @@
           "targetId": "fan_ju",
           "label": "前265年《臣光曰》斥范睢非忠谋，实搤穰侯之吭夺位、离间母子舅甥，评为「倾危之士」",
           "kind": "commentary"
+        },
+        {
+          "targetId": "han_fei",
+          "kind": "commentary",
+          "label": "前233年《臣光曰》斥韩非为秦画谋而首欲覆其宗国以售其言，罪固不容于死"
         }
       ],
       "relatedBeatIds": [
@@ -110,7 +115,8 @@
         "tj_v002_b26",
         "tj_v002_b40",
         "tj_v004_b06",
-        "tj_v005_b08"
+        "tj_v005_b08",
+        "tj_v006_b23"
       ],
       "upstreamPersonKey": "simaguang"
     },
@@ -1855,7 +1861,8 @@
       "relatedBeatIds": [
         "tj_v001_b01",
         "tj_v001_b14",
-        "tj_v001_b19"
+        "tj_v001_b19",
+        "tj_v006_b01"
       ]
     },
     {
@@ -2589,7 +2596,9 @@
         "tj_v002_b16",
         "tj_v002_b17",
         "tj_v002_b23",
-        "tj_v002_b24"
+        "tj_v002_b24",
+        "tj_v006_b01",
+        "tj_v006_b19"
       ],
       "upstreamPersonKey": "shangyang"
     },
@@ -2675,8 +2684,11 @@
         "tj_v002_b21",
         "tj_v002_b23",
         "tj_v002_b24",
-        "tj_v005_b13"
-      ]
+        "tj_v005_b13",
+        "tj_v006_b01",
+        "tj_v006_b19"
+      ],
+      "upstreamPersonKey": "qinxiaogong"
     },
     {
       "id": "qin_huiwenwang",
@@ -2983,7 +2995,8 @@
         "tj_v003_b05",
         "tj_v003_b08",
         "tj_v003_b10",
-        "tj_v003_b11"
+        "tj_v003_b11",
+        "tj_v006_b19"
       ]
     },
     {
@@ -4778,7 +4791,8 @@
         "tj_v004_b01",
         "tj_v004_b02",
         "tj_v004_b03",
-        "tj_v005_b07"
+        "tj_v005_b07",
+        "tj_v006_b12"
       ]
     },
     {
@@ -5167,6 +5181,11 @@
           "targetId": "qin_xiaowenwang",
           "label": "父子 · 前267年悼太子卒于魏，前265年立次子安国君嬴柱为太子",
           "kind": "kin"
+        },
+        {
+          "targetId": "cai_ze",
+          "kind": "monarch_minister",
+          "label": "前255年因应侯荐召见蔡泽大悦，拜为客卿，旋代范睢为相国"
         }
       ],
       "relatedBeatIds": [
@@ -5197,8 +5216,14 @@
         "tj_v005_b13",
         "tj_v005_b14",
         "tj_v005_b15",
-        "tj_v005_b16"
-      ]
+        "tj_v005_b16",
+        "tj_v006_b01",
+        "tj_v006_b03",
+        "tj_v006_b05",
+        "tj_v006_b12",
+        "tj_v006_b19"
+      ],
+      "upstreamPersonKey": "qinzhaoxiangwang"
     },
     {
       "id": "xuan_taihou",
@@ -5278,7 +5303,8 @@
         "tj_v004_b07",
         "tj_v005_b03",
         "tj_v005_b07",
-        "tj_v005_b08"
+        "tj_v005_b08",
+        "tj_v006_b12"
       ]
     },
     {
@@ -6114,6 +6140,11 @@
           "targetId": "zhao_huiwenwang",
           "label": "前284年授赵相国印统师破齐 · 前279年奔赵受封观津号望诸君",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "yue_cheng",
+          "kind": "kin",
+          "label": "族亲 · 同出灵寿乐氏宗族，俱为战国名将"
         }
       ],
       "relatedBeatIds": [
@@ -6637,6 +6668,11 @@
           "targetId": "xu_li",
           "label": "前270年赏军士许历阏与两谏奇功，超擢为赵国国尉",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "yue_cheng",
+          "kind": "monarch_minister",
+          "label": "前270年秦围阏与，召廉颇、乐乘商议赴救之策"
         }
       ],
       "relatedBeatIds": [
@@ -6869,7 +6905,8 @@
         "tj_v005_b11",
         "tj_v005_b13",
         "tj_v005_b14",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b05"
       ]
     },
     {
@@ -7695,8 +7732,10 @@
         "tj_v005_b12",
         "tj_v005_b13",
         "tj_v005_b14",
-        "tj_v005_b15"
-      ]
+        "tj_v005_b15",
+        "tj_v006_b01"
+      ],
+      "upstreamPersonKey": "baiqi"
     },
     {
       "id": "lian_po",
@@ -7767,12 +7806,35 @@
           "targetId": "bai_qi",
           "label": "长平坚壁令秦师难进，秦行反间易去廉颇后白起始得合围决胜",
           "kind": "rival"
+        },
+        {
+          "targetId": "zhao_daoxiangwang",
+          "kind": "monarch_minister",
+          "label": "前245年悼襄王即位即以乐乘代将，致廉颇怒攻乐乘奔魏，老死寿春"
+        },
+        {
+          "targetId": "guo_kai",
+          "kind": "rival",
+          "label": "遭仇人郭开多贿赵使毁称「顷之三遗矢」，遂不得复召归赵"
+        },
+        {
+          "targetId": "yue_cheng",
+          "kind": "rival",
+          "label": "前270年同议救阏与、前251年分路破燕；前245年悼襄王以乐乘代将，廉颇怒攻走之"
+        },
+        {
+          "targetId": "yan_wangxi",
+          "kind": "rival",
+          "label": "前251年燕王喜趁赵长平新败发兵攻赵，廉颇大破栗腹于鄗并追北五百余里围蓟"
         }
       ],
       "relatedBeatIds": [
         "tj_v004_b19",
         "tj_v005_b03",
-        "tj_v005_b12"
+        "tj_v005_b12",
+        "tj_v006_b05",
+        "tj_v006_b11",
+        "tj_v006_b14"
       ]
     },
     {
@@ -8135,12 +8197,23 @@
           "targetId": "huang_xie_chunshen",
           "label": "晚年入楚，获春申君黄歇礼聘任为兰陵令",
           "kind": "guest_advisor"
+        },
+        {
+          "targetId": "han_fei",
+          "kind": "teacher_student",
+          "label": "师承 · 授韩公子韩非，非承其礼法之绪而集先秦法家大成"
+        },
+        {
+          "targetId": "li_si",
+          "kind": "teacher_student",
+          "label": "师承 · 授楚人李斯帝王之术，斯学成辞师西入秦相始皇"
         }
       ],
       "relatedBeatIds": [
         "tj_v004_b06",
         "tj_v004_b14",
-        "tj_v004_b15"
+        "tj_v004_b15",
+        "tj_v006_b01"
       ]
     },
     {
@@ -8233,7 +8306,8 @@
       "relatedBeatIds": [
         "tj_v004_b19",
         "tj_v005_b08",
-        "tj_v005_b09"
+        "tj_v005_b09",
+        "tj_v006_b06"
       ]
     },
     {
@@ -8606,7 +8680,8 @@
       "relatedBeatIds": [
         "tj_v004_b19",
         "tj_v005_b14",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b06"
       ]
     },
     {
@@ -8725,11 +8800,22 @@
           "targetId": "yue_yi",
           "label": "前284年同破齐于济西 · 谏毅先取边城自益毋深入结怨，毅不从",
           "kind": "colleague"
+        },
+        {
+          "targetId": "pang_nuan",
+          "kind": "rival",
+          "label": "昔在赵与庞煖相善，前242年轻敌将燕军伐赵，为庞煖破杀、丧师二万"
+        },
+        {
+          "targetId": "yan_wangxi",
+          "kind": "monarch_minister",
+          "label": "前242年仕燕受燕王喜咨询，轻言「庞煖易与耳」，领兵伐赵兵败身死"
         }
       ],
       "relatedBeatIds": [
         "tj_v003_b09",
-        "tj_v004_b14"
+        "tj_v004_b14",
+        "tj_v006_b14"
       ]
     },
     {
@@ -8965,6 +9051,11 @@
           "targetId": "ru_ji",
           "label": "最幸宠姬 · 出入王卧内，感信陵君恩而窃出晋鄙虎符",
           "kind": "kin"
+        },
+        {
+          "targetId": "wei_jingminwang",
+          "kind": "kin",
+          "label": "父子 · 前243年魏安厘王薨，子景湣王增继位"
         }
       ],
       "relatedBeatIds": [
@@ -8973,7 +9064,10 @@
         "tj_v004_b25",
         "tj_v005_b07",
         "tj_v005_b13",
-        "tj_v005_b14"
+        "tj_v005_b14",
+        "tj_v006_b06",
+        "tj_v006_b09",
+        "tj_v006_b13"
       ]
     },
     {
@@ -9077,13 +9171,19 @@
           "targetId": "wei_qi",
           "label": "前259年魏齐偕虞卿亡归求见以走楚，公子初意难见之致其怒而自杀",
           "kind": "colleague"
+        },
+        {
+          "targetId": "meng_ao",
+          "kind": "rival",
+          "label": "前247年率五国联军大败秦将蒙骜于河外，追至函谷关抑之而还"
         }
       ],
       "relatedBeatIds": [
         "tj_v004_b22",
         "tj_v005_b13",
         "tj_v005_b14",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b09"
       ]
     },
     {
@@ -9284,10 +9384,24 @@
           "targetId": "han_liwang",
           "label": "父子 · 前273年韩厘王薨，子桓惠王继位",
           "kind": "kin"
+        },
+        {
+          "targetId": "han_wang_an",
+          "kind": "kin",
+          "label": "父子 · 前239年韩桓惠王薨，子韩王安继位"
+        },
+        {
+          "targetId": "zheng_guo",
+          "kind": "monarch_minister",
+          "label": "前246年遣水工郑国为间入秦凿泾洛修渠，欲疲秦以延韩命"
         }
       ],
       "relatedBeatIds": [
-        "tj_v004_b25"
+        "tj_v004_b25",
+        "tj_v006_b02",
+        "tj_v006_b05",
+        "tj_v006_b09",
+        "tj_v006_b17"
       ]
     },
     {
@@ -9570,13 +9684,22 @@
           "targetId": "fan_ju",
           "label": "前263年脱楚太子亡归自请赐死，赖应侯进言劝秦王无罪归歇以亲楚",
           "kind": "ally"
+        },
+        {
+          "targetId": "li_yuan",
+          "kind": "rival",
+          "label": "纳舍人李园之妹有娠而献楚考烈王；前238年王薨，遭李园伏死士棘门刺杀并诛其家"
         }
       ],
       "relatedBeatIds": [
         "tj_v004_b25",
         "tj_v005_b01",
         "tj_v005_b10",
-        "tj_v005_b14"
+        "tj_v005_b14",
+        "tj_v006_b01",
+        "tj_v006_b08",
+        "tj_v006_b15",
+        "tj_v006_b18"
       ]
     },
     {
@@ -9833,6 +9956,11 @@
           "targetId": "zhao_kuo",
           "label": "前260年行千金反间于赵，扬言秦独畏赵括，诱赵易将致败",
           "kind": "rival"
+        },
+        {
+          "targetId": "cai_ze",
+          "kind": "successor",
+          "label": "前255年因王稽弃市忧惧失措，为燕客蔡泽激说，乃荐泽于秦王而谢病免相"
         }
       ],
       "relatedBeatIds": [
@@ -9844,7 +9972,9 @@
         "tj_v005_b12",
         "tj_v005_b13",
         "tj_v005_b14",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b01",
+        "tj_v006_b19"
       ]
     },
     {
@@ -9895,7 +10025,8 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b03"
+        "tj_v005_b03",
+        "tj_v006_b01"
       ]
     },
     {
@@ -9957,7 +10088,8 @@
       ],
       "relatedBeatIds": [
         "tj_v005_b03",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b01"
       ]
     },
     {
@@ -10030,13 +10162,19 @@
           "targetId": "wei_wuji_xinling",
           "label": "前257年久围邯郸为信陵君大破于城下，解围退走",
           "kind": "rival"
+        },
+        {
+          "targetId": "meng_ao",
+          "kind": "colleague",
+          "label": "同为秦庄襄王朝主力名将，前247年王龁定太原郡而蒙骜东伐魏"
         }
       ],
       "relatedBeatIds": [
         "tj_v005_b12",
         "tj_v005_b13",
         "tj_v005_b14",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b09"
       ]
     },
     {
@@ -10107,7 +10245,8 @@
       ],
       "autoMatchForms": [
         "安国君",
-        "秦孝文王"
+        "秦孝文王",
+        "孝文王"
       ],
       "aliases": [
         {
@@ -10163,7 +10302,9 @@
       ],
       "relatedBeatIds": [
         "tj_v005_b08",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b05",
+        "tj_v006_b06"
       ]
     },
     {
@@ -10184,7 +10325,9 @@
       "autoMatchForms": [
         "异人",
         "秦庄襄王",
-        "嬴异人"
+        "嬴异人",
+        "子楚",
+        "庄襄王"
       ],
       "aliases": [
         {
@@ -10237,10 +10380,29 @@
           "targetId": "lu_buwei",
           "label": "质赵困顿时获吕不韦倾资西游谋立为嗣，许分秦国共之",
           "kind": "guest_advisor"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "kind": "kin",
+          "label": "父子 · 邯郸娶赵姬生子政，前247年薨后太子政年十三即位"
+        },
+        {
+          "targetId": "zhao_ji_taihou",
+          "kind": "kin",
+          "label": "夫妇 · 质赵时从吕不韦饮见赵姬请为夫人，生子政，即位后立为王后"
+        },
+        {
+          "targetId": "meng_ao",
+          "kind": "monarch_minister",
+          "label": "在位期间命蒙骜连伐韩赵魏，取成皋荥阳置三川郡、克赵三十七城"
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b05",
+        "tj_v006_b06",
+        "tj_v006_b07",
+        "tj_v006_b09"
       ]
     },
     {
@@ -10259,7 +10421,8 @@
         "华阳太后"
       ],
       "autoMatchForms": [
-        "华阳夫人"
+        "华阳夫人",
+        "华阳太后"
       ],
       "aliases": [
         {
@@ -10298,7 +10461,9 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b06",
+        "tj_v006_b26"
       ]
     },
     {
@@ -10317,7 +10482,8 @@
         "秦国丞相/文信侯"
       ],
       "autoMatchForms": [
-        "吕不韦"
+        "吕不韦",
+        "文信侯"
       ],
       "aliases": [
         {
@@ -10358,11 +10524,38 @@
           "targetId": "qin_xiaowenwang",
           "label": "促成刻玉符立异人为嫡嗣后，受秦太子命为子异人太傅",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "kind": "monarch_minister",
+          "label": "始皇年十三即位，国事皆决于文信侯号称仲父；前237年免相就国，前235年徙蜀饮酖死"
+        },
+        {
+          "targetId": "zhao_ji_taihou",
+          "kind": "ally",
+          "label": "昔献邯郸姬于异人生子政，庄襄王薨后私通太后，惧祸乃诈进嫪毐代己"
+        },
+        {
+          "targetId": "lao_ai",
+          "kind": "guest_advisor",
+          "label": "恐私通太后事觉，诈以舍人嫪毐为宦者进太后，终为嫪毐之乱所连累"
+        },
+        {
+          "targetId": "li_si",
+          "kind": "guest_advisor",
+          "label": "赏识入秦楚客李斯以为舍人，荐为郎，开启其仕秦之途"
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b15"
-      ]
+        "tj_v005_b15",
+        "tj_v006_b07",
+        "tj_v006_b09",
+        "tj_v006_b18",
+        "tj_v006_b19",
+        "tj_v006_b20",
+        "tj_v006_b21"
+      ],
+      "upstreamPersonKey": "lvbuwei"
     },
     {
       "id": "zhao_xiaochengwang",
@@ -10476,6 +10669,11 @@
           "targetId": "chu_kaoliewang",
           "label": "遣平原君、毛遂赴楚歃血定从，促楚发春申君救邯郸",
           "kind": "ally"
+        },
+        {
+          "targetId": "zhao_daoxiangwang",
+          "kind": "kin",
+          "label": "父子 · 前245年赵孝成王薨，子悼襄王偃继位"
         }
       ],
       "relatedBeatIds": [
@@ -10485,7 +10683,10 @@
         "tj_v005_b12",
         "tj_v005_b13",
         "tj_v005_b14",
-        "tj_v005_b15"
+        "tj_v005_b15",
+        "tj_v006_b01",
+        "tj_v006_b05",
+        "tj_v006_b11"
       ]
     },
     {
@@ -11242,7 +11443,8 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b14"
+        "tj_v005_b14",
+        "tj_v006_b09"
       ]
     },
     {
@@ -11350,7 +11552,9 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b13"
+        "tj_v005_b13",
+        "tj_v006_b06",
+        "tj_v006_b09"
       ]
     },
     {
@@ -11486,12 +11690,26 @@
           "targetId": "zhao_xiaochengwang",
           "label": "前258年与赵定合纵之盟，遣春申君率楚军北救邯郸",
           "kind": "ally"
+        },
+        {
+          "targetId": "chu_youwang",
+          "kind": "kin",
+          "label": "父子 · 纳李园妹生男立为太子，前238年考烈王薨后即位为楚幽王"
+        },
+        {
+          "targetId": "li_yuan",
+          "kind": "monarch_minister",
+          "label": "幸李园妹生子立为太子，李园以外戚贵用事，王薨即杀春申君专政"
         }
       ],
       "relatedBeatIds": [
         "tj_v005_b01",
         "tj_v005_b10",
-        "tj_v005_b14"
+        "tj_v005_b14",
+        "tj_v006_b01",
+        "tj_v006_b08",
+        "tj_v006_b15",
+        "tj_v006_b18"
       ]
     },
     {
@@ -11661,11 +11879,2007 @@
           "targetId": "yan_wuchengwang",
           "label": "父子 · 前258年武成王薨，子孝王继位，在位三年",
           "kind": "kin"
+        },
+        {
+          "targetId": "yan_wangxi",
+          "kind": "kin",
+          "label": "父子 · 前255年燕孝王薨，子燕王喜继位"
         }
       ],
       "relatedBeatIds": [
-        "tj_v005_b14"
+        "tj_v005_b14",
+        "tj_v006_b01"
+      ]
+    },
+    {
+      "id": "qin_shihuang",
+      "canonicalName": "嬴政",
+      "surname": "嬴",
+      "givenName": "政",
+      "courtesyName": "",
+      "posthumousTitle": "秦始皇帝",
+      "factionId": "qin",
+      "factionLabel": "秦",
+      "activeSpan": "前259—前210（前247即秦王位，前221称皇帝）",
+      "roles": [
+        "秦王政",
+        "秦始皇帝",
+        "中国首位大一统皇帝"
+      ],
+      "autoMatchForms": [
+        "嬴政",
+        "秦王政",
+        "秦始皇",
+        "始皇帝"
+      ],
+      "aliases": [
+        {
+          "name": "秦王政",
+          "kind": "title_name",
+          "note": "前247年至前221年称秦王期间之史称"
+        },
+        {
+          "name": "秦始皇",
+          "kind": "posthumous",
+          "note": "前221年并六国后废谥法、自号「始皇帝」，后世通称「秦始皇」"
+        },
+        {
+          "name": "始皇帝",
+          "kind": "posthumous",
+          "note": "《资治通鉴》卷六自前246年起纪年标题作「秦始皇帝元年」"
+        },
+        {
+          "name": "太子政",
+          "kind": "title_name",
+          "note": "卷六前247年即位句作「太子政立，生十三年矣」"
+        },
+        {
+          "name": "子政",
+          "kind": "alternate_record",
+          "note": "卷五前257年载赵姬「孕期年而生子政」"
+        },
+        {
+          "name": "赵政",
+          "kind": "clan_name",
+          "note": "秦公室嬴姓赵氏，且生于赵都邯郸，《史记·秦始皇本纪》称「名为政，姓赵氏」"
+        }
+      ],
+      "summary": "秦庄襄王嬴异人与赵姬之子，生于赵都邯郸。前251年秦孝文王立、以子楚为太子，赵人奉子楚妻子归秦。前247年五月庄襄王薨，年仅十三岁即秦王位，初年国政皆决于相国文信侯吕不韦，号称仲父。前246年识破韩水工郑国凿渠疲秦之谋，仍采其「亦秦万世之利」之言卒成郑国渠，关中由是益富饶。前238年宿雍加冠带剑，旋平定长信侯嫪毐矫玺攻蕲年宫之乱，夷毐三族，迁太后于雍萯阳宫并下令敢谏者戮；及齐客茅焦犯死直谏，乃悟而爵之上卿，亲驾迎母归咸阳复为母子如初。前237年免吕不韦相出就国，宗室大臣请一切逐客，客卿李斯上《谏逐客书》，秦王政大悟除逐客令、复李斯官，并采其厚遗离间、良将随击之策；前235年赐书徙蜀迫吕不韦饮酖死，彻底独揽秦政。前233年慕韩非书而接见之，旋听李斯谗下吏治非，追悔赦之已不及。前230年遣内史腾（胜）灭韩置颍川郡，前229—前228年以王翦、杨端和伐赵并施反间除李牧，克邯郸虏赵王迁，亲赴邯郸诛母家旧怨。期间燕太子丹因质秦遭冷遇亡归，于前228年遣荆轲携樊于期首与督亢地图入秦谋刺。",
+      "scholarlyNotes": "姓氏与称谓考辨：《史记·秦始皇本纪》载「名为政，姓赵氏」，盖先秦秦公室本系嬴姓赵氏（与赵国同祖蜚廉、恶来与造父），加之嬴政生于邯郸，故史籍兼称嬴政、赵政。前247年即位后至统一前，《资治通鉴》卷六正文依编年体例径称「王」或「秦王」，偶在茅焦直谏中见「陛下」；因「王」「政」等单字跨卷极易歧指诸王与政事，唯以全称「嬴政」「秦王政」「秦始皇」「始皇帝」可独立确指。",
+      "clan": {
+        "surname": "嬴姓赵氏（秦公室）",
+        "lineage": "秦孝文王柱—秦庄襄王异人—秦始皇帝政",
+        "father": "嬴异人（秦庄襄王）",
+        "children": [
+          "扶苏",
+          "胡亥（秦二世）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_zhuangxiangwang",
+          "label": "父子 · 前247年庄襄王薨，年十三即秦王位",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_ji_taihou",
+          "label": "母子 · 前238年因嫪毐之乱迁母于雍，纳茅焦谏迎归咸阳复为母子如初",
+          "kind": "kin"
+        },
+        {
+          "targetId": "lu_buwei",
+          "label": "初立尊文信侯为相国号称仲父；前237年免相就国，前235年赐书徙蜀迫其自杀",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "lao_ai",
+          "label": "前238年亲平长信侯嫪毐矫玺攻蕲年宫之乱，夷三族并车裂党与",
+          "kind": "rival"
+        },
+        {
+          "targetId": "mao_jiao",
+          "label": "前238年纳齐客茅焦犯死直谏，拜为上卿并亲驾迎太后归咸阳",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "li_si",
+          "label": "前237年纳《谏逐客书》除逐客令，用其离间兼并之策终一统六国",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "han_fei",
+          "label": "前233年慕其书而接见韩非，寻听李斯谗下吏治非，追悔赦之已不及",
+          "kind": "rival"
+        },
+        {
+          "targetId": "meng_ao",
+          "label": "始皇初年宿将，击定晋阳、连岁伐韩魏取三十城置东郡",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "wang_jian",
+          "label": "统一战争核心统帅，前236年破邺九城，前229—前228年下井陉克邯郸灭赵",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "huan_yi",
+          "label": "秦王政朝猛将，伐赵克邺、平阳斩首十万，复取宜安平阳武城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "yang_duanhe",
+          "label": "秦王政朝名将，伐魏取衍氏，复配合王翦出河内夹击邯郸",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "neishi_teng",
+          "label": "前230年遣内史腾（胜）灭韩虏韩王安、置颍川郡，首启灭六国之局",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zheng_guo",
+          "label": "前246年识破水工郑国疲秦之计，仍听其言卒成郑国渠富饶关中",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "taizi_dan",
+          "label": "昔质赵相善，即位后丹质秦遭冷遇亡归，前228年乃遣荆轲入秦谋刺",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v005_b15",
+        "tj_v006_b05",
+        "tj_v006_b09",
+        "tj_v006_b10",
+        "tj_v006_b18",
+        "tj_v006_b19",
+        "tj_v006_b20",
+        "tj_v006_b21",
+        "tj_v006_b23",
+        "tj_v006_b24",
+        "tj_v006_b28"
+      ],
+      "upstreamPersonKey": "qinshihuang"
+    },
+    {
+      "id": "cai_ze",
+      "canonicalName": "蔡泽",
+      "surname": "蔡",
+      "givenName": "泽",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "燕 → 秦 · 辩士/相国",
+      "activeSpan": "前255前后活跃（燕人相秦）",
+      "roles": [
+        "战国雄辩之士",
+        "秦昭襄王朝相国",
+        "纲成君"
+      ],
+      "autoMatchForms": [
+        "蔡泽"
+      ],
+      "aliases": [
+        {
+          "name": "纲成君",
+          "kind": "title_name",
+          "note": "辞秦相后仍居秦十余年，事昭王、孝文王、庄襄王，封号纲成君"
+        }
+      ],
+      "summary": "燕国雄辩之士，游学干诸侯小大甚众不遇。前255年秦河东守王稽坐与诸侯通弃市，应侯范睢因所荐郑安平、王稽皆叛而恐惧失措。蔡泽闻之西入秦，先使人宣言将困应侯而夺其位，激怒范睢召见。既见，蔡泽反以「四时之序，成功者去」「日中则移，月满则亏」为喻，历举商君、吴起、大夫种功成不退而身死之惨祸，对比闳夭、周公身名俱全之道，直指范睢怨已雠、德已报而功能不若三子，不退将祸甚于三子。范睢大服，延为上客并荐于秦昭襄王；王召与语大悦，拜为客卿。应侯遂谢病免，秦王以蔡泽代为相国。蔡泽为相仅数月即主动辞免以避嫉妒，卒得功名两全、善终秦廷。",
+      "scholarlyNotes": "进退之道与史传结构：《史记》以《范睢蔡泽列传》合传，《资治通鉴》卷六开篇即以「蔡泽代范睢相秦」启幕。蔡泽深谙秦国刻薄功臣之政治生态，既借「成功者去」劝退范睢，亦以身践之、为相数月即免，较之商鞅、白起、范睢之危局，堪称战国游士中最善明哲保身者。",
+      "clan": {
+        "surname": "蔡氏（燕人）",
+        "lineage": "燕国游士 · 秦昭襄王朝相国，封纲成君",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "fan_ju",
+          "label": "前255年西入秦激说应侯「日中则移、月满则亏」，促其荐己谢病而代为秦相",
+          "kind": "successor"
+        },
+        {
+          "targetId": "qin_zhaoxiangwang",
+          "label": "前255年因应侯荐拜客卿，旋代范睢为相国，数月主动辞免以全终始",
+          "kind": "monarch_minister"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b01"
+      ]
+    },
+    {
+      "id": "meng_ao",
+      "canonicalName": "蒙骜",
+      "surname": "蒙",
+      "givenName": "骜",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "齐 → 秦 · 名将",
+      "activeSpan": "？—前240",
+      "roles": [
+        "秦庄襄王与始皇初年主将",
+        "秦蒙氏将门先祖"
+      ],
+      "autoMatchForms": [
+        "蒙骜"
+      ],
+      "aliases": [],
+      "summary": "齐人，自齐入秦事秦昭襄王、庄襄王及秦王政三世，官至上卿，为秦蒙氏将门（子蒙武，孙蒙恬、蒙毅）之开创者。前249年庄襄王元年，蒙骜伐韩攻取成皋、荥阳，秦因初置三川郡，楔入中原腹心；前248年伐赵攻取榆次、狼孟等三十七城。前247年率师伐魏取高都、汲，旋于河外遭魏信陵君所率五国联军大破，遁走退保函谷关。前246年秦始皇帝元年，迅速击定晋阳叛乱。其后连年东出：前244年伐韩取十二城，前243年伐魏取畼、有诡，前242年再伐魏攻取酸枣、燕、虚、长平、雍丘、山阳等三十城，秦遂初置东郡，将秦境推进至济河之间、与齐接壤，彻底腰斩山东合纵通道。前240年卒于任上。",
+      "scholarlyNotes": "拓土置郡的战略枢轴：在白起赐死后至王翦崛起前的十余年空档期，蒙骜实为秦军东出之绝对主力。卷六短短八年间八见其名，由三川郡至东郡，蒙骜一手奠定秦军从侧翼包抄韩、魏、赵并直逼齐西境的战略态势，亦为后世蒙武、蒙恬、蒙毅三代将门奠基。",
+      "clan": {
+        "surname": "蒙氏（齐人仕秦）",
+        "lineage": "秦蒙氏将门始祖 · 蒙武之父、蒙恬蒙毅祖父",
+        "father": "",
+        "children": [
+          "蒙武"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_zhuangxiangwang",
+          "label": "庄襄王朝主力名将，前249—前247年置三川郡、克赵三十七城并伐魏",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "始皇初年击定晋阳，前244—前242年连克韩魏三十城初置东郡，前240年卒",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "wei_wuji_xinling",
+          "label": "前247年伐魏取高都汲，遭信陵君率五国联军大败于河外，退保函谷关",
+          "kind": "rival"
+        },
+        {
+          "targetId": "wang_he",
+          "label": "同为秦庄襄王朝主力将领，前247年王龁置太原郡而蒙骜东出伐魏",
+          "kind": "colleague"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b07",
+        "tj_v006_b08",
+        "tj_v006_b09",
+        "tj_v006_b10",
+        "tj_v006_b12",
+        "tj_v006_b13",
+        "tj_v006_b14",
+        "tj_v006_b16"
+      ]
+    },
+    {
+      "id": "wang_jian",
+      "canonicalName": "王翦",
+      "surname": "王",
+      "givenName": "翦",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 统帅名将",
+      "activeSpan": "约前270—前215前后活跃",
+      "roles": [
+        "秦统一六国核心统帅",
+        "战国四大名将之一",
+        "武成侯"
+      ],
+      "autoMatchForms": [
+        "王翦"
+      ],
+      "aliases": [
+        {
+          "name": "武成侯",
+          "kind": "title_name",
+          "note": "后灭楚建大功受封武成侯，见《史记·白起王翦列传》"
+        }
+      ],
+      "summary": "关中频阳东乡人，少而好兵，事秦王政，为秦统一战争中最具决定性的统帅，后世与白起、廉颇、李牧并称「战国四大名将」。前236年乘赵伐燕未罢，与桓齮、杨端和共伐赵攻邺取九城，王翦亲攻阏与、轑阳。前229年率上地之兵东下井陉，与出河内之杨端和南北夹击赵国，受阻于赵大将军李牧、司马尚；秦遂重金行反间于赵王嬖臣郭开，促赵王幽缪王迁捕杀李牧、废司马尚。前228年王翦大破代将赵葱、颜聚之军，杀赵葱、走颜聚，一举攻克邯郸，生虏赵王迁，旋屯兵中山以临燕境，迫赵公子嘉奔代自立。其后复于灭燕、灭楚诸役建奇功，并善以请田宅自污消除秦始皇猜忌，与子王贲同为秦一统功臣之冠。",
+      "scholarlyNotes": "史传评价与将门世系：《史记》以白起、王翦合传，司马迁赞王翦「为秦将，夷六国」，尤赏其深察君心、进退有度，异于白起杜邮之悲剧。其子王贲亦为名将，灭魏、灭代、灭齐；孙王离于秦末统长城兵团，王氏三世领军实与蒙氏并峙关中。",
+      "clan": {
+        "surname": "王氏（频阳东乡人）",
+        "lineage": "关中频阳王氏 · 王贲之父、王离祖父",
+        "father": "",
+        "children": [
+          "王贲"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_shihuang",
+          "label": "秦王政倚重之核心统帅，前236年攻阏与轑阳，前229—前228年下井陉克邯郸灭赵",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "huan_yi",
+          "label": "前236年同率秦军伐赵，王翦攻阏与轑阳，桓齮取邺与安阳",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "yang_duanhe",
+          "label": "前236年共伐赵取九城，前229年王翦下井陉、杨端和出河内两路夹击赵军",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "li_mu",
+          "label": "前229年伐赵受阻于李牧，秦遂施反间重贿郭开除牧，方得破赵克邯郸",
+          "kind": "rival"
+        },
+        {
+          "targetId": "zhao_youmiaowang",
+          "label": "前228年大破赵军杀赵葱，攻克邯郸并生虏赵王迁",
+          "kind": "rival"
+        },
+        {
+          "targetId": "daiwang_jia",
+          "label": "前228年克邯郸后屯兵中山以临燕，迫赵公子嘉率宗奔代自立",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b20",
+        "tj_v006_b27",
+        "tj_v006_b28"
+      ],
+      "upstreamPersonKey": "wangjian"
+    },
+    {
+      "id": "huan_yi",
+      "canonicalName": "桓齮",
+      "surname": "桓",
+      "givenName": "齮",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 猛将",
+      "activeSpan": "前236—前233前后活跃",
+      "roles": [
+        "秦王政朝猛将",
+        "伐赵主力将领"
+      ],
+      "autoMatchForms": [
+        "桓齮"
+      ],
+      "aliases": [],
+      "summary": "秦王政朝猛将，连岁担当东出伐赵锋锐。前236年乘赵师伐燕未罢，与王翦、杨端和共伐赵攻邺取九城，桓齮亲克邺与安阳，为秦军直逼邯郸南翼打开门户。前234年复率军伐赵，大败赵将扈辄于平阳（河北临漳西），斩首十万并杀扈辄，重创赵国军力；然旋与临危受命之赵大将军李牧再战于宜安、肥下，遭李牧大破，秦师败绩，桓齮奔还。次年（前233年）复出伐赵，攻取宜安、平阳、武城，此后史籍不复见其事迹。",
+      "scholarlyNotes": "桓齮与樊于期异同公案：后世部分学者（如近代杨宽等）因「桓」「樊」古音相近且桓齮败于肥下后旋即绝迹，推测桓齮畏罪奔燕即樊于期；然《史记·秦始皇本纪》与《资治通鉴》卷六皆明载前233年（肥下败后次年）桓齮犹将秦兵伐赵取宜安、平阳、武城，且樊于期另立传述，两说未可遽合，依正史体例仍分立为二人。",
+      "clan": {
+        "surname": "桓氏",
+        "lineage": "秦王政朝猛将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_shihuang",
+          "label": "秦王政朝猛将，前236—前233年连岁伐赵，克邺、平阳斩首十万并取宜安武城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "wang_jian",
+          "label": "前236年与王翦、杨端和共伐赵，桓齮攻拔邺与安阳",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "yang_duanhe",
+          "label": "前236年同受命伐赵攻邺取九城",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "li_mu",
+          "label": "前234年平阳斩首十万后，于宜安、肥下为赵大将军李牧大破奔还",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b20",
+        "tj_v006_b22",
+        "tj_v006_b23"
+      ]
+    },
+    {
+      "id": "yang_duanhe",
+      "canonicalName": "杨端和",
+      "surname": "杨",
+      "givenName": "端和",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 名将",
+      "activeSpan": "前238—前228前后活跃",
+      "roles": [
+        "秦王政朝名将",
+        "伐魏灭赵统将"
+      ],
+      "autoMatchForms": [
+        "杨端和"
+      ],
+      "aliases": [
+        {
+          "name": "端和",
+          "kind": "short_name",
+          "note": "卷六前229年伐赵节作「端和将河内兵共伐赵」，胡三省注指此逸「杨」字"
+        }
+      ],
+      "summary": "秦王政朝重要将领，屡任偏师或分路统帅。前238年（秦始皇九年，王加冠平嫪毐同年），杨端和率师伐魏，攻取衍氏。前236年与王翦、桓齮三将并出伐赵，乘赵军伐燕未还攻邺，连取九城。前229年秦举兵灭赵，王翦将上地兵东下井陉，杨端和则将河内兵北上，两路夹击赵都邯郸，协同促成次年灭赵大功。",
+      "scholarlyNotes": "氏望与脱字胡注：卷六前238年胡三省注引《姓谱》考杨氏源流，一出自周宣王子尚父封杨侯后并于晋，一出自晋大夫杨食我以邑为氏。卷六前229年正文作「王翦将上地兵下井陉，端和将河内兵共伐赵」，胡注特辨「端和，即杨端和，此逸『杨』字」，承《史记·秦始皇本纪》原文省脱。",
+      "clan": {
+        "surname": "杨氏",
+        "lineage": "秦王政朝名将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_shihuang",
+          "label": "秦王政朝名将，前238年伐魏取衍氏，前236、前229年两度参与伐赵灭赵",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "wang_jian",
+          "label": "前236年共伐赵取九城，前229年分将河内兵配合王翦下井陉夹击邯郸",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "huan_yi",
+          "label": "前236年同伐赵攻邺取九城",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "wei_jingminwang",
+          "label": "前238年（魏景湣王五年）伐魏攻取衍氏",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b18",
+        "tj_v006_b20",
+        "tj_v006_b27"
+      ]
+    },
+    {
+      "id": "li_si",
+      "canonicalName": "李斯",
+      "surname": "李",
+      "givenName": "斯",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "楚 → 秦 · 法家/丞相",
+      "activeSpan": "约前284—前208",
+      "roles": [
+        "荀卿门人",
+        "秦客卿/廷尉/丞相",
+        "法家政治家"
+      ],
+      "autoMatchForms": [
+        "李斯"
+      ],
+      "aliases": [],
+      "summary": "楚国上蔡人，初为郡小吏，因厕鼠、仓鼠之叹立志求仕，从荀卿学帝王之术。学成辞师西入秦，初为相国吕不韦舍人，以才干获赏识荐为郎，旋说秦王政乘势并诸侯，拜为客卿。前237年吕不韦免相，秦宗室大臣借郑国渠事请一切逐客，李斯亦在逐中，行至骊邑乃上《谏逐客书》，历举秦穆公、孝公用商鞅、惠王用张仪、昭王得范睢皆以客成霸业，痛陈「太山不让土壤」「河海不择细流」之理，斥逐客为「借寇兵，赍盗粮」。秦王政大悟，召还复官并除逐客令，卒用李斯之谋：阴遣辩士赍金玉游说诸侯，可下以财者厚遗结之，不肯者利剑刺之，离间六国君臣而使良将随其后，数年之间遂成统一大业。前233年同门韩非聘秦，李斯自度才不如非而嫉之，进谗谓非终为韩不为秦、久留归之自遗患，促秦王政下吏治非，复私遗毒药逼韩非自杀。日后官至秦帝国丞相，佐行郡县、同文字度量衡，终在秦二世朝遭赵高构陷腰斩咸阳市。",
+      "scholarlyNotes": "师承与法家转型：李斯与韩非同出大儒荀况门下，却将荀子隆礼重法之学彻底推向集权功利之法术实践。卷六前237年《谏逐客书》气势雄健、排比精工，乃先秦散文至秦汉大赋过渡之里程碑，直接扭转秦廷排外危机，确立秦朝广纳六国客卿以并天下的国策。",
+      "clan": {
+        "surname": "李氏（楚上蔡人）",
+        "lineage": "楚上蔡小吏出身 · 荀卿门人 · 秦丞相",
+        "father": "",
+        "children": [
+          "李由"
+        ],
+        "teachers": [
+          "荀况（荀卿）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_kuang",
+          "label": "师承 · 从荀卿学帝王之术，学成辞师西入秦",
+          "kind": "teacher_student"
+        },
+        {
+          "targetId": "han_fei",
+          "label": "同出荀卿门下，前233年韩非使秦后遭李斯嫉害下吏并遗药逼杀",
+          "kind": "rival"
+        },
+        {
+          "targetId": "lu_buwei",
+          "label": "初入秦为文信侯舍人，蒙吕不韦赏识荐为郎，由此进身秦廷",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "前237年上《谏逐客书》获复官，献离间兼并之策佐秦王政一统天下",
+          "kind": "monarch_minister"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b19",
+        "tj_v006_b23"
+      ],
+      "upstreamPersonKey": "lisi"
+    },
+    {
+      "id": "zhao_ji_taihou",
+      "canonicalName": "赵姬",
+      "surname": "赵",
+      "givenName": "（史佚）",
+      "courtesyName": "",
+      "posthumousTitle": "帝太后",
+      "factionId": "qin",
+      "factionLabel": "赵 → 秦 · 王后/太后",
+      "activeSpan": "约前280—前228",
+      "roles": [
+        "秦庄襄王后",
+        "秦始皇生母",
+        "帝太后"
+      ],
+      "autoMatchForms": [
+        "赵姬",
+        "帝太后"
+      ],
+      "aliases": [
+        {
+          "name": "帝太后",
+          "kind": "posthumous",
+          "note": "前221年秦始皇统一称帝后追尊生母为「帝太后」"
+        },
+        {
+          "name": "秦太后",
+          "kind": "title_name",
+          "note": "秦王政即位后尊为太后，卷六正文多省称「太后」，须与宣太后、华阳太后、夏太后、唐太后严格区分"
+        }
+      ],
+      "summary": "赵国邯郸豪家女，绝美善舞，原为吕不韦姬妾。前257年前后，质赵秦公子异人（子楚）从不韦饮，见而请之，不韦乃献之；孕期年生子政（秦始皇），异人遂立以为夫人。及邯郸围急、异人脱归秦国，赵姬携子政匿于母家得免；前251年孝文王立、以子楚为太子，赵人乃奉子楚妻子归秦。前250年庄襄王即位立为王后，前247年子政即位尊为太后。时秦王政年少，太后犹时与文信侯吕不韦私通；及秦王益壮，吕不韦惧祸乃诈以舍人嫪毐为宦者进之。太后专幸嫪毐生二子，封为长信侯。前238年嫪毐矫玺发兵作乱败死，秦王政迁太后于雍萯阳宫并扑杀二子，下令敢谏者戮。旋纳齐客茅焦犯死直谏，亲驾迎太后归咸阳，复为母子如初。前228年（秦始皇十九年）薨，秦王克邯郸时犹亲诛昔与母家有仇怨者。",
+      "scholarlyNotes": "称谓辨析与生父公案：正史未载其本名，因出身赵国邯郸姬妾，后世通称「赵姬」；秦始皇称帝后追尊「帝太后」。卷六同朝并存唐太后、华阳太后、夏太后与赵姬（太后）四位太后，正文单称「太后」须依年代与语境辨识。至若《史记》载吕不韦献姬前「知其有娠」而「期年（十二月）生子政」，历代史家多疑其系战国末至汉初反秦流言附会。",
+      "clan": {
+        "surname": "赵氏（赵邯郸豪家女）",
+        "lineage": "邯郸诸姬 · 秦庄襄王后、秦始皇生母",
+        "father": "",
+        "children": [
+          "嬴政（秦始皇）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_zhuangxiangwang",
+          "label": "夫妇 · 原为吕不韦邯郸姬，献予异人生子政，即位后立为王后",
+          "kind": "kin"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "母子 · 始皇生母；前238年因嫪毐之乱迁萯阳宫，纳茅焦谏迎归咸阳，前228年薨",
+          "kind": "kin"
+        },
+        {
+          "targetId": "lu_buwei",
+          "label": "原为不韦邯郸姬，庄襄王薨后时与文信侯私通，不韦乃诈进嫪毐以自脱",
+          "kind": "ally"
+        },
+        {
+          "targetId": "lao_ai",
+          "label": "私幸假宦者嫪毐生二子、封长信侯，终酿前238年蕲年宫之乱",
+          "kind": "ally"
+        },
+        {
+          "targetId": "mao_jiao",
+          "label": "前238年被迁雍萯阳宫后，赖齐客茅焦犯死直谏得迎归咸阳复为母子",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v005_b15",
+        "tj_v006_b05",
+        "tj_v006_b18",
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "lao_ai",
+      "canonicalName": "嫪毐",
+      "surname": "嫪",
+      "givenName": "毐",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 长信侯",
+      "activeSpan": "？—前238",
+      "roles": [
+        "秦长信侯",
+        "萯阳宫权宠",
+        "蕲年宫叛乱首谋"
+      ],
+      "autoMatchForms": [
+        "嫪毐",
+        "长信侯"
+      ],
+      "aliases": [
+        {
+          "name": "长信侯",
+          "kind": "title_name",
+          "note": "得太后专宠封长信侯，以太原为毐国，政事多决于毐"
+        },
+        {
+          "name": "毐",
+          "kind": "short_name",
+          "note": "卷六前238年平乱节正文多单称「毐」"
+        }
+      ],
+      "summary": "原为秦相文信侯吕不韦舍人。秦王政即位年少，太后时与吕不韦私通；及秦王益壮，不韦恐事觉祸及己，乃诈以嫪毐为宦者，进献于太后。太后大幸之，生二子，封毐为长信侯，以太原为毐国，宫室车马衣服苑囿恣意自专，政事皆决于毐，宾客求为舍人者甚众，势力几与吕不韦分庭抗礼。前238年秦王左右有与毐争言者，密告毐实非宦者，秦王政下吏治毐。毐惧诛，趁秦王宿雍加冠之际，矫王御玺与太后玺发兵攻蕲年宫作乱。秦王政命相国昌平君、昌文君发卒击之，战于咸阳，斩首数百，毐败走就擒。秋九月，夷毐三族，党与皆车裂灭宗，舍人罪轻者徙蜀四千余家。前235年吕不韦饮酖死后，秦王犹下诏以「操国事不道如嫪毐、不韦者」垂诫臣下。",
+      "scholarlyNotes": "字音与政治背景：胡三省注及《史记索隐》皆音「嫪」为 lào、「毐」为 ǎi。嫪毐之乱绝非单纯后宫丑闻，实为秦王政亲政前夕咸阳宫廷中吕不韦相权集团、太后外戚与楚系宗室（昌平君、昌文君）剧烈博弈的爆发点，平乱成为秦王政收回大权的关键转折。",
+      "clan": {
+        "surname": "嫪氏",
+        "lineage": "文信侯舍人 · 秦长信侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_buwei",
+          "label": "原为文信侯舍人，被吕不韦诈为宦者进献太后，由此贵宠封长信侯",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "zhao_ji_taihou",
+          "label": "得太后专宠生二子，封长信侯以太原为国，政事多决于毐",
+          "kind": "ally"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "前238年事觉矫御玺攻蕲年宫作乱，败擒夷三族，党与车裂灭宗",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b18",
+        "tj_v006_b21"
+      ]
+    },
+    {
+      "id": "mao_jiao",
+      "canonicalName": "茅焦",
+      "surname": "茅",
+      "givenName": "焦",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "齐 → 秦 · 谏士/上卿",
+      "activeSpan": "前238前后活跃",
+      "roles": [
+        "齐国游士",
+        "秦上卿",
+        "犯颜直谏之士"
+      ],
+      "autoMatchForms": [
+        "茅焦"
+      ],
+      "aliases": [],
+      "summary": "齐国客士。前238年秦王政平定嫪毐之乱，杀太后所生二子，迁太后于雍萯阳宫，并怒下严令：敢以太后事谏者，戮而杀之，断其四支积于阙下，一时谏死者达二十七人。茅焦独上谒请谏，面对使者诘问，从容答曰「臣闻天有二十八宿，今死者二十七人，臣之来固欲满其数耳，臣非畏死者也」。秦王政按剑沫出、命召镬烹之，茅焦徐行入见，直斥秦王有「车裂假父，囊扑二弟，迁母于雍，残戮谏士」四狂悖之行，比之桀、纣，痛陈天下闻之必瓦解无向秦者，语毕解衣伏质待死。秦王政顿悟，急下殿手自扶起，称「先生起就衣，今愿受事」，拜为上卿，并亲驾虚左往雍迎太后归咸阳，复为母子如初。",
+      "scholarlyNotes": "直谏艺术与战略格局：茅焦所以能于二十七谏士横尸阙下后独挽狂澜，一在以「满二十八宿」之死志折秦王怒锋，二在不徒以私恩孝道空言，而直扣秦王政并吞天下之大志，指明失母孝、戮谏士必令山东诸侯离心瓦解。史称其一谏而安秦王母子、挽秦廷声望，堪为战国游士谏说绝唱。",
+      "clan": {
+        "surname": "茅氏（齐人）",
+        "lineage": "齐国游士 · 秦上卿",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_shihuang",
+          "label": "前238年冒死为第二十八谏士陈桀纣之戒，终促秦王政拜上卿并迎母归咸阳",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "zhao_ji_taihou",
+          "label": "犯死直谏秦王政解迁母之厄，促太后自雍萯阳宫迎归咸阳复为母子",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b18"
+      ]
+    },
+    {
+      "id": "zheng_guo",
+      "canonicalName": "郑国",
+      "surname": "郑",
+      "givenName": "国",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "韩 → 秦 · 水工",
+      "activeSpan": "前246前后活跃",
+      "roles": [
+        "韩国水工",
+        "郑国渠主修者"
+      ],
+      "activeVolumes": [
+        6
+      ],
+      "autoMatchForms": [
+        "郑国"
+      ],
+      "aliases": [],
+      "summary": "韩国著名水利工匠。前246年（秦始皇元年），韩国畏秦频年东伐，欲以大兴土木耗疲秦国人力物力、使其无暇东顾，乃遣水工郑国为间谍入秦，游说秦廷凿泾水自仲山西邸瓠口为渠，沿北山向东注入洛水，长三百余里以溉关中农田。工程进行至半而疲秦密谋败露，秦人欲杀郑国。郑国坦然陈言：「臣为韩延数年之命，然渠成，亦秦万世之利也！」秦廷深以为然，不仅免其死罪，更命其卒成全渠。渠成后引泾水含泥之填阏水灌溉关中盐碱泽卤之地四万余顷，亩收皆达一钟，关中遂成沃野、无凶年，秦国由是益富饶，反为日后并吞诸侯奠定雄厚粮饷根基，世因命其渠曰「郑国渠」。",
+      "scholarlyNotes": "同名辨析与历史反讽：人名「郑国」与春秋战国诸侯国「郑国」字面全同，读史须依语境严格区分，卷六前246年此条专指韩水工郑国。此役亦成战国史上最富戏剧性的战略反讽：韩欲疲秦延命，却为秦建成惠泽千载的关中水利命脉；且日后前237年秦宗室借郑国间谍事发难「逐客」，又间接催生李斯《谏逐客书》的千古名篇。",
+      "clan": {
+        "surname": "郑氏（韩人）",
+        "lineage": "韩国水工 · 关中郑国渠主修者",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_huanhuiwang",
+          "label": "前246年受韩桓惠王朝派遣为间入秦，献凿渠之计以图疲秦延韩",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "凿泾水东注洛中作而觉，以「亦秦万世之利」说动秦廷，卒成郑国渠富饶关中",
+          "kind": "monarch_minister"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b10"
+      ]
+    },
+    {
+      "id": "neishi_teng",
+      "canonicalName": "内史腾",
+      "surname": "（史佚）",
+      "givenName": "腾",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "秦 · 内史/灭韩主将",
+      "activeSpan": "前231—前227前后活跃",
+      "roles": [
+        "秦始皇朝内史",
+        "灭韩主将",
+        "秦南郡守"
+      ],
+      "autoMatchForms": [
+        "内史腾",
+        "内史胜"
+      ],
+      "aliases": [
+        {
+          "name": "内史胜",
+          "kind": "alternate_record",
+          "note": "《资治通鉴》卷六前230年作「内史胜灭韩」，胡三省注指《史记·秦始皇本纪》作「内史腾」"
+        },
+        {
+          "name": "南郡守腾",
+          "kind": "title_name",
+          "note": "灭韩后徙任秦南郡守，前227年颁《语书》整肃楚地吏治，见云梦睡虎地秦简"
+        }
+      ],
+      "summary": "秦王政朝重臣、将领，史佚其姓，历任内史（掌治京师关中要职）。前231年韩献南阳地，秦发卒受地，腾为假守镇抚南阳；次年（前230年，秦始皇十七年），秦王政遣内史腾（《通鉴》作「内史胜」）率军直击韩都新郑，一举攻灭韩国，生虏韩王安，以其地置颍川郡。韩国由此成为东方六国中最早覆亡者，正式揭开秦十年统一六国决战之序幕。其后腾调任南郡守，前227年颁布著名文告《语书》，以严明秦法整顿新定楚地风俗与官吏。",
+      "scholarlyNotes": "「腾」「胜」异文与出土文献印证：《资治通鉴》卷六前230年正文作「内史胜灭韩」，胡三省注即敏锐指出「《史记·本纪》作『内史腾』」，并引《汉书·百官表》考内史为周官、秦因之掌治京师，兼治汉三辅之地。1975年湖北云梦睡虎地秦墓竹简出土《语书》，首行赫然题「廿年四月丙戌朔丁亥，南郡守腾谓县、道啬夫」，以第一手秦代公文确证其名为「腾」，平息两千年字形异文之疑。",
+      "clan": {
+        "surname": "（史佚，或曰原韩臣入秦）",
+        "lineage": "秦王政朝内史、南郡守",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_shihuang",
+          "label": "秦王政朝内史，前230年奉命灭韩置颍川郡，首启秦灭六国之局",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "han_wang_an",
+          "label": "前230年率秦师攻灭韩国，生虏韩王安，以其地置颍川郡",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b26"
+      ]
+    },
+    {
+      "id": "li_mu",
+      "canonicalName": "李牧",
+      "surname": "李",
+      "givenName": "牧",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 名将/武安君",
+      "activeSpan": "？—前229",
+      "roles": [
+        "赵国北边良将",
+        "赵大将军/武安君",
+        "战国四大名将之一"
+      ],
+      "autoMatchForms": [
+        "李牧"
+      ],
+      "aliases": [
+        {
+          "name": "武安君",
+          "kind": "title_name",
+          "note": "前234年宜安、肥下大破秦将桓齮后受封武安君，与秦将白起同号，须依语境严格区分"
+        }
+      ],
+      "summary": "赵国末年擎天名将，与白起、王翦、廉颇并称「战国四大名将」。早年长驻代、雁门备匈奴，以便宜置吏，市租悉入幕府飨士，日击数牛、习骑射、谨烽火、多间谍，严令匈奴入盗辄收保不战、敢捕虏者斩。如是数岁虽遭边兵与赵王疑怯易将，及他将频败后赵王复强起之，李牧仍如约蓄锐示弱；终具选车千三百乘、选骑万三千匹、百金之士五万、彀者十万，佯北诱单于大入，以奇阵张左右翼合击大破之，杀匈奴十余万骑，灭襜褴、破东胡、降林胡，单于奔走十余岁不敢近赵边。前244年受赵悼襄王命伐燕，攻取武遂、方城。前234年秦将桓齮破杀扈辄于平阳、斩首十万，赵危在旦夕，赵幽缪王急拜李牧为大将军，复战于宜安、肥下，大破秦军走桓齮，以此封武安君。前232年秦两路伐赵取狼孟、番吾，复遇李牧而退。前229年王翦、杨端和两路大举伐赵，李牧与司马尚坚壁御之，秦兵莫能进；秦遂重金行反间于赵王嬖臣郭开，毁言牧、尚欲反。赵王惑谗以赵葱、颜聚代之，李牧不受命，赵人捕而杀之，次年邯郸即破，赵遂覆亡。",
+      "scholarlyNotes": "同号辨析与胡注叹惋：李牧于前234年封「武安君」，与秦将白起（前278年封）及苏秦、项燕同享美号，故读战国末史文遇「武安君」须严格辨别时代与国别。卷六前232年胡三省注评「遇李牧而还」云：「秦军畏李牧，不敢战而还。赵之所恃者李牧，而卒杀之以速其亡。」与前245年批郭开「谗人罔极，其祸国可胜言哉」遥相呼应，痛惜赵国自毁长城。",
+      "clan": {
+        "surname": "李氏（赵人）",
+        "lineage": "赵国北边良将 · 战国四大名将之一",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_daoxiangwang",
+          "label": "前244年受赵悼襄王命为将伐燕，攻取武遂、方城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhao_youmiaowang",
+          "label": "前234年拜大将军破桓齮封武安君，前229年却遭幽缪王听信郭开反间捕杀",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "sima_shang",
+          "label": "前229年同为赵军主将抵御王翦、杨端和夹击，俱遭郭开谗毁，牧见杀而尚被废",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "guo_kai",
+          "label": "前229年遭秦贿通之赵王嬖臣郭开毁言欲反，遂致易将遇害、赵国旋亡",
+          "kind": "rival"
+        },
+        {
+          "targetId": "huan_yi",
+          "label": "前234年于宜安、肥下大破秦将桓齮，迫其奔还，以此受封武安君",
+          "kind": "rival"
+        },
+        {
+          "targetId": "wang_jian",
+          "label": "前229年坚壁拒王翦于井陉之外，秦不能克，遂施反间计除之",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b12",
+        "tj_v006_b22",
+        "tj_v006_b24",
+        "tj_v006_b27"
+      ],
+      "upstreamPersonKey": "limu"
+    },
+    {
+      "id": "zhao_daoxiangwang",
+      "canonicalName": "赵偃",
+      "surname": "嬴（赵氏）",
+      "givenName": "偃",
+      "courtesyName": "",
+      "posthumousTitle": "赵悼襄王",
+      "factionId": "zhao",
+      "factionLabel": "赵",
+      "activeSpan": "前244—前236在位（前245即位）",
+      "roles": [
+        "赵国君主",
+        "赵孝成王之子"
+      ],
+      "autoMatchForms": [
+        "赵悼襄王",
+        "悼襄王",
+        "赵偃"
+      ],
+      "aliases": [
+        {
+          "name": "赵悼襄王",
+          "kind": "posthumous",
+          "note": "谥号「悼襄」，在位九年"
+        },
+        {
+          "name": "悼襄王",
+          "kind": "posthumous",
+          "note": "卷六前245年即位及前236年废嫡立迁诸节常用称谓"
+        },
+        {
+          "name": "赵王",
+          "kind": "short_name",
+          "note": "前245—前236年间卷六赵事正文省称，须与孝成王、幽缪王依年代区分"
+        }
+      ],
+      "summary": "赵孝成王赵丹之子。前245年孝成王薨，子偃即位，是为赵悼襄王。甫即位即轻率以武襄君乐乘代老将廉颇，致廉颇大怒攻走乐乘、出奔于魏；日后赵师数困于秦，悼襄王虽思复召廉颇，却因宠臣郭开重贿使者毁言廉颇「顷之三遗矢」而信以为老，坐视宿将老死寿春。在位期间，前244年任李牧伐燕取武遂、方城，前242年以庞煖破杀燕将剧辛、俘燕师二万，军事犹存余威；然朝政日昏，宠信倡女（悼倡后），竟废贤明嫡长子嘉而立倡后所生、素以无行闻于国之庶子迁为太子。前236年秦将王翦、桓齮、杨端和乘赵伐燕攻取邺九城，同年悼襄王薨，幽缪王迁继位，赵国遂加速步入覆亡。",
+      "scholarlyNotes": "赵衰之枢机：悼襄王在位仅九年，却亲手造就赵亡三大祸根：一逼走宿将廉颇、纵容郭开专权卖国；二屡兴无名之师北攻燕国，致秦乘虚夺邺九城；三废嫡子嘉而立无行之子迁，为日后宠信郭开杀李牧埋下致命伏笔。",
+      "clan": {
+        "surname": "嬴姓赵氏",
+        "lineage": "赵惠文王何—赵孝成王丹—赵悼襄王偃",
+        "father": "赵丹（赵孝成王）",
+        "children": [
+          "赵嘉（代王嘉）",
+          "赵迁（赵幽缪王）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_xiaochengwang",
+          "label": "父子 · 前245年赵孝成王薨，子悼襄王偃继位",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_youmiaowang",
+          "label": "父子 · 嬖幸倡女，废嫡子嘉而立庶子迁为太子，前236年薨后迁立",
+          "kind": "kin"
+        },
+        {
+          "targetId": "daiwang_jia",
+          "label": "父子 · 嘉本为嫡子，悼襄王因宠倡母而废嘉立迁",
+          "kind": "kin"
+        },
+        {
+          "targetId": "lian_po",
+          "label": "前245年即位即以乐乘代廉颇致其怒奔魏，后虽思复用又中郭开毁言而止",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "yue_cheng",
+          "label": "前245年即位命武襄君乐乘代廉颇将，激起廉颇怒攻乐乘之变",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "guo_kai",
+          "label": "宠信廉颇之仇郭开，使郭开贿毁使者致廉颇老死寿春不得复归",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "li_mu",
+          "label": "前244年拜李牧为将伐燕，攻取武遂、方城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "pang_nuan",
+          "label": "廉颇去赵后任庞煖为将，前242年破杀燕将剧辛、俘燕师二万",
+          "kind": "monarch_minister"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b11",
+        "tj_v006_b12",
+        "tj_v006_b14",
+        "tj_v006_b20"
+      ]
+    },
+    {
+      "id": "zhao_youmiaowang",
+      "canonicalName": "赵迁",
+      "surname": "嬴（赵氏）",
+      "givenName": "迁",
+      "courtesyName": "",
+      "posthumousTitle": "赵幽缪王",
+      "factionId": "zhao",
+      "factionLabel": "赵",
+      "activeSpan": "前235—前228在位（前236即位）",
+      "roles": [
+        "赵国末代正统君主",
+        "赵悼襄王庶子"
+      ],
+      "autoMatchForms": [
+        "赵幽缪王",
+        "幽缪王",
+        "赵王迁",
+        "赵迁"
+      ],
+      "aliases": [
+        {
+          "name": "赵幽缪王",
+          "kind": "posthumous",
+          "note": "亡国后谥号「幽缪」，恶谥也"
+        },
+        {
+          "name": "幽缪王",
+          "kind": "posthumous",
+          "note": "卷六前236年即位句作「赵悼襄王薨，子幽缪王迁立」"
+        },
+        {
+          "name": "赵王迁",
+          "kind": "title_name",
+          "note": "卷六前228年亡国句作「遂克邯郸，虏赵王迁」"
+        },
+        {
+          "name": "幽闵王",
+          "kind": "alternate_record",
+          "note": "《史记·赵世家》徐广注引一作「幽闵王」，《通鉴》从《史记》正文作「幽缪王」"
+        }
+      ],
+      "summary": "赵悼襄王赵偃庶子，母本倡女，因嬖于悼襄王而废嫡子嘉、立迁为嗣。前236年悼襄王薨，迁继位，素以无行闻于国。在位八年，秦军步步紧逼：前234年桓齮败扈辄于平阳斩首十万，赵王迁急拜李牧为大将军，于宜安、肥下大破秦师，封李牧为武安君；前232年李牧再却秦军于番吾。然赵既遭大饥、地震，赵王迁又深信嬖臣郭开。前229年王翦、杨端和两路大举伐赵，李牧、司马尚坚壁相抗，秦人乃多与郭开金使毁牧、尚欲反；赵王迁昏聩轻信，竟命赵葱与齐将颜聚代之，捕杀李牧、废司马尚。翌年（前228年）王翦大破赵军杀赵葱、克邯郸，生虏赵王迁，流放房陵而卒，赵正统社稷遂亡。",
+      "scholarlyNotes": "谥号考辨：「幽」主壅遏不通、「缪」（同谬）主名与实爽，皆典型恶谥。赵王迁夺嫡而立、宠信郭开、自杀长城李牧，实为战国末年昏君亡国之痛切标本；其降秦迁房陵后，兄公子嘉奔代自立为代王，勉延赵祀六年。",
+      "clan": {
+        "surname": "嬴姓赵氏",
+        "lineage": "赵孝成王丹—赵悼襄王偃—赵幽缪王迁",
+        "father": "赵偃（赵悼襄王）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_daoxiangwang",
+          "label": "父子 · 悼襄王嬖倡母废嫡立迁，前236年继位，素以无行闻于国",
+          "kind": "kin"
+        },
+        {
+          "targetId": "daiwang_jia",
+          "label": "兄弟 · 迁夺嫡兄嘉之储位；前228年邯郸破迁被虏，嘉奔代自立为代王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "li_mu",
+          "label": "前234年拜大将军封武安君，前229年听信郭开反间易将杀牧，自毁长城",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "sima_shang",
+          "label": "前229年命司马尚助李牧拒秦，旋信郭开反间废司马尚",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "guo_kai",
+          "label": "宠幸嬖臣郭开，听其受秦金毁李牧、司马尚之谗，致赵国迅速覆亡",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "wang_jian",
+          "label": "前228年秦将王翦大破赵军克邯郸，生虏赵王迁",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b20",
+        "tj_v006_b22",
+        "tj_v006_b27",
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "daiwang_jia",
+      "canonicalName": "赵嘉",
+      "surname": "嬴（赵氏）",
+      "givenName": "嘉",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 代王",
+      "activeSpan": "前228—前222称代王",
+      "roles": [
+        "赵悼襄王废嫡子",
+        "代王"
+      ],
+      "autoMatchForms": [
+        "代王嘉",
+        "公子嘉",
+        "赵嘉"
+      ],
+      "aliases": [
+        {
+          "name": "代王嘉",
+          "kind": "title_name",
+          "note": "奔代自立六年，亡国无谥，史书通称「代王嘉」"
+        },
+        {
+          "name": "公子嘉",
+          "kind": "title_name",
+          "note": "卷六前228年正文作「赵公子嘉帅其宗数百人奔代，自立为代王」"
+        },
+        {
+          "name": "代王",
+          "kind": "short_name",
+          "note": "仅可于前228—前222年语境指赵嘉，须与春秋代君、赵武灵王代封及汉代诸代王严格区分"
+        }
+      ],
+      "summary": "赵悼襄王嫡长子，本为赵国太子。因悼襄王嬖幸倡女，遂遭废黜，由庶弟迁代立。前228年秦将王翦攻克邯郸、生虏赵王迁后，公子嘉率其宗族数百人北奔代地，自立为代王，收聚赵国亡失之大夫士卒，并与东邻燕国合兵屯军上谷，共抗屯驻中山之秦军，勉力维系赵室宗祀六年。后于前222年秦将王贲攻代时兵败被虏，代地遂平，赵氏政权彻底终结。",
+      "scholarlyNotes": "同号防混考辨：「代王」封号跨代甚众，先秦有代国旧君、战国卷五有赵武灵王欲封长子章为代王之议，汉初复有刘喜、刘恒（汉文帝）等诸代王，故史称唯「代王嘉」「公子嘉」「赵嘉」可无歧义确指其人。",
+      "clan": {
+        "surname": "嬴姓赵氏",
+        "lineage": "赵孝成王丹—赵悼襄王偃—嫡长子嘉（代王）",
+        "father": "赵偃（赵悼襄王）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_daoxiangwang",
+          "label": "父子 · 原为悼襄王嫡子，因父宠倡母遭废黜",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_youmiaowang",
+          "label": "兄弟 · 庶弟迁夺嫡嗣位；前228年邯郸陷迁被虏，嘉帅宗奔代自立为代王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "wang_jian",
+          "label": "前228年王翦克邯郸屯兵中山，赵嘉乃奔代合燕兵军上谷以抗秦",
+          "kind": "rival"
+        },
+        {
+          "targetId": "yan_wangxi",
+          "label": "前228年奔代自立为代王，与燕合兵军于上谷共抗秦军",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b20",
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "pang_nuan",
+      "canonicalName": "庞煖",
+      "surname": "庞",
+      "givenName": "煖",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 名将/纵横家",
+      "activeSpan": "前242—前241前后活跃",
+      "roles": [
+        "赵国名将",
+        "兵家与纵横家学者"
+      ],
+      "autoMatchForms": [
+        "庞煖"
+      ],
+      "aliases": [
+        {
+          "name": "庞暖",
+          "kind": "taboo_or_variant",
+          "note": "「煖」「暖」古字相通，诸本亦作「庞暖」；《汉书·艺文志》纵横家、兵权谋皆著录其书"
+        }
+      ],
+      "summary": "赵国名将，兼通纵横、兵权谋之学，传尝从隐士鹖冠子问学，并著兵书。早年居赵时与剧辛友善，后剧辛西去仕燕。廉颇出奔魏国后，赵悼襄王以庞煖为将。前242年，燕王喜见赵数困于秦而廉颇去国，欲乘敝攻赵，问策于剧辛；剧辛轻言「庞煖易与耳」，遂率燕师伐赵。庞煖从容迎击，大破燕军，阵斩旧友剧辛，俘获燕师二万。翌年（前241年）赵参与五国最后一次合纵伐秦攻函谷，据《史记》亦由庞煖将赵师参战，乃战国晚叶除廉颇、李牧外赵国硕果仅存之干才。",
+      "scholarlyNotes": "字音与学派背景：「煖」读 xuān（又读 nuǎn），与「暖」通假。《鹖冠子》多篇以「庞子问鹖冠子」设对，《汉书·艺文志》纵横家著录《庞煖》二篇、兵权谋著录《庞煖》三篇，可见其不仅善战，亦具深厚兵学与政治思想造诣。",
+      "clan": {
+        "surname": "庞氏",
+        "lineage": "赵国名将 · 兼通纵横兵家（传从鹖冠子问学）",
+        "father": "",
+        "children": [],
+        "teachers": [
+          "鹖冠子（传）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_daoxiangwang",
+          "label": "廉颇奔魏后受悼襄王任为赵将，前242年迎击燕军大胜",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "ju_xin",
+          "label": "昔剧辛居赵时与庞煖相善；前242年剧辛轻敌将燕军伐赵，为庞煖破杀、俘燕师二万",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b14"
+      ]
+    },
+    {
+      "id": "guo_kai",
+      "canonicalName": "郭开",
+      "surname": "郭",
+      "givenName": "开",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 嬖臣/相国",
+      "activeSpan": "前245—前228前后活跃",
+      "roles": [
+        "赵悼襄王与幽缪王嬖臣",
+        "秦反间受贿内应"
+      ],
+      "autoMatchForms": [
+        "郭开"
+      ],
+      "aliases": [],
+      "summary": "赵悼襄王、幽缪王两朝权幸嬖臣，素与老将廉颇有怨。前245年廉颇奔魏后，赵师数困于秦，赵王思复得廉颇，遣使者往魏察其尚可用否。郭开遂多与使者重金令其诋毁；廉颇虽当使者面「一饭斗米，肉十斤，被甲上马」以示强健，使者犹依郭开意还报曰「廉将军虽老，尚善饭；然与臣坐，顷之三遗矢矣」，赵王遂止不召，廉颇终老死寿春。至前229年秦将王翦、杨端和大举伐赵，赵大将军李牧与司马尚坚壁拒秦，秦人重金厚贿郭开，使向幽缪王毁言李牧、司马尚欲反。幽缪王惑其谗言，易将捕杀李牧、废司马尚，翌年邯郸即陷，赵国遂亡。郭开一人先后废廉颇、杀李牧，实为赵亡之首恶。",
+      "scholarlyNotes": "胡三省严厉史评：卷六前245年胡三省注直斥：「郭开之间廉颇，以其仇也；其谗杀李牧，则好货耳。谗人罔极，其祸国可胜言哉！」两语道破郭开一以私怨、一以贪贿，先后断送赵国最后两位擎天名将的覆国罪状。",
+      "clan": {
+        "surname": "郭氏",
+        "lineage": "赵悼襄王、幽缪王两朝嬖臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_daoxiangwang",
+          "label": "悼襄王宠臣，前245年后多贿赵使毁廉颇，断其归赵之路",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhao_youmiaowang",
+          "label": "幽缪王嬖臣，前229年受秦重金进谗杀李牧、废司马尚",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "lian_po",
+          "label": "与廉颇有仇，贿赵使诬称廉颇「顷之三遗矢」，阻其复用于赵",
+          "kind": "rival"
+        },
+        {
+          "targetId": "li_mu",
+          "label": "前229年受秦反间重金毁言李牧欲反，致赵王易将捕杀李牧",
+          "kind": "rival"
+        },
+        {
+          "targetId": "sima_shang",
+          "label": "前229年并毁司马尚与李牧谋反，致赵王废罢司马尚",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b11",
+        "tj_v006_b27"
+      ]
+    },
+    {
+      "id": "yue_cheng",
+      "canonicalName": "乐乘",
+      "surname": "乐",
+      "givenName": "乘",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 名将/武襄君",
+      "activeSpan": "前270—前245前后活跃",
+      "roles": [
+        "赵国名将",
+        "武襄君",
+        "乐毅宗亲"
+      ],
+      "autoMatchForms": [
+        "乐乘"
+      ],
+      "aliases": [
+        {
+          "name": "武襄君",
+          "kind": "title_name",
+          "note": "破燕有功受封武襄君，卷六前245年受赵悼襄王命代廉颇将"
+        }
+      ],
+      "summary": "灵寿乐氏宗族，魏将乐羊之后、名将乐毅之宗亲，仕赵为将。前270年秦军围赵阏与，赵惠文王召廉颇、乐乘问「可救否」，二人皆对曰「道远险狭，难救」，后由赵奢力主赴救大破秦军。前251年燕王喜趁赵长平新败遣栗腹攻鄗、卿秦攻代，赵以廉颇、乐乘分路迎击，廉颇破栗腹于鄗，乐乘大破卿秦于代，乘胜围燕，乐乘因功受封武襄君。前245年赵孝成王薨、悼襄王初立，遽命武襄君乐乘代廉颇统军；廉颇不服，大怒攻乐乘，乐乘败走，廉颇亦由此出奔魏国。",
+      "scholarlyNotes": "胡三省校勘纠谬：卷六前251年《资治通鉴》承《史记·燕世家》文脉误书作「赵廉颇为将，逆击之，败栗腹于鄗，败卿秦、乐乘于代」，貌似以乐乘为燕将；胡三省即于其下明辨纠谬：「乐乘，赵将也。《战国策》曰：乐乘败卿秦于代，当从之。」足证乐乘始终为赵国宿将，与《史记·廉颇蔺相如列传》所载「乐乘破卿秦于代，封为武襄君」完全吻合。",
+      "clan": {
+        "surname": "乐氏（灵寿人，魏将乐羊之后）",
+        "lineage": "灵寿乐氏宗族 · 乐毅宗亲",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yue_yi",
+          "label": "族亲 · 同出灵寿乐氏宗族（魏将乐羊之后），先后仕赵为名将",
+          "kind": "kin"
+        },
+        {
+          "targetId": "zhao_huiwenwang",
+          "label": "前270年秦围阏与，赵惠文王召廉颇、乐乘问救否，皆言道远险狭难救",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "zhao_daoxiangwang",
+          "label": "前245年受悼襄王命以武襄君代廉颇将，遭廉颇怒攻奔走",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "lian_po",
+          "label": "前270年同议救阏与、前251年分路破燕；前245年代廉颇将遭其怒攻出走",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v005_b03",
+        "tj_v006_b05",
+        "tj_v006_b11"
+      ]
+    },
+    {
+      "id": "sima_shang",
+      "canonicalName": "司马尚",
+      "surname": "司马",
+      "givenName": "尚",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "zhao",
+      "factionLabel": "赵 · 将领",
+      "activeSpan": "前229前后活跃",
+      "roles": [
+        "赵国末年将领",
+        "李牧副将"
+      ],
+      "autoMatchForms": [
+        "司马尚"
+      ],
+      "aliases": [],
+      "summary": "赵国末年将领，李牧副帅。前229年（秦始皇十八年），秦王政命王翦将上地兵下井陉、杨端和将河内兵北上，两路合击赵国。赵幽缪王命大将军李牧与司马尚共御秦军，二人指挥有度、坚壁拒敌，秦军久攻不下。秦人乃施反间计，以重金厚贿赵王嬖臣郭开，使毁言李牧与司马尚谋反。赵王惑谗，遣赵葱及齐将颜聚代将；李牧不受命见捕杀，司马尚遂被废黜。次年邯郸破灭，赵国遂亡。",
+      "scholarlyNotes": "史载简括而枢纽尤重：正史虽未详载司马尚生平终始，然《史记》与《资治通鉴》卷六皆以「李牧、司马尚」并举为赵亡前夕最后防线之双柱；秦施反间一举除牧、废尚，遂使赵军主帅易为庸将赵葱、颜聚，次年即一战溃败。",
+      "clan": {
+        "surname": "司马氏（复姓）",
+        "lineage": "赵国末年将领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_youmiaowang",
+          "label": "前229年奉赵王命与李牧共御秦军，旋因王信郭开谗言被废",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "li_mu",
+          "label": "前229年并肩抵御王翦、杨端和两路秦军，同遭郭开反间毁谤",
+          "kind": "colleague"
+        },
+        {
+          "targetId": "guo_kai",
+          "label": "前229年遭郭开受秦金毁言欲反，遂被赵王废黜",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b27"
+      ]
+    },
+    {
+      "id": "han_fei",
+      "canonicalName": "韩非",
+      "surname": "姬（韩氏）",
+      "givenName": "非",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han",
+      "factionLabel": "韩 · 公子/法家集大成者",
+      "activeSpan": "约前280—前233",
+      "roles": [
+        "韩国诸公子",
+        "先秦法家集大成者",
+        "《韩非子》作者"
+      ],
+      "autoMatchForms": [
+        "韩非",
+        "韩非子"
+      ],
+      "aliases": [
+        {
+          "name": "韩非子",
+          "kind": "title_name",
+          "note": "后世尊称及其思想总集书名"
+        },
+        {
+          "name": "非",
+          "kind": "short_name",
+          "note": "卷六前233年正文及《臣光曰》史论多单称「非」"
+        }
+      ],
+      "summary": "韩国公室诸公子，少与李斯同师事大儒荀况，善刑名法术之学，熔商鞅之法、申不害之术、慎到之势于一炉，为先秦法家集大成者。见韩国日趋削弱，数上书干谏韩王，皆不能用；遂疾治国不务求人任贤、反举浮淫之蠹于功实之上，悲廉直不容于邪枉之臣，观往者得失之变，撰《孤愤》《五蠹》《内外储》《说林》《说难》等五十六篇、十余万言。其书传至秦国，秦王政见而大慕，欲见其人。前233年，韩王安纳地效玺请为藩臣，遣韩非出使聘秦。韩非因上书说秦王破天下合纵之计，秦王政虽悦其辞而未即任用；同门李斯嫉其才高，进谗言「非终为韩不为秦，久留而归之自遗患，不如以法诛之」。秦王信之，下吏治非，李斯复私遣人遗药令早自杀；韩非欲自陈不得见，遂饮药死，秦王旋悔使人赦之已不及。",
+      "scholarlyNotes": "双家史评与胡注篇目考：卷六前233年连录扬雄《法言》与司马光《臣光曰》两段重磅史评。扬雄叹韩非作《说难》而卒死乎说难，谓「说不由道，忧也」；司马光更从儒家宗法大义出发，直斥「今非为秦画谋，而首欲覆其宗国以售其言，罪固不容于死矣，乌足愍哉」。胡三省亦引《史记索隐》详释《孤愤》《五蠹》《内外储》《说林》《说难》篇义，剖析韩非思想精髓。",
+      "clan": {
+        "surname": "姬姓韩氏（韩公室诸公子）",
+        "lineage": "韩国公室诸公子 · 荀卿门人 · 先秦法家集大成者",
+        "father": "",
+        "children": [],
+        "teachers": [
+          "荀况（荀卿）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_kuang",
+          "label": "师承 · 师事荀卿，承礼法之绪而集先秦法家大成",
+          "kind": "teacher_student"
+        },
+        {
+          "targetId": "li_si",
+          "label": "同出荀卿门下；前233年韩非使秦后遭李斯嫉害下吏并遗药逼杀",
+          "kind": "rival"
+        },
+        {
+          "targetId": "han_wang_an",
+          "label": "韩国诸公子，数以书干韩王不听而著书，前233年奉韩王安命聘秦求存",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "前233年聘秦上书说破纵，秦王政初悦未用，寻听李斯谗下吏治非致死",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b23"
+      ]
+    },
+    {
+      "id": "han_wang_an",
+      "canonicalName": "韩安",
+      "surname": "姬（韩氏）",
+      "givenName": "安",
+      "courtesyName": "",
+      "posthumousTitle": "韩王安",
+      "factionId": "han",
+      "factionLabel": "韩",
+      "activeSpan": "前238—前230在位（前239即位）",
+      "roles": [
+        "韩国末代君主",
+        "韩桓惠王之子"
+      ],
+      "autoMatchForms": [
+        "韩王安",
+        "韩安"
+      ],
+      "aliases": [
+        {
+          "name": "韩王安",
+          "kind": "title_name",
+          "note": "前230年国亡被虏无死后谥号，史书依例以国号加本名直称「韩王安」"
+        },
+        {
+          "name": "安",
+          "kind": "short_name",
+          "note": "卷六前239年即位句作「韩桓惠王薨，子安立」"
+        }
+      ],
+      "summary": "韩桓惠王之子，韩国末代君主。前239年韩桓惠王薨，子安继位。时韩国已历秦将蒙骜取成皋、荥阳置三川郡及连夺十二城之重创，地狭兵弱、首当秦锋。在位期间虽有公族韩非数上书陈变法图强之道，却不能信用。前233年秦兵压境，韩王安迫于危局纳地效玺，请为秦藩臣，并遣韩非聘秦游说求存，然韩非终死于秦狱。前231年复献南阳地于秦以苟延。前230年（秦始皇十七年），秦王政遣内史腾（胜）举兵伐韩，直破新郑、生虏韩王安，以其地置颍川郡。韩国由此成为东方六国中第一个覆亡的国家；前226年新郑故民反秦，韩王安遂遭秦诛死。",
+      "scholarlyNotes": "亡国无谥之例：战国末诸国末代亡君多因失祀而无死后谥号，史籍通以「国号＋王＋本名」称之，如韩王安、齐王建、燕王喜，唯赵王迁因流放房陵犹存「幽缪王」恶谥。",
+      "clan": {
+        "surname": "姬姓韩氏",
+        "lineage": "韩厘王咎—韩桓惠王—韩王安",
+        "father": "韩桓惠王",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_huanhuiwang",
+          "label": "父子 · 前239年韩桓惠王薨，子韩王安继位，为韩国末代君主",
+          "kind": "kin"
+        },
+        {
+          "targetId": "han_fei",
+          "label": "屡不能用韩非变法之言，前233年秦兵压境乃纳地效玺、遣韩非聘秦求存",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "neishi_teng",
+          "label": "前230年为秦内史腾（胜）攻灭生虏，韩地置颍川郡，六国首亡",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b17",
+        "tj_v006_b23",
+        "tj_v006_b26"
+      ]
+    },
+    {
+      "id": "wei_jingminwang",
+      "canonicalName": "魏增",
+      "surname": "姬（魏氏）",
+      "givenName": "增",
+      "courtesyName": "",
+      "posthumousTitle": "魏景湣王",
+      "factionId": "wei",
+      "factionLabel": "魏",
+      "activeSpan": "前242—前228在位（前243即位）",
+      "roles": [
+        "魏国君主",
+        "魏安厘王之子"
+      ],
+      "autoMatchForms": [
+        "魏景湣王",
+        "景湣王",
+        "魏增"
+      ],
+      "aliases": [
+        {
+          "name": "魏景湣王",
+          "kind": "posthumous",
+          "note": "谥号「景湣」，在位十五年"
+        },
+        {
+          "name": "景湣王",
+          "kind": "posthumous",
+          "note": "卷六前243年即位与前228年薨逝两节皆用此称"
+        },
+        {
+          "name": "魏午",
+          "kind": "alternate_record",
+          "note": "《史记·魏世家》作「景湣王增」，《世本》及《六国年表》一作「午」"
+        }
+      ],
+      "summary": "魏安厘王魏圉之子。前243年魏安厘王与信陵君相继去世后继位，在位十五年（前242—前228年）。其世魏国已失信陵君之支柱，国势急转直下：即位次年（前242年）秦将蒙骜攻取酸枣、燕、虚、长平、雍丘、山阳等三十城，初置东郡；前241年参与五国合纵攻函谷败归，旋失朝歌；前240年失汲，前239年与赵邺，前238年秦伐魏取垣、蒲，杨端和又取衍氏。前235年秦发四郡兵助魏伐楚，前231年魏人复献地于秦以求暂安。前228年（秦始皇十九年）薨，子魏王假立，三年后即亡于王贲水灌大梁。",
+      "scholarlyNotes": "本名异文考：《史记·魏世家》明载「安厘王卒，子景湣王增立」，《史记索隐》引《世本》及《六国年表》作「午」。因前243年正值魏国连失信陵君与安厘王之大变，景湣王十五年间城邑日削、仅守大梁一隅，魏之亡局实已定于其世。",
+      "clan": {
+        "surname": "姬姓魏氏",
+        "lineage": "魏昭王遫—魏安厘王圉—魏景湣王增",
+        "father": "魏圉（魏安厘王）",
+        "children": [
+          "魏假（魏王假）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wei_anliwang",
+          "label": "父子 · 前243年魏安厘王薨，子景湣王增继位，在位十五年",
+          "kind": "kin"
+        },
+        {
+          "targetId": "yang_duanhe",
+          "label": "在位期间秦屡伐魏，前238年秦将杨端和伐魏攻取衍氏",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b13",
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "li_yuan",
+      "canonicalName": "李园",
+      "surname": "李",
+      "givenName": "园",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu",
+      "factionLabel": "赵 → 楚 · 外戚/权臣",
+      "activeSpan": "约前275—前228（前238专政楚国）",
+      "roles": [
+        "春申君舍人",
+        "楚幽王舅父",
+        "楚国权臣"
+      ],
+      "autoMatchForms": [
+        "李园"
+      ],
+      "aliases": [],
+      "summary": "赵国人，深沉善权变。时楚考烈王久无子，相国春申君黄歇广求宜子妇人进之卒无所出。李园原欲持其妹进诸楚王，闻王不宜子恐久无宠，乃转求为春申君舍人；已而谒归故失期，诡称齐王使人求聘其妹，诱使春申君先纳之。既而其妹有娠，李园遂教妹以「百岁后王兄弟立则祸及身，进有娠之妾生男则君之子为王」之利害游说春申君。春申君大然之，果进李园妹于楚王，幸而生男立为太子，妹立为王后，李园亦以外戚贵用事。旋恐春申君泄其隐秘，阴养死士欲杀之以灭口。前238年楚考烈王病笃，朱英屡以「无望之福、无望之祸、无望之人」劝春申君先发除园，春申君轻言「李园弱人也，仆又善之」弗听。后十七日楚王薨，李园果先入宫据权，伏死士于棘门之内，待春申君入朝即夹刺斩首、投首棘门外，并尽捕诛春申君之家，立甥为楚幽王，自是专掌楚政十年。",
+      "scholarlyNotes": "与吕不韦「移花接木」之异同：史家历来将李园献妹春申君、转进楚考烈王生幽王悍之事，与吕不韦献有娠赵姬于异人生秦始皇并提，然吕不韦终以功高自危败于秦王政，李园则以阴鸷死士先发诛杀春申君而专楚政十年；考其真伪，近世学者多指楚幽王实考烈王亲子，而「春申君子」之说或系战国末年流言附会。",
+      "clan": {
+        "surname": "李氏（赵人仕楚）",
+        "lineage": "赵人 · 春申君舍人 · 楚幽王舅父及执政",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huang_xie_chunshen",
+          "label": "初为春申君舍人，献妹生男立楚太子后恐泄密，前238年伏死士棘门刺杀春申君并诛其家",
+          "kind": "rival"
+        },
+        {
+          "targetId": "chu_kaoliewang",
+          "label": "借妹宠生男立太子而贵用事，考烈王薨即先入据权夺政",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "chu_youwang",
+          "label": "舅甥 · 李园妹为考烈王后生幽王悍，考烈王薨后园杀春申君专掌楚政",
+          "kind": "kin"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b18"
+      ]
+    },
+    {
+      "id": "chu_youwang",
+      "canonicalName": "熊悍",
+      "surname": "芈（熊氏）",
+      "givenName": "悍",
+      "courtesyName": "",
+      "posthumousTitle": "楚幽王",
+      "factionId": "chu",
+      "factionLabel": "楚",
+      "activeSpan": "前237—前228在位（前238即位）",
+      "roles": [
+        "楚国君主",
+        "楚考烈王之子"
+      ],
+      "autoMatchForms": [
+        "楚幽王",
+        "熊悍"
+      ],
+      "aliases": [
+        {
+          "name": "楚幽王",
+          "kind": "posthumous",
+          "note": "谥号「幽」，须与西周周幽王严格区分"
+        },
+        {
+          "name": "幽王",
+          "kind": "short_name",
+          "note": "卷六前238年楚事节作「太子立，是为幽王」"
+        }
+      ],
+      "summary": "楚考烈王熊完与李园妹所生之子（史传或谓春申君遗腹）。前238年楚考烈王薨于寿春，舅父李园先入宫伏死士于棘门刺杀春申君黄歇并诛其家，遂扶立年幼之太子悍即位，是为楚幽王。幽王在位十年（前237—前228年），政权悉归外戚李园之手，楚国于前235年复遭秦发四郡兵助魏伐楚，国力日蹙。前228年（秦始皇十九年）幽王薨，无子，国人立其弟熊郝（哀王）；仅三月，郝庶兄负刍杀郝自立为楚王，楚国随之步入灭亡前夜。",
+      "scholarlyNotes": "同谥辨析与考古印证：「幽王」单称极易与西周亡国之君周幽王混淆，故读史必以全谥「楚幽王」或本名「熊悍」确指。20世纪30年代安徽寿县朱家集出土楚王大墓（李三孤堆）及近年淮南武王墩考古成果，均以铭文实证楚幽王熊悍在寿春（郢）都城之史迹，成为研究战国末楚史之关键物证。",
+      "clan": {
+        "surname": "芈姓熊氏",
+        "lineage": "楚顷襄王熊横—楚考烈王熊完—楚幽王熊悍",
+        "father": "熊完（楚考烈王）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chu_kaoliewang",
+          "label": "父子 · 考烈王纳李园妹生男立为太子，前238年考烈王薨后即位为楚幽王",
+          "kind": "kin"
+        },
+        {
+          "targetId": "li_yuan",
+          "label": "舅甥 · 舅父李园伏死士刺杀春申君以固外戚专政，幽王在位十年至前228年薨",
+          "kind": "kin"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b18",
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "yan_wangxi",
+      "canonicalName": "姬喜",
+      "surname": "姬",
+      "givenName": "喜",
+      "courtesyName": "",
+      "posthumousTitle": "燕王喜",
+      "factionId": "yan",
+      "factionLabel": "燕",
+      "activeSpan": "前254—前222在位（前255即位）",
+      "roles": [
+        "燕国末代君主",
+        "燕孝王之子"
+      ],
+      "autoMatchForms": [
+        "燕王喜"
+      ],
+      "aliases": [
+        {
+          "name": "燕王喜",
+          "kind": "title_name",
+          "note": "前222年辽东被虏国亡无谥，史书依例直称「燕王喜」"
+        },
+        {
+          "name": "喜",
+          "kind": "short_name",
+          "note": "卷六前255年即位句作「燕孝王薨，子喜立」"
+        }
+      ],
+      "summary": "燕孝王之子，燕国末代君主。前255年燕孝王薨，子喜继位，在位三十三年（前254—前222年）。即位之初即屡犯战略失策：前251年使相栗腹以五百金约欢赵王，旋听栗腹「赵壮者皆死长平，其孤未壮」之妄言，不纳昌国君乐间及将渠死谏，甚至以足蹴拽绶苦谏之将渠，强发兵二千乘令栗腹攻鄗、卿秦攻代；结果遭赵将廉颇、乐乘大破，追北五百余里围燕都蓟，被迫任将渠为相割地请和。前250年又听谗猜忌攻占齐聊城之燕将，致其为鲁仲连书逼死、聊城失守。前242年再听剧辛「庞煖易与耳」之轻言伐赵，终致剧辛战死、丧师二万。前228年王翦灭赵屯兵中山以临燕，燕与代王嘉合兵军于上谷；同年太子丹遣荆轲入秦刺秦王，次年事败遂招秦兵大举破蓟，燕王喜东保辽东、杀太子丹献首求和仍不免，终在前222年被秦将王贲生虏，燕祀遂绝。",
+      "scholarlyNotes": "亡国前夜的反复失策：燕王喜在位三十三年，于赵国长平大败后非但不知合纵抗秦，反三度趁危攻赵（前251年栗腹之役、前242年剧辛之役等），连丧精锐并逼反乐间、激怒赵国，使燕赵两败俱伤，恰为秦军各个击破制造绝佳良机。",
+      "clan": {
+        "surname": "姬姓（召公奭之后）",
+        "lineage": "燕武成王—燕孝王—燕王喜",
+        "father": "燕孝王",
+        "children": [
+          "姬丹（燕太子丹）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yan_xiaowang",
+          "label": "父子 · 前255年燕孝王薨，子燕王喜即位，为燕国末代君主",
+          "kind": "kin"
+        },
+        {
+          "targetId": "taizi_dan",
+          "label": "父子 · 太子丹质秦亡归，谋遣荆轲刺秦王，终招秦兵覆燕",
+          "kind": "kin"
+        },
+        {
+          "targetId": "ju_xin",
+          "label": "前242年听剧辛轻言「庞煖易与耳」命其伐赵，致剧辛战死、丧师二万",
+          "kind": "monarch_minister"
+        },
+        {
+          "targetId": "lian_po",
+          "label": "前251年听栗腹言趁赵新败攻赵，遭廉颇大破于鄗并追北五百余里围蓟",
+          "kind": "rival"
+        },
+        {
+          "targetId": "daiwang_jia",
+          "label": "前228年赵亡后，与奔代自立之代王嘉合兵军于上谷共抗秦军",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b01",
+        "tj_v006_b05",
+        "tj_v006_b06",
+        "tj_v006_b14"
+      ]
+    },
+    {
+      "id": "taizi_dan",
+      "canonicalName": "姬丹",
+      "surname": "姬",
+      "givenName": "丹",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "燕 · 太子",
+      "activeSpan": "？—前226",
+      "roles": [
+        "燕王喜太子",
+        "荆轲刺秦策划者"
+      ],
+      "autoMatchForms": [
+        "太子丹",
+        "燕丹",
+        "燕太子丹"
+      ],
+      "aliases": [
+        {
+          "name": "燕太子丹",
+          "kind": "title_name",
+          "note": "卷六前232年及前228年正文皆以全称「燕太子丹」起笔"
+        },
+        {
+          "name": "太子丹",
+          "kind": "title_name",
+          "note": "史书最常用称谓"
+        },
+        {
+          "name": "燕丹",
+          "kind": "short_name",
+          "note": "卷六前228年胡三省注直称「燕丹」"
+        },
+        {
+          "name": "丹",
+          "kind": "short_name",
+          "note": "卷六前232及前228年对话中自称或省称「丹」"
+        }
+      ],
+      "summary": "燕王喜之太子。早年尝为质于赵，与同样生质邯郸之秦王政（嬴政）相善；及嬴政即秦王位，丹转质于秦，秦王不礼之，丹怨怒，于前232年亡归燕国。前228年秦将王翦灭赵、屯兵中山以临燕境，太子丹深恨秦王且惧国亡，乃问计于太傅鞠武。鞠武请西约三晋、南连齐楚、北媾匈奴以图秦，丹嫌其计旷日弥久、心惽不能须；旋秦亡将樊于期得罪奔燕，丹不听鞠武「委肉当饿虎之蹊」之苦谏，毅然收容礼舍之。后闻卫人荆轲之贤，卑辞厚礼延致上舍、日造门下奉养无所不至，遂谋遣荆轲使秦，希冀效曹沫劫齐桓公之故智迫秦王悉反诸侯侵地，不成则刺杀之。及樊于期感荆轲言自刎献首，丹奔往伏哭函盛其首，复以药焠天下利匕首，遣荆轲以秦舞阳为副西入咸阳。次年（前227年）荆轲刺秦失败，秦王政震怒大举伐燕，前226年破燕都蓟，燕王喜逃奔辽东并斩太子丹首以献秦。",
+      "scholarlyNotes": "胡三省剖析策谋败因：卷六前232年胡注点明「为丹遣荆轲刺秦王张本」；前228年胡注复敏锐指出：「燕丹于礼致荆轲之初，画两端之策（劫反侵地与刺杀）；荆轲守其初说，所以事不成。要之，战国之士皆祖曹沫之故智，若蔺相如会秦王、毛遂结从于楚之类是也。」一针见血道出「生劫」与「死刺」两难抉择如何导致千古悲剧。",
+      "clan": {
+        "surname": "姬姓（召公奭之后）",
+        "lineage": "燕孝王—燕王喜—太子丹",
+        "father": "姬喜（燕王喜）",
+        "children": [],
+        "teachers": [
+          "鞠武（太子太傅）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yan_wangxi",
+          "label": "父子 · 燕王喜太子，质秦亡归后力谋刺秦以救燕",
+          "kind": "kin"
+        },
+        {
+          "targetId": "ju_wu",
+          "label": "师承 · 鞠武为太子太傅，力谏慎结秦怨、勿纳樊于期，丹以迂远弗听",
+          "kind": "teacher_student"
+        },
+        {
+          "targetId": "fan_wuji",
+          "label": "不听鞠武谏而礼舍秦亡将樊于期，后于期自刎献首以助入秦",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "jing_ke",
+          "label": "卑辞厚礼奉养荆轲无所不至，前228年遣携樊首督亢图入秦谋刺秦王",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "qin_shihuang",
+          "label": "昔质赵与嬴政相善，后质秦遭冷遇亡归，遂怨秦王而遣荆轲行刺",
+          "kind": "rival"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b24",
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "jing_ke",
+      "canonicalName": "荆轲",
+      "surname": "荆（本庆氏）",
+      "givenName": "轲",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "卫 → 燕 · 游侠刺客",
+      "activeSpan": "？—前227",
+      "roles": [
+        "卫国游侠",
+        "燕上卿",
+        "刺秦义士"
+      ],
+      "autoMatchForms": [
+        "荆轲"
+      ],
+      "aliases": [
+        {
+          "name": "荆卿",
+          "kind": "title_name",
+          "note": "燕人尊称「荆卿」，卷六前228年太子丹与樊于期对谈中屡称此名"
+        },
+        {
+          "name": "庆卿",
+          "kind": "clan_name",
+          "note": "《史记·刺客列传》载其祖先为齐庆氏徙卫，卫人谓之庆卿，之燕则谓之荆卿"
+        }
+      ],
+      "summary": "战国末著名游侠刺客，祖先为齐庆氏徙卫，好读书击剑，游于燕国，与狗屠及高渐离友善，燕人尊称「荆卿」。前228年秦将王翦破赵临燕，燕太子丹闻荆轲之贤，卑辞厚礼请见，恳陈六国莫敢合纵、燕小弱难当秦锋之危局，愿得天下勇士劫秦王悉反诸侯侵地、不成则刺杀之。荆轲感其知遇许之，舍于上舍，受丹极致奉养。及王翦灭赵、太子催行，荆轲审度非有重信不足亲近秦王，遂请得秦亡将樊于期之首与燕督亢地图以为献礼。太子丹以于期穷困来归不忍加害，荆轲乃私见樊于期，以「秦之遇将军可谓深矣，父母宗族皆为戮没，今购将军首金千斤、邑万家」激其复仇之心，陈「左手把其袖，右手揕其胸」之策，感樊于期慨然自刎献首。于是函盛樊首，佩以药焠利匕首，以燕勇士秦舞阳为副，西入秦境；翌年（前227年）于咸阳殿上图穷匕见，刺秦王不中而死，留下「风萧萧兮易水寒」的悲壮绝唱。",
+      "scholarlyNotes": "氏称源流与胡注评骘：《史记·刺客列传》载「其先齐人，徙于卫，卫人谓之庆卿；而之燕，燕人谓之荆卿」，《史记索隐》谓「庆」「荆」古音相转。卷六止于前228年装遣荆轲入秦，易水送别与咸阳图穷匕见则入卷七前227年正文。胡三省注指荆轲恪守太子丹「先劫后刺」初说，以致失机不成，道出侠客重诺与政治暗杀之间的根本张力。",
+      "clan": {
+        "surname": "庆氏（徙卫，入燕称荆氏）",
+        "lineage": "齐庆氏之后 · 卫国游士入燕",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "taizi_dan",
+          "label": "感燕太子丹卑辞厚礼知遇，受命携樊于期首与督亢地图入秦谋劫刺秦王",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "fan_wuji",
+          "label": "私见秦亡将樊于期陈报仇雪耻之大计，感其慷慨自刎献首以为入秦之信",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "fan_wuji",
+      "canonicalName": "樊于期",
+      "surname": "樊",
+      "givenName": "于期",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "秦 → 燕 · 亡将",
+      "activeSpan": "？—前228",
+      "roles": [
+        "原秦国将军",
+        "亡奔燕国义士"
+      ],
+      "autoMatchForms": [
+        "樊于期"
+      ],
+      "aliases": [
+        {
+          "name": "樊将军",
+          "kind": "title_name",
+          "note": "卷六前228年鞠武、太子丹及荆轲皆尊呼为「樊将军」"
+        }
+      ],
+      "summary": "原为秦国将军，因得罪秦王政，父母宗族皆遭秦戮没，被迫亡命奔燕，秦廷重金悬赏「金千斤，邑万家」以购其首。燕太子丹不顾太傅鞠武「委肉当饿虎之蹊，宜疾遣入匈奴」之极谏，毅然收容礼舍之。前228年秦将王翦灭赵临燕，荆轲受太子丹重托谋入秦刺秦王，苦无足以取信秦王之物，因太子不忍加害樊于期，荆轲乃私往见之，痛陈秦王戮其宗族、重赏购首之深仇，请得将军首级伴督亢地图献秦王，以趁机把袖揕胸、报仇雪耻。樊于期闻言太息流涕，毅然曰「此臣之日夜切齿腐心也」，遂慨然自刎献首，成全荆轲入秦之行。",
+      "scholarlyNotes": "字音与身份考辨：「于」读作 wū（一读 yú）。史传言其「得罪，亡之燕」，《战国策》与《史记》皆未明载其得罪具体事由；后世虽有学者揣测其或为成蟜之乱余党，或拟为肥下败后失踪之秦将桓齮，然皆缺直接确证，《资治通鉴》卷六仍循正史与桓齮分列。",
+      "clan": {
+        "surname": "樊氏",
+        "lineage": "原秦将，得罪亡奔燕国",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "taizi_dan",
+          "label": "得罪秦王亡奔燕国，蒙太子丹力排鞠武之谏收容礼舍",
+          "kind": "guest_advisor"
+        },
+        {
+          "targetId": "jing_ke",
+          "label": "感荆轲私见陈刺秦报仇之策，叹「日夜切齿腐心」，慷慨自刎献首",
+          "kind": "ally"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b28"
+      ]
+    },
+    {
+      "id": "ju_wu",
+      "canonicalName": "鞠武",
+      "surname": "鞠",
+      "givenName": "武",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "yan",
+      "factionLabel": "燕 · 太子太傅",
+      "activeSpan": "前228前后活跃",
+      "roles": [
+        "燕太子丹太傅",
+        "老成谋臣"
+      ],
+      "autoMatchForms": [
+        "鞠武"
+      ],
+      "aliases": [
+        {
+          "name": "太傅",
+          "kind": "title_name",
+          "note": "卷六前228年燕太子丹尊称其为「太傅」"
+        }
+      ],
+      "summary": "燕国老成谋臣，任太子丹之太傅。前228年秦将王翦灭赵、屯兵中山以临燕，太子丹怨秦王政前日不礼之辱，急欲报复，问策于鞠武。鞠武深察天下大势，献长远合纵大略：请西约三晋、南连齐楚、北媾匈奴，结多方之力以共图秦；太子丹嫌其计旷日弥久、心惽不能待。旋秦亡将樊于期得罪奔燕，太子丹欲收容之，鞠武极力劝谏：秦王本已积怒于燕，今复留樊将军，无异「委肉当饿虎之蹊」，请疾遣于期北入匈奴以销秦口实。太子丹执意以义自矜弗听，鞠武复痛陈「行危以求安，造祸以为福，计浅而怨深，连结一人之后交，不顾国家之大害，所谓资怨而助祸矣」，终不能回太子之意，旋举荐田光引出荆轲之事，而燕果如鞠武所料旋遭覆亡之祸。",
+      "scholarlyNotes": "胡三省句读考释：卷六前228年太子丹辞鞠武曰「太傅之计，旷日弥久，令人心惽然，恐不能须也」，胡注特校句读：「余谓『然』字句绝，言鞠武之计迂远，使人闷然。恐，如字。须，待也。」鞠武所陈「资怨而助祸」「委肉当饿虎之蹊」可谓燕亡前夜最清醒之国策忠谏。",
+      "clan": {
+        "surname": "鞠氏",
+        "lineage": "燕国老成谋臣 · 太子丹太傅",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": [
+          "姬丹（燕太子丹）"
+        ]
+      },
+      "relations": [
+        {
+          "targetId": "taizi_dan",
+          "label": "师承 · 任燕太子太傅，献西约三晋南连齐楚北媾匈奴之谋，力谏勿留樊于期而丹弗听",
+          "kind": "teacher_student"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b28"
       ]
     }
-  ]
+  ],
+  "updatedAt": "2026-12-25"
 }
