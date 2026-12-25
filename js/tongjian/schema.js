@@ -140,6 +140,12 @@
     if (patch.note !== undefined && typeof patch.note !== 'string') {
       errors.push(`${path}.note: must be a string when provided`);
     }
+    if (patch.settledUntilYear !== undefined && !isValidHistoricalYear(patch.settledUntilYear)) {
+      errors.push(`${path}.settledUntilYear: must be a valid historical year when provided`);
+    }
+    if (patch.prespoilerFromYear !== undefined && !isValidHistoricalYear(patch.prespoilerFromYear)) {
+      errors.push(`${path}.prespoilerFromYear: must be a valid historical year when provided`);
+    }
 
     if (!PATCH_MODES.includes(patch.mode)) {
       errors.push(`${path}.mode: must be one of ${PATCH_MODES.join(' | ')}`);

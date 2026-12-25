@@ -55,7 +55,7 @@
     zhongshan: '#4f8f44',
     yiqu: '#c4942b',
     wei_minor: '#5f7d8c',
-    chu_zhangchu: '#3c7a4e',
+    chu_zhangchu: '#2d6b3f',
     chu_xichu: '#205b46',
     han_empire: '#a8362a',
     xiongnu: '#8f6b32',
@@ -721,7 +721,6 @@
       'body.tj-studio-active:not(.tj-picking-coord) #grp-polities .polity-shape { cursor: pointer; }',
       'body.tj-studio-active:not(.tj-picking-coord) #tongjian-base-territory .polity-shape { pointer-events: fill; cursor: pointer; }',
       'body.tj-studio-active:not(.tj-picking-coord) #grp-polity-labels .polity-caption { pointer-events: auto; cursor: pointer; }',
-      '#tongjian-base-territory.has-polity-focus .polity-shape:not(.is-focused) { opacity: 0.22; }',
 
       /* Top Mode Tab Bar inside #tj-reader-panel */
       '#tj-mode-tabs {',
@@ -1367,20 +1366,34 @@
     if (!baseGrp) return;
     if (!mapTitle) {
       baseGrp.classList.remove('has-polity-focus');
+      baseGrp.removeAttribute('data-focus-polity');
+      baseGrp.removeAttribute('data-focus-faction-id');
       baseGrp.querySelectorAll('.is-focused').forEach((el) => el.classList.remove('is-focused'));
+      if (window.TongjianOverlay && typeof window.TongjianOverlay.syncFocusMask === 'function') {
+        window.TongjianOverlay.syncFocusMask();
+      }
       return;
     }
+    const targetFid = normalizeFactionId(mapTitle) || '';
     baseGrp.classList.add('has-polity-focus');
+    baseGrp.setAttribute('data-focus-polity', mapTitle);
+    baseGrp.setAttribute('data-focus-faction-id', targetFid);
     baseGrp.querySelectorAll('.polity-shape').forEach((el) => {
-      const owner =
+      const owner = (
         el.getAttribute('data-faction') ||
         (el.classList.contains('is-phase-before')
           ? el.getAttribute('data-from')
           : el.getAttribute('data-to')) ||
         el.getAttribute('data-to') ||
-        '';
-      el.classList.toggle('is-focused', owner.trim() === mapTitle);
+        ''
+      ).trim();
+      const ownerFid = normalizeFactionId(owner) || '';
+      const matched = Boolean((targetFid && ownerFid && ownerFid === targetFid) || owner === mapTitle);
+      el.classList.toggle('is-focused', matched);
     });
+    if (window.TongjianOverlay && typeof window.TongjianOverlay.syncFocusMask === 'function') {
+      window.TongjianOverlay.syncFocusMask();
+    }
   }
 
   function setMode(mode, options = {}) {

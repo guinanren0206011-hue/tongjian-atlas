@@ -36,7 +36,7 @@ const OPTIONAL_VOLUME_ABOUT_FIELDS = Object.freeze([
 const FACTION_TINTS = Object.freeze({
   qin: '#3d3934',
   chu: '#2d6b3f',
-  chu_zhangchu: '#3c7a4e',
+  chu_zhangchu: '#2d6b3f',
   chu_xichu: '#205b46',
   han_empire: '#a8362a',
   zhao: '#b54434',

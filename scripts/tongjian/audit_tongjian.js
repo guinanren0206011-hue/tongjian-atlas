@@ -110,6 +110,7 @@ const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   长平: '赵上党长平/今山西高平 (tj_v005_b12) vs 魏汝南长平/今河南西华东北 (tj_v006_b14)',
   平阳: '晋河东平阳/今山西临汾 (tj_v001..v5) vs 赵魏郡平阳/今河北临漳西 (tj_v006_b22/b23)',
   武城: '秦魏河西武城/今陕西华州东 (tj_v001..v5) vs 赵邺县武城/今河北磁县西南 (tj_v006_b23)',
+  丹阳: '楚丹阳/今河南淅川 (tj_v003_b09) vs 秦鄣郡丹阳县/今安徽当涂东 (tj_v007_b17)',
 });
 
 function readJson(relPath) {
@@ -1167,6 +1168,13 @@ function main() {
     assert.strictEqual(Search.searchTongjianCatalog('王翦灭赵', catalog)[0].beatId, 'tj_v006_b28');
     assert.strictEqual(Search.searchTongjianCatalog('Zhengguo Canal', catalog, { locale: 'en' })[0].beatId, 'tj_v006_b10');
     assert.strictEqual(Search.searchTongjianCatalog('Conquest of Han', catalog, { locale: 'en' })[0].beatId, 'tj_v006_b26');
+    assert.strictEqual(Search.searchTongjianCatalog('荆轲刺秦', catalog)[0].beatId, 'tj_v007_b01');
+    assert.strictEqual(Search.searchTongjianCatalog('灭齐一统', catalog)[0].beatId, 'tj_v007_b07');
+    assert.strictEqual(Search.searchTongjianCatalog('博浪沙', catalog)[0].beatId, 'tj_v007_b10');
+    assert.strictEqual(Search.searchTongjianCatalog('沙丘之谋', catalog)[0].beatId, 'tj_v007_b17');
+    assert.strictEqual(Search.searchTongjianCatalog('大泽乡起义', catalog)[0].beatId, 'tj_v007_b18');
+    assert.strictEqual(Search.searchTongjianCatalog('Daze Village Uprising', catalog, { locale: 'en' })[0].beatId, 'tj_v007_b18');
+    assert.strictEqual(Search.searchTongjianCatalog('张楚', catalog)[0].factionId, 'chu_zhangchu');
     assert.strictEqual(Search.searchTongjianCatalog('司马错', catalog)[0].personId, 'sima_cuo');
     assert.strictEqual(Search.searchTongjianCatalog('平原君', catalog)[0].personId, 'zhao_sheng_pingyuan');
     assert.strictEqual(Search.searchTongjianCatalog('宣太后', catalog)[0].personId, 'xuan_taihou');
@@ -1505,6 +1513,24 @@ function main() {
       ['M0 0L1 1Z', 'M2 2L3 3Z'],
       'buildPolityCutoutPaths must deduplicate and drop empty cutout paths'
     );
+    const v7Beats = liveVolumes.find((v) => v.spec.volume === 7).data.beats;
+    const v7b07 = v7Beats.find((b) => b.id === 'tj_v007_b07');
+    const v7b18 = v7Beats.find((b) => b.id === 'tj_v007_b18');
+    assert.strictEqual(
+      Overlay.computeSettledPatches(-209, v7b18, v7Beats).length,
+      0,
+      'Vol 7 -209 (Six-State Restoration) must not carry forward pre-209 Qin unification polygons'
+    );
+    assert.strictEqual(
+      Overlay.computeSettledPatches(-221, v7b07, v7Beats).length,
+      0,
+      'Vol 7 -221 (s_qin_a imperial tint) must not carry forward Warring-States #3d3934 polygons'
+    );
+    assert.strictEqual(
+      Overlay.computePreConquestMasks(v7b07, v7Beats).length,
+      0,
+      'Vol 7 -221 must not paste prespoiler Hetao/Nanyue/Zhangchu stickers over s_qin_a'
+    );
 
     assert.strictEqual(Faction.normalizeFactionId('楚（张楚 · 怀王）'), 'chu_zhangchu');
     assert.strictEqual(Faction.normalizeFactionId('楚（怀王 · 项羽）'), 'chu_xichu');
@@ -1532,7 +1558,7 @@ function main() {
       'stamp_asset_versions.js must dynamically derive vol_006.json from catalog_en_meta.json'
     );
 
-    return 'XSS + 3-locale About + 60 Search bridge + Unit 0 & Qin Prep readiness assertions';
+    return 'XSS + 3-locale About + 67 Search bridge + Unit 0 & Qin Prep readiness assertions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

@@ -57,7 +57,7 @@
     yiqu: '#c4942b',
     wei_minor: '#5f7d8c',
     song_dyn: '#3c5a77',
-    chu_zhangchu: '#3c7a4e',
+    chu_zhangchu: '#2d6b3f',
     chu_xichu: '#205b46',
     han_empire: '#a8362a',
     xiongnu: '#8f6b32',
@@ -78,7 +78,7 @@
   );
 
   const KNOWN_WIKI_FACTIONS = Object.freeze(
-    new Set(['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba'])
+    new Set(['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba', 'chu_zhangchu'])
   );
 
   // Upstream Warring States journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)

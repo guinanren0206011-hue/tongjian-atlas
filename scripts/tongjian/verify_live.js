@@ -1376,6 +1376,90 @@ async function runSuite() {
     );
     console.log('[PASS] Base-territory boolean-union <mask> & single-pass group compositing (0 overlap stacking)');
 
+    // 3c. Polity-focus opacity, cross-faction focus mask, and alias/tint parity across base territory
+    const focusCheck = await cdp.evalExpr(`(async () => {
+      const inspectFocus = async (volUrl, idx, factionId) => {
+        await window.TongjianReader.loadVolumeByUrl(volUrl, { initialIndex: idx, syncMap: true });
+        await new Promise((r) => setTimeout(r, 750));
+        window.TongjianFactionDrawer.openFaction(factionId);
+        void document.body.offsetHeight;
+        for (let w = 0; w < 14; w++) {
+          await new Promise((r) => setTimeout(r, 60));
+          const upFoc = document.querySelector('#grp-polities .polity-shape.is-focused');
+          if (!upFoc || Math.abs(parseFloat(getComputedStyle(upFoc).fillOpacity) - 0.56) < 0.005) break;
+        }
+        const grp = document.getElementById('tongjian-base-territory');
+        const grpCs = grp ? getComputedStyle(grp) : null;
+        const maskShapes = Array.from(document.querySelectorAll('#tj-base-focus-shapes path')).map((p) => p.getAttribute('fill'));
+        const upFocused = Array.from(document.querySelectorAll('#grp-polities .polity-shape.is-focused')).map((p) => ({
+          title: p.getAttribute('data-polity-title'),
+          fill: p.getAttribute('fill'),
+          fillOpacity: parseFloat(getComputedStyle(p).fillOpacity),
+        }));
+        const basePaths = grp
+          ? Array.from(grp.querySelectorAll('path')).map((p, i) => ({
+              id: p.getAttribute('data-settled-id') || p.getAttribute('data-prespoiler-id') || p.getAttribute('data-patch-id'),
+              fill: p.getAttribute('fill'),
+              focused: p.classList.contains('is-focused'),
+              childOpacity: parseFloat(getComputedStyle(p).opacity),
+              maskFill: maskShapes[i] || null,
+            }))
+          : [];
+        return {
+          hasFocus: grp ? grp.classList.contains('has-polity-focus') : false,
+          grpOpacity: grpCs ? parseFloat(grpCs.opacity) : null,
+          grpMask: grp ? grp.getAttribute('mask') : null,
+          maskCount: maskShapes.length,
+          upFocused,
+          basePaths,
+        };
+      };
+
+      const v6Qin = await inspectFocus('data/tongjian/vol_006.json', 25, 'qin');
+      const v7Zhangchu = await inspectFocus('data/tongjian/vol_007.json', 17, 'chu_zhangchu');
+      const v4Yan = await inspectFocus('data/tongjian/vol_004.json', 18, 'yan');
+      window.TongjianFactionDrawer.closeFaction();
+      await new Promise((r) => setTimeout(r, 150));
+      const grp = document.getElementById('tongjian-base-territory');
+      const closed = {
+        hasFocus: grp ? grp.classList.contains('has-polity-focus') : false,
+        grpOpacity: grp ? parseFloat(getComputedStyle(grp).opacity) : null,
+        grpMask: grp ? grp.getAttribute('mask') : null,
+        maskCount: document.querySelectorAll('#tj-base-focus-shapes path').length,
+      };
+      return { v6Qin, v7Zhangchu, v4Yan, closed };
+    })()`);
+    for (const [tag, res] of [
+      ['Vol 6 -230 qin focus', focusCheck.v6Qin],
+      ['Vol 7 -209 chu_zhangchu focus', focusCheck.v7Zhangchu],
+      ['Vol 4 -279 yan focus', focusCheck.v4Yan],
+    ]) {
+      assert.strictEqual(res.hasFocus, true, `${tag}: missing has-polity-focus`);
+      assert(Math.abs(res.grpOpacity - 0.56) < 0.01, `${tag}: expected grpOpacity 0.56, got ${res.grpOpacity}`);
+      assert.strictEqual(res.grpMask, 'url(#tj-base-focus-mask)', `${tag}: missing #tj-base-focus-mask`);
+      assert.strictEqual(res.maskCount, res.basePaths.length, `${tag}: focus mask shape count mismatch`);
+      assert(res.upFocused.length > 0 && Math.abs(res.upFocused[0].fillOpacity - 0.56) < 0.01, `${tag}: upstream focused opacity mismatch`);
+      for (const bp of res.basePaths) {
+        assert.strictEqual(bp.childOpacity, 1, `${tag} ${bp.id}: child opacity must remain 1`);
+        assert.strictEqual(bp.maskFill, bp.focused ? '#ffffff' : '#242424', `${tag} ${bp.id}: unexpected mask fill ${bp.maskFill}`);
+      }
+    }
+    const v6QinIds = ['settled_patch_taiyuan_jun_qin_247', 'settled_patch_dongjun_qin_242', 'settled_patch_sanchuan_jun_qin_249'];
+    for (const pid of v6QinIds) {
+      const hit = focusCheck.v6Qin.basePaths.find((bp) => bp.id === pid);
+      assert(hit && hit.focused && hit.maskFill === '#ffffff', `Vol 6 -230 qin focus missing focused patch ${pid}`);
+    }
+    const zcPatch = focusCheck.v7Zhangchu.basePaths.find((bp) => bp.id === 'patch_zhangchu_chen_209');
+    assert(zcPatch && zcPatch.focused && zcPatch.fill === '#2d6b3f' && focusCheck.v7Zhangchu.upFocused[0].fill === '#2d6b3f', 'Vol 7 -209 Zhangchu focus/tint mismatch');
+    const v4YanIdx = focusCheck.v4Yan.basePaths.findIndex((bp) => bp.id === 'settled_patch_qi_70cities_to_yan');
+    const v4QiIdx = focusCheck.v4Yan.basePaths.findIndex((bp) => bp.id === 'patch_qi_recovery_tiandan');
+    assert(v4YanIdx >= 0 && v4QiIdx > v4YanIdx && focusCheck.v4Yan.basePaths[v4YanIdx].focused && !focusCheck.v4Yan.basePaths[v4QiIdx].focused, 'Vol 4 -279 cross-faction focus mask order invalid');
+    assert.strictEqual(focusCheck.closed.hasFocus, false, 'closeFaction must clear has-polity-focus');
+    assert(Math.abs(focusCheck.closed.grpOpacity - 0.3) < 0.02, 'closeFaction must restore grpOpacity 0.30');
+    assert.strictEqual(focusCheck.closed.grpMask, null, 'closeFaction must remove #tj-base-focus-mask');
+    assert.strictEqual(focusCheck.closed.maskCount, 0, 'closeFaction must empty #tj-base-focus-shapes');
+    console.log('[PASS] Polity-focus opacity (0.56), cross-faction focus <mask>, and Zhangchu alias/tint parity');
+
     // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
     const chainCheck = await cdp.evalExpr(`(async () => {
       await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_001.json', { initialIndex: 0, syncMap: true });

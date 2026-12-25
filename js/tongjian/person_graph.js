@@ -69,7 +69,7 @@
     lu: '#5b7052',
     zheng: '#8a6b48',
     wei_minor: '#7d7468',
-    chu_zhangchu: '#3c7a4e',
+    chu_zhangchu: '#2d6b3f',
     chu_xichu: '#205b46',
     han_empire: '#a8362a',
     xiongnu: '#8f6b32',

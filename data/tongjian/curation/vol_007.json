@@ -1,0 +1,2186 @@
+{
+  "volume": 7,
+  "title": "秦纪二",
+  "span": "公元前 227 年 — 公元前 209 年",
+  "annals": {
+    "-227": {
+      "title": "荆轲刺秦王不中、王翦破燕代联军于易水之西",
+      "shortTitle": "荆轲刺秦·破燕易水",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "易水",
+          "resolvedCoord": [
+            115.49,
+            39.35
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yishui_qin_victory_227",
+          "label": "秦破燕代于易水西",
+          "fromFaction": "燕",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "halo",
+          "centerPlace": "易水",
+          "radiusKm": 48,
+          "note": "前227年荆轲奉督亢图于咸阳宫图穷匕见、刺秦王不中，秦王政震怒，益发兵诣赵就王翦、辛胜伐燕；秦师与燕、代联军会战于易水之西（今河北易县西），大破之，燕南门户洞开。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "易水",
+          "label": "秦益发兵就王翦破燕易水西"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "蓟",
+          "toPlace": "易水",
+          "label": "燕师西出易水迎战"
+        },
+        {
+          "faction": "代",
+          "tint": "#b54434",
+          "fromPlace": "代",
+          "toPlace": "易水",
+          "label": "代师南下合燕拒秦"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "秦王嬴政将剑推到背上，便剑套倾斜，剑柄向前",
+          "秦王嬴政将剑推到背上，使剑套倾斜，剑柄向前"
+        ]
+      ]
+    },
+    "-226": {
+      "title": "王翦拔蓟、燕王东保辽东斩太子丹与李信将二十万伐楚",
+      "shortTitle": "王翦拔蓟·李信伐楚",
+      "places": [
+        {
+          "name": "易水",
+          "resolvedCoord": [
+            115.49,
+            39.35
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "频阳",
+          "resolvedCoord": [
+            109.18,
+            34.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yan_ji_to_qin_226",
+          "label": "秦拔蓟城取燕西地",
+          "fromFaction": "燕",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.35,
+              38.95
+            ],
+            [
+              117.65,
+              38.98
+            ],
+            [
+              119.65,
+              39.85
+            ],
+            [
+              120.15,
+              41.65
+            ],
+            [
+              118.45,
+              42.15
+            ],
+            [
+              116.25,
+              41.35
+            ],
+            [
+              115.25,
+              40.35
+            ]
+          ],
+          "note": "前226年冬十月王翦攻拔燕都蓟城（今北京），尽取燕西广阳、渔阳、右北平及辽西要地；燕王喜与太子丹率精兵东保辽东（治襄平，今辽宁辽阳），从代王嘉书斩太子丹于衍水以献秦，秦王犹复进兵不止。",
+          "prespoilerFromYear": -226,
+          "settledUntilYear": -222
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "易水",
+          "toPlace": "蓟",
+          "label": "王翦乘胜北拔燕都蓟城"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "蓟",
+          "toPlace": "辽东",
+          "label": "燕王喜与太子丹东保辽东"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "陈",
+          "label": "王贲初伐楚取十余城"
+        }
+      ]
+    },
+    "-225": {
+      "title": "王贲灌大梁灭魏、李信城父大败与王翦将六十万伐楚",
+      "shortTitle": "灌大梁灭魏·李信败楚",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "频阳",
+          "resolvedCoord": [
+            109.18,
+            34.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武关",
+          "resolvedCoord": [
+            110.57,
+            33.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安陵",
+          "resolvedCoord": [
+            114.11,
+            34.17
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平舆",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寝",
+          "resolvedCoord": [
+            115.26,
+            33.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "城父",
+          "resolvedCoord": [
+            115.98,
+            33.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wei_fall_daliang_225",
+          "label": "秦灌大梁灭魏置砀郡",
+          "fromFaction": "魏",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.88,
+              34.35
+            ],
+            [
+              114.32,
+              33.78
+            ],
+            [
+              115.65,
+              33.68
+            ],
+            [
+              116.58,
+              34.12
+            ],
+            [
+              116.45,
+              34.95
+            ],
+            [
+              115.35,
+              35.12
+            ],
+            [
+              114.08,
+              35.02
+            ]
+          ],
+          "note": "前225年王贲伐魏，决荥阳鸿沟（狼汤渠）引河水东南灌大梁，三月城坏，魏王假降而被杀，魏亡；秦以其故土置砀郡。唯魏附庸安陵君固守封邑，秦王义而许之。",
+          "prespoilerFromYear": -225,
+          "settledUntilYear": -222
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "大梁",
+          "label": "王贲引河灌大梁灭魏"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "平舆",
+          "label": "李信蒙恬将二十万伐楚"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "平舆",
+          "toPlace": "城父",
+          "label": "李信破鄢郢会蒙恬于城父"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "寿春",
+          "toPlace": "城父",
+          "label": "楚军三日夜急袭大败李信"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "有人说：“将军您向秦王求讨东西也已是太过分了吧！”王剪答道",
+          "有人说：“将军您向秦王求讨东西也已是太过分了吧！”王翦答道"
+        ]
+      ]
+    },
+    "-224": {
+      "title": "王翦坚壁休士、追破楚军于蕲南杀项燕",
+      "shortTitle": "王翦破楚·蕲南杀项燕",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平舆",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蕲",
+          "resolvedCoord": [
+            116.964,
+            33.647
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_qinan_chu_defeat_224",
+          "label": "王翦破楚蕲南杀项燕",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              114.35,
+              33.75
+            ],
+            [
+              114.42,
+              32.68
+            ],
+            [
+              115.85,
+              32.75
+            ],
+            [
+              117.32,
+              33.32
+            ],
+            [
+              117.28,
+              33.98
+            ],
+            [
+              115.65,
+              34.05
+            ]
+          ],
+          "note": "前224年王翦统秦军六十万进取陈以南至平舆，坚壁休士、投石超距以待楚疲；楚军东撤，王翦追击大破之于蕲南（今安徽宿州南），斩楚名将项燕，乘胜略定淮北城邑，楚主力覆没。",
+          "prespoilerFromYear": -224,
+          "settledUntilYear": -222
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "咸阳",
+          "toPlace": "平舆",
+          "label": "王翦六十万坚壁陈平舆"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "寿春",
+          "toPlace": "平舆",
+          "label": "项燕悉楚兵西御挑战"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "平舆",
+          "toPlace": "蕲",
+          "label": "王翦东追破楚蕲南杀项燕"
+        }
+      ]
+    },
+    "-223": {
+      "title": "王翦蒙武破寿春虏楚王负刍灭楚置楚郡",
+      "shortTitle": "王翦灭楚·虏楚王负刍",
+      "places": [
+        {
+          "name": "蕲",
+          "resolvedCoord": [
+            116.964,
+            33.647
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_chu_fall_223",
+          "label": "秦灭楚置楚郡",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.85,
+              33.15
+            ],
+            [
+              113.75,
+              30.15
+            ],
+            [
+              115.65,
+              29.55
+            ],
+            [
+              118.65,
+              30.15
+            ],
+            [
+              119.85,
+              31.95
+            ],
+            [
+              119.65,
+              34.45
+            ],
+            [
+              117.35,
+              34.75
+            ],
+            [
+              115.45,
+              33.65
+            ]
+          ],
+          "note": "前223年王翦、蒙武率秦军南下破寿春，俘楚王负刍，楚国本土遂亡；秦初置楚郡（胡注指其后析为九江、鄣、会稽三郡），淮汉与江东腹地尽入秦图。",
+          "prespoilerFromYear": -224,
+          "settledUntilYear": -222
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "蕲",
+          "toPlace": "寿春",
+          "label": "王翦蒙武南克寿春虏负刍"
+        }
+      ]
+    },
+    "-222": {
+      "title": "王贲灭燕代、王翦定江南置会稽郡与齐王建拒即墨大夫之谏",
+      "shortTitle": "灭燕代·定江南置会稽",
+      "places": [
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上谷",
+          "resolvedCoord": [
+            115.65,
+            40.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "即墨",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yan_fall_liaodong_222",
+          "label": "王贲攻辽东灭燕",
+          "fromFaction": "燕",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              120.15,
+              40.35
+            ],
+            [
+              121.65,
+              39.05
+            ],
+            [
+              123.85,
+              40.05
+            ],
+            [
+              124.32,
+              41.85
+            ],
+            [
+              122.65,
+              42.28
+            ],
+            [
+              120.35,
+              41.95
+            ]
+          ],
+          "note": "前222年秦王大兴兵，使王贲东攻辽东（治襄平，今辽宁辽阳），俘燕王喜，召公之祀自此绝，燕国亡。",
+          "prespoilerFromYear": -222,
+          "settledUntilYear": -222
+        },
+        {
+          "id": "patch_dai_fall_222",
+          "label": "王贲攻代虏代王嘉",
+          "fromFaction": "代",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              111.15,
+              39.15
+            ],
+            [
+              113.85,
+              39.05
+            ],
+            [
+              115.12,
+              39.55
+            ],
+            [
+              115.05,
+              40.85
+            ],
+            [
+              113.05,
+              41.15
+            ],
+            [
+              110.95,
+              40.55
+            ]
+          ],
+          "note": "前222年王贲既平辽东，旋回师西攻代郡（今河北蔚县东北），俘赵公子代王嘉，赵氏余祚尽灭。",
+          "prespoilerFromYear": -222,
+          "settledUntilYear": -222
+        },
+        {
+          "id": "patch_kuaiji_baiyue_222",
+          "label": "王翦定江南置会稽郡",
+          "fromFaction": "楚",
+          "toFaction": "秦",
+          "tint": "#3d3934",
+          "mode": "polygon",
+          "polygon": [
+            [
+              119.45,
+              31.85
+            ],
+            [
+              118.85,
+              29.45
+            ],
+            [
+              119.65,
+              28.15
+            ],
+            [
+              121.35,
+              28.65
+            ],
+            [
+              121.85,
+              30.15
+            ],
+            [
+              121.65,
+              31.45
+            ],
+            [
+              120.75,
+              32.05
+            ]
+          ],
+          "note": "前222年王翦悉定楚江南吴越之地，降服百越之君，置会稽郡（胡注云秦会稽郡治吴县，今江苏苏州，兼辖两浙并通闽越），江南底定。",
+          "prespoilerFromYear": -222,
+          "settledUntilYear": -222
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "蓟",
+          "toPlace": "辽东",
+          "label": "王贲东攻辽东虏燕王喜"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "上谷",
+          "toPlace": "代",
+          "label": "王贲西攻代郡虏代王嘉"
+        },
+        {
+          "faction": "秦",
+          "tint": "#3d3934",
+          "fromPlace": "寿春",
+          "toPlace": "会稽",
+          "label": "王翦定江南降百越置会稽"
+        }
+      ]
+    },
+    "-221": {
+      "title": "王贲猝入临淄灭齐、初并天下称始皇帝与分置三十六郡",
+      "shortTitle": "灭齐一统·称帝置郡县",
+      "places": [
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "共",
+          "resolvedCoord": [
+            113.8,
+            35.46
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_qi_fall_unification_221",
+          "label": "秦灭齐六国一统",
+          "fromFaction": "齐",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              116.25,
+              36.05
+            ],
+            [
+              117.75,
+              35.25
+            ],
+            [
+              119.55,
+              35.25
+            ],
+            [
+              121.35,
+              36.75
+            ],
+            [
+              122.45,
+              37.38
+            ],
+            [
+              120.75,
+              37.78
+            ],
+            [
+              118.85,
+              37.35
+            ],
+            [
+              117.75,
+              37.85
+            ],
+            [
+              116.15,
+              37.15
+            ]
+          ],
+          "note": "前221年王贲自燕南下猝入临淄，齐王建不战而降，秦迁之河内共地（今河南辉县）饿死，齐亡；至此秦尽灭六国，海内一统，嬴政更号始皇帝，废分封、分天下为三十六郡。",
+          "prespoilerFromYear": -221,
+          "settledUntilYear": -210
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "蓟",
+          "toPlace": "临淄",
+          "label": "王贲自燕南下猝入临淄灭齐"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "临淄",
+          "toPlace": "共",
+          "label": "秦迁齐王建于共地松柏间"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "新年朝见皇帝与庄贺典礼都从十月初一开始",
+          "新年朝见皇帝与庆贺典礼都从十月初一开始"
+        ]
+      ]
+    },
+    "-220": {
+      "title": "始皇西巡陇西北地鸡头山回中、作极庙甘泉与治天下驰道",
+      "shortTitle": "西巡陇西北地·治驰道",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鸡头山",
+          "resolvedCoord": [
+            106.13,
+            35.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "回中",
+          "resolvedCoord": [
+            106.85,
+            34.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "骊山",
+          "resolvedCoord": [
+            109.29,
+            34.36
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "陇西",
+          "label": "始皇西巡出关抵陇西"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "陇西",
+          "toPlace": "鸡头山",
+          "label": "经北地登原州鸡头山"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "鸡头山",
+          "toPlace": "回中",
+          "label": "南还过回中宫入关"
+        }
+      ]
+    },
+    "-219": {
+      "title": "始皇东巡封禅泰山、登琅邪遣徐巿入海、彭城求鼎与伐湘山树",
+      "shortTitle": "封禅泰山·徐巿入海",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邹峄山",
+          "resolvedCoord": [
+            117.02,
+            35.33
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "湘山",
+          "resolvedCoord": [
+            113,
+            29.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武关",
+          "resolvedCoord": [
+            110.57,
+            33.66
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "泰山",
+          "label": "东巡上邹峄山封禅泰山"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "泰山",
+          "toPlace": "琅邪",
+          "label": "东游海上登琅邪遣徐巿入海"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "琅邪",
+          "toPlace": "彭城",
+          "label": "还过彭城泗水求周鼎"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "彭城",
+          "toPlace": "湘山",
+          "label": "西南渡淮浮江抵湘山伐树"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "南郡",
+          "toPlace": "武关",
+          "label": "自南郡由武关西归咸阳"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "上自太山阳至顚",
+          "上自太山阳至颠"
+        ],
+        [
+          "黄陵庙在岳州湘阴县北五十七里，舜二之神。",
+          "黄陵庙在岳州湘阴县北五十七里，舜二妃之神。"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "祭礼名山大川及天、地、兵、阴、阳、月、日、四时八神",
+          "祭祀名山大川及天、地、兵、阴、阳、月、日、四时八神"
+        ],
+        [
+          "只是凡人将要到达，凡就把船吹走了。",
+          "只是凡人将要到达，风就把船吹走了。"
+        ],
+        [
+          "如故齐国人徐等纷纷争着上书谈这些事",
+          "如故齐国人徐巿等纷纷争着上书谈这些事"
+        ],
+        [
+          "始皇于是派遣徐征发数千名童男女入海求仙。",
+          "始皇于是派遣徐巿征发数千名童男女入海求仙。"
+        ]
+      ]
+    },
+    "-218": {
+      "title": "张良博浪沙狙击始皇误中副车与始皇登之罘刻石道上党归",
+      "shortTitle": "博浪沙狙击·登之罘",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "博浪沙",
+          "resolvedCoord": [
+            113.97,
+            35.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "之罘",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上党",
+          "resolvedCoord": [
+            113.111,
+            36.191
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_bolangsha_ambush_218",
+          "label": "张良博浪沙狙击始皇",
+          "fromFaction": "秦",
+          "toFaction": "韩",
+          "tint": "#d46b27",
+          "mode": "halo",
+          "centerPlace": "博浪沙",
+          "radiusKm": 36,
+          "note": "前218年秦始皇再次东游，至河南郡阳武县博浪沙（今河南原阳东），韩人张良与力士操铁椎狙击，误中副车；始皇大惊，令天下大索十日弗得。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "博浪沙",
+          "label": "始皇东游阳武博浪沙遇刺"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "博浪沙",
+          "toPlace": "之罘",
+          "label": "大索十日后东登之罘刻石"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "之罘",
+          "toPlace": "琅邪",
+          "label": "自之罘南还至琅邪"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "琅邪",
+          "toPlace": "上党",
+          "label": "自琅邪西道上党归咸阳"
+        }
+      ]
+    },
+    "-216": {
+      "title": "始皇令黔首自实田以定赋籍",
+      "shortTitle": "令黔首自实田",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [],
+      "arrows": [],
+      "segmentReplacements": [
+        [
+          "以黑巾复头",
+          "以黑巾覆头"
+        ]
+      ]
+    },
+    "-215": {
+      "title": "始皇巡碣石北边与遣蒙恬三十万北伐匈奴",
+      "shortTitle": "巡碣石·蒙恬伐匈奴",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "碣石",
+          "resolvedCoord": [
+            119.2,
+            39.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "九原",
+          "resolvedCoord": [
+            109.841,
+            40.661
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "碣石",
+          "label": "始皇东巡刻碣石门"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "碣石",
+          "toPlace": "上郡",
+          "label": "巡北边从上郡入"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "上郡",
+          "toPlace": "九原",
+          "label": "蒙恬三十万北伐匈奴"
+        }
+      ]
+    },
+    "-214": {
+      "title": "南平百越置岭南三郡与蒙恬收河南筑万里长城",
+      "shortTitle": "平百越·收河南筑长城",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南海",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桂林",
+          "resolvedCoord": [
+            110.291,
+            25.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "象郡",
+          "resolvedCoord": [
+            107.36,
+            22.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "九原",
+          "resolvedCoord": [
+            109.841,
+            40.661
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临洮",
+          "resolvedCoord": [
+            104.04,
+            34.44
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hetao_44counties_qin_214",
+          "label": "蒙恬收河南地置四十四县",
+          "fromFaction": "匈奴",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              106.18,
+              37.55
+            ],
+            [
+              107.25,
+              37.38
+            ],
+            [
+              108.55,
+              37.75
+            ],
+            [
+              109.75,
+              38.42
+            ],
+            [
+              110.9,
+              38.55
+            ],
+            [
+              111.2,
+              39.28
+            ],
+            [
+              110.65,
+              40.15
+            ],
+            [
+              111.45,
+              40.68
+            ],
+            [
+              111.52,
+              41.16
+            ],
+            [
+              110.32,
+              41.5
+            ],
+            [
+              109.1,
+              41.52
+            ],
+            [
+              107.33,
+              41.42
+            ],
+            [
+              106.2,
+              41.32
+            ],
+            [
+              106.1,
+              40.2
+            ],
+            [
+              106.12,
+              38.95
+            ]
+          ],
+          "note": "前214年蒙恬斥逐匈奴，尽收黄河河套以南地（河南地）为四十四县，筑长城起临洮至辽东延袤万余里，复渡河据阴山、阳山，常驻上郡统治北边十余年，秦北疆遂拓至阴山一线。",
+          "prespoilerFromYear": -214,
+          "settledUntilYear": -210
+        },
+        {
+          "id": "patch_nanyue_three_commanderies_214",
+          "label": "平百越置桂林南海象郡",
+          "fromFaction": "南越",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              105.2,
+              20.98
+            ],
+            [
+              107.7,
+              21.37
+            ],
+            [
+              109.89,
+              21.44
+            ],
+            [
+              112.2,
+              21.74
+            ],
+            [
+              114.71,
+              22.79
+            ],
+            [
+              116.71,
+              23.35
+            ],
+            [
+              116.35,
+              24.83
+            ],
+            [
+              115.06,
+              24.7
+            ],
+            [
+              114.69,
+              25.21
+            ],
+            [
+              113.34,
+              25.45
+            ],
+            [
+              112.15,
+              25.06
+            ],
+            [
+              110.95,
+              25.04
+            ],
+            [
+              110.97,
+              26.39
+            ],
+            [
+              109.73,
+              25.99
+            ],
+            [
+              108.8,
+              25.58
+            ],
+            [
+              107.79,
+              22.87
+            ],
+            [
+              106.5,
+              22.2
+            ]
+          ],
+          "note": "前214年秦发逋亡人、赘婿、贾人为兵，略取南越陆梁地，置桂林、南海、象郡三郡，并谪徙民五十万人戍守五岭与越杂处，岭南始正式纳入中原郡县版图。",
+          "prespoilerFromYear": -214,
+          "settledUntilYear": -210
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "南海",
+          "label": "略取南越置岭南三郡"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "上郡",
+          "toPlace": "九原",
+          "label": "蒙恬逐匈奴收河南"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "临洮",
+          "toPlace": "九原",
+          "label": "起临洮筑万里长城"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "九原",
+          "toPlace": "辽东",
+          "label": "东延长城至辽东"
+        }
+      ]
+    },
+    "-213": {
+      "title": "谪狱吏戍边与李斯上书请行焚书令",
+      "shortTitle": "李斯上书焚书",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_fenshu_edict_xianyang_213",
+          "label": "咸阳颁焚书令",
+          "fromFaction": "秦",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "halo",
+          "centerPlace": "咸阳",
+          "radiusKm": 45,
+          "note": "前213年秦始皇采纳丞相李斯之议，下令史官非秦记皆烧之，非博士官所职民间所藏《诗》《书》百家语皆诣守、尉杂烧，唯留医药、卜筮、种树之书，学法令者以吏为师；魏人陈余告孔鲋藏书避祸。"
+        }
+      ],
+      "arrows": [],
+      "segmentReplacements": [
+        [
+          "复狱",
+          "覆狱"
+        ],
+        [
+          "复按",
+          "覆按"
+        ]
+      ]
+    },
+    "-212": {
+      "title": "蒙恬除直道、营阿房宫与咸阳坑儒贬扶苏",
+      "shortTitle": "除直道·作阿房坑儒",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "云阳",
+          "resolvedCoord": [
+            108.53,
+            34.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "九原",
+          "resolvedCoord": [
+            109.841,
+            40.661
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "朐",
+          "resolvedCoord": [
+            119.13,
+            34.57
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_afang_kengru_xianyang_212",
+          "label": "作阿房宫·咸阳坑儒",
+          "fromFaction": "秦",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "halo",
+          "centerPlace": "咸阳",
+          "radiusKm": 42,
+          "note": "前212年秦发隐宫徒刑者七十万人分作渭南阿房宫与骊山陵；因侯生、卢生亡去，始皇案问诸生，坑杀犯禁者四百六十余人于咸阳，并因长子扶苏谏诤而怒遣其北监蒙恬军于上郡。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "九原",
+          "toPlace": "云阳",
+          "label": "蒙恬除直道千八百里"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "上郡",
+          "label": "贬扶苏北监蒙恬军"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "上林宛中",
+          "上林苑中"
+        ]
+      ]
+    },
+    "-211": {
+      "title": "东郡陨石刻字案与迁三万家实河北榆中",
+      "shortTitle": "东郡陨石·迁民榆中",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "榆中",
+          "resolvedCoord": [
+            110.85,
+            40.15
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_dongjun_meteorite_211",
+          "label": "东郡陨石案",
+          "fromFaction": "秦",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "halo",
+          "centerPlace": "东郡",
+          "radiusKm": 40,
+          "note": "前211年有陨石坠于东郡（治濮阳，本卫地），或刻石曰「始皇死而地分」。始皇使御史逐问莫服，尽取石旁居人诛之并燔其石；同年迁三万家实河北榆中，赐爵一级。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "榆中",
+          "label": "迁三万家实河北榆中"
+        }
+      ]
+    },
+    "-210": {
+      "title": "始皇末巡崩沙丘、赵高李斯篡诏立胡亥与蒙恬遇害",
+      "shortTitle": "始皇崩沙丘·沙丘之谋",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "云梦",
+          "resolvedCoord": [
+            113.75,
+            31.02
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "九疑",
+          "resolvedCoord": [
+            111.98,
+            25.35
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "丹阳",
+          "resolvedCoord": [
+            118.69,
+            31.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "之罘",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沙丘",
+          "resolvedCoord": [
+            115.151,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "九原",
+          "resolvedCoord": [
+            109.841,
+            40.661
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shaqiu_coup_210",
+          "label": "沙丘平台崩·篡诏立胡亥",
+          "fromFaction": "秦",
+          "toFaction": "秦",
+          "tint": "#5a554f",
+          "mode": "halo",
+          "centerPlace": "沙丘",
+          "radiusKm": 48,
+          "note": "前210年七月丙寅，秦始皇崩于沙丘平台。赵高、李斯秘不发丧，合谋篡改遗诏立胡亥为太子，赐死长子扶苏并囚杀蒙恬、蒙毅，载輼凉车以鲍鱼乱臭，经井陉、九原循直道归咸阳发丧，九月葬始皇于骊山。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "云梦",
+          "label": "始皇末巡南至云梦"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "云梦",
+          "toPlace": "会稽",
+          "label": "浮江过丹阳上会稽"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "会稽",
+          "toPlace": "琅邪",
+          "label": "过吴并海北至琅邪"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "琅邪",
+          "toPlace": "沙丘",
+          "label": "过之罘西至沙丘崩"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "沙丘",
+          "toPlace": "九原",
+          "label": "輼车鲍鱼经井陉抵九原"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "九原",
+          "toPlace": "咸阳",
+          "label": "循直道归咸阳葬骊山"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "磐碁苍梧之野",
+          "磐基苍梧之野"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "将棺材停放在能调节冷暖的凉车中",
+          "将棺材停放在能调节冷暖的輼凉车中"
+        ],
+        [
+          "装载始皇遗体的凉车散发出恶臭",
+          "装载始皇遗体的輼凉车散发出恶臭"
+        ]
+      ]
+    },
+    "-209": {
+      "title": "大泽乡起义建张楚、章邯破周文与六国豪杰蜂起",
+      "shortTitle": "大泽乡起义·六国蜂起",
+      "places": [
+        {
+          "name": "大泽乡",
+          "resolvedCoord": [
+            117.13,
+            33.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "戏",
+          "resolvedCoord": [
+            109.36,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "范阳",
+          "resolvedCoord": [
+            115.77,
+            39.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沛",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄",
+          "resolvedCoord": [
+            117.85,
+            37.13
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhangchu_chen_209",
+          "label": "陈胜建张楚",
+          "fromFaction": "秦",
+          "toFaction": "张楚",
+          "tint": "#2d6b3f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              114.05,
+              32.75
+            ],
+            [
+              115.45,
+              32.55
+            ],
+            [
+              116.85,
+              32.75
+            ],
+            [
+              117.68,
+              33.2
+            ],
+            [
+              117.52,
+              34.05
+            ],
+            [
+              116.4,
+              34.25
+            ],
+            [
+              115.1,
+              34.35
+            ],
+            [
+              114.15,
+              34.05
+            ]
+          ],
+          "note": "前209年七月，阳城人陈胜、阳夏人吴广于蕲县大泽乡杀将尉起义，号称大楚；攻拔大泽乡、蕲及铚、酂、苦、柘、谯，遂据陈自立为王，国号「张楚」，天下郡县苦秦法者争杀长吏以应。",
+          "prespoilerFromYear": -209,
+          "settledUntilYear": -208
+        },
+        {
+          "id": "patch_liu_bang_pei_209",
+          "label": "刘邦起沛",
+          "fromFaction": "秦",
+          "toFaction": "汉",
+          "tint": "#a8362a",
+          "mode": "halo",
+          "centerPlace": "沛",
+          "radiusKm": 36,
+          "note": "前209年九月，泗水亭长刘邦释骊山徒、斩蛇匿芒砀山泽；及陈胜起，沛父老听萧何、曹参谋杀沛令，迎立刘邦为沛公，收沛子弟三千人以应诸侯。"
+        },
+        {
+          "id": "patch_xiang_liang_wu_209",
+          "label": "项梁起吴",
+          "fromFaction": "秦",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "吴",
+          "radiusKm": 42,
+          "note": "前209年九月，楚将项燕子项梁与侄项籍（羽）斩会稽守殷通于吴中，收会稽下县精兵八千人，梁自为会稽守、籍为裨将，江东抗秦主力自此兴起。"
+        },
+        {
+          "id": "patch_tian_dan_qi_209",
+          "label": "田儋称齐王",
+          "fromFaction": "秦",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "狄",
+          "radiusKm": 40,
+          "note": "前209年九月，周巿徇地至狄，故齐王族田儋与从弟田荣、田横诈缚奴谒杀狄令，自立为齐王，击走周巿，率兵东略定故齐地。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "张楚",
+          "tint": "#3c7a4e",
+          "fromPlace": "大泽乡",
+          "toPlace": "陈",
+          "label": "陈胜起兵据陈"
+        },
+        {
+          "faction": "张楚",
+          "tint": "#3c7a4e",
+          "fromPlace": "陈",
+          "toPlace": "戏",
+          "label": "周文西击至戏"
+        },
+        {
+          "faction": "秦",
+          "tint": "#5a554f",
+          "fromPlace": "咸阳",
+          "toPlace": "戏",
+          "label": "章邯破周文"
+        },
+        {
+          "faction": "赵",
+          "tint": "#b54434",
+          "fromPlace": "陈",
+          "toPlace": "邯郸",
+          "label": "武臣徇赵称王"
+        },
+        {
+          "faction": "燕",
+          "tint": "#365880",
+          "fromPlace": "邯郸",
+          "toPlace": "蓟",
+          "label": "韩广称燕王"
+        },
+        {
+          "faction": "魏",
+          "tint": "#7a4988",
+          "fromPlace": "陈",
+          "toPlace": "大梁",
+          "label": "周巿徇魏立咎"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "戏，许宣翻。",
+          "戏，许宜翻。"
+        ],
+        [
+          "长，真亮翻。",
+          "长，直亮翻。"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "相继攻打、、苦、柘、谯等地",
+          "相继攻打铚、酂、苦、柘、谯等地"
+        ],
+        [
+          "陈胜令周率军向北攻取故魏国的土地。",
+          "陈胜令周巿率军向北攻取故魏国的土地。"
+        ],
+        [
+          "渡过黄河，分赵各县，劝说当地",
+          "渡过黄河，至赵各县，劝说当地"
+        ],
+        [
+          "李良攻取常山，张夺取上党。",
+          "李良攻取常山，张黡夺取上党。"
+        ],
+        [
+          "一位老妇夫哭着说",
+          "一位老妇人哭着说"
+        ],
+        [
+          "吴中有声望的士人能都在项梁之下",
+          "吴中有声望的贤士大夫都在项梁之下"
+        ],
+        [
+          "楚将周带兵巡行占领地方到达了狄县",
+          "楚将周巿带兵巡行占领地方到达了狄县"
+        ],
+        [
+          "发兵攻击周。周的军队退还。",
+          "发兵攻击周巿。周巿的军队退还。"
+        ],
+        [
+          "您知道陈耳、陈馀想要什么吗？",
+          "您知道张耳、陈馀想要什么吗？"
+        ],
+        [
+          "[4]周从狄县还楚",
+          "[4]周巿从狄县还楚"
+        ],
+        [
+          "诸侯便都想立周为魏王。周说：",
+          "诸侯便都想立周巿为魏王。周巿说："
+        ],
+        [
+          "诸侯坚持请求拥立周，周最终还是推辞不接受",
+          "诸侯坚持请求拥立周巿，周巿最终还是推辞不接受"
+        ],
+        [
+          "立他为魏王，周担任魏相。",
+          "立他为魏王，周巿担任魏相。"
+        ],
+        [
+          "[5] 这一年",
+          "[5]这一年"
+        ]
+      ]
+    }
+  }
+}

@@ -153,6 +153,27 @@
       "aboutDetailZh": "涵盖蔡泽代范雎、荀卿论兵、吕不韦灭东周置三川郡、信陵君河外破秦、郑国渠、李牧破匈奴与宜安败秦、秦王政亲政平嫪毐、李斯《谏逐客书》、韩非使秦遇害、内史腾灭韩、王翦克邯郸灭赵及荆轲入秦。",
       "aboutDetailTw": "涵蓋蔡澤代范雎、荀卿論兵、呂不韋滅東周置三川郡、信陵君河外破秦、鄭國渠、李牧破匈奴與宜安敗秦、秦王政親政平嫪毐、李斯《諫逐客書》、韓非使秦遇害、內史騰滅韓、王翦克邯鄲滅趙及荊軻入秦。",
       "aboutDetailEn": "Covers Cai Ze succeeding Fan Ju, Xunzi on warfare, Lu Buwei ending Eastern Zhou, Xinling's victory outside Hangu, the Zhengguo Canal, Li Mu routing the Xiongnu and Qin at Yi'an, Ying Zheng suppressing Lao Ai, Li Si's Memorial Against Expelling Guests, Han Fei's death, Qin's conquests of Han and Zhao, and Jing Ke's mission to Qin."
+    },
+    {
+      "id": "vol_007",
+      "url": "data/tongjian/vol_007.json",
+      "volume": 7,
+      "title": "资治通鉴 · 卷7 · 秦纪二",
+      "label": "卷七 · 秦纪二（18节完整）",
+      "beatCount": 18,
+      "huNoteCount": 286,
+      "yearStart": -227,
+      "yearEnd": -209,
+      "isDemo": false,
+      "subtitleZh": "秦纪二",
+      "subtitleTw": "秦紀二",
+      "subtitleEn": "Qin Chronicles II",
+      "badgeZh": "卷七 · 完整版",
+      "badgeTw": "卷七 · 完整版",
+      "badgeEn": "Vol. 7 · Full",
+      "aboutDetailZh": "涵盖荆轲刺秦、王贲灌大梁灭魏、王翦破楚、灭燕代齐与秦王政统一称始皇帝、废分封置郡县、泰山封禅与博浪沙狙击、北击匈奴筑长城与南平百越、焚书坑儒、沙丘之变、大泽乡陈胜吴广起义建张楚及刘邦项梁起兵。",
+      "aboutDetailTw": "涵蓋荊軻刺秦、王賁灌大梁滅魏、王翦破楚、滅燕代齊與秦王政統一稱始皇帝、廢分封置郡縣、泰山封禪與博浪沙狙擊、北擊匈奴築長城與南平百越、焚書坑儒、沙丘之變、大澤鄉陳勝吳廣起義建張楚及劉邦項梁起兵。",
+      "aboutDetailEn": "Covers Jing Ke's assassination attempt, Wang Ben flooding Daliang to end Wei, Wang Jian conquering Chu, the falls of Yan, Dai, and Qi, Qin Shi Huang's unification and commandery-county reforms, Mount Tai Fengshan and Zhang Liang's Bolangsha strike, the Great Wall against the Xiongnu and conquest of Baiyue, Burning of Books and Burying of Scholars, the Shaqiu Coup, Chen Sheng and Wu Guang's Daze Village Uprising founding Zhangchu, and Liu Bang and Xiang Liang rising in arms."
     }
   ]);
 
@@ -3466,6 +3487,489 @@
         "寿春",
         "大梁"
       ]
+    },
+    {
+      "id": "tj_v007_b01",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -227,
+      "eraLabel": "秦始皇帝二十年",
+      "title": "荆轲刺秦王不中、王翦破燕代联军于易水之西",
+      "shortTitle": "荆轲刺秦·破燕易水",
+      "enTitle": "Jing Ke's Assassination Attempt on King Zheng of Qin",
+      "enAliases": [
+        "jing ke assassination",
+        "jing ke",
+        "tuqiong bishou jian",
+        "meng jia",
+        "xianyang"
+      ],
+      "places": [
+        "咸阳",
+        "易水",
+        "蓟",
+        "代"
+      ]
+    },
+    {
+      "id": "tj_v007_b02",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -226,
+      "eraLabel": "秦始皇帝二十一年",
+      "title": "王翦拔蓟、燕王东保辽东斩太子丹与李信将二十万伐楚",
+      "shortTitle": "王翦拔蓟·李信伐楚",
+      "enTitle": "Wang Jian Takes Ji, Yan Executes Prince Dan & Li Xin Mobilizes Against Chu",
+      "enAliases": [
+        "prince dan",
+        "ji",
+        "liaodong",
+        "li xin",
+        "wang jian",
+        "wang ben"
+      ],
+      "places": [
+        "易水",
+        "蓟",
+        "辽东",
+        "代",
+        "咸阳",
+        "频阳",
+        "陈"
+      ]
+    },
+    {
+      "id": "tj_v007_b03",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -225,
+      "eraLabel": "秦始皇帝二十二年",
+      "title": "王贲灌大梁灭魏、李信城父大败与王翦将六十万伐楚",
+      "shortTitle": "灌大梁灭魏·李信败楚",
+      "enTitle": "Wang Ben Floods Daliang (Fall of Wei) & Chu Defeats Li Xin",
+      "enAliases": [
+        "fall of wei",
+        "conquest of wei",
+        "daliang",
+        "wang ben",
+        "anling",
+        "li xin",
+        "xiang yan",
+        "wang jian"
+      ],
+      "places": [
+        "咸阳",
+        "频阳",
+        "武关",
+        "大梁",
+        "安陵",
+        "平舆",
+        "寝",
+        "城父",
+        "寿春"
+      ]
+    },
+    {
+      "id": "tj_v007_b04",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -224,
+      "eraLabel": "秦始皇帝二十三年",
+      "title": "王翦坚壁休士、追破楚军于蕲南杀项燕",
+      "shortTitle": "王翦破楚·蕲南杀项燕",
+      "enTitle": "Wang Jian Crushes Chu Army & Slays General Xiang Yan",
+      "enAliases": [
+        "wang jian",
+        "xiang yan",
+        "qinan",
+        "chu campaign"
+      ],
+      "places": [
+        "咸阳",
+        "陈",
+        "平舆",
+        "蕲",
+        "寿春"
+      ]
+    },
+    {
+      "id": "tj_v007_b05",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -223,
+      "eraLabel": "秦始皇帝二十四年",
+      "title": "王翦蒙武破寿春虏楚王负刍灭楚置楚郡",
+      "shortTitle": "王翦灭楚·虏楚王负刍",
+      "enTitle": "Wang Jian & Meng Wu Capture King Fuchu (Fall of Chu)",
+      "enAliases": [
+        "fall of chu",
+        "conquest of chu",
+        "king fuchu",
+        "wang jian",
+        "meng wu"
+      ],
+      "places": [
+        "蕲",
+        "寿春",
+        "陈",
+        "吴"
+      ]
+    },
+    {
+      "id": "tj_v007_b06",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -222,
+      "eraLabel": "秦始皇帝二十五年",
+      "title": "王贲灭燕代、王翦定江南置会稽郡与齐王建拒即墨大夫之谏",
+      "shortTitle": "灭燕代·定江南置会稽",
+      "enTitle": "Falls of Yan & Dai; Wang Jian Pacifies Jiangnan & Kuaiji Commandery",
+      "enAliases": [
+        "fall of yan",
+        "conquest of yan",
+        "fall of dai",
+        "king xi of yan",
+        "king jia of dai",
+        "baiyue",
+        "kuaiji"
+      ],
+      "places": [
+        "蓟",
+        "辽东",
+        "上谷",
+        "代",
+        "寿春",
+        "吴",
+        "会稽",
+        "临淄",
+        "即墨"
+      ]
+    },
+    {
+      "id": "tj_v007_b07",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -221,
+      "eraLabel": "秦始皇帝二十六年",
+      "title": "王贲猝入临淄灭齐、初并天下称始皇帝与分置三十六郡",
+      "shortTitle": "灭齐一统·称帝置郡县",
+      "enTitle": "Fall of Qi, Qin Unification & First Emperor Institutes Commandery-County System",
+      "enAliases": [
+        "qin unification",
+        "first emperor",
+        "qin shi huang",
+        "fall of qi",
+        "conquest of qi",
+        "king jian of qi",
+        "36 commanderies",
+        "junxian",
+        "li si",
+        "standardization"
+      ],
+      "places": [
+        "蓟",
+        "临淄",
+        "共",
+        "咸阳"
+      ]
+    },
+    {
+      "id": "tj_v007_b08",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -220,
+      "eraLabel": "秦始皇帝二十七年",
+      "title": "始皇西巡陇西北地鸡头山回中、作极庙甘泉与治天下驰道",
+      "shortTitle": "西巡陇西北地·治驰道",
+      "enTitle": "Western Inspection to Longxi & Construction of Imperial Highways",
+      "enAliases": [
+        "chidao",
+        "imperial highway",
+        "longxi",
+        "xianyang",
+        "xingong"
+      ],
+      "places": [
+        "咸阳",
+        "陇西",
+        "北地",
+        "鸡头山",
+        "回中",
+        "甘泉",
+        "骊山"
+      ]
+    },
+    {
+      "id": "tj_v007_b09",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -219,
+      "eraLabel": "秦始皇帝二十八年",
+      "title": "始皇东巡封禅泰山、登琅邪遣徐巿入海、彭城求鼎与伐湘山树",
+      "shortTitle": "封禅泰山·徐巿入海",
+      "enTitle": "Mount Tai Fengshan, Langya Stele, Xu Fu's Sea Expedition & Zhang Liang's Vow",
+      "enAliases": [
+        "mount tai",
+        "fengshan",
+        "langya",
+        "xu fu",
+        "xu shi",
+        "penglai",
+        "zhang liang",
+        "xiangshan"
+      ],
+      "places": [
+        "咸阳",
+        "邹峄山",
+        "泰山",
+        "琅邪",
+        "彭城",
+        "湘山",
+        "南郡",
+        "武关"
+      ]
+    },
+    {
+      "id": "tj_v007_b10",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -218,
+      "eraLabel": "秦始皇帝二十九年",
+      "title": "张良博浪沙狙击始皇误中副车与始皇登之罘刻石道上党归",
+      "shortTitle": "博浪沙狙击·登之罘",
+      "enTitle": "Zhang Liang's Iron-Hammer Ambush at Bolangsha & Zhifu Stele",
+      "enAliases": [
+        "bolangsha",
+        "zhang liang",
+        "yangwu",
+        "zhifu"
+      ],
+      "places": [
+        "咸阳",
+        "博浪沙",
+        "之罘",
+        "琅邪",
+        "上党"
+      ]
+    },
+    {
+      "id": "tj_v007_b11",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -216,
+      "eraLabel": "秦始皇帝三十一年",
+      "title": "始皇令黔首自实田以定赋籍",
+      "shortTitle": "令黔首自实田",
+      "enTitle": "Edict Requiring Commoners to Self-Report Landholdings",
+      "enAliases": [
+        "qianshou zishitian",
+        "land registration",
+        "land tax"
+      ],
+      "places": [
+        "咸阳"
+      ]
+    },
+    {
+      "id": "tj_v007_b12",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -215,
+      "eraLabel": "秦始皇帝三十二年",
+      "title": "始皇巡碣石北边与遣蒙恬三十万北伐匈奴",
+      "shortTitle": "巡碣石·蒙恬伐匈奴",
+      "enTitle": "Jieshi Inspection, Lu Sheng's Prophecy & Meng Tian Marches North Against Xiongnu",
+      "enAliases": [
+        "meng tian",
+        "xiongnu",
+        "lu sheng",
+        "jieshi",
+        "wang qin zhe hu"
+      ],
+      "places": [
+        "咸阳",
+        "碣石",
+        "上郡",
+        "九原"
+      ]
+    },
+    {
+      "id": "tj_v007_b13",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -214,
+      "eraLabel": "秦始皇帝三十三年",
+      "title": "南平百越置岭南三郡与蒙恬收河南筑万里长城",
+      "shortTitle": "平百越·收河南筑长城",
+      "enTitle": "Conquest of Nanyue & Meng Tian Recovers Henan and Builds the Great Wall",
+      "enAliases": [
+        "great wall",
+        "nanyue",
+        "baiyue",
+        "lingnan",
+        "wuling",
+        "meng tian",
+        "xiongnu",
+        "guilin",
+        "nanhai",
+        "xiangjun"
+      ],
+      "places": [
+        "咸阳",
+        "南海",
+        "桂林",
+        "象郡",
+        "上郡",
+        "九原",
+        "临洮",
+        "辽东"
+      ]
+    },
+    {
+      "id": "tj_v007_b14",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -213,
+      "eraLabel": "秦始皇帝三十四年",
+      "title": "谪狱吏戍边与李斯上书请行焚书令",
+      "shortTitle": "李斯上书焚书",
+      "enTitle": "Li Si's Memorial & the Burning of Books",
+      "enAliases": [
+        "burning of books",
+        "fenshu",
+        "li si",
+        "chunyu yue",
+        "kong fu"
+      ],
+      "places": [
+        "咸阳"
+      ]
+    },
+    {
+      "id": "tj_v007_b15",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -212,
+      "eraLabel": "秦始皇帝三十五年",
+      "title": "蒙恬除直道、营阿房宫与咸阳坑儒贬扶苏",
+      "shortTitle": "除直道·作阿房坑儒",
+      "enTitle": "Direct Road, Epang Palace, Burying of Scholars & Fusu Sent to Northern Frontier",
+      "enAliases": [
+        "burying of scholars",
+        "kengru",
+        "epang palace",
+        "afang palace",
+        "zhidao",
+        "direct road",
+        "fusu",
+        "lu sheng",
+        "hou sheng"
+      ],
+      "places": [
+        "咸阳",
+        "云阳",
+        "上郡",
+        "九原",
+        "朐"
+      ]
+    },
+    {
+      "id": "tj_v007_b16",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -211,
+      "eraLabel": "秦始皇帝三十六年",
+      "title": "东郡陨石刻字案与迁三万家实河北榆中",
+      "shortTitle": "东郡陨石·迁民榆中",
+      "enTitle": "Eastern Commandery Meteorite Inscription & Resettlement of Yuzhong",
+      "enAliases": [
+        "meteorite",
+        "dongjun",
+        "yuzhong",
+        "shi huang si er di fen"
+      ],
+      "places": [
+        "咸阳",
+        "东郡",
+        "榆中"
+      ]
+    },
+    {
+      "id": "tj_v007_b17",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -210,
+      "eraLabel": "秦始皇帝三十七年",
+      "title": "始皇末巡崩沙丘、赵高李斯篡诏立胡亥与蒙恬遇害",
+      "shortTitle": "始皇崩沙丘·沙丘之谋",
+      "enTitle": "Qin Shi Huang's Death, Shaqiu Coup, Qin Er Shi's Accession & Deaths of Fusu and Meng Tian",
+      "enAliases": [
+        "shaqiu coup",
+        "death of qin shi huang",
+        "zhao gao",
+        "hu hai",
+        "qin er shi",
+        "fusu",
+        "meng tian",
+        "meng yi",
+        "li si",
+        "lishan",
+        "ziying"
+      ],
+      "places": [
+        "咸阳",
+        "云梦",
+        "九疑",
+        "丹阳",
+        "会稽",
+        "吴",
+        "琅邪",
+        "之罘",
+        "沙丘",
+        "九原",
+        "代",
+        "上郡"
+      ]
+    },
+    {
+      "id": "tj_v007_b18",
+      "volume": 7,
+      "volumeUrl": "data/tongjian/vol_007.json",
+      "year": -209,
+      "eraLabel": "秦二世皇帝元年",
+      "title": "大泽乡起义建张楚、章邯破周文与六国豪杰蜂起",
+      "shortTitle": "大泽乡起义·六国蜂起",
+      "enTitle": "Qin Er Shi's Purges, Daze Village Uprising (Zhangchu) & Risings of Liu Bang and Xiang Liang",
+      "enAliases": [
+        "daze village uprising",
+        "chen sheng wu guang",
+        "chen sheng",
+        "wu guang",
+        "zhangchu",
+        "zhou wen",
+        "zhang han",
+        "wu chen",
+        "liu bang",
+        "xiang liang",
+        "xiang yu",
+        "tian dan",
+        "han guang",
+        "wei jiu",
+        "end of wey"
+      ],
+      "places": [
+        "大泽乡",
+        "陈",
+        "戏",
+        "咸阳",
+        "邯郸",
+        "范阳",
+        "蓟",
+        "沛",
+        "吴",
+        "狄",
+        "大梁"
+      ]
     }
   ]);
 
@@ -3486,7 +3990,7 @@
   const FACTION_TINTS = deepFreeze({
     "qin": "#3d3934",
     "chu": "#2d6b3f",
-    "chu_zhangchu": "#3c7a4e",
+    "chu_zhangchu": "#2d6b3f",
     "chu_xichu": "#205b46",
     "han_empire": "#a8362a",
     "zhao": "#b54434",
@@ -3515,11 +4019,11 @@
   });
 
   const STATS = deepFreeze({
-    "volumeCount": 6,
-    "totalBeats": 162,
-    "totalHuNotes": 2006,
+    "volumeCount": 7,
+    "totalBeats": 180,
+    "totalHuNotes": 2292,
     "personCount": 190,
-    "factionCount": 10,
+    "factionCount": 11,
     "perVolume": {
       "1": {
         "id": "vol_001",
@@ -3585,6 +4089,17 @@
         "huNoteCount": 371,
         "yearStart": -255,
         "yearEnd": -228,
+        "isDemo": false
+      },
+      "7": {
+        "id": "vol_007",
+        "url": "data/tongjian/vol_007.json",
+        "volume": 7,
+        "title": "资治通鉴 · 卷7 · 秦纪二",
+        "beatCount": 18,
+        "huNoteCount": 286,
+        "yearStart": -227,
+        "yearEnd": -209,
         "isDemo": false
       }
     }

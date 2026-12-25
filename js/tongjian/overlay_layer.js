@@ -72,7 +72,7 @@
       yue: '#4e6da6',
       zhongshan: '#4f8f44',
       yiqu: '#c4942b',
-      chu_zhangchu: '#3c7a4e',
+      chu_zhangchu: '#2d6b3f',
       chu_xichu: '#205b46',
       han_empire: '#a8362a',
       xiongnu: '#8f6b32',
@@ -403,6 +403,7 @@
         const p = pastBeat.territoryPatches[j];
         if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
         if (currentPatchIds.has(p.id)) continue;
+        if (Number.isInteger(p.settledUntilYear) && referenceYear > p.settledUntilYear) continue;
         byId.set(p.id, {
           id: `settled_${p.id}`,
           sourcePatchId: p.id,
@@ -456,6 +457,7 @@
         const p = futureBeat.territoryPatches[j];
         if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
         if (currentPatchIds.has(p.id) || seenIds.has(p.id)) continue;
+        if (Number.isInteger(p.prespoilerFromYear) && refYear < p.prespoilerFromYear) continue;
         seenIds.add(p.id);
         masks.push({
           id: `prespoiler_${p.id}`,
@@ -2653,6 +2655,8 @@
     baseTerritoryGroup: null,
     cutoutMaskEl: null,
     cutoutHolesGroup: null,
+    focusMaskEl: null,
+    focusMaskShapesGroup: null,
     defsGroup: null,
     patchesGroup: null,
     arrowsGroup: null,
@@ -2713,10 +2717,13 @@
       '#atlas-svg.has-corridor-focus #tongjian-base-territory {',
       '  opacity: 0.20;',
       '}',
-      '#tongjian-base-territory.has-polity-focus {',
-      '  opacity: 0.56;',
+      '#atlas-svg #tongjian-base-territory.has-polity-focus,',
+      '#atlas-svg.terrain-active #tongjian-base-territory.has-polity-focus,',
+      '#atlas-svg.has-corridor-focus #tongjian-base-territory.has-polity-focus {',
+      '  opacity: 0.56 !important;',
       '}',
       '#tongjian-base-territory .polity-shape {',
+      '  opacity: 1 !important;',
       '  fill-opacity: 1 !important;',
       '  mix-blend-mode: normal !important;',
       '  stroke: none !important;',
@@ -2954,6 +2961,70 @@
   }
 
   /**
+   * Sync per-pixel focus attenuation via <mask id="tj-base-focus-mask"> when a polity drawer
+   * is open. Painting polygons in exact painter's order as #ffffff (focused -> 0.56) or #242424
+   * (unfocused -> ~0.08) guarantees zero lower-layer bleed-through across overlapping factions.
+   */
+  function syncFocusMask() {
+    if (typeof document === 'undefined' || !state.baseTerritoryGroup) return;
+    const baseGrp = state.baseTerritoryGroup;
+    const isFocusedMode = baseGrp.classList.contains('has-polity-focus');
+    if (!isFocusedMode) {
+      baseGrp.removeAttribute('mask');
+      if (state.focusMaskShapesGroup) clearGroup(state.focusMaskShapesGroup);
+      return;
+    }
+
+    const focusPolity = (baseGrp.getAttribute('data-focus-polity') || '').trim();
+    const focusFid = (baseGrp.getAttribute('data-focus-faction-id') || '').trim();
+    const normFn =
+      typeof window !== 'undefined' &&
+      window.TongjianFactionDrawer &&
+      typeof window.TongjianFactionDrawer.normalizeFactionId === 'function'
+        ? window.TongjianFactionDrawer.normalizeFactionId
+        : null;
+
+    const shapes = baseGrp.querySelectorAll('.polity-shape');
+    if (state.focusMaskShapesGroup) clearGroup(state.focusMaskShapesGroup);
+
+    for (let i = 0; i < shapes.length; i++) {
+      const el = shapes[i];
+      if (focusPolity || focusFid) {
+        const owner = (
+          el.getAttribute('data-faction') ||
+          (el.classList.contains('is-phase-before')
+            ? el.getAttribute('data-from')
+            : el.getAttribute('data-to')) ||
+          el.getAttribute('data-to') ||
+          ''
+        ).trim();
+        const ownerFid = normFn ? normFn(owner) : '';
+        const matched = Boolean(
+          (focusFid && ownerFid && ownerFid === focusFid) ||
+          (focusPolity && owner === focusPolity)
+        );
+        el.classList.toggle('is-focused', matched);
+      }
+      if (state.focusMaskShapesGroup) {
+        const d = el.getAttribute('d');
+        if (d) {
+          createSvgEl(document, 'path', {
+            d,
+            fill: el.classList.contains('is-focused') ? '#ffffff' : '#242424',
+            stroke: 'none',
+          }, state.focusMaskShapesGroup);
+        }
+      }
+    }
+
+    if (state.focusMaskEl && shapes.length > 0) {
+      baseGrp.setAttribute('mask', 'url(#tj-base-focus-mask)');
+    } else {
+      baseGrp.removeAttribute('mask');
+    }
+  }
+
+  /**
    * Sync bottom-left #map-key phase header so it shows the Tongjian event-driven state
    * instead of upstream's coarse multi-year phase range like "(前316—前307)".
    */
@@ -3155,6 +3226,7 @@
         el.classList.toggle('is-phase-before', state.flipPhase === 'before');
         el.classList.toggle('is-phase-after', state.flipPhase === 'after');
       }
+      syncFocusMask();
     }
 
     // Show/hide transient highlight cue & arrows
@@ -3251,6 +3323,34 @@
         }, mask);
       }
       state.cutoutMaskEl = mask;
+    }
+
+    if (svg && !state.focusMaskShapesGroup) {
+      let svgDefs = svg.querySelector('defs');
+      if (!svgDefs) {
+        svgDefs = createSvgEl(document, 'defs', {}, null);
+        svg.insertBefore(svgDefs, svg.firstChild);
+      }
+      let fMask = document.getElementById('tj-base-focus-mask');
+      if (!fMask) {
+        fMask = createSvgEl(document, 'mask', {
+          id: 'tj-base-focus-mask',
+          maskUnits: 'userSpaceOnUse',
+          maskContentUnits: 'userSpaceOnUse',
+          x: '-2000',
+          y: '-2000',
+          width: '6000',
+          height: '6000',
+        }, svgDefs);
+        state.focusMaskShapesGroup = createSvgEl(document, 'g', {
+          id: 'tj-base-focus-shapes',
+        }, fMask);
+      } else {
+        state.focusMaskShapesGroup =
+          fMask.querySelector('#tj-base-focus-shapes') ||
+          createSvgEl(document, 'g', { id: 'tj-base-focus-shapes' }, fMask);
+      }
+      state.focusMaskEl = fMask;
     }
 
     // 2. Ensure <g id="tongjian-base-territory"> is mounted RIGHT AFTER #grp-polities (below rivers/cities!)
@@ -3544,6 +3644,7 @@
     }
 
     applyPolityCutoutMask(cutoutPaths);
+    syncFocusMask();
     syncMapKeyEventHeader();
 
     if (state.overlayRoot) {
@@ -3653,6 +3754,7 @@
     });
 
     applyPolityCutoutMask(summary.cutoutPaths);
+    syncFocusMask();
     syncMapKeyEventHeader();
 
     state.placeNodesByName = summary.placeNodesByName;
@@ -3722,6 +3824,7 @@
       suppressDuplicateBaseCities(document, []);
     }
     applyPolityCutoutMask([]);
+    syncFocusMask();
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
@@ -3864,6 +3967,7 @@
     setFlipPhase,
     replayFlip,
     flashPatch,
+    syncFocusMask,
     setHoveredPlace,
     setSelectedPlace,
     getState: () => ({
