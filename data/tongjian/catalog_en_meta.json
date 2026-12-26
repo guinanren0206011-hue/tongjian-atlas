@@ -2,9 +2,16 @@
   "schemaVersion": 1,
   "description": "Static English search titles, aliases, and display label templates for Tongjian Atlas single-source catalog generation (scripts/tongjian/sync_catalog.js).",
   "registries": {
-    "factions": ["data/tongjian/factions_zhanguo.json"],
-    "persons": ["data/tongjian/persons_zhanguo.json"],
-    "fixtures": ["data/tongjian/vol_002_demo.json"]
+    "factions": [
+      "data/tongjian/factions_zhanguo.json"
+    ],
+    "persons": [
+      "data/tongjian/persons_zhanguo.json",
+      "data/tongjian/persons_qinhan.json"
+    ],
+    "fixtures": [
+      "data/tongjian/vol_002_demo.json"
+    ]
   },
   "volumes": [
     {
@@ -118,12 +125,48 @@
       "aboutDetailZh": "涵盖荆轲刺秦、王贲灌大梁灭魏、王翦破楚、灭燕代齐与秦王政统一称始皇帝、废分封置郡县、泰山封禅与博浪沙狙击、北击匈奴筑长城与南平百越、焚书坑儒、沙丘之变、大泽乡陈胜吴广起义建张楚及刘邦项梁起兵。",
       "aboutDetailTw": "涵蓋荊軻刺秦、王賁灌大梁滅魏、王翦破楚、滅燕代齊與秦王政統一稱始皇帝、廢分封置郡縣、泰山封禪與博浪沙狙擊、北擊匈奴築長城與南平百越、焚書坑儒、沙丘之變、大澤鄉陳勝吳廣起義建張楚及劉邦項梁起兵。",
       "aboutDetailEn": "Covers Jing Ke's assassination attempt, Wang Ben flooding Daliang to end Wei, Wang Jian conquering Chu, the falls of Yan, Dai, and Qi, Qin Shi Huang's unification and commandery-county reforms, Mount Tai Fengshan and Zhang Liang's Bolangsha strike, the Great Wall against the Xiongnu and conquest of Baiyue, Burning of Books and Burying of Scholars, the Shaqiu Coup, Chen Sheng and Wu Guang's Daze Village Uprising founding Zhangchu, and Liu Bang and Xiang Liang rising in arms."
+    },
+    {
+      "id": "vol_008",
+      "volume": 8,
+      "url": "data/tongjian/vol_008.json",
+      "labelTemplate": "卷八 · 秦纪三（{beatCount}节完整）",
+      "isDemo": false,
+      "subtitleZh": "秦纪三",
+      "subtitleTw": "秦紀三",
+      "subtitleEn": "Qin Chronicles III",
+      "badgeZh": "卷八 · 完整版",
+      "badgeTw": "卷八 · 完整版",
+      "badgeEn": "Vol. 8 · Full",
+      "aboutDetailZh": "涵盖章邯破周文与陈胜败亡、项梁渡江立楚怀王与韩王成、李斯上《督责书》及遭赵高构陷腰斩、定陶之战项梁阵亡、楚怀王约先入关中者王之、项羽斩宋义并破釜沉舟大胜巨鹿、章邯殷墟降楚、赵高指鹿为马与望夷宫弑二世、子婴诛赵高及刘邦破武关蓝田逼近咸阳（《秦纪》全三卷完结）。",
+      "aboutDetailTw": "涵蓋章邯破周文與陳勝敗亡、項梁渡江立楚懷王與韓王成、李斯上《督責書》及遭趙高構陷腰斬、定陶之戰項梁陣亡、楚懷王約先入關中者王之、項羽斬宋義並破釜沉舟大勝巨鹿、章邯殷墟降楚、趙高指鹿為馬與望夷宮弒二世、子嬰誅趙高及劉邦破武關藍田逼近咸陽（《秦紀》全三卷完結）。",
+      "aboutDetailEn": "Covers Zhang Han routing Zhou Wen and the fall of Chen Sheng, Xiang Liang crossing the Yangtze to enthrone King Huai of Chu and King Cheng of Han, Li Si's Supervision-and-Accountability memorial and execution under Zhao Gao, Xiang Liang's defeat at Dingtao, King Huai's compact for Guanzhong, Xiang Yu slaying Song Yi and shattering Qin at the Battle of Julu, Zhang Han's surrender at Yinxu, Zhao Gao's Deer-as-Horse test and the Wangyi Palace coup against Qin Er Shi, Ziying slaying Zhao Gao, and Liu Bang breaching Wuguan and Lantian toward Xianyang (completing all three Qin Chronicles)."
+    },
+    {
+      "id": "vol_009",
+      "volume": 9,
+      "url": "data/tongjian/vol_009.json",
+      "labelTemplate": "卷九 · 汉纪一（{beatCount}节完整）",
+      "isDemo": false,
+      "subtitleZh": "汉纪一",
+      "subtitleTw": "漢紀一",
+      "subtitleEn": "Han Chronicle I",
+      "badgeZh": "卷九 · 完整版",
+      "badgeTw": "卷九 · 完整版",
+      "badgeEn": "Vol. 9 · Full",
+      "aboutDetailZh": "涵盖子婴轵道降汉与秦亡、萧何收秦图籍与约法三章、新安坑秦降卒、鸿门宴与项羽屠烧咸阳、尊义帝并分封十八诸侯王、烧绝栈道、萧何追韩信与汉中登坛拜将、出故道袭雍还定三秦、义帝遇弑与董公发丧讨楚、彭城之战与下邑画策、荥阳京索相持、灌废丘平雍及韩信木罂渡河灭魏禽夏说。",
+      "aboutDetailTw": "涵蓋子嬰軹道降漢與秦亡、蕭何收秦圖籍與約法三章、新安坑秦降卒、鴻門宴與項羽屠燒咸陽、尊義帝並分封十八諸侯王、燒絕棧道、蕭何追韓信與漢中登壇拜將、出故道襲雍還定三秦、義帝遇弒與董公發喪討楚、彭城之戰與下邑畫策、滎陽京索相持、灌廢丘平雍及韓信木罌渡河滅魏禽夏說。",
+      "aboutDetailEn": "Covers Ziying's surrender at Zhidao and the fall of Qin, Xiao He seizing Qin archives and Liu Bang's Three-Article Compact, the Xin'an massacre, the Feast at Hong Gate and Xiang Yu's sack of Xianyang, the enfeoffment of the Eighteen Kingdoms and burning of the plank roads, Xiao He pursuing Han Xin and the Hanzhong altar appointment, reconquest of the Three Qin, the assassination of Emperor Yi and coalition against Chu, the Battle of Pengcheng and Xiayi strategy, the Xingyang-Jingsuo standoff, the fall of Feiqiu, and Han Xin's wooden-tub crossing to conquer Wei and capture Xia Yue of Dai."
     }
   ],
   "beats": {
     "tj_v001_b01": {
       "enTitle": "Partition of Jin (Three Jin)",
-      "enAliases": ["three jin", "partition of jin", "wei si"]
+      "enAliases": [
+        "three jin",
+        "partition of jin",
+        "wei si"
+      ]
     },
     "tj_v001_b02": {
       "enTitle": "Death of King Weilie of Zhou & King Sheng of Chu"
@@ -166,7 +209,10 @@
     },
     "tj_v001_b15": {
       "enTitle": "Tian Clan Replaces Qi",
-      "enAliases": ["tian replaces qi", "tian he"]
+      "enAliases": [
+        "tian replaces qi",
+        "tian he"
+      ]
     },
     "tj_v001_b16": {
       "enTitle": "Duke Xian of Qin Ascends"
@@ -179,7 +225,9 @@
     },
     "tj_v001_b19": {
       "enTitle": "Death of King Dao & Wu Qi Killed in Chu",
-      "enAliases": ["wu qi reform"]
+      "enAliases": [
+        "wu qi reform"
+      ]
     },
     "tj_v001_b20": {
       "enTitle": "Qi Takes Sangqiu & Three Jin Attack Qi"
@@ -210,7 +258,10 @@
     },
     "tj_v001_b29": {
       "enTitle": "King Wei of Qi: Boils A & Enfeoffs Jimo",
-      "enAliases": ["peng a", "jimo"]
+      "enAliases": [
+        "peng a",
+        "jimo"
+      ]
     },
     "tj_v001_b30": {
       "enTitle": "Battle of Zhuoze: Han & Zhao Besiege Wei"
@@ -226,18 +277,26 @@
     },
     "tj_v002_b04": {
       "enTitle": "Battle of Shimen: Qin Defeats Three Jin",
-      "enAliases": ["shimen"]
+      "enAliases": [
+        "shimen"
+      ]
     },
     "tj_v002_b05": {
       "enTitle": "Battles of Kuai & Shaoliang; Duke Xiao Ascends"
     },
     "tj_v002_b06": {
       "enTitle": "Duke Xiao Edict & Wei Yang Enters Qin",
-      "enAliases": ["shang yang", "wei yang"]
+      "enAliases": [
+        "shang yang",
+        "wei yang"
+      ]
     },
     "tj_v002_b07": {
       "enTitle": "Shang Yang Reforms & Moving the Pole",
-      "enAliases": ["shang yang", "shang yang reform"]
+      "enAliases": [
+        "shang yang",
+        "shang yang reform"
+      ]
     },
     "tj_v002_b08": {
       "enTitle": "Qin Defeats Han at Xishan"
@@ -256,22 +315,33 @@
     },
     "tj_v002_b13": {
       "enTitle": "Battle of Guiling: Besiege Wei to Rescue Zhao",
-      "enAliases": ["guiling", "sun bin", "tian ji"]
+      "enAliases": [
+        "guiling",
+        "sun bin",
+        "tian ji"
+      ]
     },
     "tj_v002_b14": {
       "enTitle": "Qin Attacks Wei & Siege of Xiangling"
     },
     "tj_v002_b15": {
       "enTitle": "Wei Yang Takes Guyang & Shen Buhai Serves Han",
-      "enAliases": ["shen buhai"]
+      "enAliases": [
+        "shen buhai"
+      ]
     },
     "tj_v002_b16": {
       "enTitle": "Qin Moves Capital to Xianyang & County System",
-      "enAliases": ["shang yang", "xianyang"]
+      "enAliases": [
+        "shang yang",
+        "xianyang"
+      ]
     },
     "tj_v002_b17": {
       "enTitle": "Shang Yang Tax Reform",
-      "enAliases": ["shang yang"]
+      "enAliases": [
+        "shang yang"
+      ]
     },
     "tj_v002_b18": {
       "enTitle": "Prince Fan of Zhao Fails Raid on Handan"
@@ -287,47 +357,71 @@
     },
     "tj_v002_b22": {
       "enTitle": "Battle of Maling: Sun Bin Defeats Pang Juan",
-      "enAliases": ["maling", "sun bin", "pang juan"]
+      "enAliases": [
+        "maling",
+        "sun bin",
+        "pang juan"
+      ]
     },
     "tj_v002_b23": {
       "enTitle": "Shang Yang Hexi Campaign & Wei Moves to Daliang",
-      "enAliases": ["shang yang", "hexi"]
+      "enAliases": [
+        "shang yang",
+        "hexi"
+      ]
     },
     "tj_v002_b24": {
       "enTitle": "Death of Duke Xiao & Execution of Shang Yang",
-      "enAliases": ["shang yang"]
+      "enAliases": [
+        "shang yang"
+      ]
     },
     "tj_v002_b25": {
       "enTitle": "Death of Chancellor Shen Buhai"
     },
     "tj_v002_b26": {
       "enTitle": "Mencius Meets King Hui of Liang",
-      "enAliases": ["mencius", "mengzi"]
+      "enAliases": [
+        "mencius",
+        "mengzi"
+      ]
     },
     "tj_v002_b27": {
       "enTitle": "Qin Captures Yiyang from Han"
     },
     "tj_v002_b28": {
       "enTitle": "Xuzhou Mutual Kingship & Chu Conquers Yue",
-      "enAliases": ["xuzhou"]
+      "enAliases": [
+        "xuzhou"
+      ]
     },
     "tj_v002_b29": {
       "enTitle": "Chu Besieges Xuzhou & Su Qin Vertical Alliance",
-      "enAliases": ["su qin", "xuzhou", "vertical alliance", "diaoyin"]
+      "enAliases": [
+        "su qin",
+        "xuzhou",
+        "vertical alliance",
+        "diaoyin"
+      ]
     },
     "tj_v002_b30": {
       "enTitle": "Gongsun Yan Breaks Alliance & Wei Cedes Yinjin"
     },
     "tj_v002_b31": {
       "enTitle": "Wei Cedes All Hexi Territory to Qin",
-      "enAliases": ["hexi"]
+      "enAliases": [
+        "hexi"
+      ]
     },
     "tj_v002_b32": {
       "enTitle": "Qin Crosses Yellow River & King Huai Ascends"
     },
     "tj_v002_b33": {
       "enTitle": "Zhang Yi Takes Puyang & Wei Cedes Shangjun",
-      "enAliases": ["zhang yi", "shangjun"]
+      "enAliases": [
+        "zhang yi",
+        "shangjun"
+      ]
     },
     "tj_v002_b34": {
       "enTitle": "Qin Makes Yiqu a County"
@@ -340,111 +434,222 @@
     },
     "tj_v002_b37": {
       "enTitle": "Zhang Yi Takes Shan & Su Qin Flees to Qi",
-      "enAliases": ["zhang yi", "su qin"]
+      "enAliases": [
+        "zhang yi",
+        "su qin"
+      ]
     },
     "tj_v002_b38": {
       "enTitle": "Meeting at Niesang & Han/Yan Assume Kingship",
-      "enAliases": ["zhang yi"]
+      "enAliases": [
+        "zhang yi"
+      ]
     },
     "tj_v002_b39": {
       "enTitle": "Zhang Yi Serves Wei & Qin Takes Quwo",
-      "enAliases": ["zhang yi"]
+      "enAliases": [
+        "zhang yi"
+      ]
     },
     "tj_v002_b40": {
       "enTitle": "Death of King Xian & Lord Mengchang Retainers",
-      "enAliases": ["mengchang"]
+      "enAliases": [
+        "mengchang"
+      ]
     },
     "tj_v003_b01": {
       "enTitle": "State of Wey Further Demotes Title to Lord",
-      "enAliases": ["wey demoted", "wei jun"]
+      "enAliases": [
+        "wey demoted",
+        "wei jun"
+      ]
     },
     "tj_v003_b02": {
       "enTitle": "Qin Takes Yan from Han & Mencius on Unification",
-      "enAliases": ["mencius", "ding yu yi", "wei xiangwang"]
+      "enAliases": [
+        "mencius",
+        "ding yu yi",
+        "wei xiangwang"
+      ]
     },
     "tj_v003_b03": {
       "enTitle": "Five-State Coalition Attacks Hangu Pass & Song Claims Kingship",
-      "enAliases": ["hangu pass", "five state alliance", "song king"]
+      "enAliases": [
+        "hangu pass",
+        "five state alliance",
+        "song king"
+      ]
     },
     "tj_v003_b04": {
       "enTitle": "Battle of Xiuyu, Assassination of Su Qin & Wei Leaves Alliance",
-      "enAliases": ["xiuyu", "su qin", "zhang yi"]
+      "enAliases": [
+        "xiuyu",
+        "su qin",
+        "zhang yi"
+      ]
     },
     "tj_v003_b05": {
       "enTitle": "Sima Cuo Conquers Ba and Shu & King Kuai of Yan Abdicates to Zizhi",
-      "enAliases": ["ba shu", "sima cuo", "yan kuai", "zizhi"]
+      "enAliases": [
+        "ba shu",
+        "sima cuo",
+        "yan kuai",
+        "zizhi"
+      ]
     },
     "tj_v003_b06": {
       "enTitle": "Death of King Shenjing of Zhou & King Nan Ascends",
-      "enAliases": ["king nan of zhou", "zhou nanwang"]
+      "enAliases": [
+        "king nan of zhou",
+        "zhou nanwang"
+      ]
     },
     "tj_v003_b07": {
       "enTitle": "Qin Raids Yiqu, Quwo & Anmen; King Xuan of Qi Conquers Yan",
-      "enAliases": ["anmen", "qi invades yan", "mencius", "zizhi"]
+      "enAliases": [
+        "anmen",
+        "qi invades yan",
+        "mencius",
+        "zizhi"
+      ]
     },
     "tj_v003_b08": {
       "enTitle": "Qin Captures Lin from Zhao & Zhang Yi Deceives Chu Over Shangyu",
-      "enAliases": ["shangyu", "zhang yi", "chu huaiwang", "lin"]
+      "enAliases": [
+        "shangyu",
+        "zhang yi",
+        "chu huaiwang",
+        "lin"
+      ]
     },
     "tj_v003_b09": {
       "enTitle": "Battles of Danyang & Lantian, Qin Takes Hanzhong & King Zhao of Yan Recruits Worthies",
-      "enAliases": ["danyang", "lantian", "hanzhong", "yan zhaowang", "guo wei", "yue yi"]
+      "enAliases": [
+        "danyang",
+        "lantian",
+        "hanzhong",
+        "yan zhaowang",
+        "guo wei",
+        "yue yi"
+      ]
     },
     "tj_v003_b10": {
       "enTitle": "Zhang Yi Horizontal Alliance Tour & Death of King Huiwen of Qin",
-      "enAliases": ["zhang yi", "horizontal alliance", "lianheng", "zheng xiu"]
+      "enAliases": [
+        "zhang yi",
+        "horizontal alliance",
+        "lianheng",
+        "zheng xiu"
+      ]
     },
     "tj_v003_b11": {
       "enTitle": "Zhang Yi Serves Wei & Dies, Mencius on Great Men & Gan Mao Executes Chen Zhuang",
-      "enAliases": ["zhang yi", "mencius", "da zhangfu", "gan mao", "gongsun yan"]
+      "enAliases": [
+        "zhang yi",
+        "mencius",
+        "da zhangfu",
+        "gan mao",
+        "gongsun yan"
+      ]
     },
     "tj_v003_b12": {
       "enTitle": "Qin Institutes the Office of Chancellor (Chuli Ji Appointed Right Chancellor)",
-      "enAliases": ["chancellor", "chengxiang", "chuli ji"]
+      "enAliases": [
+        "chancellor",
+        "chengxiang",
+        "chuli ji"
+      ]
     },
     "tj_v003_b13": {
       "enTitle": "Qin-Wei Meeting at Ying & Gan Mao's Oath at Xirang",
-      "enAliases": ["xirang", "gan mao", "yiyang"]
+      "enAliases": [
+        "xirang",
+        "gan mao",
+        "yiyang"
+      ]
     },
     "tj_v003_b14": {
       "enTitle": "Gan Mao Takes Yiyang, Death of King Wu & Zhao's Nomad Cavalry Reforms",
-      "enAliases": ["yiyang", "hufu qishe", "king wuling of zhao", "gan mao"]
+      "enAliases": [
+        "yiyang",
+        "hufu qishe",
+        "king wuling of zhao",
+        "gan mao"
+      ]
     },
     "tj_v003_b15": {
       "enTitle": "Qin Returns Wusui, Gan Mao Flees to Qi & Zhao Campaigns to Yuzhong",
-      "enAliases": ["gan mao", "wusui", "yuzhong"]
+      "enAliases": [
+        "gan mao",
+        "wusui",
+        "yuzhong"
+      ]
     },
     "tj_v003_b16": {
       "enTitle": "Zhao Attacks Zhongshan & Queen Dowager Xuan and Wei Ran Take Power",
-      "enAliases": ["zhongshan", "wei ran", "queen dowager xuan"]
+      "enAliases": [
+        "zhongshan",
+        "wei ran",
+        "queen dowager xuan"
+      ]
     },
     "tj_v003_b17": {
       "enTitle": "Qin-Chu Alliance at Huangji & Return of Shangyong",
-      "enAliases": ["huangji", "shangyong"]
+      "enAliases": [
+        "huangji",
+        "shangyong"
+      ]
     },
     "tj_v003_b18": {
       "enTitle": "Qin Seizes Puban and Wusui; Qi, Han & Wei Invade Chu",
-      "enAliases": ["puban", "wusui"]
+      "enAliases": [
+        "puban",
+        "wusui"
+      ]
     },
     "tj_v003_b19": {
       "enTitle": "Meeting at Linjin, Return of Puban & Chu Crown Prince Flees Qin",
-      "enAliases": ["linjin", "puban"]
+      "enAliases": [
+        "linjin",
+        "puban"
+      ]
     },
     "tj_v003_b20": {
       "enTitle": "Battle of Chongqiu (Chuisha), Sima Cuo Pacifies Shu & Zhao Routs Zhongshan",
-      "enAliases": ["chongqiu", "chuisha", "tang mo", "sima cuo", "zhongshan"]
+      "enAliases": [
+        "chongqiu",
+        "chuisha",
+        "tang mo",
+        "sima cuo",
+        "zhongshan"
+      ]
     },
     "tj_v003_b21": {
       "enTitle": "Lord Huayang Takes Xiangcheng from Chu & Lou Huan Becomes Qin Chancellor",
-      "enAliases": ["xiangcheng", "huayang", "lou huan"]
+      "enAliases": [
+        "xiangcheng",
+        "huayang",
+        "lou huan"
+      ]
     },
     "tj_v003_b22": {
       "enTitle": "King Wuling Becomes Zhufu & King Huai of Chu Detained in Qin",
-      "enAliases": ["zhufu", "wuguan", "king huai of chu", "king wuling"]
+      "enAliases": [
+        "zhufu",
+        "wuguan",
+        "king huai of chu",
+        "king wuling"
+      ]
     },
     "tj_v003_b23": {
       "enTitle": "Lord Mengchang's Escape from Qin, Qin Strikes Chu & Lord Pingyuan's Debaters",
-      "enAliases": ["lord mengchang", "hangu pass", "lord pingyuan", "gongsun long", "white horse"]
+      "enAliases": [
+        "lord mengchang",
+        "hangu pass",
+        "lord pingyuan",
+        "gongsun long",
+        "white horse"
+      ]
     },
     "tj_v004_b01": {
       "enTitle": "King Huai of Chu's Failed Escape from Qin"
@@ -454,14 +659,22 @@
     },
     "tj_v004_b03": {
       "enTitle": "Zhao Conquers Zhongshan & Shaqiu Palace Coup",
-      "enAliases": ["shaqiu coup", "zhongshan", "king wuling"]
+      "enAliases": [
+        "shaqiu coup",
+        "zhongshan",
+        "king wuling"
+      ]
     },
     "tj_v004_b04": {
       "enTitle": "Qin Defeats Wei at Xie"
     },
     "tj_v004_b05": {
       "enTitle": "Bai Qi Crushes Han & Wei at Battle of Yique",
-      "enAliases": ["battle of yique", "yique", "bai qi"]
+      "enAliases": [
+        "battle of yique",
+        "yique",
+        "bai qi"
+      ]
     },
     "tj_v004_b06": {
       "enTitle": "Chu Marries into Qin & Sima Guang Cites Xunzi"
@@ -477,25 +690,42 @@
     },
     "tj_v004_b10": {
       "enTitle": "Qin & Qi Claim Western and Eastern Emperor Titles",
-      "enAliases": ["western emperor", "eastern emperor", "dongdi", "xidi"]
+      "enAliases": [
+        "western emperor",
+        "eastern emperor",
+        "dongdi",
+        "xidi"
+      ]
     },
     "tj_v004_b11": {
       "enTitle": "Qin Captures Xinyuan & Quyang from Zhao"
     },
     "tj_v004_b12": {
       "enTitle": "Wei Cedes Anyi & King Min of Qi Destroys Song",
-      "enAliases": ["qi destroys song", "king kang of song"]
+      "enAliases": [
+        "qi destroys song",
+        "king kang of song"
+      ]
     },
     "tj_v004_b13": {
       "enTitle": "Qin Takes Nine Qi Cities & Yan Plots Coalition Against Qi"
     },
     "tj_v004_b14": {
       "enTitle": "Yue Yi Leads Five-State Coalition to Crush Qi at Jixi",
-      "enAliases": ["yue yi", "jixi", "five states attack qi"]
+      "enAliases": [
+        "yue yi",
+        "jixi",
+        "five states attack qi"
+      ]
     },
     "tj_v004_b15": {
       "enTitle": "Wangsun Jia Slays Nao Chi & Lin Xiangru Returns the Jade Intact",
-      "enAliases": ["lin xiangru", "hesheng bi", "jade disc", "wanbi guizhao"]
+      "enAliases": [
+        "lin xiangru",
+        "hesheng bi",
+        "jade disc",
+        "wanbi guizhao"
+      ]
     },
     "tj_v004_b16": {
       "enTitle": "Qin Captures Two Cities from Zhao"
@@ -508,18 +738,32 @@
     },
     "tj_v004_b19": {
       "enTitle": "Meeting at Mianchi, Lian Po & Lin Xiangru Reconcile, & Tian Dan's Fire Oxen Restore Qi",
-      "enAliases": ["mianchi", "tian dan", "fire oxen", "lian po", "lin xiangru"]
+      "enAliases": [
+        "mianchi",
+        "tian dan",
+        "fire oxen",
+        "lian po",
+        "lin xiangru"
+      ]
     },
     "tj_v004_b20": {
       "enTitle": "Bai Qi Captures Ying, Burns Yiling & Chu Moves Capital to Chen",
-      "enAliases": ["battle of yan and ying", "bai qi", "ying", "lord wu'an"]
+      "enAliases": [
+        "battle of yan and ying",
+        "bai qi",
+        "ying",
+        "lord wu'an"
+      ]
     },
     "tj_v004_b21": {
       "enTitle": "Bai Qi Pacifies Wu & Qianzhong Commandery; King Anli of Wei Ascends"
     },
     "tj_v004_b22": {
       "enTitle": "Chu Recovers Jiangnan & Wei Enfeoffs Lord Xinling",
-      "enAliases": ["lord xinling", "wei wuji"]
+      "enAliases": [
+        "lord xinling",
+        "wei wuji"
+      ]
     },
     "tj_v004_b23": {
       "enTitle": "Wei Ran Crushes Bao Yuan & Forces Wei to Cede Wen"
@@ -529,7 +773,12 @@
     },
     "tj_v004_b25": {
       "enTitle": "Bai Qi Crushes Zhao & Wei at Huayang & Huang Xie Dissuades Qin",
-      "enAliases": ["battle of huayang", "huayang", "huang xie", "lord chunshen"]
+      "enAliases": [
+        "battle of huayang",
+        "huayang",
+        "huang xie",
+        "lord chunshen"
+      ]
     },
     "tj_v005_b01": {
       "enTitle": "Huang Xie Escorts Prince Wan to Qin & Qin Establishes Nanyang Commandery"
@@ -539,7 +788,12 @@
     },
     "tj_v005_b03": {
       "enTitle": "Battle of Eyu (Zhao She Defeats Qin) & Fan Ju Enters Qin",
-      "enAliases": ["battle of eyu", "zhao she", "fan ju", "yuanjiao jingong"]
+      "enAliases": [
+        "battle of eyu",
+        "zhao she",
+        "fan ju",
+        "yuanjiao jingong"
+      ]
     },
     "tj_v005_b04": {
       "enTitle": "Hu Shang Fails to Take Eyu from Zhao"
@@ -552,46 +806,94 @@
     },
     "tj_v005_b07": {
       "enTitle": "Fan Ju Named Chancellor (Lord Ying), Humiliates Xu Jia & King Xiaocheng Ascends",
-      "enAliases": ["fan ju", "xu jia", "lord ying"]
+      "enAliases": [
+        "fan ju",
+        "xu jia",
+        "lord ying"
+      ]
     },
     "tj_v005_b08": {
       "enTitle": "Queen Dowager Xuan Dies, Wei Ran Exiled to Tao & Chu Long Advises Queen Dowager Zhao",
-      "enAliases": ["chu long", "queen dowager zhao", "wei ran"]
+      "enAliases": [
+        "chu long",
+        "queen dowager zhao",
+        "wei ran"
+      ]
     },
     "tj_v005_b09": {
       "enTitle": "Bai Qi Captures Nine Han Cities & Tian Dan Becomes Zhao Chancellor"
     },
     "tj_v005_b10": {
       "enTitle": "Bai Qi Cuts Taihang Road & Huang Xie Smuggles Prince Wan Back to Chu",
-      "enAliases": ["king kaolie", "huang xie", "lord chunshen"]
+      "enAliases": [
+        "king kaolie",
+        "huang xie",
+        "lord chunshen"
+      ]
     },
     "tj_v005_b11": {
       "enTitle": "Bai Qi Captures Yewang & Feng Ting Cedes Shangdang to Zhao",
-      "enAliases": ["shangdang", "feng ting", "yewang"]
+      "enAliases": [
+        "shangdang",
+        "feng ting",
+        "yewang"
+      ]
     },
     "tj_v005_b12": {
       "enTitle": "Battle of Changping: Bai Qi Destroys Zhao Kuo and Buries 400,000 Captives",
-      "enAliases": ["battle of changping", "changping", "zhao kuo", "bai qi"]
+      "enAliases": [
+        "battle of changping",
+        "changping",
+        "zhao kuo",
+        "bai qi"
+      ]
     },
     "tj_v005_b13": {
       "enTitle": "Qin Takes Taiyuan & Shangdang, Su Dai Halts Bai Qi & Wei Qi Commits Suicide",
-      "enAliases": ["kong bin", "yu qing", "wei qi"]
+      "enAliases": [
+        "kong bin",
+        "yu qing",
+        "wei qi"
+      ]
     },
     "tj_v005_b14": {
       "enTitle": "Siege of Handan: Mao Sui Volunteers, Lu Zhonglian Rejects Qin Emperor & Lord Xinling Steals Tally",
-      "enAliases": ["siege of handan", "mao sui", "lord xinling", "hou ying", "zhu hai", "lu zhonglian"]
+      "enAliases": [
+        "siege of handan",
+        "mao sui",
+        "lord xinling",
+        "hou ying",
+        "zhu hai",
+        "lu zhonglian"
+      ]
     },
     "tj_v005_b15": {
       "enTitle": "Bai Qi Ordered to Die at Duyou, Handan Siege Broken & Lu Buwei Backs Yiren",
-      "enAliases": ["duyou", "lu buwei", "yiren", "king zhuangxiang"]
+      "enAliases": [
+        "duyou",
+        "lu buwei",
+        "yiren",
+        "king zhuangxiang"
+      ]
     },
     "tj_v005_b16": {
       "enTitle": "Qin Conquers Western Zhou & King Nan Dies (End of Zhou Dynasty)",
-      "enAliases": ["fall of zhou", "king nan", "western zhou"]
+      "enAliases": [
+        "fall of zhou",
+        "king nan",
+        "western zhou"
+      ]
     },
     "tj_v006_b01": {
       "enTitle": "Cai Ze Succeeds Fan Ju, Xunzi on Warfare & Qin Takes Zhou Treasures",
-      "enAliases": ["cai ze", "fan ju", "xunzi", "xun kuang", "chunshen", "lanling"]
+      "enAliases": [
+        "cai ze",
+        "fan ju",
+        "xunzi",
+        "xun kuang",
+        "chunshen",
+        "lanling"
+      ]
     },
     "tj_v006_b02": {
       "enTitle": "Qin Takes Wucheng from Wei & Han Pays Court to Qin"
@@ -604,46 +906,104 @@
     },
     "tj_v006_b05": {
       "enTitle": "Death of King Zhaoxiang, Lian Po Crushes Yan Invasion & Death of Lord Pingyuan",
-      "enAliases": ["lian po", "li fu", "jiang qu", "lord pingyuan", "king xiaowen"]
+      "enAliases": [
+        "lian po",
+        "li fu",
+        "jiang qu",
+        "lord pingyuan",
+        "king xiaowen"
+      ]
     },
     "tj_v006_b06": {
       "enTitle": "King Zhuangxiang Ascends & Lu Zhonglian's Arrow Letter at Liaocheng",
-      "enAliases": ["king zhuangxiang", "lu zhonglian", "liaocheng", "tian dan", "zishun"]
+      "enAliases": [
+        "king zhuangxiang",
+        "lu zhonglian",
+        "liaocheng",
+        "tian dan",
+        "zishun"
+      ]
     },
     "tj_v006_b07": {
       "enTitle": "Lu Buwei Ends Eastern Zhou, Qin Creates Sanchuan Commandery & Chu Conquers Lu",
-      "enAliases": ["eastern zhou", "lu buwei", "marquis wenxin", "sanchuan", "end of zhou", "chu conquers lu"]
+      "enAliases": [
+        "eastern zhou",
+        "lu buwei",
+        "marquis wenxin",
+        "sanchuan",
+        "end of zhou",
+        "chu conquers lu"
+      ]
     },
     "tj_v006_b08": {
       "enTitle": "Meng Ao Takes 37 Zhao Cities & Lord Chunshen Moves Fief to Wu",
-      "enAliases": ["meng ao", "chunshen", "lord chunshen", "jiangdong"]
+      "enAliases": [
+        "meng ao",
+        "chunshen",
+        "lord chunshen",
+        "jiangdong"
+      ]
     },
     "tj_v006_b09": {
       "enTitle": "Lord Xinling Routs Qin Outside Hangu Pass & Ying Zheng Ascends Qin Throne",
-      "enAliases": ["lord xinling", "hewai", "hangu pass", "ying zheng", "qin shi huang", "taiyuan", "suo gao"]
+      "enAliases": [
+        "lord xinling",
+        "hewai",
+        "hangu pass",
+        "ying zheng",
+        "qin shi huang",
+        "taiyuan",
+        "suo gao"
+      ]
     },
     "tj_v006_b10": {
       "enTitle": "Jinyang Pacified & Construction of the Zhengguo Canal",
-      "enAliases": ["zhengguo canal", "zheng guo", "guanzhong"]
+      "enAliases": [
+        "zhengguo canal",
+        "zheng guo",
+        "guanzhong"
+      ]
     },
     "tj_v006_b11": {
       "enTitle": "Lian Po Flees to Wei, Guo Kai Slanders Him & Death at Shouchun",
-      "enAliases": ["lian po", "guo kai", "king daoxiang"]
+      "enAliases": [
+        "lian po",
+        "guo kai",
+        "king daoxiang"
+      ]
     },
     "tj_v006_b12": {
       "enTitle": "Li Mu Crushes the Xiongnu & Northern Great Walls of Qin, Zhao and Yan",
-      "enAliases": ["li mu", "xiongnu", "great wall", "yanmen", "yiqu", "qin kai"]
+      "enAliases": [
+        "li mu",
+        "xiongnu",
+        "great wall",
+        "yanmen",
+        "yiqu",
+        "qin kai"
+      ]
     },
     "tj_v006_b13": {
       "enTitle": "Meng Ao Strikes Wei, Qin Grain-for-Rank Edict & King Jingmin of Wei Ascends"
     },
     "tj_v006_b14": {
       "enTitle": "Qin Creates Eastern Commandery from Wei & Zhao's Pang Nuan Slays Ju Xin",
-      "enAliases": ["dongjun", "eastern commandery", "pang nuan", "ju xin"]
+      "enAliases": [
+        "dongjun",
+        "eastern commandery",
+        "pang nuan",
+        "ju xin"
+      ]
     },
     "tj_v006_b15": {
       "enTitle": "Five-State Coalition Fails at Hangu Pass & Chu Moves Capital to Shouchun",
-      "enAliases": ["chunshen", "shouchun", "hangu pass", "zhu ying", "vertical alliance"]
+      "enAliases": [
+        "chunshen",
+        "shouchun",
+        "hangu pass",
+        "zhu ying",
+        "vertical alliance"
+      ]
     },
     "tj_v006_b16": {
       "enTitle": "Qin Takes Ji from Wei & Deaths of Queen Dowager Xia and Meng Ao"
@@ -653,118 +1013,815 @@
     },
     "tj_v006_b18": {
       "enTitle": "Ying Zheng Crushes Lao Ai, Mao Jiao Remonstrates & Li Yuan Slays Lord Chunshen",
-      "enAliases": ["lao ai", "mao jiao", "chunshen", "lord chunshen", "li yuan", "ying zheng"]
+      "enAliases": [
+        "lao ai",
+        "mao jiao",
+        "chunshen",
+        "lord chunshen",
+        "li yuan",
+        "ying zheng"
+      ]
     },
     "tj_v006_b19": {
       "enTitle": "Lu Buwei Dismissed & Li Si's Memorial Against Expelling Guests",
-      "enAliases": ["li si", "jian zhuke shu", "expelling guests", "lu buwei"]
+      "enAliases": [
+        "li si",
+        "jian zhuke shu",
+        "expelling guests",
+        "lu buwei"
+      ]
     },
     "tj_v006_b20": {
       "enTitle": "Wang Jian & Huan Yi Take Ye from Zhao; Lu Buwei Banished to Shu",
-      "enAliases": ["wang jian", "huan yi", "ye", "lu buwei", "king youmiu"]
+      "enAliases": [
+        "wang jian",
+        "huan yi",
+        "ye",
+        "lu buwei",
+        "king youmiu"
+      ]
     },
     "tj_v006_b21": {
       "enTitle": "Lu Buwei Commits Suicide & Qin Aids Wei Against Chu",
-      "enAliases": ["lu buwei"]
+      "enAliases": [
+        "lu buwei"
+      ]
     },
     "tj_v006_b22": {
       "enTitle": "Huan Yi Slays Hu Zhe at Pingyang & Li Mu Routs Qin at Yi'an",
-      "enAliases": ["li mu", "yi'an", "feixia", "huan yi", "hu zhe", "pingyang"]
+      "enAliases": [
+        "li mu",
+        "yi'an",
+        "feixia",
+        "huan yi",
+        "hu zhe",
+        "pingyang"
+      ]
     },
     "tj_v006_b23": {
       "enTitle": "Huan Yi Strikes Zhao & Envoy Han Fei Poisoned in Qin",
-      "enAliases": ["han fei", "han feizi", "li si", "legalism", "shuinan"]
+      "enAliases": [
+        "han fei",
+        "han feizi",
+        "li si",
+        "legalism",
+        "shuinan"
+      ]
     },
     "tj_v006_b24": {
       "enTitle": "Li Mu Halts Qin at Fanwu & Crown Prince Dan Flees Qin",
-      "enAliases": ["li mu", "fanwu", "prince dan", "crown prince dan"]
+      "enAliases": [
+        "li mu",
+        "fanwu",
+        "prince dan",
+        "crown prince dan"
+      ]
     },
     "tj_v006_b25": {
       "enTitle": "Han Cedes Nanyang, Wei Cedes Land & Earthquake in Dai"
     },
     "tj_v006_b26": {
       "enTitle": "Neishi Teng Conquers Han & Qin Creates Yingchuan Commandery",
-      "enAliases": ["conquest of han", "fall of han", "neishi teng", "neishi sheng", "yingchuan", "king an of han"]
+      "enAliases": [
+        "conquest of han",
+        "fall of han",
+        "neishi teng",
+        "neishi sheng",
+        "yingchuan",
+        "king an of han"
+      ]
     },
     "tj_v006_b27": {
       "enTitle": "Wang Jian Invades Zhao & Guo Kai's Slander Leads to Li Mu's Execution",
-      "enAliases": ["li mu", "wang jian", "guo kai", "jingxing", "sima shang"]
+      "enAliases": [
+        "li mu",
+        "wang jian",
+        "guo kai",
+        "jingxing",
+        "sima shang"
+      ]
     },
     "tj_v006_b28": {
       "enTitle": "Wang Jian Captures Handan (Conquest of Zhao) & Prince Dan Sends Jing Ke to Qin",
-      "enAliases": ["conquest of zhao", "fall of zhao", "handan", "wang jian", "jing ke", "prince dan", "fan yuqi", "king of dai"]
+      "enAliases": [
+        "conquest of zhao",
+        "fall of zhao",
+        "handan",
+        "wang jian",
+        "jing ke",
+        "prince dan",
+        "fan yuqi",
+        "king of dai"
+      ]
     },
     "tj_v007_b01": {
       "enTitle": "Jing Ke's Assassination Attempt on King Zheng of Qin",
-      "enAliases": ["jing ke assassination", "jing ke", "tuqiong bishou jian", "meng jia", "xianyang"]
+      "enAliases": [
+        "jing ke assassination",
+        "jing ke",
+        "tuqiong bishou jian",
+        "meng jia",
+        "xianyang"
+      ]
     },
     "tj_v007_b02": {
       "enTitle": "Wang Jian Takes Ji, Yan Executes Prince Dan & Li Xin Mobilizes Against Chu",
-      "enAliases": ["prince dan", "ji", "liaodong", "li xin", "wang jian", "wang ben"]
+      "enAliases": [
+        "prince dan",
+        "ji",
+        "liaodong",
+        "li xin",
+        "wang jian",
+        "wang ben"
+      ]
     },
     "tj_v007_b03": {
       "enTitle": "Wang Ben Floods Daliang (Fall of Wei) & Chu Defeats Li Xin",
-      "enAliases": ["fall of wei", "conquest of wei", "daliang", "wang ben", "anling", "li xin", "xiang yan", "wang jian"]
+      "enAliases": [
+        "fall of wei",
+        "conquest of wei",
+        "daliang",
+        "wang ben",
+        "anling",
+        "li xin",
+        "xiang yan",
+        "wang jian"
+      ]
     },
     "tj_v007_b04": {
       "enTitle": "Wang Jian Crushes Chu Army & Slays General Xiang Yan",
-      "enAliases": ["wang jian", "xiang yan", "qinan", "chu campaign"]
+      "enAliases": [
+        "wang jian",
+        "xiang yan",
+        "qinan",
+        "chu campaign"
+      ]
     },
     "tj_v007_b05": {
       "enTitle": "Wang Jian & Meng Wu Capture King Fuchu (Fall of Chu)",
-      "enAliases": ["fall of chu", "conquest of chu", "king fuchu", "wang jian", "meng wu"]
+      "enAliases": [
+        "fall of chu",
+        "conquest of chu",
+        "king fuchu",
+        "wang jian",
+        "meng wu"
+      ]
     },
     "tj_v007_b06": {
       "enTitle": "Falls of Yan & Dai; Wang Jian Pacifies Jiangnan & Kuaiji Commandery",
-      "enAliases": ["fall of yan", "conquest of yan", "fall of dai", "king xi of yan", "king jia of dai", "baiyue", "kuaiji"]
+      "enAliases": [
+        "fall of yan",
+        "conquest of yan",
+        "fall of dai",
+        "king xi of yan",
+        "king jia of dai",
+        "baiyue",
+        "kuaiji"
+      ]
     },
     "tj_v007_b07": {
       "enTitle": "Fall of Qi, Qin Unification & First Emperor Institutes Commandery-County System",
-      "enAliases": ["qin unification", "first emperor", "qin shi huang", "fall of qi", "conquest of qi", "king jian of qi", "36 commanderies", "junxian", "li si", "standardization"]
+      "enAliases": [
+        "qin unification",
+        "first emperor",
+        "qin shi huang",
+        "fall of qi",
+        "conquest of qi",
+        "king jian of qi",
+        "36 commanderies",
+        "junxian",
+        "li si",
+        "standardization"
+      ]
     },
     "tj_v007_b08": {
       "enTitle": "Western Inspection to Longxi & Construction of Imperial Highways",
-      "enAliases": ["chidao", "imperial highway", "longxi", "xianyang", "xingong"]
+      "enAliases": [
+        "chidao",
+        "imperial highway",
+        "longxi",
+        "xianyang",
+        "xingong"
+      ]
     },
     "tj_v007_b09": {
       "enTitle": "Mount Tai Fengshan, Langya Stele, Xu Fu's Sea Expedition & Zhang Liang's Vow",
-      "enAliases": ["mount tai", "fengshan", "langya", "xu fu", "xu shi", "penglai", "zhang liang", "xiangshan"]
+      "enAliases": [
+        "mount tai",
+        "fengshan",
+        "langya",
+        "xu fu",
+        "xu shi",
+        "penglai",
+        "zhang liang",
+        "xiangshan"
+      ]
     },
     "tj_v007_b10": {
       "enTitle": "Zhang Liang's Iron-Hammer Ambush at Bolangsha & Zhifu Stele",
-      "enAliases": ["bolangsha", "zhang liang", "yangwu", "zhifu"]
+      "enAliases": [
+        "bolangsha",
+        "zhang liang",
+        "yangwu",
+        "zhifu"
+      ]
     },
     "tj_v007_b11": {
       "enTitle": "Edict Requiring Commoners to Self-Report Landholdings",
-      "enAliases": ["qianshou zishitian", "land registration", "land tax"]
+      "enAliases": [
+        "qianshou zishitian",
+        "land registration",
+        "land tax"
+      ]
     },
     "tj_v007_b12": {
       "enTitle": "Jieshi Inspection, Lu Sheng's Prophecy & Meng Tian Marches North Against Xiongnu",
-      "enAliases": ["meng tian", "xiongnu", "lu sheng", "jieshi", "wang qin zhe hu"]
+      "enAliases": [
+        "meng tian",
+        "xiongnu",
+        "lu sheng",
+        "jieshi",
+        "wang qin zhe hu"
+      ]
     },
     "tj_v007_b13": {
       "enTitle": "Conquest of Nanyue & Meng Tian Recovers Henan and Builds the Great Wall",
-      "enAliases": ["great wall", "nanyue", "baiyue", "lingnan", "wuling", "meng tian", "xiongnu", "guilin", "nanhai", "xiangjun"]
+      "enAliases": [
+        "great wall",
+        "nanyue",
+        "baiyue",
+        "lingnan",
+        "wuling",
+        "meng tian",
+        "xiongnu",
+        "guilin",
+        "nanhai",
+        "xiangjun"
+      ]
     },
     "tj_v007_b14": {
       "enTitle": "Li Si's Memorial & the Burning of Books",
-      "enAliases": ["burning of books", "fenshu", "li si", "chunyu yue", "kong fu"]
+      "enAliases": [
+        "burning of books",
+        "fenshu",
+        "li si",
+        "chunyu yue",
+        "kong fu"
+      ]
     },
     "tj_v007_b15": {
       "enTitle": "Direct Road, Epang Palace, Burying of Scholars & Fusu Sent to Northern Frontier",
-      "enAliases": ["burying of scholars", "kengru", "epang palace", "afang palace", "zhidao", "direct road", "fusu", "lu sheng", "hou sheng"]
+      "enAliases": [
+        "burying of scholars",
+        "kengru",
+        "epang palace",
+        "afang palace",
+        "zhidao",
+        "direct road",
+        "fusu",
+        "lu sheng",
+        "hou sheng"
+      ]
     },
     "tj_v007_b16": {
       "enTitle": "Eastern Commandery Meteorite Inscription & Resettlement of Yuzhong",
-      "enAliases": ["meteorite", "dongjun", "yuzhong", "shi huang si er di fen"]
+      "enAliases": [
+        "meteorite",
+        "dongjun",
+        "yuzhong",
+        "shi huang si er di fen"
+      ]
     },
     "tj_v007_b17": {
       "enTitle": "Qin Shi Huang's Death, Shaqiu Coup, Qin Er Shi's Accession & Deaths of Fusu and Meng Tian",
-      "enAliases": ["shaqiu coup", "death of qin shi huang", "zhao gao", "hu hai", "qin er shi", "fusu", "meng tian", "meng yi", "li si", "lishan", "ziying"]
+      "enAliases": [
+        "shaqiu coup",
+        "death of qin shi huang",
+        "zhao gao",
+        "hu hai",
+        "qin er shi",
+        "fusu",
+        "meng tian",
+        "meng yi",
+        "li si",
+        "lishan",
+        "ziying"
+      ]
     },
     "tj_v007_b18": {
       "enTitle": "Qin Er Shi's Purges, Daze Village Uprising (Zhangchu) & Risings of Liu Bang and Xiang Liang",
-      "enAliases": ["daze village uprising", "chen sheng wu guang", "chen sheng", "wu guang", "zhangchu", "zhou wen", "zhang han", "wu chen", "liu bang", "xiang liang", "xiang yu", "tian dan", "han guang", "wei jiu", "end of wey"]
+      "enAliases": [
+        "daze village uprising",
+        "chen sheng wu guang",
+        "chen sheng",
+        "wu guang",
+        "zhangchu",
+        "zhou wen",
+        "zhang han",
+        "wu chen",
+        "liu bang",
+        "xiang liang",
+        "xiang yu",
+        "tian dan",
+        "han guang",
+        "wei jiu",
+        "end of wey"
+      ]
+    },
+    "tj_v008_b01": {
+      "enTitle": "Zhang Han Routs Zhou Wen & Tian Zang, Li Si's Accountability Memorial & Li Liang Slays King Wu Chen of Zhao",
+      "enAliases": [
+        "zhou wen",
+        "zhou zhang",
+        "wu guang",
+        "tian zang",
+        "zhang han",
+        "li si",
+        "duze",
+        "supervision and accountability",
+        "li liang",
+        "wu chen",
+        "zhang er",
+        "chen yu",
+        "liu bang",
+        "yong chi",
+        "xingyang",
+        "handan"
+      ]
+    },
+    "tj_v008_b02": {
+      "enTitle": "Death of Chen Sheng (End of Zhangchu), Lu Chen's Cangtou Army, Yong Chi Betrays Feng & Zhao Xie Enthroned",
+      "enAliases": [
+        "chen sheng",
+        "death of chen sheng",
+        "zhuang jia",
+        "zhangchu",
+        "qin jia",
+        "lu chen",
+        "cangtou",
+        "song liu",
+        "sima xin",
+        "dong yi",
+        "yong chi",
+        "zhou shi",
+        "zhao xie",
+        "zhang er",
+        "chen yu",
+        "xindu"
+      ]
+    },
+    "tj_v008_b03": {
+      "enTitle": "Jing Ju Proclaimed King, Zhang Liang Joins Liu Bang, Xiang Liang Crosses Yangtze & Enthrones King Huai of Chu and King Cheng of Han",
+      "enAliases": [
+        "jing ju",
+        "qin jia",
+        "ying bu",
+        "qing bu",
+        "wu rui",
+        "zhang liang",
+        "liu bang",
+        "xiang liang",
+        "xiang yu",
+        "chen ying",
+        "zhao ping",
+        "fan zeng",
+        "chu sui sanhu",
+        "king huai of chu",
+        "xiong xin",
+        "king cheng of han",
+        "han cheng",
+        "xuyi",
+        "xiangcheng"
+      ]
+    },
+    "tj_v008_b04": {
+      "enTitle": "Battle of Linji (Deaths of Tian Dan & Wei Jiu), Tian Rong Restores Qi, Zhao Gao Traps Li Si & Execution of Li Si",
+      "enAliases": [
+        "linji",
+        "tian dan",
+        "wei jiu",
+        "wei bao",
+        "tian rong",
+        "tian jia",
+        "tian shi",
+        "tian heng",
+        "dong'e",
+        "puyang",
+        "zhao gao",
+        "li si",
+        "execution of li si",
+        "li you",
+        "feng quji",
+        "feng jie",
+        "yellow dog of shangcai",
+        "xianyang"
+      ]
+    },
+    "tj_v008_b05": {
+      "enTitle": "Battle of Dingtao (Death of Xiang Liang), Court Moves to Pengcheng, Siege of Julu & King Huai's Guanzhong Compact",
+      "enAliases": [
+        "dingtao",
+        "death of xiang liang",
+        "xiang liang",
+        "song yi",
+        "li you",
+        "pengcheng",
+        "wei bao",
+        "siege of julu",
+        "julu",
+        "wang li",
+        "zhang han",
+        "guanzhong compact",
+        "xian ru guanzhong",
+        "king huai of chu",
+        "liu bang",
+        "xiang yu"
+      ]
+    },
+    "tj_v008_b06": {
+      "enTitle": "Song Yi Halts at Anyang, Xiang Yu Slays Song Yi to Take Command & Liu Bang Advances via Chengwu",
+      "enAliases": [
+        "song yi",
+        "xiang yu",
+        "anyang",
+        "slaying of song yi",
+        "qingzi guanjun",
+        "tian du",
+        "tian an",
+        "liu bang",
+        "chengwu",
+        "gangwu hou"
+      ]
+    },
+    "tj_v008_b07": {
+      "enTitle": "Battle of Julu (Burning Boats & Smashing Cauldrons), Zhang Er–Chen Yu Rift, Peng Yue & Li Yiji Takes Chenliu",
+      "enAliases": [
+        "battle of julu",
+        "julu",
+        "pofu chenzhou",
+        "smash the cauldrons and sink the boats",
+        "xiang yu",
+        "wang li",
+        "su jiao",
+        "she jian",
+        "ying bu",
+        "zhang er",
+        "chen yu",
+        "peng yue",
+        "li yiji",
+        "li shiqi",
+        "chenliu",
+        "gaoyang"
+      ]
+    },
+    "tj_v008_b08": {
+      "enTitle": "Liu Bang Defeats Yang Xiong, Pacifies Yingchuan & Nanyang, Surrender of Wan & March to Dan River",
+      "enAliases": [
+        "liu bang",
+        "yang xiong",
+        "quyu",
+        "yingchuan",
+        "zhang liang",
+        "sima ang",
+        "huanyuan",
+        "nanyang",
+        "wan",
+        "chen hui",
+        "wang ling",
+        "mei xuan",
+        "danshui",
+        "xi and li"
+      ]
+    },
+    "tj_v008_b09": {
+      "enTitle": "Sima Xin Flees Zhao Gao, Chen Yu's Letter to Zhang Han & Zhang Han's Surrender to Xiang Yu at Yinxu",
+      "enAliases": [
+        "zhang han",
+        "zhang han surrender",
+        "sima xin",
+        "chen yu letter",
+        "yinxu",
+        "huanshui",
+        "king of yong",
+        "yongwang",
+        "xiang yu",
+        "sanhu",
+        "wushui",
+        "shen yang"
+      ]
+    },
+    "tj_v008_b10": {
+      "enTitle": "Zhao Gao's Deer-as-Horse Test, Wangyi Palace Coup (Death of Qin Er Shi), Ziying Slays Zhao Gao & Battles of Wuguan and Lantian",
+      "enAliases": [
+        "calling a deer a horse",
+        "zhilu weima",
+        "zhao gao",
+        "wangyi palace",
+        "death of qin er shi",
+        "hu hai",
+        "yan le",
+        "ziying",
+        "king ziying",
+        "death of zhao gao",
+        "wuguan",
+        "yaoguan",
+        "lantian",
+        "liu bang",
+        "zhang liang",
+        "lu jia",
+        "li yiji"
+      ]
+    },
+    "tj_v009_b01": {
+      "enTitle": "Fall of Qin (Ziying Surrenders at Zhidao), Xiao He Seizes Archives, Three-Article Compact & Xin'an Massacre",
+      "enAliases": [
+        "ziying",
+        "fall of qin",
+        "end of qin",
+        "zhidao",
+        "bashang",
+        "jia yi",
+        "guo qin lun",
+        "xiao he",
+        "fan kuai",
+        "zhang liang",
+        "three-article compact",
+        "yuefa sanzhang",
+        "three laws",
+        "xin'an massacre",
+        "xin'an",
+        "xiang yu",
+        "zhang han",
+        "sima xin",
+        "dong yi",
+        "qing bu",
+        "ying bu"
+      ]
+    },
+    "tj_v009_b02": {
+      "enTitle": "Feast at Hong Gate (Hongmen Banquet), Liu Bang's Escape & Xiang Yu Sacks Xianyang and Kills Ziying",
+      "enAliases": [
+        "hongmen banquet",
+        "feast at hong gate",
+        "hongmen",
+        "hangu pass",
+        "cao wushang",
+        "fan zeng",
+        "xiang bo",
+        "xiang zhuang",
+        "sword dance",
+        "xiang zhuang wujian",
+        "fan kuai",
+        "zhang liang",
+        "xiahou ying",
+        "ji xin",
+        "jin qiang",
+        "liu bang",
+        "xiang yu",
+        "sack of xianyang",
+        "burning of xianyang",
+        "death of ziying",
+        "ziying"
+      ]
+    },
+    "tj_v009_b03": {
+      "enTitle": "Xiang Yu Enfeoffs the Eighteen Kingdoms, Moves Emperor Yi, Liu Bang Named King of Han & Burns the Plank Roads",
+      "enAliases": [
+        "eighteen kingdoms",
+        "eighteen kings",
+        "shiba zhuhou",
+        "western chu",
+        "xichu bawang",
+        "hegemon-king of western chu",
+        "emperor yi",
+        "yidi",
+        "chen",
+        "han sheng",
+        "monkey in a crown",
+        "muhou erguan",
+        "king of han",
+        "hanzhong",
+        "nanzheng",
+        "three qin",
+        "sanqin",
+        "zhang han",
+        "sima xin",
+        "dong yi",
+        "xiao he",
+        "zhang liang",
+        "burning the plank roads",
+        "shaojue zhandao",
+        "baozhong",
+        "pengcheng",
+        "wei bao",
+        "zang tu",
+        "han guang",
+        "tian du",
+        "tian shi",
+        "tian an",
+        "zhang er",
+        "zhao xie",
+        "chen yu",
+        "ying bu",
+        "wu rui",
+        "gong ao",
+        "shen yang",
+        "sima ang"
+      ]
+    },
+    "tj_v009_b04": {
+      "enTitle": "Tian Rong Unites Three Qi, Xiang Yu Kills King Cheng of Han, Xiao He Pursues Han Xin & Han Xin's Hanzhong Strategy",
+      "enAliases": [
+        "tian rong",
+        "three qi",
+        "sanqi",
+        "tian du",
+        "tian shi",
+        "tian an",
+        "peng yue",
+        "chen yu",
+        "xia yue",
+        "han cheng",
+        "king cheng of han",
+        "han xin",
+        "huaiyin",
+        "washerwoman",
+        "piaomu",
+        "crawl between legs",
+        "kuaxia zhiru",
+        "xiahou ying",
+        "xiao he pursues han xin",
+        "xiao he zhui han xin",
+        "guoshi wushuang",
+        "peerless talent",
+        "hanzhong dialogue",
+        "hanzhong dui",
+        "altar appointment",
+        "dengtan baijiang",
+        "three qin"
+      ]
+    },
+    "tj_v009_b05": {
+      "enTitle": "Han Reconquers Three Qin (Chencang & Haozhi), Wang Ling's Mother's Sacrifice, Zhang Liang Diverts Xiang Yu & Zang Tu Kills Han Guang",
+      "enAliases": [
+        "reconquest of three qin",
+        "huanding sanqin",
+        "chencang",
+        "andao chencang",
+        "gudao",
+        "haozhi",
+        "feiqiu",
+        "zhang han",
+        "sima xin",
+        "dong yi",
+        "wang ling",
+        "wang ling's mother",
+        "lingmu",
+        "zheng chang",
+        "zhang liang",
+        "zang tu",
+        "han guang",
+        "liaodong",
+        "zhou ke",
+        "emperor yi"
+      ]
+    },
+    "tj_v009_b06": {
+      "enTitle": "Assassination of Emperor Yi, Chen Yu Restores Zhao, Han Xin Enfeoffed as King of Han & Xiang Yu Devastates Qi",
+      "enAliases": [
+        "assassination of emperor yi",
+        "death of emperor yi",
+        "emperor yi",
+        "ying bu",
+        "qing bu",
+        "wu rui",
+        "gong ao",
+        "chen yu",
+        "zhang er",
+        "zhao xie",
+        "king of dai",
+        "xia yue",
+        "zhang liang",
+        "shen yang",
+        "henan commandery",
+        "king xin of han",
+        "han wang xin",
+        "zheng chang",
+        "yueyang",
+        "longxi",
+        "chengyang",
+        "tian rong",
+        "tian jia",
+        "xiang yu in qi"
+      ]
+    },
+    "tj_v009_b07": {
+      "enTitle": "Han Crosses at Linjin (Wei Bao Surrenders & Yin Captured), Chen Ping Joins Liu Bang & Mourning for Emperor Yi",
+      "enAliases": [
+        "linjin",
+        "beidi",
+        "zhang ping",
+        "wei bao",
+        "sima ang",
+        "henei commandery",
+        "chen ping",
+        "fenrou",
+        "dividing sacrificial meat",
+        "wei wuzhi",
+        "xiuwu",
+        "dong gong",
+        "elder dong",
+        "mourning for emperor yi",
+        "luoyang",
+        "xincheng",
+        "chen yu",
+        "zhang er",
+        "coalition against chu"
+      ]
+    },
+    "tj_v009_b08": {
+      "enTitle": "Battle of Pengcheng (Xiang Yu Routs 560,000 Coalition Troops), Tian Heng Restores Qi & Zhang Liang's Xiayi Strategy",
+      "enAliases": [
+        "battle of pengcheng",
+        "pengcheng",
+        "suishui",
+        "sui river",
+        "lingbi",
+        "tian heng",
+        "tian guang",
+        "tian jia",
+        "peng yue",
+        "xiahou ying",
+        "liu ying",
+        "princess luyuan",
+        "shen yiji",
+        "empress lu",
+        "lu zhi",
+        "lu ze",
+        "sima xin",
+        "dong yi",
+        "xiayi strategy",
+        "xiayi huace",
+        "zhang liang",
+        "ying bu",
+        "qing bu",
+        "han xin",
+        "sui he",
+        "jiujiang"
+      ]
+    },
+    "tj_v009_b09": {
+      "enTitle": "Standoff at Xingyang (Jing & Suo), Wei Wuzhi Defends Chen Ping, Fall of Feiqiu (Zhang Han's Suicide) & Xiao He Holds Guanzhong",
+      "enAliases": [
+        "xingyang",
+        "jing and suo",
+        "jingsuo",
+        "aocang",
+        "yongdao",
+        "guan ying",
+        "li bi",
+        "luo jia",
+        "chen ping",
+        "wei wuzhi",
+        "zhou bo",
+        "wei bao",
+        "liu ying",
+        "crown prince liu ying",
+        "feiqiu",
+        "death of zhang han",
+        "zhang han",
+        "guanzhong famine",
+        "ren family of xuanqu",
+        "xiao he",
+        "yueyang"
+      ]
+    },
+    "tj_v009_b10": {
+      "enTitle": "Han Xin's Wooden-Tub Crossing at Xiayang (Conquest of Wei) & Capture of Xia Yue at Eyu (Fall of Dai)",
+      "enAliases": [
+        "wooden-tub crossing",
+        "muying dujun",
+        "xiayang",
+        "anyi",
+        "puban",
+        "linjin",
+        "conquest of wei",
+        "wei bao",
+        "bai zhi",
+        "li yiji",
+        "han xin",
+        "guan ying",
+        "cao can",
+        "hedong",
+        "shangdang",
+        "taiyuan",
+        "chen yu",
+        "zhang er",
+        "xia yue",
+        "eyu",
+        "fall of dai",
+        "conquest of dai"
+      ]
     }
   }
 }

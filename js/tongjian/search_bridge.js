@@ -1012,6 +1012,26 @@
     const origQuery = target._queryQuickSearch;
     if (typeof origQuery === 'function' && !origQuery.__tjSearchWrapped) {
       const wrappedQuery = function (rawQuery, excludedPeople = null) {
+        const pd = getPersonDrawerApi();
+        if (pd && typeof pd.getState === 'function' && typeof pd.loadAllPersonShards === 'function') {
+          const ps = pd.getState();
+          if (ps && ps.totalShardCount > ps.loadedShardCount && !state.hydratingShards) {
+            state.hydratingShards = true;
+            const selfApp = this;
+            pd.loadAllPersonShards()
+              .then(() => {
+                if (selfApp && typeof selfApp._renderQuickSearchDropdown === 'function') {
+                  const inp = typeof document !== 'undefined' ? document.getElementById('inp-map-search') : null;
+                  if (inp && inp.value && inp.value.trim()) {
+                    selfApp._renderQuickSearchDropdown();
+                  }
+                }
+              })
+              .finally(() => {
+                state.hydratingShards = false;
+              });
+          }
+        }
         const upstream = origQuery.call(this, rawQuery, excludedPeople);
         if (excludedPeople) return upstream;
         const toHansFn = typeof this._toHans === 'function' ? this._toHans.bind(this) : null;

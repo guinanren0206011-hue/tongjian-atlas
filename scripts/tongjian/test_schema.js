@@ -150,6 +150,23 @@ runTest('Invalid years (0, out-of-range, float, string) fail', () => {
   }
 });
 
+// 4b. Optional beat.baseMapYear validation and resolveBeatBaseMapYear helper
+runTest('Optional beat.baseMapYear validates and resolveBeatBaseMapYear resolves baseMapYear with fallback to year', () => {
+  const validRes = schema.validateBeat(makeValidBeat({ year: -206, baseMapYear: -207 }));
+  assert.strictEqual(validRes.valid, true, validRes.errors.join('; '));
+
+  for (const badYear of [0, -500, 2500, -207.5, '-207', NaN, null]) {
+    const res = schema.validateBeat(makeValidBeat({ year: -206, baseMapYear: badYear }));
+    assert.strictEqual(res.valid, false, `Expected baseMapYear=${String(badYear)} to fail`);
+    assert.ok(res.errors.some((e) => e.includes('.baseMapYear')));
+  }
+
+  assert.strictEqual(schema.resolveBeatBaseMapYear({ year: -206, baseMapYear: -207 }), -207);
+  assert.strictEqual(schema.resolveBeatBaseMapYear({ year: -206 }), -206);
+  assert.strictEqual(schema.resolveBeatBaseMapYear({ year: -206, baseMapYear: 0 }), -206);
+  assert.strictEqual(schema.resolveBeatBaseMapYear(null), null);
+});
+
 // 5. Missing or invalid tint
 runTest('Missing or invalid tint on territoryPatch and arrow fails', () => {
   const noPatchTint = makeValidBeat();

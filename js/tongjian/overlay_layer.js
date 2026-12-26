@@ -41,6 +41,8 @@
       : (root && root.TongjianCatalogData) || null;
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
+  const YEAR_MIN = -403;
+  const YEAR_MAX = 2026;
   const MAX_MERCATOR_LAT = 85;
   const KM_PER_DEG_LAT = 111.32;
   const DEFAULT_DEMO_URL = 'data/tongjian/vol_001.json';
@@ -148,6 +150,23 @@
     return year < 0 ? `公元前 ${-year} 年` : `公元 ${year} 年`;
   }
 
+  function isValidHistoricalYear(val) {
+    return (
+      typeof val === 'number' &&
+      Number.isInteger(val) &&
+      val !== 0 &&
+      val >= YEAR_MIN &&
+      val <= YEAR_MAX
+    );
+  }
+
+  function resolveBeatBaseMapYear(beat) {
+    if (!beat || typeof beat !== 'object' || Array.isArray(beat)) return null;
+    if (isValidHistoricalYear(beat.baseMapYear)) return beat.baseMapYear;
+    if (isValidHistoricalYear(beat.year)) return beat.year;
+    return null;
+  }
+
   /* --------------------------------------------------------------------------
      Pure Geometry, Coordinate & Event-Driven Base-Map Helpers (unit-testable)
      -------------------------------------------------------------------------- */
@@ -178,6 +197,318 @@
     } catch (_) {
       return null;
     }
+  }
+
+  const GEO_RING_BBOX_CACHE = new WeakMap();
+  const GEO_SHAPE_BBOX_CACHE = new WeakMap();
+
+  function getRingGeoBBox(ring) {
+    let bbox = GEO_RING_BBOX_CACHE.get(ring);
+    if (bbox) return bbox;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (let i = 0; i < ring.length; i++) {
+      const x = ring[i][0];
+      const y = ring[i][1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    bbox = [minX, minY, maxX, maxY];
+    GEO_RING_BBOX_CACHE.set(ring, bbox);
+    return bbox;
+  }
+
+  function pointInGeoRing(lng, lat, ring) {
+    if (!Array.isArray(ring) || ring.length < 3) return false;
+    const bbox = getRingGeoBBox(ring);
+    if (lng < bbox[0] || lng > bbox[2] || lat < bbox[1] || lat > bbox[3]) {
+      return false;
+    }
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0];
+      const yi = ring[i][1];
+      const xj = ring[j][0];
+      const yj = ring[j][1];
+      if ((yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function pointInGeoPolygonRings(lng, lat, rings) {
+    if (!Array.isArray(rings) || rings.length === 0 || !pointInGeoRing(lng, lat, rings[0])) {
+      return false;
+    }
+    for (let k = 1; k < rings.length; k++) {
+      if (pointInGeoRing(lng, lat, rings[k])) return false;
+    }
+    return true;
+  }
+
+  function pointInGeoShape(lng, lat, shape) {
+    if (!Number.isFinite(lng) || !Number.isFinite(lat) || !shape || typeof shape !== 'object') {
+      return false;
+    }
+    if (shape.type === 'Polygon') {
+      return pointInGeoPolygonRings(lng, lat, shape.coordinates);
+    }
+    if (shape.type === 'MultiPolygon') {
+      const polys = shape.coordinates;
+      if (!Array.isArray(polys) || polys.length === 0) return false;
+      if (polys.length === 1) {
+        return pointInGeoPolygonRings(lng, lat, polys[0]);
+      }
+      let bbox = GEO_SHAPE_BBOX_CACHE.get(shape);
+      if (!bbox) {
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+        for (let p = 0; p < polys.length; p++) {
+          const ring = polys[p] && polys[p][0];
+          if (!Array.isArray(ring) || ring.length < 3) continue;
+          const rb = getRingGeoBBox(ring);
+          if (rb[0] < minX) minX = rb[0];
+          if (rb[1] < minY) minY = rb[1];
+          if (rb[2] > maxX) maxX = rb[2];
+          if (rb[3] > maxY) maxY = rb[3];
+        }
+        bbox = [minX, minY, maxX, maxY];
+        GEO_SHAPE_BBOX_CACHE.set(shape, bbox);
+      }
+      if (lng < bbox[0] || lng > bbox[2] || lat < bbox[1] || lat > bbox[3]) {
+        return false;
+      }
+      for (let p = 0; p < polys.length; p++) {
+        if (pointInGeoPolygonRings(lng, lat, polys[p])) return true;
+      }
+    }
+    return false;
+  }
+
+  function splitParentheticalCaption(text) {
+    if (typeof text !== 'string') return null;
+    const trimmed = text.trim();
+    if (!trimmed) return null;
+    const m = trimmed.match(/^([^（(]+?)\s*([（(][^）)]+[）)])$/);
+    if (!m) return null;
+    const main = m[1].trim();
+    const sub = m[2].trim();
+    if (main.length >= 1 && sub.length >= 4) {
+      return { main, sub };
+    }
+    return null;
+  }
+
+  function projectGeoToSvg(projector, lng, lat) {
+    if (!projector) return null;
+    if (typeof projector.toScreen === 'function') {
+      return projectCoordSafe(projector, [lng, lat]);
+    }
+    if (typeof projector.project === 'function') {
+      try {
+        const pt = projector.project(lng, lat);
+        if (Array.isArray(pt) && pt.length === 2 && Number.isFinite(pt[0]) && Number.isFinite(pt[1])) {
+          return [pt[0], pt[1]];
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function computeShapeSvgBBox(shape, projector) {
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    const visitRing = (ring) => {
+      if (!Array.isArray(ring)) return;
+      for (let i = 0; i < ring.length; i++) {
+        const c = ring[i];
+        if (!isValidCoordTuple(c)) continue;
+        const pt = projectGeoToSvg(projector, c[0], c[1]);
+        if (!pt) continue;
+        if (pt[0] < minX) minX = pt[0];
+        if (pt[0] > maxX) maxX = pt[0];
+        if (pt[1] < minY) minY = pt[1];
+        if (pt[1] > maxY) maxY = pt[1];
+      }
+    };
+    if (shape.type === 'Polygon' && Array.isArray(shape.coordinates)) {
+      visitRing(shape.coordinates[0]);
+    } else if (shape.type === 'MultiPolygon' && Array.isArray(shape.coordinates)) {
+      for (let i = 0; i < shape.coordinates.length; i++) {
+        if (Array.isArray(shape.coordinates[i])) visitRing(shape.coordinates[i][0]);
+      }
+    }
+    if (!Number.isFinite(minX) || !Number.isFinite(maxX) || maxX <= minX || maxY <= minY) {
+      return null;
+    }
+    return { minX, maxX, minY, maxY };
+  }
+
+  function findContainedPolityLabelPos(opts) {
+    const { shape, rivalShapes, projector, cx, cy, halfW, halfH } = opts || {};
+    if (
+      !shape ||
+      !projector ||
+      typeof projector.toGeo !== 'function' ||
+      !Number.isFinite(cx) ||
+      !Number.isFinite(cy)
+    ) {
+      return { x: cx, y: cy, moved: false, rivalHits: 0, outsideHits: 0 };
+    }
+    const hw = Number.isFinite(halfW) && halfW > 0 ? halfW : 0;
+    const hh = Number.isFinite(halfH) && halfH > 0 ? halfH : 0;
+    const rivals = Array.isArray(rivalShapes) ? rivalShapes.filter((rs) => rs && rs !== shape) : [];
+
+    const inAnyRival = (lng, lat) => {
+      for (let i = 0; i < rivals.length; i++) {
+        if (pointInGeoShape(lng, lat, rivals[i])) return true;
+      }
+      return false;
+    };
+
+    const dxSamples = [-hw * 0.92, 0, hw * 0.92];
+    const dySamples = [-hh * 0.75, 0, hh * 0.75];
+    const evalBox = (px, py) => {
+      let rivalHits = 0;
+      let outsideHits = 0;
+      for (let ix = 0; ix < 3; ix++) {
+        for (let iy = 0; iy < 3; iy++) {
+          const geo = projector.toGeo(px + dxSamples[ix], py + dySamples[iy]);
+          if (!Array.isArray(geo) || !Number.isFinite(geo[0]) || !Number.isFinite(geo[1])) {
+            outsideHits++;
+            continue;
+          }
+          if (!pointInGeoShape(geo[0], geo[1], shape)) outsideHits++;
+          if (inAnyRival(geo[0], geo[1])) rivalHits++;
+        }
+      }
+      return { rivalHits, outsideHits };
+    };
+
+    const baseScore = evalBox(cx, cy);
+    if (baseScore.rivalHits === 0 && baseScore.outsideHits === 0) {
+      return { x: cx, y: cy, moved: false, rivalHits: 0, outsideHits: 0 };
+    }
+
+    const bbox = computeShapeSvgBBox(shape, projector);
+    if (!bbox) {
+      return {
+        x: cx,
+        y: cy,
+        moved: false,
+        rivalHits: baseScore.rivalHits,
+        outsideHits: baseScore.outsideHits,
+      };
+    }
+
+    const yLo = bbox.minY + hh;
+    const yHi = bbox.maxY - hh;
+    const probeDeltas = [0, 8, -8, 16, -16, 24, -24];
+    const probeRows = [];
+    const seenY = new Set();
+    for (let i = 0; i < probeDeltas.length; i++) {
+      let candY = cy + probeDeltas[i];
+      if (yLo <= yHi) {
+        candY = Math.max(yLo, Math.min(yHi, candY));
+      } else {
+        candY = (bbox.minY + bbox.maxY) * 0.5;
+      }
+      const key = candY.toFixed(2);
+      if (!seenY.has(key)) {
+        seenY.add(key);
+        probeRows.push(candY);
+      }
+    }
+
+    const spanX = bbox.maxX - bbox.minX;
+    const stepX = spanX < 15 ? Math.max(1, spanX / 8) : 3;
+    let best = {
+      x: cx,
+      y: cy,
+      rivalHits: baseScore.rivalHits,
+      outsideHits: baseScore.outsideHits,
+      metric: baseScore.rivalHits * 1000 + baseScore.outsideHits * 100,
+    };
+
+    for (let r = 0; r < probeRows.length; r++) {
+      const candY = probeRows[r];
+      let inSeg = false;
+      let segStart = bbox.minX;
+      let prevX = bbox.minX;
+      const chords = [];
+      for (let x = bbox.minX; x <= bbox.maxX + 1e-6; x += stepX) {
+        const sx = Math.min(x, bbox.maxX);
+        const geo = projector.toGeo(sx, candY);
+        const ok =
+          Array.isArray(geo) &&
+          Number.isFinite(geo[0]) &&
+          Number.isFinite(geo[1]) &&
+          pointInGeoShape(geo[0], geo[1], shape) &&
+          !inAnyRival(geo[0], geo[1]);
+        if (ok && !inSeg) {
+          inSeg = true;
+          segStart = sx;
+        } else if (!ok && inSeg) {
+          inSeg = false;
+          chords.push([segStart, prevX]);
+        }
+        prevX = sx;
+      }
+      if (inSeg) chords.push([segStart, bbox.maxX]);
+
+      for (let c = 0; c < chords.length; c++) {
+        const seg0 = chords[c][0];
+        const seg1 = chords[c][1];
+        const candXs = [(seg0 + seg1) * 0.5];
+        if (seg1 - seg0 >= 2 * hw) {
+          candXs.push(Math.max(seg0 + hw, Math.min(seg1 - hw, cx)));
+        }
+        for (let k = 0; k < candXs.length; k++) {
+          const candX = candXs[k];
+          const sc = evalBox(candX, candY);
+          const metric =
+            sc.rivalHits * 1000 + sc.outsideHits * 100 + Math.hypot(candX - cx, candY - cy) * 0.25;
+          if (metric < best.metric) {
+            best = {
+              x: candX,
+              y: candY,
+              rivalHits: sc.rivalHits,
+              outsideHits: sc.outsideHits,
+              metric,
+            };
+          }
+        }
+      }
+    }
+
+    const improved =
+      best.rivalHits < baseScore.rivalHits ||
+      (best.rivalHits === baseScore.rivalHits && best.outsideHits < baseScore.outsideHits);
+    if (!improved) {
+      return {
+        x: cx,
+        y: cy,
+        moved: false,
+        rivalHits: baseScore.rivalHits,
+        outsideHits: baseScore.outsideHits,
+      };
+    }
+    return {
+      x: best.x,
+      y: best.y,
+      moved: true,
+      rivalHits: best.rivalHits,
+      outsideHits: best.outsideHits,
+    };
   }
 
   function kmToSvgRadius(projector, lng, lat, radiusKm) {
@@ -364,7 +695,9 @@
    * Supports multiple beats sharing the same year via original array order (_idx).
    */
   function computeSettledPatches(referenceYear, currentBeat, volumeBeats, windowYears = SETTLED_WINDOW_YEARS) {
-    if (!Number.isInteger(referenceYear) || !Array.isArray(volumeBeats)) {
+    const resolvedCurrent = currentBeat ? resolveBeatBaseMapYear(currentBeat) : null;
+    const effectiveRefYear = Number.isInteger(resolvedCurrent) ? resolvedCurrent : referenceYear;
+    if (!Number.isInteger(effectiveRefYear) || !Array.isArray(volumeBeats)) {
       return [];
     }
     const currentPatchIds = new Set(
@@ -377,11 +710,17 @@
     const sorted = [];
     for (let idx = 0; idx < volumeBeats.length; idx++) {
       const b = volumeBeats[idx];
-      if (b && Number.isInteger(b.year)) {
-        sorted.push({ beat: b, _idx: idx });
+      const mapYear = resolveBeatBaseMapYear(b);
+      if (b && mapYear !== null) {
+        sorted.push({ beat: b, mapYear, _idx: idx });
       }
     }
-    sorted.sort((a, b) => (a.beat.year - b.beat.year) || (a._idx - b._idx));
+    sorted.sort(
+      (a, b) =>
+        (a.mapYear - b.mapYear) ||
+        ((Number.isInteger(a.beat.year) ? a.beat.year : 0) - (Number.isInteger(b.beat.year) ? b.beat.year : 0)) ||
+        (a._idx - b._idx)
+    );
 
     const currentIdx = currentBeat
       ? sorted.findIndex((entry) =>
@@ -392,9 +731,10 @@
     const byId = new Map();
     for (let i = 0; i < sorted.length; i++) {
       const pastBeat = sorted[i].beat;
+      const pastMapYear = sorted[i].mapYear;
       if (currentBeatId && pastBeat.id === currentBeatId) continue;
       if (currentBeat && pastBeat === currentBeat) continue;
-      const dt = referenceYear - pastBeat.year;
+      const dt = effectiveRefYear - pastMapYear;
       if (dt < 0 || dt > windowYears) continue;
       if (currentBeat && dt === 0 && !(currentIdx >= 0 && i < currentIdx)) continue;
       if (!Array.isArray(pastBeat.territoryPatches)) continue;
@@ -403,7 +743,7 @@
         const p = pastBeat.territoryPatches[j];
         if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
         if (currentPatchIds.has(p.id)) continue;
-        if (Number.isInteger(p.settledUntilYear) && referenceYear > p.settledUntilYear) continue;
+        if (Number.isInteger(p.settledUntilYear) && effectiveRefYear > p.settledUntilYear) continue;
         byId.set(p.id, {
           id: `settled_${p.id}`,
           sourcePatchId: p.id,
@@ -425,9 +765,7 @@
   function computePreConquestMasks(currentBeat, volumeBeats, windowYears = SPOILER_WINDOW_YEARS, referenceYearOverride = null) {
     const refYear = Number.isInteger(referenceYearOverride)
       ? referenceYearOverride
-      : currentBeat && Number.isInteger(currentBeat.year)
-        ? currentBeat.year
-        : null;
+      : resolveBeatBaseMapYear(currentBeat);
     if (refYear === null || !Array.isArray(volumeBeats)) {
       return [];
     }
@@ -445,10 +783,11 @@
     const seenIds = new Set();
     for (let i = 0; i < volumeBeats.length; i++) {
       const futureBeat = volumeBeats[i];
-      if (!futureBeat || !Number.isInteger(futureBeat.year)) continue;
+      const futureMapYear = resolveBeatBaseMapYear(futureBeat);
+      if (!futureBeat || futureMapYear === null) continue;
       if (currentBeatId && futureBeat.id === currentBeatId) continue;
       if (currentBeat && futureBeat === currentBeat) continue;
-      const dt = futureBeat.year - refYear;
+      const dt = futureMapYear - refYear;
       if (dt < 0 || dt > windowYears) continue;
       if (dt === 0 && !(referenceYearOverride === null && currentIdx >= 0 && i > currentIdx)) continue;
       if (!Array.isArray(futureBeat.territoryPatches)) continue;
@@ -462,7 +801,7 @@
         masks.push({
           id: `prespoiler_${p.id}`,
           sourcePatchId: p.id,
-          futureYear: futureBeat.year,
+          futureYear: futureMapYear,
           _beatIdx: i,
           _patchIdx: j,
           faction: p.fromFaction,
@@ -1099,8 +1438,38 @@
         const isRival = hasElClass(node, 'rival');
         const cssFontPx = isNeighbor ? 14 : isProtectorate ? 12 : isRival ? 15 : 19;
         const ls = isNeighbor ? 2.0 : isProtectorate ? 1.4 : isRival ? 2.4 : 3.2;
-        const hw = (estWide(text, cssFontPx, ls) * 0.5 + 3.5) * s;
-        const hh = (cssFontPx * 0.56 + 2.5) * s;
+        let hw;
+        let hh;
+        if (node.getAttribute('data-tj-wrapped') === '1') {
+          let bbox = null;
+          if (typeof node.getBBox === 'function') {
+            try {
+              const b = node.getBBox();
+              if (b && Number.isFinite(b.width) && b.width > 0 && Number.isFinite(b.height) && b.height > 0) {
+                bbox = b;
+              }
+            } catch (_) {}
+          }
+          if (bbox) {
+            hw = (bbox.width * 0.5 + 3.5) * s;
+            hh = (bbox.height * 0.5 + 2.5) * s;
+          } else {
+            const parts = splitParentheticalCaption(text);
+            if (parts) {
+              const w1 = estWide(parts.main, cssFontPx, parts.main.length > 1 ? ls : 0);
+              const subPx = cssFontPx * 0.68;
+              const w2 = estWide(parts.sub, subPx, subPx * 0.06);
+              hw = (Math.max(w1, w2) * 0.5 + 3.5) * s;
+              hh = (cssFontPx * 1.15 + 2.5) * s;
+            } else {
+              hw = (estWide(text, cssFontPx, ls) * 0.5 + 3.5) * s;
+              hh = (cssFontPx * 0.56 + 2.5) * s;
+            }
+          }
+        } else {
+          hw = (estWide(text, cssFontPx, ls) * 0.5 + 3.5) * s;
+          hh = (cssFontPx * 0.56 + 2.5) * s;
+        }
         obstacles.push({
           kind: 'polity',
           minX: cx - hw,
@@ -2055,6 +2424,7 @@
 
     const beatPlaces = Array.isArray(beat.places) ? beat.places : [];
     const beatYear = beat.year;
+    const effectiveMapYear = resolveBeatBaseMapYear(beat) || beatYear;
     const baseHost = baseTerritoryGroup || patchesGroup;
 
     const validPlaces = [];
@@ -2098,7 +2468,7 @@
         summary.preSpoilerCount++;
       }
 
-      const settledList = computeSettledPatches(beatYear, beat, volumeBeats);
+      const settledList = computeSettledPatches(effectiveMapYear, beat, volumeBeats);
       for (let i = 0; i < settledList.length; i++) {
         const item = settledList[i];
         const geom = buildPolygonGeometry(projector, item.polygon);
@@ -2628,6 +2998,7 @@
     if (overlayRoot) {
       overlayRoot.setAttribute('data-beat-id', beat.id || '');
       overlayRoot.setAttribute('data-year', String(beat.year || ''));
+      overlayRoot.setAttribute('data-base-map-year', String(effectiveMapYear || ''));
       if (!preserveBaseTerritory) {
         overlayRoot.setAttribute('data-settled-count', String(summary.settledCount));
         overlayRoot.setAttribute('data-prespoiler-count', String(summary.preSpoilerCount));
@@ -3578,6 +3949,220 @@
     }
   }
 
+  function estimatePolityLocalHalfSize(node, text, wrappedParts, locale) {
+    const isProtectorate = hasElClass(node, 'protectorate');
+    const isRival = hasElClass(node, 'rival');
+    let fontPx;
+    let ls;
+    if (locale === 'en') {
+      fontPx = isProtectorate ? 9.5 : isRival ? 11 : 13;
+      ls = fontPx * (isProtectorate ? 0.02 : 0.04);
+    } else {
+      fontPx = isProtectorate ? 12 : isRival ? 15 : 19;
+      ls = isProtectorate ? 1.2 : isRival ? 2.7 : 3.4;
+    }
+    if (wrappedParts) {
+      const w1 = estWide(wrappedParts.main, fontPx, wrappedParts.main.length > 1 ? ls : 0);
+      const subPx = fontPx * 0.68;
+      const w2 = estWide(wrappedParts.sub, subPx, subPx * 0.06);
+      return {
+        halfW: Math.max(w1, w2) * 0.5 + 2.5,
+        halfH: fontPx * 1.15 + 2.0,
+      };
+    }
+    return {
+      halfW: estWide(text, fontPx, text.length > 1 ? ls : 0) * 0.5 + 2.5,
+      halfH: fontPx * 0.58 + 2.0,
+    };
+  }
+
+  function measurePolityLocalHalfSize(node, fallback) {
+    if (node && typeof node.getBBox === 'function') {
+      try {
+        const b = node.getBBox();
+        if (b && Number.isFinite(b.width) && b.width > 0 && Number.isFinite(b.height) && b.height > 0) {
+          const reachX = Math.max(b.width * 0.5, Math.abs(b.x), Math.abs(b.x + b.width));
+          const reachY = Math.max(b.height * 0.5, Math.abs(b.y), Math.abs(b.y + b.height));
+          return {
+            halfW: reachX + 2.0,
+            halfH: reachY + 1.5,
+          };
+        }
+      } catch (_) {}
+    }
+    return fallback;
+  }
+
+  function updatePolityCaptionTransform(app, node, x, y, s) {
+    const xStr = x.toFixed(1);
+    const yStr = y.toFixed(1);
+    const scaleStr = s.toFixed(3);
+    const prefix = `translate(${xStr},${yStr}) scale(`;
+    node.setAttribute('data-x', xStr);
+    node.setAttribute('data-y', yStr);
+    node.setAttribute('transform', `${prefix}${scaleStr})`);
+    // Keep upstream's zoomOnly fast-path prefix cache aligned so zooming never snaps back
+    if (app && Array.isArray(app._zoomScaleNodes)) {
+      for (let k = 0; k < app._zoomScaleNodes.length; k++) {
+        if (app._zoomScaleNodes[k] && app._zoomScaleNodes[k].node === node) {
+          app._zoomScaleNodes[k].prefix = prefix;
+          break;
+        }
+      }
+    }
+  }
+
+  function constrainDomesticPolityCaptions(app) {
+    if (
+      typeof document === 'undefined' ||
+      !app ||
+      !app.projector ||
+      !app.lastRenderedSnap ||
+      !Array.isArray(app.lastRenderedSnap.polities)
+    ) {
+      return 0;
+    }
+    const grp = document.getElementById('grp-polity-labels');
+    if (!grp || typeof grp.querySelectorAll !== 'function') return 0;
+
+    const polities = app.lastRenderedSnap.polities;
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
+    const fallbackScale = computeUpstreamTypographyScale(app.camera, vw);
+    const caps = grp.querySelectorAll('.polity-caption');
+    let adjustedCount = 0;
+
+    for (let i = 0; i < caps.length; i++) {
+      const node = caps[i];
+      if (!node || hasElClass(node, 'neighbor') || !node._polShape) continue;
+
+      const curText = (node.textContent || '').trim();
+      if (!curText) continue;
+
+      const hasTspan = Boolean(typeof node.querySelector === 'function' && node.querySelector('tspan'));
+      let isWrapped =
+        node.getAttribute('data-tj-wrapped') === '1' &&
+        hasTspan &&
+        node.getAttribute('data-tj-raw-text') === curText;
+      const rawText = isWrapped ? node.getAttribute('data-tj-raw-text') : curText;
+
+      const nodeTitle = (
+        (node.dataset && node.dataset.polityTitle) ||
+        node.getAttribute('data-polity-title') ||
+        ''
+      ).trim();
+
+      const rivalShapes = [];
+      for (let j = 0; j < polities.length; j++) {
+        const pol = polities[j];
+        if (!pol || pol.role === 'neighbor' || !pol.shape) continue;
+        if (pol.shape === node._polShape) continue;
+        // _splitPolityLabelParts wraps MultiPolygon primary parts into a new Polygon object
+        if (nodeTitle && pol.title === nodeTitle) continue;
+        if (
+          pol.shape.type === 'MultiPolygon' &&
+          Array.isArray(pol.shape.coordinates) &&
+          node._polShape.coordinates &&
+          pol.shape.coordinates.includes(node._polShape.coordinates)
+        ) {
+          continue;
+        }
+        rivalShapes.push(pol.shape);
+      }
+
+      const tf = node.getAttribute('transform') || '';
+      const scaleMatch = tf.match(/scale\(\s*([0-9.+-eE]+)\s*\)/);
+      const parsedScale = scaleMatch ? parseFloat(scaleMatch[1]) : NaN;
+      const s = Number.isFinite(parsedScale) && parsedScale > 0 ? parsedScale : fallbackScale;
+
+      const curX = parseFloat(node.getAttribute('data-x'));
+      const curY = parseFloat(node.getAttribute('data-y'));
+      const rawBaseX = parseFloat(node.getAttribute('data-base-x'));
+      const rawBaseY = parseFloat(node.getAttribute('data-base-y'));
+      const baseX = Number.isFinite(rawBaseX) ? rawBaseX : curX;
+      const baseY = Number.isFinite(rawBaseY) ? rawBaseY : curY;
+      if (!Number.isFinite(baseX) || !Number.isFinite(baseY)) continue;
+
+      const evalScale = Math.max(s, 0.78);
+      const parts = rawText.length >= 5 ? splitParentheticalCaption(rawText) : null;
+      if (parts && !isWrapped) {
+        const estUnstacked = estimatePolityLocalHalfSize(node, rawText, null, app.locale);
+        const unstackedLocal = measurePolityLocalHalfSize(node, estUnstacked);
+        const unstackedRes = findContainedPolityLabelPos({
+          shape: node._polShape,
+          rivalShapes,
+          projector: app.projector,
+          cx: baseX,
+          cy: baseY,
+          halfW: (unstackedLocal.halfW * evalScale) / 0.92,
+          halfH: unstackedLocal.halfH * evalScale,
+        });
+        if (unstackedRes.moved || unstackedRes.rivalHits > 0 || unstackedRes.outsideHits > 0) {
+          clearGroup(node);
+          const t1 = document.createElementNS(SVG_NS, 'tspan');
+          t1.setAttribute('x', '0');
+          t1.setAttribute('dy', '-0.28em');
+          t1.textContent = parts.main;
+          const t2 = document.createElementNS(SVG_NS, 'tspan');
+          t2.setAttribute('x', '0');
+          t2.setAttribute('dy', '1.22em');
+          t2.setAttribute('font-size', '0.68em');
+          t2.setAttribute('letter-spacing', '0.06em');
+          t2.textContent = parts.sub;
+          node.appendChild(t1);
+          node.appendChild(t2);
+          node.setAttribute('data-tj-wrapped', '1');
+          node.setAttribute('data-tj-raw-text', rawText);
+          isWrapped = true;
+        }
+      }
+
+      const estFinal = estimatePolityLocalHalfSize(node, rawText, isWrapped ? parts : null, app.locale);
+      const finalLocal = measurePolityLocalHalfSize(node, estFinal);
+      // Dividing by 0.92 maps the 9-point probe to 100% of the visual box + stroke halo
+      const halfW = (finalLocal.halfW * evalScale) / 0.92;
+      const halfH = finalLocal.halfH * evalScale;
+
+      const res = findContainedPolityLabelPos({
+        shape: node._polShape,
+        rivalShapes,
+        projector: app.projector,
+        cx: baseX,
+        cy: baseY,
+        halfW,
+        halfH,
+      });
+
+      if (res.moved) {
+        updatePolityCaptionTransform(app, node, res.x, res.y, s);
+        node.setAttribute('data-tj-contained', '1');
+        adjustedCount++;
+      } else if (Number.isFinite(curX) && Number.isFinite(curY)) {
+        const drifted = Math.abs(curX - baseX) > 0.2 || Math.abs(curY - baseY) > 0.2;
+        if (drifted && node.getAttribute('data-tj-contained') === '1') {
+          updatePolityCaptionTransform(app, node, baseX, baseY, s);
+          node.removeAttribute('data-tj-contained');
+        } else if (drifted && res.rivalHits === 0 && res.outsideHits === 0) {
+          const curCheck = findContainedPolityLabelPos({
+            shape: node._polShape,
+            rivalShapes,
+            projector: app.projector,
+            cx: curX,
+            cy: curY,
+            halfW,
+            halfH,
+          });
+          if (curCheck.moved || curCheck.rivalHits > 0 || curCheck.outsideHits > 0) {
+            updatePolityCaptionTransform(app, node, baseX, baseY, s);
+            node.setAttribute('data-tj-contained', '1');
+            adjustedCount++;
+          }
+        }
+      }
+    }
+
+    return adjustedCount;
+  }
+
   function hookAtlasTypographySync(app) {
     if (!app || app.__tjOverlayTypographyHooked) return false;
     app.__tjOverlayTypographyHooked = true;
@@ -3586,6 +4171,7 @@
       const origRescale = app._rescaleSvgTypography;
       app._rescaleSvgTypography = function (opts) {
         const ret = origRescale.apply(this, arguments);
+        constrainDomesticPolityCaptions(this);
         if (state.inRelayout) return ret;
         if (typeof document !== 'undefined') {
           suppressDuplicateBaseCities(document, state.activePlaces);
@@ -3617,6 +4203,7 @@
       };
     }
 
+    constrainDomesticPolityCaptions(app);
     return true;
   }
 
@@ -3741,10 +4328,12 @@
     applyPolityCutoutMask(cutoutPaths);
     syncFocusMask();
     syncMapKeyEventHeader();
+    constrainDomesticPolityCaptions(app);
 
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
       state.overlayRoot.setAttribute('data-year', String(year));
+      state.overlayRoot.setAttribute('data-base-map-year', String(year));
       state.overlayRoot.setAttribute('data-settled-count', String(settledCount));
       state.overlayRoot.setAttribute('data-patch-count', '0');
       state.overlayRoot.setAttribute('data-prespoiler-count', String(preCount));
@@ -3821,6 +4410,7 @@
     }
 
     hookAtlasTypographySync(app);
+    constrainDomesticPolityCaptions(app);
 
     const shouldAnimateFlip =
       animate &&
@@ -4032,10 +4622,14 @@
     getFactionTint,
     collectLiveSnapshotPolityInfo,
     projectCoordSafe,
+    pointInGeoShape,
+    splitParentheticalCaption,
+    findContainedPolityLabelPos,
     kmToSvgRadius,
     buildPolygonGeometry,
     buildCurvedArrowGeometry,
     resolvePlaceCoordSync,
+    resolveBeatBaseMapYear,
     computeSettledPatches,
     computePreConquestMasks,
     buildPolityCutoutPaths,
@@ -4065,6 +4659,7 @@
     replayFlip,
     flashPatch,
     syncFocusMask,
+    constrainDomesticPolityCaptions,
     setHoveredPlace,
     setSelectedPlace,
     getState: () => ({

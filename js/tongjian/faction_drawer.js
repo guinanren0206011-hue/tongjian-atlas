@@ -56,13 +56,13 @@
     yiqu: '#c4942b',
     wei_minor: '#5f7d8c',
     chu_zhangchu: '#2d6b3f',
-    chu_xichu: '#205b46',
-    han_empire: '#a8362a',
+    chu_xichu: '#2d6b3f',
+    han_empire: '#b5452f',
     xiongnu: '#8f6b32',
-    nanyue: '#2f7f67',
-    minyue: '#3d7c82',
-    sanqin: '#5d534a',
-    dai: '#9c5244',
+    nanyue: '#7d5a38',
+    minyue: '#9b7653',
+    sanqin: '#c8923a',
+    dai: '#8a5a8c',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -94,6 +94,9 @@
     yiqu: 'yiqu',
     chu_zhangchu: 'zhangchu',
     chu_xichu: 'xichu',
+    han_empire: 'xihan',
+    sanqin: 'sanqin',
+    dai: 'dai',
     nanyue: 'nanyue',
     minyue: 'minyue',
   });
@@ -375,6 +378,65 @@
       rulers: [
         { key: '巴王', name: '巴国诸王（战国时期）', from: -403, to: -317, note: '据川东峡江，都江州（重庆）与阆中' },
         { key: '末代巴王', name: '末代巴王', from: -316, to: -316, note: '前316年求救于秦，司马错灭蜀后顺势虏巴王置巴郡' },
+      ],
+    },
+    zhangchu: {
+      prefix: '张楚',
+      rulers: [
+        { key: '陈胜', name: '陈王陈胜（张楚王）', from: -209, to: -208, note: '前209年大泽乡起义，入陈称王号「张楚」，六月后败亡' },
+        { key: '景驹', name: '假楚王景驹', from: -208, to: -208, note: '秦嘉立于留县，旋为项梁所破' },
+      ],
+    },
+    xichu: {
+      prefix: '楚',
+      rulers: [
+        { key: '楚怀王', name: '楚怀王 / 义帝（熊心）', from: -208, to: -206, note: '项梁采范增计立楚怀王孙心于盱眙，前206年尊为义帝徙郴遇弑' },
+        { key: '项羽', name: '西楚霸王项羽（项籍）', from: -206, to: -202, note: '巨鹿破秦主力，戏下分封十八诸侯，都彭城，垓下败亡于乌江' },
+      ],
+    },
+    xihan: {
+      prefix: '汉',
+      rulers: [
+        { key: '汉高帝', name: '汉高帝（刘邦）', from: -206, to: -195, note: '前206年封汉王都南郑，还定三秦，前202年垓下灭楚即皇帝位' },
+        { key: '汉惠帝', name: '汉惠帝（刘盈）', from: -194, to: -188, note: '高帝嫡子，仁弱守成，萧规曹随、与民休息' },
+        { key: '高后', name: '高后吕雉（临朝称制）', from: -187, to: -180, note: '以太后临朝称制八年，延续黄老无为之治' },
+        { key: '汉文帝', name: '汉文帝（刘恒）', from: -179, to: -157, note: '轻徭薄赋、除肉刑，开启文景之治' },
+        { key: '汉景帝', name: '汉景帝（刘启）', from: -156, to: -141, note: '平七国之乱、削藩集权，国库充盈' },
+        { key: '汉武帝', name: '汉武帝（刘彻）', from: -140, to: -87, note: '推恩削藩、北击匈奴、通西域、独尊儒术，汉帝国极盛' },
+        { key: '汉昭帝', name: '汉昭帝（刘弗陵）', from: -86, to: -74, note: '霍光辅政、召开盐铁会议，与民更始' },
+        { key: '汉宣帝', name: '汉宣帝（刘询）', from: -73, to: -49, note: '设西域都护府、呼韩邪单于内附，昭宣中兴' },
+        { key: '汉元帝', name: '汉元帝（刘奭）', from: -48, to: -33, note: '昭君出塞和亲，外戚宦官渐兴' },
+        { key: '汉成帝', name: '汉成帝（刘骜）', from: -32, to: -7, note: '王氏外戚专权，汉室渐衰' },
+        { key: '汉哀帝', name: '汉哀帝（刘欣）', from: -6, to: -1, note: '丁傅外戚与董贤用事，未及中兴而崩' },
+        { key: '汉平帝', name: '汉平帝（刘衎）', from: 1, to: 5, note: '王莽居摄专政，西汉名存实亡' },
+        { key: '孺子婴', name: '孺子婴（刘婴）', from: 6, to: 8, note: '王莽摄政称假皇帝，公元8年禅位立新朝，西汉终' },
+      ],
+    },
+    sanqin: {
+      prefix: '三秦',
+      rulers: [
+        { key: '章邯', name: '雍王章邯（都废丘）', from: -206, to: -205, note: '秦降将分王咸阳以西，陈仓败退守废丘，前205年汉水灌废丘自杀' },
+        { key: '司马欣', name: '塞王司马欣（都栎阳）', from: -206, to: -206, note: '秦故长史分王咸阳以东至河，前206年八月降汉，后从楚自刭汜水' },
+        { key: '董翳', name: '翟王董翳（都高奴）', from: -206, to: -206, note: '秦故都尉分王上郡，前206年八月降汉，后从楚自刭汜水' },
+      ],
+    },
+    dai: {
+      prefix: '赵代',
+      rulers: [
+        { key: '赵歇', name: '代王 / 赵王歇', from: -208, to: -204, note: '张耳陈余所立赵后，项羽徙为代王，前205年陈余破张耳复迎归赵' },
+        { key: '张耳', name: '常山王张耳', from: -206, to: -202, note: '项羽封常山王都襄国，前205年败走归汉，后随韩信破赵封赵王' },
+        { key: '陈余', name: '代王陈余（相赵）', from: -205, to: -204, note: '袭逐张耳复立赵王歇，自受代王封而留傅赵，遣夏说守代' },
+        { key: '夏说', name: '代相国夏说', from: -205, to: -205, note: '以代相国守代，前205年闰九月为韩信张耳所破、禽于阏与' },
+      ],
+    },
+    nanyue: {
+      prefix: '南越',
+      rulers: [
+        { key: '赵佗', name: '南越武王 / 武帝赵佗', from: -204, to: -137, note: '秦南海龙川令行南海尉事，秦末并桂林象郡自立于番禺，陆贾两使归汉称臣' },
+        { key: '赵眜', name: '南越文王赵眜', from: -137, to: -122, note: '赵佗之孙，依汉平闽越，广州象岗墓出土「文帝行玺」' },
+        { key: '赵婴齐', name: '南越明王赵婴齐', from: -122, to: -115, note: '曾入长安宿卫，嗣位后渐违汉法' },
+        { key: '赵兴', name: '南越哀王赵兴', from: -115, to: -112, note: '欲举国内属，为丞相吕嘉所弑' },
+        { key: '赵建德', name: '术阳侯赵建德', from: -112, to: -111, note: '吕嘉所立末代南越王，前111年汉武帝遣路博德杨仆灭南越置九郡' },
       ],
     },
   });
@@ -1610,10 +1672,16 @@
       rulersString = desc.rulersZh;
     }
 
+    const resolvedGenealogyKey =
+      (desc && desc.key && ZHANGUO_REIGN_TABLE[desc.key] ? desc.key : null) ||
+      record.genealogyKey ||
+      (desc && desc.key) ||
+      null;
+
     const timeline = buildGenealogyTimeline({
       polityMonarchs,
       rulersString,
-      genealogyKey: (desc && desc.key) || record.genealogyKey,
+      genealogyKey: resolvedGenealogyKey,
       currentYear: state.currentYear,
     });
 
@@ -1626,7 +1694,7 @@
           ? '数据来源：atlas_genealogy.js（编年帝系）'
           : timeline[0].source === 'atlas_genealogy_rulers'
             ? '数据来源：atlas_genealogy.js · 政权帝系谱'
-            : '数据来源：战国世系纪年（正同步上游详情）'
+            : '数据来源：通鉴世系纪年'
         : '数据来源：atlas_genealogy.js';
 
       genHtml += `<div class="tj-gen-source"><span>${escapeHtml(sourceLabel)}</span><span>点击君主可跳至即位年</span></div>`;

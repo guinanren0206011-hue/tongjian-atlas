@@ -1918,6 +1918,153 @@ def derive_short_title(title: str, max_len: int = 10) -> str:
     return first
 
 
+def _split_segments_into_paragraphs(segments: List[Dict[str, str]]) -> List[List[Dict[str, str]]]:
+    """Split a year's interleaved text/hu_note segments into paragraph buckets on blank-line breaks."""
+    para_groups: List[List[Dict[str, str]]] = []
+    cur: List[Dict[str, str]] = []
+
+    def _flush() -> None:
+        nonlocal cur
+        if any((s.get("content") or "").strip() for s in cur):
+            para_groups.append(cur)
+        cur = []
+
+    for seg in segments:
+        if seg.get("type") != "text":
+            cur.append(copy.deepcopy(seg))
+            continue
+        raw = seg.get("content") or ""
+        parts = re.split(r"\n{2,}", raw)
+        for pi, part in enumerate(parts):
+            if pi > 0:
+                _flush()
+            cleaned = part.strip("\r\n")
+            if cleaned:
+                cur.append({"type": "text", "content": cleaned})
+    _flush()
+    return para_groups
+
+
+def _join_paragraph_segments(para_groups: List[List[Dict[str, str]]]) -> List[Dict[str, str]]:
+    """Reassemble sliced paragraph buckets into valid interleaved segments with clean \n\n breaks."""
+    out: List[Dict[str, str]] = []
+    for gi, grp in enumerate(para_groups):
+        if not grp:
+            continue
+        first_text_prefixed = False
+        for seg in grp:
+            item = copy.deepcopy(seg)
+            if gi > 0 and not first_text_prefixed and item.get("type") == "text":
+                item["content"] = "\n\n" + (item.get("content") or "").lstrip("\r\n")
+                first_text_prefixed = True
+            elif gi == 0 and not out and item.get("type") == "text":
+                item["content"] = (item.get("content") or "").lstrip("\r\n")
+            out.append(item)
+        if gi > 0 and not first_text_prefixed:
+            out.insert(len(out) - len(grp), {"type": "text", "content": "\n\n"})
+    return out
+
+
+def _validate_base_map_year(value: Any, context: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value == 0 or value < -403 or value > 2026:
+        raise ValueError(f"{context}: baseMapYear must be a non-zero integer in [-403, 2026], got {value!r}")
+    return value
+
+
+def _insert_base_map_year(beat: Dict[str, Any], base_map_year: int) -> None:
+    reordered: Dict[str, Any] = {}
+    inserted = False
+    for key, val in beat.items():
+        if key == "baseMapYear":
+            continue
+        reordered[key] = val
+        if key == "year":
+            reordered["baseMapYear"] = base_map_year
+            inserted = True
+    if not inserted:
+        reordered["baseMapYear"] = base_map_year
+    beat.clear()
+    beat.update(reordered)
+
+
+def apply_beat_splits(
+    aligned_passages: List[Dict[str, Any]],
+    curation: Dict[str, Any],
+) -> List[Dict[str, Any]]:
+    """Split dense multi-campaign years into sub-beats using curation['beatSplits'] with 100% coverage validation."""
+    splits = curation.get("beatSplits") if isinstance(curation, dict) else None
+    if not isinstance(splits, list) or not splits:
+        return aligned_passages
+
+    splits_by_year: Dict[int, List[Dict[str, Any]]] = {}
+    for spec in splits:
+        if not isinstance(spec, dict) or not isinstance(spec.get("year"), int):
+            raise ValueError(f"Invalid beatSplits entry: {spec}")
+        splits_by_year.setdefault(spec["year"], []).append(spec)
+
+    out: List[Dict[str, Any]] = []
+    for item in aligned_passages:
+        yr = item.get("year")
+        yr_specs = splits_by_year.get(yr)
+        if not yr_specs:
+            out.append(item)
+            continue
+
+        para_groups = _split_segments_into_paragraphs(item.get("segments") or [])
+        total_w = len(para_groups)
+        raw_tr = item.get("translation") or ""
+        t_paras = [p.strip() for p in re.split(r"\n{2,}", raw_tr) if p.strip()]
+        total_t = len(t_paras)
+        in_hu_count = sum(1 for s in (item.get("segments") or []) if s.get("type") == "hu_note")
+
+        cursor = 0
+        out_hu_count = 0
+        for spec in yr_specs:
+            pr = spec.get("paraRange")
+            if not (isinstance(pr, list) and len(pr) == 2 and all(isinstance(x, int) for x in pr)):
+                raise ValueError(f"beatSplits entry missing valid paraRange [start, end): {spec}")
+            p0, p1 = pr
+            if p0 != cursor or p1 <= p0 or p1 > total_w:
+                raise ValueError(
+                    f"beatSplits coverage gap/overlap for year {yr}: expected start {cursor}, got [{p0}, {p1}) of {total_w}"
+                )
+            cursor = p1
+
+            sub_segs = _join_paragraph_segments(para_groups[p0:p1])
+            out_hu_count += sum(1 for s in sub_segs if s.get("type") == "hu_note")
+
+            tr_range = spec.get("trRange", pr)
+            t0, t1 = tr_range[0], tr_range[1]
+            sub_t = t_paras[t0:t1] if total_t else []
+            if spec.get("trJoinTail") and len(sub_t) > (p1 - p0):
+                keep = (p1 - p0) - 1
+                sub_t = sub_t[:keep] + ["".join(sub_t[keep:])]
+
+            sub_item = copy.deepcopy(item)
+            if spec.get("id"):
+                sub_item["id"] = str(spec["id"])
+            if "baseMapYear" in spec and spec["baseMapYear"] is not None:
+                sub_item["baseMapYear"] = _validate_base_map_year(
+                    spec["baseMapYear"], f"beatSplits[{spec.get('id') or yr}]"
+                )
+            if spec.get("eraLabel"):
+                sub_item["eraLabel"] = str(spec["eraLabel"])
+            sub_item["segments"] = sub_segs
+            sub_item["translation"] = "\n\n".join(sub_t)
+            out.append(sub_item)
+
+        if cursor != total_w:
+            raise ValueError(
+                f"beatSplits incomplete coverage for year {yr}: covered {cursor}/{total_w} paragraphs"
+            )
+        if out_hu_count != in_hu_count:
+            raise ValueError(
+                f"beatSplits Hu-note count drift for year {yr}: input={in_hu_count}, output={out_hu_count}"
+            )
+
+    return out
+
+
 def build_volume_from_passages(
     volume: int,
     volume_title: str,
@@ -1950,13 +2097,16 @@ def build_volume_from_passages(
         else:
             short_title = derive_short_title(heading)
 
+        beat_id = str(item.get("id") or f"tj_v{volume:03d}_b{idx:02d}")
         beat: Dict[str, Any] = {
-            "id": f"tj_v{volume:03d}_b{idx:02d}",
+            "id": beat_id,
             "volume": volume,
             "year": year,
-            "eraLabel": era_label,
-            "title": heading,
         }
+        if "baseMapYear" in item and item["baseMapYear"] is not None:
+            beat["baseMapYear"] = _validate_base_map_year(item["baseMapYear"], f"passage[{beat_id}]")
+        beat["eraLabel"] = era_label
+        beat["title"] = heading
         if 2 <= len(short_title) <= 14:
             beat["shortTitle"] = short_title
         beat["segments"] = item["segments"]
@@ -2116,6 +2266,11 @@ def enrich_volume_beats(
                 beat.pop("shortTitle", None)
         if extra.get("eraLabel"):
             beat["eraLabel"] = extra["eraLabel"]
+        if "baseMapYear" in extra and extra["baseMapYear"] is not None:
+            _insert_base_map_year(
+                beat,
+                _validate_base_map_year(extra["baseMapYear"], f"annals[{beat_id or yr}]"),
+            )
         if extra.get("translation"):
             beat["translation"] = extra["translation"]
         if "places" in extra:
@@ -2254,6 +2409,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ws_grouped = group_passages_by_year(ws_paragraphs, volume_title=args.title) if ws_paragraphs else []
     jy_blocks = parse_jy0284_markdown(jy_md, converter) if jy_md else []
     aligned = align_passages(ws_grouped, jy_blocks, allow_duplicate_years=args.allow_duplicate_years)
+    curation_preview = load_volume_curation(args.volume, curation_path=args.curation or None)
+    if curation_preview:
+        aligned = apply_beat_splits(aligned, curation_preview)
     t_parse_ms = (time.perf_counter() - t0) * 1000.0
 
     prompt_text = render_extraction_prompt(args.volume, args.title, aligned)

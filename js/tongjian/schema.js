@@ -72,6 +72,13 @@
     );
   }
 
+  function resolveBeatBaseMapYear(beat) {
+    if (!isPlainObject(beat)) return null;
+    if (isValidHistoricalYear(beat.baseMapYear)) return beat.baseMapYear;
+    if (isValidHistoricalYear(beat.year)) return beat.year;
+    return null;
+  }
+
   function isValidCoord(val) {
     if (!Array.isArray(val) || val.length !== 2) return false;
     const lng = val[0];
@@ -238,6 +245,9 @@
     }
     if (!isValidHistoricalYear(beat.year)) {
       errors.push(`${prefix}.year: must be a non-zero integer between ${YEAR_MIN} and ${YEAR_MAX}`);
+    }
+    if (beat.baseMapYear !== undefined && !isValidHistoricalYear(beat.baseMapYear)) {
+      errors.push(`${prefix}.baseMapYear: must be a non-zero integer between ${YEAR_MIN} and ${YEAR_MAX} when provided`);
     }
     if (!isNonEmptyString(beat.eraLabel)) {
       errors.push(`${prefix}.eraLabel: must be a non-empty string`);
@@ -706,6 +716,7 @@
     PERSON_RELATION_KINDS,
     isValidColor,
     isValidHistoricalYear,
+    resolveBeatBaseMapYear,
     isValidCoord,
     validateBeat,
     validateVolume,

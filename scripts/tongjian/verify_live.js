@@ -1364,6 +1364,389 @@ async function runSuite() {
     assert.strictEqual(vol7PersonCheck.csFactionPill, true, 'chen_sheng missing interactive chu_zhangchu faction pill');
     console.log('[PASS] Vol 7 Person Wiki DOM disambiguation (-221 周文武/二世隔离, -213 籍隔离/孔鲋, -210 沙丘二世/蒙恬, -209 武信君/周文/籍/陈王 + Xiang/Meng Clans & lazy journeys)');
 
+    const vol8PersonCheck = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_008.json', { initialIndex: 2, syncMap: true });
+      await new Promise((r) => setTimeout(r, 220));
+      const b03Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b03HuaiwangIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="楚怀王"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b03WuxinIds = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="武信君"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+
+      window.TongjianReader.selectBeat(6);
+      await new Promise((r) => setTimeout(r, 180));
+      const b07LiSheng = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="郦生"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b07Qingzi = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="卿子冠军"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b07Dangyang = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="当阳君"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+
+      window.TongjianReader.selectBeat(7);
+      await new Promise((r) => setTimeout(r, 160));
+      const b08OldWangLing = document.querySelectorAll(
+        '#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wang_ling_qin"]'
+      ).length;
+
+      window.TongjianReader.selectBeat(9);
+      await new Promise((r) => setTimeout(r, 160));
+      const b10Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b10OldZhaoCheng = document.querySelectorAll(
+        '#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="gongzi_cheng_zhao"]'
+      ).length;
+      const b10ZiYing = document.querySelectorAll(
+        '#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zi_ying"]'
+      ).length;
+
+      window.TongjianPersonDrawer.openPerson('wang_li');
+      await new Promise((r) => setTimeout(r, 120));
+      const wlClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (wlClanBtn) wlClanBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const wlClanNodes = Array.from(document.querySelectorAll('#tj-person-graph-slot [data-node-id]')).map((el) =>
+        el.getAttribute('data-node-id')
+      );
+
+      window.TongjianPersonDrawer.openPerson('chu_huaiwang_xin');
+      await new Promise((r) => setTimeout(r, 120));
+      const xichuPill = Boolean(
+        document.querySelector('#tj-person-view .tj-per-faction-pill[data-open-faction="chu_xichu"]:not(.is-static)')
+      );
+      const xwClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (xwClanBtn) xwClanBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const xwClanNodes = Array.from(document.querySelectorAll('#tj-person-graph-slot [data-node-id]')).map((el) =>
+        el.getAttribute('data-node-id')
+      );
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b03PlainOldHuai: b03Html.includes('自怀王入秦不反') && b03Html.includes('梁地'),
+        b03HuaiwangIds,
+        b03WuxinIds,
+        b07LiSheng,
+        b07Qingzi,
+        b07Dangyang,
+        b08OldWangLing,
+        b10PlainBule: b10Html.includes('不乐') && b10Html.includes('乐母'),
+        b10OldZhaoCheng,
+        b10ZiYing,
+        wlClanHasGrandfather: wlClanNodes.includes('wang_jian'),
+        wlClanHasFather: wlClanNodes.includes('wang_ben'),
+        xichuPill,
+        xwClanHasGrandfather: xwClanNodes.includes('chu_huaiwang'),
+      };
+    })()`);
+    assert.strictEqual(vol8PersonCheck.b03PlainOldHuai, true, 'Vol 8 -208 b03 自怀王入秦不反/梁地 must stay plain text');
+    assert(vol8PersonCheck.b03HuaiwangIds.length >= 1 && vol8PersonCheck.b03HuaiwangIds.every((id) => id === 'chu_huaiwang_xin'), 'Vol 8 b03 楚怀王 must map to chu_huaiwang_xin');
+    assert(vol8PersonCheck.b03WuxinIds.length >= 1 && vol8PersonCheck.b03WuxinIds.every((id) => id === 'xiang_liang'), 'Vol 8 b03 武信君 must map to xiang_liang');
+    assert(vol8PersonCheck.b07LiSheng.length === 15 && vol8PersonCheck.b07LiSheng.every((id) => id === 'li_yiji'), 'Vol 8 b07 郦生 must map 15x to li_yiji');
+    assert(vol8PersonCheck.b07Qingzi.length >= 1 && vol8PersonCheck.b07Qingzi.every((id) => id === 'song_yi'), 'Vol 8 b07 卿子冠军 must map to song_yi');
+    assert(vol8PersonCheck.b07Dangyang.length >= 1 && vol8PersonCheck.b07Dangyang.every((id) => id === 'ying_bu'), 'Vol 8 b07 当阳君 must map to ying_bu');
+    assert.strictEqual(vol8PersonCheck.b08OldWangLing, 0, 'Vol 8 b08 must not mislink Warring States wang_ling_qin');
+    assert.strictEqual(vol8PersonCheck.b10PlainBule, true, 'Vol 8 b10 不乐/乐母 must stay plain text');
+    assert.strictEqual(vol8PersonCheck.b10OldZhaoCheng, 0, 'Vol 8 b10 must not mislink Warring States gongzi_cheng_zhao');
+    assert.strictEqual(vol8PersonCheck.b10ZiYing, 8, 'Vol 8 b10 子婴 must map 8x to zi_ying');
+    assert.strictEqual(vol8PersonCheck.wlClanHasGrandfather && vol8PersonCheck.wlClanHasFather, true, 'wang_li 3-gen Clan Tree missing wang_jian/wang_ben');
+    assert.strictEqual(vol8PersonCheck.xichuPill, true, 'chu_huaiwang_xin missing interactive chu_xichu faction pill');
+    assert.strictEqual(vol8PersonCheck.xwClanHasGrandfather, true, 'chu_huaiwang_xin Clan Tree missing chu_huaiwang');
+    console.log('[PASS] Vol 8 Person Wiki DOM disambiguation (-208 楚怀王熊心/武信君项梁, -207 郦生/卿子冠军/当阳君/王陵赵成隔离 + Wang/Chu 3-gen Clans & chu_xichu pill)');
+
+    const vol9PersonCheck = await cdp.evalExpr(`(async () => {
+      const readLivePolities = () =>
+        Array.from(document.querySelectorAll('#grp-polities .polity-shape:not(.neighbor)'))
+          .map((el) => (el.getAttribute('data-polity-title') || '').trim())
+          .filter(Boolean);
+      const waitForPolities = async (predicate, maxMs = 2500) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const list = readLivePolities();
+          if (predicate(list)) return list;
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        return readLivePolities();
+      };
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_009.json', { initialIndex: 0, syncMap: true });
+      const b01Polities = await waitForPolities((list) => list.includes('秦') && !list.includes('汉'));
+      const panel = document.getElementById('tj-reader-panel');
+      const overlay = document.getElementById('tongjian-overlay');
+      const b01CurrentYear = panel ? panel.getAttribute('data-current-year') : '';
+      const b01AtlasYear = panel ? panel.getAttribute('data-atlas-year') : '';
+      const b01OverlayBaseMapYear = overlay ? overlay.getAttribute('data-base-map-year') : '';
+
+      window.TongjianReader.selectBeat(1);
+      await new Promise((r) => setTimeout(r, 120));
+      const b02CurrentYear = panel ? panel.getAttribute('data-current-year') : '';
+      const b02AtlasYear = panel ? panel.getAttribute('data-atlas-year') : '';
+
+      window.TongjianReader.selectBeat(2);
+      const b03Polities = await waitForPolities((list) => list.includes('汉') && list.includes('三秦'));
+      const b03CurrentYear = panel ? panel.getAttribute('data-current-year') : '';
+      const b03AtlasYear = panel ? panel.getAttribute('data-atlas-year') : '';
+      const b03OverlayBaseMapYear = overlay ? overlay.getAttribute('data-base-map-year') : '';
+
+      window.TongjianReader.selectBeat(3);
+      await new Promise((r) => setTimeout(r, 200));
+      const shardState = window.TongjianPersonDrawer.getState();
+      const b04WeiRan = document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wei_ran"]').length;
+      const b04RangHou = Array.from(
+        document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="穰侯"]')
+      ).map((e) => e.getAttribute('data-person-id'));
+      const b04HanXin = document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_xin"]').length;
+
+      window.TongjianReader.selectBeat(4);
+      await new Promise((r) => setTimeout(r, 160));
+      const b05Html = document.getElementById('tj-reader-scroll').innerHTML;
+      const b05OldWangLing = document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wang_ling_qin"]').length;
+      const b05NewWangLing = document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wang_ling_han"]').length;
+
+      window.TongjianReader.selectBeat(5);
+      await new Promise((r) => setTimeout(r, 160));
+      const b06HanXin = document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_xin"]').length;
+      const b06HanWangXin = document.querySelectorAll('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_wang_xin"]').length;
+
+      window.TongjianPersonDrawer.openPerson('han_xin');
+      await new Promise((r) => setTimeout(r, 120));
+      const hxHasJourneyBtn = Boolean(document.querySelector('#tj-person-view [data-upstream-person="hanxin"]'));
+      const hxHanPill = Boolean(
+        document.querySelector('#tj-person-view .tj-per-faction-pill[data-open-faction="han_empire"]:not(.is-static)')
+      );
+
+      window.TongjianPersonDrawer.openPerson('liu_ying_hui');
+      await new Promise((r) => setTimeout(r, 120));
+      const lyClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (lyClanBtn) lyClanBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const lyClanNodes = Array.from(document.querySelectorAll('#tj-person-graph-slot [data-node-id]')).map((el) =>
+        el.getAttribute('data-node-id')
+      );
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b01CurrentYear,
+        b01AtlasYear,
+        b01OverlayBaseMapYear,
+        b01Polities,
+        b02CurrentYear,
+        b02AtlasYear,
+        b03CurrentYear,
+        b03AtlasYear,
+        b03OverlayBaseMapYear,
+        b03Polities,
+        loadedShardCount: shardState.loadedShardCount,
+        totalShardCount: shardState.totalShardCount,
+        personCount: shardState.personCount,
+        b04WeiRan,
+        b04RangHou,
+        b04HanXin,
+        b05PlainLingMu: b05Html.includes('陵母'),
+        b05OldWangLing,
+        b05NewWangLing,
+        b06HanXin,
+        b06HanWangXin,
+        hxHasJourneyBtn,
+        hxHanPill,
+        lyClanHasFather: lyClanNodes.includes('liu_bang'),
+        lyClanHasMother: lyClanNodes.includes('lv_zhi'),
+      };
+    })()`);
+    assert.strictEqual(vol9PersonCheck.b01CurrentYear, '-206', 'Vol 9 b01 data-current-year must remain -206');
+    assert.strictEqual(vol9PersonCheck.b01AtlasYear, '-207', 'Vol 9 b01 data-atlas-year must use baseMapYear -207');
+    assert.strictEqual(vol9PersonCheck.b01OverlayBaseMapYear, '-207', 'Vol 9 b01 overlay data-base-map-year must be -207');
+    assert(
+      vol9PersonCheck.b01Polities.includes('秦') &&
+        !vol9PersonCheck.b01Polities.includes('汉') &&
+        !vol9PersonCheck.b01Polities.includes('三秦'),
+      'Vol 9 b01 live snapshot polities must contain 秦 without 汉/三秦: ' + JSON.stringify(vol9PersonCheck.b01Polities)
+    );
+    assert.strictEqual(vol9PersonCheck.b02CurrentYear, '-206', 'Vol 9 b02 data-current-year must remain -206');
+    assert.strictEqual(vol9PersonCheck.b02AtlasYear, '-207', 'Vol 9 b02 data-atlas-year must stay on -207');
+    assert.strictEqual(vol9PersonCheck.b03CurrentYear, '-206', 'Vol 9 b03 data-current-year must be -206');
+    assert.strictEqual(vol9PersonCheck.b03AtlasYear, '-206', 'Vol 9 b03 data-atlas-year must switch to -206');
+    assert.strictEqual(vol9PersonCheck.b03OverlayBaseMapYear, '-206', 'Vol 9 b03 overlay data-base-map-year must be -206');
+    assert(
+      vol9PersonCheck.b03Polities.includes('汉') && vol9PersonCheck.b03Polities.includes('三秦'),
+      'Vol 9 b03 live snapshot polities must contain 汉 and 三秦: ' + JSON.stringify(vol9PersonCheck.b03Polities)
+    );
+    assert.strictEqual(vol9PersonCheck.totalShardCount, 2, 'Expected 2 era person shards (zhanguo + qinhan)');
+    assert.strictEqual(vol9PersonCheck.loadedShardCount, 2, 'Entering Vol 9 must hydrate both person shards');
+    assert.strictEqual(vol9PersonCheck.personCount, 280, 'Expected 280 total merged persons across 2 shards');
+    assert.strictEqual(vol9PersonCheck.b04WeiRan, 0, 'Vol 9 b04 废以为穰侯 must not mislink wei_ran');
+    assert(vol9PersonCheck.b04RangHou.length >= 1 && vol9PersonCheck.b04RangHou.every((id) => id === 'han_cheng'), 'Vol 9 b04 穰侯 must map to han_cheng');
+    assert(vol9PersonCheck.b04HanXin >= 30, 'Vol 9 b04 韩信/信 must map >=30x to han_xin');
+    assert.strictEqual(vol9PersonCheck.b05PlainLingMu, true, 'Vol 9 b05 陵母 must stay unsplit');
+    assert.strictEqual(vol9PersonCheck.b05OldWangLing, 0, 'Vol 9 b05 must not mislink wang_ling_qin');
+    assert(vol9PersonCheck.b05NewWangLing >= 5, 'Vol 9 b05 王陵/陵 must map to wang_ling_han');
+    assert.strictEqual(vol9PersonCheck.b06HanXin, 0, 'Vol 9 b06 韩襄王孙信 must not mislink han_xin');
+    assert(vol9PersonCheck.b06HanWangXin >= 3, 'Vol 9 b06 must map to han_wang_xin');
+    assert.strictEqual(vol9PersonCheck.hxHasJourneyBtn, true, 'han_xin missing upstream journey button');
+    assert.strictEqual(vol9PersonCheck.hxHanPill, true, 'han_xin missing interactive han_empire faction pill');
+    assert.strictEqual(vol9PersonCheck.lyClanHasFather && vol9PersonCheck.lyClanHasMother, true, 'liu_ying_hui Clan Tree missing liu_bang/lv_zhi');
+    console.log('[PASS] Vol 9 Person Wiki & Unit H0 2-shard hydration (280 persons, 穰侯/双韩信/双王陵 disambiguation, Han Xin journey & Han imperial Clan)');
+
+    const polityContainCheck = await cdp.evalExpr(`(async () => {
+      const waitForCameraIdle = async (maxWaitMs = 1100) => {
+        const app = window.atlasApp;
+        const start = performance.now();
+        while (performance.now() - start < maxWaitMs) {
+          const busy = Boolean(app && (app.flyRaf || app._camRaf !== null || app._cameraSettleTimer));
+          if (!busy) break;
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      };
+
+      const waitForChuSnap = async (expectedChuTitle, maxMs = 2500) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const snap = window.atlasApp && window.atlasApp.lastRenderedSnap;
+          const pols = snap && Array.isArray(snap.polities) ? snap.polities : [];
+          const hasChu = pols.some((p) => p && p.title === expectedChuTitle);
+          const hasQin = pols.some((p) => p && p.title === '秦');
+          const cap = Array.from(document.querySelectorAll('#grp-polity-labels .polity-caption')).find(
+            (el) => el.dataset && el.dataset.polityTitle === expectedChuTitle
+          );
+          if (hasChu && hasQin && cap) return cap;
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        return null;
+      };
+
+      const sampleCaption = (expectedChuTitle, viewTag) => {
+        const app = window.atlasApp;
+        const cap = Array.from(document.querySelectorAll('#grp-polity-labels .polity-caption')).find(
+          (el) => el.dataset && el.dataset.polityTitle === expectedChuTitle
+        );
+        if (!cap) return { viewTag, found: false };
+        const pols = (app && app.lastRenderedSnap && app.lastRenderedSnap.polities) || [];
+        const qinPol = pols.find((p) => p && p.title === '秦');
+        const chuShape = cap._polShape;
+        const x = parseFloat(cap.getAttribute('data-x'));
+        const y = parseFloat(cap.getAttribute('data-y'));
+        const baseX = parseFloat(cap.getAttribute('data-base-x'));
+        const baseY = parseFloat(cap.getAttribute('data-base-y'));
+        const tf = cap.getAttribute('transform') || '';
+        const sm = tf.match(/scale\\(\\s*([0-9.+-eE]+)\\s*\\)/);
+        const s = sm ? parseFloat(sm[1]) : 1;
+        const bbox = cap.getBBox();
+        const halfW = bbox.width * 0.5 * s;
+        const halfH = bbox.height * 0.5 * s;
+        const minX = x + bbox.x * s;
+        const maxX = x + (bbox.x + bbox.width) * s;
+        const midX = (minX + maxX) * 0.5;
+        const minY = y + bbox.y * s;
+        const maxY = y + (bbox.y + bbox.height) * s;
+        const midY = (minY + maxY) * 0.5;
+
+        const pointInShape = window.TongjianOverlay.pointInGeoShape;
+        let qinHits = 0;
+        let chuMisses = 0;
+        const xs = [x - halfW, x, x + halfW, minX, midX, maxX];
+        const ys = [y - halfH, y, y + halfH, minY, midY, maxY];
+        for (const px of xs) {
+          for (const py of ys) {
+            const [lng, lat] = app.projector.toGeo(px, py);
+            if (qinPol && pointInShape(lng, lat, qinPol.shape)) qinHits++;
+            if (chuShape && !pointInShape(lng, lat, chuShape)) chuMisses++;
+          }
+        }
+        return {
+          viewTag,
+          found: true,
+          wrapped: cap.getAttribute('data-tj-wrapped'),
+          contained: cap.getAttribute('data-tj-contained'),
+          textContent: cap.textContent,
+          tspanCount: cap.querySelectorAll('tspan').length,
+          baseX: Number(baseX.toFixed(1)),
+          baseY: Number(baseY.toFixed(1)),
+          x: Number(x.toFixed(1)),
+          y: Number(y.toFixed(1)),
+          s: Number(s.toFixed(3)),
+          halfW: Number(halfW.toFixed(2)),
+          halfH: Number(halfH.toFixed(2)),
+          qinHits,
+          chuMisses,
+        };
+      };
+
+      const cases = [
+        {
+          volUrl: 'data/tongjian/vol_008.json',
+          beatIdx: 1,
+          beatId: 'tj_v008_b02',
+          polityTitle: '楚（张楚 · 怀王）',
+          expectedText: '楚(张楚·怀王)',
+        },
+        {
+          volUrl: 'data/tongjian/vol_009.json',
+          beatIdx: 0,
+          beatId: 'tj_v009_b01',
+          polityTitle: '楚（怀王 · 项羽）',
+          expectedText: '楚(怀王·项羽)',
+        },
+      ];
+
+      const results = [];
+      for (const c of cases) {
+        await window.TongjianReader.loadVolumeByUrl(c.volUrl, { initialIndex: c.beatIdx, syncMap: true });
+        for (let i = 0; i < 60; i++) {
+          const st = window.TongjianReader.getState();
+          if (st.currentBeat && st.currentBeat.id === c.beatId) break;
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        await waitForChuSnap(c.polityTitle);
+        await waitForCameraIdle();
+        const beatView = sampleCaption(c.polityTitle, 'beat');
+
+        window.atlasApp.resetCamera();
+        await waitForCameraIdle();
+        const overviewDefault = sampleCaption(c.polityTitle, 'overview-default');
+
+        window.atlasApp.camera = { x: 0, y: 0, w: 1000, h: 700, zoom: 1 };
+        window.atlasApp._applyCamera(true);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const overviewFull = sampleCaption(c.polityTitle, 'overview-full');
+
+        results.push({ beatId: c.beatId, expectedText: c.expectedText, views: [beatView, overviewDefault, overviewFull] });
+      }
+      window.atlasApp.resetCamera();
+      await waitForCameraIdle();
+      return results;
+    })()`);
+    for (const item of polityContainCheck) {
+      for (const v of item.views) {
+        const tag = `${item.beatId} [${v.viewTag}]`;
+        assert.strictEqual(v.found, true, `${tag}: missing Chu .polity-caption`);
+        assert.strictEqual(v.wrapped, '1', `${tag}: Chu caption missing data-tj-wrapped="1"`);
+        assert.strictEqual(v.tspanCount, 2, `${tag}: Chu caption must render 2 <tspan> lines`);
+        assert.strictEqual(v.textContent, item.expectedText, `${tag}: textContent drifted (${v.textContent})`);
+        assert.strictEqual(
+          v.qinHits,
+          0,
+          `${tag}: Chu caption intruded into Qin polygon (${JSON.stringify(v)})`
+        );
+        assert.strictEqual(
+          v.chuMisses,
+          0,
+          `${tag}: Chu caption overflowed outside Chu polygon (${JSON.stringify(v)})`
+        );
+      }
+    }
+    const containSummary = polityContainCheck
+      .map((item) => {
+        const ov = item.views.find((v) => v.viewTag === 'overview-default');
+        const full = item.views.find((v) => v.viewTag === 'overview-full');
+        return `${item.beatId} (${ov.x},${ov.y}@s=${ov.s} / ${full.x},${full.y}@s=${full.s}, qinHits=0)`;
+      })
+      .join('; ');
+    console.log(`[PASS] Domestic polity caption border containment (${containSummary})`);
+
     const p0LiveRegCheck = await cdp.evalExpr(`(async () => {
       window.TongjianPersonDrawer.openPerson('zhao_ji');
       await new Promise((r) => setTimeout(r, 100));

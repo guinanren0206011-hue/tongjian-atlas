@@ -70,13 +70,13 @@
     zheng: '#8a6b48',
     wei_minor: '#7d7468',
     chu_zhangchu: '#2d6b3f',
-    chu_xichu: '#205b46',
-    han_empire: '#a8362a',
+    chu_xichu: '#2d6b3f',
+    han_empire: '#b5452f',
     xiongnu: '#8f6b32',
-    nanyue: '#2f7f67',
-    minyue: '#3d7c82',
-    sanqin: '#5d534a',
-    dai: '#9c5244',
+    nanyue: '#7d5a38',
+    minyue: '#9b7653',
+    sanqin: '#c8923a',
+    dai: '#8a5a8c',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -346,17 +346,26 @@
         : allNeighbors;
 
     const N = visible.length;
-    const dualRing = N > 8;
-    const width = Number.isFinite(options.width) ? options.width : 430;
-    const height = Number.isFinite(options.height)
-      ? options.height
-      : dualRing
-        ? 368
-        : N <= 2
+    const ringCount = N <= 8 ? 1 : N <= 18 ? 2 : N <= 40 ? 3 : 4;
+    const dualRing = ringCount > 1;
+    const defaultWidth =
+      ringCount <= 2 ? 430 : ringCount === 3 ? (N > 28 ? 560 : 500) : 640;
+    const defaultHeight =
+      ringCount === 1
+        ? N <= 2
           ? 210
           : N <= 4
             ? 264
-            : 312;
+            : 312
+        : ringCount === 2
+          ? 368
+          : ringCount === 3
+            ? N > 28
+              ? 500
+              : 440
+            : 580;
+    const width = Number.isFinite(options.width) ? options.width : defaultWidth;
+    const height = Number.isFinite(options.height) ? options.height : defaultHeight;
     const cx = width / 2;
     const cy = height / 2;
 
@@ -379,18 +388,8 @@
     const nodes = [centerNode];
     const nodeById = new Map([[centerNode.id, centerNode]]);
 
-    // 2. Position neighbor nodes in semantic radial order (single ring or concentric dual-ring)
+    // 2. Position neighbor nodes in semantic radial order (single ring or concentric multi-ring)
     if (N > 0) {
-      let innerList = [];
-      let outerList = [];
-      if (!dualRing) {
-        outerList = visible;
-      } else {
-        const innerTarget = Math.min(6, Math.max(4, Math.floor(N * 0.38)));
-        innerList = visible.slice(0, innerTarget);
-        outerList = visible.slice(innerTarget);
-      }
-
       const placeRing = (list, rx, ry, ringIdx, angleOffset) => {
         const count = list.length;
         for (let i = 0; i < count; i++) {
@@ -434,18 +433,54 @@
         }
       };
 
-      if (!dualRing) {
+      if (ringCount === 1) {
         const rx = N <= 2 ? 136 : N <= 4 ? 148 : 162;
         const ry = N <= 2 ? 48 : N <= 4 ? 92 : 118;
-        placeRing(outerList, rx, ry, 1, 0);
-      } else {
+        placeRing(visible, rx, ry, 1, 0);
+      } else if (ringCount === 2) {
+        const innerTarget = Math.min(6, Math.max(4, Math.floor(N * 0.38)));
+        const innerList = visible.slice(0, innerTarget);
+        const outerList = visible.slice(innerTarget);
         placeRing(innerList, 102, 78, 1, 0);
         const stagger = outerList.length > 0 ? Math.PI / outerList.length : 0;
         placeRing(outerList, 174, 152, 2, stagger);
+      } else if (ringCount === 3) {
+        const r1Count = 6;
+        const r2Count = Math.min(13, Math.max(8, Math.ceil((N - r1Count) * 0.44)));
+        const ring1 = visible.slice(0, r1Count);
+        const ring2 = visible.slice(r1Count, r1Count + r2Count);
+        const ring3 = visible.slice(r1Count + r2Count);
+        placeRing(ring1, 96, 76, 1, 0);
+        placeRing(ring2, Math.round(width * 0.315), Math.round(height * 0.305), 2, Math.PI / ring2.length);
+        placeRing(
+          ring3,
+          Math.round(width / 2 - 42),
+          Math.round(height / 2 - 22),
+          3,
+          ring3.length > 0 ? Math.PI / ring3.length : 0
+        );
+      } else {
+        const r1Count = 6;
+        const r2Count = 12;
+        const r3Count = 18;
+        const ring1 = visible.slice(0, r1Count);
+        const ring2 = visible.slice(r1Count, r1Count + r2Count);
+        const ring3 = visible.slice(r1Count + r2Count, r1Count + r2Count + r3Count);
+        const ring4 = visible.slice(r1Count + r2Count + r3Count);
+        placeRing(ring1, 92, 74, 1, 0);
+        placeRing(ring2, 158, 134, 2, Math.PI / ring2.length);
+        placeRing(ring3, 222, 198, 3, Math.PI / ring3.length);
+        placeRing(
+          ring4,
+          Math.round(width / 2 - 42),
+          Math.round(height / 2 - 22),
+          4,
+          ring4.length > 0 ? Math.PI / ring4.length : 0
+        );
       }
 
-      // Deterministic gentle AABB separation pass (guarantees 0 node-node overlap even at N=16)
-      for (let iter = 0; iter < 14; iter++) {
+      // Deterministic gentle AABB separation pass (guarantees 0 node-node overlap even for 40+ hub emperors)
+      for (let iter = 0; iter < 24; iter++) {
         let moved = false;
         for (let i = 1; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
@@ -503,11 +538,11 @@
       const nx = -dy / dist;
       const ny = dx / dist;
 
-      // Subtle curve on outer-ring spokes in dual-ring mode so they gracefully avoid inner nodes
+      // Subtle curve on outer-ring spokes in multi-ring mode so they gracefully avoid inner nodes
       let pathD;
       let samplePt;
-      if (dualRing && target.ring === 2) {
-        const bend = (i % 2 === 0 ? 1 : -1) * 14;
+      if (dualRing && target.ring >= 2) {
+        const bend = (i % 2 === 0 ? 1 : -1) * (target.ring === 2 ? 14 : 20);
         const cpx = (centerNode.x + target.x) / 2 + nx * bend;
         const cpy = (centerNode.y + target.y) / 2 + ny * bend;
         pathD = `M ${centerNode.x} ${centerNode.y} Q ${cpx.toFixed(1)} ${cpy.toFixed(1)} ${target.x} ${target.y}`;

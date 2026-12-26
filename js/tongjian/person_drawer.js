@@ -36,6 +36,11 @@
       : (root && root.TongjianCatalogData) || null;
 
   const DEFAULT_PERSONS_URL = 'data/tongjian/persons_zhanguo.json';
+  const DEFAULT_PERSON_SHARDS = Object.freeze(
+    CATALOG_DATA && Array.isArray(CATALOG_DATA.PERSON_REGISTRIES) && CATALOG_DATA.PERSON_REGISTRIES.length
+      ? CATALOG_DATA.PERSON_REGISTRIES.slice()
+      : [DEFAULT_PERSONS_URL]
+  );
 
   const DEFAULT_FACTION_TINTS = {
     qin: '#3d3934',
@@ -58,13 +63,13 @@
     wei_minor: '#5f7d8c',
     song_dyn: '#3c5a77',
     chu_zhangchu: '#2d6b3f',
-    chu_xichu: '#205b46',
-    han_empire: '#a8362a',
+    chu_xichu: '#2d6b3f',
+    han_empire: '#b5452f',
     xiongnu: '#8f6b32',
-    nanyue: '#2f7f67',
-    minyue: '#3d7c82',
-    sanqin: '#5d534a',
-    dai: '#9c5244',
+    nanyue: '#7d5a38',
+    minyue: '#9b7653',
+    sanqin: '#c8923a',
+    dai: '#8a5a8c',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -78,7 +83,11 @@
   );
 
   const KNOWN_WIKI_FACTIONS = Object.freeze(
-    new Set(['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba', 'chu_zhangchu'])
+    new Set(
+      CATALOG_DATA && Array.isArray(CATALOG_DATA.FACTION_IDS) && CATALOG_DATA.FACTION_IDS.length
+        ? CATALOG_DATA.FACTION_IDS
+        : ['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba', 'chu_zhangchu', 'chu_xichu']
+    )
   );
 
   // Upstream Warring States & Qin/Chu-Han journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
@@ -96,6 +105,9 @@
     'zhanghan',
     'chensheng',
     'xiaohe',
+    'hanxin',
+    'zhaotuo',
+    'chuhan',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -254,6 +266,10 @@
     loaded: false,
     loadingPromise: null,
     personsUrl: DEFAULT_PERSONS_URL,
+    personShards: DEFAULT_PERSON_SHARDS.slice(),
+    loadedShardUrls: new Set(),
+    shardPromises: new Map(),
+    idlePrefetchScheduled: false,
     open: false,
     personsList: [],
     personsById: new Map(),
@@ -540,7 +556,7 @@
   function openPerson(idOrName, options = {}) {
     const t0 = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
     if (!state.loaded && state.personsById.size === 0 && state.mounted && typeof fetch === 'function') {
-      loadPersons(state.personsUrl).then((ok) => {
+      loadAllPersonShards().then((ok) => {
         if (ok && idOrName) {
           openPerson(idOrName, options);
         }
@@ -548,7 +564,21 @@
       return null;
     }
     const person = resolvePersonByIdOrName(idOrName, state.personsById);
-    if (!person) return null;
+    if (!person) {
+      if (
+        !options._afterShardHydrate &&
+        state.mounted &&
+        typeof fetch === 'function' &&
+        hasUnloadedPersonShards()
+      ) {
+        loadAllPersonShards().then((ok) => {
+          if (ok && idOrName) {
+            openPerson(idOrName, Object.assign({}, options, { _afterShardHydrate: true }));
+          }
+        });
+      }
+      return null;
+    }
 
     const reader = getReaderApi();
     if (reader && typeof reader.getState === 'function') {
@@ -852,8 +882,17 @@
 
     window.addEventListener('tongjian:beat-change', (ev) => {
       const d = ev && ev.detail;
-      if (d && Array.isArray(d.beats)) {
+      if (!d) return;
+      if (Array.isArray(d.beats)) {
         state.currentBeats = d.beats;
+      }
+      const volNum = Number.isInteger(d.volume)
+        ? d.volume
+        : d.beat && Number.isInteger(d.beat.volume)
+          ? d.beat.volume
+          : null;
+      if (volNum !== null) {
+        ensurePersonShardsForVolume(volNum);
       }
     });
 
@@ -894,50 +933,125 @@
     return `${url}?v=${ver}`;
   }
 
-  function loadPersons(url = state.personsUrl || DEFAULT_PERSONS_URL) {
+  function hasUnloadedPersonShards() {
+    for (let i = 0; i < state.personShards.length; i++) {
+      if (!state.loadedShardUrls.has(state.personShards[i])) return true;
+    }
+    return false;
+  }
+
+  function isConstrainedConnection() {
+    if (typeof navigator === 'undefined') return false;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    if (conn.saveData) return true;
+    return /(?:^|slow-)2g/i.test(String(conn.effectiveType || ''));
+  }
+
+  function publishMergedRegistry() {
+    state.personsList = Array.from(state.personsById.values());
+    state.loaded = state.personsById.size > 0;
+    const reader = getReaderApi();
+    if (reader && typeof reader.setPersonRegistry === 'function') {
+      reader.setPersonRegistry(state.personsById);
+      if (typeof reader.getBeats === 'function') {
+        state.currentBeats = reader.getBeats();
+      }
+    }
+    if (state.open && state.activePerson && state.els.view) {
+      renderPersonView(state.activePerson, state.activeSurface);
+    }
+  }
+
+  function loadPersonShard(url) {
     if (typeof fetch !== 'function') return Promise.resolve(false);
     const resolvedUrl = url || DEFAULT_PERSONS_URL;
-    state.personsUrl = resolvedUrl;
-    if (state.loadingPromise) return state.loadingPromise;
+    if (state.loadedShardUrls.has(resolvedUrl)) return Promise.resolve(true);
+    if (state.shardPromises.has(resolvedUrl)) return state.shardPromises.get(resolvedUrl);
 
     const versionedUrl = withAssetVersion(resolvedUrl);
     const fetchOpts =
       versionedUrl !== resolvedUrl || /[?&]v=[^&]+/.test(versionedUrl) ? undefined : { cache: 'no-cache' };
 
-    state.loadingPromise = fetch(versionedUrl, fetchOpts)
+    const p = fetch(versionedUrl, fetchOpts)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data) => {
         const list = Array.isArray(data) ? data : data && Array.isArray(data.persons) ? data.persons : [];
-        state.personsList = list;
-        state.personsById = new Map();
         for (let i = 0; i < list.length; i++) {
-          const p = list[i];
-          if (p && typeof p.id === 'string' && p.id.trim()) {
-            state.personsById.set(p.id.trim(), p);
+          const item = list[i];
+          if (item && typeof item.id === 'string' && item.id.trim()) {
+            state.personsById.set(item.id.trim(), item);
           }
         }
-        state.loaded = true;
-
-        const reader = getReaderApi();
-        if (reader && typeof reader.setPersonRegistry === 'function') {
-          reader.setPersonRegistry(state.personsById);
-          if (typeof reader.getBeats === 'function') {
-            state.currentBeats = reader.getBeats();
-          }
-        }
+        state.loadedShardUrls.add(resolvedUrl);
+        publishMergedRegistry();
         return true;
       })
-      .catch(() => {
-        state.loaded = false;
-        return false;
-      })
+      .catch(() => false)
       .finally(() => {
-        state.loadingPromise = null;
+        state.shardPromises.delete(resolvedUrl);
       });
-    return state.loadingPromise;
+
+    state.shardPromises.set(resolvedUrl, p);
+    return p;
+  }
+
+  function loadAllPersonShards() {
+    const urls = state.personShards.length ? state.personShards : [DEFAULT_PERSONS_URL];
+    return Promise.all(urls.map((u) => loadPersonShard(u))).then((flags) => flags.some(Boolean));
+  }
+
+  function ensurePersonShardsForVolume(volumeNumber) {
+    if (typeof fetch !== 'function') return Promise.resolve(false);
+    if (!Number.isInteger(volumeNumber) || volumeNumber >= 6) {
+      return loadAllPersonShards();
+    }
+    const primaryUrl = state.personShards[0] || DEFAULT_PERSONS_URL;
+    return loadPersonShard(primaryUrl);
+  }
+
+  function loadPersons(urlOrUrls) {
+    if (Array.isArray(urlOrUrls) && urlOrUrls.length) {
+      state.personShards = urlOrUrls.slice();
+      return loadAllPersonShards();
+    }
+    if (typeof urlOrUrls === 'string' && urlOrUrls.trim()) {
+      state.personsUrl = urlOrUrls.trim();
+      return loadPersonShard(state.personsUrl);
+    }
+    return loadAllPersonShards();
+  }
+
+  function detectInitialVolumeNumber() {
+    const reader = getReaderApi();
+    if (reader && typeof reader.getState === 'function') {
+      const rs = reader.getState();
+      if (rs && Number.isInteger(rs.volumeNumber)) return rs.volumeNumber;
+    }
+    if (typeof window !== 'undefined' && window.location) {
+      const hash = String(window.location.hash || '');
+      const mBeat = hash.match(/beat=tj_v0*(\d+)_/i);
+      if (mBeat) return Number(mBeat[1]);
+      const mVol = hash.match(/vol=0*(\d+)/i);
+      if (mVol) return Number(mVol[1]);
+    }
+    return 1;
+  }
+
+  function scheduleIdleShardPrefetch() {
+    if (state.idlePrefetchScheduled || !hasUnloadedPersonShards() || isConstrainedConnection()) return;
+    state.idlePrefetchScheduled = true;
+    const run = () => {
+      if (hasUnloadedPersonShards() && !isConstrainedConnection()) {
+        loadAllPersonShards();
+      }
+    };
+    if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+      window.setTimeout(run, 1800);
+    }
   }
 
   function mount(options = {}) {
@@ -948,7 +1062,14 @@
       if (!buildDom()) return false;
       state.mounted = true;
       bindEvents();
-      loadPersons(options.personsUrl || DEFAULT_PERSONS_URL);
+      if (options.personsUrl) {
+        loadPersons(options.personsUrl);
+      } else {
+        const initVol = detectInitialVolumeNumber();
+        ensurePersonShardsForVolume(initVol).then(() => {
+          scheduleIdleShardPrefetch();
+        });
+      }
       return true;
     };
 
@@ -965,6 +1086,7 @@
 
   return {
     DEFAULT_PERSONS_URL,
+    DEFAULT_PERSON_SHARDS,
     FACTION_TINTS,
     KNOWN_WIKI_FACTIONS,
     LAZY_UPSTREAM_PERSON_KEYS,
@@ -981,6 +1103,9 @@
     popPersonHop,
     mount,
     loadPersons,
+    loadPersonShard,
+    loadAllPersonShards,
+    ensurePersonShardsForVolume,
     openPerson,
     closePerson,
     openUpstreamJourney,
@@ -989,6 +1114,8 @@
     getState: () => ({
       mounted: state.mounted,
       loaded: state.loaded,
+      loadedShardCount: state.loadedShardUrls.size,
+      totalShardCount: state.personShards.length,
       open: state.open,
       personCount: state.personsList.length,
       activePersonId: state.activePerson ? state.activePerson.id : null,

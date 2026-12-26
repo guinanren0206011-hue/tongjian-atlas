@@ -188,13 +188,17 @@
     const maxVol = volNums.length ? Math.max.apply(null, volNums) : 1;
     const personCount = Number.isFinite(stats.personCount) ? stats.personCount : 0;
     const factionCount = Number.isFinite(stats.factionCount) ? stats.factionCount : 0;
+    const personShardLabel =
+      CATALOG_DATA && Array.isArray(CATALOG_DATA.PERSON_REGISTRIES) && CATALOG_DATA.PERSON_REGISTRIES.length
+        ? CATALOG_DATA.PERSON_REGISTRIES.map((p) => String(p).split('/').pop()).join(' + ')
+        : 'persons_zhanguo.json';
 
     if (loc === 'en') {
       const volSpanEn = minVol === maxVol ? `Vol. ${minVol}` : `Vol. ${minVol}–${maxVol}`;
       items.push(
         {
           badge: 'Person Registry',
-          title: `persons_zhanguo.json (${personCount} Canonical Figures)`,
+          title: `${personShardLabel} (${personCount} Canonical Figures)`,
           detail: `${personCount} historical figures across ${volSpanEn} and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
         },
         {
@@ -211,7 +215,7 @@
       items.push(
         {
           badge: '人物規範庫',
-          title: `persons_zhanguo.json（${personCount} 位核心人物）`,
+          title: `${personShardLabel}（${personCount} 位核心人物）`,
           detail: `收錄編年（${volSpanTw}）與司馬光等 ${personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
         },
         {
@@ -228,7 +232,7 @@
       items.push(
         {
           badge: '人物规范库',
-          title: `persons_zhanguo.json（${personCount} 位核心人物）`,
+          title: `${personShardLabel}（${personCount} 位核心人物）`,
           detail: `收录编年（${volSpanZh}）与司马光等 ${personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
         },
         {

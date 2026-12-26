@@ -1,0 +1,2323 @@
+{
+  "beatSplits": [
+    {
+      "id": "tj_v009_b01",
+      "year": -206,
+      "eraLabel": "汉高帝元年 · 冬十月—十一月",
+      "paraRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v009_b02",
+      "year": -206,
+      "eraLabel": "汉高帝元年 · 十二月",
+      "paraRange": [
+        5,
+        13
+      ]
+    },
+    {
+      "id": "tj_v009_b03",
+      "year": -206,
+      "eraLabel": "汉高帝元年 · 春正月—夏四月",
+      "paraRange": [
+        13,
+        19
+      ]
+    },
+    {
+      "id": "tj_v009_b04",
+      "year": -206,
+      "eraLabel": "汉高帝元年 · 夏五月—秋七月",
+      "paraRange": [
+        19,
+        26
+      ]
+    },
+    {
+      "id": "tj_v009_b05",
+      "year": -206,
+      "eraLabel": "汉高帝元年 · 秋八月—岁末",
+      "paraRange": [
+        26,
+        33
+      ]
+    },
+    {
+      "id": "tj_v009_b06",
+      "year": -205,
+      "eraLabel": "汉高帝二年 · 冬十月—春正月",
+      "paraRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v009_b07",
+      "year": -205,
+      "eraLabel": "汉高帝二年 · 春三月",
+      "paraRange": [
+        9,
+        15
+      ]
+    },
+    {
+      "id": "tj_v009_b08",
+      "year": -205,
+      "eraLabel": "汉高帝二年 · 夏四月",
+      "paraRange": [
+        15,
+        22
+      ],
+      "trRange": [
+        15,
+        23
+      ],
+      "trJoinTail": true
+    },
+    {
+      "id": "tj_v009_b09",
+      "year": -205,
+      "eraLabel": "汉高帝二年 · 夏五月—秋八月",
+      "paraRange": [
+        22,
+        32
+      ],
+      "trRange": [
+        23,
+        33
+      ]
+    },
+    {
+      "id": "tj_v009_b10",
+      "year": -205,
+      "eraLabel": "汉高帝二年 · 秋八月—九月",
+      "paraRange": [
+        32,
+        36
+      ],
+      "trRange": [
+        33,
+        37
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v009_b01": {
+      "baseMapYear": -207,
+      "title": "子婴降轵道、刘邦入咸阳还霸上约法三章与项羽新安坑秦卒",
+      "shortTitle": "约法三章·新安坑卒",
+      "eraLabel": "汉高帝元年 · 冬十月—十一月",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "轵道",
+          "resolvedCoord": [
+            109.03,
+            34.34
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "霸上",
+          "resolvedCoord": [
+            109.1,
+            34.24
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新安",
+          "resolvedCoord": [
+            111.87,
+            34.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河北",
+          "resolvedCoord": [
+            114.35,
+            36.15
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_guanzhong_han_206",
+          "label": "约法三章",
+          "fromFaction": "秦",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              108.15,
+              33.95
+            ],
+            [
+              109.75,
+              33.95
+            ],
+            [
+              110.2,
+              34.48
+            ],
+            [
+              109.85,
+              34.92
+            ],
+            [
+              108.75,
+              34.92
+            ],
+            [
+              108.12,
+              34.52
+            ]
+          ],
+          "note": "前206年冬十月，沛公刘邦进抵霸上，秦王子婴素车白马系颈以组，封皇帝玺符节降于轵道旁，秦朝遂亡；沛公西入咸阳，萧何独收秦丞相府图籍，纳樊哙、张良谏还军霸上；十一月召关中父老约法三章，尽除秦苛法，秦民大悦。",
+          "prespoilerFromYear": -207,
+          "settledUntilYear": -207
+        },
+        {
+          "id": "patch_xinan_pit_206",
+          "label": "新安坑秦卒",
+          "fromFaction": "秦",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "新安",
+          "radiusKm": 60,
+          "note": "前206年十一月，项羽既定河北，率诸侯兵西向入关；虑章邯所部二十余万秦降卒心怀怨望、至关不服，乃与黥布、蒲将军密谋，夜击坑杀秦降卒二十余万人于新安城南，唯留章邯、司马欣、董翳入秦，深结秦民之怨。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#b5452f",
+          "fromPlace": "霸上",
+          "toPlace": "咸阳",
+          "label": "入咸阳收图籍"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "河北",
+          "toPlace": "新安",
+          "label": "西进坑秦卒"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "都是招致秦朝复灭的东西",
+          "都是招致秦朝覆灭的东西"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "zi_ying",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "excludeForms": [
+            "不为秦王"
+          ],
+          "roleInBeat": "素车白马系颈以组，封皇帝玺符节降沛公于轵道旁，沛公宽容不杀以属吏"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "怀王"
+          ],
+          "roleInBeat": "沛公追述始遣己西入关固以能宽容，故赦降王子婴不诛"
+        },
+        {
+          "personId": "zhang_han",
+          "surfaceForms": [
+            "章将军"
+          ],
+          "roleInBeat": "既以秦军降诸侯，秦卒怨其诈降，项羽夜坑秦降卒二十余万于新安，独与邯及欣、翳入秦"
+        },
+        {
+          "personId": "sima_xin",
+          "surfaceForms": [
+            "长史欣"
+          ],
+          "roleInBeat": "秦降将，新安坑卒之夜项羽独留与章邯、董翳同入秦"
+        },
+        {
+          "personId": "dong_yi",
+          "surfaceForms": [
+            "都尉翳"
+          ],
+          "roleInBeat": "秦降将，新安坑卒之夜项羽独留与章邯、司马欣同入秦"
+        }
+      ]
+    },
+    "tj_v009_b02": {
+      "baseMapYear": -207,
+      "title": "项羽破函谷关、鸿门宴刘邦脱险与屠烧咸阳杀子婴",
+      "shortTitle": "鸿门宴·项羽屠咸阳",
+      "eraLabel": "汉高帝元年 · 十二月",
+      "places": [
+        {
+          "name": "函谷关",
+          "resolvedCoord": [
+            110.92,
+            34.64
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "戏",
+          "resolvedCoord": [
+            109.36,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鸿门",
+          "resolvedCoord": [
+            109.211,
+            34.371
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "霸上",
+          "resolvedCoord": [
+            109.1,
+            34.24
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hongmen_banquet_206",
+          "label": "鸿门宴",
+          "fromFaction": "楚",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "鸿门",
+          "radiusKm": 55,
+          "note": "前206年十二月，项羽破函谷关进次戏水、新丰鸿门，闻曹无伤密告欲击霸上沛公；赖项伯夜驰通问、张良巧为弥缝、樊哙闯帐折冲，沛公得以间行脱归霸上并立诛曹无伤，楚汉首次正面交锋化险为夷。"
+        },
+        {
+          "id": "patch_xianyang_sack_chu_206",
+          "label": "屠烧咸阳",
+          "fromFaction": "秦",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              108.25,
+              34.05
+            ],
+            [
+              109.9,
+              34.02
+            ],
+            [
+              111.05,
+              34.42
+            ],
+            [
+              111.02,
+              34.86
+            ],
+            [
+              109.65,
+              34.92
+            ],
+            [
+              108.22,
+              34.72
+            ]
+          ],
+          "note": "鸿门宴后数日，项羽引兵西入咸阳，杀秦降王子婴，纵火焚烧秦宫室，大火三月不灭，收货宝妇女而东，秦民大失望；关中一时为西楚兵威所制，然项羽思归东土，遂失关中形胜。",
+          "prespoilerFromYear": -207,
+          "settledUntilYear": -207
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "函谷关",
+          "toPlace": "戏",
+          "label": "破函谷进至戏"
+        },
+        {
+          "faction": "楚",
+          "tint": "#b5452f",
+          "fromPlace": "霸上",
+          "toPlace": "鸿门",
+          "label": "赴鸿门谢罪"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "鸿门",
+          "toPlace": "咸阳",
+          "label": "西屠咸阳宫"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "并三次举起他所佩带的玉暗示项羽杀刘邦",
+          "并三次举起他所佩带的玉玦暗示项羽杀刘邦"
+        ],
+        [
+          "这是在重蹈秦朝灭亡的复辙呀",
+          "这是在重蹈秦朝灭亡的覆辙呀"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "zhang_han",
+          "surfaceForms": [
+            "雍王"
+          ],
+          "roleInBeat": "或说沛公闻项羽号章邯为雍王王关中，促沛公急遣兵守函谷关"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "籍",
+            "羽"
+          ],
+          "excludeForms": [
+            "籍吏民"
+          ],
+          "roleInBeat": "闻沛公闭关大怒，遣黥布破函谷关进至戏、鸿门，因曹无伤密告欲击沛公，终释之而西屠咸阳、杀子婴、火秦宫三月不灭"
+        },
+        {
+          "personId": "fan_zeng",
+          "surfaceForms": [
+            "亚父"
+          ],
+          "roleInBeat": "劝项羽急击沛公，鸿门宴中三举玉玦示羽并召项庄舞剑，沛公脱去后拔剑撞破玉斗叹竖子不足与谋"
+        },
+        {
+          "personId": "han_cheng",
+          "surfaceForms": [
+            "韩王"
+          ],
+          "roleInBeat": "张良辞项伯称「臣为韩王送沛公」，因不忍弃沛公亡去"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "良"
+          ],
+          "roleInBeat": "故活项伯得其夜驰密报，引项伯见沛公约婚解危，宴中出召樊哙折冲，留谢项羽献白璧玉斗掩护沛公脱归霸上"
+        },
+        {
+          "personId": "xiang_bo",
+          "surfaceForms": [
+            "伯"
+          ],
+          "roleInBeat": "楚左尹、项羽季父，素善张良夜驰霸上密告，入见沛公约婚后归劝项羽善遇，宴中拔剑起舞常以身翼蔽沛公"
+        },
+        {
+          "personId": "xiang_zhuang",
+          "surfaceForms": [
+            "庄"
+          ],
+          "roleInBeat": "受范增命入鸿门宴为寿并拔剑起舞，意图击杀沛公于坐，为项伯翼蔽不得击"
+        },
+        {
+          "personId": "fan_kuai",
+          "surfaceForms": [
+            "哙"
+          ],
+          "roleInBeat": "沛公参乘，闻急带剑拥盾撞仆卫士闯入鸿门帐，瞋目饮斗酒啗生彘肩折责项羽，旋劝沛公如厕脱身并步走护驾还霸上"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "怀王"
+          ],
+          "roleInBeat": "樊哙折责项羽时引怀王与诸将「先破秦入咸阳者王之」之旧约"
+        }
+      ]
+    },
+    "tj_v009_b03": {
+      "title": "项羽尊徙义帝都郴、戏下分封十八诸侯与刘邦就国汉中焚栈道",
+      "shortTitle": "戏下分封·烧绝栈道",
+      "eraLabel": "汉高帝元年 · 春正月—夏四月",
+      "places": [
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高奴",
+          "resolvedCoord": [
+            109.49,
+            36.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南郑",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郴",
+          "resolvedCoord": [
+            113.01,
+            25.77
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄国",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "即墨",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_sanqin_enfeoff_206",
+          "label": "分封三秦",
+          "fromFaction": "西楚",
+          "toFaction": "三秦",
+          "tint": "#c8923a",
+          "mode": "polygon",
+          "polygon": [
+            [
+              107.15,
+              34.05
+            ],
+            [
+              109.95,
+              33.95
+            ],
+            [
+              110.48,
+              34.72
+            ],
+            [
+              110.45,
+              37.35
+            ],
+            [
+              109.15,
+              37.65
+            ],
+            [
+              108.1,
+              36.1
+            ],
+            [
+              107.05,
+              34.85
+            ]
+          ],
+          "note": "前206年二月，项羽恶负先入关之约又疑沛公，乃三分关中封秦三降将以距塞汉路：章邯为雍王都废丘（王咸阳以西），司马欣为塞王都栎阳（王咸阳以东至河），董翳为翟王都高奴（王上郡），史称三秦。",
+          "prespoilerFromYear": -206,
+          "settledUntilYear": -206
+        },
+        {
+          "id": "patch_hanzhong_bashu_han_206",
+          "label": "刘邦王汉中",
+          "fromFaction": "秦",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              104.25,
+              30.2
+            ],
+            [
+              107.15,
+              29.75
+            ],
+            [
+              109.15,
+              32.35
+            ],
+            [
+              108.65,
+              33.55
+            ],
+            [
+              106.15,
+              33.58
+            ],
+            [
+              103.95,
+              31.65
+            ]
+          ],
+          "note": "前206年二月至四月，项羽诡称巴、蜀亦关中地，立沛公为汉王，王巴、蜀、汉中，都南郑；刘邦纳萧何养民致贤之谏，复厚遗项伯尽请汉中地，夏四月从杜南入蚀中就国，采张良策烧绝所过栈道以示无东意。",
+          "prespoilerFromYear": -206,
+          "settledUntilYear": -206
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "咸阳",
+          "toPlace": "彭城",
+          "label": "项羽东归都彭城"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "咸阳",
+          "toPlace": "南郑",
+          "label": "就国汉中焚栈道"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "彭城",
+          "toPlace": "郴",
+          "label": "阳尊徙义帝都郴"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "就如同身穿绵绣华服在夜间行走",
+          "就如同身穿锦绣华服在夜间行走"
+        ],
+        [
+          "项羽打算自已占有魏地",
+          "项羽打算自己占有魏地"
+        ],
+        [
+          "赵将司马平定了河内郡，屡立战功，因此封司马为殷王",
+          "赵将司马卬平定了河内郡，屡立战功，因此封司马卬为殷王"
+        ],
+        [
+          "改封齐王田为胶东王，建都即墨。",
+          "改封齐王田巿为胶东王，建都即墨。"
+        ],
+        [
+          "番君的部将梅功劳颇多，即封他为十万户侯。",
+          "番君的部将梅鋗功劳颇多，即封他为十万户侯。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "怀王",
+            "义帝"
+          ],
+          "roleInBeat": "项羽致命请示仍答「如约」，春正月遭羽阳尊为义帝，徙置江南都郴"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "西楚霸王",
+            "项王",
+            "籍",
+            "羽"
+          ],
+          "roleInBeat": "烹韩生、阳尊徙义帝都郴，二月自立为西楚霸王都彭城，戏下分封十八诸侯，三分关中王秦降将并徙沛公王汉中"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "遭项羽诡称巴蜀亦关中地而封为汉王都南郑，纳萧何谏忍怒就国、令张良厚遗项伯尽请汉中地，夏四月从杜南入蚀中并采张良策烧绝栈道"
+        },
+        {
+          "personId": "zhang_han",
+          "surfaceForms": [
+            "雍王"
+          ],
+          "roleInBeat": "秦降将，受项羽封为雍王，王咸阳以西、都废丘以距塞汉路"
+        },
+        {
+          "personId": "sima_xin",
+          "surfaceForms": [
+            "长史欣",
+            "塞王",
+            "欣"
+          ],
+          "roleInBeat": "故栎阳狱掾尝有德于项梁，受项羽封为塞王，王咸阳以东至河、都栎阳"
+        },
+        {
+          "personId": "dong_yi",
+          "surfaceForms": [
+            "都尉董翳",
+            "翟王",
+            "翳"
+          ],
+          "roleInBeat": "本劝章邯降楚，受项羽封为翟王，王上郡、都高奴"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "魏王豹",
+            "西魏王"
+          ],
+          "roleInBeat": "项羽欲自取梁地，乃徙魏王豹为西魏王，王河东、都平阳"
+        },
+        {
+          "personId": "shen_yang",
+          "surfaceForms": [
+            "河南王"
+          ],
+          "roleInBeat": "瑕丘人、张耳嬖臣，先下河南郡迎楚河上，受封为河南王、都洛阳"
+        },
+        {
+          "personId": "sima_ang",
+          "surfaceForms": [
+            "殷王",
+            "卬"
+          ],
+          "roleInBeat": "赵将，定河内数有功，受项羽封为殷王，王河内、都朝歌"
+        },
+        {
+          "personId": "zhao_xie",
+          "surfaceForms": [
+            "代王"
+          ],
+          "roleInBeat": "故赵王，戏下分封遭项羽徙为代王"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "常山王",
+            "耳"
+          ],
+          "excludeForms": [
+            "沐猴而冠耳",
+            "所立耳"
+          ],
+          "roleInBeat": "赵相素贤又从入关，受项羽封为常山王，王赵地、治襄国"
+        },
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "当阳君",
+            "九江王",
+            "布"
+          ],
+          "roleInBeat": "楚将常冠军，受项羽封为九江王、都六"
+        },
+        {
+          "personId": "wu_rui",
+          "surfaceForms": [
+            "番君",
+            "衡山王",
+            "芮"
+          ],
+          "roleInBeat": "率百越佐诸侯又从入关，受项羽封为衡山王、都邾"
+        },
+        {
+          "personId": "han_guang",
+          "surfaceForms": [
+            "燕王韩广",
+            "辽东王"
+          ],
+          "roleInBeat": "故燕王，戏下分封遭项羽徙为辽东王、都无终"
+        },
+        {
+          "personId": "zang_tu",
+          "surfaceForms": [
+            "燕王",
+            "荼"
+          ],
+          "roleInBeat": "燕将从楚救赵因从入关，受项羽封为燕王、都蓟"
+        },
+        {
+          "personId": "tian_fu",
+          "surfaceForms": [
+            "齐王田巿",
+            "胶东王"
+          ],
+          "roleInBeat": "故齐王，戏下分封遭项羽徙为胶东王、都即墨"
+        },
+        {
+          "personId": "tian_du",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "齐将从楚救赵因从入关，受项羽封为齐王、都临菑"
+        },
+        {
+          "personId": "tian_an",
+          "surfaceForms": [
+            "济北王",
+            "安"
+          ],
+          "roleInBeat": "项羽渡河救赵时下济北数城降楚，受封为济北王、都博阳"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "成安君",
+            "余"
+          ],
+          "roleInBeat": "弃将印去不从入关故不封王，因客多说项羽，乃环封南皮三县"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "良"
+          ],
+          "roleInBeat": "受汉王所赐金珠尽献项伯、代请尽得汉中地，送汉王至襃中归韩，临别说汉王烧绝栈道以示项羽无东意"
+        }
+      ]
+    },
+    "tj_v009_b04": {
+      "title": "田荣并三齐、彭越破楚军、项羽杀韩王成与萧何追韩信登坛拜将",
+      "shortTitle": "田荣并三齐·登坛拜将",
+      "eraLabel": "汉高帝元年 · 夏五月—秋七月",
+      "places": [
+        {
+          "name": "胶东",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巨野",
+          "resolvedCoord": [
+            116.09,
+            35.39
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阴",
+          "resolvedCoord": [
+            119.14,
+            33.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "常山",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南郑",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_sanqi_tianrong_206",
+          "label": "田荣并王三齐",
+          "fromFaction": "西楚",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.85,
+              35.15
+            ],
+            [
+              118.45,
+              35.4
+            ],
+            [
+              120.75,
+              36.35
+            ],
+            [
+              120.65,
+              37.45
+            ],
+            [
+              118.4,
+              37.55
+            ],
+            [
+              116.15,
+              37.05
+            ],
+            [
+              115.65,
+              36.15
+            ]
+          ],
+          "note": "前206年五至七月，田荣发兵逐走项羽所立齐王田都，追杀田巿于即墨而自立为齐王，复授彭越将军印于巨野击杀济北王田安、大破楚将萧公角；田荣遂尽并齐、胶东、济北三齐之地，联陈余谋击常山，项羽分封格局率先自东方崩裂。",
+          "prespoilerFromYear": -206,
+          "settledUntilYear": -206
+        },
+        {
+          "id": "patch_nanzheng_hanxin_206",
+          "label": "筑坛拜韩信",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "南郑",
+          "radiusKm": 65,
+          "note": "前206年夏，汉王至南郑，士卒思东归多道亡；韩信自淮阴从楚归汉未见重用而亡去，萧何不及以闻自追之，誉以「国士无双」。刘邦遂斋戒设坛场，具礼拜韩信为大将军；信登坛献《汉中对》，定东出还定三秦、争衡天下之大计。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "巨野",
+          "toPlace": "济北",
+          "label": "彭越击杀田安"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "彭城",
+          "toPlace": "巨野",
+          "label": "萧公角击越败绩"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "淮阴",
+          "toPlace": "南郑",
+          "label": "韩信亡楚归汉"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "田荣听说项羽改封齐王田到胶东",
+          "田荣听说项羽改封齐王田巿到胶东"
+        ],
+        [
+          "田荣就留下齐王田，不让他到胶东去。田惧怕项羽",
+          "田荣就留下齐王田巿，不让他到胶东去。田巿惧怕项羽"
+        ],
+        [
+          "即在六月追击到即墨杀了田，自立为齐王。",
+          "即在六月追击到即墨杀了田巿，自立为齐王。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "tian_rong",
+          "surfaceForms": [
+            "齐王荣",
+            "齐王",
+            "荣"
+          ],
+          "excludeForms": [
+            "为齐王"
+          ],
+          "roleInBeat": "怒项羽分封不平，五月击走齐王田都、六月杀田巿于即墨自立为齐王，授彭越将军印击杀济北王田安并王三齐，并遣兵助陈余谋击常山"
+        },
+        {
+          "personId": "tian_fu",
+          "surfaceForms": [
+            "齐王巿",
+            "巿"
+          ],
+          "roleInBeat": "故齐王为项羽徙胶东王，田荣留之不令行，窃亡之国，六月为田荣追杀于即墨"
+        },
+        {
+          "personId": "peng_yue",
+          "surfaceForms": [
+            "越"
+          ],
+          "roleInBeat": "在巨野有众万余人，受田荣将军印，秋七月击杀济北王田安，旋大破楚将萧公角"
+        },
+        {
+          "personId": "tian_an",
+          "surfaceForms": [
+            "济北王安"
+          ],
+          "roleInBeat": "济北王，秋七月为彭越击杀，其地并于田荣"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王",
+            "羽"
+          ],
+          "roleInBeat": "命萧公角击彭越败绩，废杀韩王成于彭城；韩信昔属其麾下为郎中数以策干而不用，登坛对策直剖其匹夫之勇与妇人之仁"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "余"
+          ],
+          "excludeForms": [
+            "万余",
+            "十余"
+          ],
+          "roleInBeat": "怒张耳王而己独侯，阴使张同、夏说说齐王田荣资兵击常山、复赵王"
+        },
+        {
+          "personId": "zhao_xie",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "被项羽徙北居代地，陈余说齐王田荣资兵击常山以复其位"
+        },
+        {
+          "personId": "han_cheng",
+          "surfaceForms": [
+            "穰侯"
+          ],
+          "roleInBeat": "因张良从汉王且己无功，项王不遣之国而俱至彭城，废以为穰侯，旋杀之"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "入蜀后未奇韩信，及萧何月下追归力荐「国士无双」，乃斋戒设坛具礼拜信为大将军，听其《汉中对》部署东出还定三秦"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "roleInBeat": "淮阴寒士忍袴下之辱，由项梁、项羽归汉获滕公释斩、萧何追荐，登坛拜大将军献《汉中对》析项羽短长与还定三秦大计"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "丞相何",
+            "丞相"
+          ],
+          "roleInBeat": "数与韩信语奇之，闻信亡不及以闻自追还，力荐「国士无双」请斋戒设坛拜大将军，旋留收巴蜀租给军粮"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "韩信登坛论项羽背义帝之约、迁逐义帝置江南，名虽为霸实失天下心"
+        },
+        {
+          "personId": "zhang_han",
+          "surfaceForms": [
+            "邯"
+          ],
+          "roleInBeat": "韩信论三秦王将秦子弟数岁、新安坑卒独邯、欣、翳得脱，秦父兄怨入骨髓，可传檄而定"
+        },
+        {
+          "personId": "sima_xin",
+          "surfaceForms": [
+            "欣"
+          ],
+          "roleInBeat": "韩信论三秦王之一，新安坑卒独与章邯、董翳得脱，为秦民痛怨"
+        },
+        {
+          "personId": "dong_yi",
+          "surfaceForms": [
+            "翳"
+          ],
+          "roleInBeat": "韩信论三秦王之一，新安坑卒独与章邯、司马欣得脱，为秦民痛怨"
+        }
+      ]
+    },
+    "tj_v009_b05": {
+      "title": "刘邦出故道定三秦、阳夏阻汉迎亲、陵母伏剑与臧荼并辽东",
+      "shortTitle": "还定三秦·臧荼并辽东",
+      "eraLabel": "汉高帝元年 · 秋八月—岁末",
+      "places": [
+        {
+          "name": "故道",
+          "resolvedCoord": [
+            106.52,
+            33.91
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈仓",
+          "resolvedCoord": [
+            107.3,
+            34.36
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "好畤",
+          "resolvedCoord": [
+            108.28,
+            34.53
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "废丘",
+          "resolvedCoord": [
+            108.53,
+            34.28
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "咸阳",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳夏",
+          "resolvedCoord": [
+            114.85,
+            34.05
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_han_sanqin_206",
+          "label": "还定三秦",
+          "fromFaction": "三秦",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              107.1,
+              34.02
+            ],
+            [
+              109.95,
+              33.95
+            ],
+            [
+              110.48,
+              34.72
+            ],
+            [
+              110.45,
+              37.35
+            ],
+            [
+              109.15,
+              37.65
+            ],
+            [
+              108.1,
+              36.1
+            ],
+            [
+              107.02,
+              34.82
+            ]
+          ],
+          "note": "前206年秋八月，汉王用韩信策引兵自故道北出袭雍，大破章邯于陈仓、再破之于好畤，围章邯于废丘并东定咸阳；塞王司马欣、翟王董翳相继降汉，汉王以其地置渭南、河上、上郡，关中三秦大部遂定，楚汉争衡之势由此扭转。",
+          "prespoilerFromYear": -206,
+          "settledUntilYear": -206
+        },
+        {
+          "id": "patch_zangtu_liaodong_206",
+          "label": "臧荼并辽东",
+          "fromFaction": "燕",
+          "toFaction": "燕",
+          "tint": "#365880",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 70,
+          "note": "前206年秋，故燕王韩广不肯徙就项羽所封辽东王位，燕王臧荼遂发兵击杀韩广，兼并辽东之地，尽有故燕全境。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "故道",
+          "toPlace": "陈仓",
+          "label": "出故道袭陈仓"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "陈仓",
+          "toPlace": "咸阳",
+          "label": "破好畤围废丘"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "咸阳",
+          "toPlace": "阳夏",
+          "label": "出武关迎太公"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "在好停下来与汉军再战",
+          "在好畤停下来与汉军再战"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "八月引兵从故道出袭雍，破章邯于陈仓、好畤，围废丘定咸阳，降塞王欣、翟王翳置三郡，并遣薛欧、王吸引王陵兵迎太公、吕后"
+        },
+        {
+          "personId": "zhang_han",
+          "surfaceForms": [
+            "雍王章邯",
+            "雍王"
+          ],
+          "roleInBeat": "迎击汉兵于陈仓、好畤连败，退保废丘为汉王所围"
+        },
+        {
+          "personId": "sima_xin",
+          "surfaceForms": [
+            "塞王欣"
+          ],
+          "roleInBeat": "汉军定雍东至咸阳后举地降汉"
+        },
+        {
+          "personId": "dong_yi",
+          "surfaceForms": [
+            "翟王翳"
+          ],
+          "roleInBeat": "汉军定雍东至咸阳后举地降汉"
+        },
+        {
+          "personId": "wang_ling_han",
+          "surfaceForms": [
+            "王陵",
+            "陵"
+          ],
+          "excludeForms": [
+            "陵母"
+          ],
+          "roleInBeat": "沛人先聚党数千人居南阳，至是始以兵属汉迎太公、吕后；项王置其母军中欲招降之，陵母泣嘱善事汉王、伏剑而死"
+        },
+        {
+          "personId": "liu_taigong",
+          "surfaceForms": [
+            "太公"
+          ],
+          "roleInBeat": "汉王遣薛欧、王吸出武关因王陵兵往迎太公、吕后，为项王兵阻于阳夏不得前"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "发兵阳夏阻汉迎亲、怒烹陵母，立郑昌为韩王，旋因张良伪书无西意而北击齐，并使趣义帝行"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "项王使趣行就郴，其群臣左右稍稍叛之"
+        }
+      ]
+    },
+    "tj_v009_b06": {
+      "title": "项羽弑义帝、陈余袭常山复赵王、刘邦定河南立韩王信与楚破田荣于城阳",
+      "shortTitle": "陈余复赵·项羽破田荣",
+      "eraLabel": "汉高帝二年 · 冬十月—春正月",
+      "places": [
+        {
+          "name": "常山",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河南",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳城",
+          "resolvedCoord": [
+            113.14,
+            34.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "城阳",
+          "resolvedCoord": [
+            115.63,
+            35.43
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_chenyu_changshan_zhao_205",
+          "label": "陈余复赵常山",
+          "fromFaction": "西楚",
+          "toFaction": "赵",
+          "tint": "#8a5a8c",
+          "mode": "halo",
+          "centerPlace": "常山",
+          "radiusKm": 70,
+          "note": "前205年冬十月，陈余悉南皮三县兵并借齐师袭破常山（治襄国，今河北邢台），常山王张耳败走废丘归汉；陈余自代迎回赵王歇复王赵，自封代王而留傅赵王、遣夏说守代，河北抗楚局面重振。"
+        },
+        {
+          "id": "patch_han_henan_yangcheng_205",
+          "label": "汉定河南韩地",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              111.1,
+              34.35
+            ],
+            [
+              112.45,
+              34.05
+            ],
+            [
+              113.68,
+              34.12
+            ],
+            [
+              113.72,
+              34.62
+            ],
+            [
+              112.55,
+              34.8
+            ],
+            [
+              111.08,
+              34.8
+            ]
+          ],
+          "note": "汉王东出至陕抚慰关外，河南王申阳降汉置河南郡；十一月，汉拜韩襄王孙韩信为韩太尉，急击楚所立韩王郑昌于阳城（今河南登封东南），昌降，汉立韩王信常将韩兵从战，关东河洛与故韩地先归汉阵。",
+          "prespoilerFromYear": -205,
+          "settledUntilYear": -205
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "赵",
+          "tint": "#8a5a8c",
+          "fromPlace": "代",
+          "toPlace": "常山",
+          "label": "陈余袭常山复赵王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "阳城",
+          "label": "韩王信破阳城降昌"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "城阳",
+          "toPlace": "平原",
+          "label": "项王北击田荣破齐"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "冬十月密使九江、衡山、临江王弑义帝于江中；春正月北至城阳破田荣，复立田假为齐王，坑降卒残灭北海激起齐民叛乱"
+        },
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "九江"
+          ],
+          "roleInBeat": "九江王，受项王密使与衡山王吴芮、临江王共敖击杀义帝于江中"
+        },
+        {
+          "personId": "wu_rui",
+          "surfaceForms": [
+            "衡山"
+          ],
+          "roleInBeat": "衡山王，受项王密使与九江王黥布、临江王共敖击杀义帝于江中"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "冬十月遭项王密使九江、衡山、临江王击杀于江中"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "常山王张耳"
+          ],
+          "roleInBeat": "陈余合齐兵袭常山，张耳败走废丘归汉，得汉王厚遇"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "厚遇败归之张耳、封归汉之张良为成信侯，如陕抚关外父老，降河南王申阳，立韩襄王孙信为韩王，还都栎阳"
+        },
+        {
+          "personId": "zhao_xie",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "陈余袭破常山后自代迎归复为赵王，乃德陈余立之为代王，仍留余傅己"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "代王"
+          ],
+          "roleInBeat": "悉三县兵合齐兵袭破常山走张耳，迎复赵王歇而受封代王，因赵王弱不之国留傅赵王，遣夏说以相国守代"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "成信侯",
+            "良"
+          ],
+          "roleInBeat": "自韩间行归汉，汉王以为成信侯；因多病未尝特将，常为画策臣时时从汉王"
+        },
+        {
+          "personId": "han_wang_xin",
+          "surfaceForms": [
+            "信",
+            "韩王"
+          ],
+          "roleInBeat": "韩襄王之孙，汉王拜为韩太尉略韩地，急击降韩王郑昌于阳城，十一月立为韩王常将韩兵从汉"
+        },
+        {
+          "personId": "zheng_chang",
+          "surfaceForms": [
+            "昌"
+          ],
+          "roleInBeat": "楚所立韩王，于阳城遭韩太尉韩信急击而降"
+        },
+        {
+          "personId": "tian_rong",
+          "surfaceForms": [
+            "齐王荣"
+          ],
+          "roleInBeat": "春正月于城阳与项王会战败走平原，为平原民所杀，降卒遭坑杀"
+        }
+      ]
+    },
+    "tj_v009_b07": {
+      "title": "汉王临晋渡河收魏定河内、陈平亡楚归脩武与洛阳新城为义帝发丧",
+      "shortTitle": "临晋渡河·洛阳发丧",
+      "eraLabel": "汉高帝二年 · 春三月",
+      "places": [
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临晋",
+          "resolvedCoord": [
+            110.12,
+            34.77
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "脩武",
+          "resolvedCoord": [
+            113.44,
+            35.23
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阴津",
+          "resolvedCoord": [
+            112.56,
+            34.87
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_han_henei_yin_205",
+          "label": "汉克河内置郡",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              112.68,
+              34.98
+            ],
+            [
+              113.95,
+              35.02
+            ],
+            [
+              114.48,
+              35.58
+            ],
+            [
+              114.15,
+              35.88
+            ],
+            [
+              113.15,
+              35.65
+            ],
+            [
+              112.62,
+              35.28
+            ]
+          ],
+          "note": "前205年春三月，汉将既拔北地虏章平，汉王乃自临晋（今陕西大荔东南蒲津关西）渡河东出，西魏王豹降从，汉军遂东下河内、俘殷王司马卬而置河内郡，陈平亦封金印杖剑渡河归汉于脩武。",
+          "prespoilerFromYear": -205,
+          "settledUntilYear": -205
+        },
+        {
+          "id": "patch_luoyang_yidi_mourning_205",
+          "label": "洛阳为义帝发丧",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 60,
+          "note": "汉王自河内南渡平阴津（今河南孟津东北黄河渡口）抵洛阳新城，纳三老董公“明其为贼，敌乃可服”之谏，率三军素服为义帝发丧哀临三日，传檄三河与诸侯讨项羽弑主之罪，复斩类张耳者首遗陈余以联赵师。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "临晋",
+          "toPlace": "河内",
+          "label": "临晋渡河收魏破殷"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "脩武",
+          "toPlace": "洛阳",
+          "label": "南渡平阴津至洛阳"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "俘虏了殷王司马，设置河内郡",
+          "俘虏了殷王司马卬，设置河内郡"
+        ],
+        [
+          "殷王司马反楚时，项羽即派陈平去攻打并降服了殷王",
+          "殷王司马卬反楚时，项羽即派陈平去攻打并降服了殷王"
+        ],
+        [
+          "渡过黄河，到武去投奔汉王",
+          "渡过黄河，到脩武去投奔汉王"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "zhang_han",
+          "surfaceForms": [
+            "雍王"
+          ],
+          "roleInBeat": "汉将拔北地，俘其弟章平"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "三月自临晋渡河收魏王豹、下河内虏殷王卬，脩武纳陈平拜都尉典护军，渡平阴津至洛阳新城采三老董公谏为义帝发丧讨楚，并斩类张耳者首遗陈余以联赵师"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "魏王豹"
+          ],
+          "roleInBeat": "汉王自临晋渡河后归降，将兵从汉伐楚"
+        },
+        {
+          "personId": "sima_ang",
+          "surfaceForms": [
+            "殷王"
+          ],
+          "roleInBeat": "先反楚为陈平击降，三月汉下河内被虏，地置河内郡"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "陈孺子",
+            "平"
+          ],
+          "excludeForms": [
+            "弟平"
+          ],
+          "roleInBeat": "阳武寒士社宰分肉甚均，尝事魏王咎与项羽、定殷拜都尉，惧项王诛定殷将吏乃封金印杖剑渡河归汉于脩武，因魏无知求见即日拜都尉参乘典护军"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "昔赐陈平爵为卿、拜都尉，闻汉下殷怒欲诛定殷将吏致平亡汉；董公指斥其放杀义帝为天下之贼"
+        },
+        {
+          "personId": "dong_gong",
+          "surfaceForms": [
+            "三老董公"
+          ],
+          "roleInBeat": "洛阳新城三老，遮说汉王「明其为贼，敌乃可服」，劝率三军为义帝素服发丧告诸侯伐楚"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "汉王纳三老董公谏于洛阳新城为其发丧哀临三日，传檄诸侯讨项羽弑主之罪"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "余"
+          ],
+          "roleInBeat": "汉使至赵请兵讨楚，要求汉杀张耳乃从，得汉王所遗类张耳者首级后乃遣兵助汉"
+        }
+      ]
+    },
+    "tj_v009_b08": {
+      "title": "刘邦率五十六万入彭城、项羽三万精骑奔袭大破汉军、田横复三齐与下邑之谋",
+      "shortTitle": "彭城之战·田横复齐",
+      "eraLabel": "汉高帝二年 · 夏四月",
+      "places": [
+        {
+          "name": "城阳",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "外黄",
+          "resolvedCoord": [
+            115.05,
+            34.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "胡陵",
+          "resolvedCoord": [
+            116.73,
+            34.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "萧",
+          "resolvedCoord": [
+            116.94,
+            34.19
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "灵璧",
+          "resolvedCoord": [
+            116.88,
+            33.9
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邑",
+          "resolvedCoord": [
+            116.35,
+            34.43
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_pengcheng_rout_chu_205",
+          "label": "项羽破彭城大捷",
+          "fromFaction": "汉",
+          "toFaction": "西楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "彭城",
+          "radiusKm": 75,
+          "note": "前205年夏四月，汉王率五十六万诸侯联军收彭越于外黄，乘虚入彭城置酒高会；项羽亲以三万精兵自城阳（莒）疾驰南下，由鲁出胡陵至萧，拂晓自西横击汉军东至彭城，日中大破之，复追击至灵璧东睢水上，汉军死者二十余万，诸侯皆背汉归楚，汉王仅脱走下邑（今安徽砀山）谋捐关东。"
+        },
+        {
+          "id": "patch_tianheng_sanqi_205",
+          "label": "田横复定三齐",
+          "fromFaction": "西楚",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "polygon",
+          "polygon": [
+            [
+              117.65,
+              35.38
+            ],
+            [
+              119.35,
+              35.42
+            ],
+            [
+              120.48,
+              36.45
+            ],
+            [
+              119.85,
+              37.35
+            ],
+            [
+              117.75,
+              37.28
+            ],
+            [
+              117.35,
+              36.25
+            ]
+          ],
+          "note": "田荣既殁，弟田横收散卒数万起城阳（胡注考为城阳国治、春秋莒故墟，今山东莒县），四月立荣子田广为齐王拒楚，连战牵制项羽主力；及项羽回救彭城，田横击走楚所立齐王田假，遂复定三齐之地。",
+          "prespoilerFromYear": -205,
+          "settledUntilYear": -205
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "外黄",
+          "toPlace": "彭城",
+          "label": "汉率联军东入彭城"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "城阳",
+          "toPlace": "胡陵",
+          "label": "项羽三万精骑奔袭"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "胡陵",
+          "toPlace": "彭城",
+          "label": "出胡陵经萧破彭城"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "相跟着涌入水、泗水，死了十几万人",
+          "相跟着涌入谷水、泗水，死了十几万人"
+        ],
+        [
+          "尾随到灵壁东面的瞧水边上",
+          "尾随到灵璧东面的睢水边上"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "tian_rong",
+          "surfaceForms": [
+            "荣"
+          ],
+          "roleInBeat": "弟田横起兵城阳，夏四月立荣子田广为齐王以拒楚"
+        },
+        {
+          "personId": "tian_heng",
+          "surfaceForms": [
+            "横"
+          ],
+          "roleInBeat": "田荣弟，收散卒数万起城阳，四月立荣子广为齐王拒楚，旋乘项羽南救彭城击走田假、复定三齐"
+        },
+        {
+          "personId": "tian_guang",
+          "surfaceForms": [
+            "广"
+          ],
+          "roleInBeat": "田荣之子，夏四月为叔父田横拥立于城阳为齐王以拒楚"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王",
+            "楚王"
+          ],
+          "roleInBeat": "留战齐地闻汉入彭城，亲以三万精兵自鲁出胡陵至萧奔袭大破五十六万汉军于彭城、睢水，收太公吕后为质；因九江王布称病不佐而数使诮让"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "乘项羽击齐率五十六万诸侯兵收彭越入彭城置酒高会，遭项羽三万精骑奔袭大败于睢水，遇大风脱遁至下邑，纳张良捐关东之谋并遣随何使九江"
+        },
+        {
+          "personId": "peng_yue",
+          "surfaceForms": [
+            "彭将军"
+          ],
+          "roleInBeat": "将兵三万余人于外黄归汉，拜魏相国擅将兵略定梁地；下邑之谋张良荐为可急使破楚三人之一"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "西魏王豹"
+          ],
+          "roleInBeat": "汉王称其真魏后，乃拜彭越为魏相国略梁地"
+        },
+        {
+          "personId": "liu_taigong",
+          "surfaceForms": [
+            "太公"
+          ],
+          "roleInBeat": "与吕后随审食其间行求汉王，反遇楚军被执置项王军中为质"
+        },
+        {
+          "personId": "sima_xin",
+          "surfaceForms": [
+            "塞王欣"
+          ],
+          "roleInBeat": "汉军彭城大败后，亡汉复降楚"
+        },
+        {
+          "personId": "dong_yi",
+          "surfaceForms": [
+            "翟王翳"
+          ],
+          "roleInBeat": "汉军彭城大败后，亡汉复降楚"
+        },
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "九江王布",
+            "九江王",
+            "布"
+          ],
+          "roleInBeat": "楚枭将与项王有隙，击齐及彭城之役再称病不往，遭楚王诮让愈恐；下邑之谋张良首荐，汉王遣随何往说倍楚"
+        }
+      ]
+    },
+    "tj_v009_b09": {
+      "title": "荥阳京索破楚骑筑甬道取敖仓、水灌废丘灭章邯定雍地与萧何守关中",
+      "shortTitle": "京索拒楚·水灌废丘",
+      "eraLabel": "汉高帝二年 · 夏五月—秋八月",
+      "places": [
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "京",
+          "resolvedCoord": [
+            113.46,
+            34.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "敖仓",
+          "resolvedCoord": [
+            113.35,
+            34.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "废丘",
+          "resolvedCoord": [
+            108.53,
+            34.28
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_feiqiu_yong_han_205",
+          "label": "灌废丘尽定雍地",
+          "fromFaction": "三秦",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              107.05,
+              34.05
+            ],
+            [
+              108.78,
+              34.02
+            ],
+            [
+              108.92,
+              34.58
+            ],
+            [
+              108.35,
+              35.95
+            ],
+            [
+              107.25,
+              35.98
+            ],
+            [
+              106.88,
+              34.85
+            ]
+          ],
+          "note": "前205年夏六月，汉王还栎阳立太子盈，汉兵引水灌废丘（今陕西兴平东南），废丘降而雍王章邯自杀；汉尽定雍地，置中地、北地、陇西三郡，关中三秦全平，萧何留守关中计户转漕以供荥阳前线。",
+          "prespoilerFromYear": -205,
+          "settledUntilYear": -205
+        },
+        {
+          "id": "patch_xingyang_jingsuo_han_205",
+          "label": "荥阳京索拒楚",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "荥阳",
+          "radiusKm": 65,
+          "note": "五月汉王收败军会荥阳，萧何发关中老弱未傅者赴援；楚军自彭城西追战于荥阳东南京、索间，汉拜灌婴及故秦骑士李必、骆甲破楚骑于荥阳东，复筑甬道属河取敖仓粟，阻楚西进，成荥阳相持之局。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "彭城",
+          "toPlace": "京",
+          "label": "楚军西追战京索"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "荥阳",
+          "label": "萧何发兵援荥阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "废丘",
+          "label": "水灌废丘灭章邯"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "虽具有尾生、孝已那样守信义、重孝顺的品行",
+          "虽具有尾生、孝己那样守信义、重孝顺的品行"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "五月收败军会荥阳，拜灌婴、李必、骆甲破楚骑并筑甬道取敖仓粟；释陈平盗嫂受金之疑拜护军中尉，六月还栎阳立子盈为太子、引水灌废丘灭章邯，八月还荥阳命萧何守关中"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "平"
+          ],
+          "roleInBeat": "遭周勃、灌婴等谗其盗嫂受金，得魏无知力辩并自陈项王不能信人及受金为资之情，汉王乃谢而厚赐，拜护军中尉尽护诸将"
+        },
+        {
+          "personId": "wei_wuzhi",
+          "surfaceForms": [
+            "无知"
+          ],
+          "roleInBeat": "因荐陈平遭汉王召让，力辩所言者能而非行、奇谋之士足以利国家，遂解汉王对陈平之疑"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "陈平自陈项王不能信人，所任爱非诸项即妻之昆弟，虽有奇士不能用"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "魏王豹"
+          ],
+          "roleInBeat": "谒归视亲疾，至魏则绝河津反汉归楚"
+        },
+        {
+          "personId": "liu_ying_hui",
+          "surfaceForms": [
+            "子盈",
+            "太子"
+          ],
+          "roleInBeat": "六月壬午汉王还栎阳立为太子；八月汉王如荥阳，命萧何守关中侍太子"
+        }
+      ]
+    },
+    "tj_v009_b10": {
+      "title": "韩信陈船临晋木罂渡夏阳袭安邑虏魏王豹与后九月破代禽夏说于阏与",
+      "shortTitle": "木罂渡河·韩信灭魏",
+      "eraLabel": "汉高帝二年 · 秋八月—九月",
+      "places": [
+        {
+          "name": "临晋",
+          "resolvedCoord": [
+            110.12,
+            34.77
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蒲坂",
+          "resolvedCoord": [
+            110.31,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夏阳",
+          "resolvedCoord": [
+            110.44,
+            35.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安邑",
+          "resolvedCoord": [
+            111.174,
+            35.184
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阏与",
+          "resolvedCoord": [
+            113.56,
+            37.33
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hanxin_wei_hedong_205",
+          "label": "韩信灭魏定河东",
+          "fromFaction": "魏",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              110.24,
+              34.8
+            ],
+            [
+              111.75,
+              34.95
+            ],
+            [
+              112.48,
+              35.42
+            ],
+            [
+              113.38,
+              36.18
+            ],
+            [
+              113.15,
+              38.05
+            ],
+            [
+              111.85,
+              38.12
+            ],
+            [
+              110.55,
+              36.05
+            ]
+          ],
+          "note": "魏王豹既叛汉绝河津、盛兵蒲坂（今山西永济西南）以塞临晋（今陕西大荔东南），韩信乃陈船临晋益为疑兵，而遣伏兵自夏阳（今陕西韩城南，故少梁）以木罂渡河奇袭安邑；九月击虏魏豹传诣荥阳，悉定魏地，置河东、上党、太原三郡。",
+          "prespoilerFromYear": -205,
+          "settledUntilYear": -205
+        },
+        {
+          "id": "patch_hanxin_yuyu_dai_205",
+          "label": "破代兵禽夏说",
+          "fromFaction": "赵",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "阏与",
+          "radiusKm": 60,
+          "note": "陈余既觉张耳未死乃背汉；韩信定魏后请兵三万与张耳东进北击赵、代，后九月破代军、禽代相国夏说于阏与（今山西和顺西），打开北翼战略通道，汉王复数收其精兵诣荥阳距楚。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "临晋",
+          "toPlace": "蒲坂",
+          "label": "陈船临晋佯渡牵敌"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "夏阳",
+          "toPlace": "安邑",
+          "label": "木罂渡夏阳袭安邑"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "安邑",
+          "toPlace": "阏与",
+          "label": "北进破代禽夏说"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "遣郦食其说魏王豹不听，乃拜韩信为左丞相与灌婴、曹参击魏，精评魏将柏直、冯敬、项它皆非敌手；定魏后许信请兵三万与张耳北击赵代，并收其精兵诣荥阳距楚"
+        },
+        {
+          "personId": "li_yiji",
+          "surfaceForms": [
+            "食其",
+            "郦生"
+          ],
+          "roleInBeat": "受汉王遣说魏王豹不听，归报魏大将柏直、骑将冯敬、步卒将项它名氏于汉王及韩信"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "魏王豹",
+            "魏王",
+            "豹"
+          ],
+          "roleInBeat": "怨汉王慢侮骂詈诸侯群臣如骂奴，拒郦食其招降而盛兵蒲坂塞临晋；遭韩信夏阳木罂渡河奇袭安邑，九月败被虏传诣荥阳"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "roleInBeat": "拜左丞相与灌婴、曹参击魏，陈船临晋益为疑兵，暗以木罂自夏阳渡河袭安邑，九月虏魏王豹悉定魏地；复请兵三万与张耳东出北击赵代，后九月破代兵禽夏说于阏与"
+        }
+      ]
+    }
+  }
+}

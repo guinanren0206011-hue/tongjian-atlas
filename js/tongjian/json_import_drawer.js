@@ -129,6 +129,12 @@
       if (!Number.isInteger(b.year) || b.year === 0 || b.year < -403 || b.year > 2026) {
         errors.push(`${p}.year 须为 [-403, 2026] 非零整数`);
       }
+      if (
+        b.baseMapYear !== undefined &&
+        (!Number.isInteger(b.baseMapYear) || b.baseMapYear === 0 || b.baseMapYear < -403 || b.baseMapYear > 2026)
+      ) {
+        errors.push(`${p}.baseMapYear 须为 [-403, 2026] 非零整数`);
+      }
       if (typeof b.eraLabel !== 'string' || !b.eraLabel.trim()) errors.push(`${p}.eraLabel 缺失`);
       if (typeof b.title !== 'string' || !b.title.trim()) errors.push(`${p}.title 缺失`);
       if (!Array.isArray(b.segments) || !b.segments.some((s) => s && s.type === 'text' && typeof s.content === 'string' && s.content.trim())) {

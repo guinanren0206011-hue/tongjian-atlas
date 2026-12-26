@@ -93,6 +93,61 @@ const FORBIDDEN_GLOBAL_FORMS = new Set([
   '陈王',
   '子鱼',
   '王建',
+  '怀王',
+  '楚王',
+  '赵王',
+  '齐王',
+  '魏王',
+  '韩王',
+  '秦王',
+  '赵成',
+  '食其',
+  '去疾',
+  '丞相',
+  '先帝',
+  '马服',
+  '隐王',
+  '假王',
+  '赵君',
+  '张君',
+  '陈将军',
+  '吕将军',
+  '高',
+  '斯',
+  '梁',
+  '乐',
+  '燕王',
+  '太公',
+  '太子',
+  '无知',
+  '信',
+  '平',
+  '何',
+  '良',
+  '余',
+  '耳',
+  '羽',
+  '陵',
+  '广',
+  '昌',
+  '安',
+  '布',
+  '横',
+  '荣',
+  '豹',
+  '越',
+  '哙',
+  '伯',
+  '庄',
+  '欣',
+  '翳',
+  '卬',
+  '芮',
+  '荼',
+  '巿',
+  '章将军',
+  '彭将军',
+  '陈孺子',
 ]);
 
 const DEV_JARGON_RE =
@@ -119,6 +174,8 @@ const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   平阳: '晋河东平阳/今山西临汾 (tj_v001..v5) vs 赵魏郡平阳/今河北临漳西 (tj_v006_b22/b23)',
   武城: '秦魏河西武城/今陕西华州东 (tj_v001..v5) vs 赵邺县武城/今河北磁县西南 (tj_v006_b23)',
   丹阳: '楚丹阳/今河南淅川 (tj_v003_b09) vs 秦鄣郡丹阳县/今安徽当涂东 (tj_v007_b17)',
+  安阳: '魏/赵相州安阳/今河南安阳 (tj_v006_b20) vs 宋州己氏楚丘安阳故城/今山东曹县东南 (tj_v008_b06/b07)',
+  城阳: '济阴郡城阳/今山东菏泽东北 (tj_v009_b06) vs 城阳国·春秋莒故墟/今山东莒县 (tj_v009_b08)',
 });
 
 function readJson(relPath) {
@@ -176,11 +233,27 @@ function main() {
     data: readJson(spec.url),
   }));
   const vol2DemoObj = readJson('data/tongjian/vol_002_demo.json');
-  const factionsObj = readJson('data/tongjian/factions_zhanguo.json');
-  const personsObj = readJson('data/tongjian/persons_zhanguo.json');
+  const factionRegistryPaths =
+    Array.isArray(CatalogData.FACTION_REGISTRIES) && CatalogData.FACTION_REGISTRIES.length
+      ? CatalogData.FACTION_REGISTRIES
+      : ['data/tongjian/factions_zhanguo.json'];
+  const personRegistryPaths =
+    Array.isArray(CatalogData.PERSON_REGISTRIES) && CatalogData.PERSON_REGISTRIES.length
+      ? CatalogData.PERSON_REGISTRIES
+      : ['data/tongjian/persons_zhanguo.json'];
+  const factionShards = factionRegistryPaths.map((rel) => ({ rel, label: path.basename(rel), data: readJson(rel) }));
+  const personShards = personRegistryPaths.map((rel) => ({ rel, label: path.basename(rel), data: readJson(rel) }));
 
-  const persons = personsObj.persons;
-  const factions = factionsObj.factions;
+  const persons = [];
+  const seenCrossShardPersonIds = new Set();
+  for (const shard of personShards) {
+    for (const p of shard.data.persons || []) {
+      assert(!seenCrossShardPersonIds.has(p.id), `Duplicate person ID "${p.id}" across shards (${shard.label})`);
+      seenCrossShardPersonIds.add(p.id);
+      persons.push(p);
+    }
+  }
+  const factions = factionShards.flatMap((s) => s.data.factions || []);
   const allBeats = liveVolumes.flatMap((entry) => entry.data.beats);
   const personById = new Map(persons.map((p) => [p.id, p]));
   const beatById = new Map(allBeats.map((b) => [b.id, b]));
@@ -207,15 +280,13 @@ function main() {
     return `${CatalogData.VOLUMES_CATALOG.length} vols, ${CatalogData.BEATS_INDEX.length} beats, ${CatalogData.STATS.totalHuNotes} Hu notes`;
   });
 
-  const totalDatasets = liveVolumes.length + 3;
+  const totalDatasets = liveVolumes.length + 1 + factionShards.length + personShards.length;
   check(`2. Schema validation across all ${totalDatasets} canonical datasets`, () => {
     const checks = liveVolumes
       .map((entry) => [entry.label, Schema.validateVolume(entry.data)])
-      .concat([
-        ['vol_002_demo.json', Schema.validateVolume(vol2DemoObj)],
-        ['factions_zhanguo.json', Schema.validateFactionWikiCollection(factionsObj)],
-        ['persons_zhanguo.json', Schema.validatePersonWikiCollection(personsObj)],
-      ]);
+      .concat([['vol_002_demo.json', Schema.validateVolume(vol2DemoObj)]])
+      .concat(factionShards.map((s) => [s.label, Schema.validateFactionWikiCollection(s.data)]))
+      .concat(personShards.map((s) => [s.label, Schema.validatePersonWikiCollection(s.data)]));
     for (const [label, res] of checks) {
       assert.strictEqual(
         res.valid,
@@ -1148,7 +1219,124 @@ function main() {
       assert(v7b18.tags.some((t) => t.id === 'tian_dan_qi_rebel' && t.surface === '田儋'), 'tj_v007_b18 田儋 must map to tian_dan_qi_rebel');
       assert(v7b18.html.includes('高枕') && v7b18.html.includes('公子高'), 'tj_v007_b18 高枕 & 公子高 must remain plain text');
 
-      return '59 critical homonym beats verified (Vols 1-7)';
+      // Vol 8 beat-scoped homonym & entity disambiguation invariants (all 10 same-year multi-beats)
+      const v8b01 = renderBeatTags(beatById.get('tj_v008_b01'), personById);
+      assert(v8b01.tags.some((t) => t.id === 'zhou_wen' && t.surface === '周章'), 'tj_v008_b01 周章 must map to zhou_wen');
+      assert(v8b01.tags.some((t) => t.id === 'wu_guang' && t.surface === '吴叔'), 'tj_v008_b01 吴叔 must map to wu_guang');
+      assert(v8b01.tags.some((t) => t.id === 'li_liang' && t.surface === '李良'), 'tj_v008_b01 李良 must map to li_liang');
+      assert(v8b01.tags.some((t) => t.id === 'wu_chen' && t.surface === '赵王'), 'tj_v008_b01 赵王 must map to wu_chen');
+      assert(v8b01.tags.some((t) => t.id === 'chen_yu' && t.surface === '陈余'), 'tj_v008_b01 陈余 (OCR-fixed) must map to chen_yu');
+
+      const v8b02 = renderBeatTags(beatById.get('tj_v008_b02'), personById);
+      assert(v8b02.tags.some((t) => t.id === 'zhuang_jia' && t.surface === '庄贾'), 'tj_v008_b02 庄贾 must map to zhuang_jia');
+      assert(v8b02.tags.some((t) => t.id === 'lv_chen' && t.surface === '吕臣'), 'tj_v008_b02 吕臣 must map to lv_chen');
+      assert(v8b02.tags.some((t) => t.id === 'zhao_xie' && t.surface === '赵歇'), 'tj_v008_b02 赵歇 must map to zhao_xie');
+      assert(v8b02.tags.some((t) => t.id === 'yong_chi' && t.surface === '雍齿'), 'tj_v008_b02 雍齿 must map to yong_chi');
+
+      const v8b03 = renderBeatTags(beatById.get('tj_v008_b03'), personById);
+      assert(v8b03.tags.some((t) => t.id === 'chu_huaiwang_xin' && t.surface === '楚怀王'), 'tj_v008_b03 楚怀王 must map to chu_huaiwang_xin');
+      assert(!v8b03.tags.some((t) => t.id === 'chu_huaiwang'), 'tj_v008_b03 must NOT mislink Warring States chu_huaiwang');
+      assert(v8b03.html.includes('自怀王入秦不反') && v8b03.html.includes('梁地'), 'tj_v008_b03 自怀王入秦不反 & 梁地 must remain plain text');
+      assert(v8b03.tags.some((t) => t.id === 'xiang_liang' && t.surface === '武信君'), 'tj_v008_b03 武信君 must map to xiang_liang');
+      assert(v8b03.tags.some((t) => t.id === 'fan_zeng' && t.surface === '范增'), 'tj_v008_b03 范增 must map to fan_zeng');
+      assert(v8b03.tags.some((t) => t.id === 'ying_bu' && t.surface === '黥布'), 'tj_v008_b03 黥布 must map to ying_bu');
+
+      const v8b04 = renderBeatTags(beatById.get('tj_v008_b04'), personById);
+      assert(v8b04.tags.some((t) => t.id === 'xiang_liang' && t.surface === '武信君'), 'tj_v008_b04 武信君 must map to xiang_liang');
+      assert(v8b04.tags.some((t) => t.id === 'tian_rong' && t.surface === '田荣'), 'tj_v008_b04 田荣 must map to tian_rong');
+      assert(v8b04.tags.some((t) => t.id === 'feng_quji' && t.surface === '冯去疾'), 'tj_v008_b04 冯去疾 must map to feng_quji');
+      assert(v8b04.tags.filter((t) => t.id === 'li_si' && t.surface === '丞相').length >= 1, 'tj_v008_b04 丞相 must map to li_si');
+      assert(v8b04.html.includes('右丞相') && v8b04.html.includes('齐王假'), 'tj_v008_b04 右丞相 & 齐王假 must remain intact');
+
+      const v8b05 = renderBeatTags(beatById.get('tj_v008_b05'), personById);
+      assert(v8b05.tags.some((t) => t.id === 'li_you' && t.surface === '李由'), 'tj_v008_b05 李由 must map to li_you');
+      assert(v8b05.tags.some((t) => t.id === 'song_yi' && t.surface === '宋义'), 'tj_v008_b05 宋义 must map to song_yi');
+      assert(v8b05.tags.some((t) => t.id === 'wang_li' && t.surface === '王离'), 'tj_v008_b05 王离 must map to wang_li');
+      assert(v8b05.tags.some((t) => t.id === 'wei_bao' && t.surface === '魏豹'), 'tj_v008_b05 魏豹 must map to wei_bao');
+
+      const v8b06 = renderBeatTags(beatById.get('tj_v008_b06'), personById);
+      assert(v8b06.tags.some((t) => t.id === 'xiang_yu' && t.surface === '籍'), 'tj_v008_b06 籍 must map to xiang_yu');
+      assert(v8b06.tags.some((t) => t.id === 'song_yi' && t.surface === '宋义'), 'tj_v008_b06 宋义 must map to song_yi');
+      assert(v8b06.tags.some((t) => t.id === 'qi_wangjian' && t.surface === '齐王建'), 'tj_v008_b06 齐王建 must map to qi_wangjian');
+
+      const v8b07 = renderBeatTags(beatById.get('tj_v008_b07'), personById);
+      assert(v8b07.tags.some((t) => t.id === 'song_yi' && t.surface === '卿子冠军'), 'tj_v008_b07 卿子冠军 must map to song_yi');
+      assert(v8b07.tags.some((t) => t.id === 'ying_bu' && t.surface === '当阳君'), 'tj_v008_b07 当阳君 must map to ying_bu');
+      assert(v8b07.tags.some((t) => t.id === 'peng_yue' && t.surface === '彭越'), 'tj_v008_b07 彭越 must map to peng_yue');
+      assert(v8b07.tags.filter((t) => t.id === 'li_yiji' && t.surface === '郦生').length === 15, 'tj_v008_b07 郦生 must map 15x to li_yiji');
+
+      const v8b08 = renderBeatTags(beatById.get('tj_v008_b08'), personById);
+      assert(!v8b08.tags.some((t) => t.id === 'wang_ling_qin'), 'tj_v008_b08 襄侯王陵 must NOT mislink to Warring States wang_ling_qin');
+      assert(v8b08.tags.some((t) => t.id === 'wu_rui' && t.surface === '番君'), 'tj_v008_b08 番君 must map to wu_rui');
+
+      const v8b09 = renderBeatTags(beatById.get('tj_v008_b09'), personById);
+      assert(v8b09.tags.some((t) => t.id === 'sima_xin' && t.surface === '长史欣'), 'tj_v008_b09 长史欣 must map to sima_xin');
+      assert(v8b09.tags.some((t) => t.id === 'bai_qi' && t.surface === '白起'), 'tj_v008_b09 白起 citation must map to bai_qi');
+
+      const v8b10 = renderBeatTags(beatById.get('tj_v008_b10'), personById);
+      assert(!v8b10.tags.some((t) => t.id === 'gongzi_cheng_zhao'), 'tj_v008_b10 郎中令赵成 must NOT mislink to Warring States gongzi_cheng_zhao');
+      assert(v8b10.html.includes('不乐') && v8b10.html.includes('乐母'), 'tj_v008_b10 不乐 & 乐母 must remain plain text');
+      assert(v8b10.tags.some((t) => t.id === 'yan_le' && t.surface === '阎乐'), 'tj_v008_b10 阎乐 must map to yan_le');
+      assert(v8b10.tags.some((t) => t.id === 'lu_jia' && t.surface === '陆贾'), 'tj_v008_b10 陆贾 must map to lu_jia');
+      assert(v8b10.tags.filter((t) => t.id === 'zi_ying' && t.surface === '子婴').length === 8, 'tj_v008_b10 子婴 must map 8x to zi_ying');
+
+      // Vol 9 beat-scoped homonym & entity disambiguation invariants (all 10 Chu-Han beats)
+      const v9b01 = renderBeatTags(beatById.get('tj_v009_b01'), personById);
+      assert(v9b01.tags.some((t) => t.id === 'jia_yi' && t.surface === '贾谊'), 'tj_v009_b01 贾谊 must map to jia_yi');
+      assert(v9b01.tags.some((t) => t.id === 'xiao_he' && t.surface === '萧何'), 'tj_v009_b01 萧何 must map to xiao_he');
+      assert(v9b01.html.includes('不为秦王'), 'tj_v009_b01 不为秦王 must stay plain text');
+
+      const v9b02 = renderBeatTags(beatById.get('tj_v009_b02'), personById);
+      assert(v9b02.tags.some((t) => t.id === 'xiang_bo' && t.surface === '项伯'), 'tj_v009_b02 项伯 must map to xiang_bo');
+      assert(v9b02.tags.some((t) => t.id === 'xiang_zhuang' && t.surface === '项庄'), 'tj_v009_b02 项庄 must map to xiang_zhuang');
+      assert(v9b02.tags.some((t) => t.id === 'fan_kuai' && t.surface === '樊哙'), 'tj_v009_b02 樊哙 must map to fan_kuai');
+      assert(v9b02.tags.some((t) => t.id === 'cao_wushang' && t.surface === '曹无伤'), 'tj_v009_b02 曹无伤 must map to cao_wushang');
+      assert(v9b02.html.includes('籍吏民'), 'tj_v009_b02 籍吏民 must not mislink to xiang_yu');
+
+      const v9b03 = renderBeatTags(beatById.get('tj_v009_b03'), personById);
+      assert(v9b03.tags.some((t) => t.id === 'han_sheng' && t.surface === '韩生'), 'tj_v009_b03 韩生 must map to han_sheng');
+      assert(v9b03.tags.some((t) => t.id === 'xiang_yu' && t.surface === '西楚霸王'), 'tj_v009_b03 西楚霸王 must map to xiang_yu');
+      assert(v9b03.html.includes('沐猴而冠耳'), 'tj_v009_b03 沐猴而冠耳 must not mislink to zhang_er');
+
+      const v9b04 = renderBeatTags(beatById.get('tj_v009_b04'), personById);
+      assert(!v9b04.tags.some((t) => t.id === 'wei_ran'), 'tj_v009_b04 废以为穰侯 must NOT mislink to Warring States wei_ran');
+      assert(v9b04.tags.some((t) => t.id === 'han_cheng' && t.surface === '穰侯'), 'tj_v009_b04 穰侯 must map to han_cheng');
+      assert(v9b04.tags.filter((t) => t.id === 'han_xin').length >= 30, 'tj_v009_b04 韩信/信 must map >=30x to han_xin');
+      assert(!v9b04.tags.some((t) => t.id === 'han_wang_xin'), 'tj_v009_b04 must NOT tag han_wang_xin');
+
+      const v9b05 = renderBeatTags(beatById.get('tj_v009_b05'), personById);
+      assert(!v9b05.tags.some((t) => t.id === 'wang_ling_qin'), 'tj_v009_b05 王陵 must NOT mislink to Warring States wang_ling_qin');
+      assert(v9b05.tags.some((t) => t.id === 'wang_ling_han' && t.surface === '王陵'), 'tj_v009_b05 王陵 must map to wang_ling_han');
+      assert(v9b05.html.includes('陵母'), 'tj_v009_b05 陵母 must stay unsplit plain text');
+      assert(v9b05.tags.some((t) => t.id === 'zang_tu' && t.surface === '臧荼'), 'tj_v009_b05 臧荼 must map to zang_tu');
+
+      const v9b06 = renderBeatTags(beatById.get('tj_v009_b06'), personById);
+      assert(!v9b06.tags.some((t) => t.id === 'han_xin'), 'tj_v009_b06 韩襄王孙信 must NOT mislink to han_xin');
+      assert(v9b06.tags.filter((t) => t.id === 'han_wang_xin').length >= 3, 'tj_v009_b06 信/韩王 must map to han_wang_xin');
+      assert(v9b06.tags.some((t) => t.id === 'zhang_liang' && t.surface === '成信侯'), 'tj_v009_b06 成信侯 must map to zhang_liang');
+
+      const v9b07 = renderBeatTags(beatById.get('tj_v009_b07'), personById);
+      assert(v9b07.tags.some((t) => t.id === 'chen_ping' && t.surface === '陈平'), 'tj_v009_b07 陈平 must map to chen_ping');
+      assert(v9b07.tags.some((t) => t.id === 'dong_gong' && t.surface === '三老董公'), 'tj_v009_b07 三老董公 must map to dong_gong');
+      assert(v9b07.html.includes('弟平'), 'tj_v009_b07 雍王弟平 must stay unsplit from chen_ping');
+
+      const v9b08 = renderBeatTags(beatById.get('tj_v009_b08'), personById);
+      assert(v9b08.tags.some((t) => t.id === 'xiahou_ying' && t.surface === '滕公'), 'tj_v009_b08 滕公 must map to xiahou_ying');
+      assert(v9b08.tags.some((t) => t.id === 'liu_ying_hui' && t.surface === '孝惠'), 'tj_v009_b08 孝惠 must map to liu_ying_hui');
+      assert(v9b08.tags.some((t) => t.id === 'lv_zhi' && t.surface === '吕后'), 'tj_v009_b08 吕后 must map to lv_zhi');
+      assert(v9b08.tags.some((t) => t.id === 'sui_he' && t.surface === '随何'), 'tj_v009_b08 随何 must map to sui_he');
+
+      const v9b09 = renderBeatTags(beatById.get('tj_v009_b09'), personById);
+      assert(v9b09.tags.some((t) => t.id === 'guan_ying' && t.surface === '灌婴'), 'tj_v009_b09 灌婴 must map to guan_ying');
+      assert(v9b09.tags.some((t) => t.id === 'zhou_bo' && t.surface === '周勃'), 'tj_v009_b09 周勃 must map to zhou_bo');
+      assert(v9b09.tags.some((t) => t.id === 'wei_wuzhi' && t.surface === '魏无知'), 'tj_v009_b09 魏无知 must map to wei_wuzhi');
+      assert(v9b09.html.includes('不信臣'), 'tj_v009_b09 不信臣 must remain plain text');
+
+      const v9b10 = renderBeatTags(beatById.get('tj_v009_b10'), personById);
+      assert(v9b10.tags.filter((t) => t.id === 'han_xin').length >= 10, 'tj_v009_b10 韩信/信 must map >=10x to han_xin');
+      assert(v9b10.tags.some((t) => t.id === 'xia_yue' && t.surface === '夏说'), 'tj_v009_b10 夏说 must map to xia_yue');
+
+      return '79 critical homonym beats verified (Vols 1-9)';
     }
   );
 
@@ -1646,6 +1834,220 @@ function main() {
       Overlay.computePreConquestMasks(v7b07, v7Beats).length,
       0,
       'Vol 7 -221 must not paste prespoiler Hetao/Nanyue/Zhangchu stickers over s_qin_a'
+    );
+
+    const v9Beats = liveVolumes.find((v) => v.spec.volume === 9).data.beats;
+    const v9b01 = v9Beats.find((b) => b.id === 'tj_v009_b01');
+    const v9b02 = v9Beats.find((b) => b.id === 'tj_v009_b02');
+    const v9b03 = v9Beats.find((b) => b.id === 'tj_v009_b03');
+    assert.strictEqual(v9b01.year, -206, 'tj_v009_b01 chronicle year must stay -206');
+    assert.strictEqual(v9b01.baseMapYear, -207, 'tj_v009_b01 must carry baseMapYear === -207');
+    assert.strictEqual(v9b02.year, -206, 'tj_v009_b02 chronicle year must stay -206');
+    assert.strictEqual(v9b02.baseMapYear, -207, 'tj_v009_b02 must carry baseMapYear === -207');
+    assert.strictEqual(Schema.resolveBeatBaseMapYear(v9b01), -207);
+    assert.strictEqual(Schema.resolveBeatBaseMapYear(v9b02), -207);
+    assert.strictEqual(Schema.resolveBeatBaseMapYear(v9b03), -206);
+    assert.strictEqual(Reader.resolveBeatBaseMapYear(v9b01), -207);
+    assert.strictEqual(Reader.resolveBeatBaseMapYear(v9b03), -206);
+    assert.strictEqual(
+      Overlay.computePreConquestMasks(v9b01, v9Beats).filter(
+        (m) => m.faction === '三秦' || m.faction === '西楚'
+      ).length,
+      0,
+      'Vol 9 b01 (-207 base map) must emit 0 prespoiler masks from 三秦/西楚'
+    );
+    assert.deepStrictEqual(
+      Overlay.computeSettledPatches(-206, v9b02, v9Beats).map((p) => p.sourcePatchId),
+      ['patch_guanzhong_han_206'],
+      'Vol 9 b02 (-207 base map) must settle b01 patch_guanzhong_han_206'
+    );
+    assert.strictEqual(
+      Overlay.computeSettledPatches(-206, v9b03, v9Beats).filter(
+        (p) =>
+          p.sourcePatchId === 'patch_guanzhong_han_206' ||
+          p.sourcePatchId === 'patch_xianyang_sack_chu_206'
+      ).length,
+      0,
+      'Vol 9 b03 (-206 base map) must emit 0 stale -207 patches from b01/b02'
+    );
+
+    assert.deepStrictEqual(Overlay.splitParentheticalCaption('楚(怀王·项羽)'), {
+      main: '楚',
+      sub: '(怀王·项羽)',
+    });
+    assert.deepStrictEqual(Overlay.splitParentheticalCaption('楚(张楚·怀王)'), {
+      main: '楚',
+      sub: '(张楚·怀王)',
+    });
+    assert.deepStrictEqual(Overlay.splitParentheticalCaption('楚（怀王 · 项羽）'), {
+      main: '楚',
+      sub: '（怀王 · 项羽）',
+    });
+    assert.strictEqual(Overlay.splitParentheticalCaption('周(东)'), null);
+    assert.strictEqual(Overlay.splitParentheticalCaption('秦'), null);
+
+    const holeSquare = {
+      type: 'Polygon',
+      coordinates: [
+        [
+          [0, 0],
+          [10, 0],
+          [10, 10],
+          [0, 10],
+          [0, 0],
+        ],
+        [
+          [3, 3],
+          [7, 3],
+          [7, 7],
+          [3, 7],
+          [3, 3],
+        ],
+      ],
+    };
+    assert.strictEqual(Overlay.pointInGeoShape(1.5, 1.5, holeSquare), true);
+    assert.strictEqual(Overlay.pointInGeoShape(5, 5, holeSquare), false);
+    assert.strictEqual(Overlay.pointInGeoShape(-1, 5, holeSquare), false);
+
+    const makeAtlasProjector = () => {
+      const RAD_TO_DEG = 180 / Math.PI;
+      const DEG_TO_RAD = Math.PI / 180;
+      const bounds = { west: 66, east: 142, south: 14, north: 55 };
+      const latToMerc = (lat) => Math.log(Math.tan(Math.PI * 0.25 + (Math.max(-85, Math.min(85, lat)) * DEG_TO_RAD) * 0.5));
+      const northMerc = latToMerc(bounds.north);
+      const spanLng = bounds.east - bounds.west;
+      const spanLat = (northMerc - latToMerc(bounds.south)) * RAD_TO_DEG;
+      const scale = Math.min(1000 / spanLng, 700 / spanLat);
+      const padX = (1000 - spanLng * scale) * 0.5;
+      const padY = (700 - spanLat * scale) * 0.5;
+      return {
+        toScreen(lng, lat) {
+          return [(lng - bounds.west) * scale + padX, (northMerc - latToMerc(lat)) * RAD_TO_DEG * scale + padY];
+        },
+        toGeo(x, y) {
+          const lng = (x - padX) / scale + bounds.west;
+          const merc = northMerc - (y - padY) / (scale * RAD_TO_DEG);
+          return [lng, (2 * Math.atan(Math.exp(merc)) - Math.PI * 0.5) * RAD_TO_DEG];
+        },
+      };
+    };
+    const atlasProj = makeAtlasProjector();
+    for (const [snapFile, expectedChuTitle] of [
+      ['data/atlas/qin/s_qin_c.geojson', '楚（张楚 · 怀王）'],
+      ['data/atlas/qin/s_qin_d.geojson', '楚（怀王 · 项羽）'],
+    ]) {
+      const snapGeo = readJson(snapFile);
+      const domFeats = snapGeo.features.filter(
+        (f) => f && f.properties && ['main', 'rival', 'protectorate'].includes(f.properties.role)
+      );
+      const chuFeat = domFeats.find((f) => f.properties.title === expectedChuTitle);
+      const qinFeat = domFeats.find((f) => f.properties.title === '秦');
+      assert(chuFeat && qinFeat, `${snapFile}: missing Chu or Qin feature`);
+      const chuAnchor = chuFeat.properties.anchor;
+      const qinAnchor = qinFeat.properties.anchor;
+      assert.strictEqual(Overlay.pointInGeoShape(chuAnchor[0], chuAnchor[1], chuFeat.geometry), true);
+      assert.strictEqual(Overlay.pointInGeoShape(qinAnchor[0], qinAnchor[1], chuFeat.geometry), false);
+      assert.strictEqual(Overlay.pointInGeoShape(qinAnchor[0], qinAnchor[1], qinFeat.geometry), true);
+
+      const rivalShapes = domFeats.filter((f) => f !== chuFeat).map((f) => f.geometry);
+      const [cx, cy] = atlasProj.toScreen(chuAnchor[0], chuAnchor[1]);
+
+      // Unstacked wide box bleeds west into Qin at anchor and must relocate cleanly with 0 Qin hits
+      const unstackedRes = Overlay.findContainedPolityLabelPos({
+        shape: chuFeat.geometry,
+        rivalShapes,
+        projector: atlasProj,
+        cx,
+        cy,
+        halfW: 48,
+        halfH: 9,
+      });
+      assert.strictEqual(unstackedRes.moved, true, `${snapFile}: unstacked Chu caption must move out of Qin`);
+      assert.strictEqual(unstackedRes.rivalHits, 0, `${snapFile}: unstacked Chu caption still touches rival`);
+      assert.strictEqual(unstackedRes.outsideHits, 0, `${snapFile}: unstacked Chu caption still leaves Chu`);
+
+      // Wrapped 2-line overview box must also relocate to 0 Qin hits and 0 outside hits
+      const wrappedRes = Overlay.findContainedPolityLabelPos({
+        shape: chuFeat.geometry,
+        rivalShapes,
+        projector: atlasProj,
+        cx,
+        cy,
+        halfW: 35,
+        halfH: 18,
+      });
+      assert.strictEqual(wrappedRes.moved, true, `${snapFile}: wrapped overview Chu caption must shift east of Qin border`);
+      assert.strictEqual(wrappedRes.rivalHits, 0, `${snapFile}: wrapped Chu caption touches Qin`);
+      assert.strictEqual(wrappedRes.outsideHits, 0, `${snapFile}: wrapped Chu caption leaves Chu`);
+      for (const dx of [-35 * 0.92, 0, 35 * 0.92]) {
+        for (const dy of [-18 * 0.75, 0, 18 * 0.75]) {
+          const [lng, lat] = atlasProj.toGeo(wrappedRes.x + dx, wrappedRes.y + dy);
+          assert.strictEqual(
+            Overlay.pointInGeoShape(lng, lat, qinFeat.geometry),
+            false,
+            `${snapFile}: sample point (${dx.toFixed(1)}, ${dy.toFixed(1)}) touched Qin`
+          );
+          assert.strictEqual(
+            Overlay.pointInGeoShape(lng, lat, chuFeat.geometry),
+            true,
+            `${snapFile}: sample point (${dx.toFixed(1)}, ${dy.toFixed(1)}) left Chu`
+          );
+        }
+      }
+    }
+
+    // Tiny enclave whose box always hits surrounding rival must not drift aimlessly
+    const tinyEnclave = {
+      type: 'Polygon',
+      coordinates: [[[112.4, 34.6], [112.6, 34.6], [112.6, 34.8], [112.4, 34.8], [112.4, 34.6]]],
+    };
+    const bigSurround = {
+      type: 'Polygon',
+      coordinates: [
+        [[110, 33], [115, 33], [115, 36], [110, 36], [110, 33]],
+        [[112.4, 34.6], [112.6, 34.6], [112.6, 34.8], [112.4, 34.8], [112.4, 34.6]],
+      ],
+    };
+    const [ex, ey] = atlasProj.toScreen(112.5, 34.7);
+    const enclaveRes = Overlay.findContainedPolityLabelPos({
+      shape: tinyEnclave,
+      rivalShapes: [bigSurround],
+      projector: atlasProj,
+      cx: ex,
+      cy: ey,
+      halfW: 16,
+      halfH: 10,
+    });
+    assert.strictEqual(enclaveRes.moved, false, 'Tiny enclave caption must not drift when containment cannot improve');
+
+    // Wrapped polity obstacle must be narrower and taller than unwrapped single-line obstacle in Node fallback
+    const makeMockCap = (wrapped) => ({
+      textContent: '楚(怀王·项羽)',
+      getAttribute(k) {
+        if (k === 'class') return 'polity-caption rival';
+        if (k === 'data-x') return '665.0';
+        if (k === 'data-y') return '461.0';
+        if (k === 'data-tj-wrapped') return wrapped ? '1' : null;
+        return null;
+      },
+    });
+    const makeMockDoc = (cap) => ({
+      getElementById(id) {
+        if (id === 'grp-polity-labels') {
+          return {
+            getAttribute: () => '',
+            querySelectorAll: () => [cap],
+          };
+        }
+        return null;
+      },
+    });
+    const rawObs = Overlay.collectBaseMapObstacles(makeMockDoc(makeMockCap(false)), { w: 500 }, 1440, 0.26)[0];
+    const wrapObs = Overlay.collectBaseMapObstacles(makeMockDoc(makeMockCap(true)), { w: 500 }, 1440, 0.26)[0];
+    assert(
+      wrapObs.maxX - wrapObs.minX < rawObs.maxX - rawObs.minX &&
+        wrapObs.maxY - wrapObs.minY > rawObs.maxY - rawObs.minY,
+      'Wrapped polity obstacle must have smaller width and larger height than single-line obstacle'
     );
 
     assert.strictEqual(Faction.normalizeFactionId('楚（张楚 · 怀王）'), 'chu_zhangchu');

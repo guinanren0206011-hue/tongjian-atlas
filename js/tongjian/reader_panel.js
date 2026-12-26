@@ -28,6 +28,10 @@
     typeof module === 'object' && module.exports
       ? require('./catalog_data.js')
       : (root && root.TongjianCatalogData) || null;
+  const SCHEMA =
+    typeof module === 'object' && module.exports
+      ? require('./schema.js')
+      : (root && root.TongjianSchema) || null;
 
   const DEFAULT_MIN_YEAR = -403;
   const DEFAULT_MAX_YEAR = 2026;
@@ -183,6 +187,23 @@
   function formatYearLabel(year) {
     if (!Number.isInteger(year) || year === 0) return '—';
     return year < 0 ? `公元前 ${-year} 年` : `公元 ${year} 年`;
+  }
+
+  function resolveBeatBaseMapYear(beat) {
+    const schemaMod = SCHEMA || (root && root.TongjianSchema);
+    if (schemaMod && typeof schemaMod.resolveBeatBaseMapYear === 'function') {
+      return schemaMod.resolveBeatBaseMapYear(beat);
+    }
+    if (!beat || typeof beat !== 'object' || Array.isArray(beat)) return null;
+    const isValidYear = (val) =>
+      typeof val === 'number' &&
+      Number.isInteger(val) &&
+      val !== 0 &&
+      val >= DEFAULT_MIN_YEAR &&
+      val <= DEFAULT_MAX_YEAR;
+    if (isValidYear(beat.baseMapYear)) return beat.baseMapYear;
+    if (isValidYear(beat.year)) return beat.year;
+    return null;
   }
 
   function stripShortTitleEdgePunct(raw) {
@@ -1415,9 +1436,9 @@
           window.clearInterval(state.atlasRetryTimer);
           state.atlasRetryTimer = null;
           if (typeof readyApp.stopAutoplay === 'function') readyApp.stopAutoplay();
-          readyApp.jumpToYear(state.currentYear, { revealScrubber: false });
-          if (typeof readyApp.closeMilestoneBalloon === 'function') readyApp.closeMilestoneBalloon();
           const curBeat = state.beats[state.currentIndex];
+          readyApp.jumpToYear(resolveBeatBaseMapYear(curBeat) || year || state.currentYear, { revealScrubber: false });
+          if (typeof readyApp.closeMilestoneBalloon === 'function') readyApp.closeMilestoneBalloon();
           if (curBeat) focusBeatOnMap(curBeat);
           if (state.els.panel) {
             state.els.panel.setAttribute('data-atlas-year', String(readyApp.year));
@@ -2132,7 +2153,7 @@
 
     state.mapSyncedToBeat = Boolean(syncMap);
     if (syncMap) {
-      syncAtlasToYear(beat.year, beat);
+      syncAtlasToYear(resolveBeatBaseMapYear(beat) || beat.year, beat);
     }
 
     if (emitEvent) {
@@ -3269,6 +3290,7 @@
     stepYear,
     findBeatIndexByYear,
     formatYearLabel,
+    resolveBeatBaseMapYear,
     formatBeatChipLabel,
     clampBeatIndex,
     resolveKeyboardBeatStep,
