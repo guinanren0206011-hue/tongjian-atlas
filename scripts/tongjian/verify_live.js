@@ -1473,6 +1473,10 @@ async function runSuite() {
     assert.strictEqual(vol8PersonCheck.xwClanHasGrandfather, true, 'chu_huaiwang_xin Clan Tree missing chu_huaiwang');
     console.log('[PASS] Vol 8 Person Wiki DOM disambiguation (-208 楚怀王熊心/武信君项梁, -207 郦生/卿子冠军/当阳君/王陵赵成隔离 + Wang/Chu 3-gen Clans & chu_xichu pill)');
 
+    const expectedTotalShards =
+      Array.isArray(CatalogData.PERSON_REGISTRIES) && CatalogData.PERSON_REGISTRIES.length
+        ? CatalogData.PERSON_REGISTRIES.length
+        : 3;
     const vol9PersonCheck = await cdp.evalExpr(`(async () => {
       const readLivePolities = () =>
         Array.from(document.querySelectorAll('#grp-polities .polity-shape:not(.neighbor)'))
@@ -1508,10 +1512,10 @@ async function runSuite() {
       const b03OverlayBaseMapYear = overlay ? overlay.getAttribute('data-base-map-year') : '';
 
       window.TongjianReader.selectBeat(3);
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 40; i++) {
         const ps = window.TongjianPersonDrawer.getState();
-        if (ps.loadedShardCount >= 2 && ps.personCount >= ${CatalogData.STATS.personCount}) break;
-        await new Promise((r) => setTimeout(r, 40));
+        if (ps.loadedShardCount >= ${expectedTotalShards} && ps.personCount >= ${CatalogData.STATS.personCount}) break;
+        await new Promise((r) => setTimeout(r, 50));
       }
       await new Promise((r) => setTimeout(r, 120));
       const shardState = window.TongjianPersonDrawer.getState();
@@ -1595,12 +1599,20 @@ async function runSuite() {
       vol9PersonCheck.b03Polities.includes('汉') && vol9PersonCheck.b03Polities.includes('三秦'),
       'Vol 9 b03 live snapshot polities must contain 汉 and 三秦: ' + JSON.stringify(vol9PersonCheck.b03Polities)
     );
-    assert.strictEqual(vol9PersonCheck.totalShardCount, 2, 'Expected 2 era person shards (zhanguo + qinhan)');
-    assert.strictEqual(vol9PersonCheck.loadedShardCount, 2, 'Entering Vol 9 must hydrate both person shards');
+    assert.strictEqual(
+      vol9PersonCheck.totalShardCount,
+      expectedTotalShards,
+      `Expected ${expectedTotalShards} era person shards (zhanguo + qinhan + xihan)`
+    );
+    assert.strictEqual(
+      vol9PersonCheck.loadedShardCount,
+      expectedTotalShards,
+      `Expected all ${expectedTotalShards} person shards hydrated by Vol 9 check`
+    );
     assert.strictEqual(
       vol9PersonCheck.personCount,
       CatalogData.STATS.personCount,
-      `Expected ${CatalogData.STATS.personCount} total merged persons across 2 shards, got ${vol9PersonCheck.personCount}`
+      `Expected ${CatalogData.STATS.personCount} total merged persons across ${expectedTotalShards} shards, got ${vol9PersonCheck.personCount}`
     );
     assert.strictEqual(vol9PersonCheck.b04WeiRan, 0, 'Vol 9 b04 废以为穰侯 must not mislink wei_ran');
     assert(vol9PersonCheck.b04RangHou.length >= 1 && vol9PersonCheck.b04RangHou.every((id) => id === 'han_cheng'), 'Vol 9 b04 穰侯 must map to han_cheng');
@@ -1614,7 +1626,7 @@ async function runSuite() {
     assert.strictEqual(vol9PersonCheck.hxHanPill, true, 'han_xin missing interactive han_empire faction pill');
     assert.strictEqual(vol9PersonCheck.lyClanHasFather && vol9PersonCheck.lyClanHasMother, true, 'liu_ying_hui Clan Tree missing liu_bang/lv_zhi');
     console.log(
-      `[PASS] Vol 9 Person Wiki & Unit H0 2-shard hydration (${CatalogData.STATS.personCount} persons, 穰侯/双韩信/双王陵 disambiguation, Han Xin journey & Han imperial Clan)`
+      `[PASS] Vol 9 Person Wiki & ${expectedTotalShards}-shard hydration (${CatalogData.STATS.personCount} persons, 穰侯/双韩信/双王陵 disambiguation, Han Xin journey & Han imperial Clan)`
     );
 
     const vol10PersonCheck = await cdp.evalExpr(`(async () => {
@@ -1690,6 +1702,17 @@ async function runSuite() {
 
       window.TongjianPersonDrawer.openPerson('liu_bang');
       const lbSvg = await waitForGraphSvg('ego', 800);
+      const allPersonsForLb = window.TongjianPersonDrawer.getPersons();
+      const lbPerson = allPersonsForLb.find((p) => p && p.id === 'liu_bang');
+      const lbNeighborIds = new Set();
+      if (lbPerson && Array.isArray(lbPerson.relations)) {
+        for (const r of lbPerson.relations) if (r && r.targetId && r.targetId !== 'liu_bang') lbNeighborIds.add(r.targetId);
+      }
+      for (const p of allPersonsForLb) {
+        if (!p || p.id === 'liu_bang' || !Array.isArray(p.relations)) continue;
+        if (p.relations.some((r) => r && r.targetId === 'liu_bang' && r.kind !== 'commentary')) lbNeighborIds.add(p.id);
+      }
+      const lbExpectedSpokes = lbNeighborIds.size;
       const lbIsDenseHub = Boolean(lbSvg && lbSvg.classList.contains('is-dense-hub'));
       const lbNodesAttr = lbSvg ? Number(lbSvg.getAttribute('data-nodes')) : 0;
       const lbSpokesAttr = lbSvg ? Number(lbSvg.getAttribute('data-spokes')) : 0;
@@ -1755,6 +1778,7 @@ async function runSuite() {
         lzClanHasLiMu: lzClanNodes.includes('li_mu'),
         lzLinHasHanXin: lzLinNodes.includes('han_xin'),
         lbIsDenseHub,
+        lbExpectedSpokes,
         lbNodesAttr,
         lbSpokesAttr,
         lbRenderedNodeCount: lbNodeRects.length,
@@ -1792,13 +1816,470 @@ async function runSuite() {
     assert.strictEqual(vol10PersonCheck.lzClanHasLiMu, true, 'li_zuoche Clan Tree missing li_mu');
     assert.strictEqual(vol10PersonCheck.lzLinHasHanXin, true, 'li_zuoche Teacher/Lineage Tree missing han_xin');
     assert.strictEqual(vol10PersonCheck.lbIsDenseHub, true, 'liu_bang Ego graph must carry svg.tj-pg-svg.is-dense-hub');
-    assert.strictEqual(vol10PersonCheck.lbSpokesAttr, 49, 'liu_bang Ego graph must have 49 neighbors');
-    assert.strictEqual(vol10PersonCheck.lbNodesAttr, 50, 'liu_bang Ego graph must have 50 nodes');
-    assert.strictEqual(vol10PersonCheck.lbRenderedNodeCount, 50, 'liu_bang Ego graph rendered rect count mismatch');
+    assert(
+      vol10PersonCheck.lbExpectedSpokes >= 49,
+      `liu_bang live relation count must be >= 49, got ${vol10PersonCheck.lbExpectedSpokes}`
+    );
+    assert.strictEqual(
+      vol10PersonCheck.lbSpokesAttr,
+      vol10PersonCheck.lbExpectedSpokes,
+      `liu_bang Ego graph must have ${vol10PersonCheck.lbExpectedSpokes} neighbors, got ${vol10PersonCheck.lbSpokesAttr}`
+    );
+    assert.strictEqual(
+      vol10PersonCheck.lbNodesAttr,
+      vol10PersonCheck.lbExpectedSpokes + 1,
+      `liu_bang Ego graph must have ${vol10PersonCheck.lbExpectedSpokes + 1} nodes, got ${vol10PersonCheck.lbNodesAttr}`
+    );
+    assert.strictEqual(
+      vol10PersonCheck.lbRenderedNodeCount,
+      vol10PersonCheck.lbExpectedSpokes + 1,
+      'liu_bang Ego graph rendered rect count mismatch'
+    );
     assert.strictEqual(vol10PersonCheck.lbNodeOverlaps, 0, 'liu_bang dense-hub Ego graph has node overlaps');
     assert.strictEqual(vol10PersonCheck.lbPillOverlaps, 0, 'liu_bang dense-hub Ego graph has pill overlaps');
     console.log(
-      '[PASS] Vol 10 Person Wiki DOM disambiguation (井陉/三信隔离/薛公/田光/蒯彻/鸿沟 + li_zuoche Clan/Lineage & liu_bang 49-neighbor dense-hub 0-overlap SVG)'
+      `[PASS] Vol 10 Person Wiki DOM disambiguation (井陉/三信隔离/薛公/田光/蒯彻/鸿沟 + li_zuoche Clan/Lineage & liu_bang ${vol10PersonCheck.lbExpectedSpokes}-neighbor dense-hub 0-overlap SVG)`
+    );
+
+    const vol11PersonCheck = await cdp.evalExpr(`(async () => {
+      const readLivePolities = () =>
+        Array.from(document.querySelectorAll('#grp-polities .polity-shape:not(.neighbor)'))
+          .map((el) => (el.getAttribute('data-polity-title') || '').trim())
+          .filter(Boolean);
+      const waitForPolities = async (predicate, maxMs = 2500) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const list = readLivePolities();
+          if (predicate(list)) return list;
+          await new Promise((r) => setTimeout(r, 60));
+        }
+        return readLivePolities();
+      };
+      const waitForGraphSvg = async (expectedView, maxMs = 800) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const svg = document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+          if (svg && (!expectedView || svg.getAttribute('data-view') === expectedView)) return svg;
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        return document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+      };
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_011.json', { initialIndex: 0, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v011_b01') break;
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      const b01Polities = await waitForPolities((list) => list.includes('西楚') && list.includes('汉'));
+      await new Promise((r) => setTimeout(r, 120));
+      const panel = document.getElementById('tj-reader-panel');
+      const overlay = document.getElementById('tongjian-overlay');
+      const b01CurrentYear = panel ? panel.getAttribute('data-current-year') : '';
+      const b01AtlasYear = panel ? panel.getAttribute('data-atlas-year') : '';
+      const b01OverlayBaseMapYear = overlay ? overlay.getAttribute('data-base-map-year') : '';
+      const b01Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b01HanWangXinTags = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_wang_xin"]').length;
+      const b01HanXinSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_xin"]').map((el) => el.getAttribute('data-surface'));
+      const b01SimaQian = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="sima_qian"]').length;
+      const b01YangXiong = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="yang_xiong"]').length;
+      const b01ZhouYin = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhou_yin"]').length;
+
+      window.TongjianReader.selectBeat(1);
+      const b02Polities = await waitForPolities((list) => list.includes('汉') && !list.includes('西楚'));
+      const b02CurrentYear = panel ? panel.getAttribute('data-current-year') : '';
+      const b02AtlasYear = panel ? panel.getAttribute('data-atlas-year') : '';
+      const b02OverlayBaseMapYear = overlay ? overlay.getAttribute('data-base-map-year') : '';
+
+      window.TongjianReader.selectBeat(2);
+      await new Promise((r) => setTimeout(r, 120));
+      const b03Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b03JiBuSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ji_bu"]').map((el) => el.getAttribute('data-surface'));
+      const b03YingBu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ying_bu"]').length;
+      const b03DingGong = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ding_gong"]').length;
+      const b03ZhuJia = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhu_jia"]').length;
+      const b03TianHeng = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="tian_heng"]').length;
+
+      window.TongjianReader.selectBeat(6);
+      await new Promise((r) => setTimeout(r, 120));
+      const b07Touman = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="touman_chanyu"]').length;
+      const b07ModuSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="modu_chanyu"]').map((el) => el.getAttribute('data-surface'));
+      const b07HanWangXin = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_wang_xin"]').length;
+      const b07HanXin = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_xin"]').length;
+
+      window.TongjianReader.selectBeat(8);
+      await new Promise((r) => setTimeout(r, 140));
+      const b09LouJingSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="lou_jing"]').map((el) => el.getAttribute('data-surface'));
+      const b09ModuSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="modu_chanyu"]').map((el) => el.getAttribute('data-surface'));
+      const b09ChenPing = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="chen_ping"]').length;
+      const b09Manqiu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="manqiu_chen"]').length;
+      const b09WangHuang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wang_huang"]').length;
+      const b09ZhaoLi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhao_li"]').length;
+
+      // Open xiongnu Faction Drawer (genealogy subtab at year -200 on tj_v011_b09)
+      window.TongjianFactionDrawer.openFaction('xiongnu', { subtab: 'genealogy' });
+      await new Promise((r) => setTimeout(r, 160));
+      const facView = document.getElementById('tj-faction-view');
+      const xiongnuFactionId = facView ? facView.getAttribute('data-active-faction') : '';
+      const xiongnuSubtab = facView ? facView.getAttribute('data-subtab') : '';
+      const xiongnuCurrentMonarch = facView ? facView.getAttribute('data-current-monarch') : '';
+      const xiongnuGenItems = Array.from(document.querySelectorAll('#tj-faction-view .tj-gen-item')).map((li) => ({
+        name: li.getAttribute('data-ruler-name') || '',
+        isCurrent: li.classList.contains('is-current'),
+        text: (li.textContent || '').trim(),
+      }));
+      window.TongjianFactionDrawer.closeFaction();
+      await new Promise((r) => setTimeout(r, 100));
+
+      // Open modu_chanyu Person Drawer -> verify Clan Tree contains touman_chanyu
+      window.TongjianPersonDrawer.openPerson('modu_chanyu');
+      await waitForGraphSvg(null, 800);
+      const mcClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (mcClanBtn) mcClanBtn.click();
+      const mcClanSvg = await waitForGraphSvg('clan', 600);
+      const mcClanNodes = mcClanSvg
+        ? Array.from(mcClanSvg.querySelectorAll('[data-node-id]')).map((el) => el.getAttribute('data-node-id'))
+        : [];
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b01CurrentYear,
+        b01AtlasYear,
+        b01OverlayBaseMapYear,
+        b01Polities,
+        b01HanWangXinTags,
+        b01HanXinSurfaces,
+        b01FuHaiTag: /从陈以东傅海与<button[^>]*data-person-id="han_xin"[^>]*data-surface="韩王信"/.test(b01Html),
+        b01SimaQian,
+        b01YangXiong,
+        b01ZhouYin,
+        b02CurrentYear,
+        b02AtlasYear,
+        b02OverlayBaseMapYear,
+        b02Polities,
+        b03PlainBuyi: b03Html.includes('起自布衣'),
+        b03JiBuSurfaces,
+        b03YingBu,
+        b03DingGong,
+        b03ZhuJia,
+        b03TianHeng,
+        b07Touman,
+        b07ModuSurfaces,
+        b07HanWangXin,
+        b07HanXin,
+        b09LouJingSurfaces,
+        b09ModuSurfaces,
+        b09ChenPing,
+        b09Manqiu,
+        b09WangHuang,
+        b09ZhaoLi,
+        xiongnuFactionId,
+        xiongnuSubtab,
+        xiongnuCurrentMonarch,
+        xiongnuGenItems,
+        mcClanHasSvg: Boolean(mcClanSvg),
+        mcClanHasTouman: mcClanNodes.includes('touman_chanyu'),
+      };
+    })()`);
+    assert.strictEqual(vol11PersonCheck.b01CurrentYear, '-202', 'Vol 11 b01 data-current-year must remain -202');
+    assert.strictEqual(vol11PersonCheck.b01AtlasYear, '-203', 'Vol 11 b01 data-atlas-year must use baseMapYear -203');
+    assert.strictEqual(vol11PersonCheck.b01OverlayBaseMapYear, '-203', 'Vol 11 b01 overlay data-base-map-year must be -203');
+    assert(
+      vol11PersonCheck.b01Polities.includes('西楚') && vol11PersonCheck.b01Polities.includes('汉'),
+      'Vol 11 b01 (-203 s_qin_chuhan) must show 西楚 and 汉 on map: ' + JSON.stringify(vol11PersonCheck.b01Polities)
+    );
+    assert.strictEqual(vol11PersonCheck.b01FuHaiTag, true, 'Vol 11 b01 从陈以东傅海与韩王信 must link to han_xin');
+    assert.strictEqual(vol11PersonCheck.b01HanWangXinTags, 0, 'Vol 11 b01 must NOT tag han_wang_xin');
+    assert(vol11PersonCheck.b01HanXinSurfaces.includes('韩王信'), 'Vol 11 b01 han_xin must include 韩王信 surface');
+    assert(
+      vol11PersonCheck.b01SimaQian >= 1 && vol11PersonCheck.b01YangXiong >= 1 && vol11PersonCheck.b01ZhouYin >= 1,
+      'Vol 11 b01 missing sima_qian/yang_xiong/zhou_yin tags'
+    );
+    assert.strictEqual(vol11PersonCheck.b02CurrentYear, '-202', 'Vol 11 b02 data-current-year must be -202');
+    assert.strictEqual(vol11PersonCheck.b02AtlasYear, '-202', 'Vol 11 b02 data-atlas-year must switch cleanly to -202');
+    assert.strictEqual(vol11PersonCheck.b02OverlayBaseMapYear, '-202', 'Vol 11 b02 overlay data-base-map-year must be -202');
+    assert(
+      vol11PersonCheck.b02Polities.includes('汉') && !vol11PersonCheck.b02Polities.includes('西楚'),
+      'Vol 11 b02 (-202 s_xihan_a) must show unified 汉 with 0 西楚 shape: ' + JSON.stringify(vol11PersonCheck.b02Polities)
+    );
+    assert.strictEqual(vol11PersonCheck.b03PlainBuyi, true, 'Vol 11 b03 起自布衣 must stay plain text');
+    assert(
+      vol11PersonCheck.b03JiBuSurfaces.includes('季布') && vol11PersonCheck.b03JiBuSurfaces.includes('布'),
+      'Vol 11 b03 季布/布 must map to ji_bu: ' + JSON.stringify(vol11PersonCheck.b03JiBuSurfaces)
+    );
+    assert.strictEqual(vol11PersonCheck.b03YingBu, 0, 'Vol 11 b03 must NOT mislink 布 to ying_bu');
+    assert(
+      vol11PersonCheck.b03DingGong >= 1 && vol11PersonCheck.b03ZhuJia >= 1 && vol11PersonCheck.b03TianHeng >= 1,
+      'Vol 11 b03 missing ding_gong/zhu_jia/tian_heng tags'
+    );
+    assert(vol11PersonCheck.b07Touman >= 1, 'Vol 11 b07 missing touman_chanyu tag');
+    assert(
+      vol11PersonCheck.b07ModuSurfaces.includes('冒顿') && vol11PersonCheck.b07ModuSurfaces.includes('单于'),
+      'Vol 11 b07 冒顿/单于 must map to modu_chanyu: ' + JSON.stringify(vol11PersonCheck.b07ModuSurfaces)
+    );
+    assert(vol11PersonCheck.b07HanWangXin >= 1 && vol11PersonCheck.b07HanXin === 0, 'Vol 11 b07 must tag han_wang_xin with 0 han_xin');
+    assert(
+      vol11PersonCheck.b09LouJingSurfaces.includes('刘敬') && vol11PersonCheck.b09LouJingSurfaces.includes('建信侯'),
+      'Vol 11 b09 刘敬/建信侯 must map to lou_jing: ' + JSON.stringify(vol11PersonCheck.b09LouJingSurfaces)
+    );
+    assert(
+      vol11PersonCheck.b09ModuSurfaces.includes('冒顿') && vol11PersonCheck.b09ModuSurfaces.includes('单于'),
+      'Vol 11 b09 冒顿/单于 must map to modu_chanyu: ' + JSON.stringify(vol11PersonCheck.b09ModuSurfaces)
+    );
+    assert(
+      vol11PersonCheck.b09ChenPing >= 1 &&
+        vol11PersonCheck.b09Manqiu >= 1 &&
+        vol11PersonCheck.b09WangHuang >= 1 &&
+        vol11PersonCheck.b09ZhaoLi >= 1,
+      'Vol 11 b09 missing chen_ping/manqiu_chen/wang_huang/zhao_li tags'
+    );
+    assert.strictEqual(vol11PersonCheck.xiongnuFactionId, 'xiongnu', 'xiongnu Faction Drawer did not open');
+    assert.strictEqual(vol11PersonCheck.xiongnuSubtab, 'genealogy', 'xiongnu Faction Drawer did not activate genealogy subtab');
+    assert.strictEqual(vol11PersonCheck.xiongnuCurrentMonarch, '冒顿单于', 'xiongnu -200 current monarch must be 冒顿单于');
+    assert(
+      vol11PersonCheck.xiongnuGenItems.some((r) => r.name === '头曼单于') &&
+        vol11PersonCheck.xiongnuGenItems.some((r) => r.name === '冒顿单于' && r.isCurrent && r.text.includes('当世在位')),
+      'xiongnu genealogy drawer missing 头曼单于 or current 冒顿单于 (当世在位): ' + JSON.stringify(vol11PersonCheck.xiongnuGenItems)
+    );
+    assert.strictEqual(vol11PersonCheck.mcClanHasSvg, true, 'modu_chanyu Clan Tree SVG missing');
+    assert.strictEqual(vol11PersonCheck.mcClanHasTouman, true, 'modu_chanyu Clan Tree missing touman_chanyu');
+    console.log(
+      '[PASS] Vol 11 Person Wiki & Map Check (-203 s_qin_chuhan -> -202 s_xihan_a, 垓下/季布/冒顿/白登 DOM, xiongnu genealogy & modu_chanyu Clan Tree)'
+    );
+
+    const vol12PersonCheck = await cdp.evalExpr(`(async () => {
+      const waitForGraphSvg = async (expectedView, maxMs = 800) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const svg = document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+          if (svg && (!expectedView || svg.getAttribute('data-view') === expectedView)) return svg;
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        return document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+      };
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_012.json', { initialIndex: 5, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v012_b06') break;
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      await new Promise((r) => setTimeout(r, 120));
+      const b06HanXinSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_xin"]').map((el) => el.getAttribute('data-surface'));
+      const b06HanWangXinSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="han_wang_xin"]').map((el) => el.getAttribute('data-surface'));
+      const b06KuaiTong = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="kuai_tong"]').length;
+      const b06ChaiWu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="chai_wu"]').length;
+      const b06LiuHeng = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="liu_heng_wen"]').map((el) => el.getAttribute('data-surface'));
+      const b06SimaQian = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="sima_qian"]').length;
+
+      window.TongjianReader.selectBeat(7);
+      await new Promise((r) => setTimeout(r, 120));
+      const b08LuJiaSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="lu_jia"]').map((el) => el.getAttribute('data-surface'));
+      const b08ZhaoTuoSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhao_tuo"]').map((el) => el.getAttribute('data-surface'));
+      const b08RenXiao = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ren_xiao"]').length;
+
+      window.TongjianReader.selectBeat(8);
+      await new Promise((r) => setTimeout(r, 120));
+      const b09YingBuSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ying_bu"]').map((el) => el.getAttribute('data-surface'));
+      const b09JiBu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ji_bu"]').length;
+      const b09LuanBu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="luan_bu"]').length;
+      const b09XueGongChu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="xue_gong_chu"]').length;
+      const b09BiHe = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="bi_he"]').length;
+      const b09FourWhiteheads = ['dongyuan_gong', 'qili_ji', 'xiahuang_gong', 'jueli_xiansheng', 'lv_shizhi'].every(
+        (pid) => readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="' + pid + '"]').length >= 1
+      );
+
+      window.TongjianReader.selectBeat(13);
+      await new Promise((r) => setTimeout(r, 120));
+      const b14Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b14XiaoHe = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="xiao_he"]').length;
+      const b14CaoCan = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="cao_can"]').length;
+      const b14CaoZhu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="cao_zhu"]').length;
+      const b14LiuFeiSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="liu_fei"]').map((el) => el.getAttribute('data-surface'));
+      const b14Luyuan = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="luyuan_gongzhu"]').length;
+
+      window.TongjianReader.selectBeat(14);
+      await new Promise((r) => setTimeout(r, 120));
+      const b15ModuSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="modu_chanyu"]').map((el) => el.getAttribute('data-surface'));
+      const b15JiBu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ji_bu"]').length;
+      const b15YingBu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ying_bu"]').length;
+      const b15FanKuai = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="fan_kuai"]').length;
+      const b15WuZhu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wu_zhu"]').length;
+      const b15ZouYaoSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zou_yao"]').map((el) => el.getAttribute('data-surface'));
+
+      // Open zhao_tuo Person Drawer -> verify upstream journey button renders
+      window.TongjianPersonDrawer.openPerson('zhao_tuo');
+      await waitForGraphSvg(null, 800);
+      const ztJourneyBtn = document.querySelector('#tj-person-view [data-upstream-person="zhaotuo"]');
+      const ztHasJourneyBtn = Boolean(ztJourneyBtn && !ztJourneyBtn.disabled);
+
+      // Open liu_bang Person Drawer -> verify 5-ring dense-hub SVG with live relation count & 0 overlaps
+      window.TongjianPersonDrawer.openPerson('liu_bang');
+      const lbSvg = await waitForGraphSvg('ego', 800);
+      const allPersonsForLb = window.TongjianPersonDrawer.getPersons();
+      const lbPerson = allPersonsForLb.find((p) => p && p.id === 'liu_bang');
+      const lbNeighborIds = new Set();
+      if (lbPerson && Array.isArray(lbPerson.relations)) {
+        for (const r of lbPerson.relations) if (r && r.targetId && r.targetId !== 'liu_bang') lbNeighborIds.add(r.targetId);
+      }
+      for (const p of allPersonsForLb) {
+        if (!p || p.id === 'liu_bang' || !Array.isArray(p.relations)) continue;
+        if (p.relations.some((r) => r && r.targetId === 'liu_bang' && r.kind !== 'commentary')) lbNeighborIds.add(p.id);
+      }
+      const lbExpectedSpokes = lbNeighborIds.size;
+      const lbIsDenseHub = Boolean(lbSvg && lbSvg.classList.contains('is-dense-hub'));
+      const lbNodesAttr = lbSvg ? Number(lbSvg.getAttribute('data-nodes')) : 0;
+      const lbSpokesAttr = lbSvg ? Number(lbSvg.getAttribute('data-spokes')) : 0;
+      const lbNodeRects = lbSvg
+        ? Array.from(lbSvg.querySelectorAll('.tj-pg-node > rect')).map((r) => ({
+            id: r.parentElement.getAttribute('data-node-id') || '',
+            x: parseFloat(r.getAttribute('x')),
+            y: parseFloat(r.getAttribute('y')),
+            w: parseFloat(r.getAttribute('width')),
+            h: parseFloat(r.getAttribute('height')),
+          }))
+        : [];
+      const lbPillRects = lbSvg
+        ? Array.from(lbSvg.querySelectorAll('.tj-pg-edge-pill > rect')).map((r) => ({
+            x: parseFloat(r.getAttribute('x')),
+            y: parseFloat(r.getAttribute('y')),
+            w: parseFloat(r.getAttribute('width')),
+            h: parseFloat(r.getAttribute('height')),
+          }))
+        : [];
+      const boxesHit = (a, b) =>
+        Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0.5 &&
+        Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 0.5;
+      let lbNodeOverlaps = 0;
+      for (let i = 0; i < lbNodeRects.length; i++) {
+        for (let j = i + 1; j < lbNodeRects.length; j++) {
+          if (boxesHit(lbNodeRects[i], lbNodeRects[j])) lbNodeOverlaps++;
+        }
+      }
+      let lbPillOverlaps = 0;
+      for (let i = 0; i < lbPillRects.length; i++) {
+        for (let j = i + 1; j < lbPillRects.length; j++) {
+          if (boxesHit(lbPillRects[i], lbPillRects[j])) lbPillOverlaps++;
+        }
+        for (let ni = 0; ni < lbNodeRects.length; ni++) {
+          if (boxesHit(lbPillRects[i], lbNodeRects[ni])) lbPillOverlaps++;
+        }
+      }
+
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b06HanXinSurfaces,
+        b06HanWangXinSurfaces,
+        b06KuaiTong,
+        b06ChaiWu,
+        b06LiuHeng,
+        b06SimaQian,
+        b08LuJiaSurfaces,
+        b08ZhaoTuoSurfaces,
+        b08RenXiao,
+        b09YingBuSurfaces,
+        b09JiBu,
+        b09LuanBu,
+        b09XueGongChu,
+        b09BiHe,
+        b09FourWhiteheads,
+        b14PlainHeru: b14Html.includes('何如') && b14Html.includes('居无何'),
+        b14XiaoHe,
+        b14CaoCan,
+        b14CaoZhu,
+        b14LiuFeiSurfaces,
+        b14Luyuan,
+        b15ModuSurfaces,
+        b15JiBu,
+        b15YingBu,
+        b15FanKuai,
+        b15WuZhu,
+        b15ZouYaoSurfaces,
+        ztHasJourneyBtn,
+        lbIsDenseHub,
+        lbExpectedSpokes,
+        lbNodesAttr,
+        lbSpokesAttr,
+        lbRenderedNodeCount: lbNodeRects.length,
+        lbNodeOverlaps,
+        lbPillOverlaps,
+      };
+    })()`);
+    assert(
+      vol12PersonCheck.b06HanXinSurfaces.includes('淮阴侯信') &&
+        vol12PersonCheck.b06HanXinSurfaces.includes('信') &&
+        !vol12PersonCheck.b06HanXinSurfaces.includes('韩王信'),
+      'Vol 12 b06 han_xin tagging mismatch: ' + JSON.stringify(vol12PersonCheck.b06HanXinSurfaces)
+    );
+    assert(
+      vol12PersonCheck.b06HanWangXinSurfaces.includes('韩王信') &&
+        !vol12PersonCheck.b06HanWangXinSurfaces.includes('淮阴侯信') &&
+        !vol12PersonCheck.b06HanWangXinSurfaces.includes('信'),
+      'Vol 12 b06 han_wang_xin tagging mismatch: ' + JSON.stringify(vol12PersonCheck.b06HanWangXinSurfaces)
+    );
+    assert(
+      vol12PersonCheck.b06KuaiTong >= 1 &&
+        vol12PersonCheck.b06ChaiWu >= 1 &&
+        vol12PersonCheck.b06LiuHeng.includes('子恒') &&
+        vol12PersonCheck.b06SimaQian >= 1,
+      'Vol 12 b06 missing kuai_tong/chai_wu/liu_heng_wen/sima_qian tags'
+    );
+    assert(
+      vol12PersonCheck.b08LuJiaSurfaces.includes('陆贾') && vol12PersonCheck.b08LuJiaSurfaces.includes('陆生'),
+      'Vol 12 b08 陆贾/陆生 must map to lu_jia'
+    );
+    assert(
+      vol12PersonCheck.b08ZhaoTuoSurfaces.includes('赵佗') &&
+        vol12PersonCheck.b08ZhaoTuoSurfaces.includes('尉佗') &&
+        vol12PersonCheck.b08ZhaoTuoSurfaces.includes('佗'),
+      'Vol 12 b08 赵佗/尉佗/佗 must map to zhao_tuo'
+    );
+    assert(vol12PersonCheck.b08RenXiao >= 1, 'Vol 12 b08 missing ren_xiao tag');
+    assert(
+      vol12PersonCheck.b09YingBuSurfaces.includes('淮南王布') &&
+        vol12PersonCheck.b09YingBuSurfaces.includes('黥布') &&
+        vol12PersonCheck.b09YingBuSurfaces.includes('布'),
+      'Vol 12 b09 淮南王布/黥布/布 must map to ying_bu'
+    );
+    assert.strictEqual(vol12PersonCheck.b09JiBu, 0, 'Vol 12 b09 must NOT tag ji_bu');
+    assert.strictEqual(vol12PersonCheck.b09LuanBu, 0, 'Vol 12 b09 must NOT tag luan_bu');
+    assert.strictEqual(vol12PersonCheck.b09XueGongChu, 0, 'Vol 12 b09 薛公 must NOT tag xue_gong_chu');
+    assert(vol12PersonCheck.b09BiHe >= 1 && vol12PersonCheck.b09FourWhiteheads, 'Vol 12 b09 missing bi_he or Four Whiteheads/lv_shizhi');
+    assert.strictEqual(vol12PersonCheck.b14PlainHeru, true, 'Vol 12 b14 何如/居无何 must stay plain text');
+    assert(
+      vol12PersonCheck.b14XiaoHe >= 1 &&
+        vol12PersonCheck.b14CaoCan >= 1 &&
+        vol12PersonCheck.b14CaoZhu >= 1 &&
+        vol12PersonCheck.b14LiuFeiSurfaces.includes('齐悼惠王') &&
+        vol12PersonCheck.b14LiuFeiSurfaces.includes('齐王') &&
+        vol12PersonCheck.b14Luyuan >= 1,
+      'Vol 12 b14 missing xiao_he/cao_can/cao_zhu/liu_fei/luyuan_gongzhu tags'
+    );
+    assert(
+      vol12PersonCheck.b15ModuSurfaces.includes('冒顿单于') && vol12PersonCheck.b15ModuSurfaces.includes('冒顿'),
+      'Vol 12 b15 冒顿单于/冒顿 must map to modu_chanyu'
+    );
+    assert(vol12PersonCheck.b15JiBu >= 1 && vol12PersonCheck.b15YingBu === 0, 'Vol 12 b15 must tag ji_bu with 0 ying_bu');
+    assert(
+      vol12PersonCheck.b15FanKuai >= 1 &&
+        vol12PersonCheck.b15WuZhu >= 1 &&
+        vol12PersonCheck.b15ZouYaoSurfaces.includes('闽越君摇') &&
+        vol12PersonCheck.b15ZouYaoSurfaces.includes('东海王'),
+      'Vol 12 b15 missing fan_kuai/wu_zhu/zou_yao tags'
+    );
+    assert.strictEqual(vol12PersonCheck.ztHasJourneyBtn, true, 'zhao_tuo missing upstream journey button (data-upstream-person="zhaotuo")');
+    assert.strictEqual(vol12PersonCheck.lbIsDenseHub, true, 'Vol 12 liu_bang Ego graph must carry svg.tj-pg-svg.is-dense-hub');
+    assert(vol12PersonCheck.lbExpectedSpokes >= 49, `Expected liu_bang live relation count >= 49, got ${vol12PersonCheck.lbExpectedSpokes}`);
+    assert.strictEqual(vol12PersonCheck.lbSpokesAttr, vol12PersonCheck.lbExpectedSpokes, 'Vol 12 liu_bang Ego graph spokes mismatch');
+    assert.strictEqual(vol12PersonCheck.lbNodesAttr, vol12PersonCheck.lbExpectedSpokes + 1, 'Vol 12 liu_bang Ego graph nodes mismatch');
+    assert.strictEqual(vol12PersonCheck.lbRenderedNodeCount, vol12PersonCheck.lbExpectedSpokes + 1, 'Vol 12 liu_bang rendered rect count mismatch');
+    assert.strictEqual(vol12PersonCheck.lbNodeOverlaps, 0, 'Vol 12 liu_bang dense-hub Ego graph has node overlaps');
+    assert.strictEqual(vol12PersonCheck.lbPillOverlaps, 0, 'Vol 12 liu_bang dense-hub Ego graph has pill overlaps');
+    console.log(
+      `[PASS] Vol 12 Person Wiki DOM disambiguation (双韩信/陆贾赵佗/英布薛公隔离/萧规曹随/冒顿季布东海王 + zhao_tuo journey & liu_bang ${vol12PersonCheck.lbExpectedSpokes}-neighbor 5-ring 0-overlap SVG)`
     );
 
     const polityContainCheck = await cdp.evalExpr(`(async () => {
@@ -2687,9 +3168,12 @@ async function runSuite() {
     assert.strictEqual(yearLinkState.currentYear, -368, '?year=-368 was clobbered back to -403');
     console.log('[PASS] ?year=-368 deep-link boots directly into Vol 2 (-368, tj_v002_b01)');
 
-    // ---------------- WAVE 2-A ERA-TARGETED BOOT SHARD CHECK ----------------
+    // ---------------- WAVE 2-A ERA-TARGETED BOOT SHARD CHECK (3-SHARD) ----------------
     const expectedQinhanCount = JSON.parse(
       fs.readFileSync(path.join(REPO_ROOT, 'data', 'tongjian', 'persons_qinhan.json'), 'utf8')
+    ).persons.length;
+    const expectedXihanCount = JSON.parse(
+      fs.readFileSync(path.join(REPO_ROOT, 'data', 'tongjian', 'persons_xihan.json'), 'utf8')
     ).persons.length;
     await collectDomCsp();
     await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url: 'about:blank' }));
@@ -2724,6 +3208,7 @@ async function runSuite() {
           personCount: ps.personCount,
           hasLiZuoche: ids.includes('li_zuoche'),
           hasSunBinBefore: ids.includes('sun_bin'),
+          hasModuBefore: ids.includes('modu_chanyu'),
         };
       })()`);
 
@@ -2733,7 +3218,7 @@ async function runSuite() {
         while (performance.now() < deadline) {
           const ps = window.TongjianPersonDrawer.getState();
           const hasSvg = Boolean(document.querySelector('#tj-person-graph-slot svg'));
-          if (ps.loadedShardCount >= 2 && ps.personCount >= ${CatalogData.STATS.personCount} && ps.activePersonId === 'sun_bin' && hasSvg) {
+          if (ps.loadedShardCount >= ${expectedTotalShards} && ps.personCount >= ${CatalogData.STATS.personCount} && ps.activePersonId === 'sun_bin' && hasSvg) {
             break;
           }
           await new Promise((r) => setTimeout(r, 40));
@@ -2761,7 +3246,11 @@ async function runSuite() {
       1,
       `Wave 2-A expected loadedShardCount === 1 before idle prefetch, got ${bootShardCheck.beforeState.loadedShardCount}`
     );
-    assert.strictEqual(bootShardCheck.beforeState.totalShardCount, 2, 'Wave 2-A expected totalShardCount === 2');
+    assert.strictEqual(
+      bootShardCheck.beforeState.totalShardCount,
+      expectedTotalShards,
+      `Wave 2-A expected totalShardCount === ${expectedTotalShards}`
+    );
     assert.strictEqual(
       bootShardCheck.beforeState.personCount,
       expectedQinhanCount,
@@ -2769,15 +3258,24 @@ async function runSuite() {
     );
     assert.strictEqual(bootShardCheck.beforeState.hasLiZuoche, true, 'Wave 2-A boot shard missing li_zuoche');
     assert.strictEqual(bootShardCheck.beforeState.hasSunBinBefore, false, 'Wave 2-A boot must not eagerly load sun_bin from persons_zhanguo.json');
+    assert.strictEqual(bootShardCheck.beforeState.hasModuBefore, false, 'Wave 2-A Vol 10 boot must not eagerly load modu_chanyu from persons_xihan.json');
     assert(
       bootShardBeforeReqs.some((u) => u.includes('persons_qinhan.json')),
       'Wave 2-A boot did not request persons_qinhan.json'
     );
     assert(
       !bootShardBeforeReqs.some((u) => u.includes('persons_zhanguo.json')),
-      'Wave 2-A boot eagerly requested persons_zhanguo.json before idle prefetch'
+      'Wave 2-A Vol 10 boot eagerly requested persons_zhanguo.json before idle prefetch'
     );
-    assert.strictEqual(bootShardCheck.afterHydrate.loadedShardCount, 2, 'Wave 2-A on-demand hydration did not reach loadedShardCount === 2');
+    assert(
+      !bootShardBeforeReqs.some((u) => u.includes('persons_xihan.json')),
+      'Wave 2-A Vol 10 boot eagerly requested persons_xihan.json before idle prefetch'
+    );
+    assert.strictEqual(
+      bootShardCheck.afterHydrate.loadedShardCount,
+      expectedTotalShards,
+      `Wave 2-A on-demand hydration did not reach loadedShardCount === ${expectedTotalShards}`
+    );
     assert.strictEqual(
       bootShardCheck.afterHydrate.personCount,
       CatalogData.STATS.personCount,
@@ -2790,7 +3288,122 @@ async function runSuite() {
       'Wave 2-A on-demand hydration did not request persons_zhanguo.json'
     );
     console.log(
-      `[PASS] Wave 2-A Era-Targeted Boot Shard (/#beat=tj_v010_b01 boots 1 shard = ${expectedQinhanCount} persons_qinhan, 0 eager persons_zhanguo, then on-demand hydrates to ${CatalogData.STATS.personCount})`
+      `[PASS] Wave 2-A Era-Targeted Boot Shard (/#beat=tj_v010_b01 boots 1/${expectedTotalShards} shard = ${expectedQinhanCount} persons_qinhan, 0 zhanguo/xihan, then on-demand hydrates to ${CatalogData.STATS.personCount})`
+    );
+
+    // ---------------- VOL 11 3-SHARD BOOT CHECK ----------------
+    await collectDomCsp();
+    await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url: 'about:blank' }));
+    captureBootReqs = [];
+    let v11BootBeforeReqs = [];
+    let v11BootAfterReqs = [];
+    let v11BootCheck = null;
+    try {
+      await waitForLoadEvent(cdp, () =>
+        cdp.send('Page.navigate', { url: `http://127.0.0.1:${httpPort}/#beat=tj_v011_b01` })
+      );
+      for (let i = 0; i < 60; i++) {
+        const ready = await cdp.evalExpr(`(() => {
+          if (!window.TongjianReader || !window.TongjianPersonDrawer) return false;
+          const st = window.TongjianReader.getState();
+          const ps = window.TongjianPersonDrawer.getState();
+          return Boolean(st && st.currentBeat && st.currentBeat.id === 'tj_v011_b01' && ps && ps.loaded && ps.loadedShardCount >= 2);
+        })()`);
+        if (ready) break;
+        await sleep(30);
+      }
+      v11BootBeforeReqs = captureBootReqs.slice();
+      const beforeState = await cdp.evalExpr(`(() => {
+        const st = window.TongjianReader.getState();
+        const ps = window.TongjianPersonDrawer.getState();
+        const ids = window.TongjianPersonDrawer.getPersons().map((p) => p.id);
+        return {
+          volumeNumber: st.volumeNumber,
+          beatId: st.currentBeat ? st.currentBeat.id : null,
+          loadedShardCount: ps.loadedShardCount,
+          totalShardCount: ps.totalShardCount,
+          personCount: ps.personCount,
+          hasModu: ids.includes('modu_chanyu'),
+          hasLiuBang: ids.includes('liu_bang'),
+          hasSunBinBefore: ids.includes('sun_bin'),
+        };
+      })()`);
+
+      const afterHydrate = await cdp.evalExpr(`(async () => {
+        window.TongjianPersonDrawer.openPerson('sun_bin');
+        const deadline = performance.now() + 2500;
+        while (performance.now() < deadline) {
+          const ps = window.TongjianPersonDrawer.getState();
+          const hasSvg = Boolean(document.querySelector('#tj-person-graph-slot svg'));
+          if (ps.loadedShardCount >= ${expectedTotalShards} && ps.personCount >= ${CatalogData.STATS.personCount} && ps.activePersonId === 'sun_bin' && hasSvg) {
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        const ps = window.TongjianPersonDrawer.getState();
+        const hasSvg = Boolean(document.querySelector('#tj-person-graph-slot svg'));
+        window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+        return {
+          loadedShardCount: ps.loadedShardCount,
+          personCount: ps.personCount,
+          activePersonId: ps.activePersonId,
+          hasSvg,
+        };
+      })()`);
+      v11BootAfterReqs = captureBootReqs.slice();
+      v11BootCheck = { beforeState, afterHydrate };
+    } finally {
+      captureBootReqs = null;
+    }
+
+    const expectedVol11BootCount = expectedQinhanCount + expectedXihanCount;
+    assert.strictEqual(v11BootCheck.beforeState.volumeNumber, 11, 'Vol 11 3-Shard Boot #beat=tj_v011_b01 did not boot Vol 11');
+    assert.strictEqual(v11BootCheck.beforeState.beatId, 'tj_v011_b01', 'Vol 11 3-Shard Boot did not land on tj_v011_b01');
+    assert.strictEqual(
+      v11BootCheck.beforeState.loadedShardCount,
+      2,
+      `Vol 11 3-Shard Boot expected loadedShardCount === 2, got ${v11BootCheck.beforeState.loadedShardCount}`
+    );
+    assert.strictEqual(
+      v11BootCheck.beforeState.totalShardCount,
+      expectedTotalShards,
+      `Vol 11 3-Shard Boot expected totalShardCount === ${expectedTotalShards}`
+    );
+    assert.strictEqual(
+      v11BootCheck.beforeState.personCount,
+      expectedVol11BootCount,
+      `Vol 11 3-Shard Boot expected ${expectedVol11BootCount} persons (qinhan + xihan), got ${v11BootCheck.beforeState.personCount}`
+    );
+    assert.strictEqual(v11BootCheck.beforeState.hasModu, true, 'Vol 11 3-Shard Boot missing modu_chanyu');
+    assert.strictEqual(v11BootCheck.beforeState.hasLiuBang, true, 'Vol 11 3-Shard Boot missing liu_bang');
+    assert.strictEqual(v11BootCheck.beforeState.hasSunBinBefore, false, 'Vol 11 3-Shard Boot must not eagerly load sun_bin');
+    assert(
+      v11BootBeforeReqs.some((u) => u.includes('persons_qinhan.json')) &&
+        v11BootBeforeReqs.some((u) => u.includes('persons_xihan.json')),
+      'Vol 11 3-Shard Boot must fetch both persons_qinhan.json and persons_xihan.json at boot'
+    );
+    assert(
+      !v11BootBeforeReqs.some((u) => u.includes('persons_zhanguo.json')),
+      'Vol 11 3-Shard Boot eagerly fetched persons_zhanguo.json before on-demand hydration'
+    );
+    assert.strictEqual(
+      v11BootCheck.afterHydrate.loadedShardCount,
+      expectedTotalShards,
+      `Vol 11 3-Shard on-demand hydration did not reach loadedShardCount === ${expectedTotalShards}`
+    );
+    assert.strictEqual(
+      v11BootCheck.afterHydrate.personCount,
+      CatalogData.STATS.personCount,
+      `Vol 11 3-Shard on-demand hydration expected ${CatalogData.STATS.personCount} persons, got ${v11BootCheck.afterHydrate.personCount}`
+    );
+    assert.strictEqual(v11BootCheck.afterHydrate.activePersonId, 'sun_bin', 'Vol 11 3-Shard on-demand openPerson(sun_bin) failed');
+    assert.strictEqual(v11BootCheck.afterHydrate.hasSvg, true, 'Vol 11 3-Shard on-demand sun_bin SVG graph failed to render');
+    assert(
+      v11BootAfterReqs.some((u) => u.includes('persons_zhanguo.json')),
+      'Vol 11 3-Shard on-demand hydration did not fetch persons_zhanguo.json'
+    );
+    console.log(
+      `[PASS] Vol 11 3-Shard Boot Check (/#beat=tj_v011_b01 boots 2/${expectedTotalShards} shards = ${expectedVol11BootCount} qinhan+xihan, 0 zhanguo, then on-demand hydrates to ${CatalogData.STATS.personCount})`
     );
 
     await collectDomCsp();

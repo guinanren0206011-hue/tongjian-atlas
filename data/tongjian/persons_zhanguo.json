@@ -139,7 +139,17 @@
         "tj_v006_b23",
         "tj_v007_b06",
         "tj_v007_b07",
-        "tj_v007_b17"
+        "tj_v007_b17",
+        "tj_v011_b03",
+        "tj_v011_b04",
+        "tj_v011_b06",
+        "tj_v011_b09",
+        "tj_v011_b10",
+        "tj_v012_b02",
+        "tj_v012_b03",
+        "tj_v012_b06",
+        "tj_v012_b13",
+        "tj_v012_b16"
       ],
       "upstreamPersonKey": "simaguang"
     },
@@ -497,7 +507,8 @@
       ],
       "relatedBeatIds": [
         "tj_v001_b01",
-        "tj_v004_b25"
+        "tj_v004_b25",
+        "tj_v012_b08"
       ]
     },
     {
@@ -8285,6 +8296,16 @@
           "targetId": "xun_yue",
           "kind": "kin",
           "label": "族祖孙：东汉颍川名儒荀悦为荀卿后裔，以编年体撰《汉纪》，卷十论立策「形、势、情」三术"
+        },
+        {
+          "targetId": "liu_jiao",
+          "kind": "teacher_student",
+          "label": "再传弟子：西汉楚元王刘交少与鲁申公俱受《诗》于荀况门人浮丘伯，开西汉《鲁诗》与宗室学术之风"
+        },
+        {
+          "targetId": "zhang_cang",
+          "kind": "teacher_student",
+          "label": "弟子：荀卿门人，与李斯、韩非同出荀门，先仕秦御史主柱下方书，入汉封北平侯定历数章程，文帝朝拜丞相"
         }
       ],
       "relatedBeatIds": [
@@ -9267,7 +9288,8 @@
         "tj_v005_b13",
         "tj_v005_b14",
         "tj_v005_b15",
-        "tj_v006_b09"
+        "tj_v006_b09",
+        "tj_v012_b05"
       ]
     },
     {
@@ -12210,6 +12232,16 @@
           "kind": "monarch_minister",
           "note": "任冯去疾为秦右丞相，前210年最后出巡天下时留其守卫咸阳",
           "label": "君臣"
+        },
+        {
+          "targetId": "touman_chanyu",
+          "kind": "rival",
+          "label": "遣蒙恬北逐头曼单于、筑长城塞河南地，使匈奴畏秦北徙十余年"
+        },
+        {
+          "targetId": "ren_xiao",
+          "kind": "monarch_minister",
+          "label": "遣任嚣等平定岭南置南海、桂林、象三郡，以任嚣为南海郡尉镇守番禺"
         }
       ],
       "relatedBeatIds": [
@@ -12240,7 +12272,8 @@
         "tj_v007_b18",
         "tj_v008_b04",
         "tj_v008_b10",
-        "tj_v010_b07"
+        "tj_v010_b07",
+        "tj_v012_b08"
       ],
       "upstreamPersonKey": "qinshihuang"
     },

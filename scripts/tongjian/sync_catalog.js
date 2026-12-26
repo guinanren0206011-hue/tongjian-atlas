@@ -18,7 +18,11 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const DATA_DIR = path.join(REPO_ROOT, 'data', 'tongjian');
 const META_PATH = path.join(DATA_DIR, 'catalog_en_meta.json');
 const DEFAULT_FACTION_REGISTRIES = ['data/tongjian/factions_zhanguo.json'];
-const DEFAULT_PERSON_REGISTRIES = ['data/tongjian/persons_zhanguo.json'];
+const DEFAULT_PERSON_REGISTRIES = [
+  'data/tongjian/persons_zhanguo.json',
+  'data/tongjian/persons_qinhan.json',
+  'data/tongjian/persons_xihan.json',
+];
 const OUTPUT_PATH = path.join(REPO_ROOT, 'js', 'tongjian', 'catalog_data.js');
 
 const OPTIONAL_VOLUME_ABOUT_FIELDS = Object.freeze([
@@ -57,9 +61,9 @@ const FACTION_TINTS = Object.freeze({
   wei_minor: '#5f7d8c',
   jin: '#6b5344',
   song_dyn: '#3c5a77',
-  xiongnu: '#8f6b32',
+  xiongnu: '#6e5238',
   nanyue: '#7d5a38',
-  minyue: '#9b7653',
+  minyue: '#3a7a6d',
   sanqin: '#c8923a',
   dai: '#8a5a8c',
 });
@@ -405,8 +409,11 @@ if (require.main === module) {
     REPO_ROOT,
     OUTPUT_PATH,
     META_PATH,
+    DEFAULT_FACTION_REGISTRIES,
+    DEFAULT_PERSON_REGISTRIES,
     FACTION_TINTS,
     OPTIONAL_VOLUME_ABOUT_FIELDS,
+    discoverFallbackVolumeSpecs,
     buildCatalogModel,
     generateCatalogSource,
   };

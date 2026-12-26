@@ -2,7 +2,7 @@
  * Tongjian Atlas Studio — Wave 2 Person Wiki Drawer, Alias Disambiguation & Upstream Journey Bridge
  *
  * Strictly isolated zero-dependency UMD module:
- *   - Loads canonical person registries from data/tongjian/persons_zhanguo.json & data/tongjian/persons_qinhan.json
+ *   - Loads canonical person registries from data/tongjian/persons_zhanguo.json, data/tongjian/persons_qinhan.json & data/tongjian/persons_xihan.json
  *   - Feeds registry to window.TongjianReader.setPersonRegistry() for unified entity highlighting
  *   - Mounts a 3rd mode tab ("人物志") & sibling drawer (#tj-person-view) inside #tj-reader-panel
  *   - Preserves #tj-reader-scroll.scrollTop with zero drift across single or multi-hop person lookups
@@ -39,7 +39,11 @@
   const DEFAULT_PERSON_SHARDS = Object.freeze(
     CATALOG_DATA && Array.isArray(CATALOG_DATA.PERSON_REGISTRIES) && CATALOG_DATA.PERSON_REGISTRIES.length
       ? CATALOG_DATA.PERSON_REGISTRIES.slice()
-      : [DEFAULT_PERSONS_URL]
+      : [
+          'data/tongjian/persons_zhanguo.json',
+          'data/tongjian/persons_qinhan.json',
+          'data/tongjian/persons_xihan.json',
+        ]
   );
 
   const DEFAULT_FACTION_TINTS = {
@@ -65,9 +69,9 @@
     chu_zhangchu: '#2d6b3f',
     chu_xichu: '#2d6b3f',
     han_empire: '#b5452f',
-    xiongnu: '#8f6b32',
+    xiongnu: '#6e5238',
     nanyue: '#7d5a38',
-    minyue: '#9b7653',
+    minyue: '#3a7a6d',
     sanqin: '#c8923a',
     dai: '#8a5a8c',
   };
@@ -86,11 +90,31 @@
     new Set(
       CATALOG_DATA && Array.isArray(CATALOG_DATA.FACTION_IDS) && CATALOG_DATA.FACTION_IDS.length
         ? CATALOG_DATA.FACTION_IDS
-        : ['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba', 'chu_zhangchu', 'chu_xichu']
+        : [
+            'qin',
+            'chu',
+            'zhao',
+            'wei',
+            'han',
+            'qi',
+            'yan',
+            'zhou',
+            'shu',
+            'ba',
+            'chu_zhangchu',
+            'chu_xichu',
+            'han_empire',
+            'sanqin',
+            'dai',
+            'nanyue',
+            'xiongnu',
+            'minyue',
+          ]
     )
   );
 
-  // Upstream Warring States & Qin/Chu-Han journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
+  // Upstream Warring States, Qin/Chu-Han & Western Han journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
+  // Note: 'simaqian' lives in eager js/lore_core.js (PERSON_PROFILES), so it is resolved directly without a lazy override.
   const LAZY_UPSTREAM_PERSON_KEYS = Object.freeze(new Set([
     'sunbin',
     'mengzi',
@@ -107,6 +131,7 @@
     'xiaohe',
     'hanxin',
     'zhaotuo',
+    'hanwendi',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -1103,8 +1128,10 @@
     if (list.length === 1) return list.slice();
     if (Number.isInteger(volumeNumber)) {
       if (volumeNumber >= 1 && volumeNumber <= 5) return [list[0]];
-      if (volumeNumber >= 8 && list[1]) return [list[1]];
-      if (volumeNumber === 6 || volumeNumber === 7) return list.slice();
+      if (volumeNumber === 6 || volumeNumber === 7) return [list[0], list[1]];
+      if (volumeNumber >= 8 && volumeNumber <= 10) return [list[1]];
+      if (volumeNumber === 11 || volumeNumber === 12) return list[2] ? [list[1], list[2]] : [list[1]];
+      if (volumeNumber >= 13) return list[2] ? [list[2]] : list.slice(-1);
     }
     return list.slice();
   }

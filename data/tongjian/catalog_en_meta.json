@@ -7,7 +7,8 @@
     ],
     "persons": [
       "data/tongjian/persons_zhanguo.json",
-      "data/tongjian/persons_qinhan.json"
+      "data/tongjian/persons_qinhan.json",
+      "data/tongjian/persons_xihan.json"
     ],
     "fixtures": [
       "data/tongjian/vol_002_demo.json"
@@ -173,6 +174,38 @@
       "aboutDetailZh": "涵盖韩信井陉背水破赵并传檄定燕、随何说黥布归汉、张良借箸代筹止立六国、陈平反间离间范增与纪信诳楚脱荥阳、周苛骂楚与刘邦小脩武夺军、郦食其说齐遭烹、汜水破曹咎与广武对峙数羽十罪、潍水囊沙斩龙且平齐、韩信王齐辞武涉蒯彻三分策及鸿沟之约归太公吕后。",
       "aboutDetailTw": "涵蓋韓信井陘背水破趙並傳檄定燕、隨何說黥布歸漢、張良借箸代籌止立六國、陳平反間離間范增與紀信誑楚脫滎陽、周苛罵楚與劉邦小脩武奪軍、酈食其說齊遭烹、汜水破曹咎與廣武對峙數羽十罪、濰水囊沙斬龍且平齊、韓信王齊辭武涉蒯徹三分策及鴻溝之約歸太公呂后。",
       "aboutDetailEn": "Covers Han Xin's back-to-the-river victory at Jingxing and bloodless submission of Yan, Sui He winning over Ying Bu, Zhang Liang's eight objections to restoring the Six States, Chen Ping's counter-espionage driving out Fan Zeng and Ji Xin's sacrifice at Xingyang, Zhou Ke's defiance and Liu Bang seizing Han Xin's army at Xiuwu, Li Yiji's persuasion of Qi and execution, the defeat of Cao Jiu at Si River and the Guangwu standoff, Han Xin's sandbag flood at Wei River slaying Long Ju to conquer Qi, Han Xin's enfeoffment as King of Qi rejecting tripartite division, and the Treaty of Honggou returning Taigong and Empress Lu."
+    },
+    {
+      "id": "vol_011",
+      "volume": 11,
+      "url": "data/tongjian/vol_011.json",
+      "labelTemplate": "卷十一 · 汉纪三（{beatCount}节完整）",
+      "isDemo": false,
+      "subtitleZh": "汉纪三",
+      "subtitleTw": "漢紀三",
+      "subtitleEn": "Han Chronicle III",
+      "badgeZh": "卷十一 · 完整版",
+      "badgeTw": "卷十一 · 完整版",
+      "badgeEn": "Vol. 11 · Full",
+      "aboutDetailZh": "涵盖固陵合围与垓下之战、项羽乌江自刎与西楚覆亡、刘邦泛水称帝与洛阳南宫论三杰、田横五百壮士与赦季布斩丁公、娄敬张良议定都长安、臧荼反叛与卢绾王燕、陈平伪游云梦禽韩信、剖符封功臣与大封同姓、冒顿鸣镝弑父统一匈奴与马邑之降、叔孙通起长乐宫朝仪、白登之围与陈平秘计解围及未央宫成正式徙都长安。",
+      "aboutDetailTw": "涵蓋固陵合圍與垓下之戰、項羽烏江自刎與西楚覆亡、劉邦泛水稱帝與洛陽南宮論三傑、田橫五百壯士與赦季布斬丁公、婁敬張良議定都長安、臧荼反叛與盧綰王燕、陳平偽遊雲夢禽韓信、剖符封功臣與大封同姓、冒頓鳴鏑弒父統一匈奴與馬邑之降、叔孫通起長樂宮朝儀、白登之圍與陳平秘計解圍及未央宮成正式徙都長安。",
+      "aboutDetailEn": "Covers the Battle of Gaixia and Xiang Yu's suicide at the Wu River ending Western Chu, Liu Bang's enthronement at Fanshui and Southern Palace 'Three Heroes' banquet, Tian Heng's 500 loyalists and the pardon of Ji Bu versus execution of Ding Gong, Lou Jing and Zhang Liang's counsel to seat the capital in Chang'an, Zang Tu's revolt and Lu Wan's enfeoffment in Yan, Chen Ping's fake Yunmeng tour capturing Han Xin, the enfeoffment of meritorious nobles and Liu clan kings, Modu Chanyu's whistling-arrow coup uniting the Xiongnu and Han Wang Xin's defection at Mayi, Shusun Tong's Changle Palace court rites, the Siege of Baideng and Chen Ping's secret stratagem, and the completion of Weiyang Palace finalizing the move to Chang'an."
+    },
+    {
+      "id": "vol_012",
+      "volume": 12,
+      "url": "data/tongjian/vol_012.json",
+      "labelTemplate": "卷十二 · 汉纪四（{beatCount}节完整）",
+      "isDemo": false,
+      "subtitleZh": "汉纪四",
+      "subtitleTw": "漢紀四",
+      "subtitleEn": "Han Chronicle IV",
+      "badgeZh": "卷十二 · 完整版",
+      "badgeTw": "卷十二 · 完整版",
+      "badgeEn": "Vol. 12 · Full",
+      "aboutDetailZh": "涵盖柏人遇险与汉匈初结和亲、徙六国豪桀实关中、贯高谋反案与周昌期期不奉诏、陈豨反代、吕后萧何计斩韩信于长乐钟室、夷彭越三族与栾布哭头、陆贾使南越封赵佗与著《新语》、淮南王黥布反叛与蕲西平定、大风歌与卢绾亡入匈奴、高帝崩长乐宫与惠帝即位、人彘惨变、萧何荐曹参与萧规曹随、冒顿嫚书季布止战与封东海王摇、除秦挟书律、张良曹参相继薨逝及惠帝崩逝吕太后临朝称制。",
+      "aboutDetailTw": "涵蓋柏人遇險與漢匈初結和親、徙六國豪桀實關中、貫高謀反案與周昌期期不奉詔、陳豨反代、呂后蕭何計斬韓信於長樂鐘室、夷彭越三族與欒布哭頭、陸賈使南越封趙佗與著《新語》、淮南王黥布反叛與蘄西平定、大風歌與盧綰亡入匈奴、高帝崩長樂宮與惠帝即位、人彘慘變、蕭何薦曹參與蕭規曹隨、冒頓嫚書季布止戰與封東海王搖、除秦挾書律、張良曹參相繼薨逝及惠帝崩逝呂太后臨朝稱制。",
+      "aboutDetailEn": "Covers Liu Bang's escape at Boren and the first Han-Xiongnu Heqin marriage treaty, relocating Six-State noble clans into Guanzhong, Guan Gao's assassination plot and Zhou Chang's stammering defense of the Crown Prince, Chen Xi's revolt in Dai, Empress Lu and Xiao He executing Han Xin in Changle Palace, the execution of Peng Yue and Luan Bu's loyalty, Lu Jia enfeoffing Zhao Tuo as King of Nanyue and authoring the Xinyu, Ying Bu's rebellion and defeat at Qixi, the Song of the Great Wind and Lu Wan's flight to the Xiongnu, Gaozu's death and Emperor Hui's accession, Empress Lu's poisoning of Liu Ruyi and Human Swine horror, Xiao He recommending Cao Can ('Xiao's Rules, Cao Follows'), Modu's insulting letter halted by Ji Bu and the enfeoffment of King Yao of Donghai, repeal of Qin's Book-Banning Law, the deaths of Cao Can and Zhang Liang, and Emperor Hui's death inaugurating Empress Lu's regency."
     }
   ],
   "beats": {
@@ -2106,6 +2139,598 @@
         "yanghu yihuan",
         "liu bang",
         "xiang yu"
+      ]
+    },
+    "tj_v011_b01": {
+      "enTitle": "Battle of Gaixia (Songs of Chu on All Sides), Xiang Yu's Suicide at the Wu River & Fall of Western Chu",
+      "enAliases": [
+        "battle of gaixia",
+        "gaixia",
+        "guling",
+        "songs of chu",
+        "simian chuge",
+        "xiang yu",
+        "wu river",
+        "wujiang",
+        "suicide of xiang yu",
+        "dongcheng",
+        "yinling",
+        "guan ying",
+        "zhou yin",
+        "liu jia",
+        "han xin",
+        "peng yue",
+        "ying bu",
+        "lu surrender",
+        "gucheng",
+        "sima qian",
+        "yang xiong"
+      ]
+    },
+    "tj_v011_b02": {
+      "enTitle": "Liu Bang Enthroned as Emperor Gaozu at Fanshui, Enfeoffment of Chu, Liang, Changsha & Minyue, and Southern Palace 'Three Heroes' Banquet",
+      "enAliases": [
+        "fanshui",
+        "emperor gaozu",
+        "liu bang enthroned",
+        "founding of han dynasty",
+        "western han",
+        "dingtao",
+        "gong wei",
+        "han xin king of chu",
+        "peng yue king of liang",
+        "wu rui",
+        "king of changsha",
+        "wuzhu",
+        "king of minyue",
+        "minyue",
+        "southern palace",
+        "three heroes",
+        "han chu sanjie",
+        "zhang liang",
+        "xiao he",
+        "han xin",
+        "washerwoman",
+        "kuaxia",
+        "luoyang"
+      ]
+    },
+    "tj_v011_b03": {
+      "enTitle": "Tian Heng and His 500 Loyalists, Zhu Jia Saves Ji Bu & Execution of Ding Gong",
+      "enAliases": [
+        "tian heng",
+        "five hundred retainers",
+        "tian heng island",
+        "shixiang",
+        "li shang",
+        "ji bu",
+        "zhu jia",
+        "xiahou ying",
+        "teng gong",
+        "ding gong",
+        "execution of ding gong",
+        "sima guang",
+        "luoyang"
+      ]
+    },
+    "tj_v011_b04": {
+      "enTitle": "Lou Jing & Zhang Liang Counsel Seating the Capital in Chang'an, Zhang Liang Retires to Chisongzi, Zang Tu's Revolt & Lu Wan Made King of Yan",
+      "enAliases": [
+        "lou jing",
+        "liu jing",
+        "lord fengchun",
+        "zhang liang",
+        "chang'an",
+        "guanzhong",
+        "chisongzi",
+        "red pine master",
+        "mingzhe baoshen",
+        "zang tu",
+        "lu wan",
+        "king of yan",
+        "li ji",
+        "zhang er",
+        "wu rui",
+        "changle palace",
+        "zhongli mo"
+      ]
+    },
+    "tj_v011_b05": {
+      "enTitle": "Chen Ping's Fake Cloud-Dream Tour Captures Han Xin at Chen, Tian Ken's 'East-West Qin' & Han Xin Demoted to Marquis of Huaiyin",
+      "enAliases": [
+        "weiyou yunmeng",
+        "fake tour of yunmeng",
+        "yunmeng",
+        "chen ping",
+        "han xin arrested",
+        "zhongli mo",
+        "jiaotu si zougou peng",
+        "tian ken",
+        "east-west qin",
+        "marquis of huaiyin",
+        "huaiyin hou",
+        "duoduo yishan",
+        "leading generals",
+        "jiangjiang"
+      ]
+    },
+    "tj_v011_b06": {
+      "enTitle": "Enfeoffment of Meritorious Nobles (Xiao He 'Meritorious Man', Yong Chi Enfeoffed) & Enfeoffment of Liu Clan Kings",
+      "enAliases": [
+        "xiao he",
+        "marquis of cuo",
+        "gongren gonggou",
+        "hunting dogs",
+        "zhang liang",
+        "marquis of liu",
+        "chen ping",
+        "wei wuzhi",
+        "liu jia",
+        "king of jing",
+        "liu jiao",
+        "king of chu",
+        "liu xi",
+        "king of dai",
+        "liu fei",
+        "king of qi",
+        "han wang xin",
+        "taiyuan",
+        "yong chi",
+        "sand whispering",
+        "e qianqiu",
+        "cao can",
+        "taishanghuang"
+      ]
+    },
+    "tj_v011_b07": {
+      "enTitle": "Modu Chanyu's Whistling-Arrow Coup Unites the Xiongnu, Han Wang Xin Defects at Mayi & Shusun Tong Summons Lu Scholars",
+      "enAliases": [
+        "xiongnu",
+        "touman",
+        "modu",
+        "modu chanyu",
+        "maodun",
+        "whistling arrow",
+        "mingdi",
+        "donghu",
+        "yuezhi",
+        "mayi",
+        "han wang xin",
+        "gouzhu",
+        "taiyuan",
+        "jinyang",
+        "shusun tong",
+        "two scholars of lu",
+        "mianzui",
+        "court rites"
+      ]
+    },
+    "tj_v011_b08": {
+      "enTitle": "Completion of Changle Palace, Shusun Tong's Imperial Court Rites & Sima Guang's Commentary on Rites",
+      "enAliases": [
+        "changle palace",
+        "shusun tong",
+        "imperial court rites",
+        "chaoyi",
+        "dignity of the emperor",
+        "huangdi zhi gui",
+        "taichang",
+        "fengchang",
+        "sima guang",
+        "yang xiong",
+        "two scholars of lu"
+      ]
+    },
+    "tj_v011_b09": {
+      "enTitle": "Battle of Tongdi, Siege of Baideng at Pingcheng & Chen Ping's Secret Stratagem Rescues Emperor Gaozu",
+      "enAliases": [
+        "tongdi",
+        "han wang xin",
+        "manqiu chen",
+        "wang huang",
+        "zhao li",
+        "daigu",
+        "liu jing",
+        "pingcheng",
+        "siege of baideng",
+        "baideng",
+        "modu chanyu",
+        "xiongnu",
+        "chen ping",
+        "secret stratagem",
+        "yanzhi",
+        "xiahou ying",
+        "marquis of jianxin",
+        "marquis of quni",
+        "quni"
+      ]
+    },
+    "tj_v011_b10": {
+      "enTitle": "Liu Bang Insults King Zhang Ao of Zhao (Guan Gao Plots), Xiongnu Raid Dai (Liu Ruyi Named King), Weiyang Palace Completed & Capital Moved to Chang'an",
+      "enAliases": [
+        "zhang ao",
+        "king of zhao",
+        "guan gao",
+        "zhao wu",
+        "xiongnu raid dai",
+        "liu xi",
+        "liu ruyi",
+        "king of dai",
+        "xiao he",
+        "weiyang palace",
+        "fei zhuangli wuyi zhongwei",
+        "sima guang",
+        "move capital to chang'an",
+        "chang'an",
+        "yueyang",
+        "zongzheng"
+      ]
+    },
+    "tj_v012_b01": {
+      "enTitle": "Campaign Against Dongyuan, Narrow Escape from Guan Gao's Ambush at Boren, Merchant Sumptuary Laws & Liu Jing Proposes Xiongnu Heqin",
+      "enAliases": [
+        "dongyuan",
+        "boren",
+        "po yu ren",
+        "guan gao",
+        "ambush at boren",
+        "merchant restrictions",
+        "sumptuary laws",
+        "xiongnu",
+        "modu",
+        "liu jing",
+        "heqin",
+        "marriage alliance",
+        "princess luyuan",
+        "empress lu"
+      ]
+    },
+    "tj_v012_b02": {
+      "enTitle": "First Han-Xiongnu Heqin Marriage Treaty & Relocating Over 100,000 Six-State Noble Clans into Guanzhong",
+      "enAliases": [
+        "heqin",
+        "first heqin treaty",
+        "liu jing",
+        "xiongnu",
+        "modu",
+        "sima guang",
+        "baiyang",
+        "loufan",
+        "relocating noble clans",
+        "qiangben ruomo",
+        "tian clan",
+        "zhao qu jing",
+        "guanzhong"
+      ]
+    },
+    "tj_v012_b03": {
+      "enTitle": "Exposure of Guan Gao's Plot, Xie Gong's Interrogation, Zhang Ao Pardoned & Liu Ruyi Moved to Zhao, Tian Shu's Loyalty & Xiao He Named Chancellor of State",
+      "enAliases": [
+        "guan gao",
+        "zhao wu",
+        "zhang ao",
+        "marquis of xuanping",
+        "xie gong",
+        "liu ruyi",
+        "king of zhao",
+        "xun yue",
+        "sima guang",
+        "tian shu",
+        "meng shu",
+        "xiao he",
+        "chancellor of state",
+        "xiangguo"
+      ]
+    },
+    "tj_v012_b04": {
+      "enTitle": "Death of Taishanghuang at Yueyang, Consort Qi's Succession Intrigue & Zhou Chang's Stammering Defense of Crown Prince Liu Ying",
+      "enAliases": [
+        "taishanghuang",
+        "yueyang",
+        "wannian",
+        "consort qi",
+        "qi furen",
+        "liu ruyi",
+        "empress lu",
+        "zhou chang",
+        "qiqi bufengzhao",
+        "stammering defense",
+        "zhao yao",
+        "chancellor of zhao"
+      ]
+    },
+    "tj_v012_b05": {
+      "enTitle": "Chen Xi's Secret Pact with Han Xin and Revolt in Dai & Liu Bang Campaigns at Handan Bribing Rebel Generals",
+      "enAliases": [
+        "chen xi",
+        "han xin",
+        "zhou chang",
+        "wang huang",
+        "manqiu chen",
+        "revolt of chen xi",
+        "king of dai",
+        "handan",
+        "changshan",
+        "bribing merchant generals",
+        "liu bang"
+      ]
+    },
+    "tj_v012_b06": {
+      "enTitle": "Empress Lu & Xiao He Execute Han Xin in Changle Bell Chamber, Death of Han Wang Xin, Kuai Che Pardoned & Liu Heng Named King of Dai",
+      "enAliases": [
+        "han xin",
+        "death of han xin",
+        "changle bell chamber",
+        "changle zhongshi",
+        "empress lu",
+        "xiao he",
+        "zhou bo",
+        "mayi",
+        "zhending",
+        "sima guang",
+        "chai wu",
+        "han wang xin",
+        "canhe",
+        "kuai che",
+        "kuai tong",
+        "zhi's dog barks at yao",
+        "liu heng",
+        "king of dai",
+        "jinyang"
+      ]
+    },
+    "tj_v012_b07": {
+      "enTitle": "Execution of King Peng Yue of Liang, Luan Bu's Loyal Lament & Enfeoffment of Liu Hui (Liang) and Liu You (Huaiyang)",
+      "enAliases": [
+        "peng yue",
+        "death of peng yue",
+        "hu zhe",
+        "qingyi",
+        "empress lu",
+        "wang tiankai",
+        "luan bu",
+        "weeping under peng yue's head",
+        "liu hui",
+        "king of liang",
+        "liu you",
+        "king of huaiyang",
+        "luoyang"
+      ]
+    },
+    "tj_v012_b08": {
+      "enTitle": "Lu Jia Enfeoffs Zhao Tuo as King of Nanyue, 'Governing on Horseback' & the Xinyu, and Fan Kuai Bursts into the Imperial Bedchamber",
+      "enAliases": [
+        "lu jia",
+        "zhao tuo",
+        "king of nanyue",
+        "nanyue",
+        "ren xiao",
+        "panyu",
+        "tuoji jiju",
+        "mashang zhizhi",
+        "governing on horseback",
+        "xinyu",
+        "new discourses",
+        "fan kuai",
+        "paita zhiru",
+        "zhao gao"
+      ]
+    },
+    "tj_v012_b09": {
+      "enTitle": "Rebellion of King Ying Bu of Huainan, Xue Gong's Three Strategies, Four Elders of Mt. Shang & Ying Bu Slays King Liu Jia of Jing",
+      "enAliases": [
+        "ying bu",
+        "qing bu",
+        "rebellion of ying bu",
+        "huainan",
+        "pickled peng yue",
+        "bi he",
+        "xue gong",
+        "three strategies",
+        "liu chang",
+        "four elders of mount shang",
+        "shangshan sihao",
+        "lu shizhi",
+        "zhang liang",
+        "shusun tong",
+        "bashang",
+        "liu jia",
+        "fuling",
+        "xu and tong"
+      ]
+    },
+    "tj_v012_b10": {
+      "enTitle": "Victory Over Ying Bu at Qixi, Song of the Great Wind at Pei, Zhou Bo Kills Chen Xi, Liu Bi Named King of Wu & Sacrifice to Confucius at Lu",
+      "enAliases": [
+        "qixi",
+        "yongcheng",
+        "ying bu defeated",
+        "pei",
+        "song of the great wind",
+        "dafeng ge",
+        "wu chen",
+        "poyang",
+        "death of ying bu",
+        "zhou bo",
+        "dangcheng",
+        "death of chen xi",
+        "liu bi",
+        "king of wu",
+        "sacrifice to confucius",
+        "lu",
+        "tailao"
+      ]
+    },
+    "tj_v012_b11": {
+      "enTitle": "Shusun Tong Defends the Crown Prince, Xiao He Imprisoned Over Shanglin Park & King Lu Wan of Yan's Xiongnu Conspiracy Exposed",
+      "enAliases": [
+        "shusun tong",
+        "crown prince liu ying",
+        "xiao he",
+        "shanglin park",
+        "guard commandant wang",
+        "lu wan",
+        "zhang sheng",
+        "zang yan",
+        "fan qi",
+        "shen yiji",
+        "zhao yao",
+        "fan kuai",
+        "liu jian",
+        "king of yan",
+        "king of nanhai",
+        "zhi"
+      ]
+    },
+    "tj_v012_b12": {
+      "enTitle": "Gaozu's Deathbed Succession Counsel & Passing at Changle Palace, Lu Wan Flees to Xiongnu, Emperor Hui Ascends & Empress Lu Imprisons Consort Qi",
+      "enAliases": [
+        "death of emperor gaozu",
+        "liu bang dies",
+        "changle palace",
+        "changling",
+        "cao can",
+        "wang ling",
+        "chen ping",
+        "zhou bo",
+        "an liushi zhe bi bo ye",
+        "lu wan flees to xiongnu",
+        "xiao he nine statutes",
+        "zhang cang",
+        "emperor hui",
+        "liu ying",
+        "empress dowager lu",
+        "fan kuai",
+        "lu xu",
+        "consort qi",
+        "zhou chang",
+        "liu ruyi"
+      ]
+    },
+    "tj_v012_b13": {
+      "enTitle": "Empress Dowager Lu Poisons Liu Ruyi & Mutilates Consort Qi ('Human Swine'), Emperor Hui Withdraws from Governance & Chang'an Walls Begun",
+      "enAliases": [
+        "empress dowager lu",
+        "liu ruyi poisoned",
+        "consort qi",
+        "human swine",
+        "renzhi",
+        "emperor hui",
+        "liu ying",
+        "sima guang",
+        "liu you",
+        "king of zhao",
+        "chang'an city walls"
+      ]
+    },
+    "tj_v012_b14": {
+      "enTitle": "King Liu Fei of Qi Cedes Chengyang to Princess Luyuan, Xiao He Recommends Cao Can & 'Xiao's Rules, Cao Follows' Quiet Governance",
+      "enAliases": [
+        "liu fei",
+        "king daohui of qi",
+        "chengyang",
+        "princess luyuan",
+        "lanling",
+        "longxi earthquake",
+        "liu zhong",
+        "death of xiao he",
+        "xiao he",
+        "cao can",
+        "xiao gui cao sui",
+        "xiao's rules cao follows",
+        "cao zhu",
+        "huang-lao",
+        "huayi qingjing"
+      ]
+    },
+    "tj_v012_b15": {
+      "enTitle": "Modu Chanyu's Insulting Letter Halted by Ji Bu, Enfeoffment of King Yao of Donghai at Dong'ou & Pacification of Jiandi in Shu",
+      "enAliases": [
+        "chang'an walls",
+        "heqin",
+        "modu chanyu",
+        "insulting letter",
+        "manshu",
+        "empress dowager lu",
+        "fan kuai",
+        "ji bu",
+        "zhang shi",
+        "xiongnu",
+        "yao",
+        "king of donghai",
+        "king of dong'ou",
+        "dong'ou",
+        "minyue",
+        "jiandi",
+        "shu"
+      ]
+    },
+    "tj_v012_b16": {
+      "enTitle": "Marriage of Empress Zhang, Repeal of Qin's Book-Banning Law (Xieshu Lu), Shusun Tong's Yuanmiao Counsel & Sima Guang's Critique",
+      "enAliases": [
+        "empress zhang",
+        "princess luyuan",
+        "filial and diligent",
+        "xiaoti litian",
+        "coming of age",
+        "repeal of book-banning law",
+        "xieshu lu",
+        "chu xieshulu",
+        "elevated walkway",
+        "fudao",
+        "shusun tong",
+        "yuanmiao",
+        "weibei",
+        "sima guang",
+        "gaiguo bulin"
+      ]
+    },
+    "tj_v012_b17": {
+      "enTitle": "Winter Thunder, Second Levying of 145,000 Workers for Chang'an Walls, Great Drought & Death of Chancellor Cao Can",
+      "enAliases": [
+        "winter thunder",
+        "chang'an city walls",
+        "great drought",
+        "cao can",
+        "death of cao can",
+        "marquis yi of pingyang",
+        "pingyang"
+      ]
+    },
+    "tj_v012_b18": {
+      "enTitle": "Wang Ling & Chen Ping Named Chancellors, Deaths of King Liu Fei of Qi and Zhang Liang & Zhou Bo Named Grand Commandant",
+      "enAliases": [
+        "wang ling",
+        "chen ping",
+        "right chancellor",
+        "left chancellor",
+        "liu fei",
+        "king daohui of qi",
+        "zhang liang",
+        "death of zhang liang",
+        "marquis wencheng of liu",
+        "zhou bo",
+        "grand commandant",
+        "taiwei"
+      ]
+    },
+    "tj_v012_b19": {
+      "enTitle": "Guan Ying Garrisons Xingyang, Total Solar Eclipse, Death of Emperor Hui at Weiyang Palace & Empress Dowager Lu Assumes Imperial Regency",
+      "enAliases": [
+        "guan ying",
+        "xingyang",
+        "total solar eclipse",
+        "death of emperor hui",
+        "emperor hui",
+        "liu ying",
+        "weiyang palace",
+        "anling",
+        "empress zhang",
+        "young emperor",
+        "shaodi",
+        "empress dowager lu",
+        "linchao chengzhi",
+        "regency of empress lu"
       ]
     }
   }

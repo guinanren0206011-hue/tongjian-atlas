@@ -1,0 +1,2216 @@
+{
+  "beatSplits": [
+    {
+      "id": "tj_v011_b01",
+      "year": -202,
+      "baseMapYear": -203,
+      "eraLabel": "汉高帝五年 · 冬十月—十二月",
+      "paraRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v011_b02",
+      "year": -202,
+      "eraLabel": "汉高帝五年 · 春正月—夏五月",
+      "paraRange": [
+        8,
+        19
+      ]
+    },
+    {
+      "id": "tj_v011_b03",
+      "year": -202,
+      "eraLabel": "汉高帝五年 · 夏五月",
+      "paraRange": [
+        19,
+        24
+      ]
+    },
+    {
+      "id": "tj_v011_b04",
+      "year": -202,
+      "eraLabel": "汉高帝五年 · 夏五月—后九月",
+      "paraRange": [
+        24,
+        34
+      ]
+    },
+    {
+      "id": "tj_v011_b05",
+      "year": -201,
+      "eraLabel": "汉高帝六年 · 冬十月—十二月",
+      "paraRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v011_b06",
+      "year": -201,
+      "eraLabel": "汉高帝六年 · 春正月—夏五月",
+      "paraRange": [
+        5,
+        13
+      ]
+    },
+    {
+      "id": "tj_v011_b07",
+      "year": -201,
+      "eraLabel": "汉高帝六年 · 秋九月",
+      "paraRange": [
+        13,
+        19
+      ]
+    },
+    {
+      "id": "tj_v011_b08",
+      "year": -201,
+      "eraLabel": "汉高帝六年 · 岁末",
+      "paraRange": [
+        19,
+        21
+      ]
+    },
+    {
+      "id": "tj_v011_b09",
+      "year": -200,
+      "eraLabel": "汉高帝七年 · 冬十月—十二月",
+      "paraRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v011_b10",
+      "year": -200,
+      "eraLabel": "汉高帝七年 · 冬十二月—夏四月",
+      "paraRange": [
+        7,
+        14
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v011_b01": {
+      "baseMapYear": -203,
+      "title": "固陵期会许分地、刘贾周殷围寿春、垓下四面楚歌与项羽东城快战乌江自刎葬谷城",
+      "shortTitle": "垓下灭楚·乌江自刎",
+      "eraLabel": "汉高帝五年 · 冬十月—十二月",
+      "places": [
+        {
+          "name": "固陵",
+          "resolvedCoord": [
+            114.74,
+            33.9
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "城父",
+          "resolvedCoord": [
+            115.98,
+            33.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "垓下",
+          "resolvedCoord": [
+            117.56,
+            33.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东城",
+          "resolvedCoord": [
+            117.79,
+            32.34
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乌江",
+          "resolvedCoord": [
+            118.43,
+            31.86
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "谷城",
+          "resolvedCoord": [
+            116.25,
+            36.18
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_gaixia_xichu_han_202",
+          "label": "垓下合围灭西楚",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.05,
+              33.45
+            ],
+            [
+              115.45,
+              34.72
+            ],
+            [
+              116.82,
+              34.92
+            ],
+            [
+              116.78,
+              35.45
+            ],
+            [
+              117.15,
+              35.82
+            ],
+            [
+              117.92,
+              35.92
+            ],
+            [
+              118.35,
+              34.72
+            ],
+            [
+              119.15,
+              34.55
+            ],
+            [
+              119.65,
+              33.85
+            ],
+            [
+              120.15,
+              32.95
+            ],
+            [
+              120.45,
+              32.15
+            ],
+            [
+              119.05,
+              31.55
+            ],
+            [
+              117.85,
+              31.55
+            ],
+            [
+              116.35,
+              31.85
+            ],
+            [
+              115.65,
+              32.55
+            ]
+          ],
+          "note": "前202年冬，汉王追项羽至固陵失利，纳张良策捐睢阳以北至谷城许彭越、陈以东傅海许韩信，刘贾亦渡淮围寿春诱降周殷并迎黥布屠城父会师。十二月诸侯兵合围项羽于垓下，夜起四面楚歌；项羽溃围南渡至阴陵失道，东城二十八骑快战三胜，抵乌江自刎。楚地悉定，汉王持项王头示鲁降之，以鲁公礼葬项羽于谷城，西楚遂亡。",
+          "prespoilerFromYear": -203,
+          "settledUntilYear": -203
+        },
+        {
+          "id": "patch_wujiang_xiangyu_death_202",
+          "label": "东城快战·乌江自刎",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "乌江",
+          "radiusKm": 50,
+          "note": "项羽东城快战后抵乌江浦（今安徽和县乌江镇），辞乌江亭长渡江东之请，赐骓马而步战杀汉军数百人，顾见故人吕马童遂自刎，王翳、杨喜、吕马童、吕胜、杨武五人分体封侯。",
+          "settledUntilYear": -203
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "固陵",
+          "toPlace": "垓下",
+          "label": "汉王合信越围垓下"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "寿春",
+          "toPlace": "垓下",
+          "label": "刘贾周殷经城父会围"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "垓下",
+          "toPlace": "东城",
+          "label": "项羽溃围南驰东城"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "东城",
+          "toPlace": "乌江",
+          "label": "二十八骑抵乌江自刎"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "垓下",
+          "toPlace": "鲁",
+          "label": "示项王头降鲁葬谷城"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "而齐、赵、韩、魏、齐并起",
+          "而齐、赵、韩、魏、燕并起"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "从睢阳以北到城的地区",
+          "从睢阳以北到谷城的地区"
+        ],
+        [
+          "把项羽葬在城",
+          "把项羽葬在谷城"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "excludeForms": [
+            "鲁公"
+          ],
+          "roleInBeat": "追项羽至固陵失利，采张良捐地许王之策立致韩信、彭越及刘贾黥布合围垓下灭楚；平楚后因鲁守礼义持项王头示而降之，以鲁公礼葬项羽于谷城并封项伯等四人赐姓刘"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王",
+            "项羽",
+            "羽",
+            "籍"
+          ],
+          "roleInBeat": "大破汉军于固陵后退保垓下，兵少食尽、夜闻四面楚歌乃悲歌溃围南出，阴陵失道后于东城率二十八骑斩将刈旗三胜，终辞乌江亭长渡江之请自刎而死，汉以鲁公礼葬于谷城"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "齐王信",
+            "韩王信",
+            "韩信",
+            "信"
+          ],
+          "roleInBeat": "初因未画定分地不赴固陵之期，汉王纳张良策许以陈以东傅海并故楚邑，遂引兵南下合围垓下（正文中「与韩王信」依胡注即指齐王韩信）"
+        },
+        {
+          "personId": "peng_yue",
+          "surfaceForms": [
+            "魏相国越",
+            "彭越",
+            "越"
+          ],
+          "roleInBeat": "初以魏相国未得王封不赴固陵之期，汉王许以睢阳以北至谷城王之，遂引梁兵来会垓下灭楚"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "张良"
+          ],
+          "roleInBeat": "固陵败后为汉王剖析韩信、彭越未有分地之情，献出捐陈以东及睢阳以北分王二人之策，立致诸侯合围破楚"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "魏豹",
+            "豹"
+          ],
+          "roleInBeat": "张良追述汉王始因魏豹故拜彭越为魏相国，今豹既死越亦望王"
+        },
+        {
+          "personId": "liu_jia",
+          "surfaceForms": [
+            "刘贾"
+          ],
+          "roleInBeat": "十一月南渡淮围寿春，遣人诱降楚大司马周殷，会黥布并行屠城父赴垓下合围"
+        },
+        {
+          "personId": "zhou_yin",
+          "surfaceForms": [
+            "周殷",
+            "殷"
+          ],
+          "roleInBeat": "楚大司马，十一月受刘贾诱降畔楚，以舒屠六并举九江兵迎黥布，并行屠城父随刘贾会师垓下"
+        },
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "黥布"
+          ],
+          "roleInBeat": "得畔楚之周殷以九江兵来迎，并行屠城父随刘贾北上会围垓下"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "灌婴"
+          ],
+          "roleInBeat": "汉骑将，项羽夜溃垓下围后奉命率五千骑穷追渡淮直至阴陵、东城与乌江"
+        },
+        {
+          "personId": "xiang_bo",
+          "surfaceForms": [
+            "项伯"
+          ],
+          "roleInBeat": "项氏宗属，项羽死后汉王不诛项氏枝属，封项伯等四人为列侯并赐姓刘氏"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "太史公史论指项羽背关怀楚、放逐义帝而自立，致王侯叛己而终亡其国"
+        },
+        {
+          "personId": "sima_qian",
+          "surfaceForms": [
+            "太史公"
+          ],
+          "roleInBeat": "于《史记》赞语论项羽起陇亩三年灭秦封王、终以背关怀楚放逐义帝自矜功伐而亡，斥其「天亡我，非用兵之罪」之谬"
+        },
+        {
+          "personId": "yang_xiong",
+          "surfaceForms": [
+            "扬子"
+          ],
+          "roleInBeat": "《法言》评楚汉垓下胜负，指出「汉屈群策，群策屈群力；楚憞群策而自屈其力」，以人事驳项羽「天亡」之叹"
+        }
+      ]
+    },
+    "tj_v011_b02": {
+      "title": "定陶夺韩信军、卢绾刘贾克临江、徙封楚梁长沙闽越王、泛水即帝位与南宫论得天下",
+      "shortTitle": "定陶称帝·封王定鼎",
+      "eraLabel": "汉高帝五年 · 春正月—夏五月",
+      "places": [
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临湘",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东冶",
+          "resolvedCoord": [
+            119.3,
+            26.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阴",
+          "resolvedCoord": [
+            119.14,
+            33.5
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_dingtao_enthrone_202",
+          "label": "泛水即皇帝位",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "定陶",
+          "radiusKm": 65,
+          "note": "汉王还定陶驰入齐王韩信壁夺其军；春正月封彭越为梁王都定陶，大赦天下；二月甲午应诸侯王请即皇帝位于济阴泛水之阳，更王后曰皇后、太子曰皇太子，大汉帝国正式确立。"
+        },
+        {
+          "id": "patch_jiangling_linjiang_202",
+          "label": "克临江虏共尉",
+          "fromFaction": "临江",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "江陵",
+          "radiusKm": 70,
+          "note": "项羽既死，临江王共尉仍据江陵不降，汉遣卢绾、刘贾南下击虏之，故南郡荆楚腹地全归汉有。"
+        },
+        {
+          "id": "patch_xiapi_chu_enfeoff_202",
+          "label": "徙封楚王都下邳",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "下邳",
+          "radiusKm": 65,
+          "note": "春正月更立齐王韩信为楚王，王淮北，都下邳；韩信就国至淮阴召漂母赐千金，以昔令出跨下之少年为中尉，称其壮士。"
+        },
+        {
+          "id": "patch_dongye_minyue_202",
+          "label": "复封长沙闽越王",
+          "fromFaction": "汉",
+          "toFaction": "闽越",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "东冶",
+          "radiusKm": 65,
+          "note": "高帝即位下诏以故衡山王吴芮为长沙王（都临湘），复以佐灭秦而被项羽废黜之故粤王无诸为闽粤王，王闽中地（都东冶），东南藩屏初定。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "定陶",
+          "toPlace": "江陵",
+          "label": "卢绾刘贾击虏共尉"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "定陶",
+          "toPlace": "洛阳",
+          "label": "泛水称帝西都洛阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "定陶",
+          "toPlace": "下邳",
+          "label": "徙韩信为楚王都下邳"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "汉王便在水北面登上帝位",
+          "汉王便在泛水北面登上帝位"
+        ],
+        [
+          "赋税徭投",
+          "赋税徭役"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "还至定陶夺韩信军，遣卢绾刘贾虏临江王共尉，更立韩信为楚王、彭越为梁王；二月甲午即皇帝位于泛水之阳，封吴芮为长沙王、无诸为闽粤王，西都洛阳罢兵复民，于南宫置酒论能用三杰所以得天下"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "齐王信",
+            "韩信"
+          ],
+          "roleInBeat": "于定陶被汉王驰入壁夺军，春正月更立为楚王王淮北、都下邳；高帝南宫称其连百万之众战必胜攻必取为人杰；至楚召漂母赐千金，任昔辱己出跨下少年为中尉"
+        },
+        {
+          "personId": "gong_wei",
+          "surfaceForms": [
+            "临江王共尉",
+            "共尉"
+          ],
+          "roleInBeat": "共敖之子，楚亡后仍据临江不降，为汉将卢绾、刘贾击虏"
+        },
+        {
+          "personId": "lu_wan",
+          "surfaceForms": [
+            "卢绾"
+          ],
+          "roleInBeat": "奉汉王命与刘贾共击俘不降之临江王共尉"
+        },
+        {
+          "personId": "liu_jia",
+          "surfaceForms": [
+            "刘贾"
+          ],
+          "roleInBeat": "与卢绾奉命南击临江王共尉而虏之"
+        },
+        {
+          "personId": "peng_yue",
+          "surfaceForms": [
+            "彭越"
+          ],
+          "roleInBeat": "春正月由魏相国建城侯晋封梁王，王魏故地，都定陶"
+        },
+        {
+          "personId": "wu_rui",
+          "surfaceForms": [
+            "衡山王吴芮",
+            "吴芮",
+            "番君",
+            "芮"
+          ],
+          "roleInBeat": "故衡山王、番君，以从百粤兵佐诛暴秦有大功而遭项羽侵夺，高帝即位诏立为长沙王，都临湘"
+        },
+        {
+          "personId": "wu_zhu",
+          "surfaceForms": [
+            "粤王无诸",
+            "无诸"
+          ],
+          "roleInBeat": "故粤王，率闽中兵佐诸侯灭秦而被项羽废黜弗立，高帝即位诏立为闽粤王、王闽中地"
+        },
+        {
+          "personId": "gao_qi",
+          "surfaceForms": [
+            "高起"
+          ],
+          "roleInBeat": "洛阳南宫置酒时与王陵同对高帝，言陛下与天下同利而项羽妒贤害功，此楚汉兴亡之由"
+        },
+        {
+          "personId": "wang_ling_han",
+          "surfaceForms": [
+            "王陵"
+          ],
+          "roleInBeat": "洛阳南宫置酒时与高起同对高帝，言陛下与天下同利而项羽妒贤害功，此楚汉兴亡之由"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "子房"
+          ],
+          "roleInBeat": "高帝洛阳南宫赞其「运筹帷幄之中，决胜千里之外，吾不如子房」，列为汉初三杰之首"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "萧何"
+          ],
+          "roleInBeat": "高帝南宫赞其「镇国家，抚百姓，给饷馈，不绝粮道，吾不如萧何」，并称汉初三杰"
+        },
+        {
+          "personId": "fan_zeng",
+          "surfaceForms": [
+            "范增"
+          ],
+          "roleInBeat": "高帝南宫对群臣举「项羽有一范增而不能用，此所以为我禽也」，与汉能用三杰相对照"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项羽"
+          ],
+          "roleInBeat": "高帝诏追述其侵夺吴芮、废无诸弗立，又于洛阳南宫论其有一范增不能用所以失天下"
+        }
+      ]
+    },
+    "tj_v011_b03": {
+      "title": "田横五百士居海岛乘传至尸乡自刭、朱家说滕公赦季布与斩丁公徇军明臣节",
+      "shortTitle": "田横殉节·季布丁公",
+      "eraLabel": "汉高帝五年 · 夏五月",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "尸乡",
+          "resolvedCoord": [
+            112.77,
+            34.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "田横岛",
+          "resolvedCoord": [
+            120.96,
+            36.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shixiang_tianheng_202",
+          "label": "田横尸乡殉节",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "尸乡",
+          "radiusKm": 45,
+          "note": "田横惧诛率五百余人居海岛，受高帝诏持节再召，乃与二客乘传诣洛阳，至偃师尸乡廐置耻北面称臣并愧见郦商，遂自刭令客奉头驰奏；高帝以王者礼葬之，二客穿冢自刭、海中五百士闻死亦皆自杀。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "田横岛",
+          "toPlace": "尸乡",
+          "label": "田横乘传赴洛至尸乡自刭"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "鲁",
+          "toPlace": "洛阳",
+          "label": "朱家入洛说滕公赦季布"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "今在海中，不敢，后恐为乱",
+          "今在海中，不收，后恐为乱"
+        ],
+        [
+          "【胡三省注】从，千客翻。",
+          "【胡三省注】从，千容翻。"
+        ]
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "tian_heng",
+          "surfaceForms": [
+            "齐王田横",
+            "田横",
+            "横"
+          ],
+          "roleInBeat": "彭越受汉封后惧诛，率徒属五百余人入海居岛中；高帝诏卫尉郦商毋敢动摇而再召之，乃与二客乘传诣洛阳，至尸乡廐置耻北面事汉遂自刭，二客与岛上五百士悉自杀殉节"
+        },
+        {
+          "personId": "peng_yue",
+          "surfaceForms": [
+            "彭越"
+          ],
+          "roleInBeat": "昔田横败走梁依彭越，今彭越既受汉封为梁王，田横因惧诛率五百士入海居岛"
+        },
+        {
+          "personId": "li_yiji",
+          "surfaceForms": [
+            "郦生"
+          ],
+          "roleInBeat": "故汉使，昔为田横烹杀于齐，田横以此深畏愧见其弟卫尉郦商"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王",
+            "高祖"
+          ],
+          "roleInBeat": "再遣使召田横并以王者礼葬之、流涕叹其贤；听滕公转陈朱家之言赦楚旧将季布拜郎中，而斩昔释己于彭城西之丁公徇军以明臣节"
+        },
+        {
+          "personId": "ji_bu",
+          "surfaceForms": [
+            "季布",
+            "布"
+          ],
+          "excludeForms": [
+            "布衣"
+          ],
+          "roleInBeat": "楚故将，尝数窘辱高帝，项籍灭后遭千金悬购，髡钳为奴自卖于鲁朱家；赖朱家说滕公进言获赦，召拜郎中"
+        },
+        {
+          "personId": "zhu_jia",
+          "surfaceForms": [
+            "朱家"
+          ],
+          "roleInBeat": "鲁地大侠，明知季布为重金通缉之楚将仍买置田舍，亲赴洛阳游说滕公以「各为其主、勿资敌国」促成赦免，事成后终不复见"
+        },
+        {
+          "personId": "xiahou_ying",
+          "surfaceForms": [
+            "滕公"
+          ],
+          "roleInBeat": "受鲁侠朱家入洛阳游说，待间以「各为其主、勿忌壮士资敌」之理进言高帝，终促赦免季布拜郎中"
+        },
+        {
+          "personId": "ding_gong",
+          "surfaceForms": [
+            "丁公"
+          ],
+          "roleInBeat": "季布母弟、故项羽将，昔于彭城西放还汉王，项王灭后入谒希赏，高帝以「为项王臣不忠」斩之徇军以明臣节"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项籍",
+            "项羽",
+            "项王"
+          ],
+          "roleInBeat": "季布、丁公旧主，项羽灭后高帝赦尽忠之季布而戮不忠之丁公，司马光盛论进取守成势异之大义"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "就高祖斩丁公发「进取之与守成，其势不同」史论，赞其断以大义、戮一人而千万人惧，汉室享国四百余年宜矣"
+        }
+      ]
+    },
+    "tj_v011_b04": {
+      "title": "娄敬脱挽辂议都关中、张良赞决西入关辟谷、亲征燕王臧荼立卢绾与破利几治长乐宫",
+      "shortTitle": "娄敬议都·平定臧荼",
+      "eraLabel": "汉高帝五年 · 夏五月—后九月",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_guanzhong_capital_202",
+          "label": "西迁关中定都长安",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前202年五月，齐人娄敬脱挽辂说高帝弃洛阳入关中以「扼天下之亢而拊其背」，张良力赞关中金城千里、阻三面而东制诸侯，高帝即日车驾西入关（先驻栎阳），拜娄敬为奉春君赐姓刘，后九月始改修秦兴乐宫为长乐宫。"
+        },
+        {
+          "id": "patch_yan_zangtu_pacified_202",
+          "label": "平燕王臧荼立卢绾",
+          "fromFaction": "燕",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "蓟",
+          "radiusKm": 95,
+          "note": "前202年秋七月，燕王臧荼反叛，高帝自将北征，九月虏臧荼；壬子特立同里同日生之太尉长安侯卢绾为燕王，旋又自击破据颍川反叛之楚故将利几。",
+          "settledUntilYear": -202
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "栎阳",
+          "label": "纳娄敬张良议西迁关中"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "蓟",
+          "label": "秋七月亲征虏燕王臧荼"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "颍川",
+          "label": "自将击破楚故将利几"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "钟离昧",
+          "钟离昩"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "lou_jing",
+          "surfaceForms": [
+            "娄敬",
+            "奉春君"
+          ],
+          "roleInBeat": "齐人戍陇西过洛阳，脱挽辂衣羊裘见高帝，力陈汉取天下与周异而秦地四塞天府可搤亢拊背，促帝即日西都长安，拜郎中号奉春君赐姓刘氏"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "张良",
+            "良",
+            "子房"
+          ],
+          "roleInBeat": "赞决娄敬西都关中之议，痛陈洛阳四面受敌而关中金城千里、沃野天府，促高帝即日西入关；入关后托病导引辟谷、欲从赤松子游，司马光赞其明哲保身"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高帝",
+            "汉王"
+          ],
+          "roleInBeat": "纳娄敬、张良议即日西迁关中、赐娄敬姓刘号奉春君；六月大赦，秋七月亲征燕王臧荼于九月虏之，特立卢绾为燕王，复自破利几、后九月治长乐宫并诏楚捕钟离昩"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "楚王信",
+            "淮阴",
+            "信"
+          ],
+          "roleInBeat": "司马光史论以「淮阴诛夷」反衬张良明哲保身；楚王信素善钟离昩而匿之，且初之国行县邑陈兵出入，伏下翌年被疑之机"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "萧何"
+          ],
+          "roleInBeat": "司马光史论以「淮阴诛夷，萧何系狱」阐明功名盛满难处之理"
+        },
+        {
+          "personId": "zang_tu",
+          "surfaceForms": [
+            "燕王臧荼",
+            "臧荼"
+          ],
+          "roleInBeat": "汉高帝五年秋七月以燕王反汉，九月为高帝亲征所虏"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "赵景王耳"
+          ],
+          "roleInBeat": "高帝五年秋与长沙文王吴芮俱薨，谥景王"
+        },
+        {
+          "personId": "wu_rui",
+          "surfaceForms": [
+            "长沙文王芮"
+          ],
+          "roleInBeat": "高帝五年秋薨，谥文王"
+        },
+        {
+          "personId": "lu_wan",
+          "surfaceForms": [
+            "长安侯卢绾",
+            "卢绾",
+            "绾"
+          ],
+          "roleInBeat": "太尉、长安侯，与高帝同里同日生而宠幸无比，九月壬子平臧荼后特受封为燕王"
+        },
+        {
+          "personId": "li_ji_chu",
+          "surfaceForms": [
+            "利几"
+          ],
+          "roleInBeat": "项王故将，汉高帝五年秋反，高帝亲击破之"
+        },
+        {
+          "personId": "zhongli_mo",
+          "surfaceForms": [
+            "钟离昩",
+            "昩"
+          ],
+          "roleInBeat": "故项羽名将，素与韩信善，项王死后亡归楚王韩信；高帝怨昩，闻其在楚乃诏楚捕之"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项羽",
+            "项王"
+          ],
+          "roleInBeat": "娄敬追述楚汉荥阳成皋大战七十小战四十；项羽死后故将利几反、钟离昩亡归韩信"
+        },
+        {
+          "personId": "qin_ershi",
+          "surfaceForms": [
+            "秦二世"
+          ],
+          "roleInBeat": "山东群臣争留洛阳时举「周王数百年，秦二世即亡」为辩"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "论张良托赤松子辟谷非信神仙虚诡，实鉴功名盛满难处而明哲保身"
+        }
+      ]
+    },
+    "tj_v011_b05": {
+      "title": "陈平献伪游云梦计、韩信斩钟离昩谒陈被缚、田肯论秦齐形胜与赦信封淮阴侯",
+      "shortTitle": "伪游云梦·韩信贬侯",
+      "eraLabel": "汉高帝六年 · 冬十月—十二月",
+      "places": [
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "云梦",
+          "resolvedCoord": [
+            113.75,
+            31.02
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_chen_hanxin_arrest_201",
+          "label": "伪游云梦禽韩信",
+          "fromFaction": "楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "陈",
+          "radiusKm": 70,
+          "note": "前201年冬十月，人上书告楚王韩信反，高帝用陈平「伪游云梦、会诸侯于陈」秘计，十二月韩信斩钟离昩持首谒陈，武士立缚载后车，还洛阳赦贬为淮阴侯，楚国遂除而备翌年分封同姓。",
+          "settledUntilYear": -201
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "陈",
+          "label": "伪游云梦会诸侯于陈"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "下邳",
+          "toPlace": "陈",
+          "label": "韩信持昩首谒陈被缚"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "陈",
+          "toPlace": "洛阳",
+          "label": "械系还洛阳赦封淮阴侯"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "拜见时陛下就趁机捉拄他",
+          "拜见时陛下就趁机捉住他"
+        ],
+        [
+          "说：“我将南游云梦”。",
+          "说：“我将南游云梦。”"
+        ],
+        [
+          "钟离昧",
+          "钟离昩"
+        ],
+        [
+          "高帝曾与韩信谈闲",
+          "高帝曾与韩信闲谈"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "陈平",
+            "平"
+          ],
+          "roleInBeat": "高帝闻告韩信反默然问计，陈平析汉兵将俱不如信、攻之适趣其战，遂献古天子巡狩伪游云梦会陈以一力士禽信之奇策"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "楚王信",
+            "韩信",
+            "淮阴侯",
+            "信"
+          ],
+          "roleInBeat": "被人告反，闻帝会陈疑惧，从或说斩钟离昩持首谒上而被武士缚载后车，叹「狡兔死走狗烹」；至洛阳赦封淮阴侯，羞与绛灌樊哙等列，与上从容论「多多益善」及「将兵将将」"
+        },
+        {
+          "personId": "zhongli_mo",
+          "surfaceForms": [
+            "钟离昩",
+            "昩"
+          ],
+          "roleInBeat": "亡依韩信，高帝伪游云梦会陈之际遭韩信听人言所斩以求自免"
+        },
+        {
+          "personId": "tian_ken",
+          "surfaceForms": [
+            "田肯"
+          ],
+          "roleInBeat": "贺高帝得韩信又治秦中，以「高屋建瓴」喻关中形胜、以「东西秦」论齐地险饶，进言非亲子弟莫可王齐，获赐金五百斤"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "纳陈平伪游云梦计于陈禽韩信，赏田肯秦齐形胜之贺金五百斤，还洛阳赦信封淮阴侯，与信从容论将兵将将"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "绛"
+          ],
+          "roleInBeat": "绛侯周勃，韩信贬淮阴侯后鞅鞅羞与绛、灌等列"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "灌"
+          ],
+          "roleInBeat": "灌将军灌婴，韩信贬淮阴侯后鞅鞅羞与绛、灌等列"
+        },
+        {
+          "personId": "fan_kuai",
+          "surfaceForms": [
+            "樊将军哙",
+            "哙"
+          ],
+          "roleInBeat": "韩信贬淮阴侯后尝过之，哙跪拜送迎自称臣呼大王，信出门笑曰「生乃与哙等为伍」"
+        }
+      ]
+    },
+    "tj_v011_b06": {
+      "title": "剖符封功臣功狗功人论、大封同姓荆楚齐代、徙韩王信马邑、封雍齿定萧何第一与尊太上皇",
+      "shortTitle": "功臣封爵·大封同姓",
+      "eraLabel": "汉高帝六年 · 春正月—夏五月",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "马邑",
+          "resolvedCoord": [
+            112.43,
+            39.33
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代郡",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_enfeoffment_201",
+          "label": "南宫封功·大封同姓",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 70,
+          "note": "前201年春，高祖剖符封诸功臣为彻侯，以「功狗、功人」之喻定萧何酂侯之赏，封张良留侯、陈平户牖侯；惩秦孤立而亡，大封同姓荆王刘贾、楚王刘交、代王刘喜、齐王刘肥以镇抚天下，并徙韩王信王太原以北备胡。旋于洛阳南宫见诸将沙中偶语，纳张良计先封故怨雍齿为什方侯，又从鄂千秋议定元功十八人以萧何第一、曹参次之，赐何剑履上殿、入朝不趋。"
+        },
+        {
+          "id": "patch_liyang_taishanghuang_201",
+          "label": "归栎阳尊太上皇",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "栎阳",
+          "radiusKm": 55,
+          "note": "封赏既毕，高祖西归关中栎阳；夏五月丙午，尊父太公为太上皇，以正天子孝道与名分。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "彭城",
+          "label": "分封楚王刘交"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "临淄",
+          "label": "大封齐王刘肥"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "吴",
+          "label": "分封荆王刘贾"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "马邑",
+          "label": "徙韩王信备胡"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "萧何封为侯",
+          "萧何封为酂侯"
+        ],
+        [
+          "没有什么可担优的啦",
+          "没有什么可担忧的啦"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高帝"
+          ],
+          "roleInBeat": "剖符封诸功臣为彻侯，以「功狗、功人」喻定萧何封赏；惩秦孤立大封同姓荆、楚、代、齐四国，徙韩王信王太原以北备胡；纳张良计先封雍齿安群臣心，从鄂千秋议定萧何第一并赐剑履上殿，旋归栎阳尊太公为太上皇"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "萧何",
+            "酂侯",
+            "何"
+          ],
+          "excludeForms": [
+            "何也",
+            "而何",
+            "何语",
+            "何故",
+            "柰何",
+            "何缺"
+          ],
+          "roleInBeat": "封酂侯，高祖以「发纵指示，功人也」折服诸将；议定元功十八人位次，赖鄂千秋申其保全关中转漕补兵万世之功，遂列第一，赐带剑履上殿、入朝不趋，悉封宗族十余人并益封二千户"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "张良",
+            "留侯",
+            "良"
+          ],
+          "roleInBeat": "辞齐三万户而自请封留，为留侯；洛阳南宫从帝望诸将沙中偶语，因事进谏急先封故怨雍齿为什方侯，遂解群臣猜惧之危，司马光称其善谏"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "陈平",
+            "户牖侯",
+            "平"
+          ],
+          "excludeForms": [
+            "生平",
+            "平生"
+          ],
+          "roleInBeat": "封户牖侯，辞功不自居而归功于举荐者魏无知，高祖嘉其不背本并复赏魏无知"
+        },
+        {
+          "personId": "wei_wuzhi",
+          "surfaceForms": [
+            "魏无知"
+          ],
+          "roleInBeat": "陈平受封户牖侯时特言「非魏无知，臣安得进」，高祖嘉陈平不背本而复赏之"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "楚王信"
+          ],
+          "roleInBeat": "既废楚王，高帝春正月丙午分其旧楚地为荆、楚二国，分封从兄刘贾与弟刘交"
+        },
+        {
+          "personId": "liu_jia",
+          "surfaceForms": [
+            "从兄将军贾",
+            "荆王"
+          ],
+          "roleInBeat": "高祖从兄，汉六年春正月以故楚淮东五十三县受封为荆王（王吴地），为汉初首封宗室同姓王之一"
+        },
+        {
+          "personId": "liu_jiao",
+          "surfaceForms": [
+            "文信君交",
+            "楚王"
+          ],
+          "roleInBeat": "高帝少弟，六年春正月丙午分故楚王韩信地，以薛郡、东海、彭城三十六县受封为楚王"
+        },
+        {
+          "personId": "liu_xi_dai",
+          "surfaceForms": [
+            "兄宜信侯喜",
+            "宜信侯喜",
+            "代王"
+          ],
+          "roleInBeat": "高帝仲兄，六年春正月壬子以云中、雁门、代郡五十三县受封为代王"
+        },
+        {
+          "personId": "liu_fei",
+          "surfaceForms": [
+            "子肥",
+            "齐王"
+          ],
+          "roleInBeat": "高帝微时外妇所生长子，六年春正月壬子受封为齐王，领胶东、胶西、临淄、济北、博阳、城阳七十三县"
+        },
+        {
+          "personId": "han_wang_xin",
+          "surfaceForms": [
+            "韩王信",
+            "信"
+          ],
+          "roleInBeat": "高祖忌其材武近巩、洛、宛、叶、淮阳劲兵处，以太原郡三十一县徙封王太原以北备胡，初都晋阳，旋上书以国被边请徙治马邑获许"
+        },
+        {
+          "personId": "yong_chi",
+          "surfaceForms": [
+            "雍齿",
+            "什方侯"
+          ],
+          "roleInBeat": "素与高祖有故怨且数窘辱之，张良借沙中偶语谏帝急先封雍齿为什方侯，群臣闻之皆喜而自坚"
+        },
+        {
+          "personId": "cao_can",
+          "surfaceForms": [
+            "平阳侯曹参",
+            "曹参"
+          ],
+          "roleInBeat": "身被七十创、攻城掠地，群臣初推为元功第一；鄂千秋论其为野战一时之功，不及萧何全关中万世之功，乃定萧何第一、曹参次之"
+        },
+        {
+          "personId": "e_qianqiu",
+          "surfaceForms": [
+            "鄂千秋",
+            "鄂君",
+            "安平侯"
+          ],
+          "roleInBeat": "谒者关内侯，定元功十八人位次时独排群臣推曹参之议，力言萧何全关中转漕乃万世之功宜第一，高帝嘉其进贤封为安平侯"
+        },
+        {
+          "personId": "liu_taigong",
+          "surfaceForms": [
+            "太公",
+            "太上皇"
+          ],
+          "roleInBeat": "汉高帝六年夏五月丙午，高帝归栎阳尊父太公为太上皇"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "史论评张良沙中偶语之谏乃因事纳忠、变移帝意，使上无阿私之失、下无猜惧之谋，叹其善谏"
+        }
+      ]
+    },
+    "tj_v011_b07": {
+      "title": "冒顿鸣镝弑头曼自立、袭灭东胡走月氏并楼烦白羊复收河南故地与韩王信以马邑降胡南逾句注",
+      "shortTitle": "冒顿崛起·韩信降胡",
+      "eraLabel": "汉高帝六年 · 秋九月",
+      "places": [
+        {
+          "name": "单于庭",
+          "resolvedCoord": [
+            110,
+            40.9
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "马邑",
+          "resolvedCoord": [
+            112.43,
+            39.33
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "句注",
+          "resolvedCoord": [
+            112.87,
+            39.19
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "肤施",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "朝那",
+          "resolvedCoord": [
+            106.28,
+            36.01
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_mayi_xiongnu_incursion_201",
+          "label": "韩王信降胡·冒顿逾句注",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "polygon",
+          "polygon": [
+            [
+              111.85,
+              37.72
+            ],
+            [
+              113.15,
+              37.78
+            ],
+            [
+              113.45,
+              39.15
+            ],
+            [
+              113.1,
+              39.78
+            ],
+            [
+              112.02,
+              39.72
+            ],
+            [
+              111.72,
+              38.75
+            ]
+          ],
+          "note": "前201年秋，匈奴控弦三十余万大举南下围韩王信于马邑；信数使使胡求和解，汉发兵救之却疑其有二心而责让之，九月信恐诛以马邑降匈奴。冒顿遂乘势引兵南逾句注山（雁门关），攻太原直逼晋阳，北疆门户洞开。",
+          "prespoilerFromYear": -201,
+          "settledUntilYear": -200
+        },
+        {
+          "id": "patch_henan_xiongnu_recovery_201",
+          "label": "冒顿复收河南故地",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "肤施",
+          "radiusKm": 90,
+          "note": "冒顿鸣镝弑父自立、袭灭东胡、西击走月氏、南并楼烦与白羊河南王，乘楚汉相争中原疲敝之机，悉数复收当年秦将蒙恬所夺匈奴河套故地，南界直抵汉朝故河南塞朝那、肤施一线。",
+          "settledUntilYear": -200
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "单于庭",
+          "toPlace": "肤施",
+          "label": "复收河南故地"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "单于庭",
+          "toPlace": "马邑",
+          "label": "冒顿南下围马邑"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "马邑",
+          "toPlace": "晋阳",
+          "label": "南逾句注攻晋阳"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "师支曰：莫安翻",
+          "师古曰：莫安翻"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "娄烦、白羊二王",
+          "楼烦、白羊二王"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "touman_chanyu",
+          "surfaceForms": [
+            "单于头曼",
+            "头曼"
+          ],
+          "roleInBeat": "匈奴初代单于，偏爱阏氏少子欲废太子冒顿，遣质月氏而急击月氏欲借刀杀之，终在出猎时为冒顿鸣镝射杀"
+        },
+        {
+          "personId": "modu_chanyu",
+          "surfaceForms": [
+            "冒顿",
+            "单于"
+          ],
+          "excludeForms": [
+            "单于善马"
+          ],
+          "roleInBeat": "作鸣镝练死士弑父头曼自立，先以宝马爱妻骄东胡、继以弃地瓯脱一战灭之，并西走月氏、南并楼烦白羊复收河南故地；前201年秋围马邑降韩王信并南逾句注攻至晋阳"
+        },
+        {
+          "personId": "meng_tian",
+          "surfaceForms": [
+            "蒙恬"
+          ],
+          "roleInBeat": "冒顿灭东胡、走月氏、并楼烦白羊后，悉数复收当年秦将蒙恬北逐匈奴所夺之河南故地"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项羽"
+          ],
+          "roleInBeat": "冒顿崛起之际，汉兵方与项羽相距中原、中国疲于兵革，匈奴遂得控弦三十余万威服诸国"
+        },
+        {
+          "personId": "han_wang_xin",
+          "surfaceForms": [
+            "韩王信",
+            "信"
+          ],
+          "roleInBeat": "汉六年秋为匈奴围于马邑，数使使胡求和解；汉发兵救之却疑其数间使有二心、使人责让，信恐诛遂于九月举马邑降匈奴，导胡骑南逾句注攻太原"
+        }
+      ]
+    },
+    "tj_v011_b08": {
+      "title": "高祖厌群臣醉争功拔剑击柱、叔孙通说守成征鲁诸生绵蕞习朝仪与鲁两生斥其面谀不肯行",
+      "shortTitle": "叔孙起仪·鲁两生辞",
+      "eraLabel": "汉高帝六年 · 岁末",
+      "places": [
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_mianzui_ritual_201",
+          "label": "绵蕞野外习朝仪",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8b5a2b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "高祖悉去秦苛仪后，群臣饮酒争功、醉或妄呼拔剑击柱；叔孙通以「儒者难与进取，可与守成」进说，自鲁征诸生三十余人西入关，虽遭鲁两生斥为面谀十主、礼乐须积德百年而后兴而不肯行，通仍合近臣弟子百余人于关中野外为绵蕞习礼月余，帝观而善之，遂令群臣习肄。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8b5a2b",
+          "fromPlace": "鲁",
+          "toPlace": "长安",
+          "label": "叔孙通征鲁诸生"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "excludeForms": [
+            "鲁诸生"
+          ],
+          "roleInBeat": "悉去秦苛仪后厌群臣饮酒争功拔剑击柱，纳叔孙通「儒者可与守成」之说，令颇采古礼杂秦仪制简易朝仪，观野外绵蕞习礼后善之并令群臣习肄"
+        },
+        {
+          "personId": "shusun_tong",
+          "surfaceForms": [
+            "叔孙通"
+          ],
+          "roleInBeat": "见群臣饮酒争功拔剑击柱而说高帝起朝仪，征鲁诸生三十余人遭鲁两生讥辞，遂采古礼杂秦仪为绵蕞野外习肄"
+        }
+      ]
+    },
+    "tj_v011_b09": {
+      "title": "长乐宫成行朝仪臣光论礼、高祖亲击韩王信破铜鞮、白登被围七日陈平秘计遗阏氏解围封曲逆",
+      "shortTitle": "长乐朝仪·白登之围",
+      "eraLabel": "汉高帝七年 · 冬十月—十二月",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "铜鞮",
+          "resolvedCoord": [
+            112.7,
+            36.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广武（代郡）",
+          "resolvedCoord": [
+            112.82,
+            39.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代谷",
+          "resolvedCoord": [
+            114.15,
+            40.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "白登",
+          "resolvedCoord": [
+            113.39,
+            40.12
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲逆",
+          "resolvedCoord": [
+            115.13,
+            38.84
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changle_audience_200",
+          "label": "长乐宫朝贺定仪",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "前200年冬十月，长乐宫落成，诸侯群臣依叔孙通新仪朝贺置法酒，觞九行而御史执法无敢喧哗失礼者，高祖叹「吾乃今日知为皇帝之贵」，拜通为太常；司马光论礼之大用，惜通器小徒窃礼之糠粃，并引扬雄盛赞鲁两生守正不屈。"
+        },
+        {
+          "id": "patch_baideng_siege_200",
+          "label": "白登七日之围",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "白登",
+          "radiusKm": 65,
+          "note": "高祖亲征破韩王信于铜鞮，冒顿于代谷匿精壮肥马示羸弱以诱汉军；刘敬直言匈奴见短伏奇不可击，反为高祖怒械系广武（代郡，今山西代县西）。汉军三十二万冒严寒北逾句注，帝先至平城兵未尽到，冒顿纵四十万精骑合围白登七日，中外绝饷。赖陈平秘计间厚遗阏氏，兼王黄、赵利失期，冒顿解围一角；会大雾，汉军强弩傅两矢外向直出，滕公徐行安抵平城会大军解去。帝还广武斩前使十辈、赦封刘敬建信侯，南过曲逆更封陈平曲逆侯。",
+          "settledUntilYear": -200
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "铜鞮",
+          "label": "亲征破韩王信"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "铜鞮",
+          "toPlace": "晋阳",
+          "label": "乘胜北追至晋阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "晋阳",
+          "toPlace": "平城",
+          "label": "逾句注北赴平城"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "代谷",
+          "toPlace": "白登",
+          "label": "冒顿四十万骑合围"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "平城",
+          "toPlace": "曲逆",
+          "label": "解围南还过曲逆"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "常赐黄金五百斤",
+          "赏赐黄金五百斤"
+        ],
+        [
+          "窃取礼制中糠般微末无用的东西",
+          "窃取礼制中糠秕般微末无用的东西"
+        ],
+        [
+          "在铜县大败韩王信的军队",
+          "在铜鞮县大败韩王信的军队"
+        ],
+        [
+          "你这个齐国的混蛋伙",
+          "你这个齐国的混蛋家伙"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖",
+            "汉主"
+          ],
+          "roleInBeat": "冬十月御长乐宫行新朝仪叹知皇帝之贵，拜叔孙通为太常；旋亲将破韩王信于铜鞮，斥刘敬谏并械系广武，轻进平城为冒顿围白登七日，用陈平秘计遗阏氏乃脱围，还斩前使十辈，封刘敬建信侯、改封陈平曲逆侯"
+        },
+        {
+          "personId": "shusun_tong",
+          "surfaceForms": [
+            "叔孙通",
+            "叔孙生",
+            "通"
+          ],
+          "roleInBeat": "长乐宫成主持朝贺大礼，令群臣振恐肃敬，高帝叹知皇帝之贵，拜为太常赐金五百斤；然遭司马光与扬雄讥其器小袭秦、不能兴三代之礼"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "史论阐发礼为身家乡国天下纪纲，惜叔孙通器小徒窃礼之糠粃以依世取宠，遂使先王之礼沦没不振"
+        },
+        {
+          "personId": "lu_jia",
+          "surfaceForms": [
+            "陆贾"
+          ],
+          "roleInBeat": "司马光史论称高祖明达能闻陆贾之言而称善、睹叔孙通之仪而叹息，然终因不学未能比肩三代"
+        },
+        {
+          "personId": "yang_xiong",
+          "surfaceForms": [
+            "扬子"
+          ],
+          "roleInBeat": "司马光引其讥叔孙通召鲁两生不至之语，以仲尼不委己从人对比大儒守规矩准绳之节"
+        },
+        {
+          "personId": "han_wang_xin",
+          "surfaceForms": [
+            "韩王信",
+            "信"
+          ],
+          "roleInBeat": "高帝亲征击破其军于铜鞮并斩部将王喜，信亡走匈奴，与白土人曼丘臣、王黄所立赵苗裔赵利及匈奴合谋攻汉"
+        },
+        {
+          "personId": "manqiu_chen",
+          "surfaceForms": [
+            "曼丘臣"
+          ],
+          "roleInBeat": "白土人，韩王信铜鞮败走匈奴后与王黄共立赵苗裔赵利为王，收散兵联匈奴南下攻汉"
+        },
+        {
+          "personId": "wang_huang",
+          "surfaceForms": [
+            "王黄"
+          ],
+          "roleInBeat": "与曼丘臣立赵利为王，随匈奴左右贤王屯广武以南；白登之围与冒顿约期失至，致冒顿生疑解围一角"
+        },
+        {
+          "personId": "zhao_li",
+          "surfaceForms": [
+            "赵利"
+          ],
+          "roleInBeat": "赵国苗裔，为曼丘臣、王黄立为王联胡攻汉；白登之围约期未至，使冒顿疑其与汉有谋"
+        },
+        {
+          "personId": "modu_chanyu",
+          "surfaceForms": [
+            "冒顿",
+            "单于"
+          ],
+          "roleInBeat": "居代谷匿壮士肥畜、示老弱羸瘠诱高帝轻进，纵四十万精骑围帝于平城白登七日，因阏氏受间进言且王黄赵利不至乃解围一角"
+        },
+        {
+          "personId": "lou_jing",
+          "surfaceForms": [
+            "刘敬",
+            "建信侯",
+            "敬"
+          ],
+          "excludeForms": [
+            "肃敬"
+          ],
+          "roleInBeat": "奉使匈奴独识冒顿示弱伏奇兵之诈，力谏不可击反被械系广武；白登脱困后高帝悔赦之，封二千户号建信侯"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "陈平",
+            "曲逆侯",
+            "平"
+          ],
+          "excludeForms": [
+            "平明"
+          ],
+          "roleInBeat": "白登被围七日时献秘计使使间厚遗冒顿阏氏，复请令强弩傅两矢外向乘大雾从解角直出脱险；帝南过曲逆乃更封陈平为曲逆侯，并记其从帝凡六出奇计"
+        },
+        {
+          "personId": "xiahou_ying",
+          "surfaceForms": [
+            "太仆滕公",
+            "滕公"
+          ],
+          "roleInBeat": "高帝出白登围欲疾驱，太仆滕公夏侯婴固请徐行以安军心，遂抵平城会汉大军"
+        },
+        {
+          "personId": "fan_kuai",
+          "surfaceForms": [
+            "樊哙"
+          ],
+          "roleInBeat": "白登解围汉军罢兵南归，高帝留命樊哙止定代地"
+        }
+      ]
+    },
+    "tj_v011_b10": {
+      "title": "高祖过赵慢骂张敖贯高谋刺、匈奴攻代立如意、萧何治未央宫壮丽论臣光评节俭与自栎阳徙都长安",
+      "shortTitle": "过赵生隙·未央徙都",
+      "eraLabel": "汉高帝七年 · 冬十二月—夏四月",
+      "places": [
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xiongnu_raid_dai_200",
+          "label": "匈奴攻代易封如意",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "晋阳",
+          "radiusKm": 65,
+          "note": "白登之围后匈奴复南下攻代，代王刘喜不能御而弃国自归，高帝赦其罪降封郃阳侯，辛卯改立皇子刘如意为代王以重北藩。",
+          "settledUntilYear": -200
+        },
+        {
+          "id": "patch_weiyang_changan_200",
+          "label": "未央宫成徙都长安",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前200年春二月，高祖还至长安，见萧何所治未央宫极壮丽而怒责过度；何以「天子以四海为家，非壮丽无以重威，且无令后世有以加」对，帝大悦，遂自栎阳正式徙都长安，初置宗正官以序九族；司马光史论讥何启汉武宫室疲敝天下之渐。",
+          "settledUntilYear": -200
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "邯郸",
+          "toPlace": "长安",
+          "label": "过赵生隙西还"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "平城",
+          "toPlace": "晋阳",
+          "label": "匈奴攻代刘喜弃国"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "长安",
+          "label": "自栎阳徙都长安"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "夏四月东如洛阳"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "改封他为阳侯",
+          "改封他为郃阳侯"
+        ],
+        [
+          "封皇子刘如意为王。",
+          "封皇子刘如意为代王。"
+        ],
+        [
+          "未必不是由侯萧开的头吧",
+          "未必不是由酂侯萧何开的头吧"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "zhang_ao",
+          "surfaceForms": [
+            "赵王敖",
+            "张敖",
+            "赵王"
+          ],
+          "roleInBeat": "高帝十二月西还过赵，张敖执子婿礼甚卑而遭帝箕倨慢骂；赵相贯高、赵午等怒谋弑帝，张敖啮指出血感念高帝复国大德而力止之，贯高遂私谋独当其罪"
+        },
+        {
+          "personId": "guan_gao",
+          "surfaceForms": [
+            "赵相贯高",
+            "贯高"
+          ],
+          "roleInBeat": "赵相，怒高帝过赵箕倨慢骂赵王张敖，欲弑帝泄愤；见张敖啮指出血不肯倍德，遂与赵午密议独身担责伺机行刺"
+        },
+        {
+          "personId": "zhao_wu",
+          "surfaceForms": [
+            "赵午"
+          ],
+          "roleInBeat": "赵国大臣，与贯高同愤高帝无礼辱赵王张敖，共谋密刺高帝而誓不污王"
+        },
+        {
+          "personId": "liu_xi_dai",
+          "surfaceForms": [
+            "代王喜",
+            "郃阳侯"
+          ],
+          "roleInBeat": "匈奴攻代时弃国自归洛阳，高帝赦其死而贬爵为郃阳侯"
+        },
+        {
+          "personId": "liu_ruyi",
+          "surfaceForms": [
+            "皇子如意",
+            "代王"
+          ],
+          "roleInBeat": "高帝与戚姬所生爱子，汉高帝七年因代王刘喜弃国归汉，受立为代王"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "萧何",
+            "酂侯",
+            "何"
+          ],
+          "excludeForms": [
+            "何言",
+            "何洿",
+            "是何",
+            "何治"
+          ],
+          "roleInBeat": "春二月于长安营建未央宫壮丽，对高祖怒责以「天子以四海为家，非壮丽无以重威，且无令后世有以加」释帝怒，司马光史论指为启汉武宫室疲敝天下之端"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "史论驳萧何治未央宫「非壮丽无以重威」之说，指王者以仁义为丽、道德为威，叹汉武宫室罢敝天下实由酂侯启之"
+        },
+        {
+          "personId": "liu_bang",
+          "roleInBeat": "十二月过赵箕倨慢骂赵王张敖，种下贯高谋逆之祸；代王刘喜弃国后降封郃阳侯并立皇子如意为代王；春二月入长安纳萧何未央宫壮丽之说，自栎阳正式徙都长安，初置宗正官，夏四月行如洛阳"
+        }
+      ]
+    }
+  }
+}

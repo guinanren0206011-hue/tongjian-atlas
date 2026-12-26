@@ -448,6 +448,11 @@
           "targetId": "baili_xi",
           "kind": "commentary",
           "label": "前237年上《谏逐客书》举秦穆公「东得百里于宛」为客卿强秦首例，劝止秦王政逐客"
+        },
+        {
+          "targetId": "zhang_cang",
+          "kind": "teacher_student",
+          "label": "同门：同出荀卿门下，先仕秦为御史主柱下方书，入汉为计相、北平侯，厘定西汉历数权衡章程"
         }
       ],
       "relatedBeatIds": [
@@ -459,7 +464,8 @@
         "tj_v007_b17",
         "tj_v007_b18",
         "tj_v008_b01",
-        "tj_v008_b04"
+        "tj_v008_b04",
+        "tj_v012_b11"
       ],
       "upstreamPersonKey": "lisi"
     },
@@ -1250,6 +1256,11 @@
           "targetId": "qin_shihuang",
           "label": "前233年聘秦上书说破纵，秦王政初悦未用，寻听李斯谗下吏治非致死",
           "kind": "rival"
+        },
+        {
+          "targetId": "zhang_cang",
+          "kind": "teacher_student",
+          "label": "同门：同出荀卿门下，与李斯并列荀门俊彦，入汉以图籍算学定西汉章程并相文帝"
         }
       ],
       "relatedBeatIds": [
@@ -2080,7 +2091,8 @@
       ],
       "activeVolumes": [
         7,
-        8
+        8,
+        11
       ],
       "autoMatchForms": [
         "蒙恬"
@@ -2163,6 +2175,16 @@
           "kind": "successor",
           "note": "前210年沙丘伪诏赐蒙恬死，其所统北疆三十万长城精锐即改属裨将王离节制",
           "label": "承袭"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "rival",
+          "label": "蒙恬生前北逐匈奴收河南地，秦亡中原兵争之际为冒顿单于悉数复收至朝那、肤施"
+        },
+        {
+          "targetId": "touman_chanyu",
+          "kind": "rival",
+          "label": "秦始皇三十二年统兵三十万北击匈奴收河南地筑长城，迫头曼单于北徙漠北十余年"
         }
       ],
       "relatedBeatIds": [
@@ -2172,7 +2194,8 @@
         "tj_v007_b13",
         "tj_v007_b15",
         "tj_v007_b17",
-        "tj_v008_b09"
+        "tj_v008_b09",
+        "tj_v011_b07"
       ],
       "upstreamPersonKey": "mengtian"
     },
@@ -2269,7 +2292,8 @@
         "上郡监军"
       ],
       "activeVolumes": [
-        7
+        7,
+        12
       ],
       "autoMatchForms": [
         "扶苏",
@@ -2332,7 +2356,8 @@
       "relatedBeatIds": [
         "tj_v007_b15",
         "tj_v007_b17",
-        "tj_v007_b18"
+        "tj_v007_b18",
+        "tj_v012_b11"
       ]
     },
     {
@@ -2351,7 +2376,9 @@
       ],
       "activeVolumes": [
         7,
-        8
+        8,
+        11,
+        12
       ],
       "autoMatchForms": [
         "秦二世",
@@ -2477,6 +2504,16 @@
           "kind": "rival",
           "note": "前207年八月咸阳令阎乐奉赵高密令率卒千余突入望夷宫，连拒二世降王为民之请，逼令二世自杀",
           "label": "敌对"
+        },
+        {
+          "targetId": "shusun_tong",
+          "kind": "monarch_minister",
+          "label": "陈胜起义时待诏博士叔孙通迎合称「鼠窃狗盗」获赐拜博士，旋即亡去"
+        },
+        {
+          "targetId": "ren_xiao",
+          "kind": "monarch_minister",
+          "label": "二世暴政中原鼎沸，南海尉任嚣深知秦室难保，临终托赵佗行尉事谋绝道立国"
         }
       ],
       "relatedBeatIds": [
@@ -2488,7 +2525,10 @@
         "tj_v008_b05",
         "tj_v008_b08",
         "tj_v008_b09",
-        "tj_v008_b10"
+        "tj_v008_b10",
+        "tj_v011_b04",
+        "tj_v012_b08",
+        "tj_v012_b11"
       ]
     },
     {
@@ -2508,7 +2548,8 @@
       ],
       "activeVolumes": [
         7,
-        8
+        8,
+        12
       ],
       "autoMatchForms": [
         "赵高"
@@ -2598,7 +2639,9 @@
         "tj_v007_b18",
         "tj_v008_b04",
         "tj_v008_b09",
-        "tj_v008_b10"
+        "tj_v008_b10",
+        "tj_v012_b09",
+        "tj_v012_b11"
       ],
       "upstreamPersonKey": "zhaogao"
     },
@@ -3211,7 +3254,9 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "张良",
@@ -3322,6 +3367,46 @@
           "kind": "ally",
           "label": "故交报德",
           "note": "秦时张良尝活项伯之命；前206年十二月项伯夜驰霸上报鸿门危局，后受良所献金珠为汉请得汉中地"
+        },
+        {
+          "targetId": "lou_jing",
+          "kind": "ally",
+          "label": "前202年力赞娄敬都关中之策「金城千里，天府之国」，促成高祖即日车驾西都长安"
+        },
+        {
+          "targetId": "shusun_tong",
+          "kind": "colleague",
+          "label": "高帝十一年共辅皇太子，叔孙通为太傅、张良行少傅事；十二年易储风波中先后谏阻"
+        },
+        {
+          "targetId": "gao_qi",
+          "kind": "commentary",
+          "label": "高起、王陵南宫对问引出高祖「运筹帷幄之中、决胜千里之外吾不如子房」之三杰总评"
+        },
+        {
+          "targetId": "lv_shizhi",
+          "kind": "ally",
+          "label": "同为护持太子刘盈之朝野重臣，《史记》载护储之际尝强要留侯画计招致商山四皓"
+        },
+        {
+          "targetId": "dongyuan_gong",
+          "kind": "ally",
+          "label": "商山四皓之首，《史记》传留侯献策招致四皓辅翼太子刘盈"
+        },
+        {
+          "targetId": "qili_ji",
+          "kind": "ally",
+          "label": "商山四皓之一，《史记》载留侯画计延致四皓为太子羽翼"
+        },
+        {
+          "targetId": "xiahuang_gong",
+          "kind": "ally",
+          "label": "商山四皓之一，《史记》载留侯献策延致四皓辅翼太子"
+        },
+        {
+          "targetId": "jueli_xiansheng",
+          "kind": "ally",
+          "label": "商山四皓之一，《史记》载留侯画计延致四皓辅翼太子"
         }
       ],
       "relatedBeatIds": [
@@ -3340,7 +3425,14 @@
         "tj_v010_b03",
         "tj_v010_b07",
         "tj_v010_b09",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b01",
+        "tj_v011_b02",
+        "tj_v011_b04",
+        "tj_v011_b06",
+        "tj_v012_b09",
+        "tj_v012_b11",
+        "tj_v012_b18"
       ],
       "upstreamPersonKey": "zhangliang"
     },
@@ -3497,7 +3589,8 @@
       "activeVolumes": [
         7,
         8,
-        10
+        10,
+        12
       ],
       "autoMatchForms": [
         "陈胜",
@@ -3626,6 +3719,11 @@
           "kind": "monarch_minister",
           "note": "前209年武臣自立为赵王后，从蔡赐谏系张耳家属宫中而封其子张敖为成都君以示羁縻",
           "label": "君臣"
+        },
+        {
+          "targetId": "ren_xiao",
+          "kind": "rival",
+          "label": "大泽乡首义天下大乱，秦南海尉任嚣闻陈胜作乱恐兵侵岭南，临终遗命赵佗绝新道自守"
         }
       ],
       "relatedBeatIds": [
@@ -3636,7 +3734,8 @@
         "tj_v008_b04",
         "tj_v008_b05",
         "tj_v008_b07",
-        "tj_v010_b03"
+        "tj_v010_b03",
+        "tj_v012_b08"
       ],
       "upstreamPersonKey": "chensheng"
     },
@@ -3738,7 +3837,8 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "张耳"
@@ -3835,6 +3935,16 @@
           "targetId": "li_zuoche",
           "kind": "rival",
           "label": "井陉之战广武君谋截断张耳、韩信辎重；赵破后随韩信献策安赵定燕，韩信因请以张耳王赵"
+        },
+        {
+          "targetId": "guan_gao",
+          "kind": "guest_advisor",
+          "label": "早年门下义客，耳卒后仕其子张敖为赵相，因愤高祖辱敖酿成柏人刺帝大案"
+        },
+        {
+          "targetId": "zhao_wu",
+          "kind": "guest_advisor",
+          "label": "门下旧客，耳卒后与贯高同辅张敖，仍持战国义客之风"
         }
       ],
       "relatedBeatIds": [
@@ -3852,7 +3962,8 @@
         "tj_v010_b03",
         "tj_v010_b05",
         "tj_v010_b08",
-        "tj_v010_b09"
+        "tj_v010_b09",
+        "tj_v011_b04"
       ]
     },
     {
@@ -4415,7 +4526,9 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "项羽",
@@ -4723,6 +4836,46 @@
           "targetId": "gong_wei",
           "kind": "monarch_minister",
           "label": "临江王共敖之子，前204年嗣王后终始附楚，至项羽败亡后犹据江陵抗汉"
+        },
+        {
+          "targetId": "shusun_tong",
+          "kind": "monarch_minister",
+          "label": "秦亡后叔孙通尝事项梁、楚怀王及项羽，汉二年率弟子降归汉王"
+        },
+        {
+          "targetId": "ji_bu",
+          "kind": "monarch_minister",
+          "label": "西楚骁将，楚汉交兵之际屡次窘辱汉王刘邦，项羽灭后遭汉悬千金购捕"
+        },
+        {
+          "targetId": "ding_gong",
+          "kind": "monarch_minister",
+          "label": "西楚将领，彭城西追困刘邦时听「两贤岂相厄」之言引还放纵强敌，汉定后被斥不忠受斩"
+        },
+        {
+          "targetId": "wu_zhu",
+          "kind": "rival",
+          "label": "无诸率闽中兵佐灭秦而项羽分封时废之弗立，遂转而助汉击楚"
+        },
+        {
+          "targetId": "zou_yao",
+          "kind": "rival",
+          "label": "秦末摇率越兵从诸侯灭秦，项羽未予封立，遂与无诸俱佐汉击楚"
+        },
+        {
+          "targetId": "li_ji_chu",
+          "kind": "monarch_minister",
+          "label": "西楚故将，原以陈令降汉封颍川，高帝五年秋因高祖召见恐诛反叛旋败"
+        },
+        {
+          "targetId": "sima_qian",
+          "kind": "commentary",
+          "label": "司马迁《史记·项羽本纪》赞为卷十一全引，痛析其背关怀楚、放逐义帝而死归天亡之谬"
+        },
+        {
+          "targetId": "yang_xiong",
+          "kind": "commentary",
+          "label": "西汉扬雄《法言·重黎》为卷十一垓下节征引，以「汉屈群策、楚憞群策」痛驳其天亡之说"
         }
       ],
       "relatedBeatIds": [
@@ -4751,7 +4904,15 @@
         "tj_v010_b07",
         "tj_v010_b08",
         "tj_v010_b09",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b01",
+        "tj_v011_b02",
+        "tj_v011_b03",
+        "tj_v011_b04",
+        "tj_v011_b07",
+        "tj_v012_b07",
+        "tj_v012_b08",
+        "tj_v012_b10"
       ],
       "upstreamPersonKey": "xiangyu"
     },
@@ -4774,7 +4935,9 @@
         7,
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "刘邦",
@@ -5080,6 +5243,176 @@
           "targetId": "gong_wei",
           "kind": "rival",
           "label": "项羽败亡后临江王共尉犹据江陵不降，前202年遣卢绾、刘贾攻灭之"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "rival",
+          "label": "前200年北逐匈奴反遭冒顿四十万精骑围困平城白登七日，脱围后纳刘敬策始与匈奴和亲"
+        },
+        {
+          "targetId": "lou_jing",
+          "kind": "monarch_minister",
+          "label": "纳戍卒娄敬说即日西都长安、赐姓刘号奉春君；白登解围赦敬封建信侯，续采其和亲与徙关东豪杰策"
+        },
+        {
+          "targetId": "shusun_tong",
+          "kind": "monarch_minister",
+          "label": "命叔孙通征鲁诸生起朝仪，长乐宫朝成叹「知为皇帝之贵」拜太常；十二年纳通死谏止易太子"
+        },
+        {
+          "targetId": "ji_bu",
+          "kind": "monarch_minister",
+          "label": "初以楚将季布数窘己而悬千金购捕，旋纳夏侯婴转陈朱家之言，赦罪召拜为郎中"
+        },
+        {
+          "targetId": "ding_gong",
+          "kind": "rival",
+          "label": "彭城败危之际以「两贤岂相厄哉」脱身于丁公；即帝位后以其谒见，徇斩军中以诫后世人臣不忠"
+        },
+        {
+          "targetId": "zhao_tuo",
+          "kind": "ally",
+          "label": "高帝十一年诏封秦南海尉赵佗为南粤王，遣陆贾授玺绶剖符通使，和集百越以安南边"
+        },
+        {
+          "targetId": "liu_jiao",
+          "kind": "kin",
+          "label": "兄弟：同父少弟文信君刘交，高帝六年分故楚地彭城、薛郡、东海三十六县封为楚王"
+        },
+        {
+          "targetId": "liu_fei",
+          "kind": "kin",
+          "label": "父子：微时外妇曹氏所生庶长子，高帝六年纳田肯议以七十三县立为齐王，谥齐悼惠王"
+        },
+        {
+          "targetId": "liu_xi_dai",
+          "kind": "kin",
+          "label": "兄弟：二兄刘喜（字仲），高帝六年立为代王，七年匈奴攻代弃国自归，赦贬为郃阳侯"
+        },
+        {
+          "targetId": "liu_ruyi",
+          "kind": "kin",
+          "label": "父子：与宠姬戚夫人所生爱子，封代王徙赵王，高祖以类己屡欲废太子盈改立之而未果"
+        },
+        {
+          "targetId": "liu_heng_wen",
+          "kind": "kin",
+          "label": "父子：中子（母薄姬），高帝十一年平陈豨后立为代王都晋阳，日后入继大统为汉文帝"
+        },
+        {
+          "targetId": "liu_pi",
+          "kind": "kin",
+          "label": "叔侄：二兄刘仲之子，高帝十二年以荆王刘贾无后、吴会轻悍，改封其为吴王统三郡五十三城"
+        },
+        {
+          "targetId": "liu_hui_liang",
+          "kind": "kin",
+          "label": "父子：皇子，高帝十一年三月诛彭越后立为梁王，罢东郡益梁国"
+        },
+        {
+          "targetId": "liu_you_zhao",
+          "kind": "kin",
+          "label": "父子：皇子，高帝十一年三月立为淮阳王并益故颍川郡，惠帝元年徙为赵王"
+        },
+        {
+          "targetId": "tian_ken",
+          "kind": "guest_advisor",
+          "label": "高帝六年缚韩信后纳田肯「齐为东西秦，非亲子弟莫可王」之策，大喜赐金五百斤，旋封长子肥为齐王"
+        },
+        {
+          "targetId": "e_qianqiu",
+          "kind": "monarch_minister",
+          "label": "高帝六年定元功位次，嘉谒者鄂千秋辨萧何万世之功，称「进贤受上赏」封为安平侯"
+        },
+        {
+          "targetId": "guan_gao",
+          "kind": "rival",
+          "label": "赵相贯高愤帝过赵慢骂张敖，前199年壁人柏人谋刺未遂；前198年拷掠不屈白王，帝嘉其壮士赦之而高自绝亢"
+        },
+        {
+          "targetId": "zhao_wu",
+          "kind": "rival",
+          "label": "赵国大臣，愤帝慢骂张敖而与贯高密谋刺帝，前198年事发逮捕时争先自刭"
+        },
+        {
+          "targetId": "xie_gong",
+          "kind": "monarch_minister",
+          "label": "高帝朝中大夫；前198年奉诏持节以故交私问狱中贯高并具报实情，终释帝疑并赦张敖"
+        },
+        {
+          "targetId": "tian_shu",
+          "kind": "monarch_minister",
+          "label": "前198年贤其冒死髡钳从张敖之忠义，召对叹廷臣无出其右，拜为汉中郡守"
+        },
+        {
+          "targetId": "meng_shu",
+          "kind": "monarch_minister",
+          "label": "前198年嘉其髡钳从张敖之忠节，召对深赏其材，拔擢为云中郡守"
+        },
+        {
+          "targetId": "qi_furen",
+          "kind": "kin",
+          "label": "夫妇：定陶戚姬，高祖晚年专宠爱妃，生赵王刘如意，常随东出泣请易太子，帝崩后惨遭吕太后残杀"
+        },
+        {
+          "targetId": "zhao_yao",
+          "kind": "monarch_minister",
+          "label": "符玺御史；前197年献策遣周昌相赵护如意，帝遂拜尧代为御史大夫，前195年复使尧验问卢绾"
+        },
+        {
+          "targetId": "chen_xi",
+          "kind": "rival",
+          "label": "原信幸封阳夏侯监赵代边兵，前197年反自立代王；高祖亲征邯郸，以千金购其贾人部将而溃其军"
+        },
+        {
+          "targetId": "chai_wu",
+          "kind": "monarch_minister",
+          "label": "汉初开国大将、棘蒲侯；前196年北伐平叛，于参合临阵斩杀叛将韩王信"
+        },
+        {
+          "targetId": "luan_bu",
+          "kind": "monarch_minister",
+          "label": "梁大夫栾布祠哭彭越头下，临鼎直谏苛诛功臣必致人人自危，高祖悟而释罪拜为都尉"
+        },
+        {
+          "targetId": "hu_zhe",
+          "kind": "rival",
+          "label": "梁王彭越部将，前196年劝越反汉，成为汉廷掩捕彭越并论定反形已具之核心由头"
+        },
+        {
+          "targetId": "bi_he",
+          "kind": "monarch_minister",
+          "label": "前196年自淮南乘传上变告英布谋反，及布反书闻，高祖赦赫出狱拜为将军、封期思侯"
+        },
+        {
+          "targetId": "wu_chen_changsha",
+          "kind": "monarch_minister",
+          "label": "第二代长沙王；前195年伪邀亡越诱杀叛王英布以明忠顺，保全汉初唯一传世异姓王国"
+        },
+        {
+          "targetId": "lv_shizhi",
+          "kind": "monarch_minister",
+          "label": "吕后之兄、建成侯；前196年纳四皓策夜见吕后，间接促成高祖带病亲征黥布"
+        },
+        {
+          "targetId": "shen_yiji",
+          "kind": "monarch_minister",
+          "label": "以护侍太公、吕后功封辟阳侯；前195年奉使赴燕察得卢绾怨语归报，促发讨燕之师"
+        },
+        {
+          "targetId": "luyuan_gongzhu",
+          "kind": "kin",
+          "label": "父女：高祖与吕后唯一嫡女，下嫁赵王张敖；前199年高祖尝欲纳刘敬策遣之和亲冒顿，因吕后泣阻而止"
+        },
+        {
+          "targetId": "zhang_cang",
+          "kind": "monarch_minister",
+          "label": "汉初计相、北平侯，奉命厘定历数章术与权衡度量章程，与萧何、韩信、叔孙通并称汉初四大立法功臣"
+        },
+        {
+          "targetId": "wang_weiwei",
+          "kind": "monarch_minister",
+          "label": "高帝十二年卫尉；侍侧犯颜直谏，斥法李斯分过之谬、辨萧何守关中大忠，当日促帝持节赦出相国"
         }
       ],
       "relatedBeatIds": [
@@ -5112,7 +5445,32 @@
         "tj_v010_b07",
         "tj_v010_b08",
         "tj_v010_b09",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b01",
+        "tj_v011_b02",
+        "tj_v011_b03",
+        "tj_v011_b04",
+        "tj_v011_b05",
+        "tj_v011_b06",
+        "tj_v011_b08",
+        "tj_v011_b09",
+        "tj_v011_b10",
+        "tj_v012_b01",
+        "tj_v012_b02",
+        "tj_v012_b03",
+        "tj_v012_b04",
+        "tj_v012_b05",
+        "tj_v012_b06",
+        "tj_v012_b07",
+        "tj_v012_b08",
+        "tj_v012_b09",
+        "tj_v012_b10",
+        "tj_v012_b11",
+        "tj_v012_b12",
+        "tj_v012_b13",
+        "tj_v012_b14",
+        "tj_v012_b15",
+        "tj_v012_b16"
       ],
       "upstreamPersonKey": "liubang"
     },
@@ -5133,7 +5491,9 @@
       ],
       "activeVolumes": [
         7,
-        9
+        9,
+        11,
+        12
       ],
       "autoMatchForms": [
         "萧何"
@@ -5224,6 +5584,31 @@
           "targetId": "zhou_chang",
           "kind": "colleague",
           "label": "前203年周昌嗣兄周苛任御史大夫副丞相，刚直敢直言，自萧、曹皆卑下之"
+        },
+        {
+          "targetId": "e_qianqiu",
+          "kind": "recommended",
+          "label": "高帝六年群臣多推曹参第一，鄂千秋独进陈萧何全关中不绝粮兵为万世之功，乃定萧何第一并获殊礼"
+        },
+        {
+          "targetId": "gao_qi",
+          "kind": "commentary",
+          "label": "高起、王陵南宫对问引出高祖对萧何镇国家、抚百姓、不绝粮道之总评"
+        },
+        {
+          "targetId": "bi_he",
+          "kind": "colleague",
+          "label": "贲赫上变告英布时，萧何恐系私怨妄诬，请先拘赫微验淮南，及布反乃获赦用"
+        },
+        {
+          "targetId": "zhang_cang",
+          "kind": "colleague",
+          "label": "汉初建制同僚，萧何次律令、张苍定章程，共立西汉法度财计基础"
+        },
+        {
+          "targetId": "wang_weiwei",
+          "kind": "ally",
+          "label": "高帝十二年萧何请开上林空地遭械系廷尉，王卫尉侍帝直言力辩，当日解救相国出狱"
         }
       ],
       "relatedBeatIds": [
@@ -5231,7 +5616,18 @@
         "tj_v009_b01",
         "tj_v009_b03",
         "tj_v009_b04",
-        "tj_v009_b09"
+        "tj_v009_b09",
+        "tj_v011_b02",
+        "tj_v011_b04",
+        "tj_v011_b06",
+        "tj_v011_b10",
+        "tj_v012_b03",
+        "tj_v012_b06",
+        "tj_v012_b08",
+        "tj_v012_b09",
+        "tj_v012_b11",
+        "tj_v012_b12",
+        "tj_v012_b14"
       ],
       "upstreamPersonKey": "xiaohe"
     },
@@ -5345,7 +5741,8 @@
       "activeVolumes": [
         8,
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "熊心",
@@ -5456,7 +5853,8 @@
         "tj_v009_b07",
         "tj_v010_b02",
         "tj_v010_b06",
-        "tj_v010_b07"
+        "tj_v010_b07",
+        "tj_v011_b01"
       ]
     },
     {
@@ -5477,7 +5875,8 @@
       "activeVolumes": [
         8,
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "范增"
@@ -5552,7 +5951,8 @@
         "tj_v008_b05",
         "tj_v009_b02",
         "tj_v009_b03",
-        "tj_v010_b04"
+        "tj_v010_b04",
+        "tj_v011_b02"
       ]
     },
     {
@@ -5654,7 +6054,9 @@
       "activeVolumes": [
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "英布",
@@ -5743,6 +6145,26 @@
           "targetId": "gong_ao",
           "kind": "ally",
           "label": "同受西楚分封，前206年冬共奉项羽密令与吴芮联手击杀义帝于江中"
+        },
+        {
+          "targetId": "liu_jiao",
+          "kind": "rival",
+          "label": "高帝十一年秋反汉东杀荆王刘贾后，渡淮击楚，于徐、僮间大破楚王刘交三军"
+        },
+        {
+          "targetId": "liu_pi",
+          "kind": "rival",
+          "label": "高帝十二年沛侯刘濞以骑将从高祖击破英布有功，旋受封承故荆地为吴王"
+        },
+        {
+          "targetId": "bi_he",
+          "kind": "rival",
+          "label": "淮南中大夫；因从布幸姬饮医家遭疑欲捕，乘传诣长安上变告布反，布怒族赫家遂公开反汉"
+        },
+        {
+          "targetId": "wu_chen_changsha",
+          "kind": "kin",
+          "label": "姻亲：妻兄（番君吴芮之子长沙成王吴臣）；前195年布兵败南奔投之，反遭吴臣伪约亡越诱杀于兹乡"
         }
       ],
       "relatedBeatIds": [
@@ -5755,7 +6177,13 @@
         "tj_v009_b08",
         "tj_v010_b02",
         "tj_v010_b04",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b01",
+        "tj_v012_b01",
+        "tj_v012_b09",
+        "tj_v012_b10",
+        "tj_v012_b11",
+        "tj_v012_b12"
       ]
     },
     {
@@ -5775,7 +6203,9 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        11,
+        12
       ],
       "autoMatchForms": [
         "吴芮"
@@ -5824,13 +6254,31 @@
           "targetId": "gong_ao",
           "kind": "ally",
           "label": "同为西楚所封江南诸侯王，前206年冬共奉项羽密令与英布截击义帝"
+        },
+        {
+          "targetId": "zhao_tuo",
+          "kind": "rival",
+          "label": "高帝五年汉尝遥以象郡、桂林、南海并长沙封吴芮，后赵佗受封南越王，长沙唯实领长沙、桂阳二郡"
+        },
+        {
+          "targetId": "wu_zhu",
+          "kind": "ally",
+          "label": "秦末率百越诸部佐诸侯灭秦，高帝五年二月同诏改封长沙王与复立闽粤王"
+        },
+        {
+          "targetId": "wu_chen_changsha",
+          "kind": "kin",
+          "label": "父子：吴芮之子，前201年嗣立为第二代长沙王（长沙成王），前195年诱杀妹夫英布以保吴氏五世藩祀"
         }
       ],
       "relatedBeatIds": [
         "tj_v008_b03",
         "tj_v008_b08",
         "tj_v009_b03",
-        "tj_v009_b06"
+        "tj_v009_b06",
+        "tj_v011_b02",
+        "tj_v011_b04",
+        "tj_v012_b10"
       ]
     },
     {
@@ -5851,7 +6299,9 @@
       "activeVolumes": [
         8,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "彭越"
@@ -5914,6 +6364,21 @@
           "targetId": "xue_gong_chu",
           "kind": "rival",
           "label": "前204年夏五月渡睢水与项声、薛公战于下邳，大破楚师并杀薛公"
+        },
+        {
+          "targetId": "liu_hui_liang",
+          "kind": "successor",
+          "label": "高帝十一年三月彭越夷三族，高祖遂立皇子刘恢继为梁王并益故东郡"
+        },
+        {
+          "targetId": "luan_bu",
+          "kind": "monarch_minister",
+          "label": "微时莫逆之交，彭越封梁王后赎以为梁大夫；前196年越夷族枭首洛阳，布使齐还冒死奏事头下、祠而哭之"
+        },
+        {
+          "targetId": "hu_zhe",
+          "kind": "monarch_minister",
+          "label": "梁国部将；前196年劝越发兵反汉，越虽不从却未诛之，遭梁太仆告发致越以「反形已具」被捕"
         }
       ],
       "relatedBeatIds": [
@@ -5922,7 +6387,15 @@
         "tj_v009_b08",
         "tj_v010_b05",
         "tj_v010_b06",
-        "tj_v010_b08"
+        "tj_v010_b08",
+        "tj_v011_b01",
+        "tj_v011_b02",
+        "tj_v011_b03",
+        "tj_v012_b01",
+        "tj_v012_b04",
+        "tj_v012_b07",
+        "tj_v012_b09",
+        "tj_v012_b11"
       ]
     },
     {
@@ -5943,7 +6416,8 @@
       "activeVolumes": [
         8,
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "郦食其"
@@ -6011,7 +6485,8 @@
         "tj_v009_b10",
         "tj_v010_b03",
         "tj_v010_b06",
-        "tj_v010_b07"
+        "tj_v010_b07",
+        "tj_v011_b03"
       ]
     },
     {
@@ -6030,7 +6505,9 @@
         "《新语》作者"
       ],
       "activeVolumes": [
-        8
+        8,
+        11,
+        12
       ],
       "autoMatchForms": [
         "陆贾"
@@ -6072,10 +6549,17 @@
           "targetId": "hou_gong",
           "kind": "successor",
           "label": "陆贾先奉使请太公于楚而项羽不听，汉王乃改遣侯公往说，终成鸿沟归质之功"
+        },
+        {
+          "targetId": "zhao_tuo",
+          "kind": "ally",
+          "label": "高帝十一年奉诏使南越，以大义威势折服魋结箕倨之尉佗，拜为南越王令称臣奉汉约"
         }
       ],
       "relatedBeatIds": [
-        "tj_v008_b10"
+        "tj_v008_b10",
+        "tj_v011_b09",
+        "tj_v012_b08"
       ]
     },
     {
@@ -6638,7 +7122,9 @@
       ],
       "activeVolumes": [
         7,
-        8
+        8,
+        11,
+        12
       ],
       "autoMatchForms": [
         "张敖"
@@ -6690,11 +7176,54 @@
           "targetId": "wang_li",
           "label": "秦将王离重围其父张耳与赵王歇于巨鹿，张敖自代地收兵万余南来声援抗秦",
           "kind": "rival"
+        },
+        {
+          "targetId": "liu_ruyi",
+          "kind": "successor",
+          "label": "高帝九年因贯高案废赵王为宣平侯，高祖徙代王刘如意继为赵王"
+        },
+        {
+          "targetId": "guan_gao",
+          "kind": "monarch_minister",
+          "label": "赵国相国；高祖过赵慢骂后贯高私谋柏人行刺，事发后受酷刑不屈白张敖无罪，敖乃获赦降宣平侯"
+        },
+        {
+          "targetId": "zhao_wu",
+          "kind": "monarch_minister",
+          "label": "赵国大臣；因愤高祖过赵慢骂与贯高私谋行刺，前198年事发争自刭而牵连张敖下狱"
+        },
+        {
+          "targetId": "xie_gong",
+          "kind": "ally",
+          "label": "前198年汉中大夫泄公受诏私讯贯高并据实奏闻高祖，直接促成张敖洗雪谋逆重罪、获赦为宣平侯"
+        },
+        {
+          "targetId": "tian_shu",
+          "kind": "monarch_minister",
+          "label": "赵国郎中；前198年冒族诛严诏自髡钳为王家奴从敖赴长安，敖获免后力荐之于高祖"
+        },
+        {
+          "targetId": "meng_shu",
+          "kind": "monarch_minister",
+          "label": "赵国郎中；前198年与田叔冒死自髡钳为王家奴追随入京，敖免后荐于高祖"
+        },
+        {
+          "targetId": "luyuan_gongzhu",
+          "kind": "kin",
+          "label": "夫妇：汉高祖与吕后嫡女鲁元公主，尚张敖为赵王后，贯高案中助敖蒙赦降侯，育孝惠张皇后与张偃"
+        },
+        {
+          "targetId": "zhang_huanghou_hui",
+          "kind": "kin",
+          "label": "父女：与鲁元公主所生之女，前191年由吕太后主婚配孝惠帝正位中宫"
         }
       ],
       "relatedBeatIds": [
         "tj_v007_b18",
-        "tj_v008_b07"
+        "tj_v008_b07",
+        "tj_v011_b10",
+        "tj_v012_b01",
+        "tj_v012_b03"
       ]
     },
     {
@@ -6866,7 +7395,8 @@
       "activeVolumes": [
         8,
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "魏豹"
@@ -6959,7 +7489,8 @@
         "tj_v009_b09",
         "tj_v009_b10",
         "tj_v010_b01",
-        "tj_v010_b04"
+        "tj_v010_b04",
+        "tj_v011_b01"
       ]
     },
     {
@@ -7076,7 +7607,8 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "田横"
@@ -7135,7 +7667,8 @@
         "tj_v008_b04",
         "tj_v009_b08",
         "tj_v010_b07",
-        "tj_v010_b08"
+        "tj_v010_b08",
+        "tj_v011_b03"
       ]
     },
     {
@@ -7232,7 +7765,8 @@
         "以丰降魏叛将"
       ],
       "activeVolumes": [
-        8
+        8,
+        11
       ],
       "autoMatchForms": [
         "雍齿"
@@ -7279,7 +7813,8 @@
       "relatedBeatIds": [
         "tj_v008_b01",
         "tj_v008_b02",
-        "tj_v008_b03"
+        "tj_v008_b03",
+        "tj_v011_b06"
       ]
     },
     {
@@ -7751,7 +8286,9 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "韩信"
@@ -7911,6 +8448,31 @@
           "targetId": "tian_jie",
           "kind": "rival",
           "label": "前203年冬十月乘齐军撤备突袭历下，击破田解、华无伤所部，直捣临淄"
+        },
+        {
+          "targetId": "liu_jiao",
+          "kind": "successor",
+          "label": "高帝六年韩信削楚王为淮阴侯，其故楚地彭城等三十六县分封予高祖少弟刘交继为楚王"
+        },
+        {
+          "targetId": "tian_ken",
+          "kind": "commentary",
+          "label": "高帝六年韩信被缚削王，齐人田肯即以齐为「东西秦」力劝唯亲子弟可王齐，断异姓据齐之路"
+        },
+        {
+          "targetId": "gao_qi",
+          "kind": "commentary",
+          "label": "高起、王陵南宫对问引出高祖对韩信连百万之众、战必胜攻必取之总评"
+        },
+        {
+          "targetId": "sima_qian",
+          "kind": "commentary",
+          "label": "司马迁《史记·淮阴侯列传》赞为卷十二征引，叹其不学道谦让而终陷叛逆夷族"
+        },
+        {
+          "targetId": "chen_xi",
+          "kind": "ally",
+          "label": "陈豨赴代前过辞淮阴侯，二人庭中密约外反内应；前196年通谋事泄，信被吕后与萧何诱斩于长乐钟室"
         }
       ],
       "relatedBeatIds": [
@@ -7925,7 +8487,18 @@
         "tj_v010_b07",
         "tj_v010_b08",
         "tj_v010_b09",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b01",
+        "tj_v011_b02",
+        "tj_v011_b04",
+        "tj_v011_b05",
+        "tj_v011_b06",
+        "tj_v012_b05",
+        "tj_v012_b06",
+        "tj_v012_b08",
+        "tj_v012_b09",
+        "tj_v012_b11",
+        "tj_v012_b12"
       ],
       "upstreamPersonKey": "hanxin"
     },
@@ -7946,7 +8519,9 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "陈平"
@@ -8030,6 +8605,26 @@
           "targetId": "zhou_yin",
           "kind": "rival",
           "label": "前204年献四万斤金反间策，列周殷为项羽四大骨鲠之臣而离间之"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "rival",
+          "label": "平城白登之围中献秘计间厚遗冒顿阏氏，促冒顿解围一角令高祖乘大雾突围脱险"
+        },
+        {
+          "targetId": "liu_heng_wen",
+          "kind": "monarch_minister",
+          "label": "日后与周勃共定诛诸吕大计，议迎仁孝贤明之代王刘恒入继大统为汉文帝"
+        },
+        {
+          "targetId": "lv_xu",
+          "kind": "rival",
+          "label": "前195年平奉诏代樊哙并囚送长安，闻帝崩深畏吕媭进谗，疾驰入宫求任郎中令宿卫以破其谗"
+        },
+        {
+          "targetId": "cao_zhu",
+          "kind": "colleague",
+          "label": "高后朝御史大夫、嗣平阳静侯；前180年诛诸吕之变中密传情势协赞陈平与周勃"
         }
       ],
       "relatedBeatIds": [
@@ -8037,7 +8632,12 @@
         "tj_v009_b09",
         "tj_v010_b04",
         "tj_v010_b09",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b05",
+        "tj_v011_b06",
+        "tj_v011_b09",
+        "tj_v012_b12",
+        "tj_v012_b18"
       ]
     },
     {
@@ -8057,7 +8657,9 @@
       ],
       "activeVolumes": [
         7,
-        9
+        9,
+        11,
+        12
       ],
       "autoMatchForms": [
         "樊哙"
@@ -8146,13 +8748,34 @@
           "targetId": "ji_xin",
           "kind": "colleague",
           "label": "前206年鸿门宴与纪信、夏侯婴、靳彊四人共持剑盾步走护从沛公脱险返霸上"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "rival",
+          "label": "平城之役为上将军不能解冒顿白登之围，孝惠三年复妄请十万众横行匈奴遭季布面折"
+        },
+        {
+          "targetId": "ji_bu",
+          "kind": "rival",
+          "label": "孝惠三年请得十万众横行匈奴，遭中郎将季布廷斥「面谩可斩」，力揭平城三十二万不能解围之旧事"
+        },
+        {
+          "targetId": "lv_xu",
+          "kind": "kin",
+          "label": "夫妇：吕太后亲妹吕媭，嫁樊哙为正妻生子樊伉；前195年高祖怒诏斩哙，陈平、周勃顾忌吕氏亲贵而囚致京师，哙终获赦"
         }
       ],
       "relatedBeatIds": [
         "tj_v007_b18",
         "tj_v009_b01",
         "tj_v009_b02",
-        "tj_v009_b03"
+        "tj_v009_b03",
+        "tj_v011_b05",
+        "tj_v011_b09",
+        "tj_v012_b09",
+        "tj_v012_b11",
+        "tj_v012_b12",
+        "tj_v012_b15"
       ]
     },
     {
@@ -8171,7 +8794,9 @@
         "汉太尉 / 右丞相"
       ],
       "activeVolumes": [
-        9
+        9,
+        11,
+        12
       ],
       "autoMatchForms": [
         "周勃"
@@ -8226,11 +8851,42 @@
           "kind": "colleague",
           "label": "前205年五月于荥阳与灌婴共劾陈平「美如冠玉，其中未必有」、盗嫂受金，日后则协谋诛诸吕安汉室",
           "note": "荥阳尝劾陈平，后共成安刘大业"
+        },
+        {
+          "targetId": "liu_heng_wen",
+          "kind": "monarch_minister",
+          "label": "高帝十一年平定代地，高祖旋封刘恒为代王；日后诛诸吕迎立刘恒为汉文帝"
+        },
+        {
+          "targetId": "chen_xi",
+          "kind": "rival",
+          "label": "前196—前195年太尉周勃道太原定代地、攻残马邑，终斩陈豨于当城"
+        },
+        {
+          "targetId": "chai_wu",
+          "kind": "colleague",
+          "label": "前196年北线平叛同袍，周勃攻定代地马邑、柴武斩韩王信于参合"
+        },
+        {
+          "targetId": "lv_xu",
+          "kind": "rival",
+          "label": "前195年随陈平代樊哙将兵并槛车囚哙，后于前180年诛诸吕之变中处决吕媭"
+        },
+        {
+          "targetId": "cao_zhu",
+          "kind": "colleague",
+          "label": "高后朝御史大夫，前180年诛诸吕之役中暗相驰报协赞太尉周勃安刘"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b03",
-        "tj_v009_b09"
+        "tj_v009_b09",
+        "tj_v011_b05",
+        "tj_v012_b06",
+        "tj_v012_b09",
+        "tj_v012_b10",
+        "tj_v012_b12",
+        "tj_v012_b18"
       ]
     },
     {
@@ -8250,7 +8906,9 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "灌婴"
@@ -8343,7 +9001,12 @@
         "tj_v009_b03",
         "tj_v009_b09",
         "tj_v009_b10",
-        "tj_v010_b08"
+        "tj_v010_b08",
+        "tj_v011_b01",
+        "tj_v011_b05",
+        "tj_v012_b09",
+        "tj_v012_b12",
+        "tj_v012_b19"
       ]
     },
     {
@@ -8363,7 +9026,9 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "夏侯婴",
@@ -8428,13 +9093,26 @@
           "targetId": "ji_xin",
           "kind": "colleague",
           "label": "前206年鸿门宴与纪信、樊哙、靳彊四人同护沛公自郦山间道驰归霸上"
+        },
+        {
+          "targetId": "ji_bu",
+          "kind": "recommended",
+          "label": "感鲁大侠朱家「各为其主、勿资敌国」之言，待间从容说高祖赦季布并召拜郎中"
+        },
+        {
+          "targetId": "zhu_jia",
+          "kind": "ally",
+          "label": "鲁大侠朱家亲赴洛阳进说，以伍子胥鞭荆平墓为鉴，促滕公言于高祖赦免季布"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b02",
         "tj_v009_b04",
         "tj_v009_b08",
-        "tj_v010_b05"
+        "tj_v010_b05",
+        "tj_v011_b03",
+        "tj_v011_b09",
+        "tj_v012_b09"
       ]
     },
     {
@@ -8455,7 +9133,9 @@
       "activeVolumes": [
         7,
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "曹参"
@@ -8527,12 +9207,32 @@
           "targetId": "tian_ji_qi",
           "kind": "rival",
           "label": "前203年十一月率汉军东击胶东，攻破并斩杀齐将田既，与灌婴共定三齐"
+        },
+        {
+          "targetId": "liu_fei",
+          "kind": "monarch_minister",
+          "label": "出任齐王刘肥相国，延礼盖公用黄老清静之道治齐七十余城，齐国大治"
+        },
+        {
+          "targetId": "e_qianqiu",
+          "kind": "commentary",
+          "label": "高帝六年定元功位次，鄂千秋辨曹参略地乃「一旦之功」，次于萧何全关中之「万世之功」，遂定萧一曹二"
+        },
+        {
+          "targetId": "cao_zhu",
+          "kind": "kin",
+          "label": "父子：曹参之子，惠帝朝中大夫，嗣平阳静侯；受帝旨私谏父饮酒不治事反受笞二百，引出「萧规曹随」垂拱名对"
         }
       ],
       "relatedBeatIds": [
         "tj_v007_b18",
         "tj_v009_b10",
-        "tj_v010_b08"
+        "tj_v010_b08",
+        "tj_v011_b06",
+        "tj_v012_b08",
+        "tj_v012_b12",
+        "tj_v012_b14",
+        "tj_v012_b17"
       ]
     },
     {
@@ -8552,7 +9252,9 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        11,
+        12
       ],
       "autoMatchForms": [],
       "aliases": [
@@ -8597,11 +9299,24 @@
           "kind": "monarch_minister",
           "label": "前206年秋汉王遣薛欧、王吸因王陵兵出武关迎太公与吕后，受阻于阳夏；日后高后称制封诸吕时王陵面折廷争",
           "note": "曾助汉兵迎吕后于阳夏，后为高后朝直谏右丞相"
+        },
+        {
+          "targetId": "gao_qi",
+          "kind": "colleague",
+          "label": "高帝五年夏洛阳南宫置酒，与都武侯高起并答高祖得失天下之问，归因于汉与天下同利"
+        },
+        {
+          "targetId": "zhang_cang",
+          "kind": "ally",
+          "label": "早年张苍坐法当斩，王陵见其体貌奇伟力请于沛公救免，张苍终身父事王陵以报再生之恩"
         }
       ],
       "relatedBeatIds": [
         "tj_v008_b08",
-        "tj_v009_b05"
+        "tj_v009_b05",
+        "tj_v011_b02",
+        "tj_v012_b12",
+        "tj_v012_b18"
       ]
     },
     {
@@ -8620,7 +9335,8 @@
         "西汉孝惠皇帝"
       ],
       "activeVolumes": [
-        9
+        9,
+        12
       ],
       "autoMatchForms": [
         "刘盈",
@@ -8682,11 +9398,85 @@
           "targetId": "zhou_chang",
           "kind": "monarch_minister",
           "label": "高祖欲易储之际，御史大夫周昌廷谏「期期不奉诏」，竭力保卫太子刘盈储位"
+        },
+        {
+          "targetId": "shusun_tong",
+          "kind": "monarch_minister",
+          "label": "太子太傅叔孙通于高帝十二年死谏护其储位；惠帝四年任奉常谏武库南复道而请立渭北原庙"
+        },
+        {
+          "targetId": "zou_yao",
+          "kind": "monarch_minister",
+          "label": "孝惠三年夏五月以闽越君摇从灭秦功多、民便附，诏立为东海王，都东瓯，世号东瓯王"
+        },
+        {
+          "targetId": "liu_fei",
+          "kind": "kin",
+          "label": "兄弟：异母长兄齐悼惠王，惠帝二年入朝宴饮以兄礼置上座激怒吕太后，幸惠帝并起取鸩卮救免"
+        },
+        {
+          "targetId": "liu_ruyi",
+          "kind": "kin",
+          "label": "兄弟：异母弟赵王如意，高帝崩后惠帝亲迎霸上挟与寝食护之数月，终因晨射失防惨遭太后鸩杀"
+        },
+        {
+          "targetId": "liu_heng_wen",
+          "kind": "kin",
+          "label": "兄弟：异母弟代王刘恒，远镇代地独免吕氏之祸，诸吕诛后入继帝位为汉文帝"
+        },
+        {
+          "targetId": "lv_shizhi",
+          "kind": "kin",
+          "label": "舅甥：孝惠帝舅父建成侯，延纳商山四皓为太子宾客，前196年力阻太子出征黥布以固储位"
+        },
+        {
+          "targetId": "luyuan_gongzhu",
+          "kind": "kin",
+          "label": "同宗姊弟：孝惠帝同母亲姊；前191年吕太后以其女张氏配惠帝正位中宫"
+        },
+        {
+          "targetId": "zhang_huanghou_hui",
+          "kind": "kin",
+          "label": "夫妇：孝惠皇后张氏，帝姊鲁元公主与张敖之女，前191年由吕太后主婚配帝以成重亲，无子养他人子为太子"
+        },
+        {
+          "targetId": "cao_zhu",
+          "kind": "monarch_minister",
+          "label": "孝惠朝中大夫、平阳侯曹参之子；受帝密托归家私问曹参何以不治事，促成君臣垂拱守成共识"
+        },
+        {
+          "targetId": "dongyuan_gong",
+          "kind": "guest_advisor",
+          "label": "商山四皓之首、太子宾客；前196年合谋谏止太子将兵击黥布，护全东宫"
+        },
+        {
+          "targetId": "qili_ji",
+          "kind": "guest_advisor",
+          "label": "商山四皓之一、太子宾客；前196年合谋谏止太子将兵击黥布，护安储位"
+        },
+        {
+          "targetId": "xiahuang_gong",
+          "kind": "guest_advisor",
+          "label": "商山四皓之一、太子宾客；前196年合谋谏止太子将兵击黥布，护全东宫"
+        },
+        {
+          "targetId": "jueli_xiansheng",
+          "kind": "guest_advisor",
+          "label": "商山四皓之一、太子宾客；前196年合谋谏止太子将兵击黥布，护安储位"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b08",
-        "tj_v009_b09"
+        "tj_v009_b09",
+        "tj_v012_b01",
+        "tj_v012_b04",
+        "tj_v012_b06",
+        "tj_v012_b09",
+        "tj_v012_b11",
+        "tj_v012_b12",
+        "tj_v012_b13",
+        "tj_v012_b16",
+        "tj_v012_b19"
       ]
     },
     {
@@ -8706,7 +9496,8 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        12
       ],
       "autoMatchForms": [
         "吕雉",
@@ -8788,12 +9579,115 @@
           "targetId": "hou_gong",
           "kind": "ally",
           "label": "前203年九月因汉使侯公说动项羽议和，吕后与太公终得自楚营归汉"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "rival",
+          "label": "孝惠三年遭冒顿致亵嫚书羞辱，大怒欲战，终纳季布谏遣使逊辞赠车马重修和亲"
+        },
+        {
+          "targetId": "lou_jing",
+          "kind": "colleague",
+          "label": "高帝八年刘敬议以嫡长公主鲁元妻冒顿和亲，吕后日夜泣拒，终止遣女而改以家人子代之"
+        },
+        {
+          "targetId": "ji_bu",
+          "kind": "monarch_minister",
+          "label": "孝惠三年冒顿遗亵嫚书，中郎将季布直斥樊哙轻言兴兵，吕太后称善乃修书和亲"
+        },
+        {
+          "targetId": "liu_fei",
+          "kind": "rival",
+          "label": "惠帝二年怒惠帝以兄礼待齐王肥，赐鸩酒欲毒杀之；及肥献城阳郡为鲁元公主汤沐邑始喜而放归"
+        },
+        {
+          "targetId": "liu_ruyi",
+          "kind": "rival",
+          "label": "深恨戚夫人母子夺嫡之谋，高帝崩后先召去赵相周昌，于惠帝元年冬十二月乘帝晨射遣人鸩杀如意"
+        },
+        {
+          "targetId": "liu_you_zhao",
+          "kind": "rival",
+          "label": "强以吕氏女妻赵王友，后听吕氏女谗构，于高后七年召友入长安囚饿致死"
+        },
+        {
+          "targetId": "qi_furen",
+          "kind": "rival",
+          "label": "高祖宠妃，生前日夜泣请易太子结怨甚深；帝崩后吕太后囚之永巷髡钳令舂，惠帝元年惨加断手足去眼煇耳为人彘"
+        },
+        {
+          "targetId": "zhao_yao",
+          "kind": "rival",
+          "label": "高帝十年献策遣周昌相赵护持刘如意，深为吕太后怨恨，高后朝终抵罪免官削爵"
+        },
+        {
+          "targetId": "luan_bu",
+          "kind": "rival",
+          "label": "吕后构陷彭越夷三族后，栾布冒禁祠哭越首并直陈越功，显露功臣集团对苛诛之深忧"
+        },
+        {
+          "targetId": "lv_shizhi",
+          "kind": "kin",
+          "label": "同宗兄妹：吕后之兄，封建成侯；前196年承商山四皓之策立夜见吕后，共阻太子将兵击黥布"
+        },
+        {
+          "targetId": "shen_yiji",
+          "kind": "monarch_minister",
+          "label": "沛县旧属，彭城败后侍从太公、吕后陷楚营逾二年，深得信宠，封辟阳侯，高后朝任左丞相监宫中事"
+        },
+        {
+          "targetId": "lv_xu",
+          "kind": "kin",
+          "label": "同宗姊妹：吕太后之亲妹，嫁樊哙，甚得太后亲信，高后朝破格受封临光侯"
+        },
+        {
+          "targetId": "luyuan_gongzhu",
+          "kind": "kin",
+          "label": "母女：吕太后唯一亲女，深得钟爱；前199年泣阻和亲留之，前193年受齐王刘肥献城阳郡为其汤沐邑"
+        },
+        {
+          "targetId": "zhang_huanghou_hui",
+          "kind": "kin",
+          "label": "祖孙：鲁元公主之女、吕太后外孙女；前191年太后欲为重亲以配惠帝，复命后取他人子为太子并杀其生母"
+        },
+        {
+          "targetId": "dongyuan_gong",
+          "kind": "ally",
+          "label": "商山四皓之首，前196年经由吕释之进策吕后，促其泣谏高祖亲征黥布以保太子"
+        },
+        {
+          "targetId": "qili_ji",
+          "kind": "ally",
+          "label": "商山四皓之一，前196年经由吕释之献计吕后，促高祖自将东征而全太子"
+        },
+        {
+          "targetId": "xiahuang_gong",
+          "kind": "ally",
+          "label": "商山四皓之一，前196年经由吕释之进策吕后，促高祖亲征黥布以保太子"
+        },
+        {
+          "targetId": "jueli_xiansheng",
+          "kind": "ally",
+          "label": "商山四皓之一，前196年经由吕释之进策吕后，促高祖强载辎车亲征而全太子"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b05",
         "tj_v009_b08",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v012_b01",
+        "tj_v012_b03",
+        "tj_v012_b04",
+        "tj_v012_b06",
+        "tj_v012_b07",
+        "tj_v012_b09",
+        "tj_v012_b11",
+        "tj_v012_b12",
+        "tj_v012_b13",
+        "tj_v012_b14",
+        "tj_v012_b15",
+        "tj_v012_b16",
+        "tj_v012_b19"
       ]
     },
     {
@@ -9031,7 +9925,9 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "韩王信"
@@ -9089,12 +9985,48 @@
           "targetId": "cong_gong",
           "kind": "colleague",
           "label": "前204年五月同受汉王命留守荥阳孤城，六月城陷枞公见杀而韩王信被楚军所虏"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "ally",
+          "label": "前201年秋遭冒顿围于马邑、复为汉所疑，遂以马邑降匈奴，联胡南下太原晋阳抗汉"
+        },
+        {
+          "targetId": "zhao_li",
+          "kind": "ally",
+          "label": "高帝七年铜鞮败奔匈奴后，部将曼丘臣、王黄拥立赵苗裔赵利为王收合散兵，与信及匈奴连兵攻汉"
+        },
+        {
+          "targetId": "wang_huang",
+          "kind": "monarch_minister",
+          "label": "麾下核心将领，信走匈奴后与曼丘臣立赵利合胡攻汉；十年复奉信命说诱陈豨反代"
+        },
+        {
+          "targetId": "manqiu_chen",
+          "kind": "monarch_minister",
+          "label": "麾下白土籍将领，信走匈奴后与王黄立赵利收散兵，十年复奉信命往说陈豨反汉"
+        },
+        {
+          "targetId": "chen_xi",
+          "kind": "ally",
+          "label": "前197年遣王黄、曼丘臣说诱畏罪之陈豨举兵反汉，合兵动摇赵代北疆"
+        },
+        {
+          "targetId": "chai_wu",
+          "kind": "rival",
+          "label": "前196年春率胡兵据参合拒降，为汉将柴武破城斩杀"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b06",
         "tj_v010_b04",
-        "tj_v010_b05"
+        "tj_v010_b05",
+        "tj_v011_b06",
+        "tj_v011_b07",
+        "tj_v011_b09",
+        "tj_v012_b01",
+        "tj_v012_b05",
+        "tj_v012_b06"
       ]
     },
     {
@@ -9166,6 +10098,11 @@
           "kind": "commentary",
           "label": "卷九首节于秦王子婴轵道降汉之际采录《过秦论》，以「身死人手，为天下笑」总结亡秦大鉴",
           "note": "于子婴降汉处总论强秦覆灭之故"
+        },
+        {
+          "targetId": "liu_heng_wen",
+          "kind": "monarch_minister",
+          "label": "汉文帝即位后因吴公荐召为博士、超迁太中大夫，屡陈改制削藩大计，后出为长沙、梁怀王太傅"
         }
       ],
       "relatedBeatIds": [
@@ -9189,7 +10126,8 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "项伯"
@@ -9257,7 +10195,8 @@
         "tj_v009_b02",
         "tj_v009_b03",
         "tj_v010_b02",
-        "tj_v010_b07"
+        "tj_v010_b07",
+        "tj_v011_b01"
       ]
     },
     {
@@ -9428,7 +10367,9 @@
         "十八诸侯之一"
       ],
       "activeVolumes": [
-        9
+        9,
+        11,
+        12
       ],
       "autoMatchForms": [
         "臧荼"
@@ -9470,11 +10411,18 @@
           "targetId": "li_zuoche",
           "kind": "rival",
           "label": "广武君献「先声后实」传檄威慑之计，韩信从之遣使使燕，燕王臧荼遂从风而靡"
+        },
+        {
+          "targetId": "zang_yan",
+          "kind": "kin",
+          "label": "父子：故燕王臧荼之子；前202年父反汉伏诛后出亡匈奴，后游说燕使张胜缓击陈豨以乱汉北疆"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b03",
-        "tj_v009_b05"
+        "tj_v009_b05",
+        "tj_v011_b04",
+        "tj_v012_b11"
       ]
     },
     {
@@ -9971,7 +10919,8 @@
         "陈平举主"
       ],
       "activeVolumes": [
-        9
+        9,
+        11
       ],
       "autoMatchForms": [
         "魏无知"
@@ -10002,7 +10951,8 @@
       ],
       "relatedBeatIds": [
         "tj_v009_b07",
-        "tj_v009_b09"
+        "tj_v009_b09",
+        "tj_v011_b06"
       ]
     },
     {
@@ -10094,7 +11044,9 @@
       ],
       "activeVolumes": [
         9,
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "刘太公"
@@ -10149,13 +11101,36 @@
           "targetId": "hou_gong",
           "kind": "ally",
           "label": "前203年九月赖汉使侯公游说项羽订立鸿沟之约，刘太公始得自楚军获释归汉"
+        },
+        {
+          "targetId": "liu_jiao",
+          "kind": "kin",
+          "label": "父子：刘太公少子，高帝六年封楚王，谥楚元王"
+        },
+        {
+          "targetId": "liu_xi_dai",
+          "kind": "kin",
+          "label": "父子：刘太公次子，字仲，高帝六年封代王，七年贬郃阳侯，吴王刘濞之父"
+        },
+        {
+          "targetId": "liu_pi",
+          "kind": "kin",
+          "label": "祖孙：次子刘喜（刘仲）之子，高帝十二年封吴王"
+        },
+        {
+          "targetId": "shen_yiji",
+          "kind": "ally",
+          "label": "前205年彭城之败与吕后同由审食其侍从间行遇楚军，留楚为质逾二年"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b05",
         "tj_v009_b08",
         "tj_v010_b07",
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v011_b06",
+        "tj_v012_b04",
+        "tj_v012_b05"
       ]
     },
     {
@@ -10257,7 +11232,8 @@
       ],
       "activeVolumes": [
         7,
-        10
+        10,
+        12
       ],
       "autoMatchForms": [
         "蒯彻",
@@ -10330,7 +11306,8 @@
       "relatedBeatIds": [
         "tj_v007_b18",
         "tj_v010_b06",
-        "tj_v010_b09"
+        "tj_v010_b09",
+        "tj_v012_b06"
       ]
     },
     {
@@ -10488,7 +11465,8 @@
         "汾阴侯 / 赵相"
       ],
       "activeVolumes": [
-        10
+        10,
+        12
       ],
       "autoMatchForms": [
         "周昌"
@@ -10542,10 +11520,33 @@
           "targetId": "lv_zhi",
           "kind": "ally",
           "label": "吕后感周昌廷争「期期不奉诏」保太子大恩而跪谢之，日后昌相赵护如意遂与吕后政见相左"
+        },
+        {
+          "targetId": "liu_ruyi",
+          "kind": "monarch_minister",
+          "label": "高帝十年自御史大夫出为赵相护持年幼赵王，太后三召皆抗命不遣，及昌被先召入京如意遂遇害"
+        },
+        {
+          "targetId": "qi_furen",
+          "kind": "rival",
+          "label": "前197年周昌廷争「期期不奉诏」阻高祖立戚姬子如意，旋受命出相赵国保护如意"
+        },
+        {
+          "targetId": "zhao_yao",
+          "kind": "successor",
+          "label": "原为昌属下符玺御史，前197年向高祖荐周昌出相赵王如意，随即代周昌升任御史大夫"
+        },
+        {
+          "targetId": "chen_xi",
+          "kind": "rival",
+          "label": "陈豨告归过邯郸宾客千乘，赵相周昌入朝密奏其擅兵恐变，引发复案而陈豨遂反"
         }
       ],
       "relatedBeatIds": [
-        "tj_v010_b10"
+        "tj_v010_b10",
+        "tj_v012_b04",
+        "tj_v012_b05",
+        "tj_v012_b12"
       ]
     },
     {
@@ -10564,7 +11565,9 @@
         "燕王"
       ],
       "activeVolumes": [
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "卢绾"
@@ -10621,10 +11624,55 @@
           "targetId": "liu_taigong",
           "kind": "ally",
           "label": "卢绾之父与刘太公世为丰邑中阳里善邻，绾与刘邦同日生，两家持羊酒相贺"
+        },
+        {
+          "targetId": "modu_chanyu",
+          "kind": "ally",
+          "label": "高帝十二年私通匈奴事泄，高帝崩后率数千人逃亡入胡，冒顿封之为东胡卢王"
+        },
+        {
+          "targetId": "wang_huang",
+          "kind": "rival",
+          "label": "陈豨反时王黄入匈奴求救，卢绾遣张胜使胡欲阻之，反因臧衍游说由抗豨转向暗通匈奴与陈豨"
+        },
+        {
+          "targetId": "zhao_yao",
+          "kind": "rival",
+          "label": "前195年御史大夫赵尧与审食其奉诏往迎并验问燕廷左右，令卢绾益恐闭匿"
+        },
+        {
+          "targetId": "chen_xi",
+          "kind": "ally",
+          "label": "初奉命击豨东北，旋纳张胜之计阴使范齐通谋陈豨、令胡助豨，欲使连兵不决以存燕国"
+        },
+        {
+          "targetId": "shen_yiji",
+          "kind": "rival",
+          "label": "前195年辟阳侯审食其使燕验问，密闻卢绾怨斥吕氏之语归报高祖，直接引爆燕国之祸"
+        },
+        {
+          "targetId": "zhang_sheng_yan",
+          "kind": "monarch_minister",
+          "label": "习胡事之燕廷亲臣；使匈奴受臧衍说后私令胡助陈豨，绾诈脱其族并留之为匈奴间，终致反谋败露"
+        },
+        {
+          "targetId": "zang_yan",
+          "kind": "ally",
+          "label": "亡胡之故燕王臧荼子，经由燕使张胜间接游说卢绾缓豨和胡，终成卢绾通胡亡汉之深因"
+        },
+        {
+          "targetId": "fan_qi",
+          "kind": "monarch_minister",
+          "label": "燕王心腹密使，受命潜赴陈豨军中图令连兵勿决，豨败后事泄成为汉廷究问卢绾之铁证"
         }
       ],
       "relatedBeatIds": [
-        "tj_v010_b06"
+        "tj_v010_b06",
+        "tj_v011_b02",
+        "tj_v011_b04",
+        "tj_v012_b06",
+        "tj_v012_b11",
+        "tj_v012_b12"
       ]
     },
     {
@@ -10642,7 +11690,9 @@
         "西汉荆王"
       ],
       "activeVolumes": [
-        10
+        10,
+        11,
+        12
       ],
       "autoMatchForms": [
         "刘贾"
@@ -10699,10 +11749,25 @@
           "targetId": "ying_bu",
           "kind": "rival",
           "label": "汉五年尝与英布合兵击楚；前196年淮南王英布反汉东击荆国，刘贾迎战败走富陵遇害"
+        },
+        {
+          "targetId": "liu_jiao",
+          "kind": "kin",
+          "label": "族兄弟：高帝六年正月丙午同分韩信故楚地，刘贾封荆王、刘交封楚王，东西并镇江淮"
+        },
+        {
+          "targetId": "liu_pi",
+          "kind": "successor",
+          "label": "高帝十一年刘贾为英布所杀无后，高帝十二年更荆为吴国，立高祖兄子刘濞继王故荆三郡"
         }
       ],
       "relatedBeatIds": [
-        "tj_v010_b06"
+        "tj_v010_b06",
+        "tj_v011_b01",
+        "tj_v011_b02",
+        "tj_v011_b06",
+        "tj_v012_b09",
+        "tj_v012_b10"
       ]
     },
     {
@@ -10910,7 +11975,8 @@
         "献帝朝侍中 / 思想家"
       ],
       "activeVolumes": [
-        10
+        10,
+        12
       ],
       "autoMatchForms": [
         "荀悦"
@@ -10987,10 +12053,16 @@
           "targetId": "xiang_yu",
           "kind": "commentary",
           "label": "评项羽彭城之役挟丧都愤激之气、选精兵急攻而破怠惰汉军，阐明战心士气之「情」"
+        },
+        {
+          "targetId": "guan_gao",
+          "kind": "commentary",
+          "label": "卷十二高帝九年评贯高首为弑主乱谋，斥「小亮不塞大逆，私行不赎公罪」，依《春秋》大居正之义谓罪无赦可也"
         }
       ],
       "relatedBeatIds": [
-        "tj_v010_b03"
+        "tj_v010_b03",
+        "tj_v012_b03"
       ]
     },
     {
@@ -11227,7 +12299,8 @@
         "项羽骨鲠之臣"
       ],
       "activeVolumes": [
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "钟离昩",
@@ -11285,11 +12358,18 @@
           "targetId": "han_xin",
           "kind": "ally",
           "label": "楚营故交；楚亡后昩亡匿楚王韩信处，前201年云梦之会前昩怒斥信欲捕己媚汉而自刭"
+        },
+        {
+          "targetId": "li_ji_chu",
+          "kind": "colleague",
+          "label": "同为项羽故将，项王败死后俱陷危疑，利几反于颍川、钟离昩亡归楚王韩信"
         }
       ],
       "relatedBeatIds": [
         "tj_v010_b04",
-        "tj_v010_b07"
+        "tj_v010_b07",
+        "tj_v011_b04",
+        "tj_v011_b05"
       ]
     },
     {
@@ -11446,7 +12526,8 @@
         "舒城叛楚将"
       ],
       "activeVolumes": [
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "周殷"
@@ -11501,7 +12582,8 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v010_b04"
+        "tj_v010_b04",
+        "tj_v011_b01"
       ]
     },
     {
@@ -11774,7 +12856,8 @@
         "临江王共敖之子"
       ],
       "activeVolumes": [
-        10
+        10,
+        11
       ],
       "autoMatchForms": [
         "共尉"
@@ -11824,7 +12907,8 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v010_b05"
+        "tj_v010_b05",
+        "tj_v011_b02"
       ]
     },
     {

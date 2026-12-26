@@ -55,7 +55,11 @@ const MANIFEST_ICON_ASSETS = [
 const DEFAULT_REGISTRIES = Object.freeze({
   fixtures: ['data/tongjian/vol_002_demo.json'],
   factions: ['data/tongjian/factions_zhanguo.json'],
-  persons: ['data/tongjian/persons_zhanguo.json'],
+  persons: [
+    'data/tongjian/persons_zhanguo.json',
+    'data/tongjian/persons_qinhan.json',
+    'data/tongjian/persons_xihan.json',
+  ],
 });
 
 const FALLBACK_DATA_ASSETS = Object.freeze([
@@ -64,6 +68,13 @@ const FALLBACK_DATA_ASSETS = Object.freeze([
   'data/tongjian/vol_003.json',
   'data/tongjian/vol_004.json',
   'data/tongjian/vol_005.json',
+  'data/tongjian/vol_006.json',
+  'data/tongjian/vol_007.json',
+  'data/tongjian/vol_008.json',
+  'data/tongjian/vol_009.json',
+  'data/tongjian/vol_010.json',
+  'data/tongjian/vol_011.json',
+  'data/tongjian/vol_012.json',
   ...DEFAULT_REGISTRIES.fixtures,
   ...DEFAULT_REGISTRIES.factions,
   ...DEFAULT_REGISTRIES.persons,

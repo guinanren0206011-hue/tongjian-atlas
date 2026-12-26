@@ -58,9 +58,9 @@
     chu_zhangchu: '#2d6b3f',
     chu_xichu: '#2d6b3f',
     han_empire: '#b5452f',
-    xiongnu: '#8f6b32',
+    xiongnu: '#6e5238',
     nanyue: '#7d5a38',
-    minyue: '#9b7653',
+    minyue: '#3a7a6d',
     sanqin: '#c8923a',
     dai: '#8a5a8c',
   };
@@ -97,6 +97,7 @@
     han_empire: 'xihan',
     sanqin: 'sanqin',
     dai: 'dai',
+    xiongnu: 'xiongnu',
     nanyue: 'nanyue',
     minyue: 'minyue',
   });
@@ -149,6 +150,9 @@
     汉朝: 'han_empire',
     han_empire: 'han_empire',
     匈奴: 'xiongnu',
+    冒顿: 'xiongnu',
+    单于: 'xiongnu',
+    匈奴帝国: 'xiongnu',
     xiongnu: 'xiongnu',
     南越: 'nanyue',
     南粤: 'nanyue',
@@ -156,6 +160,10 @@
     nanyue: 'nanyue',
     闽越: 'minyue',
     闽越国: 'minyue',
+    东越: 'minyue',
+    东瓯: 'minyue',
+    东海: 'minyue',
+    '闽越 / 东瓯': 'minyue',
     minyue: 'minyue',
     三秦: 'sanqin',
     sanqin: 'sanqin',
@@ -338,7 +346,11 @@
         { key: '宣王', name: '齐宣王', from: -319, to: -301, note: '稷下学宫极盛，前314年乘子之乱伐燕' },
         { key: '湣王', name: '齐湣王', from: -300, to: -284, note: '灭宋称东帝，旋遭乐毅合五国破临淄' },
         { key: '襄王', name: '齐襄王', from: -283, to: -265, note: '凭田单即墨火牛阵复国还临淄' },
-        { key: '齐王建', name: '齐王建', from: -264, to: -221, note: '四十余年不修战备，前221年降秦' },
+        { key: '齐王建', name: '齐王建', from: -264, to: -221, note: '四十余年不修战备，前221年降秦，战国田齐亡' },
+        { key: '田儋', name: '齐王田儋（秦末复齐）', from: -209, to: -208, note: '前209年田齐宗室田儋杀狄令复立齐国，次年救魏战死临济' },
+        { key: '田荣', name: '田假 / 田巿 / 齐王田荣', from: -208, to: -205, note: '田荣逐田假立田巿，前206年并三齐自立为齐王，前205年败死平原' },
+        { key: '田广', name: '齐王田广 / 田横', from: -205, to: -203, note: '田横立田荣子田广复齐；前203年冬潍水战败田广被俘，田横旋入海岛，复国田齐终结' },
+        { key: '韩信', name: '齐王韩信（汉初异姓王）', from: -203, to: -202, note: '前203年春汉封韩信为齐王，前202年正月徙封楚王，齐地归入西汉直辖' },
       ],
     },
     yan_state: {
@@ -354,7 +366,10 @@
         { key: '惠王', name: '燕惠王', from: -278, to: -272, note: '猜忌乐毅改用骑劫，田单复齐' },
         { key: '武成王', name: '燕武成王', from: -271, to: -258, note: '与赵交兵互有胜负' },
         { key: '孝王', name: '燕孝王', from: -257, to: -255, note: '在位三年，国势渐衰' },
-        { key: '燕王喜', name: '燕王喜', from: -254, to: -222, note: '太子丹遣荆轲刺秦未遂，退保辽东，前222年亡' },
+        { key: '燕王喜', name: '燕王喜', from: -254, to: -222, note: '太子丹遣荆轲刺秦未遂，退保辽东，前222年战国燕亡' },
+        { key: '韩广', name: '燕王韩广（秦末复燕）', from: -209, to: -206, note: '陈胜旧将徇燕自立复燕，前206年徙辽东为臧荼所杀' },
+        { key: '臧荼', name: '燕王臧荼', from: -206, to: -202, note: '从项羽救赵受封燕王，旋并辽东归汉，前202年反叛被俘' },
+        { key: '卢绾', name: '燕王卢绾', from: -202, to: -195, note: '汉高帝同里亲信受封燕王，前195年通胡陈豨事泄亡入匈奴' },
       ],
     },
     dongzhou: {
@@ -443,6 +458,27 @@
         { key: '赵建德', name: '术阳侯赵建德', from: -112, to: -111, note: '吕嘉所立末代南越王，前111年汉武帝遣路博德杨仆灭南越置九郡' },
       ],
     },
+    xiongnu: {
+      prefix: '匈奴',
+      label: '匈奴单于世系',
+      rulers: [
+        { key: '头曼单于', name: '头曼单于', from: -220, to: -209, note: '匈奴早期可考单于，蒙恬北逐后北徙，前209年为其子冒顿鸣镝射杀' },
+        { key: '冒顿单于', name: '冒顿单于', from: -209, to: -174, note: '鸣镝弑父自立，灭东胡、逐月氏、控弦三十余万，前200年白登围汉高祖，开启汉匈和亲' },
+        { key: '老上单于', name: '老上单于（稽粥）', from: -174, to: -161, note: '冒顿子，败月氏王、统控西域，任中行说抗衡汉文帝' },
+        { key: '军臣单于', name: '军臣单于', from: -161, to: -126, note: '老上单于子，历文景武三朝；马邑之谋后汉匈全面开战，卫青收复河南地' },
+        { key: '伊稚斜单于', name: '伊稚斜单于', from: -126, to: -114, note: '军臣弟，自立为单于；漠南、河西、漠北诸役大败于卫青霍去病，匈奴远遁漠北' },
+      ],
+    },
+    minyue: {
+      prefix: '闽越',
+      label: '闽越 / 东瓯世系',
+      rulers: [
+        { key: '无诸', name: '闽越王无诸', from: -202, to: -192, note: '越王勾践后裔，秦废为君长；佐汉灭楚，前202年高祖复封闽越王，都东冶' },
+        { key: '摇', name: '东海王摇（东瓯王）', from: -192, to: -160, note: '越王勾践后裔，佐汉击楚有功；前192年惠帝封东海王，都东瓯，世称东瓯王' },
+        { key: '郢', name: '闽越王郢', from: -160, to: -135, note: '多次发兵攻东瓯与南越，前135年汉武帝发兵讨之，其弟余善杀郢降汉' },
+        { key: '余善', name: '繇君丑 / 东越王余善', from: -135, to: -110, note: '汉初封繇君丑为越繇王、余善为东越王并治闽地；前111—前110年余善叛汉称帝被平，闽越内徙江淮' },
+      ],
+    },
   });
 
   const BUILTIN_BEAT_DIRECTORY = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || Object.freeze({});
@@ -507,6 +543,35 @@
     return null;
   }
 
+  const POST_QIN_ERA_HEADERS = Object.freeze({
+    qi: {
+      from: -209,
+      to: -202,
+      displayTitle: '齐（秦末复齐）',
+      spanText: '前209—前202年',
+      seatZh: '临淄',
+      summaryZh:
+        '前221年秦灭战国田齐；前209年秦末大起义中，田齐宗室田儋起兵复齐，历经田荣并三齐、田广与田横据齐；前203年冬韩信潍水斩龙且俘田广终结复国田齐，前203年春受封齐王，至前202年正月徙封楚王，齐地正式并入大一统西汉。',
+    },
+    yan: {
+      from: -209,
+      to: -195,
+      displayTitle: '燕（秦末复燕）',
+      spanText: '前209—前195年',
+      seatZh: '蓟（北京）',
+      summaryZh:
+        '前222年秦灭战国燕国；前209年秦末韩广徇燕复国，前206年项羽封臧荼为燕王并杀韩广；前204年韩信传檄下燕，前202年臧荼反叛被俘后汉改封卢绾为燕王，前195年卢绾通胡亡入匈奴。',
+    },
+  });
+
+  function getEraContextualPolityMeta(factionId, year) {
+    if (!factionId || !Number.isInteger(year) || year === 0) return null;
+    const spec = POST_QIN_ERA_HEADERS[factionId];
+    if (!spec) return null;
+    if (year >= spec.from && year <= spec.to) return spec;
+    return null;
+  }
+
   /**
    * Resolve a raw polity title against the loaded faction Map, with safe graceful degradation.
    * Never throws on unknown, empty, or malformed input.
@@ -518,8 +583,10 @@
       factionId && factionMap && typeof factionMap.get === 'function'
         ? factionMap.get(factionId) || null
         : null;
+    const eraMeta = getEraContextualPolityMeta(factionId, year);
 
     const displayTitle =
+      (eraMeta && eraMeta.displayTitle) ||
       (wiki && wiki.title) ||
       (factionId && CANONICAL_MAP_TITLES[factionId]) ||
       cleanRaw ||
@@ -1352,7 +1419,10 @@
       tabFaction.setAttribute('aria-selected', String(isFaction));
     }
     if (state.activeRecord) {
-      if (tabFactionLabel) tabFactionLabel.textContent = `${state.activeRecord.displayTitle}详情`;
+      const activeEraMeta = getEraContextualPolityMeta(state.activeRecord.factionId, state.currentYear);
+      const tabTitle =
+        (activeEraMeta && activeEraMeta.displayTitle) || state.activeRecord.displayTitle;
+      if (tabFactionLabel) tabFactionLabel.textContent = `${tabTitle}详情`;
       if (tabFactionSwatch) {
         tabFactionSwatch.style.setProperty('--tj-tab-tint', state.activeRecord.tint || '#b5452f');
         tabFactionSwatch.style.display = 'inline-block';
@@ -1503,32 +1573,35 @@
 
     const app = getAtlasApp();
     const desc = resolveUpstreamPolityDesc(record, state.currentYear);
+    const eraMeta = getEraContextualPolityMeta(record.factionId, state.currentYear);
     state.activePolityDesc = desc;
 
     view.style.setProperty('--tj-faction-tint', record.tint || '#3d3934');
     if (facHero) facHero.style.setProperty('--tj-faction-tint', record.tint || '#3d3934');
 
-    const titleText = record.matched
-      ? record.displayTitle
-      : (desc && desc.zh) || record.displayTitle;
+    const titleText =
+      (eraMeta && eraMeta.displayTitle) ||
+      (record.matched ? record.displayTitle : (desc && desc.zh) || record.displayTitle);
     if (facName) facName.textContent = titleText;
 
     if (facSpan) {
-      facSpan.textContent =
-        desc && Number.isInteger(desc.from) && Number.isInteger(desc.to)
+      facSpan.textContent = eraMeta
+        ? eraMeta.spanText
+        : desc && Number.isInteger(desc.from) && Number.isInteger(desc.to)
           ? formatYearSpan(desc.from, desc.to)
           : `当前年份：${formatYearShort(state.currentYear)}`;
     }
 
     if (facMeta) {
       const parts = [];
-      if (desc && desc.seatZh) parts.push(`都城：${desc.seatZh}`);
+      const seat = (eraMeta && eraMeta.seatZh) || (desc && desc.seatZh);
+      if (seat) parts.push(`都城：${seat}`);
       parts.push(`当前定位：${formatYearShort(state.currentYear)}`);
       facMeta.textContent = parts.join(' · ');
     }
 
     if (facSummary) {
-      const sum = (desc && desc.summaryZh) || '';
+      const sum = (eraMeta && eraMeta.summaryZh) || (desc && desc.summaryZh) || '';
       facSummary.textContent = sum;
       facSummary.style.display = sum ? 'block' : 'none';
     }
@@ -2494,6 +2567,7 @@
     formatYearShort,
     formatYearSpan,
     normalizeFactionId,
+    getEraContextualPolityMeta,
     resolveFactionRecord,
     rankJishibenmoForYear,
     buildGenealogyTimeline,
