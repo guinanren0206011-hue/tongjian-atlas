@@ -4022,7 +4022,7 @@
     "volumeCount": 7,
     "totalBeats": 180,
     "totalHuNotes": 2292,
-    "personCount": 190,
+    "personCount": 220,
     "factionCount": 11,
     "perVolume": {
       "1": {

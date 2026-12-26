@@ -1243,6 +1243,127 @@ async function runSuite() {
     assert.strictEqual(vol6PersonCheck.liSiHasJourneyBtn, true, 'li_si missing lazy upstream journey button');
     console.log('[PASS] Vol 6 Person Wiki DOM disambiguation (-255 武安君=白起/曹触龙隔离, -251 昌国君隔离, -247 太子政/薛公, -238 太后/嫪毐/幽王, -234 武安君=李牧, -228 秦王/代王/荆轲 + qin_shihuang Clan & li_mu journey)');
 
+    const vol7PersonCheck = await cdp.evalExpr(`(async () => {
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_007.json', { initialIndex: 6, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v007_b07') break;
+        await new Promise((r) => setTimeout(r, 80));
+      }
+      await new Promise((r) => setTimeout(r, 120));
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+      const b07Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b07ZhouWen = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhou_wen"]').length;
+      const b07Ershi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="qin_ershi"]').length;
+      const b07Shihuang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="qin_shihuang"]').length;
+      const b07TingweiSi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="廷尉斯"]').map((el) => el.getAttribute('data-person-id'));
+
+      window.TongjianReader.selectBeat(13);
+      await new Promise((r) => setTimeout(r, 80));
+      const b14Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b14XiangYu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="xiang_yu"]').length;
+      const b14KongFu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="kong_fu"]').length;
+
+      window.TongjianReader.selectBeat(16);
+      await new Promise((r) => setTimeout(r, 80));
+      const b17Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b17Ershi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="二世"]').map((el) => el.getAttribute('data-person-id'));
+      const b17ZiYing = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zi_ying"]').length;
+      const b17MengTian = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="meng_tian"]').length;
+
+      window.TongjianReader.selectBeat(17);
+      await new Promise((r) => setTimeout(r, 100));
+      const b18Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b18WuXin = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="武信君"]').map((el) => el.getAttribute('data-person-id'));
+      const b18ZhouWen = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="周文"]').map((el) => el.getAttribute('data-person-id'));
+      const b18XiangYuJi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="籍"]').map((el) => el.getAttribute('data-person-id'));
+      const b18ChenWang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-surface="陈王"]').map((el) => el.getAttribute('data-person-id'));
+      const b18LiuBang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="liu_bang"]').length;
+      const b18PlaceDaliang = readTags('#tj-reader-scroll .tj-classical-body .tj-place-tag[data-place="大梁"]').length;
+
+      window.TongjianPersonDrawer.openPerson('xiang_yu');
+      await new Promise((r) => setTimeout(r, 120));
+      const xyClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (xyClanBtn) xyClanBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const xyClanHasGrandfather = Boolean(document.querySelector('#tj-person-graph-slot [data-node-id="xiang_yan"]'));
+      const xyClanHasUncle = Boolean(document.querySelector('#tj-person-graph-slot [data-node-id="xiang_liang"]'));
+      const xyHasJourneyBtn = Boolean(document.querySelector('#tj-person-view [data-upstream-person="xiangyu"]'));
+
+      window.TongjianPersonDrawer.openPerson('meng_tian');
+      await new Promise((r) => setTimeout(r, 120));
+      const mtClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (mtClanBtn) mtClanBtn.click();
+      await new Promise((r) => setTimeout(r, 100));
+      const mtClanHasFather = Boolean(document.querySelector('#tj-person-graph-slot [data-node-id="meng_wu"]'));
+      const mtHasLazyJourneyBtn = Boolean(document.querySelector('#tj-person-view [data-upstream-person="mengtian"]'));
+
+      window.TongjianPersonDrawer.openPerson('chen_sheng');
+      await new Promise((r) => setTimeout(r, 120));
+      const csHasLazyJourneyBtn = Boolean(document.querySelector('#tj-person-view [data-upstream-person="chensheng"]'));
+      const csFactionPill = Boolean(document.querySelector('#tj-person-view [data-open-faction="chu_zhangchu"]'));
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b07PlainZhouWenWu: b07Html.includes('周文武所封'),
+        b07PlainErshiSanshi: b07Html.includes('二世、三世'),
+        b07PlainXianwangJian: b07Html.includes('昔先王建万国'),
+        b07ZhouWen,
+        b07Ershi,
+        b07Shihuang,
+        b07TingweiSi,
+        b14PlainBookJi: b14Html.includes('先王之籍') && b14Html.includes('书籍之主'),
+        b14XiangYu,
+        b14KongFu,
+        b17PlainSiyi: b17Html.includes('斯亦足称也') && b17Html.includes('功高'),
+        b17Ershi,
+        b17ZiYing,
+        b17MengTian,
+        b18PlainGaoZhen: b18Html.includes('高枕') && b18Html.includes('公子高'),
+        b18WuXin,
+        b18ZhouWen,
+        b18XiangYuJi,
+        b18ChenWang,
+        b18LiuBang,
+        b18PlaceDaliang,
+        xyClanHasGrandfather,
+        xyClanHasUncle,
+        xyHasJourneyBtn,
+        mtClanHasFather,
+        mtHasLazyJourneyBtn,
+        csHasLazyJourneyBtn,
+        csFactionPill,
+      };
+    })()`);
+    assert.strictEqual(vol7PersonCheck.b07PlainZhouWenWu, true, 'Vol 7 -221 周文武 must stay plain text');
+    assert.strictEqual(vol7PersonCheck.b07PlainErshiSanshi, true, 'Vol 7 -221 二世、三世 must stay plain text');
+    assert.strictEqual(vol7PersonCheck.b07PlainXianwangJian, true, 'Vol 7 -221 昔先王建万国 must stay plain text');
+    assert.strictEqual(vol7PersonCheck.b07ZhouWen, 0, 'Vol 7 -221 must not tag zhou_wen');
+    assert.strictEqual(vol7PersonCheck.b07Ershi, 0, 'Vol 7 -221 must not tag qin_ershi');
+    assert(vol7PersonCheck.b07Shihuang >= 5, 'Vol 7 -221 始皇/始皇帝 tags missing');
+    assert(vol7PersonCheck.b07TingweiSi.length === 1 && vol7PersonCheck.b07TingweiSi[0] === 'li_si', 'Vol 7 -221 廷尉斯 must map to li_si');
+    assert.strictEqual(vol7PersonCheck.b14PlainBookJi, true, 'Vol 7 -213 先王之籍/书籍之主 must stay plain text');
+    assert.strictEqual(vol7PersonCheck.b14XiangYu, 0, 'Vol 7 -213 must not tag xiang_yu');
+    assert(vol7PersonCheck.b14KongFu >= 2, 'Vol 7 -213 missing 孔鲋/子鱼 tags');
+    assert.strictEqual(vol7PersonCheck.b17PlainSiyi, true, 'Vol 7 -210 斯亦足称也/功高 must stay plain text');
+    assert(vol7PersonCheck.b17Ershi.length === 3 && vol7PersonCheck.b17Ershi.every((id) => id === 'qin_ershi'), 'Vol 7 -210 二世 must map 3x to qin_ershi');
+    assert(vol7PersonCheck.b17ZiYing >= 1 && vol7PersonCheck.b17MengTian >= 14, 'Vol 7 -210 missing 子婴/蒙恬 tags');
+    assert.strictEqual(vol7PersonCheck.b18PlainGaoZhen, true, 'Vol 7 -209 高枕/公子高 must stay plain text');
+    assert(vol7PersonCheck.b18WuXin.length === 9 && vol7PersonCheck.b18WuXin.every((id) => id === 'wu_chen'), 'Vol 7 -209 武信君 must map 9x to wu_chen');
+    assert(vol7PersonCheck.b18ZhouWen.length === 3 && vol7PersonCheck.b18ZhouWen.every((id) => id === 'zhou_wen'), 'Vol 7 -209 周文 must map 3x to zhou_wen');
+    assert(vol7PersonCheck.b18XiangYuJi.length === 15 && vol7PersonCheck.b18XiangYuJi.every((id) => id === 'xiang_yu'), 'Vol 7 -209 籍 must map 15x to xiang_yu');
+    assert(vol7PersonCheck.b18ChenWang.length === 15 && vol7PersonCheck.b18ChenWang.every((id) => id === 'chen_sheng'), 'Vol 7 -209 陈王 must map 15x to chen_sheng');
+    assert(vol7PersonCheck.b18LiuBang >= 10, 'Vol 7 -209 missing 刘邦/刘季/沛公/季 tags');
+    assert(vol7PersonCheck.b18PlaceDaliang >= 1, 'Vol 7 -209 place 大梁 must stay intact');
+    assert.strictEqual(vol7PersonCheck.xyClanHasGrandfather, true, 'xiang_yu Clan Tree missing xiang_yan');
+    assert.strictEqual(vol7PersonCheck.xyClanHasUncle, true, 'xiang_yu Clan Tree missing xiang_liang');
+    assert.strictEqual(vol7PersonCheck.xyHasJourneyBtn, true, 'xiang_yu missing upstream journey button');
+    assert.strictEqual(vol7PersonCheck.mtClanHasFather, true, 'meng_tian Clan Tree missing meng_wu');
+    assert.strictEqual(vol7PersonCheck.mtHasLazyJourneyBtn, true, 'meng_tian missing lazy upstream journey button');
+    assert.strictEqual(vol7PersonCheck.csHasLazyJourneyBtn, true, 'chen_sheng missing lazy upstream journey button');
+    assert.strictEqual(vol7PersonCheck.csFactionPill, true, 'chen_sheng missing interactive chu_zhangchu faction pill');
+    console.log('[PASS] Vol 7 Person Wiki DOM disambiguation (-221 周文武/二世隔离, -213 籍隔离/孔鲋, -210 沙丘二世/蒙恬, -209 武信君/周文/籍/陈王 + Xiang/Meng Clans & lazy journeys)');
+
     const p0LiveRegCheck = await cdp.evalExpr(`(async () => {
       window.TongjianPersonDrawer.openPerson('zhao_ji');
       await new Promise((r) => setTimeout(r, 100));
@@ -1312,6 +1433,8 @@ async function runSuite() {
       const inspect = () => {
         const baseGrp = document.getElementById('tongjian-base-territory');
         const grpStyle = baseGrp ? getComputedStyle(baseGrp) : null;
+        const ghostEl = document.getElementById('grp-ghost-diff');
+        const ghostDisplay = ghostEl ? getComputedStyle(ghostEl).display : 'none';
         const paths = baseGrp ? Array.from(baseGrp.querySelectorAll('path')) : [];
         const stages = paths.map((p) =>
           p.classList.contains('tj-base-prespoiler') ? 0 : p.classList.contains('tj-base-settled') ? 1 : 2
@@ -1328,8 +1451,51 @@ async function runSuite() {
         const pols = Array.from(document.querySelectorAll('#grp-polities .polity-shape'));
         const maskedPols = pols.filter((p) => p.getAttribute('mask') === 'url(#tj-polity-cutout-mask)').length;
         const clippedPols = pols.filter((p) => p.hasAttribute('clip-path')).length;
+
+        const norm = window.TongjianFactionDrawer && window.TongjianFactionDrawer.normalizeFactionId;
+        const upByTitle = {};
+        const upByFid = {};
+        for (const p of pols) {
+          if (p.classList.contains('neighbor')) continue;
+          const t = (p.getAttribute('data-polity-title') || '').trim();
+          const fill = (p.getAttribute('fill') || '').toLowerCase();
+          if (!t || !fill) continue;
+          const info = { title: t, fill, fillOp: parseFloat(getComputedStyle(p).fillOpacity) };
+          upByTitle[t] = info;
+          const fid = norm ? norm(t) : '';
+          if (fid) upByFid[fid] = info;
+        }
+        const grpOpacity = grpStyle ? parseFloat(grpStyle.opacity) : null;
+        const hasBaseMask = Boolean(baseGrp && baseGrp.getAttribute('mask') === 'url(#tj-base-focus-mask)');
+        const maskShapes = hasBaseMask
+          ? Array.from(document.querySelectorAll('#tj-base-focus-shapes path')).map((m) => m.getAttribute('fill'))
+          : [];
+        const hexLuma = (hex) => (hex && hex[0] === '#' && hex.length === 7 ? parseInt(hex.slice(1, 3), 16) / 255 : 1);
+        const parityErrors = [];
+        for (let i = 0; i < paths.length; i++) {
+          const bp = paths[i];
+          const owner = (
+            bp.getAttribute('data-faction') ||
+            (bp.classList.contains('is-phase-before') ? bp.getAttribute('data-from') : bp.getAttribute('data-to')) ||
+            bp.getAttribute('data-to') ||
+            ''
+          ).trim();
+          const fid = norm ? norm(owner) : '';
+          const upInfo = upByTitle[owner] || (fid && upByFid[fid]) || null;
+          if (!upInfo) continue;
+          const bFill = (bp.getAttribute('fill') || '').toLowerCase();
+          const shade = hasBaseMask && maskShapes[i] ? maskShapes[i] : '#ffffff';
+          const effOp = grpOpacity !== null ? grpOpacity * hexLuma(shade) : null;
+          if (bFill !== upInfo.fill) {
+            parityErrors.push('fill ' + owner + ': ' + bFill + ' != ' + upInfo.fill);
+          }
+          if (effOp !== null && Math.abs(effOp - upInfo.fillOp) > 0.008) {
+            parityErrors.push('op ' + owner + ': ' + effOp.toFixed(4) + ' != ' + upInfo.fillOp);
+          }
+        }
         return {
-          grpOpacity: grpStyle ? parseFloat(grpStyle.opacity) : null,
+          ghostDisplay,
+          grpOpacity,
           grpBlend: grpStyle ? grpStyle.mixBlendMode : null,
           pathCount: paths.length,
           stageMonotonic,
@@ -1338,10 +1504,31 @@ async function runSuite() {
           polTotal: pols.length,
           maskedPols,
           clippedPols,
+          parityErrors,
         };
       };
 
       const b01 = inspect();
+      const svgEl = document.getElementById('atlas-svg');
+      const hadTerrain = Boolean(svgEl && svgEl.classList.contains('terrain-active'));
+      let plainMode = null;
+      if (svgEl && hadTerrain) {
+        svgEl.classList.remove('terrain-active');
+        void document.body.offsetHeight;
+        for (let w = 0; w < 10; w++) {
+          await new Promise((r) => setTimeout(r, 45));
+          const riv = document.querySelector('#grp-polities .polity-shape.rival');
+          if (!riv || Math.abs(parseFloat(getComputedStyle(riv).fillOpacity) - 0.35) < 0.005) break;
+        }
+        plainMode = inspect();
+        svgEl.classList.add('terrain-active');
+        void document.body.offsetHeight;
+        for (let w = 0; w < 10; w++) {
+          await new Promise((r) => setTimeout(r, 45));
+          const riv = document.querySelector('#grp-polities .polity-shape.rival');
+          if (!riv || Math.abs(parseFloat(getComputedStyle(riv).fillOpacity) - 0.30) < 0.005) break;
+        }
+      }
       window.TongjianOverlay.setFlipPhase('before');
       await new Promise((r) => setTimeout(r, 60));
       const activeBeforeFill = (document.querySelector('#tongjian-base-territory .tj-base-active') || {}).getAttribute
@@ -1356,32 +1543,46 @@ async function runSuite() {
       window.TongjianReader.selectBeat(14);
       await new Promise((r) => setTimeout(r, 650));
       const b15 = inspect();
-      return { b01, b15, activeBeforeFill, activeAfterFill };
+      return { b01, b15, plainMode, activeBeforeFill, activeAfterFill };
     })()`);
     for (const [tag, res] of [
       ['Vol 6 -255', compCheck.b01],
       ['Vol 6 -241', compCheck.b15],
     ]) {
-      assert(Math.abs(res.grpOpacity - 0.3) < 0.02, `${tag}: expected group opacity ~0.30, got ${res.grpOpacity}`);
+      assert.strictEqual(res.ghostDisplay, 'none', `${tag}: #grp-ghost-diff must stay hidden in Tongjian mode`);
+      assert(Math.abs(res.grpOpacity - 0.32) < 0.01, `${tag}: expected group opacity 0.32, got ${res.grpOpacity}`);
       assert.strictEqual(res.grpBlend, 'multiply', `${tag}: expected group mix-blend-mode multiply, got ${res.grpBlend}`);
       assert.strictEqual(res.badChildStyle, false, `${tag}: child .polity-shape must render opaque/normal/no-stroke`);
       assert.strictEqual(res.stageMonotonic, true, `${tag}: base territory paint order must be prespoiler -> settled -> active`);
       assert(res.holes >= 9, `${tag}: expected >= 9 boolean-union mask holes, got ${res.holes}`);
       assert(res.polTotal > 0 && res.maskedPols === res.polTotal, `${tag}: all upstream polities must bind #tj-polity-cutout-mask`);
       assert.strictEqual(res.clippedPols, 0, `${tag}: legacy even-odd clip-path must not be attached`);
+      assert.strictEqual(
+        res.parityErrors.length,
+        0,
+        `${tag}: base-to-upstream tint/opacity parity errors: ${JSON.stringify(res.parityErrors)}`
+      );
+    }
+    if (compCheck.plainMode) {
+      assert(
+        Math.abs(compCheck.plainMode.grpOpacity - 0.38) < 0.01,
+        `Plain non-terrain mode expected grpOpacity 0.38, got ${compCheck.plainMode.grpOpacity}`
+      );
+      assert.strictEqual(
+        compCheck.plainMode.parityErrors.length,
+        0,
+        `Plain non-terrain mode parity errors: ${JSON.stringify(compCheck.plainMode.parityErrors)}`
+      );
     }
     assert(
       compCheck.activeBeforeFill && compCheck.activeAfterFill && compCheck.activeBeforeFill !== compCheck.activeAfterFill,
       `setFlipPhase before/after must switch active polygon fill (${compCheck.activeBeforeFill} -> ${compCheck.activeAfterFill})`
     );
-    console.log('[PASS] Base-territory boolean-union <mask> & single-pass group compositing (0 overlap stacking)');
+    console.log('[PASS] Base-territory boolean-union <mask>, zero ghost-diff, & exact main/rival opacity parity');
 
-    // 3c. Polity-focus opacity, cross-faction focus mask, and alias/tint parity across base territory
+    // 3c. Polity-focus opacity, cross-snapshot beat switching, cross-faction focus mask, and live-era tint parity
     const focusCheck = await cdp.evalExpr(`(async () => {
-      const inspectFocus = async (volUrl, idx, factionId) => {
-        await window.TongjianReader.loadVolumeByUrl(volUrl, { initialIndex: idx, syncMap: true });
-        await new Promise((r) => setTimeout(r, 750));
-        window.TongjianFactionDrawer.openFaction(factionId);
+      const readFocusSnapshot = async () => {
         void document.body.offsetHeight;
         for (let w = 0; w < 14; w++) {
           await new Promise((r) => setTimeout(r, 60));
@@ -1389,6 +1590,8 @@ async function runSuite() {
           if (!upFoc || Math.abs(parseFloat(getComputedStyle(upFoc).fillOpacity) - 0.56) < 0.005) break;
         }
         const grp = document.getElementById('tongjian-base-territory');
+        const grpPol = document.getElementById('grp-polities');
+        const grpLab = document.getElementById('grp-polity-labels');
         const grpCs = grp ? getComputedStyle(grp) : null;
         const maskShapes = Array.from(document.querySelectorAll('#tj-base-focus-shapes path')).map((p) => p.getAttribute('fill'));
         const upFocused = Array.from(document.querySelectorAll('#grp-polities .polity-shape.is-focused')).map((p) => ({
@@ -1406,34 +1609,79 @@ async function runSuite() {
             }))
           : [];
         return {
+          grpPolHasFocus: Boolean(grpPol && grpPol.classList.contains('has-polity-focus')),
+          grpLabHasFocus: Boolean(grpLab && grpLab.classList.contains('has-polity-focus')),
           hasFocus: grp ? grp.classList.contains('has-polity-focus') : false,
           grpOpacity: grpCs ? parseFloat(grpCs.opacity) : null,
           grpMask: grp ? grp.getAttribute('mask') : null,
           maskCount: maskShapes.length,
+          maskShapes,
           upFocused,
           basePaths,
         };
       };
 
+      const inspectFocus = async (volUrl, idx, factionId) => {
+        await window.TongjianReader.loadVolumeByUrl(volUrl, { initialIndex: idx, syncMap: true });
+        await new Promise((r) => setTimeout(r, 750));
+        window.TongjianFactionDrawer.openFaction(factionId);
+        return readFocusSnapshot();
+      };
+
       const v6Qin = await inspectFocus('data/tongjian/vol_006.json', 25, 'qin');
+      window.TongjianReader.selectBeat(27);
+      await new Promise((r) => setTimeout(r, 750));
+      const v6SwitchedB28 = await readFocusSnapshot();
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_007.json', { initialIndex: 3, syncMap: true });
+      await new Promise((r) => setTimeout(r, 750));
+      const v7SwitchedB04 = await readFocusSnapshot();
+
       const v7Zhangchu = await inspectFocus('data/tongjian/vol_007.json', 17, 'chu_zhangchu');
       const v4Yan = await inspectFocus('data/tongjian/vol_004.json', 18, 'yan');
       window.TongjianFactionDrawer.closeFaction();
       await new Promise((r) => setTimeout(r, 150));
-      const grp = document.getElementById('tongjian-base-territory');
-      const closed = {
-        hasFocus: grp ? grp.classList.contains('has-polity-focus') : false,
-        grpOpacity: grp ? parseFloat(getComputedStyle(grp).opacity) : null,
-        grpMask: grp ? grp.getAttribute('mask') : null,
-        maskCount: document.querySelectorAll('#tj-base-focus-shapes path').length,
+      const closed = await readFocusSnapshot();
+
+      document.getElementById('tj-tab-faction').click();
+      await new Promise((r) => setTimeout(r, 200));
+      const reopenedViaTab = await readFocusSnapshot();
+      window.TongjianFactionDrawer.closeFaction();
+      await new Promise((r) => setTimeout(r, 120));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_007.json', { initialIndex: 17, syncMap: true });
+      await new Promise((r) => setTimeout(r, 750));
+      window.TongjianOverlay.setFlipPhase('before');
+      await new Promise((r) => setTimeout(r, 60));
+      const b18BeforePatch = document.querySelector('#tongjian-base-territory [data-patch-id="patch_zhangchu_chen_209"]');
+      const b18UpQin = document.querySelector('#grp-polities .polity-shape[data-polity-title="秦"]');
+      const b18BeforeMask = document.getElementById('tongjian-base-territory').getAttribute('mask');
+      const b18Before = {
+        patchFill: b18BeforePatch ? b18BeforePatch.getAttribute('fill') : null,
+        upQinFill: b18UpQin ? b18UpQin.getAttribute('fill') : null,
+        baseMask: b18BeforeMask,
       };
-      return { v6Qin, v7Zhangchu, v4Yan, closed };
+      window.TongjianOverlay.setFlipPhase('after');
+      await new Promise((r) => setTimeout(r, 60));
+      const b18AfterPatch = document.querySelector('#tongjian-base-territory [data-patch-id="patch_zhangchu_chen_209"]');
+      const b18After = {
+        patchFill: b18AfterPatch ? b18AfterPatch.getAttribute('fill') : null,
+        maskShade: (document.querySelector('#tj-base-focus-shapes path') || {}).getAttribute
+          ? document.querySelector('#tj-base-focus-shapes path').getAttribute('fill')
+          : null,
+      };
+
+      return { v6Qin, v6SwitchedB28, v7SwitchedB04, v7Zhangchu, v4Yan, closed, reopenedViaTab, b18Before, b18After };
     })()`);
     for (const [tag, res] of [
       ['Vol 6 -230 qin focus', focusCheck.v6Qin],
+      ['Vol 6 -228 qin focus after beat switch', focusCheck.v6SwitchedB28],
+      ['Vol 7 -224 qin focus after cross-volume switch', focusCheck.v7SwitchedB04],
       ['Vol 7 -209 chu_zhangchu focus', focusCheck.v7Zhangchu],
       ['Vol 4 -279 yan focus', focusCheck.v4Yan],
+      ['Vol 4 -279 yan focus reopened via tab', focusCheck.reopenedViaTab],
     ]) {
+      assert.strictEqual(res.grpPolHasFocus, true, `${tag}: #grp-polities lost has-polity-focus`);
+      assert.strictEqual(res.grpLabHasFocus, true, `${tag}: #grp-polity-labels lost has-polity-focus`);
       assert.strictEqual(res.hasFocus, true, `${tag}: missing has-polity-focus`);
       assert(Math.abs(res.grpOpacity - 0.56) < 0.01, `${tag}: expected grpOpacity 0.56, got ${res.grpOpacity}`);
       assert.strictEqual(res.grpMask, 'url(#tj-base-focus-mask)', `${tag}: missing #tj-base-focus-mask`);
@@ -1454,11 +1702,22 @@ async function runSuite() {
     const v4YanIdx = focusCheck.v4Yan.basePaths.findIndex((bp) => bp.id === 'settled_patch_qi_70cities_to_yan');
     const v4QiIdx = focusCheck.v4Yan.basePaths.findIndex((bp) => bp.id === 'patch_qi_recovery_tiandan');
     assert(v4YanIdx >= 0 && v4QiIdx > v4YanIdx && focusCheck.v4Yan.basePaths[v4YanIdx].focused && !focusCheck.v4Yan.basePaths[v4QiIdx].focused, 'Vol 4 -279 cross-faction focus mask order invalid');
+    assert.strictEqual(focusCheck.closed.grpPolHasFocus, false, 'closeFaction must clear #grp-polities focus');
     assert.strictEqual(focusCheck.closed.hasFocus, false, 'closeFaction must clear has-polity-focus');
-    assert(Math.abs(focusCheck.closed.grpOpacity - 0.3) < 0.02, 'closeFaction must restore grpOpacity 0.30');
-    assert.strictEqual(focusCheck.closed.grpMask, null, 'closeFaction must remove #tj-base-focus-mask');
-    assert.strictEqual(focusCheck.closed.maskCount, 0, 'closeFaction must empty #tj-base-focus-shapes');
-    console.log('[PASS] Polity-focus opacity (0.56), cross-faction focus <mask>, and Zhangchu alias/tint parity');
+    assert(Math.abs(focusCheck.closed.grpOpacity - 0.32) < 0.01, 'closeFaction must restore grpOpacity 0.32');
+    assert(
+      focusCheck.closed.maskShapes.every((s) => s !== '#242424'),
+      `closeFaction left stale focus-dimmed mask shades: ${JSON.stringify(focusCheck.closed.maskShapes)}`
+    );
+    assert.strictEqual(
+      focusCheck.b18Before.patchFill,
+      focusCheck.b18Before.upQinFill,
+      `Vol 7 -209 before-phase fill (${focusCheck.b18Before.patchFill}) drifted from live upstream Qin (${focusCheck.b18Before.upQinFill})`
+    );
+    assert.strictEqual(focusCheck.b18Before.baseMask, null, 'Vol 7 -209 before-phase single main polity needs no mask');
+    assert.strictEqual(focusCheck.b18After.patchFill, '#2d6b3f', 'Vol 7 -209 after-phase fill must flip to Zhangchu #2d6b3f');
+    assert.strictEqual(focusCheck.b18After.maskShade, '#efefef', 'Vol 7 -209 after-phase rival mask must be #efefef');
+    console.log('[PASS] Polity-focus persistence across beat/volume switches, tab reopen, and -209 live-era tint parity');
 
     // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
     const chainCheck = await cdp.evalExpr(`(async () => {

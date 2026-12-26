@@ -149,6 +149,15 @@
           "toPlace": "易水",
           "label": "代师南下合燕拒秦"
         }
+      ],
+      "persons": [
+        {
+          "personId": "taizi_dan",
+          "surfaceForms": [
+            "太子"
+          ],
+          "roleInBeat": "荆轲刺秦王不中，临死犹言欲生劫秦王得约契以报燕太子丹"
+        }
       ]
     },
     {
@@ -347,6 +356,30 @@
           "fromPlace": "咸阳",
           "toPlace": "陈",
           "label": "王贲初伐楚取十余城"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yan_wangxi",
+          "surfaceForms": [
+            "燕王"
+          ],
+          "roleInBeat": "蓟城陷后与太子丹东保辽东，从代王嘉书遣使斩丹以献秦"
+        },
+        {
+          "personId": "taizi_dan",
+          "surfaceForms": [
+            "太子",
+            "丹"
+          ],
+          "roleInBeat": "随燕王喜东保辽东、匿衍水中，终为燕王遣使斩首献秦"
+        },
+        {
+          "personId": "wang_jian",
+          "surfaceForms": [
+            "王将军"
+          ],
+          "roleInBeat": "攻拔燕都蓟城，因言伐楚非六十万人不可遭秦王笑老怯，遂谢病归频阳"
         }
       ]
     },
@@ -605,6 +638,18 @@
           "fromPlace": "寿春",
           "toPlace": "城父",
           "label": "楚军三日夜急袭大败李信"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "li_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "excludeForms": [
+            "不信"
+          ],
+          "roleInBeat": "攻平舆、破鄢郢，会蒙恬于城父为楚军急袭大败奔还"
         }
       ]
     },
@@ -1287,6 +1332,23 @@
           "toPlace": "会稽",
           "label": "王翦定江南降百越置会稽"
         }
+      ],
+      "persons": [
+        {
+          "personId": "qi_wangjian",
+          "surfaceForms": [
+            "齐王",
+            "王建"
+          ],
+          "roleInBeat": "立四十余年不受兵，君王后死后委政后胜，拒即墨大夫收三晋楚地之谏"
+        },
+        {
+          "personId": "taizi_dan",
+          "surfaceForms": [
+            "丹"
+          ],
+          "roleInBeat": "司马光史论痛责其轻虑浅谋、挑怨速祸，使召公之庙不祀忽诸"
+        }
       ]
     },
     {
@@ -1602,6 +1664,22 @@
           "fromPlace": "临淄",
           "toPlace": "共",
           "label": "秦迁齐王建于共地松柏间"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qi_wangjian",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "为秦诱降，迁于河内共地松柏之间饿死，齐田氏亡"
+        },
+        {
+          "personId": "li_si",
+          "surfaceForms": [
+            "廷尉斯"
+          ],
+          "roleInBeat": "驳丞相王绾分封诸子之议，力主海内皆为郡县以绝侯王相攻之患"
         }
       ]
     },
@@ -2002,6 +2080,22 @@
           "fromPlace": "南郡",
           "toPlace": "武关",
           "label": "自南郡由武关西归咸阳"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qi_xuanwang",
+          "surfaceForms": [
+            "宣王"
+          ],
+          "roleInBeat": "与齐威王、燕昭王同信燕齐方士三神山之说，遣人入海求仙"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "良"
+          ],
+          "roleInBeat": "五世相韩，及韩亡散千金之产，图谋为韩报仇"
         }
       ]
     },
@@ -2673,7 +2767,16 @@
           "note": "前213年秦始皇采纳丞相李斯之议，下令史官非秦记皆烧之，非博士官所职民间所藏《诗》《书》百家语皆诣守、尉杂烧，唯留医药、卜筮、种树之书，学法令者以吏为师；魏人陈余告孔鲋藏书避祸。"
         }
       ],
-      "arrows": []
+      "arrows": [],
+      "persons": [
+        {
+          "personId": "kong_fu",
+          "surfaceForms": [
+            "子鱼"
+          ],
+          "roleInBeat": "孔子八世孙、字子鱼，焚书令下对魏人陈余言将藏书以待其求"
+        }
+      ]
     },
     {
       "id": "tj_v007_b15",
@@ -2906,6 +3009,15 @@
           "fromPlace": "咸阳",
           "toPlace": "上郡",
           "label": "贬扶苏北监蒙恬军"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "li_si",
+          "surfaceForms": [
+            "丞相"
+          ],
+          "roleInBeat": "始皇幸梁山宫见其车骑众而弗善，中人告之乃损车骑，遂致始皇尽杀在旁者"
         }
       ]
     },
@@ -3471,6 +3583,53 @@
           "fromPlace": "九原",
           "toPlace": "咸阳",
           "label": "循直道归咸阳葬骊山"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "li_si",
+          "surfaceForms": [
+            "左丞相斯",
+            "丞相斯",
+            "斯"
+          ],
+          "excludeForms": [
+            "斯亦"
+          ],
+          "roleInBeat": "左丞相从始皇东巡，沙丘崩后初秘不发丧，旋为赵高动以利害，共篡诏立胡亥"
+        },
+        {
+          "personId": "zhao_gao",
+          "surfaceForms": [
+            "高"
+          ],
+          "excludeForms": [
+            "功高"
+          ],
+          "roleInBeat": "中车府令兼行符玺事，怨蒙氏而幸于胡亥，主谋沙丘篡诏赐死扶苏、囚杀蒙氏兄弟"
+        },
+        {
+          "personId": "meng_tian",
+          "surfaceForms": [
+            "将军恬",
+            "内史恬",
+            "恬"
+          ],
+          "roleInBeat": "守边将三十万众，劝扶苏复请不从，系阳周后遭二世赐死，吞药守义不贰"
+        },
+        {
+          "personId": "meng_yi",
+          "surfaceForms": [
+            "毅"
+          ],
+          "roleInBeat": "常居中参谋议，昔曾当赵高罪应死，出祷山川还遭高谗系代遇害"
+        },
+        {
+          "personId": "qin_ershi",
+          "surfaceForms": [
+            "二世"
+          ],
+          "roleInBeat": "沙丘篡诏袭位为秦二世，不听子婴谏而诛杀蒙恬、蒙毅兄弟"
         }
       ]
     },
@@ -4464,6 +4623,98 @@
           "fromPlace": "陈",
           "toPlace": "大梁",
           "label": "周巿徇魏立咎"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qin_ershi",
+          "surfaceForms": [
+            "二世"
+          ],
+          "roleInBeat": "东巡刻石、听赵高刻法诛灭宗室大臣、复作阿房宫，及周文兵至戏始大赦遣章邯破之"
+        },
+        {
+          "personId": "zhao_gao",
+          "surfaceForms": [
+            "高"
+          ],
+          "excludeForms": [
+            "高枕",
+            "公子高"
+          ],
+          "roleInBeat": "劝二世严法刻刑、尽除先帝故臣与诸公子，专任鞠治之权"
+        },
+        {
+          "personId": "chen_sheng",
+          "surfaceForms": [
+            "陈王",
+            "涉"
+          ],
+          "roleInBeat": "与吴广起兵大泽乡号大楚，据陈自立为王号张楚，分遣诸将徇魏赵九江与西击秦"
+        },
+        {
+          "personId": "wu_guang",
+          "surfaceForms": [
+            "假王"
+          ],
+          "roleInBeat": "与陈胜同起大泽乡为都尉，陈王既立以为假王监诸将西击荥阳"
+        },
+        {
+          "personId": "wu_chen",
+          "surfaceForms": [
+            "武信君",
+            "赵王"
+          ],
+          "roleInBeat": "受陈王命北徇赵地，号武信君，纳蒯彻计降燕赵三十余城，至邯郸自立为赵王"
+        },
+        {
+          "personId": "zhou_wen",
+          "surfaceForms": [
+            "周文"
+          ],
+          "roleInBeat": "陈地贤人习兵，受陈王将军印西击至关抵戏，为章邯所败走"
+        },
+        {
+          "personId": "zhou_fu",
+          "surfaceForms": [
+            "巿"
+          ],
+          "roleInBeat": "受陈王命北徇魏地，击狄为田儋所却，魏地既定固辞魏王位，五反迎立魏咎而自为魏相"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "季"
+          ],
+          "roleInBeat": "泗水亭长，纵骊山徒、斩蛇匿芒砀山泽，得萧何曹参及沛父老迎立为沛公起兵应诸侯"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "萧"
+          ],
+          "roleInBeat": "沛县主吏，与曹参谋召刘季，逾城归附并为收沛子弟三千人"
+        },
+        {
+          "personId": "xiang_liang",
+          "surfaceForms": [
+            "梁"
+          ],
+          "roleInBeat": "项燕子，与兄子项籍避仇吴中，谋斩会稽守殷通举精兵八千人起兵江东"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "籍"
+          ],
+          "roleInBeat": "项梁兄子，少弃书剑学万人敌，随梁斩殷通、击杀门下数十百人，年二十四为裨将徇下县"
+        },
+        {
+          "personId": "tian_dan_qi_rebel",
+          "surfaceForms": [
+            "儋"
+          ],
+          "roleInBeat": "故齐王族，诈缚奴谒杀狄令，自立为齐王并击走周巿，东略定齐地"
         }
       ]
     }

@@ -81,7 +81,7 @@
     new Set(['qin', 'chu', 'zhao', 'wei', 'han', 'qi', 'yan', 'zhou', 'shu', 'ba', 'chu_zhangchu'])
   );
 
-  // Upstream Warring States journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
+  // Upstream Warring States & Qin/Chu-Han journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
   const LAZY_UPSTREAM_PERSON_KEYS = Object.freeze(new Set([
     'sunbin',
     'mengzi',
@@ -91,6 +91,11 @@
     'lvbuwei',
     'qinzhaoxiangwang',
     'qinxiaogong',
+    'mengtian',
+    'zhaogao',
+    'zhanghan',
+    'chensheng',
+    'xiaohe',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({

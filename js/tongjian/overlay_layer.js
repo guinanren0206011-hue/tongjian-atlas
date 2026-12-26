@@ -2091,6 +2091,7 @@
           'data-source-patch-id': mask.sourcePatchId,
           'data-faction': mask.faction,
           'data-future-year': String(mask.futureYear),
+          'data-static-fill': mask.tint,
           fill: mask.tint,
           stroke: 'none',
         }, baseHost);
@@ -2110,6 +2111,7 @@
           'data-source-patch-id': item.sourcePatchId,
           'data-faction': item.faction,
           'data-conquered-year': String(item.conqueredYear),
+          'data-static-fill': item.tint,
           fill: item.tint,
           stroke: 'none',
         }, baseHost);
@@ -2705,13 +2707,16 @@
       '#grp-settlements .settlement-node.tj-base-suppressed .pass-gate-icon {',
       '  display: none !important;',
       '}',
+      'body.tj-studio-active #grp-ghost-diff {',
+      '  display: none !important;',
+      '}',
       '#tongjian-base-territory {',
       '  pointer-events: none;',
-      '  opacity: 0.35;',
+      '  opacity: 0.38;',
       '  mix-blend-mode: normal;',
       '}',
       '#atlas-svg.terrain-active #tongjian-base-territory {',
-      '  opacity: 0.30;',
+      '  opacity: 0.32;',
       '  mix-blend-mode: multiply;',
       '}',
       '#atlas-svg.has-corridor-focus #tongjian-base-territory {',
@@ -2960,23 +2965,61 @@
     syncPolityMaskAttributes();
   }
 
+  const NORMAL_ROLE_MASK_SHADE = {
+    terrain: {
+      main: '#ffffff',
+      rival: '#efefef',
+      protectorate: '#afafaf',
+    },
+    plain: {
+      main: '#ffffff',
+      rival: '#ebebeb',
+      protectorate: '#a1a1a1',
+    },
+  };
+
+  function collectLiveSnapshotPolityInfo(doc, normFn) {
+    const byTitle = new Map();
+    const byFid = new Map();
+    if (!doc) return { byTitle, byFid };
+    const grpPolities = doc.getElementById('grp-polities');
+    if (!grpPolities) return { byTitle, byFid };
+    const shapes = grpPolities.querySelectorAll('.polity-shape:not(.neighbor)');
+    for (let i = 0; i < shapes.length; i++) {
+      const el = shapes[i];
+      const title = (el.getAttribute('data-polity-title') || '').trim();
+      if (!title) continue;
+      const fill = (el.getAttribute('fill') || '').trim();
+      if (!fill || fill === 'none') continue;
+      const role = el.classList.contains('main')
+        ? 'main'
+        : el.classList.contains('protectorate')
+          ? 'protectorate'
+          : 'rival';
+      const info = { title, fill, role };
+      if (!byTitle.has(title)) byTitle.set(title, info);
+      const fid = normFn ? normFn(title) : '';
+      if (fid && !byFid.has(fid)) byFid.set(fid, info);
+    }
+    return { byTitle, byFid };
+  }
+
   /**
-   * Sync per-pixel focus attenuation via <mask id="tj-base-focus-mask"> when a polity drawer
-   * is open. Painting polygons in exact painter's order as #ffffff (focused -> 0.56) or #242424
-   * (unfocused -> ~0.08) guarantees zero lower-layer bleed-through across overlapping factions.
+   * Synchronize each base-territory polygon's fill tint and per-pixel luminance mask against
+   * the live upstream #grp-polities snapshot in both normal reading mode (matching main/rival/
+   * protectorate fill-opacity) and polity-focus mode (#ffffff focused -> 0.56, #242424 -> ~0.08).
    */
   function syncFocusMask() {
     if (typeof document === 'undefined' || !state.baseTerritoryGroup) return;
     const baseGrp = state.baseTerritoryGroup;
+    const svg = document.getElementById('atlas-svg');
     const isFocusedMode = baseGrp.classList.contains('has-polity-focus');
-    if (!isFocusedMode) {
-      baseGrp.removeAttribute('mask');
-      if (state.focusMaskShapesGroup) clearGroup(state.focusMaskShapesGroup);
-      return;
-    }
+    const isCorridorFocus = Boolean(svg && svg.classList.contains('has-corridor-focus'));
+    const isTerrainActive = Boolean(svg && svg.classList.contains('terrain-active'));
+    const roleTable = isTerrainActive ? NORMAL_ROLE_MASK_SHADE.terrain : NORMAL_ROLE_MASK_SHADE.plain;
 
-    const focusPolity = (baseGrp.getAttribute('data-focus-polity') || '').trim();
-    const focusFid = (baseGrp.getAttribute('data-focus-faction-id') || '').trim();
+    const focusPolity = isFocusedMode ? (baseGrp.getAttribute('data-focus-polity') || '').trim() : '';
+    const focusFid = isFocusedMode ? (baseGrp.getAttribute('data-focus-faction-id') || '').trim() : '';
     const normFn =
       typeof window !== 'undefined' &&
       window.TongjianFactionDrawer &&
@@ -2984,40 +3027,67 @@
         ? window.TongjianFactionDrawer.normalizeFactionId
         : null;
 
+    const liveInfo = collectLiveSnapshotPolityInfo(document, normFn);
     const shapes = baseGrp.querySelectorAll('.polity-shape');
     if (state.focusMaskShapesGroup) clearGroup(state.focusMaskShapesGroup);
 
+    const maskEntries = [];
+    let needsMask = isFocusedMode;
+
     for (let i = 0; i < shapes.length; i++) {
       const el = shapes[i];
-      if (focusPolity || focusFid) {
-        const owner = (
-          el.getAttribute('data-faction') ||
-          (el.classList.contains('is-phase-before')
-            ? el.getAttribute('data-from')
-            : el.getAttribute('data-to')) ||
-          el.getAttribute('data-to') ||
-          ''
-        ).trim();
-        const ownerFid = normFn ? normFn(owner) : '';
-        const matched = Boolean(
-          (focusFid && ownerFid && ownerFid === focusFid) ||
-          (focusPolity && owner === focusPolity)
-        );
-        el.classList.toggle('is-focused', matched);
-      }
-      if (state.focusMaskShapesGroup) {
-        const d = el.getAttribute('d');
-        if (d) {
-          createSvgEl(document, 'path', {
-            d,
-            fill: el.classList.contains('is-focused') ? '#ffffff' : '#242424',
-            stroke: 'none',
-          }, state.focusMaskShapesGroup);
+      const isBefore = el.classList.contains('is-phase-before');
+      const owner = (
+        el.getAttribute('data-faction') ||
+        (isBefore ? el.getAttribute('data-from') : el.getAttribute('data-to')) ||
+        el.getAttribute('data-to') ||
+        ''
+      ).trim();
+      const ownerFid = normFn ? normFn(owner) : '';
+      const liveMatch =
+        (owner && liveInfo.byTitle.get(owner)) ||
+        (ownerFid && liveInfo.byFid.get(ownerFid)) ||
+        null;
+
+      const fallbackFill = el.classList.contains('tj-base-active')
+        ? (isBefore ? el.getAttribute('data-from-tint') : el.getAttribute('data-to-tint'))
+        : (el.getAttribute('data-static-fill') || el.getAttribute('fill'));
+      const resolvedFill = (liveMatch && liveMatch.fill) || fallbackFill || '';
+      if (resolvedFill && el.getAttribute('fill') !== resolvedFill) {
+        el.setAttribute('fill', resolvedFill);
+        if (el.classList.contains('tj-base-active')) {
+          el.setAttribute('stroke', resolvedFill);
         }
       }
+
+      let shade = '#ffffff';
+      if (isFocusedMode) {
+        if (focusPolity || focusFid) {
+          const matched = Boolean(
+            (focusFid && ownerFid && ownerFid === focusFid) ||
+            (focusPolity && owner === focusPolity)
+          );
+          el.classList.toggle('is-focused', matched);
+        }
+        shade = el.classList.contains('is-focused') ? '#ffffff' : '#242424';
+      } else if (!isCorridorFocus) {
+        const role = liveMatch ? liveMatch.role : 'rival';
+        shade = roleTable[role] || roleTable.rival;
+        if (shade !== '#ffffff') needsMask = true;
+      }
+
+      const d = el.getAttribute('d');
+      if (d) maskEntries.push({ d, shade });
     }
 
-    if (state.focusMaskEl && shapes.length > 0) {
+    if (needsMask && state.focusMaskEl && state.focusMaskShapesGroup && maskEntries.length > 0) {
+      for (let i = 0; i < maskEntries.length; i++) {
+        createSvgEl(document, 'path', {
+          d: maskEntries[i].d,
+          fill: maskEntries[i].shade,
+          stroke: 'none',
+        }, state.focusMaskShapesGroup);
+      }
       baseGrp.setAttribute('mask', 'url(#tj-base-focus-mask)');
     } else {
       baseGrp.removeAttribute('mask');
@@ -3067,10 +3137,33 @@
 
     const grpPolities = document.getElementById('grp-polities');
     if (grpPolities) {
+      let syncingPolities = false;
       const polObs = new MutationObserver(() => {
-        if (state.activeCutoutPaths.length > 0) syncPolityMaskAttributes();
+        if (syncingPolities) return;
+        syncingPolities = true;
+        try {
+          if (state.activeCutoutPaths.length > 0) syncPolityMaskAttributes();
+          if (
+            typeof window !== 'undefined' &&
+            window.TongjianFactionDrawer &&
+            typeof window.TongjianFactionDrawer.resyncMapPolityFocus === 'function'
+          ) {
+            window.TongjianFactionDrawer.resyncMapPolityFocus();
+          }
+          syncFocusMask();
+        } finally {
+          syncingPolities = false;
+        }
       });
       polObs.observe(grpPolities, { childList: true, subtree: true });
+    }
+
+    const atlasSvg = document.getElementById('atlas-svg');
+    if (atlasSvg) {
+      const svgObs = new MutationObserver(() => {
+        syncFocusMask();
+      });
+      svgObs.observe(atlasSvg, { attributes: true, attributeFilter: ['class'] });
     }
 
     const grpSettlements = document.getElementById('grp-settlements');
@@ -3617,6 +3710,7 @@
         'data-source-patch-id': mask.sourcePatchId,
         'data-faction': mask.faction,
         'data-future-year': String(mask.futureYear),
+        'data-static-fill': mask.tint,
         fill: mask.tint,
         stroke: 'none',
       }, state.baseTerritoryGroup);
@@ -3637,6 +3731,7 @@
         'data-source-patch-id': item.sourcePatchId,
         'data-faction': item.faction,
         'data-conquered-year': String(item.conqueredYear),
+        'data-static-fill': item.tint,
         fill: item.tint,
         stroke: 'none',
       }, state.baseTerritoryGroup);
@@ -3933,7 +4028,9 @@
   return {
     // Pure helpers (unit-testable in Node)
     FACTION_TINTS,
+    NORMAL_ROLE_MASK_SHADE,
     getFactionTint,
+    collectLiveSnapshotPolityInfo,
     projectCoordSafe,
     kmToSvgRadius,
     buildPolygonGeometry,

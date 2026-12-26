@@ -1354,11 +1354,30 @@
     }
   }
 
+  function resolveLiveUpstreamPolityTitle(mapTitle, targetFid) {
+    if (!mapTitle || typeof document === 'undefined') return mapTitle || null;
+    const grpPolities = document.getElementById('grp-polities');
+    if (!grpPolities) return mapTitle;
+    const shapes = grpPolities.querySelectorAll('.polity-shape:not(.neighbor)');
+    let fidMatch = null;
+    for (let i = 0; i < shapes.length; i++) {
+      const t = (shapes[i].getAttribute('data-polity-title') || '').trim();
+      if (!t) continue;
+      if (t === mapTitle) return t;
+      if (!fidMatch && targetFid && normalizeFactionId(t) === targetFid) {
+        fidMatch = t;
+      }
+    }
+    return fidMatch || mapTitle;
+  }
+
   function syncMapPolityFocus(mapTitle) {
+    const targetFid = mapTitle ? normalizeFactionId(mapTitle) || '' : '';
+    const upstreamTitle = mapTitle ? resolveLiveUpstreamPolityTitle(mapTitle, targetFid) : null;
     const app = getAtlasApp();
     if (app && typeof app._setPolityFocus === 'function') {
       try {
-        app._setPolityFocus(mapTitle || null);
+        app._setPolityFocus(upstreamTitle);
       } catch (_) {}
     }
 
@@ -1374,7 +1393,6 @@
       }
       return;
     }
-    const targetFid = normalizeFactionId(mapTitle) || '';
     baseGrp.classList.add('has-polity-focus');
     baseGrp.setAttribute('data-focus-polity', mapTitle);
     baseGrp.setAttribute('data-focus-faction-id', targetFid);
@@ -1394,6 +1412,18 @@
     if (window.TongjianOverlay && typeof window.TongjianOverlay.syncFocusMask === 'function') {
       window.TongjianOverlay.syncFocusMask();
     }
+  }
+
+  function resyncMapPolityFocus() {
+    if (state.viewMode === 'faction' && state.activeRecord) {
+      syncMapPolityFocus(state.activeRecord.mapTitle || null);
+      return true;
+    }
+    const baseGrp = typeof document !== 'undefined' ? document.getElementById('tongjian-base-territory') : null;
+    if (baseGrp && baseGrp.classList.contains('has-polity-focus')) {
+      syncMapPolityFocus(null);
+    }
+    return false;
   }
 
   function setMode(mode, options = {}) {
@@ -2203,6 +2233,7 @@
         if (state.viewMode !== 'faction') {
           setMode('faction');
           renderFactionView(state.activeRecord);
+          resyncMapPolityFocus();
         }
       } else {
         // Default to active beat's primary territory/arrow faction (falling back to Qin)
@@ -2276,6 +2307,9 @@
           renderFactionView(state.activeRecord);
         }
       }
+      if (state.viewMode === 'faction' && state.activeRecord) {
+        resyncMapPolityFocus();
+      }
     });
 
     window.addEventListener('tongjian:year-change', (ev) => {
@@ -2284,6 +2318,7 @@
         state.currentYear = d.year;
         if (state.viewMode === 'faction' && state.activeRecord) {
           renderFactionView(state.activeRecord);
+          resyncMapPolityFocus();
         }
       }
     });
@@ -2446,6 +2481,7 @@
     mount,
     openFaction,
     closeFaction,
+    resyncMapPolityFocus,
     setMode,
     setSubtab,
     jumpToBeatById,
