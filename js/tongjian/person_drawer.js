@@ -2,7 +2,7 @@
  * Tongjian Atlas Studio — Wave 2 Person Wiki Drawer, Alias Disambiguation & Upstream Journey Bridge
  *
  * Strictly isolated zero-dependency UMD module:
- *   - Loads canonical person registry from data/tongjian/persons_zhanguo.json
+ *   - Loads canonical person registries from data/tongjian/persons_zhanguo.json & data/tongjian/persons_qinhan.json
  *   - Feeds registry to window.TongjianReader.setPersonRegistry() for unified entity highlighting
  *   - Mounts a 3rd mode tab ("人物志") & sibling drawer (#tj-person-view) inside #tj-reader-panel
  *   - Preserves #tj-reader-scroll.scrollTop with zero drift across single or multi-hop person lookups
@@ -107,7 +107,6 @@
     'xiaohe',
     'hanxin',
     'zhaotuo',
-    'chuhan',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -580,6 +579,16 @@
       return null;
     }
 
+    if (
+      state.mounted &&
+      typeof fetch === 'function' &&
+      hasUnloadedPersonShards() &&
+      Array.isArray(person.relations) &&
+      person.relations.some((r) => r && r.targetId && !state.personsById.has(r.targetId))
+    ) {
+      loadAllPersonShards();
+    }
+
     const reader = getReaderApi();
     if (reader && typeof reader.getState === 'function') {
       const rs = reader.getState();
@@ -637,6 +646,10 @@
 
     renderPersonView(person, state.activeSurface);
     syncTabsUi();
+
+    if (isPersonGraphLazy()) {
+      loadPersonGraph();
+    }
 
     const t1 = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
     state.lastOpenMs = Number((t1 - t0).toFixed(3));
@@ -926,12 +939,90 @@
     });
   }
 
+  const PERSON_GRAPH_SCRIPT = 'js/tongjian/person_graph.js';
+  const READER_STORAGE_KEY = 'tongjian_reader_state_v1';
+  let personGraphProxy = null;
+  let personGraphLoadPromise = null;
+
   function withAssetVersion(url) {
     if (!url || typeof window === 'undefined' || !window.TONGJIAN_ASSET_VERSIONS) return url;
     const ver = window.TONGJIAN_ASSET_VERSIONS[url];
     if (!ver || String(url).includes('?')) return url;
     return `${url}?v=${ver}`;
   }
+
+  function isPersonGraphLazy() {
+    if (typeof window === 'undefined') return false;
+    return !window.TongjianPersonGraph || window.TongjianPersonGraph === personGraphProxy;
+  }
+
+  function loadPersonGraph() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return Promise.resolve(false);
+    if (!isPersonGraphLazy()) return Promise.resolve(true);
+    if (personGraphLoadPromise) return personGraphLoadPromise;
+
+    const reader = getReaderApi();
+    let loader;
+    if (reader && typeof reader.loadTongjianLazyScript === 'function') {
+      loader = reader.loadTongjianLazyScript(PERSON_GRAPH_SCRIPT);
+    } else {
+      loader = new Promise((resolve, reject) => {
+        const existing = document.querySelector(`script[data-tj-lazy-src="${PERSON_GRAPH_SCRIPT}"]`);
+        if (existing) {
+          if (!isPersonGraphLazy()) {
+            resolve(true);
+            return;
+          }
+          existing.addEventListener('load', () => resolve(true), { once: true });
+          existing.addEventListener('error', () => reject(new Error(`Failed to load ${PERSON_GRAPH_SCRIPT}`)), {
+            once: true,
+          });
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = withAssetVersion(PERSON_GRAPH_SCRIPT);
+        script.async = true;
+        script.setAttribute('data-tj-lazy-src', PERSON_GRAPH_SCRIPT);
+        script.addEventListener('load', () => resolve(true), { once: true });
+        script.addEventListener(
+          'error',
+          () => {
+            if (script.parentNode) script.parentNode.removeChild(script);
+            reject(new Error(`Failed to load ${PERSON_GRAPH_SCRIPT}`));
+          },
+          { once: true }
+        );
+        (document.head || document.documentElement || document.body).appendChild(script);
+      });
+    }
+
+    personGraphLoadPromise = Promise.resolve(loader)
+      .then(() => !isPersonGraphLazy())
+      .catch(() => {
+        personGraphLoadPromise = null;
+        return false;
+      });
+    return personGraphLoadPromise;
+  }
+
+  function installPersonGraphProxy() {
+    if (typeof window === 'undefined' || window.TongjianPersonGraph) return;
+    personGraphProxy = {
+      getState: () => ({ mounted: true, lazy: true }),
+      renderIntoSlot(pid, opts) {
+        return loadPersonGraph().then(() => {
+          const real = window.TongjianPersonGraph;
+          if (real && real !== personGraphProxy && typeof real.renderIntoSlot === 'function') {
+            return real.renderIntoSlot(pid, opts);
+          }
+          return null;
+        });
+      },
+    };
+    window.TongjianPersonGraph = personGraphProxy;
+  }
+
+  installPersonGraphProxy();
 
   function hasUnloadedPersonShards() {
     for (let i = 0; i < state.personShards.length; i++) {
@@ -960,6 +1051,14 @@
     }
     if (state.open && state.activePerson && state.els.view) {
       renderPersonView(state.activePerson, state.activeSurface);
+      if (
+        typeof window !== 'undefined' &&
+        window.TongjianPersonGraph &&
+        window.TongjianPersonGraph !== personGraphProxy &&
+        typeof window.TongjianPersonGraph.renderIntoSlot === 'function'
+      ) {
+        window.TongjianPersonGraph.renderIntoSlot(state.activePerson.id);
+      }
     }
   }
 
@@ -999,6 +1098,17 @@
     return p;
   }
 
+  function selectPersonShardsForVolume(volumeNumber, shards = state.personShards) {
+    const list = Array.isArray(shards) && shards.length ? shards : [DEFAULT_PERSONS_URL];
+    if (list.length === 1) return list.slice();
+    if (Number.isInteger(volumeNumber)) {
+      if (volumeNumber >= 1 && volumeNumber <= 5) return [list[0]];
+      if (volumeNumber >= 8 && list[1]) return [list[1]];
+      if (volumeNumber === 6 || volumeNumber === 7) return list.slice();
+    }
+    return list.slice();
+  }
+
   function loadAllPersonShards() {
     const urls = state.personShards.length ? state.personShards : [DEFAULT_PERSONS_URL];
     return Promise.all(urls.map((u) => loadPersonShard(u))).then((flags) => flags.some(Boolean));
@@ -1006,11 +1116,8 @@
 
   function ensurePersonShardsForVolume(volumeNumber) {
     if (typeof fetch !== 'function') return Promise.resolve(false);
-    if (!Number.isInteger(volumeNumber) || volumeNumber >= 6) {
-      return loadAllPersonShards();
-    }
-    const primaryUrl = state.personShards[0] || DEFAULT_PERSONS_URL;
-    return loadPersonShard(primaryUrl);
+    const targets = selectPersonShardsForVolume(volumeNumber, state.personShards);
+    return Promise.all(targets.map((u) => loadPersonShard(u))).then((flags) => flags.some(Boolean));
   }
 
   function loadPersons(urlOrUrls) {
@@ -1025,28 +1132,140 @@
     return loadAllPersonShards();
   }
 
-  function detectInitialVolumeNumber() {
-    const reader = getReaderApi();
-    if (reader && typeof reader.getState === 'function') {
-      const rs = reader.getState();
-      if (rs && Number.isInteger(rs.volumeNumber)) return rs.volumeNumber;
+  function resolveVolumeNumberFromYear(year, catalog) {
+    if (!Number.isInteger(year) || year === 0) return null;
+    const list = Array.isArray(catalog)
+      ? catalog
+      : CATALOG_DATA && Array.isArray(CATALOG_DATA.VOLUMES_CATALOG)
+        ? CATALOG_DATA.VOLUMES_CATALOG
+        : [];
+    for (let i = 0; i < list.length; i++) {
+      const v = list[i];
+      if (
+        v &&
+        Number.isInteger(v.volume) &&
+        Number.isInteger(v.yearStart) &&
+        Number.isInteger(v.yearEnd) &&
+        year >= v.yearStart &&
+        year <= v.yearEnd
+      ) {
+        return v.volume;
+      }
     }
-    if (typeof window !== 'undefined' && window.location) {
-      const hash = String(window.location.hash || '');
-      const mBeat = hash.match(/beat=tj_v0*(\d+)_/i);
-      if (mBeat) return Number(mBeat[1]);
-      const mVol = hash.match(/vol=0*(\d+)/i);
-      if (mVol) return Number(mVol[1]);
+    return null;
+  }
+
+  function extractUrlBootHints(raw) {
+    const out = { beatVol: null, vol: null, year: null };
+    if (typeof raw !== 'string' || !raw) return out;
+    const mBeat = raw.match(/(?:^|[?#&])beat=tj_v0*(\d+)_/i);
+    if (mBeat) {
+      const n = Number(mBeat[1]);
+      if (Number.isInteger(n) && n >= 1) out.beatVol = n;
+    }
+    const mVol = raw.match(/(?:^|[?#&])vol=0*(\d+)(?:&|$)/i);
+    if (mVol) {
+      const n = Number(mVol[1]);
+      if (Number.isInteger(n) && n >= 1) out.vol = n;
+    }
+    const mYear = raw.match(/(?:^|[?#&])year=([+-]?\d+)(?:&|$)/i);
+    if (mYear) {
+      const y = Number(mYear[1]);
+      if (Number.isInteger(y) && y !== 0) out.year = y;
+    }
+    return out;
+  }
+
+  function detectInitialVolumeNumber(env) {
+    const hasEnv = Boolean(env && typeof env === 'object');
+    const hash = hasEnv
+      ? String(env.hash || '')
+      : typeof window !== 'undefined' && window.location
+        ? String(window.location.hash || '')
+        : '';
+    const search = hasEnv
+      ? String(env.search || '')
+      : typeof window !== 'undefined' && window.location
+        ? String(window.location.search || '')
+        : '';
+    const catalog =
+      hasEnv && Array.isArray(env.catalog)
+        ? env.catalog
+        : CATALOG_DATA && Array.isArray(CATALOG_DATA.VOLUMES_CATALOG)
+          ? CATALOG_DATA.VOLUMES_CATALOG
+          : [];
+
+    const fromHash = extractUrlBootHints(hash);
+    const fromSearch = extractUrlBootHints(search);
+
+    const urlBeatVol = fromHash.beatVol !== null ? fromHash.beatVol : fromSearch.beatVol;
+    if (urlBeatVol !== null) return urlBeatVol;
+
+    const urlVol = fromHash.vol !== null ? fromHash.vol : fromSearch.vol;
+    if (urlVol !== null) return urlVol;
+
+    const urlYear = fromHash.year !== null ? fromHash.year : fromSearch.year;
+    if (urlYear !== null) {
+      const resolvedYearVol = resolveVolumeNumberFromYear(urlYear, catalog);
+      return resolvedYearVol !== null ? resolvedYearVol : 1;
+    }
+
+    let rawStored = null;
+    if (hasEnv && env.storedJson !== undefined) {
+      rawStored = env.storedJson;
+    } else if (typeof window !== 'undefined') {
+      try {
+        rawStored = window.localStorage ? window.localStorage.getItem(READER_STORAGE_KEY) : null;
+      } catch (_) {
+        rawStored = null;
+      }
+    }
+    if (typeof rawStored === 'string' && rawStored.trim()) {
+      try {
+        const parsed = JSON.parse(rawStored);
+        if (parsed && typeof parsed === 'object' && parsed.version === 1) {
+          if (typeof parsed.beatId === 'string') {
+            const mStoredBeat = parsed.beatId.match(/^tj_v0*(\d+)_/i);
+            if (mStoredBeat) {
+              const n = Number(mStoredBeat[1]);
+              if (Number.isInteger(n) && n >= 1) return n;
+            }
+          }
+          if (typeof parsed.volumeUrl === 'string') {
+            const mStoredUrl = parsed.volumeUrl.match(/^data\/tongjian\/vol_0*(\d+)\.json$/i);
+            if (mStoredUrl) {
+              const n = Number(mStoredUrl[1]);
+              if (Number.isInteger(n) && n >= 1) return n;
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    const readerState =
+      hasEnv && env.readerState !== undefined
+        ? env.readerState
+        : (() => {
+            const reader = getReaderApi();
+            return reader && typeof reader.getState === 'function' ? reader.getState() : null;
+          })();
+    if (readerState && Number.isInteger(readerState.volumeNumber) && readerState.volumeNumber >= 1) {
+      return readerState.volumeNumber;
     }
     return 1;
   }
 
   function scheduleIdleShardPrefetch() {
-    if (state.idlePrefetchScheduled || !hasUnloadedPersonShards() || isConstrainedConnection()) return;
+    if (state.idlePrefetchScheduled || isConstrainedConnection()) return;
+    if (!hasUnloadedPersonShards() && !isPersonGraphLazy()) return;
     state.idlePrefetchScheduled = true;
     const run = () => {
-      if (hasUnloadedPersonShards() && !isConstrainedConnection()) {
+      if (isConstrainedConnection()) return;
+      if (hasUnloadedPersonShards()) {
         loadAllPersonShards();
+      }
+      if (isPersonGraphLazy()) {
+        loadPersonGraph();
       }
     };
     if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
@@ -1101,11 +1320,14 @@
     buildPersonAppearanceList,
     pushPersonHop,
     popPersonHop,
+    selectPersonShardsForVolume,
+    detectInitialVolumeNumber,
     mount,
     loadPersons,
     loadPersonShard,
     loadAllPersonShards,
     ensurePersonShardsForVolume,
+    loadPersonGraph,
     openPerson,
     closePerson,
     openUpstreamJourney,

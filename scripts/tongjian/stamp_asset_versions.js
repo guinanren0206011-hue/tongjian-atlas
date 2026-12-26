@@ -28,19 +28,22 @@ const DIRECT_INDEX_ASSETS = [
   'js/tongjian/boot_preload.js',
   'js/tongjian/boot_relief.js',
   'js/tongjian/asset_versions.js',
-  'js/tongjian/schema.js',
   'js/tongjian/catalog_data.js',
   'js/tongjian/reader_panel.js',
   'js/tongjian/overlay_layer.js',
-  'js/tongjian/json_import_drawer.js',
   'js/tongjian/faction_drawer.js',
   'js/tongjian/person_drawer.js',
-  'js/tongjian/person_graph.js',
-  'js/tongjian/about_modal.js',
   'js/tongjian/search_bridge.js',
   'assets/tongjian_favicon.svg',
   'assets/icons/icon-192.png',
   'assets/icons/apple-touch-icon.png',
+];
+
+const LAZY_SCRIPT_ASSETS = [
+  'js/tongjian/schema.js',
+  'js/tongjian/json_import_drawer.js',
+  'js/tongjian/person_graph.js',
+  'js/tongjian/about_modal.js',
 ];
 
 const MANIFEST_ICON_ASSETS = [
@@ -171,15 +174,24 @@ function main() {
     .digest('hex')
     .slice(0, 8);
 
-  // 2. Build/check js/tongjian/asset_versions.js before stamping index.html
+  // 2. Build/check js/tongjian/asset_versions.js (DATA_ASSETS + LAZY_SCRIPT_ASSETS) before stamping index.html
   const dataAssets = getDataAssets();
   const dataVersions = {};
+  const assetVersions = {};
   for (const rel of dataAssets) {
-    dataVersions[rel] = shortHash(rel);
+    const h = shortHash(rel);
+    dataVersions[rel] = h;
+    assetVersions[rel] = h;
+  }
+  const lazyScriptVersions = {};
+  for (const rel of LAZY_SCRIPT_ASSETS) {
+    const h = shortHash(rel);
+    lazyScriptVersions[rel] = h;
+    assetVersions[rel] = h;
   }
   const assetVersionsPath = path.join(ROOT, 'js/tongjian/asset_versions.js');
   const origAssetVersions = fs.existsSync(assetVersionsPath) ? fs.readFileSync(assetVersionsPath, 'utf8') : '';
-  const nextAssetVersions = `window.TONGJIAN_ASSET_VERSIONS = ${JSON.stringify(dataVersions)};\n`;
+  const nextAssetVersions = `window.TONGJIAN_ASSET_VERSIONS = ${JSON.stringify(assetVersions)};\n`;
   const assetVersionsChanged = origAssetVersions.replace(/\r\n/g, '\n') !== nextAssetVersions;
   if (!checkOnly && assetVersionsChanged) {
     fs.writeFileSync(assetVersionsPath, nextAssetVersions, 'utf8');
@@ -201,6 +213,13 @@ function main() {
   summary['manifest.webmanifest'] = manifestHash;
   nextIndex = stampUrlInText(nextIndex, 'manifest.webmanifest', manifestHash);
 
+  for (const rel of LAZY_SCRIPT_ASSETS) {
+    const directScriptRe = new RegExp(`<script\\b[^>]*\\bsrc=["']${escapeRegExp(rel)}(?:\\?v=[a-f0-9]+)?["']`, 'i');
+    if (directScriptRe.test(nextIndex)) {
+      throw new Error(`Lazy script "${rel}" must not be loaded directly via <script> in index.html`);
+    }
+  }
+
   const manifestChanged = nextManifest !== origManifest;
   const indexChanged = nextIndex !== origIndex;
 
@@ -209,7 +228,7 @@ function main() {
       console.error('STALE ASSET VERSIONS DETECTED. Run: node scripts/tongjian/stamp_asset_versions.js');
       process.exit(1);
     }
-    console.log('OK: All Tongjian asset version hashes in index.html and manifest.webmanifest are up to date.');
+    console.log('OK: All Tongjian asset version hashes in index.html, asset_versions.js, and manifest.webmanifest are up to date.');
     return;
   }
 
@@ -223,7 +242,9 @@ function main() {
         status: 'STAMPED',
         manifestUpdated: manifestChanged,
         indexUpdated: indexChanged,
+        assetVersionsUpdated: assetVersionsChanged,
         directAssets: summary,
+        lazyScriptAssets: lazyScriptVersions,
         dataAssets: dataVersions,
       },
       null,
@@ -239,6 +260,7 @@ if (require.main === module) {
     ROOT,
     META_PATH,
     DIRECT_INDEX_ASSETS,
+    LAZY_SCRIPT_ASSETS,
     MANIFEST_ICON_ASSETS,
     DEFAULT_REGISTRIES,
     FALLBACK_DATA_ASSETS,

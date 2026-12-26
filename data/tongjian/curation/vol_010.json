@@ -1,0 +1,2031 @@
+{
+  "beatSplits": [
+    {
+      "id": "tj_v010_b01",
+      "year": -204,
+      "eraLabel": "汉高帝三年 · 冬十月",
+      "paraRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v010_b02",
+      "year": -204,
+      "eraLabel": "汉高帝三年 · 冬十月—十二月",
+      "paraRange": [
+        6,
+        12
+      ]
+    },
+    {
+      "id": "tj_v010_b03",
+      "year": -204,
+      "eraLabel": "汉高帝三年 · 岁末",
+      "paraRange": [
+        12,
+        19
+      ]
+    },
+    {
+      "id": "tj_v010_b04",
+      "year": -204,
+      "eraLabel": "汉高帝三年 · 春—夏五月",
+      "paraRange": [
+        19,
+        23
+      ]
+    },
+    {
+      "id": "tj_v010_b05",
+      "year": -204,
+      "eraLabel": "汉高帝三年 · 夏五月—秋七月",
+      "paraRange": [
+        23,
+        27
+      ]
+    },
+    {
+      "id": "tj_v010_b06",
+      "year": -204,
+      "eraLabel": "汉高帝三年 · 秋八月—九月",
+      "paraRange": [
+        27,
+        32
+      ],
+      "trRange": [
+        27,
+        33
+      ],
+      "trJoinTail": true
+    },
+    {
+      "id": "tj_v010_b07",
+      "year": -203,
+      "eraLabel": "汉高帝四年 · 冬十月",
+      "paraRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v010_b08",
+      "year": -203,
+      "eraLabel": "汉高帝四年 · 冬十一月",
+      "paraRange": [
+        5,
+        10
+      ]
+    },
+    {
+      "id": "tj_v010_b09",
+      "year": -203,
+      "eraLabel": "汉高帝四年 · 春—夏",
+      "paraRange": [
+        10,
+        13
+      ]
+    },
+    {
+      "id": "tj_v010_b10",
+      "year": -203,
+      "eraLabel": "汉高帝四年 · 秋七月—九月",
+      "paraRange": [
+        13,
+        18
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v010_b01": {
+      "title": "韩信背水阵破赵井陉斩陈余禽赵歇、师事李左车传檄下燕与张耳王赵",
+      "shortTitle": "井陉背水·破赵下燕",
+      "eraLabel": "汉高帝三年 · 冬十月",
+      "places": [
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "井陉",
+          "resolvedCoord": [
+            113.89,
+            37.97
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄国",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jingxing_zhao_han_204",
+          "label": "破赵定河北",
+          "fromFaction": "赵",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.95,
+              36.45
+            ],
+            [
+              114.95,
+              36.52
+            ],
+            [
+              115.45,
+              37.12
+            ],
+            [
+              116.18,
+              37.92
+            ],
+            [
+              115.65,
+              38.65
+            ],
+            [
+              113.75,
+              38.55
+            ],
+            [
+              113.55,
+              37.45
+            ]
+          ],
+          "note": "前204年冬十月，韩信、张耳乘破代之势东出井陉口；成安君陈余拒用广武君李左车绝粮坚壁之策，韩信乃遣二千轻骑持赤帜萆山伏赵壁，自率万人背绵蔓水列阵，佯败诱赵空壁逐利，奇兵拔赵帜立汉赤帜，夹击大破赵军，斩陈余泜水上、禽赵王歇，寻请立张耳王赵以定河北。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -204
+        },
+        {
+          "id": "patch_yan_submit_han_204",
+          "label": "燕从风归汉",
+          "fromFaction": "燕",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.35,
+              39.05
+            ],
+            [
+              117.45,
+              39.1
+            ],
+            [
+              118.95,
+              39.85
+            ],
+            [
+              118.45,
+              40.75
+            ],
+            [
+              115.85,
+              40.65
+            ],
+            [
+              115.05,
+              39.85
+            ]
+          ],
+          "note": "韩信解缚东向师事广武君李左车，纳其“先声而后实”之策，按甲休兵镇抚赵民，北首燕路而遣辩士奉咫尺之书以暴所长，燕地不战而从风靡服，北翼全归汉阵，遂成东临齐地之势。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -203
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "太原",
+          "toPlace": "井陉",
+          "label": "东下井陉背水战"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "井陉",
+          "toPlace": "襄国",
+          "label": "破赵定河北"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "襄国",
+          "toPlace": "蓟",
+          "label": "传檄北下燕"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "依山以自复蔽也",
+          "依山以自覆蔽也"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "在水边杀了陈馀",
+          "在泜水边杀了陈余"
+        ],
+        [
+          "陈馀",
+          "陈余"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "excludeForms": [
+            "莫信"
+          ],
+          "roleInBeat": "与张耳东出井陉击赵，侦知陈余不用李左车策乃夜遣轻骑二千立汉赤帜、背水陈破二十万赵军，斩成安君禽赵王歇；旋礼师广武君李左车，采先声后实之策传檄下燕，并请以张耳王赵"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "耳"
+          ],
+          "excludeForms": [
+            "不察耳",
+            "得侍耳",
+            "倾耳"
+          ],
+          "roleInBeat": "佐韩信东击赵，井陉之战佯弃鼓旗走水上军诱赵空壁，破赵后韩信遣使请汉王立之为赵王，并往来救赵定城邑"
+        },
+        {
+          "personId": "zhao_xie",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "闻韩信、张耳东击赵，与成安君陈余聚兵二十万守井陉口，赵军中伏大溃后为汉军所禽"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "成安君"
+          ],
+          "roleInBeat": "赵相、成安君，自称义兵拒用李左车绝粮奇计，井陉空壁逐汉旗鼓大败，斩于泜水上"
+        },
+        {
+          "personId": "li_zuoche",
+          "surfaceForms": [
+            "广武君"
+          ],
+          "roleInBeat": "赵谋臣，献奇兵三万从间道绝汉辎重之策而陈余不用；赵破被缚献韩信，信解缚东乡师事之，乃献按甲休兵、先声后实以服燕临齐大计"
+        },
+        {
+          "personId": "wei_bao",
+          "surfaceForms": [
+            "魏王"
+          ],
+          "roleInBeat": "广武君论韩信涉西河虏魏王、禽夏说之威势"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "许韩信请以张耳王赵之奏，并受韩信、张耳定赵后所发援兵"
+        }
+      ]
+    },
+    "tj_v010_b02": {
+      "title": "十月十一月再日食、随何说九江王黥布叛楚、龙且破九江与黥布归汉屯成皋",
+      "shortTitle": "随何说布·九江归汉",
+      "eraLabel": "汉高帝三年 · 冬十月—十二月",
+      "places": [
+        {
+          "name": "九江",
+          "resolvedCoord": [
+            116.51,
+            31.78
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成皋",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jiujiang_rebel_204",
+          "label": "九江叛楚归汉",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "九江",
+          "radiusKm": 75,
+          "note": "随何南抵九江国都六（今安徽六安北），折服太宰入见九江王黥布，极陈楚虽强而负不义、深入敌国转粮千里之弊，又直入传舍折楚使，促布斩楚使起兵攻楚；楚遣项声、龙且击破九江，项伯收九江兵尽杀布妻子，牵制楚军南翼数月。"
+        },
+        {
+          "id": "patch_chenggao_bu_garrison_204",
+          "label": "黥布合兵成皋",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "成皋",
+          "radiusKm": 55,
+          "note": "前204年十二月，黥布兵败后与随何间行北归汉王；汉王先踞床洗足峻其礼以折其骄，继以御帐饮食从官如汉王居悦其心，旋收布故人幸臣数千人并益兵，与俱屯成皋共拒西楚。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "荥阳",
+          "toPlace": "九江",
+          "label": "随何南说黥布"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "彭城",
+          "toPlace": "九江",
+          "label": "龙且南破九江"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "九江",
+          "toPlace": "成皋",
+          "label": "黥布间行归汉"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "就与随何捡小路行走",
+          "就与随何拣小路行走"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "sui_he",
+          "surfaceForms": [
+            "何"
+          ],
+          "excludeForms": [
+            "何亲",
+            "何以"
+          ],
+          "roleInBeat": "奉汉王命使九江，先动太宰得见英布，痛陈楚强不可恃而汉万全之势，复直入坐楚使者上激布杀楚使倍楚，九江破后与布间行归汉"
+        },
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "九江王",
+            "布"
+          ],
+          "roleInBeat": "初观望楚汉，听随何说阴许归汉，受激杀楚使起兵攻楚；为项声、龙且击破九江军后与随何间行归汉，十二月至汉先怒刘邦踞洗旋喜居御过望，得汉益兵屯成皋"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "遣随何说降九江王英布，十二月踞床洗足见布旋厚待其舍御饮食，益兵令与俱屯成皋"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "随何力陈其伐齐与彭城之役皆见英布怀二心且负杀义帝之名，英布畔楚后遂失东南臂助"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "随何说英布指楚兵虽强，实以背盟约而杀义帝负不义之名于天下"
+        }
+      ]
+    },
+    "tj_v010_b03": {
+      "title": "楚侵汉甬道、郦食其请复立六国、张良借箸代筹八不可销印与荀悦形势情论",
+      "shortTitle": "借箸代筹·阻立六国",
+      "eraLabel": "汉高帝三年 · 岁末",
+      "places": [
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "敖仓",
+          "resolvedCoord": [
+            113.35,
+            34.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "井陉",
+          "resolvedCoord": [
+            113.89,
+            37.97
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xingyang_yongdao_204",
+          "label": "借箸代筹销印",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "荥阳",
+          "radiusKm": 60,
+          "note": "楚军屡袭荥阳至敖仓间甬道，汉军乏食；郦食其建言复立六国之后以桡楚权，汉王方促刻印，张良自外入谒，借前箸条陈“八不可”，指出游士各归其主且六国必复桡从楚，汉王辍食吐哺骂竖儒而趣销印，荀悦因作形、势、情三术之论。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "彭城",
+          "toPlace": "敖仓",
+          "label": "楚军袭夺甬道"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "荥阳",
+          "label": "张良入谒借箸"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "天下的人未必都想要项羽复灭",
+          "天下的人未必都想要项羽覆灭"
+        ],
+        [
+          "韩信率军驻扎在地形不利的水边上",
+          "韩信率军驻扎在地形不利的泜水边上"
+        ],
+        [
+          "见到可以打嬴就前进",
+          "见到可以打赢就前进"
+        ],
+        [
+          "陈馀",
+          "陈余"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "因楚侵甬道乏食，与郦食其谋桡楚权并趣刻印复立六国后，旋听张良借箸代筹八不可而辍食吐哺、急令销印"
+        },
+        {
+          "personId": "li_yiji",
+          "surfaceForms": [
+            "郦生",
+            "食其"
+          ],
+          "roleInBeat": "劝汉王仿汤、武复立六国之后以桡楚权，汉王初善之趣刻印，未行即为张良折止；荀悦评其策与张耳陈余说陈涉同事而异形"
+        },
+        {
+          "personId": "zhang_liang",
+          "surfaceForms": [
+            "子房",
+            "良"
+          ],
+          "roleInBeat": "自外来谒闻复立六国之谋大惊，借前箸条陈八不可，直指今不能制项籍死命且游士将各归其主，力挽汉王急令销印"
+        },
+        {
+          "personId": "bian_zhuangzi",
+          "surfaceForms": [
+            "卞庄"
+          ],
+          "roleInBeat": "荀悦史论以昔卞庄刺虎之说类比宋义待秦赵之毙，析战国与秦末同事异势之机"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "roleInBeat": "荀悦史论对比韩信泜水背水死战破赵与汉王彭城睢水逸豫致败，阐发同事异情之理"
+        }
+      ]
+    },
+    "tj_v010_b04": {
+      "title": "陈平四万金行反间去亚父、纪信黄屋左纛诳楚与刘邦纳辕生计出宛叶牵楚",
+      "shortTitle": "陈平反间·纪信诳楚",
+      "eraLabel": "汉高帝三年 · 春—夏五月",
+      "places": [
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成皋",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "函谷关",
+          "resolvedCoord": [
+            110.92,
+            34.64
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武关",
+          "resolvedCoord": [
+            110.57,
+            33.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "叶",
+          "resolvedCoord": [
+            113.34,
+            33.49
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xingyang_siege_chu_204",
+          "label": "楚围荥阳诳楚",
+          "fromFaction": "汉",
+          "toFaction": "西楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "荥阳",
+          "radiusKm": 60,
+          "note": "前204年夏四月，楚急围汉王于荥阳；陈平以四万斤黄金离间钟离昩等将，复借太牢恶草具使项羽疑亚父范增，增愤辞未至彭城而背疽死。五月，纪信乘王车黄屋左纛出东门诳楚降被焚，汉王自西门遁走，留周苛、枞公、韩王信守荥阳并杀反覆之魏豹。"
+        },
+        {
+          "id": "patch_wanye_diversion_han_204",
+          "label": "出宛叶牵楚师",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "宛",
+          "radiusKm": 70,
+          "note": "汉王出荥阳经成皋入关收兵，纳辕生“出武关、深壁勿战以分楚力”之策，出军南阳宛、叶（今河南叶县南旧县乡）间，与黥布行收兵；项羽果引兵南向，汉王坚壁不战，令荥阳成皋间稍得休整、韩信得安辑河北。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "荥阳",
+          "toPlace": "函谷关",
+          "label": "遁西门入关收兵"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "武关",
+          "toPlace": "宛",
+          "label": "出武关军宛叶"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "荥阳",
+          "toPlace": "宛",
+          "label": "项羽引兵南追"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "钟离昧",
+          "钟离昩"
+        ],
+        [
+          "势态紧急",
+          "事态紧急"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "与陈平谋离间楚君臣，出黄金四万斤恣平所为；夏四月荥阳危急请和不得，五月赖纪信诳楚得间出西门遁走成皋入关，旋采辕生策出武关军宛叶以分楚力"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "平"
+          ],
+          "roleInBeat": "受黄金四万斤纵反间于楚军，先疑钟离昩等，复以大牢恶草具巧间项羽与亚父范增；五月夜出女子东门二千余人掩护纪信诳楚、汉王西遁"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王",
+            "羽"
+          ],
+          "roleInBeat": "中陈平反间计，先疑钟离昩等，复大疑亚父范增不听急攻荥阳之议致增怒归疽死；五月烧杀诳降之纪信，闻汉王出宛叶果引兵南"
+        },
+        {
+          "personId": "fan_zeng",
+          "surfaceForms": [
+            "亚父"
+          ],
+          "roleInBeat": "项王骨鲠谋主，力劝急攻荥阳；遭陈平反间为项王所大疑不听其言，怒乞骸骨归，未至彭城疽发背而死"
+        },
+        {
+          "personId": "zhongli_mo",
+          "surfaceForms": [
+            "钟离昩"
+          ],
+          "roleInBeat": "项王骨鲠名将，陈平以黄金纵反间宣言诸将功多不得王欲与汉合灭项氏，项羽果意不信之"
+        },
+        {
+          "personId": "ji_xin",
+          "surfaceForms": [
+            "纪信",
+            "信"
+          ],
+          "excludeForms": [
+            "信谗",
+            "不信"
+          ],
+          "roleInBeat": "汉将，五月荥阳城危请诳楚以掩护汉王间出，乃乘王车黄屋左纛诈降楚军，汉王既遁，为项羽所烧杀"
+        }
+      ]
+    },
+    "tj_v010_b05": {
+      "title": "彭越下邳破楚杀薛公、项羽拔荥阳烹周苛拔成皋与汉王单骑渡河入脩武夺韩信军",
+      "shortTitle": "周苛殉节·单骑夺军",
+      "eraLabel": "汉高帝三年 · 夏五月—秋七月",
+      "places": [
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成皋",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "脩武",
+          "resolvedCoord": [
+            113.44,
+            35.23
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巩",
+          "resolvedCoord": [
+            112.97,
+            34.77
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_chu_take_xingyang_chenggao_204",
+          "label": "楚拔荥阳成皋",
+          "fromFaction": "汉",
+          "toFaction": "西楚",
+          "tint": "#2d6b3f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.08,
+              34.56
+            ],
+            [
+              113.85,
+              34.54
+            ],
+            [
+              113.94,
+              34.96
+            ],
+            [
+              113.52,
+              35.05
+            ],
+            [
+              113.1,
+              34.96
+            ],
+            [
+              113.05,
+              34.76
+            ]
+          ],
+          "note": "前204年六月，项羽破走彭越后回师西拔荥阳，烹骂贼不屈之周苛、杀枞公、虏韩王信，继围并攻克成皋，欲乘势西入；汉兵拒之于巩令不得西。汉王与滕公独车出成皋玉门，北渡河宿小脩武，晨称汉使驰入赵壁卧内夺张耳、韩信印符易置诸将，命张耳守赵、拜韩信为相国收赵未发兵击齐。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -204
+        },
+        {
+          "id": "patch_xiapi_pengyue_204",
+          "label": "彭越下邳破楚",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "下邳",
+          "radiusKm": 65,
+          "note": "五月，彭越以游兵居河上绝楚后粮，渡睢水与楚将项声、薛公战于下邳（今江苏睢宁北古邳镇），大破楚军并斩薛公；项羽不得不留终公守成皋而亲东击越，使汉王得以自宛北破终公复军成皋。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "宛",
+          "toPlace": "成皋",
+          "label": "北破终公复成皋"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "下邳",
+          "toPlace": "荥阳",
+          "label": "羽回师西拔荥阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "成皋",
+          "toPlace": "脩武",
+          "label": "单骑渡河夺军"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "投宿在小修武驿站的客舍中",
+          "投宿在小脩武驿站的客舍中"
+        ],
+        [
+          "汉王就夺了两人手下的军队",
+          "汉王既夺了两人手下的军队"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "乘项羽东击彭越引兵北破终公复军成皋；六月荥阳陷、成皋被围，独与滕公北渡河驰入小脩武赵壁，卧内夺张耳、韩信印符易置诸将，令张耳守赵、拜韩信相国击齐，并使兵距楚于巩"
+        },
+        {
+          "personId": "xue_gong_chu",
+          "surfaceForms": [
+            "薛公"
+          ],
+          "roleInBeat": "楚将，五月与项声同拒彭越于下邳，战败为彭越所杀"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "羽"
+          ],
+          "roleInBeat": "闻薛公败死使终公守成皋而自东破走彭越，六月还兵西拔荥阳，烹周苛、杀枞公、虏韩王信，遂围拔成皋"
+        },
+        {
+          "personId": "zhou_ke",
+          "surfaceForms": [
+            "苛"
+          ],
+          "roleInBeat": "汉御史大夫，留守荥阳城陷被生得，拒项羽上将军三万户之招降并痛骂之，壮烈遭烹杀"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "耳"
+          ],
+          "roleInBeat": "驻小脩武赵壁未起即遭汉王夺印符易置诸将，旋奉命循行备守赵地"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "roleInBeat": "驻小脩武赵壁为汉王晨入卧内夺军，旋拜相国收赵未发兵东击齐"
+        },
+        {
+          "personId": "gong_ao",
+          "surfaceForms": [
+            "临江王敖"
+          ],
+          "roleInBeat": "临江王，秋七月薨，子共尉嗣位"
+        },
+        {
+          "personId": "gong_wei",
+          "surfaceForms": [
+            "子尉"
+          ],
+          "roleInBeat": "临江王共敖之子，秋七月父薨后嗣立为临江王"
+        }
+      ]
+    },
+    "tj_v010_b06": {
+      "title": "汉军小脩武佐彭越徇梁、项羽东击梁地、郦食其劝取敖仓说下齐与韩信渡河伐齐",
+      "shortTitle": "彭越下梁·郦生说齐",
+      "eraLabel": "汉高帝三年 · 秋八月—九月",
+      "places": [
+        {
+          "name": "小脩武",
+          "resolvedCoord": [
+            113.65,
+            35.26
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "白马津",
+          "resolvedCoord": [
+            114.52,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成皋",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "外黄",
+          "resolvedCoord": [
+            115.05,
+            34.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "睢阳",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "历下",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_pengyue_liang_204",
+          "label": "彭越徇梁十七城",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              114.62,
+              34.35
+            ],
+            [
+              115.95,
+              34.18
+            ],
+            [
+              116.12,
+              34.68
+            ],
+            [
+              115.62,
+              35.02
+            ],
+            [
+              114.78,
+              34.96
+            ],
+            [
+              114.55,
+              34.62
+            ]
+          ],
+          "note": "前204年秋八月，汉王屯小脩武（今河南获嘉县），纳郑忠深沟高垒之策，遣刘贾、卢绾渡白马津（今河南滑县北）佐彭越焚楚积聚；彭越徇定梁地，连下睢阳、外黄等十七城，迫使项羽九月留曹咎守成皋而亲率主力东救梁地。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -204
+        },
+        {
+          "id": "patch_li_yiji_lixia_204",
+          "label": "郦生说齐罢历下",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "历下",
+          "radiusKm": 65,
+          "note": "郦食其先劝汉王急图敖仓、塞成皋、守白马津以立形制之势，继奉诏东说齐王田广称东藩；齐王纳言与汉媾和，遂罢历下（今山东济南）重兵守备、日纵酒为乐，而韩信纳蒯彻之计自平原渡河袭齐。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "小脩武",
+          "toPlace": "白马津",
+          "label": "渡白马津佐彭越"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "成皋",
+          "toPlace": "睢阳",
+          "label": "项羽东救梁地"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "平原",
+          "toPlace": "历下",
+          "label": "韩信渡河袭齐"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "天下诸侯后来归服的当会先遭复灭的命运了",
+          "天下诸侯后来归服的当会先遭覆灭的命运了"
+        ],
+        [
+          "小修武",
+          "小脩武"
+        ],
+        [
+          "陈馀",
+          "陈余"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "得韩信军复振，纳郑忠策高垒深堑并遣刘贾、卢绾渡白马津佐彭越烧楚积聚；九月欲捐成皋以东，采郦生谏复谋取敖仓并遣之说下齐王"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "roleInBeat": "领兵东击齐未度平原闻郦食其已说下齐欲止，听蒯彻激说不顾间使已和，遂渡河袭齐"
+        },
+        {
+          "personId": "liu_jia",
+          "surfaceForms": [
+            "贾"
+          ],
+          "roleInBeat": "汉将军，受命与卢绾将卒二万人渡白马津入楚地佐彭越烧楚积聚，楚兵来击辄坚壁与彭越相保"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王",
+            "羽"
+          ],
+          "roleInBeat": "闻彭越徇梁地十七城，九月戒大司马曹咎谨守成皋慎勿战，自引兵东下陈留、外黄、睢阳等城"
+        },
+        {
+          "personId": "li_yiji",
+          "surfaceForms": [
+            "郦生",
+            "食其"
+          ],
+          "roleInBeat": "先以「民以食为天」力谏汉王急据敖仓、塞成皋、杜太行、守白马津；复奉明诏说齐王田广罢历下守备归汉，与齐王日纵酒为乐"
+        },
+        {
+          "personId": "tian_guang",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "初使华无伤、田解屯重兵历下距汉，及纳郦生之言遂遣使与汉平，罢历下守备与郦生日纵酒为乐"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "义帝"
+          ],
+          "roleInBeat": "郦生说齐王痛斥项王迁杀义帝、负天下大义，而汉王起蜀汉出关责义帝之处故天下归心"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "成安君"
+          ],
+          "roleInBeat": "郦生说齐王历数汉王出井陉诛成安君之威势以震慑齐国"
+        },
+        {
+          "personId": "kuai_tong",
+          "surfaceForms": [
+            "蒯彻"
+          ],
+          "roleInBeat": "辩士，见韩信闻郦生已下齐欲止，乃以受诏无止且大将功不若一竖儒之辞激劝韩信渡河袭齐"
+        }
+      ]
+    },
+    "tj_v010_b07": {
+      "title": "韩信袭破历下入临淄烹郦生、汉破曹咎于汜水复取成皋与楚汉广武对峙",
+      "shortTitle": "袭齐烹郦·广武对峙",
+      "eraLabel": "汉高帝四年 · 冬十月",
+      "places": [
+        {
+          "name": "历下",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高密",
+          "resolvedCoord": [
+            119.53,
+            36.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "博阳",
+          "resolvedCoord": [
+            117.24,
+            36.17
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汜水",
+          "resolvedCoord": [
+            113.25,
+            34.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成皋",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广武",
+          "resolvedCoord": [
+            113.47,
+            34.95
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hanxin_linzi_203",
+          "label": "韩信克历下临淄",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              116.72,
+              36.42
+            ],
+            [
+              118.68,
+              36.48
+            ],
+            [
+              118.82,
+              37.12
+            ],
+            [
+              118.05,
+              37.38
+            ],
+            [
+              116.82,
+              37.18
+            ],
+            [
+              116.58,
+              36.75
+            ]
+          ],
+          "note": "前203年冬十月，韩信袭破齐历下（今山东济南）无备之军，长驱直入齐都临淄；齐王田广以为郦食其卖己乃烹之，引兵东走高密（今山东高密西南城阴城）求救于楚，田横走博阳（今山东泰安东南旧县）、田光走城阳、田既军胶东。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -203
+        },
+        {
+          "id": "patch_guangwu_standoff_203",
+          "label": "破汜水对峙广武",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "广武",
+          "radiusKm": 60,
+          "note": "汉军辱激楚大司马曹咎渡汜水（今河南荥阳汜水镇东），趁半渡大破之，曹咎、司马欣自刭；汉王渡河复取成皋、军广武（今荥阳广武镇三皇山）就敖仓食，项羽还师亦军广武，楚汉隔广武涧相持数月，置太公俎上与伏弩伤汉王皆发生于此。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "历下",
+          "toPlace": "临淄",
+          "label": "袭破历下入临淄"
+        },
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "临淄",
+          "toPlace": "高密",
+          "label": "田广败走高密"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "成皋",
+          "toPlace": "广武",
+          "label": "破曹咎进军广武"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "这时汉军正在荥阳东面围攻钟离昧，听说项羽大军到了",
+          "这时汉军正在荥阳东面围攻钟离昩，听说项羽大军到了"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "excludeForms": [
+            "不信"
+          ],
+          "roleInBeat": "汉高帝四年冬十月袭破齐历下军，直入临淄，致齐王田广怒烹郦生而东走高密"
+        },
+        {
+          "personId": "tian_guang",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "因韩信突袭历下至临淄，以郦生为卖己乃烹之，引兵东走高密并使使之楚请救"
+        },
+        {
+          "personId": "li_yiji",
+          "surfaceForms": [
+            "郦生"
+          ],
+          "roleInBeat": "韩信袭破历下入临淄后，遭齐王田广疑其卖己而被烹杀"
+        },
+        {
+          "personId": "tian_guang_qi",
+          "surfaceForms": [
+            "田光"
+          ],
+          "roleInBeat": "齐守相，韩信克临淄后走保城阳"
+        },
+        {
+          "personId": "cao_jiu",
+          "surfaceForms": [
+            "咎"
+          ],
+          "roleInBeat": "楚大司马，初谨守成皋不出，因汉数日辱骂激怒而违项羽戒渡兵汜水，半渡遭汉大破，与司马欣皆自刭汜水上"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "辱激曹咎破楚汜水复取成皋军广武就敖仓食；对项羽置太公俎上以分一杯羹从容化解，临广武间数项羽十罪而中伏弩伤胸，乃扪足安军并听张良强请起行劳军后驰入成皋"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王",
+            "羽"
+          ],
+          "roleInBeat": "闻成皋破自梁地引兵还军广武与汉相守，食少置太公俎上欲烹为项伯谏止；自被甲叱走汉善射楼烦，临广武间遭汉王数十罪大怒，以伏弩射中汉王胸"
+        },
+        {
+          "personId": "zhongli_mo",
+          "surfaceForms": [
+            "钟离昩"
+          ],
+          "roleInBeat": "为汉军围于荥阳东，及项羽自梁地引还，汉军尽走险阻遂得解围"
+        },
+        {
+          "personId": "liu_taigong",
+          "surfaceForms": [
+            "太公"
+          ],
+          "roleInBeat": "广武相守楚军食少时遭项王置于俎上胁降汉王，因汉王言分一杯羹及项伯力谏得免于烹"
+        },
+        {
+          "personId": "chu_huaiwang_xin",
+          "surfaceForms": [
+            "怀王",
+            "义帝"
+          ],
+          "roleInBeat": "汉王答项羽追述俱受命怀王约为兄弟，复于广武数羽出逐义帝彭城、使人阴杀义帝江南为第八、九大罪"
+        },
+        {
+          "personId": "song_yi",
+          "surfaceForms": [
+            "卿子冠军"
+          ],
+          "roleInBeat": "汉王临广武间数项羽十罪，斥其「矫杀卿子冠军」为罪二"
+        },
+        {
+          "personId": "han_cheng",
+          "surfaceForms": [
+            "韩王"
+          ],
+          "roleInBeat": "汉王临广武间数项羽十罪，斥其废杀故韩王成而「夺韩王地，并王梁、楚，多自与」为罪八"
+        }
+      ]
+    },
+    "tj_v010_b08": {
+      "title": "韩信潍水囊沙斩龙且俘田广尽定齐地、立张耳为赵王与汉王还栎阳复军广武",
+      "shortTitle": "潍水杀且·立赵张耳",
+      "eraLabel": "汉高帝四年 · 冬十一月",
+      "places": [
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "潍水",
+          "resolvedCoord": [
+            119.44,
+            36.35
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高密",
+          "resolvedCoord": [
+            119.53,
+            36.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "城阳",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "胶东",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广武",
+          "resolvedCoord": [
+            113.47,
+            34.95
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hanxin_all_qi_203",
+          "label": "潍水斩且尽定齐",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              116.75,
+              36.12
+            ],
+            [
+              117.15,
+              35.95
+            ],
+            [
+              118.35,
+              35.38
+            ],
+            [
+              119.35,
+              35.42
+            ],
+            [
+              120.65,
+              36.45
+            ],
+            [
+              120.95,
+              37.58
+            ],
+            [
+              119.85,
+              37.22
+            ],
+            [
+              118.25,
+              37.45
+            ],
+            [
+              116.85,
+              37.25
+            ]
+          ],
+          "note": "前203年冬十一月，韩信与楚救齐大将龙且、齐王田广夹潍水（高密故城西）而阵，夜以万余沙囊壅水上流，佯败诱龙且半渡而决囊大破斩之；复追虏田广于城阳（汉城阳国治、春秋莒故墟，今山东莒县），灌婴败田横、斩田吸，曹参斩田既于胶东，三齐悉平。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -203
+        },
+        {
+          "id": "patch_zhanger_zhao_203",
+          "label": "立张耳为赵王",
+          "fromFaction": "汉",
+          "toFaction": "赵",
+          "tint": "#b54434",
+          "mode": "polygon",
+          "polygon": [
+            [
+              113.95,
+              36.45
+            ],
+            [
+              114.95,
+              36.52
+            ],
+            [
+              115.45,
+              37.12
+            ],
+            [
+              116.18,
+              37.92
+            ],
+            [
+              115.65,
+              38.65
+            ],
+            [
+              113.75,
+              38.55
+            ],
+            [
+              113.55,
+              37.45
+            ]
+          ],
+          "note": "韩信既平齐地，汉王遂正式册立张耳为赵王，使镇抚赵地以为汉东北翼藩屏；汉王箭伤既愈，西入关至栎阳枭故塞王司马欣首于市，留四日复东返广武前线。",
+          "prespoilerFromYear": -203,
+          "settledUntilYear": -203
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "临淄",
+          "toPlace": "潍水",
+          "label": "囊沙壅水斩龙且"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "潍水",
+          "toPlace": "城阳",
+          "label": "追虏齐王田广"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "栎阳",
+          "toPlace": "广武",
+          "label": "疾愈还军广武"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "抵达栎阳时，斩杀过去的塞王司马欣，在栎阳街市中悬首示众。",
+          "抵达栎阳时，将故塞王司马欣的首级悬挂在栎阳街市上示众。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "excludeForms": [
+            "信臣"
+          ],
+          "roleInBeat": "定临淄后东追齐王至高密，十一月夹潍水陈兵，夜囊沙壅上流、佯败诱龙且半渡而决水急击杀之，追北城阳虏齐王广并遣将尽定齐地"
+        },
+        {
+          "personId": "tian_guang",
+          "surfaceForms": [
+            "齐王广",
+            "齐王"
+          ],
+          "excludeForms": [
+            "为齐王"
+          ],
+          "roleInBeat": "与楚救将龙且合军高密拒韩信，潍水囊沙大败后亡去，为韩信追至城阳所虏而死"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "闻齐急遣龙且将兵号二十万救齐，终遭韩信潍水囊沙破杀"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "婴"
+          ],
+          "roleInBeat": "汉将，追获齐守相田光进至博阳，败自立为齐王之田横于嬴下，复进击杀齐将田吸于千乘"
+        },
+        {
+          "personId": "tian_guang_qi",
+          "surfaceForms": [
+            "田光"
+          ],
+          "roleInBeat": "齐守相，潍水败后为汉将灌婴追获"
+        },
+        {
+          "personId": "tian_heng",
+          "surfaceForms": [
+            "横"
+          ],
+          "roleInBeat": "闻齐王田广死乃自立为齐王，还击灌婴败于嬴下，遂亡走梁归彭越"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "赵王"
+          ],
+          "roleInBeat": "汉高帝四年冬正式受封立为赵王"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "创疾愈后西入关至栎阳，枭故塞王司马欣头于栎阳市，留四日复还广武军中"
+        },
+        {
+          "personId": "sima_xin",
+          "surfaceForms": [
+            "塞王欣"
+          ],
+          "roleInBeat": "故塞王，既自刭汜水上，汉王西至栎阳枭其首于栎阳市以示关中"
+        }
+      ]
+    },
+    "tj_v010_b09": {
+      "title": "韩信请为假王刘邦遣张良立为真齐王、武涉与蒯彻说三分天下而信不忍倍汉",
+      "shortTitle": "请为假王·蒯彻三分",
+      "eraLabel": "汉高帝四年 · 春—夏",
+      "places": [
+        {
+          "name": "广武",
+          "resolvedCoord": [
+            113.47,
+            34.95
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "京",
+          "resolvedCoord": [
+            113.46,
+            34.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巩",
+          "resolvedCoord": [
+            112.97,
+            34.77
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盱台",
+          "resolvedCoord": [
+            118.5,
+            33.01
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_hanxin_qiwang_203",
+          "label": "立韩信为齐王",
+          "fromFaction": "汉",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "临淄",
+          "radiusKm": 80,
+          "note": "前203年春二月，韩信上书请为假王镇齐，汉王初怒而纳张良、陈平蹑足之谏，遣张良操印封韩信为真齐王并征其兵击楚；楚使武涉与辩士蒯彻先后游说韩信三分天下、鼎足而居，韩信念汉王解衣推食之恩，犹豫不忍倍汉。"
+        },
+        {
+          "id": "patch_chuhan_jingsuo_203",
+          "label": "楚汉相持京索",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "京",
+          "radiusKm": 55,
+          "note": "蒯彻析天下大势：楚军自彭城席卷而西，却困于京、索之间迫西山三年不进；汉王距巩、洛险阻而智勇俱困，楚汉两主之命皆悬于齐王韩信之向背。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "广武",
+          "toPlace": "临淄",
+          "label": "张良操印立齐王"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "彭城",
+          "toPlace": "临淄",
+          "label": "武涉说三分天下"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "倘若项王今日遭复灭，那么接着就轮到灭您了。",
+          "倘若项王今日遭覆灭，那么接着就轮到灭您了。"
+        ],
+        [
+          "待后来为张、陈泽的事发生争执构怨颇深时，常山王终于在水南面杀掉了成安君",
+          "待后来为张黡、陈泽的事发生争执构怨颇深时，常山王终于在泜水南面杀掉了成安君"
+        ],
+        [
+          "而且你们之间所涉及的事情又多比张、陈泽类的事件大",
+          "而且你们之间所涉及的事情又多比张黡、陈泽类的事件大"
+        ],
+        [
+          "所以为人明智坚定，决择事情就会果断",
+          "所以为人明智坚定，抉择事情就会果断"
+        ],
+        [
+          "陈馀",
+          "陈余"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "齐王信",
+            "齐王",
+            "信"
+          ],
+          "excludeForms": [
+            "亲信",
+            "忠信",
+            "不信"
+          ],
+          "roleInBeat": "既定齐请为假王，春二月获汉王遣张良操印立为齐王；旋以解衣推食之恩辞谢项羽使者武涉三分天下之请，又拒蒯彻相背与张耳陈余、大夫种前鉴之劝，不忍倍汉"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "闻韩信请为假王初大怒，得张良、陈平蹑足附耳点醒即改骂封为真齐王，春二月遣张良操印立韩信为齐王并征其兵击楚"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "项王"
+          ],
+          "roleInBeat": "闻龙且死大惧，使盱台人武涉往说齐王韩信反汉与楚连和三分天下，遭韩信辞谢"
+        },
+        {
+          "personId": "kuai_tong",
+          "surfaceForms": [
+            "蒯彻",
+            "蒯生"
+          ],
+          "roleInBeat": "知天下权在韩信，以相面不如相背力说韩信鼎足三分天下，复举常山王与成安君刎颈终杀及大夫种霸越身死为鉴再三进言；见信犹豫不听乃去佯狂为巫"
+        },
+        {
+          "personId": "zhang_er",
+          "surfaceForms": [
+            "常山王"
+          ],
+          "roleInBeat": "蒯彻说韩信举始常山王张耳与成安君陈余刎颈之交、终因张黡陈泽之事相杀泜水之南，以警人心难测"
+        },
+        {
+          "personId": "chen_yu",
+          "surfaceForms": [
+            "成安君"
+          ],
+          "roleInBeat": "蒯彻说韩信举常山王与成安君昔为布衣刎颈之交、卒遭杀于泜水之南以为功高人心难测之鉴"
+        }
+      ]
+    },
+    "tj_v010_b10": {
+      "title": "立黥布为淮南王、北貉燕骑助汉与楚汉鸿沟之约归太公吕后项羽东归",
+      "shortTitle": "鸿沟之约·归亲东还",
+      "eraLabel": "汉高帝四年 · 秋七月—九月",
+      "places": [
+        {
+          "name": "洪沟",
+          "resolvedCoord": [
+            113.52,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广武",
+          "resolvedCoord": [
+            113.47,
+            34.95
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮南",
+          "resolvedCoord": [
+            117,
+            32.63
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_qingbu_huainan_203",
+          "label": "立黥布为淮南王",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "polygon",
+          "polygon": [
+            [
+              115.75,
+              31.15
+            ],
+            [
+              117.35,
+              30.85
+            ],
+            [
+              117.85,
+              31.95
+            ],
+            [
+              117.45,
+              32.78
+            ],
+            [
+              116.12,
+              32.72
+            ],
+            [
+              115.55,
+              31.95
+            ]
+          ],
+          "note": "前203年秋七月，汉王正式立黥布为淮南王，在淮南建立南翼反楚支点；八月北貉、燕人复致枭骑助汉，汉王又下令厚殓阵亡将士转送归家，四方归心。",
+          "prespoilerFromYear": -204,
+          "settledUntilYear": -203
+        },
+        {
+          "id": "patch_honggou_treaty_203",
+          "label": "鸿沟之约中分",
+          "fromFaction": "西楚",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "洪沟",
+          "radiusKm": 65,
+          "note": "前203年九月，项羽食尽少助且惧韩信进兵，乃因侯公之说与汉约中分天下，割洪沟（鸿沟，今河南荥阳东南引河通淮泗故渠）以西为汉、以东为楚；楚归太公、吕后引兵东归，张良、陈平旋谏汉王勿养虎自遗患，汉王从之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "蓟",
+          "toPlace": "广武",
+          "label": "北貉燕骑南助汉"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "临淄",
+          "toPlace": "彭城",
+          "label": "韩信进兵迫楚"
+        },
+        {
+          "faction": "西楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "洪沟",
+          "toPlace": "彭城",
+          "label": "归亲解阵东归"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "淮南王"
+          ],
+          "roleInBeat": "汉高帝四年秋七月，汉正式立黥布为淮南王"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "汉王"
+          ],
+          "roleInBeat": "下令为战死军士衣衾棺敛转送其家以收四方之心；遣侯公说项羽约中分鸿沟迎归太公、吕后，旋纳张良、陈平「养虎自遗患」之谏决意追击楚军"
+        },
+        {
+          "personId": "zhou_chang",
+          "surfaceForms": [
+            "昌"
+          ],
+          "roleInBeat": "周苛从弟，是岁由中尉迁拜御史大夫，继周苛之职"
+        },
+        {
+          "personId": "zhou_ke",
+          "surfaceForms": [
+            "苛"
+          ],
+          "roleInBeat": "故御史大夫，既死节荥阳，是岁汉以其从弟中尉周昌代为御史大夫"
+        },
+        {
+          "personId": "xiang_yu",
+          "surfaceForms": [
+            "羽"
+          ],
+          "roleInBeat": "自知少助食尽且患韩信进兵，应侯公之说与汉约中分天下割鸿沟以东为楚，九月归太公、吕后后引兵解而东归"
+        },
+        {
+          "personId": "liu_taigong",
+          "surfaceForms": [
+            "太公"
+          ],
+          "roleInBeat": "汉遣侯公说项羽请还，九月鸿沟之约成，楚归太公与吕后于汉"
+        }
+      ]
+    }
+  }
+}

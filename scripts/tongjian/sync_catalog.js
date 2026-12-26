@@ -280,12 +280,8 @@ function buildCatalogModel(options = null) {
   };
 }
 
-function indentJson(value, spaces) {
-  const pad = ' '.repeat(spaces);
-  return JSON.stringify(value, null, 2)
-    .split('\n')
-    .map((line, idx) => (idx === 0 ? line : pad + line))
-    .join('\n');
+function compactJson(value) {
+  return JSON.stringify(value);
 }
 
 function generateCatalogSource(model) {
@@ -298,7 +294,7 @@ function generateCatalogSource(model) {
     ' * Verify parity via: node scripts/tongjian/sync_catalog.js --check',
     ' *',
     ' * Derived deterministically from data/tongjian/vol_*.json, factions_zhanguo.json,',
-    ' * persons_zhanguo.json, and catalog_en_meta.json.',
+    ' * persons_*.json, and catalog_en_meta.json.',
     ' * Pure zero-dependency UMD module (Browser: window.TongjianCatalogData | Node: CommonJS).',
     ' */',
     '(function (root, factory) {',
@@ -321,9 +317,9 @@ function generateCatalogSource(model) {
     '    return obj;',
     '  }',
     '',
-    `  const VOLUMES_CATALOG = deepFreeze(${indentJson(data.VOLUMES_CATALOG, 2)});`,
+    `  const VOLUMES_CATALOG = deepFreeze(${compactJson(data.VOLUMES_CATALOG)});`,
     '',
-    `  const BEATS_INDEX = deepFreeze(${indentJson(data.BEATS_INDEX, 2)});`,
+    `  const BEATS_INDEX = deepFreeze(${compactJson(data.BEATS_INDEX)});`,
     '',
     '  const BEAT_BY_ID = {};',
     '  for (let i = 0; i < BEATS_INDEX.length; i++) {',
@@ -339,15 +335,15 @@ function generateCatalogSource(model) {
     '  }',
     '  deepFreeze(BEAT_BY_ID);',
     '',
-    `  const FACTION_TINTS = deepFreeze(${indentJson(factionTints, 2)});`,
+    `  const FACTION_TINTS = deepFreeze(${compactJson(factionTints)});`,
     '',
-    `  const FACTION_IDS = deepFreeze(${indentJson(data.FACTION_IDS || [], 2)});`,
+    `  const FACTION_IDS = deepFreeze(${compactJson(data.FACTION_IDS || [])});`,
     '',
-    `  const FACTION_REGISTRIES = deepFreeze(${indentJson(data.FACTION_REGISTRIES || DEFAULT_FACTION_REGISTRIES, 2)});`,
+    `  const FACTION_REGISTRIES = deepFreeze(${compactJson(data.FACTION_REGISTRIES || DEFAULT_FACTION_REGISTRIES)});`,
     '',
-    `  const PERSON_REGISTRIES = deepFreeze(${indentJson(data.PERSON_REGISTRIES || DEFAULT_PERSON_REGISTRIES, 2)});`,
+    `  const PERSON_REGISTRIES = deepFreeze(${compactJson(data.PERSON_REGISTRIES || DEFAULT_PERSON_REGISTRIES)});`,
     '',
-    `  const STATS = deepFreeze(${indentJson(data.STATS, 2)});`,
+    `  const STATS = deepFreeze(${compactJson(data.STATS)});`,
     '',
     '  return Object.freeze({',
     '    VOLUMES_CATALOG,',

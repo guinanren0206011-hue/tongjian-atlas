@@ -68,9 +68,9 @@
       en: 'Youmu Tongjian · Dynamic Zizhi Tongjian Historical Atlas',
     },
     description: {
-      zh: '游目通鉴（Tongjian Atlas）：以《资治通鉴》编年原文、胡三省注、逐段白话对照、战国人物志与动态历史舆图深度联动的开源交互读史工具，基于江山时序构建。',
-      'zh-tw': '遊目通鑑（Tongjian Atlas）：以《資治通鑑》編年原文、胡三省注、逐段白話對照、戰國人物志與動態歷史輿圖深度聯動的開源互動讀史工具，基於江山時序建構。',
-      en: 'Youmu Tongjian (Tongjian Atlas): an open-source interactive reader pairing Zizhi Tongjian annals, Hu Sanxing notes, paragraph translations, and person profiles with dynamic historical maps.',
+      zh: '游目通鉴（Tongjian Atlas）：《资治通鉴》卷一至卷十（210 节编年、2,949 条胡三省注、逐段白话对照、308 位战国秦汉人物志与 16 政权本末）与动态历史舆图深度联动的开源交互读史工具，基于江山时序构建。',
+      'zh-tw': '遊目通鑑（Tongjian Atlas）：《資治通鑑》卷一至卷十（210 節編年、2,949 條胡三省注、逐段白話對照、308 位戰國秦漢人物志與 16 政權本末）與動態歷史輿圖深度聯動的開源互動讀史工具，基於江山時序建構。',
+      en: 'Youmu Tongjian (Tongjian Atlas): an open-source interactive reader pairing Zizhi Tongjian Vol. 1–10 (210 beats, 2,949 Hu Sanxing notes, paragraph translations, 308 Warring States & Qin-Han figures, 16 polities) with dynamic historical maps.',
     },
     aboutTitle: { zh: '关于游目通鉴', 'zh-tw': '關於遊目通鑑', en: 'About Youmu Tongjian' },
     aboutSub: {
@@ -2211,11 +2211,218 @@
     return true;
   }
 
+  const LAZY_SCRIPT_PATH_RE = /^js\/tongjian\/[a-zA-Z0-9_-]+\.js$/;
+  const lazyScriptPromises = new Map();
+  let pendingAboutLocale = null;
+  let aboutModalProxy = null;
+  let schemaProxy = null;
+
   function withAssetVersion(url) {
     if (!url || typeof window === 'undefined' || !window.TONGJIAN_ASSET_VERSIONS) return url;
     const ver = window.TONGJIAN_ASSET_VERSIONS[url];
     if (!ver || String(url).includes('?')) return url;
     return `${url}?v=${ver}`;
+  }
+
+  function loadTongjianLazyScript(relPath) {
+    if (typeof document === 'undefined' || typeof relPath !== 'string' || !LAZY_SCRIPT_PATH_RE.test(relPath)) {
+      return Promise.reject(new Error(`Invalid lazy script path: ${relPath}`));
+    }
+    if (lazyScriptPromises.has(relPath)) {
+      return lazyScriptPromises.get(relPath);
+    }
+    const existing = document.querySelector(`script[data-tj-lazy-src="${relPath}"]`);
+    if (existing && existing.getAttribute('data-tj-lazy-loaded') === '1') {
+      return Promise.resolve(true);
+    }
+    const p = new Promise((resolve, reject) => {
+      if (existing) {
+        existing.addEventListener('load', () => resolve(true), { once: true });
+        existing.addEventListener(
+          'error',
+          () => {
+            lazyScriptPromises.delete(relPath);
+            reject(new Error(`Failed to load ${relPath}`));
+          },
+          { once: true }
+        );
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = withAssetVersion(relPath);
+      script.async = true;
+      script.setAttribute('data-tj-lazy-src', relPath);
+      script.addEventListener(
+        'load',
+        () => {
+          script.setAttribute('data-tj-lazy-loaded', '1');
+          resolve(true);
+        },
+        { once: true }
+      );
+      script.addEventListener(
+        'error',
+        () => {
+          lazyScriptPromises.delete(relPath);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          reject(new Error(`Failed to load ${relPath}`));
+        },
+        { once: true }
+      );
+      (document.head || document.documentElement || document.body).appendChild(script);
+    });
+    lazyScriptPromises.set(relPath, p);
+    return p;
+  }
+
+  function ensureImportDrawerLoaded() {
+    if (typeof window === 'undefined') return Promise.resolve(null);
+    const hasRealSchema = Boolean(
+      window.TongjianSchema &&
+        window.TongjianSchema !== schemaProxy &&
+        typeof window.TongjianSchema.validateVolume === 'function'
+    );
+    const hasRealDrawer = Boolean(
+      window.TongjianImportDrawer && typeof window.TongjianImportDrawer.setOpen === 'function'
+    );
+    if (hasRealSchema && hasRealDrawer) {
+      return Promise.resolve(window.TongjianImportDrawer);
+    }
+    const schemaPromise = hasRealSchema
+      ? Promise.resolve(true)
+      : loadTongjianLazyScript('js/tongjian/schema.js').catch(() => {
+          if (window.TongjianSchema === schemaProxy) {
+            delete window.TongjianSchema;
+          }
+          return false;
+        });
+    const drawerPromise = hasRealDrawer
+      ? Promise.resolve(true)
+      : loadTongjianLazyScript('js/tongjian/json_import_drawer.js');
+
+    return Promise.all([schemaPromise, drawerPromise]).then(() => {
+      const drawer = window.TongjianImportDrawer || null;
+      if (drawer && typeof drawer.mount === 'function' && (!drawer.getState || !drawer.getState().mounted)) {
+        drawer.mount();
+      }
+      return drawer;
+    });
+  }
+
+  function ensureAboutModalLoaded() {
+    if (typeof window === 'undefined') return Promise.resolve(null);
+    const cur = window.TongjianAboutModal;
+    if (cur && cur !== aboutModalProxy && typeof cur.open === 'function') {
+      return Promise.resolve(cur);
+    }
+    return loadTongjianLazyScript('js/tongjian/about_modal.js').then(() => {
+      const real = window.TongjianAboutModal;
+      if (real && real !== aboutModalProxy) {
+        if (typeof real.mount === 'function' && (!real.getState || !real.getState().mounted)) {
+          real.mount();
+        }
+        if (pendingAboutLocale && typeof real.setLocale === 'function') {
+          real.setLocale(pendingAboutLocale);
+        }
+        return real;
+      }
+      return null;
+    });
+  }
+
+  function installLazyProxies() {
+    if (typeof window === 'undefined' || window.__ATLAS_GUARD_BLOCKED) return;
+    if (!window.TongjianAboutModal) {
+      aboutModalProxy = {
+        getState: () => ({
+          mounted: true,
+          lazy: true,
+          open: false,
+          locale: pendingAboutLocale || resolveBrandLocale(),
+        }),
+        isOpen: () => false,
+        setLocale(loc) {
+          pendingAboutLocale = resolveBrandLocale(loc);
+          return pendingAboutLocale;
+        },
+        open(opts) {
+          return ensureAboutModalLoaded().then((real) => {
+            if (real && typeof real.open === 'function') {
+              const merged = opts && typeof opts === 'object' ? Object.assign({}, opts) : {};
+              if (!merged.locale && pendingAboutLocale) {
+                merged.locale = pendingAboutLocale;
+              }
+              return real.open(merged);
+            }
+            return false;
+          });
+        },
+        close() {
+          return false;
+        },
+      };
+      window.TongjianAboutModal = aboutModalProxy;
+    }
+
+    if (!window.TongjianSchema) {
+      schemaProxy = {
+        lazy: true,
+        load: () => loadTongjianLazyScript('js/tongjian/schema.js'),
+        validateVolume(volumeObj) {
+          loadTongjianLazyScript('js/tongjian/schema.js').catch(() => {});
+          const beats = Array.isArray(volumeObj)
+            ? volumeObj
+            : volumeObj && Array.isArray(volumeObj.beats)
+              ? volumeObj.beats
+              : null;
+          if (!beats || beats.length === 0) {
+            return { valid: false, errors: ['volume.beats must be a non-empty array'], beatCount: 0 };
+          }
+          return { valid: true, errors: [], beatCount: beats.length, lazy: true };
+        },
+      };
+      window.TongjianSchema = schemaProxy;
+    }
+  }
+
+  installLazyProxies();
+
+  function bindLazyAboutControls() {
+    if (typeof document === 'undefined') return;
+    const warmAbout = () => {
+      ensureAboutModalLoaded().catch(() => {});
+    };
+
+    const moreBtn = document.getElementById('act-more-menu');
+    if (moreBtn && !moreBtn.__tjAboutWarmBound) {
+      moreBtn.__tjAboutWarmBound = true;
+      moreBtn.addEventListener('pointerenter', warmAbout, { once: true });
+      moreBtn.addEventListener('focus', warmAbout, { once: true });
+      moreBtn.addEventListener('click', warmAbout);
+    }
+
+    const triggerIds = ['lnk-tj-about', 'lnk-tj-disclaimer-about'];
+    for (let i = 0; i < triggerIds.length; i++) {
+      const el = document.getElementById(triggerIds[i]);
+      if (!el || el.__tjAboutBound) continue;
+      el.__tjAboutBound = true;
+      el.addEventListener('pointerenter', warmAbout, { once: true });
+      el.addEventListener('focus', warmAbout, { once: true });
+      el.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)) {
+          return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        if (
+          typeof window !== 'undefined' &&
+          window.TongjianAboutModal &&
+          typeof window.TongjianAboutModal.open === 'function'
+        ) {
+          window.TongjianAboutModal.open({ trigger: el });
+        }
+      });
+    }
   }
 
   function fetchOptionsForUrl(versionedUrl, rawUrl) {
@@ -2780,6 +2987,7 @@
       '    <span id="tj-peek-title" class="tj-peek-title"></span>',
       '  </div>',
       '  <div class="tj-header-actions">',
+      '    <button id="tj-btn-open-import" class="tj-icon-btn" type="button" title="打开按卷 JSON 实时导入/导出与地名点图定标抽屉"><span class="tj-lbl-desktop">积木/JSON</span><span class="tj-lbl-mobile">JSON</span></button>',
       '    <button id="tj-btn-dock-toggle" class="tj-icon-btn" type="button" title="切换停靠左右侧">靠左</button>',
       '    <button id="tj-btn-sheet-expand" class="tj-icon-btn tj-sheet-expand-btn" type="button" title="展开为长文阅读视图">全屏</button>',
       '    <button id="tj-btn-collapse" class="tj-icon-btn" type="button" title="折叠为书签条">收起</button>',
@@ -2856,6 +3064,7 @@
       resizeRight: panel.querySelector('#tj-resize-right'),
       volumeSelect: panel.querySelector('#tj-volume-select'),
       peekTitle: panel.querySelector('#tj-peek-title'),
+      btnOpenImport: panel.querySelector('#tj-btn-open-import'),
       btnDockToggle: panel.querySelector('#tj-btn-dock-toggle'),
       btnSheetExpand: panel.querySelector('#tj-btn-sheet-expand'),
       btnCollapse: panel.querySelector('#tj-btn-collapse'),
@@ -2888,6 +3097,7 @@
     const {
       panel,
       volumeSelect,
+      btnOpenImport,
       btnDockToggle,
       btnSheetExpand,
       btnCollapse,
@@ -2907,6 +3117,25 @@
 
     bindDragAndResize();
     bindHeaderGithubMenu();
+    bindLazyAboutControls();
+
+    if (btnOpenImport) {
+      const warmImport = () => {
+        ensureImportDrawerLoaded().catch(() => {});
+      };
+      btnOpenImport.addEventListener('pointerenter', warmImport, { once: true });
+      btnOpenImport.addEventListener('focus', warmImport, { once: true });
+      btnOpenImport.addEventListener('click', () => {
+        ensureImportDrawerLoaded()
+          .then((drawer) => {
+            if (drawer && typeof drawer.setOpen === 'function') {
+              const isOpen = Boolean(drawer.getState && drawer.getState().open);
+              drawer.setOpen(!isOpen);
+            }
+          })
+          .catch(() => {});
+      });
+    }
 
     if (volumeSelect) {
       volumeSelect.addEventListener('change', () => {
@@ -3315,6 +3544,9 @@
     mount,
     loadVolume,
     loadVolumeByUrl,
+    loadTongjianLazyScript,
+    ensureImportDrawerLoaded,
+    ensureAboutModalLoaded,
     isVolumeLoading: () => Boolean(state.activeVolumeAbortController),
     setPersonRegistry,
     selectBeat,

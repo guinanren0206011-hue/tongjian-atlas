@@ -175,6 +175,20 @@
       capitals: ['番禺'],
       enAliases: ['nanyue'],
     },
+    sanqin: {
+      title: '三秦（雍·塞·翟）',
+      enTitle: 'Three Qin (Yong · Sai · Di)',
+      aliases: ['三秦', '雍王', '塞王', '翟王'],
+      capitals: ['废丘', '栎阳', '高奴'],
+      enAliases: ['sanqin', 'three qin'],
+    },
+    dai: {
+      title: '赵、代（常山与代）',
+      enTitle: 'Zhao & Dai (Changshan & Dai)',
+      aliases: ['赵代', '赵、代', '代', '代国', '常山', '常山代', '常山、代'],
+      capitals: ['代', '襄国', '信都'],
+      enAliases: ['dai', 'changshan', 'zhao dai'],
+    },
   });
 
   const EN_PERSON_OVERRIDES = Object.freeze({

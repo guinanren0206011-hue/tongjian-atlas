@@ -133,9 +133,15 @@
     );
   }
 
+  function isSpouseKinLabel(label) {
+    const raw = String(label || '');
+    return !/翁婿|姻亲|翁媳/.test(raw) && /夫妇|夫妻|皇后|配偶|妻/.test(raw);
+  }
+
   function shortenSpokeTag(kind, label) {
     const raw = String(label || '');
     if (kind === 'kin') {
+      if (isSpouseKinLabel(raw)) return '夫妇';
       if (/父子/.test(raw)) return '父子';
       if (/祖孙/.test(raw)) return '祖孙';
       if (/兄弟/.test(raw)) return '兄弟';
@@ -346,10 +352,18 @@
         : allNeighbors;
 
     const N = visible.length;
-    const ringCount = N <= 8 ? 1 : N <= 18 ? 2 : N <= 40 ? 3 : 4;
+    const ringCount = N <= 8 ? 1 : N <= 18 ? 2 : N <= 40 ? 3 : N <= 56 ? 4 : 5;
     const dualRing = ringCount > 1;
     const defaultWidth =
-      ringCount <= 2 ? 430 : ringCount === 3 ? (N > 28 ? 560 : 500) : 640;
+      ringCount <= 2
+        ? 430
+        : ringCount === 3
+          ? N > 28
+            ? 560
+            : 500
+          : ringCount === 4
+            ? 640
+            : 720;
     const defaultHeight =
       ringCount === 1
         ? N <= 2
@@ -363,7 +377,9 @@
             ? N > 28
               ? 500
               : 440
-            : 580;
+            : ringCount === 4
+              ? 580
+              : 650;
     const width = Number.isFinite(options.width) ? options.width : defaultWidth;
     const height = Number.isFinite(options.height) ? options.height : defaultHeight;
     const cx = width / 2;
@@ -459,7 +475,7 @@
           3,
           ring3.length > 0 ? Math.PI / ring3.length : 0
         );
-      } else {
+      } else if (ringCount === 4) {
         const r1Count = 6;
         const r2Count = 12;
         const r3Count = 18;
@@ -477,6 +493,23 @@
           4,
           ring4.length > 0 ? Math.PI / ring4.length : 0
         );
+      } else {
+        const r1Count = 6;
+        const r2Count = 12;
+        const r3Count = 18;
+        const r4Count = 22;
+        const ring1 = visible.slice(0, r1Count);
+        const ring2 = visible.slice(r1Count, r1Count + r2Count);
+        const ring3 = visible.slice(r1Count + r2Count, r1Count + r2Count + r3Count);
+        const ring4 = visible.slice(r1Count + r2Count + r3Count, r1Count + r2Count + r3Count + r4Count);
+        const ring5 = visible.slice(r1Count + r2Count + r3Count + r4Count);
+        placeRing(ring1, 90, 72, 1, 0);
+        placeRing(ring2, 152, 128, 2, Math.PI / ring2.length);
+        placeRing(ring3, 212, 184, 3, Math.PI / ring3.length);
+        placeRing(ring4, 268, 240, 4, ring4.length > 0 ? Math.PI / ring4.length : 0);
+        if (ring5.length > 0) {
+          placeRing(ring5, Math.round(width / 2 - 42), Math.round(height / 2 - 22), 5, Math.PI / ring5.length);
+        }
       }
 
       // Deterministic gentle AABB separation pass (guarantees 0 node-node overlap even for 40+ hub emperors)
@@ -672,10 +705,27 @@
      -------------------------------------------------------------------------- */
 
   function parseEarliestYear(spanStr) {
-    const m = String(spanStr || '').match(/前\s*(\d+)/);
+    const s = String(spanStr || '');
+    const mCent = s.match(/前\s*(\d+)\s*世纪/);
+    if (mCent) return -(Number(mCent[1]) * 100 - 50);
+    const m = s.match(/前\s*(\d+)/);
     if (m) return -Number(m[1]);
-    const m2 = String(spanStr || '').match(/(\d{3,4})/);
+    const m2 = s.match(/(\d{3,4})/);
     return m2 ? Number(m2[1]) : 0;
+  }
+
+  const DISTANT_KIN_RE = /后裔|远祖|世孙|先祖|玄孙/;
+
+  function isDistantKinRelation(focal, target, label) {
+    const raw = String(label || '');
+    const fy = parseEarliestYear(focal && focal.activeSpan);
+    const ty = parseEarliestYear(target && target.activeSpan);
+    const yearGap = fy && ty ? Math.abs(ty - fy) : 0;
+    if (/祖孙/.test(raw) && !/族祖孙|后裔|远祖|先祖|玄孙/.test(raw)) {
+      return yearGap >= 100;
+    }
+    if (DISTANT_KIN_RE.test(raw)) return true;
+    return yearGap >= 100;
   }
 
   /**
@@ -686,40 +736,51 @@
     const tClan = target.clan || {};
     const fFather = String(fClan.father || '');
     const tFather = String(tClan.father || '');
-    const fChildren = Array.isArray(fClan.children) ? fClan.children.join(' ') : '';
-    const tChildren = Array.isArray(tClan.children) ? tClan.children.join(' ') : '';
+    const fChildrenArr = Array.isArray(fClan.children) ? fClan.children : [];
+    const tChildrenArr = Array.isArray(tClan.children) ? tClan.children : [];
     const raw = String(label || '');
 
-    if (/兄弟|族亲|同宗/.test(raw) && !/族孙|族祖孙|从曾孙|从曾祖/.test(raw)) return 0;
+    if (
+      (/兄弟|族亲|同宗|姻亲/.test(raw) || isSpouseKinLabel(raw)) &&
+      !/族孙|族祖孙|从曾孙|从曾祖|后裔|远祖|世孙|先祖/.test(raw)
+    ) {
+      return 0;
+    }
 
-    // Explicit direct match in father/children text
-    if (fFather && (fFather.includes(target.canonicalName) || (target.posthumousTitle && fFather.includes(target.posthumousTitle)))) {
-      return -1;
+    const matchesPerson = (text, p) =>
+      Boolean(text && p && (text.includes(p.canonicalName) || (p.posthumousTitle && text.includes(p.posthumousTitle))));
+
+    // Explicit direct match in father/children text (respecting grandfather/distant annotations)
+    if (matchesPerson(fFather, target)) {
+      return /祖父|曾祖|先祖/.test(fFather) ? -2 : -1;
     }
-    if (fChildren && (fChildren.includes(target.canonicalName) || (target.posthumousTitle && fChildren.includes(target.posthumousTitle)))) {
-      return 1;
+    const fChildMatch = fChildrenArr.find((c) => matchesPerson(String(c || ''), target));
+    if (fChildMatch) {
+      return /后裔|世孙|曾孙|孙/.test(String(fChildMatch)) ? 2 : 1;
     }
-    if (tFather && (tFather.includes(focal.canonicalName) || (focal.posthumousTitle && tFather.includes(focal.posthumousTitle)))) {
-      return 1;
+    if (matchesPerson(tFather, focal)) {
+      return /祖父|曾祖|先祖/.test(tFather) ? 2 : 1;
     }
-    if (tChildren && (tChildren.includes(focal.canonicalName) || (focal.posthumousTitle && tChildren.includes(focal.posthumousTitle)))) {
-      return -1;
+    const tChildMatch = tChildrenArr.find((c) => matchesPerson(String(c || ''), focal));
+    if (tChildMatch) {
+      return /后裔|世孙|曾孙|孙/.test(String(tChildMatch)) ? -2 : -1;
     }
 
     const isGrandJump = /祖孙|族祖孙|族孙|从曾祖|从曾孙/.test(raw);
     const hasDistinctFather = Boolean(fFather);
-    const hasDistinctChildren = Array.isArray(fClan.children) && fClan.children.length > 0;
-
-    // Special directional hints
-    if (/从曾祖|族祖孙/.test(raw)) return hasDistinctChildren ? 2 : 1;
-    if (/从曾孙|族孙/.test(raw)) return hasDistinctFather ? -2 : -1;
-
-    // Fallback: compare activeSpan start years
     const fy = parseEarliestYear(focal.activeSpan);
     const ty = parseEarliestYear(target.activeSpan);
-    if (fy && ty && Math.abs(fy - ty) >= 12) {
-      if (ty < fy) return isGrandJump && hasDistinctFather ? -2 : -1;
-      return isGrandJump && hasDistinctChildren ? 2 : 1;
+    const yearGap = fy && ty ? Math.abs(ty - fy) : 0;
+    const isDistant = DISTANT_KIN_RE.test(raw) || yearGap >= 100;
+
+    // Special directional hints
+    if (/从曾祖|族祖孙/.test(raw)) return 2;
+    if (/从曾孙|族孙/.test(raw)) return isDistant || hasDistinctFather ? -2 : -1;
+
+    // Fallback: compare activeSpan start years
+    if (fy && ty && yearGap >= 12) {
+      if (ty < fy) return isDistant || (isGrandJump && hasDistinctFather) ? -2 : -1;
+      return isDistant || isGrandJump ? 2 : 1;
     }
     return 0;
   }
@@ -841,7 +902,8 @@
 
       // 2. Children & distant descendants from clan.children
       const childNodes = [];
-      let hasDistantDescendantOnly = false;
+      let hasDistantDescendant = false;
+      let hasDirectGrandchild = false;
       if (Array.isArray(clan.children)) {
         for (let i = 0; i < clan.children.length; i++) {
           const raw = clan.children[i];
@@ -853,12 +915,12 @@
             ? addNode(targetLevel, makeRegistrySpec(matched, isDistant ? '后裔' : '子'))
             : addNode(targetLevel, makeExternalSpec(raw, isDistant ? '后裔' : '子'));
           if (!isDistant) childNodes.push(node);
-          else hasDistantDescendantOnly = true;
-          addEdge(focalKey, node.key, 'vertical', isDistant ? '后裔' : '父子');
+          else hasDistantDescendant = true;
+          addEdge(focalKey, node.key, isDistant ? 'distant' : 'vertical', isDistant ? '后裔' : '父子');
         }
       }
 
-      // 3. Structured kin relations (registry-verified, supporting 2-generation jumps cleanly)
+      // 3. Structured kin relations (registry-verified, supporting 2-generation & distant jumps cleanly)
       const rels = Array.isArray(focal.relations) ? focal.relations : [];
       for (let i = 0; i < rels.length; i++) {
         const r = rels[i];
@@ -866,24 +928,59 @@
         const target = personsById.get(r.targetId);
         if (!target || target.id === focal.id) continue;
         const dir = classifyKinDirection(focal, target, r.label);
+        const distantJump = isDistantKinRelation(focal, target, r.label);
         if (dir === -2) {
           const n = addNode(-2, makeRegistrySpec(target, '先祖'));
           const midParent = elderNodes[0];
-          addEdge(n.key, midParent ? midParent.key : focalKey, 'vertical', shortenSpokeTag('kin', r.label));
+          if (distantJump || !midParent) {
+            addEdge(
+              n.key,
+              focalKey,
+              distantJump ? 'distant' : 'vertical',
+              distantJump ? '先祖' : shortenSpokeTag('kin', r.label)
+            );
+          } else {
+            addEdge(n.key, midParent.key, 'vertical', shortenSpokeTag('kin', r.label));
+          }
         } else if (dir === -1) {
           const n = addNode(-1, makeRegistrySpec(target, /祖/.test(r.label) ? '祖辈' : '父辈'));
           elderNodes.push(n);
           addEdge(n.key, focalKey, 'vertical', shortenSpokeTag('kin', r.label));
         } else if (dir === 2) {
-          const n = addNode(2, makeRegistrySpec(target, '孙辈'));
-          const midChild = childNodes[0];
-          addEdge(midChild ? midChild.key : focalKey, n.key, 'vertical', shortenSpokeTag('kin', r.label));
+          const rawLbl = String(r.label || '');
+          const isExplicitGrandson = /祖孙/.test(rawLbl) && !/族祖孙|后裔|远祖|先祖|玄孙/.test(rawLbl);
+          const isDistantDesc = distantJump && !isExplicitGrandson;
+          const n = addNode(2, makeRegistrySpec(target, isDistantDesc ? '后裔' : '孙辈'));
+          if (isDistantDesc) hasDistantDescendant = true;
+          else hasDirectGrandchild = true;
+          const midChild = !distantJump
+            ? childNodes.find((cn) => {
+                const tf = target.clan && target.clan.father ? String(target.clan.father) : '';
+                if (!tf) return false;
+                const stripped = stripParenAnnotation(cn.canonicalName);
+                return stripped && tf.includes(stripped);
+              }) ||
+              (childNodes.length === 1 && !(target.clan && /祖父/.test(String(target.clan.father || '')))
+                ? childNodes[0]
+                : null)
+            : null;
+          if (midChild) {
+            addEdge(midChild.key, n.key, 'vertical', shortenSpokeTag('kin', r.label));
+          } else {
+            addEdge(
+              focalKey,
+              n.key,
+              distantJump ? 'distant' : 'vertical',
+              isDistantDesc ? '后裔' : shortenSpokeTag('kin', r.label)
+            );
+          }
         } else if (dir === 1) {
           const n = addNode(1, makeRegistrySpec(target, /孙/.test(r.label) ? '孙辈' : '子辈'));
           childNodes.push(n);
           addEdge(focalKey, n.key, 'vertical', shortenSpokeTag('kin', r.label));
         } else {
-          const n = addNode(0, makeRegistrySpec(target, /兄弟/.test(r.label) ? '兄弟' : '族亲'));
+          const peerRole = isSpouseKinLabel(r.label) ? '夫妇' : /兄弟/.test(r.label) ? '兄弟' : '族亲';
+          const n = addNode(0, makeRegistrySpec(target, peerRole));
           addEdge(focalKey, n.key, 'peer', shortenSpokeTag('kin', r.label));
         }
       }
@@ -913,12 +1010,13 @@
             if (!gc) continue;
             if (classifyKinDirection(cObj, gc, cr.label) === 1) {
               const gNode = addNode(2, makeRegistrySpec(gc, '孙辈'));
+              hasDirectGrandchild = true;
               addEdge(cNode.key, gNode.key, 'vertical', shortenSpokeTag('kin', cr.label));
             }
           }
         }
       }
-      if (hasDistantDescendantOnly && !levelsMap.has(1)) {
+      if (hasDistantDescendant && !hasDirectGrandchild) {
         levelsMap.__tjDistantDescendant = true;
       }
     } else {
@@ -1124,10 +1222,29 @@
       } else {
         const topN = u.y < v.y ? u : v;
         const botN = u.y < v.y ? v : u;
-        const y1 = topN.y + topN.h / 2;
-        const y2 = botN.y - botN.h / 2;
-        const midY = (y1 + y2) / 2;
-        pathD = `M ${topN.x} ${y1.toFixed(1)} V ${midY.toFixed(1)} H ${botN.x} V ${y2.toFixed(1)}`;
+        const hasMiddleRow =
+          e.style === 'distant' &&
+          positionedNodes.some(
+            (m) => m.key !== topN.key && m.key !== botN.key && m.y > topN.y + 4 && m.y < botN.y - 4
+          );
+        if (hasMiddleRow) {
+          const x1 = topN.x - topN.w / 2;
+          const x2 = botN.x - botN.w / 2;
+          let minMidLeft = Math.min(x1, x2);
+          for (let mi = 0; mi < positionedNodes.length; mi++) {
+            const m = positionedNodes[mi];
+            if (m.y > topN.y + 4 && m.y < botN.y - 4) {
+              minMidLeft = Math.min(minMidLeft, m.x - m.w / 2);
+            }
+          }
+          const sideX = Math.max(leftGutter + 4, minMidLeft - 16);
+          pathD = `M ${x1.toFixed(1)} ${topN.y} H ${sideX.toFixed(1)} V ${botN.y} H ${x2.toFixed(1)}`;
+        } else {
+          const y1 = topN.y + topN.h / 2;
+          const y2 = botN.y - botN.h / 2;
+          const midY = (y1 + y2) / 2;
+          pathD = `M ${topN.x} ${y1.toFixed(1)} V ${midY.toFixed(1)} H ${botN.x} V ${y2.toFixed(1)}`;
+        }
       }
       positionedEdges.push({
         id: `tree_${i}`,
@@ -1159,8 +1276,11 @@
 
   function renderEgoSvg(layout) {
     const { width, height, nodes, spokes, crossEdges } = layout;
+    const svgClasses = ['tj-pg-svg'];
+    if (nodes.length > 25 || crossEdges.length > 40) svgClasses.push('is-dense-hub');
+    if (width > 500) svgClasses.push('is-wide-vb');
     const parts = [
-      `<svg class="tj-pg-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="人物关系图谱" data-view="ego" data-nodes="${nodes.length}" data-spokes="${spokes.length}" data-cross="${crossEdges.length}">`,
+      `<svg class="${svgClasses.join(' ')}" viewBox="0 0 ${width} ${height}" role="img" aria-label="人物关系图谱" data-view="ego" data-nodes="${nodes.length}" data-spokes="${spokes.length}" data-cross="${crossEdges.length}">`,
       '  <defs>',
       '    <filter id="tj-pg-shadow" x="-15%" y="-15%" width="130%" height="130%">',
       '      <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#2b2622" flood-opacity="0.14"/>',
@@ -1272,7 +1392,7 @@
     parts.push('  <g class="tj-pg-tree-edges">');
     for (let i = 0; i < edges.length; i++) {
       const e = edges[i];
-      const dashAttr = e.style === 'peer' ? ' stroke-dasharray="4 3"' : '';
+      const dashAttr = e.style === 'peer' || e.style === 'distant' ? ' stroke-dasharray="4 3"' : '';
       const info = `${e.fromName} → ${e.toName}${e.label ? `（${e.label}）` : ''}`;
       parts.push(
         `    <path class="tj-pg-tree-edge" d="${e.pathD}" stroke="${accentColor}"${dashAttr} data-edge-info="${escapeHtml(info)}"><title>${escapeHtml(info)}</title></path>`

@@ -973,7 +973,10 @@
           "surfaceForms": [
             "廷尉斯"
           ],
-          "roleInBeat": "驳丞相王绾分封诸子之议，力主海内皆为郡县以绝侯王相攻之患"
+          "roleInBeat": "驳丞相王绾分封诸子之议，力主海内皆为郡县以绝侯王相攻之患",
+          "excludeForms": [
+            "共苦"
+          ]
         }
       ]
     },
@@ -1265,7 +1268,7 @@
           "id": "patch_bolangsha_ambush_218",
           "label": "张良博浪沙狙击始皇",
           "fromFaction": "秦",
-          "toFaction": "韩",
+          "toFaction": "秦",
           "tint": "#d46b27",
           "mode": "halo",
           "centerPlace": "博浪沙",
@@ -1411,8 +1414,8 @@
         {
           "name": "桂林",
           "resolvedCoord": [
-            110.291,
-            25.271
+            110.08,
+            23.39
           ],
           "status": "verified"
         },
@@ -1689,6 +1692,12 @@
           ],
           "roleInBeat": "孔子八世孙、字子鱼，焚书令下对魏人陈余言将藏书以待其求"
         }
+      ],
+      "translationReplacements": [
+        [
+          "陈馀",
+          "陈余"
+        ]
       ]
     },
     "-212": {
@@ -1779,6 +1788,12 @@
           ],
           "roleInBeat": "始皇幸梁山宫见其车骑众而弗善，中人告之乃损车骑，遂致始皇尽杀在旁者"
         }
+      ],
+      "translationReplacements": [
+        [
+          "布署",
+          "部署"
+        ]
       ]
     },
     "-211": {
@@ -2052,6 +2067,13 @@
             "二世"
           ],
           "roleInBeat": "沙丘篡诏袭位为秦二世，不听子婴谏而诛杀蒙恬、蒙毅兄弟"
+        },
+        {
+          "personId": "feng_quji",
+          "surfaceForms": [
+            "去疾"
+          ],
+          "roleInBeat": "始皇东游时以右丞相留守咸阳"
         }
       ]
     },
@@ -2198,8 +2220,8 @@
           "id": "patch_liu_bang_pei_209",
           "label": "刘邦起沛",
           "fromFaction": "秦",
-          "toFaction": "汉",
-          "tint": "#a8362a",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
           "mode": "halo",
           "centerPlace": "沛",
           "radiusKm": 36,
@@ -2317,7 +2339,7 @@
         ],
         [
           "您知道陈耳、陈馀想要什么吗？",
-          "您知道张耳、陈馀想要什么吗？"
+          "您知道张耳、陈余想要什么吗？"
         ],
         [
           "[4]周从狄县还楚",
@@ -2338,6 +2360,10 @@
         [
           "[5] 这一年",
           "[5]这一年"
+        ],
+        [
+          "陈馀",
+          "陈余"
         ]
       ],
       "persons": [
@@ -2401,7 +2427,10 @@
           "surfaceForms": [
             "季"
           ],
-          "roleInBeat": "泗水亭长，纵骊山徒、斩蛇匿芒砀山泽，得萧何曹参及沛父老迎立为沛公起兵应诸侯"
+          "roleInBeat": "泗水亭长，纵骊山徒、斩蛇匿芒砀山泽，得萧何曹参及沛父老迎立为沛公起兵应诸侯",
+          "excludeForms": [
+            "为陈利害"
+          ]
         },
         {
           "personId": "xiao_he",
@@ -2430,6 +2459,34 @@
             "儋"
           ],
           "roleInBeat": "故齐王族，诈缚奴谒杀狄令，自立为齐王并击走周巿，东略定齐地"
+        },
+        {
+          "personId": "cao_can",
+          "surfaceForms": [
+            "曹"
+          ],
+          "roleInBeat": "沛狱掾，与萧何共推刘邦起沛为沛公"
+        },
+        {
+          "personId": "zhang_ao",
+          "surfaceForms": [
+            "子敖"
+          ],
+          "roleInBeat": "张耳之子，武臣自立为赵王后陈王从蔡赐计封其为成都君以安赵"
+        },
+        {
+          "personId": "tian_rong",
+          "surfaceForms": [
+            "荣"
+          ],
+          "roleInBeat": "田儋从弟，豪健宗强，与田儋、田横共起兵狄县复齐"
+        },
+        {
+          "personId": "tian_heng",
+          "surfaceForms": [
+            "弟横"
+          ],
+          "roleInBeat": "田荣之弟，豪健宗强，与田儋、田荣共起兵狄县复齐"
         }
       ]
     }

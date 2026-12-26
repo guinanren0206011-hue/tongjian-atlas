@@ -3568,6 +3568,7 @@
         try {
           syncMapKeyEventHeader();
         } finally {
+          if (typeof keyObs.takeRecords === 'function') keyObs.takeRecords();
           syncing = false;
         }
       });
@@ -4012,7 +4013,7 @@
     }
   }
 
-  function constrainDomesticPolityCaptions(app) {
+  function constrainDomesticPolityCaptions(app, opts) {
     if (
       typeof document === 'undefined' ||
       !app ||
@@ -4026,6 +4027,12 @@
     if (!grp || typeof grp.querySelectorAll !== 'function') return 0;
 
     const polities = app.lastRenderedSnap.polities;
+    const snapId =
+      (app.lastRenderedSnap && (app.lastRenderedSnap.id || app.lastRenderedSnap.year)) ||
+      app.currentYear ||
+      '';
+    const locale = app.locale || 'zh';
+    const zoomOnly = Boolean(opts && opts.zoomOnly);
     const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
     const fallbackScale = computeUpstreamTypographyScale(app.camera, vw);
     const caps = grp.querySelectorAll('.polity-caption');
@@ -4039,11 +4046,41 @@
       if (!curText) continue;
 
       const hasTspan = Boolean(typeof node.querySelector === 'function' && node.querySelector('tspan'));
+      if (node.getAttribute('data-tj-wrapped') === '1' && !hasTspan) {
+        node.removeAttribute('data-tj-wrapped');
+        node.removeAttribute('data-tj-raw-text');
+        delete node.__tjContainKey;
+      }
       let isWrapped =
         node.getAttribute('data-tj-wrapped') === '1' &&
         hasTspan &&
         node.getAttribute('data-tj-raw-text') === curText;
       const rawText = isWrapped ? node.getAttribute('data-tj-raw-text') : curText;
+
+      const tf = node.getAttribute('transform') || '';
+      const scaleMatch = tf.match(/scale\(\s*([0-9.+-eE]+)\s*\)/);
+      const parsedScale = scaleMatch ? parseFloat(scaleMatch[1]) : NaN;
+      const s = Number.isFinite(parsedScale) && parsedScale > 0 ? parsedScale : fallbackScale;
+
+      const curX = parseFloat(node.getAttribute('data-x'));
+      const curY = parseFloat(node.getAttribute('data-y'));
+      const rawBaseX = parseFloat(node.getAttribute('data-base-x'));
+      const rawBaseY = parseFloat(node.getAttribute('data-base-y'));
+      const baseX = Number.isFinite(rawBaseX) ? rawBaseX : curX;
+      const baseY = Number.isFinite(rawBaseY) ? rawBaseY : curY;
+      if (!Number.isFinite(baseX) || !Number.isFinite(baseY)) continue;
+
+      const evalScale = Math.max(s, 0.78);
+      const containKey = `${snapId}|${locale}|${evalScale.toFixed(2)}`;
+      if (zoomOnly && node.__tjContainKey === containKey) {
+        const targetX = Number.isFinite(curX) ? curX : baseX;
+        const targetY = Number.isFinite(curY) ? curY : baseY;
+        const expectedTf = `translate(${targetX.toFixed(1)},${targetY.toFixed(1)}) scale(${s.toFixed(3)})`;
+        if (tf !== expectedTf) {
+          updatePolityCaptionTransform(app, node, targetX, targetY, s);
+        }
+        continue;
+      }
 
       const nodeTitle = (
         (node.dataset && node.dataset.polityTitle) ||
@@ -4069,20 +4106,6 @@
         rivalShapes.push(pol.shape);
       }
 
-      const tf = node.getAttribute('transform') || '';
-      const scaleMatch = tf.match(/scale\(\s*([0-9.+-eE]+)\s*\)/);
-      const parsedScale = scaleMatch ? parseFloat(scaleMatch[1]) : NaN;
-      const s = Number.isFinite(parsedScale) && parsedScale > 0 ? parsedScale : fallbackScale;
-
-      const curX = parseFloat(node.getAttribute('data-x'));
-      const curY = parseFloat(node.getAttribute('data-y'));
-      const rawBaseX = parseFloat(node.getAttribute('data-base-x'));
-      const rawBaseY = parseFloat(node.getAttribute('data-base-y'));
-      const baseX = Number.isFinite(rawBaseX) ? rawBaseX : curX;
-      const baseY = Number.isFinite(rawBaseY) ? rawBaseY : curY;
-      if (!Number.isFinite(baseX) || !Number.isFinite(baseY)) continue;
-
-      const evalScale = Math.max(s, 0.78);
       const parts = rawText.length >= 5 ? splitParentheticalCaption(rawText) : null;
       if (parts && !isWrapped) {
         const estUnstacked = estimatePolityLocalHalfSize(node, rawText, null, app.locale);
@@ -4158,6 +4181,7 @@
           }
         }
       }
+      node.__tjContainKey = containKey;
     }
 
     return adjustedCount;
@@ -4171,7 +4195,7 @@
       const origRescale = app._rescaleSvgTypography;
       app._rescaleSvgTypography = function (opts) {
         const ret = origRescale.apply(this, arguments);
-        constrainDomesticPolityCaptions(this);
+        constrainDomesticPolityCaptions(this, opts);
         if (state.inRelayout) return ret;
         if (typeof document !== 'undefined') {
           suppressDuplicateBaseCities(document, state.activePlaces);
@@ -4495,6 +4519,11 @@
       window.clearTimeout(state.flipTimer);
       state.flipTimer = null;
     }
+    if (state.flashTimer) {
+      window.clearTimeout(state.flashTimer);
+      state.flashTimer = null;
+    }
+    state.flashingPatchId = null;
     state.currentBeat = null;
     state.hoveredPlace = null;
     state.selectedPlace = null;
@@ -4513,6 +4542,7 @@
     if (state.hudEl) state.hudEl.classList.add('is-hidden');
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-beat-id', '');
+      state.overlayRoot.removeAttribute('data-base-map-year');
       state.overlayRoot.setAttribute('data-settled-count', '0');
       state.overlayRoot.setAttribute('data-patch-count', '0');
       state.overlayRoot.setAttribute('data-prespoiler-count', '0');

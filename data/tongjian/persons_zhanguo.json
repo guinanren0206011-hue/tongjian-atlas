@@ -122,6 +122,11 @@
           "targetId": "meng_tian",
           "label": "前210年《臣光曰》评蒙恬为始皇所使诚为不仁，然无罪见诛而守死不贰，明于人臣之义",
           "kind": "commentary"
+        },
+        {
+          "targetId": "xun_yue",
+          "kind": "commentary",
+          "label": "卷十于汉王采张良谏销六国印之际，特采录东汉荀悦《汉纪》「形、势、情」三术史论，总论设策应变之机"
         }
       ],
       "relatedBeatIds": [
@@ -2879,7 +2884,7 @@
         },
         {
           "targetId": "zhang_yi",
-          "label": "朝堂战略论战（伐蜀 vs 伐韩）",
+          "label": "朝堂战略论战（伐蜀与伐韩）",
           "kind": "colleague"
         },
         {
@@ -3654,6 +3659,12 @@
         "tj_v004_b14",
         "tj_v004_b19",
         "tj_v005_b07"
+      ],
+      "activeVolumes": [
+        2,
+        3,
+        4,
+        5
       ]
     },
     {
@@ -6426,6 +6437,11 @@
           "targetId": "zhang_yi",
           "label": "洞穿张仪欺楚离间齐楚之诈谋",
           "kind": "rival"
+        },
+        {
+          "targetId": "bian_zhuangzi",
+          "kind": "commentary",
+          "label": "战国时陈轸尝首引春秋「卞庄刺虎」典故游说秦惠文王坐观韩魏相斗而收双虎之利"
         }
       ],
       "relatedBeatIds": [
@@ -8264,6 +8280,11 @@
           "targetId": "li_si",
           "kind": "teacher_student",
           "label": "师承 · 授楚人李斯帝王之术，斯学成辞师西入秦相始皇"
+        },
+        {
+          "targetId": "xun_yue",
+          "kind": "kin",
+          "label": "族祖孙：东汉颍川名儒荀悦为荀卿后裔，以编年体撰《汉纪》，卷十论立策「形、势、情」三术"
         }
       ],
       "relatedBeatIds": [
@@ -10058,7 +10079,7 @@
       "roles": [
         "秦国谒者",
         "河东守",
-        "范雎举主"
+        "范睢举主"
       ],
       "autoMatchForms": [
         "王稽"
@@ -12218,7 +12239,8 @@
         "tj_v007_b17",
         "tj_v007_b18",
         "tj_v008_b04",
-        "tj_v008_b10"
+        "tj_v008_b10",
+        "tj_v010_b07"
       ],
       "upstreamPersonKey": "qinshihuang"
     },

@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script id="atlas-wrapper-guard" src="js/tongjian/boot_guard.js?v=f81455a5"></script>
-  <script src="js/tongjian/boot_preload.js?v=0bb269cc"></script>
+  <script id="tongjian-asset-versions" src="js/tongjian/asset_versions.js?v=df698180"></script>
+  <script src="js/tongjian/boot_preload.js?v=c96a8f0f"></script>
   <title>游目通鉴 · 《资治通鉴》编年动态历史地图（基于江山时序）</title>
   <link rel="stylesheet" href="css/style.css?v=296d4a3d" />
-  <link rel="stylesheet" href="css/tongjian_studio.css?v=c31eabea" />
+  <link rel="stylesheet" href="css/tongjian_studio.css?v=f27f8cb1" />
   <script defer src="js/china_geo_data.js?v=aa50363b"></script>
   <script defer src="js/atlas_boot.js?v=cc9334f7"></script>
   <script defer src="js/map_data.js?v=a8d4fa62"></script>
@@ -27,19 +28,14 @@
     data-v-api="76b75cfa"
   ></script>
   <script defer src="js/atlas_search.js?v=9003e755"></script>
-  <script id="tongjian-asset-versions" src="js/tongjian/asset_versions.js?v=ebca78ba"></script>
-  <script defer src="js/tongjian/schema.js?v=a3df573d"></script>
-  <script defer src="js/tongjian/catalog_data.js?v=7aaed292"></script>
-  <script defer src="js/tongjian/reader_panel.js?v=de639514"></script>
-  <script defer src="js/tongjian/overlay_layer.js?v=7659e523"></script>
-  <script defer src="js/tongjian/json_import_drawer.js?v=183ee350"></script>
-  <script defer src="js/tongjian/faction_drawer.js?v=c467b585"></script>
-  <script defer src="js/tongjian/person_drawer.js?v=d414001a"></script>
-  <script defer src="js/tongjian/person_graph.js?v=55e77529"></script>
-  <script defer src="js/tongjian/about_modal.js?v=af1e8cc2"></script>
-  <script defer src="js/tongjian/search_bridge.js?v=d4c9962a"></script>
-  <meta name="description" id="meta-description" content="游目通鉴（Tongjian Atlas）：以《资治通鉴》编年原文、胡三省注、逐段白话对照、战国人物志与动态历史舆图深度联动的开源交互读史工具，基于江山时序（DeanChensj/jiangshan-map）构建。" />
-  <meta name="keywords" content="游目通鉴,资治通鉴,资治通鉴地图,胡三省注,胡注,历史地图,编年史地图,战国地图,三家分晋,通鉴伴读,人物志,古今地名对照,Tongjian Atlas,Youmu Tongjian,Zizhi Tongjian" />
+  <script defer src="js/tongjian/catalog_data.js?v=8955ad1f"></script>
+  <script defer src="js/tongjian/reader_panel.js?v=a5d0524f"></script>
+  <script defer src="js/tongjian/overlay_layer.js?v=4609f3b6"></script>
+  <script defer src="js/tongjian/faction_drawer.js?v=00f66eb9"></script>
+  <script defer src="js/tongjian/person_drawer.js?v=6fe7b308"></script>
+  <script defer src="js/tongjian/search_bridge.js?v=fc10b172"></script>
+  <meta name="description" id="meta-description" content="游目通鉴（Tongjian Atlas）：《资治通鉴》卷一至卷十（210 节编年、2,949 条胡三省注、逐段白话对照、308 位战国秦汉人物志与 16 政权本末）与动态历史舆图深度联动的开源交互读史工具，基于江山时序（DeanChensj/jiangshan-map）构建。" />
+  <meta name="keywords" content="游目通鉴,资治通鉴,资治通鉴地图,胡三省注,胡注,历史地图,编年史地图,战国地图,秦纪,汉纪,楚汉之争,三家分晋,通鉴伴读,人物志,古今地名对照,Tongjian Atlas,Youmu Tongjian,Zizhi Tongjian" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="applicable-device" content="pc,mobile" />
   <meta http-equiv="Cache-Control" content="no-transform" />
@@ -53,7 +49,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="游目通鉴 · Tongjian Atlas" />
   <meta property="og:title" id="og-title" content="游目通鉴 · 《资治通鉴》编年动态历史地图" />
-  <meta property="og:description" id="og-description" content="以《资治通鉴》编年原文、胡三省注、逐段白话译文与人物志联动动态历史舆图，支持精确年份跳转、地名进军态势叠加与移动端伴读。" />
+  <meta property="og:description" id="og-description" content="《资治通鉴》卷一至卷十（210 节编年、2,949 条胡三省注、逐段白话译文、308 位战国秦汉人物志与 16 政权本末）联动动态历史舆图，支持精确年份跳转、地名进军态势叠加与移动端伴读。" />
   <meta property="og:url" id="og-url" content="https://youmutongjian.top/" />
   <meta property="og:image" content="https://youmutongjian.top/assets/tongjian_preview.webp" />
   <meta property="og:image:alt" content="游目通鉴 · 《资治通鉴》编年动态历史地图预览" />
@@ -61,7 +57,7 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" id="tw-title" content="游目通鉴 · 《资治通鉴》编年动态历史地图" />
-  <meta name="twitter:description" id="tw-description" content="《资治通鉴》编年原文、胡三省注、逐段白话对照与战国人物志，结合动态历史疆域舆图深度联动。" />
+  <meta name="twitter:description" id="tw-description" content="《资治通鉴》卷一至卷十（210 节编年、2,949 条胡三省注、逐段白话对照、308 位战国秦汉人物志与 16 政权本末），结合动态历史疆域舆图深度联动。" />
   <meta name="twitter:image" content="https://youmutongjian.top/assets/tongjian_preview.webp" />
   <script type="application/ld+json">
 {
@@ -102,7 +98,7 @@
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "isBasedOn": "https://github.com/DeanChensj/jiangshan-map",
       "codeRepository": "https://github.com/guinanren0206011-hue/tongjian-atlas",
-      "description": "《资治通鉴》编年动态历史地图与伴读系统：按年呈现通鉴原文、胡三省注、逐段白话译文、战国人物志与疆域进军动态图层，支持 PC 与移动端同步阅读。",
+      "description": "《资治通鉴》编年动态历史地图与伴读系统：已上线卷一至卷十（210 节、2,949 条胡三省注、308 位战国秦汉人物志、16 政权本末），按年呈现通鉴原文、胡注、逐段白话译文与疆域进军动态图层，支持 PC 与移动端同步阅读。",
       "temporalCoverage": "-0403/2026",
       "spatialCoverage": {
         "@type": "Place",
@@ -568,9 +564,9 @@
   </div>
     <nav id="tj-seo-directory" class="sr-only-seo" aria-hidden="true" aria-label="游目通鉴卷目与历史地理索引">
       <h2>游目通鉴（Tongjian Atlas）：《资治通鉴》编年原文、胡三省注与动态历史舆图</h2>
-      <p>游目通鉴基于 GPL-3.0 开源历史地图引擎江山时序（DeanChensj/jiangshan-map）二次开发，将《资治通鉴》按年编年原文、胡三省注、逐段白话译文、战国人物志与动态疆域、地名进军态势叠加图层深度联动。</p>
+      <p>游目通鉴基于 GPL-3.0 开源历史地图引擎江山时序（DeanChensj/jiangshan-map）二次开发，将《资治通鉴》按年编年原文、胡三省注、逐段白话译文、战国秦汉人物志（308 位）与 16 政权本末、动态疆域及地名进军态势叠加图层深度联动。</p>
       <section>
-        <h3>一、已上线卷目与伴读入口（卷一至卷七 · 180 节 · 2,292 条胡注 · 190 位核心人物志）</h3>
+        <h3>一、已上线卷目与伴读入口（卷一至卷十 · 210 节 · 2,949 条胡注 · 308 位战国秦汉人物志 · 16 政权）</h3>
         <ul>
           <li><a href="https://youmutongjian.top/?year=-403"><strong>卷一 · 周纪一（前403—前369 · 30节完整）</strong></a> — 完整收录 30 个年度事件节、262 条胡三省注与逐段白话译文，涵盖三家分晋、魏文侯变法、田氏代齐与吴起变法。</li>
           <li><a href="https://youmutongjian.top/?year=-368"><strong>卷二 · 周纪二（前368—前321 · 40节完整）</strong></a> — 完整收录 40 个年度事件节、321 条胡三省注与逐段白话译文，涵盖商鞅变法、桂陵与马陵之战、魏徙大梁、徐州相王、苏秦合纵与张仪取上郡。</li>
@@ -578,7 +574,10 @@
           <li><a href="https://youmutongjian.top/?year=-297"><strong>卷四 · 周纪四（前297—前273 · 25节完整）</strong></a> — 完整收录 25 个年度事件节、366 条胡三省注与逐段白话译文，涵盖赵灭中山、伊阙之战、乐毅五国破齐、蔺相如完璧归赵、田单火牛复齐、白起拔郢与华阳之战。</li>
           <li><a href="https://youmutongjian.top/?year=-272"><strong>卷五 · 周纪五（前272—前256 · 16节完整）</strong></a> — 完整收录 16 个年度事件节、331 条胡三省注与逐段白话译文，涵盖阏与之战、范雎远交近攻、触龙说太后、上党长平之战、毛遂自荐、信陵君窃符救赵、吕不韦奇货可居与秦灭西周。</li>
           <li><a href="https://youmutongjian.top/?year=-255"><strong>卷六 · 秦纪一（前255—前228 · 28节完整）</strong></a> — 完整收录 28 个年度事件节、371 条胡三省注与逐段白话译文，涵盖蔡泽代范雎、荀卿论兵、吕不韦灭东周置三川郡、信陵君河外破秦、郑国渠、李牧破匈奴与宜安败秦、秦王政亲政平嫪毐、李斯《谏逐客书》、韩非使秦遇害、内史腾灭韩、王翦灭赵及荆轲入秦。</li>
-          <li><a href="https://youmutongjian.top/?year=-227"><strong>卷七 · 秦纪二（前227—前209 · 18节完整）</strong></a> — 完整收录 18 个年度事件节、286 条胡三省注与逐段白话译文，涵盖荆轲刺秦王、王翦王贲灭燕魏楚代齐、秦始皇称帝置郡县统一度量衡、封禅泰山、张良博浪沙狙击、蒙恬逐匈奴筑长城与南平百越置三郡、焚书坑儒、沙丘之变、大泽乡陈胜吴广起义及刘邦项羽起兵。</li>
+          <li><a href="https://youmutongjian.top/?year=-227"><strong>卷七 · 秦纪二（前227—前209 · 18节完整）</strong></a> — 完整收录 18 个年度事件节、285 条胡三省注与逐段白话译文，涵盖荆轲刺秦王、王翦王贲灭燕魏楚代齐、秦始皇称帝置郡县统一度量衡、封禅泰山、张良博浪沙狙击、蒙恬逐匈奴筑长城与南平百越置三郡、焚书坑儒、沙丘之变、大泽乡陈胜吴广起义及刘邦项羽起兵。</li>
+          <li><a href="https://youmutongjian.top/?year=-208"><strong>卷八 · 秦纪三（前208—前207 · 10节完整）</strong></a> — 完整收录 10 个事件节、265 条胡三省注与逐段白话译文，涵盖章邯破周文与陈胜败亡、项梁渡江立楚怀王与韩王成、李斯腰斩、定陶之战、项羽破釜沉舟大胜巨鹿、章邯降楚、赵高指鹿为马与望夷宫弑二世、子婴诛赵高及刘邦破武关蓝田逼近咸阳（《秦纪》全三卷完结）。</li>
+          <li><a href="https://youmutongjian.top/?year=-206"><strong>卷九 · 汉纪一（前206—前205 · 10节完整）</strong></a> — 完整收录 10 个事件节、206 条胡三省注与逐段白话译文，涵盖子婴轵道降汉与秦亡、萧何收秦图籍与约法三章、新安坑秦降卒、鸿门宴与项羽屠烧咸阳、分封十八诸侯王、萧何追韩信与汉中登坛拜将、还定三秦、彭城之战、荥阳京索相持及韩信木罂渡河灭魏禽夏说。</li>
+          <li><a href="https://youmutongjian.top/?year=-204"><strong>卷十 · 汉纪二（前204—前203 · 10节完整）</strong></a> — 完整收录 10 个事件节、187 条胡三省注与逐段白话译文，涵盖韩信井陉背水破赵并传檄定燕、随何说黥布归汉、张良借箸代筹止立六国、陈平反间离间范增与纪信诳楚脱荥阳、周苛骂楚与刘邦小脩武夺军、郦食其说齐遭烹、汜水破曹咎与广武对峙数羽十罪、潍水囊沙斩龙且平齐、韩信王齐辞武涉蒯彻三分策及鸿沟之约归太公吕后。</li>
         </ul>
       </section>
       <section>

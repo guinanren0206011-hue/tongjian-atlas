@@ -10,12 +10,21 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
+    const prevModal = root.TongjianAboutModal;
+    const prevLocale =
+      prevModal && typeof prevModal.getState === 'function' && prevModal.getState()
+        ? prevModal.getState().locale
+        : null;
     root.TongjianAboutModal = exported;
     if (typeof document !== 'undefined') {
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => exported.mount(), { once: true });
-      } else {
+      const bootstrap = () => {
         exported.mount();
+        if (prevLocale) exported.setLocale(prevLocale);
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap, { once: true });
+      } else {
+        bootstrap();
       }
     }
   }
@@ -189,8 +198,8 @@
     const personCount = Number.isFinite(stats.personCount) ? stats.personCount : 0;
     const factionCount = Number.isFinite(stats.factionCount) ? stats.factionCount : 0;
     const personShardLabel =
-      CATALOG_DATA && Array.isArray(CATALOG_DATA.PERSON_REGISTRIES) && CATALOG_DATA.PERSON_REGISTRIES.length
-        ? CATALOG_DATA.PERSON_REGISTRIES.map((p) => String(p).split('/').pop()).join(' + ')
+      source && Array.isArray(source.PERSON_REGISTRIES) && source.PERSON_REGISTRIES.length
+        ? source.PERSON_REGISTRIES.map((p) => String(p).split('/').pop()).join(' + ')
         : 'persons_zhanguo.json';
 
     if (loc === 'en') {
@@ -283,7 +292,7 @@
         },
         {
           label: '顶栏全局快搜',
-          detail: '左上角搜索框支持直接检索通鉴人物与别名（如「子夏」「魏文侯」「李悝」）、卷内史事与胡注（如「三家分晋」「烹阿」）、战国势力（如「田齐」）以及上游古今地名、州府与帝王年号。',
+          detail: '左上角搜索框支持直接检索通鉴人物与别名（如「子夏」「魏文侯」「李悝」「韩信」）、卷内史事与胡注（如「三家分晋」「烹阿」）、战国与秦汉政权（如「田齐」「西楚」「西汉」）以及上游古今地名、州府与帝王年号。',
         },
         {
           label: '按卷「搭积木」导入',
@@ -352,7 +361,7 @@
         },
         {
           label: '頂欄全局快搜',
-          detail: '左上角搜尋框支援直接檢索通鑑人物與別名（如「子夏」「魏文侯」「李悝」）、卷內史事與胡注（如「三家分晉」「烹阿」）、戰國勢力（如「田齊」）以及上游古今地名、州府與帝王年號。',
+          detail: '左上角搜尋框支援直接檢索通鑑人物與別名（如「子夏」「魏文侯」「李悝」「韓信」）、卷內史事與胡注（如「三家分晉」「烹阿」）、戰國與秦漢政權（如「田齊」「西楚」「西漢」）以及上游古今地名、州府與帝王年號。',
         },
         {
           label: '按卷「搭積木」匯入',
@@ -421,7 +430,7 @@
         },
         {
           label: 'Global Quick Search',
-          detail: 'Search directly from the top-left bar for Tongjian figures & aliases (e.g. Wei Si, Zixia), volume beats & Hu-note keywords (e.g. Three Jin), Warring States factions, plus upstream places, eras, and regimes.',
+          detail: 'Search directly from the top-left bar for Tongjian figures & aliases (e.g. Wei Si, Zixia, Han Xin), volume beats & Hu-note keywords (e.g. Three Jin), Warring States and Qin-Han polities (e.g. Tian Qi, Western Chu, Western Han), plus upstream places, eras, and regimes.',
         },
         {
           label: 'Local Custom Volume Import',

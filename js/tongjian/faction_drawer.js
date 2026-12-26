@@ -137,6 +137,8 @@
     zhangchu: 'chu_zhangchu',
     '楚（怀王 · 项羽）': 'chu_xichu',
     '楚(怀王 · 项羽)': 'chu_xichu',
+    '西楚 / 楚怀王政权': 'chu_xichu',
+    诸侯: 'chu_xichu',
     西楚: 'chu_xichu',
     西楚霸王: 'chu_xichu',
     chu_xichu: 'chu_xichu',
@@ -342,6 +344,7 @@
     yan_state: {
       prefix: '燕',
       rulers: [
+        { key: '湣公', name: '燕湣公', from: -438, to: -415, note: '战国前夕燕国国君，简公之前代' },
         { key: '简公', name: '燕简公', from: -414, to: -373, note: '战国初北守幽燕' },
         { key: '桓公', name: '燕桓公', from: -372, to: -362, note: '徙都临易以备齐赵' },
         { key: '文公', name: '燕文公', from: -361, to: -333, note: '厚礼苏秦倡合纵，始与秦通婚' },
@@ -385,6 +388,7 @@
       rulers: [
         { key: '陈胜', name: '陈王陈胜（张楚王）', from: -209, to: -208, note: '前209年大泽乡起义，入陈称王号「张楚」，六月后败亡' },
         { key: '景驹', name: '假楚王景驹', from: -208, to: -208, note: '秦嘉立于留县，旋为项梁所破' },
+        { key: '楚怀王', name: '楚怀王（熊心）', from: -208, to: -206, note: '陈胜败后项梁立于盱眙，承反秦共主之统' },
       ],
     },
     xichu: {
@@ -630,71 +634,9 @@
             .filter(Boolean)
         : [];
 
-    // 2. Parse upstream atlas_genealogy.js _polityRulers(desc) chain & enrich with reign dates
-    if (rawTokens.length > 0) {
-      const prefix = tableEntry ? tableEntry.prefix : '';
-      const rulersDict = tableEntry ? tableEntry.rulers : [];
-      let lastMatchedIdx = -1;
-      const matchedIndices = new Set();
-
-      const mapped = rawTokens.map((tok) => {
-        const matchedIdx = rulersDict.findIndex(
-          (r) =>
-            r.name === tok ||
-            r.key === tok ||
-            tok.includes(r.key) ||
-            r.name.includes(tok)
-        );
-        if (matchedIdx >= 0) {
-          const matched = rulersDict[matchedIdx];
-          if (matchedIdx > lastMatchedIdx) lastMatchedIdx = matchedIdx;
-          matchedIndices.add(matchedIdx);
-          return {
-            name: matched.name,
-            from: matched.from,
-            to: matched.to,
-            note: matched.note || '',
-            personKey: null,
-            isCurrent: yr >= matched.from && yr <= matched.to,
-            source: 'atlas_genealogy_rulers',
-          };
-        }
-        const displayName =
-          prefix && !tok.startsWith(prefix) && tok.length <= 4 && !/[（(]/.test(tok)
-            ? `${prefix}${tok}`
-            : tok;
-        return {
-          name: displayName,
-          from: null,
-          to: null,
-          note: '',
-          personKey: null,
-          isCurrent: false,
-          source: 'atlas_genealogy_rulers',
-        };
-      });
-
-      if (lastMatchedIdx >= 0 && lastMatchedIdx < rulersDict.length - 1) {
-        for (let idx = lastMatchedIdx + 1; idx < rulersDict.length; idx++) {
-          if (matchedIndices.has(idx)) continue;
-          const r = rulersDict[idx];
-          mapped.push({
-            name: r.name,
-            from: r.from,
-            to: r.to,
-            note: r.note || '',
-            personKey: null,
-            isCurrent: yr >= r.from && yr <= r.to,
-            source: 'atlas_genealogy_rulers',
-          });
-        }
-      }
-
-      return mapped;
-    }
-
-    // 3. Instant fallback while lore_detail.js is still lazy-loading
-    if (tableEntry && Array.isArray(tableEntry.rulers)) {
+    // 2. Curated canonical chronological table (prevents upstream rulersZh from dropping prefix/interior rulers or inverting order)
+    if (tableEntry && Array.isArray(tableEntry.rulers) && tableEntry.rulers.length > 0) {
+      const source = rawTokens.length > 0 ? 'atlas_genealogy_rulers' : 'tongjian_reign_table';
       return tableEntry.rulers.map((r) => ({
         name: r.name,
         from: r.from,
@@ -702,7 +644,20 @@
         note: r.note || '',
         personKey: null,
         isCurrent: yr >= r.from && yr <= r.to,
-        source: 'zhanguo_reign_fallback',
+        source,
+      }));
+    }
+
+    // 3. Fallback for non-table upstream polities with arrow-delimited rulersZh chains
+    if (rawTokens.length > 0) {
+      return rawTokens.map((tok) => ({
+        name: tok,
+        from: null,
+        to: null,
+        note: '',
+        personKey: null,
+        isCurrent: false,
+        source: 'atlas_genealogy_rulers',
       }));
     }
 

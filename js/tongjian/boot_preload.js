@@ -1,8 +1,115 @@
 // Deep links (?year=, ?place=, …) hide the Warring States placeholder text until js/app.js
 // jumps and loads the target dynasty's snapshot chunk. The relief image waits too (see the
 // script after #atlas-svg), so the borders arrive first.
+// Also preloads the active Tongjian volume JSON + era-primary person shard as early as <head>.
 (function () {
   if (window.__ATLAS_GUARD_BLOCKED) return;
+
+  function isConstrainedNet() {
+    var conn = navigator && (navigator.connection || navigator.mozConnection || navigator.webkitConnection);
+    if (!conn) return false;
+    if (conn.saveData) return true;
+    return /(?:^|slow-)2g/i.test(String(conn.effectiveType || ''));
+  }
+
+  function resolveVolFromYear(y) {
+    if (y >= -403 && y <= -369) return 1;
+    if (y >= -368 && y <= -321) return 2;
+    if (y >= -320 && y <= -298) return 3;
+    if (y >= -297 && y <= -273) return 4;
+    if (y >= -272 && y <= -256) return 5;
+    if (y >= -255 && y <= -228) return 6;
+    if (y >= -227 && y <= -209) return 7;
+    if (y >= -208 && y <= -207) return 8;
+    if (y >= -206 && y <= -205) return 9;
+    if (y >= -204 && y <= -203) return 10;
+    return null;
+  }
+
+  function extractUrlHints(raw) {
+    var s = String(raw || '');
+    var out = { beatVol: null, vol: null, year: null };
+    var mb = s.match(/(?:^|[?#&])beat=tj_v0*(\d+)_/i);
+    if (mb) out.beatVol = parseInt(mb[1], 10);
+    var mv = s.match(/(?:^|[?#&])vol=0*(\d+)(?:&|$)/i);
+    if (mv) out.vol = parseInt(mv[1], 10);
+    var my = s.match(/(?:^|[?#&])year=([+-]?\d+)(?:&|$)/i);
+    if (my) {
+      var yv = parseInt(my[1], 10);
+      if (yv !== 0 && !isNaN(yv)) out.year = yv;
+    }
+    return out;
+  }
+
+  function detectBootVolume() {
+    var fromHash = extractUrlHints(location.hash);
+    var fromSearch = extractUrlHints(location.search);
+    if (fromHash.beatVol >= 1 && fromHash.beatVol <= 294) return fromHash.beatVol;
+    if (fromSearch.beatVol >= 1 && fromSearch.beatVol <= 294) return fromSearch.beatVol;
+    if (fromHash.vol >= 1 && fromHash.vol <= 294) return fromHash.vol;
+    if (fromSearch.vol >= 1 && fromSearch.vol <= 294) return fromSearch.vol;
+    var urlYear = fromHash.year !== null ? fromHash.year : fromSearch.year;
+    if (urlYear !== null) {
+      var yrVol = resolveVolFromYear(urlYear);
+      return yrVol !== null ? yrVol : 1;
+    }
+    try {
+      var raw = window.localStorage && window.localStorage.getItem('tongjian_reader_state_v1');
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.version === 1) {
+          if (typeof parsed.beatId === 'string') {
+            var msb = parsed.beatId.match(/^tj_v0*(\d+)_/i);
+            if (msb) {
+              var bv = parseInt(msb[1], 10);
+              if (bv >= 1 && bv <= 294) return bv;
+            }
+          }
+          if (typeof parsed.volumeUrl === 'string') {
+            var msu = parsed.volumeUrl.match(/^data\/tongjian\/vol_0*(\d+)\.json$/i);
+            if (msu) {
+              var uv = parseInt(msu[1], 10);
+              if (uv >= 1 && uv <= 294) return uv;
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return 1;
+  }
+
+  function appendJsonPreload(relPath, versions) {
+    var ver = versions && versions[relPath];
+    if (!ver) return;
+    var lnk = document.createElement('link');
+    lnk.rel = 'preload';
+    lnk.as = 'fetch';
+    lnk.crossOrigin = 'anonymous';
+    lnk.href = relPath + '?v=' + ver;
+    document.head.appendChild(lnk);
+  }
+
+  var assetVersions = window.TONGJIAN_ASSET_VERSIONS;
+  if (!isConstrainedNet() && assetVersions && typeof assetVersions === 'object') {
+    var initVol = detectBootVolume();
+    var pad3 = String(initVol);
+    while (pad3.length < 3) pad3 = '0' + pad3;
+    var volPath = 'data/tongjian/vol_' + pad3 + '.json';
+    if (!assetVersions[volPath]) {
+      initVol = 1;
+      volPath = 'data/tongjian/vol_001.json';
+    }
+    appendJsonPreload(volPath, assetVersions);
+    if (initVol <= 5) {
+      appendJsonPreload('data/tongjian/persons_zhanguo.json', assetVersions);
+    } else if (initVol >= 8) {
+      appendJsonPreload('data/tongjian/persons_qinhan.json', assetVersions);
+    } else {
+      appendJsonPreload('data/tongjian/persons_zhanguo.json', assetVersions);
+      appendJsonPreload('data/tongjian/persons_qinhan.json', assetVersions);
+    }
+  }
+
   if (/[?&]lang=en(?:&|$)/i.test(location.search)) {
     var i18n = document.createElement('link');
     i18n.rel = 'preload';

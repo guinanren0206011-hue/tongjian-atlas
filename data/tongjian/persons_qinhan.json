@@ -443,6 +443,11 @@
           "kind": "colleague",
           "note": "同为秦左右丞相，前210年斯从始皇巡行而去疾留守；前208年合疏切谏二世俱下吏，去疾自杀而斯就狱腰斩",
           "label": "同僚"
+        },
+        {
+          "targetId": "baili_xi",
+          "kind": "commentary",
+          "label": "前237年上《谏逐客书》举秦穆公「东得百里于宛」为客卿强秦首例，劝止秦王政逐客"
         }
       ],
       "relatedBeatIds": [
@@ -735,6 +740,11 @@
           "targetId": "wang_jian",
           "label": "前229年坚壁拒王翦于井陉之外，秦不能克，遂施反间计除之",
           "kind": "rival"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "kin",
+          "label": "祖孙：赵名将李牧之孙广武君李左车，深承兵法奇略，井陉谋绝汉粮道而未见用于陈余"
         }
       ],
       "relatedBeatIds": [
@@ -2610,7 +2620,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "子婴",
@@ -2670,7 +2681,8 @@
         "tj_v007_b17",
         "tj_v008_b10",
         "tj_v009_b01",
-        "tj_v009_b02"
+        "tj_v009_b02",
+        "tj_v010_b07"
       ]
     },
     {
@@ -3198,7 +3210,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "张良",
@@ -3323,7 +3336,11 @@
         "tj_v009_b04",
         "tj_v009_b05",
         "tj_v009_b06",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b03",
+        "tj_v010_b07",
+        "tj_v010_b09",
+        "tj_v010_b10"
       ],
       "upstreamPersonKey": "zhangliang"
     },
@@ -3479,7 +3496,8 @@
       ],
       "activeVolumes": [
         7,
-        8
+        8,
+        10
       ],
       "autoMatchForms": [
         "陈胜",
@@ -3617,7 +3635,8 @@
         "tj_v008_b03",
         "tj_v008_b04",
         "tj_v008_b05",
-        "tj_v008_b07"
+        "tj_v008_b07",
+        "tj_v010_b03"
       ],
       "upstreamPersonKey": "chensheng"
     },
@@ -3718,7 +3737,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "张耳"
@@ -3810,6 +3830,11 @@
           "kind": "rival",
           "label": "常山阏与敌",
           "note": "夏说先说齐兵合陈余逐张耳出常山；前205年后九月张耳随汉军北击赵代，大破代兵并禽夏说于阏与"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "rival",
+          "label": "井陉之战广武君谋截断张耳、韩信辎重；赵破后随韩信献策安赵定燕，韩信因请以张耳王赵"
         }
       ],
       "relatedBeatIds": [
@@ -3822,7 +3847,12 @@
         "tj_v009_b04",
         "tj_v009_b06",
         "tj_v009_b07",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b01",
+        "tj_v010_b03",
+        "tj_v010_b05",
+        "tj_v010_b08",
+        "tj_v010_b09"
       ]
     },
     {
@@ -3843,7 +3873,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "陈余",
@@ -3928,6 +3959,11 @@
           "kind": "monarch_minister",
           "label": "委相守代",
           "note": "前206年陈余密遣夏说说齐王田荣借兵破常山，前205年余王代留傅赵王，委夏说以相国镇守代地"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "guest_advisor",
+          "label": "井陉之战广武君献奇兵三万绝汉辎重、深沟高垒勿战之计，陈余自矜义兵拒而不听，致大败身死"
         }
       ],
       "relatedBeatIds": [
@@ -3942,7 +3978,11 @@
         "tj_v009_b04",
         "tj_v009_b06",
         "tj_v009_b07",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b01",
+        "tj_v010_b03",
+        "tj_v010_b06",
+        "tj_v010_b09"
       ]
     },
     {
@@ -4022,6 +4062,11 @@
           "kind": "monarch_minister",
           "label": "遣略燕自立",
           "note": "前209年武臣自立为赵王后遣韩广北略燕地，广为燕地豪杰共立为燕王，武臣遂归其母与家属"
+        },
+        {
+          "targetId": "kuai_tong",
+          "kind": "guest_advisor",
+          "label": "前209年秋纳范阳辩士蒯彻之策，以侯印礼迎范阳令徐公，燕赵三十余城望风不战而降"
         }
       ],
       "relatedBeatIds": [
@@ -4334,6 +4379,11 @@
           "kind": "kin",
           "label": "兄弟",
           "note": "兄弟：项梁之弟，同承项氏将门，梁战死定陶后以季父之尊任楚左尹辅佐项羽"
+        },
+        {
+          "targetId": "cao_jiu",
+          "kind": "ally",
+          "label": "秦时项梁有栎阳逮，尝请蕲狱掾曹咎致书司马欣而获免"
         }
       ],
       "relatedBeatIds": [
@@ -4364,7 +4414,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "项羽",
@@ -4592,6 +4643,86 @@
           "kind": "rival",
           "label": "军中拘质",
           "note": "前206年项羽发兵阳夏阻汉迎太公、吕后，前205年彭城败后楚军执太公与吕后归，项羽置军中为质"
+        },
+        {
+          "targetId": "ji_xin",
+          "kind": "rival",
+          "label": "围荥阳时为纪信乘王车假降所诳，致汉王自西门脱逃，项羽大怒遂烧杀纪信"
+        },
+        {
+          "targetId": "cong_gong",
+          "kind": "rival",
+          "label": "前204年六月引兵西拔荥阳城，烹杀周苛并杀同守孤城之汉将枞公"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "rival",
+          "label": "前204年八月卢绾与刘贾率汉军偏师渡白马津入楚境焚毁积聚，断绝项羽后方军食"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "rival",
+          "label": "前204年八月刘贾与卢绾渡白马津深入楚地焚烧积聚、坚壁相保，长期牵制西楚粮道"
+        },
+        {
+          "targetId": "yuan_sheng",
+          "kind": "rival",
+          "label": "汉王从辕生策出军宛、叶间，诱使项羽果引主力南下而汉坚壁不战，致楚所备者多、兵力分散"
+        },
+        {
+          "targetId": "hou_gong",
+          "kind": "rival",
+          "label": "前203年秋食尽少助之际纳汉使侯公之说，与汉约割鸿沟中分天下，归还太公、吕后而引兵东归"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "monarch_minister",
+          "label": "西楚骨鲠大将，奉命破九江、救齐国，潍水战死后楚势遂倾"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "monarch_minister",
+          "label": "西楚骨鲠大将；中陈平反间而猜忌疏之，前203年自梁还师解其荥阳东之围"
+        },
+        {
+          "targetId": "cao_jiu",
+          "kind": "monarch_minister",
+          "label": "西楚大司马，奉命谨守成皋十五日，竟为汉激怒渡汜水大败自刭，尽失成皋重宝"
+        },
+        {
+          "targetId": "xiang_sheng",
+          "kind": "kin",
+          "label": "族亲：项氏宗室将领，奉命与龙且破九江、与薛公战彭越于下邳"
+        },
+        {
+          "targetId": "zhou_yin",
+          "kind": "monarch_minister",
+          "label": "西楚大司马、骨鲠重臣，中陈平反间后君臣生隙，前202年终叛楚举九江兵归汉"
+        },
+        {
+          "targetId": "wu_she",
+          "kind": "monarch_minister",
+          "label": "闻龙且死大惧，遣盱台人武涉往说齐王韩信连楚三分天下，未果"
+        },
+        {
+          "targetId": "zhong_gong",
+          "kind": "monarch_minister",
+          "label": "前204年夏东击彭越时命终公留守成皋，终公败于汉王后羽被迫西还"
+        },
+        {
+          "targetId": "xue_gong_chu",
+          "kind": "monarch_minister",
+          "label": "西楚将领，前204年五月与项声战彭越于下邳阵亡，项羽遂留终公守成皋亲东击越"
+        },
+        {
+          "targetId": "gong_ao",
+          "kind": "monarch_minister",
+          "label": "前206年以击南郡功多立为临江王都江陵，旋密令其与英布、吴芮击杀义帝于江中"
+        },
+        {
+          "targetId": "gong_wei",
+          "kind": "monarch_minister",
+          "label": "临江王共敖之子，前204年嗣王后终始附楚，至项羽败亡后犹据江陵抗汉"
         }
       ],
       "relatedBeatIds": [
@@ -4611,7 +4742,16 @@
         "tj_v009_b06",
         "tj_v009_b07",
         "tj_v009_b08",
-        "tj_v009_b09"
+        "tj_v009_b09",
+        "tj_v010_b02",
+        "tj_v010_b03",
+        "tj_v010_b04",
+        "tj_v010_b05",
+        "tj_v010_b06",
+        "tj_v010_b07",
+        "tj_v010_b08",
+        "tj_v010_b09",
+        "tj_v010_b10"
       ],
       "upstreamPersonKey": "xiangyu"
     },
@@ -4633,7 +4773,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "刘邦",
@@ -4874,6 +5015,71 @@
           "kind": "kin",
           "label": "父子",
           "note": "父子：汉高祖刘邦之父，楚汉相争时迎亲受阻阳夏，彭城败后陷楚军为质，汉定天下后尊太上皇"
+        },
+        {
+          "targetId": "kuai_tong",
+          "kind": "rival",
+          "label": "汉四年齐王韩信握重兵，辩士蒯彻力劝信背汉三分天下、鼎足而居，险动摇汉室大局"
+        },
+        {
+          "targetId": "ji_xin",
+          "kind": "monarch_minister",
+          "label": "鸿门宴持剑盾步走护驾；前204年五月荥阳危急，纪信乘王车黄屋左纛假降诳楚被烧杀，掩护汉王自西门遁脱"
+        },
+        {
+          "targetId": "cong_gong",
+          "kind": "monarch_minister",
+          "label": "前204年五月脱荥阳时命枞公与周苛、韩王信、魏豹共同留守孤城，六月城陷枞公殉节"
+        },
+        {
+          "targetId": "zhou_chang",
+          "kind": "monarch_minister",
+          "label": "前203年以中尉周昌嗣从兄周苛任御史大夫，嘉其强直敢谏，后封汾阴侯、徙为赵相"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "monarch_minister",
+          "label": "丰邑中阳里同日生发小，亲信侍中；前204年八月遣与刘贾渡白马津入楚佐彭越烧楚积聚，后拜太尉封燕王"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "kin",
+          "label": "族兄弟：高祖从父兄，前204年八月受命与卢绾将兵二万渡白马津入楚佐彭越烧楚积聚，汉六年封荆王"
+        },
+        {
+          "targetId": "zheng_zhong",
+          "kind": "monarch_minister",
+          "label": "前204年八月汉王军小脩武欲复战楚，纳郎中郑忠高垒深堑勿战之谏，转遣刘贾、卢绾渡白马津断楚粮"
+        },
+        {
+          "targetId": "yuan_sheng",
+          "kind": "guest_advisor",
+          "label": "前204年五月脱荥阳入关收兵欲复东，纳辕生出武关军宛叶、深壁分楚力之计，成功诱项羽主力南下"
+        },
+        {
+          "targetId": "hou_gong",
+          "kind": "guest_advisor",
+          "label": "前203年秋遣辩士侯公说项羽请太公，促成割鸿沟中分天下、楚归太公吕后，事成封平国君而不复见"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "rival",
+          "label": "资陈平重金反间离间之，前203年遣汉军围之于荥阳东，楚亡后悬赏急捕"
+        },
+        {
+          "targetId": "cao_jiu",
+          "kind": "rival",
+          "label": "前203年十月遣人连日辱骂激曹咎渡汜水，半渡击破之，尽获楚宝复取成皋"
+        },
+        {
+          "targetId": "zhong_gong",
+          "kind": "rival",
+          "label": "前204年夏乘项羽东征彭越之际引兵北进，击破楚守将终公复据成皋"
+        },
+        {
+          "targetId": "gong_wei",
+          "kind": "rival",
+          "label": "项羽败亡后临江王共尉犹据江陵不降，前202年遣卢绾、刘贾攻灭之"
         }
       ],
       "relatedBeatIds": [
@@ -4896,7 +5102,17 @@
         "tj_v009_b07",
         "tj_v009_b08",
         "tj_v009_b09",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b01",
+        "tj_v010_b02",
+        "tj_v010_b03",
+        "tj_v010_b04",
+        "tj_v010_b05",
+        "tj_v010_b06",
+        "tj_v010_b07",
+        "tj_v010_b08",
+        "tj_v010_b09",
+        "tj_v010_b10"
       ],
       "upstreamPersonKey": "liubang"
     },
@@ -5003,6 +5219,11 @@
           "kind": "colleague",
           "label": "同僚",
           "note": "前206年萧何任汉丞相，岁末周苛由内史擢御史大夫掌副宰相，共立汉初关中中枢"
+        },
+        {
+          "targetId": "zhou_chang",
+          "kind": "colleague",
+          "label": "前203年周昌嗣兄周苛任御史大夫副丞相，刚直敢直言，自萧、曹皆卑下之"
         }
       ],
       "relatedBeatIds": [
@@ -5123,7 +5344,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "熊心",
@@ -5213,6 +5435,11 @@
           "kind": "ally",
           "label": "同盟",
           "note": "义帝遇弑江中后，洛阳新城三老董公倡议汉王素服发丧讨弑君之贼，令义帝之名成为天下伐楚义旗"
+        },
+        {
+          "targetId": "gong_ao",
+          "kind": "monarch_minister",
+          "label": "原为义帝柱国，受项羽封临江王后，前206年冬反奉羽密令参与弑杀义帝"
         }
       ],
       "relatedBeatIds": [
@@ -5226,7 +5453,10 @@
         "tj_v009_b04",
         "tj_v009_b05",
         "tj_v009_b06",
-        "tj_v009_b07"
+        "tj_v009_b07",
+        "tj_v010_b02",
+        "tj_v010_b06",
+        "tj_v010_b07"
       ]
     },
     {
@@ -5246,7 +5476,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "范增"
@@ -5299,13 +5530,29 @@
           "kind": "colleague",
           "label": "授计舞剑",
           "note": "前206年十二月鸿门宴上，范增见项羽不应举玦，出帐急召项庄入前为寿并请以剑舞击沛公于坐"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "colleague",
+          "label": "同为西楚股肱骨鲠之臣，前204年同遭陈平黄金反间之计"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "colleague",
+          "label": "同列项羽骨鲠重臣，前204年同遭陈平反间，一愤死于道、一见疑失任"
+        },
+        {
+          "targetId": "zhou_yin",
+          "kind": "colleague",
+          "label": "同列项羽四大骨鲠重臣，前204年春同为陈平反间策针对之核心"
         }
       ],
       "relatedBeatIds": [
         "tj_v008_b03",
         "tj_v008_b05",
         "tj_v009_b02",
-        "tj_v009_b03"
+        "tj_v009_b03",
+        "tj_v010_b04"
       ]
     },
     {
@@ -5324,7 +5571,8 @@
         "卿子冠军"
       ],
       "activeVolumes": [
-        8
+        8,
+        10
       ],
       "autoMatchForms": [
         "宋义"
@@ -5373,12 +5621,19 @@
           "targetId": "zhang_han",
           "label": "统楚军北上救赵对阵章邯秦军，主「先斗秦赵、承其敝」，坐观巨鹿四十余日不进",
           "kind": "rival"
+        },
+        {
+          "targetId": "bian_zhuangzi",
+          "kind": "commentary",
+          "label": "卷十荀悦史论评宋义安阳待秦赵之毙虽与「卞庄刺虎」同说，然秦楚势不并立、呼吸成变，实属「同事而异势」"
         }
       ],
       "relatedBeatIds": [
         "tj_v008_b05",
         "tj_v008_b06",
-        "tj_v008_b07"
+        "tj_v008_b07",
+        "tj_v010_b03",
+        "tj_v010_b07"
       ]
     },
     {
@@ -5398,7 +5653,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "英布",
@@ -5462,6 +5718,31 @@
           "kind": "ally",
           "label": "同盟",
           "note": "彭城战后英布称病不佐楚而遭项羽诮让，随何奉汉王命携二十人往使九江，终说动英布叛楚归汉"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "rival",
+          "label": "汉五年尝合击项羽；前196年淮南王英布举兵反汉东击荆国，荆王刘贾败走富陵遇害"
+        },
+        {
+          "targetId": "yuan_sheng",
+          "kind": "ally",
+          "label": "汉王从辕生策出军宛、叶间，九江王黥布随汉王同行收兵并坚壁牵制项羽主力"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "rival",
+          "label": "叛楚归汉后遭龙且与项声率军攻破九江，只身间行投汉"
+        },
+        {
+          "targetId": "xiang_sheng",
+          "kind": "rival",
+          "label": "叛楚后遭项声与龙且统兵攻九江，兵败走汉"
+        },
+        {
+          "targetId": "gong_ao",
+          "kind": "ally",
+          "label": "同受西楚分封，前206年冬共奉项羽密令与吴芮联手击杀义帝于江中"
         }
       ],
       "relatedBeatIds": [
@@ -5471,7 +5752,10 @@
         "tj_v009_b02",
         "tj_v009_b03",
         "tj_v009_b06",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b02",
+        "tj_v010_b04",
+        "tj_v010_b10"
       ]
     },
     {
@@ -5535,6 +5819,11 @@
           "targetId": "liu_bang",
           "label": "前207年秋遣别将梅鋗北上南阳，于胡阳遇沛公刘邦并偕攻降析、郦，助沛公叩关入秦",
           "kind": "ally"
+        },
+        {
+          "targetId": "gong_ao",
+          "kind": "ally",
+          "label": "同为西楚所封江南诸侯王，前206年冬共奉项羽密令与英布截击义帝"
         }
       ],
       "relatedBeatIds": [
@@ -5561,7 +5850,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "彭越"
@@ -5599,12 +5889,40 @@
           "kind": "rival",
           "label": "击杀济北王",
           "note": "前206年秋七月，彭越受齐王田荣将军印自巨野发兵攻济北，阵斩济北王田安"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "ally",
+          "label": "前204年八月汉遣卢绾、刘贾将兵二万渡白马津入楚地，佐彭越焚烧楚军积聚、袭扰梁楚后方"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "ally",
+          "label": "前204年八月刘贾渡白马津入楚佐彭越烧楚积聚，遇楚兵辄坚壁与越相保，助越攻下梁地十七城"
+        },
+        {
+          "targetId": "zheng_zhong",
+          "kind": "ally",
+          "label": "前204年八月郎中郑忠说止汉王轻战，促成汉遣刘贾、卢绾渡白马津佐彭越烧楚积聚、徇下梁十七城"
+        },
+        {
+          "targetId": "xiang_sheng",
+          "kind": "rival",
+          "label": "前204年夏五月渡睢水与项声、薛公战于下邳，大破楚军并斩杀薛公"
+        },
+        {
+          "targetId": "xue_gong_chu",
+          "kind": "rival",
+          "label": "前204年夏五月渡睢水与项声、薛公战于下邳，大破楚师并杀薛公"
         }
       ],
       "relatedBeatIds": [
         "tj_v008_b07",
         "tj_v009_b04",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b05",
+        "tj_v010_b06",
+        "tj_v010_b08"
       ]
     },
     {
@@ -5624,7 +5942,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "郦食其"
@@ -5679,12 +5998,20 @@
           "kind": "colleague",
           "label": "同僚",
           "note": "前205年八月郦食其奉命说魏豹不听，归报魏大将乃柏直，韩信哂称「竖子耳」遂挥师渡河灭魏"
+        },
+        {
+          "targetId": "kuai_tong",
+          "kind": "rival",
+          "label": "郦食其甫以三寸之舌说下齐国，蒯彻激说韩信渡河袭破历下，终致齐王田广怒烹郦生"
         }
       ],
       "relatedBeatIds": [
         "tj_v008_b07",
         "tj_v008_b10",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b03",
+        "tj_v010_b06",
+        "tj_v010_b07"
       ]
     },
     {
@@ -5740,6 +6067,11 @@
           "targetId": "li_yiji",
           "label": "前207年九月同受命往说峣关秦将啗以利，秦将果欲连和，为沛公乘懈破蓝田创造战机",
           "kind": "colleague"
+        },
+        {
+          "targetId": "hou_gong",
+          "kind": "successor",
+          "label": "陆贾先奉使请太公于楚而项羽不听，汉王乃改遣侯公往说，终成鸿沟归质之功"
         }
       ],
       "relatedBeatIds": [
@@ -6185,7 +6517,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "赵歇",
@@ -6271,6 +6604,11 @@
           "kind": "monarch_minister",
           "label": "复赵守代",
           "note": "前206—前205年夏说佐陈余借齐兵迎复赵王歇，并任代相国守卫代地，后九月败禽于阏与"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "monarch_minister",
+          "label": "赵国广武君李左车谋以奇兵断汉粮道保赵，因陈余拒谏未行，井陉兵败赵王歇被擒"
         }
       ],
       "relatedBeatIds": [
@@ -6279,7 +6617,8 @@
         "tj_v008_b07",
         "tj_v009_b03",
         "tj_v009_b04",
-        "tj_v009_b06"
+        "tj_v009_b06",
+        "tj_v010_b01"
       ]
     },
     {
@@ -6436,7 +6775,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "韩成",
@@ -6504,7 +6844,8 @@
         "tj_v008_b08",
         "tj_v009_b02",
         "tj_v009_b03",
-        "tj_v009_b04"
+        "tj_v009_b04",
+        "tj_v010_b07"
       ]
     },
     {
@@ -6524,7 +6865,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "魏豹"
@@ -6601,6 +6943,11 @@
           "kind": "rival",
           "label": "从汉虏卬",
           "note": "前205年三月西魏王魏豹降汉并率兵东从汉王，协同攻下河内、生虏殷王司马卬"
+        },
+        {
+          "targetId": "cong_gong",
+          "kind": "rival",
+          "label": "留守荥阳时，遭周苛与枞公忌为「反国之王难与守城」，遂被二人合谋诛杀"
         }
       ],
       "relatedBeatIds": [
@@ -6610,7 +6957,9 @@
         "tj_v009_b07",
         "tj_v009_b08",
         "tj_v009_b09",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b01",
+        "tj_v010_b04"
       ]
     },
     {
@@ -6726,7 +7075,8 @@
       "activeVolumes": [
         7,
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "田横"
@@ -6763,12 +7113,29 @@
           "kind": "monarch_minister",
           "label": "立侄拒楚",
           "note": "前205年夏四月，田横收散卒数万起城阳，立兄田荣之子田广为齐王以拒西楚，牵制项羽主力"
+        },
+        {
+          "targetId": "tian_guang_qi",
+          "kind": "colleague",
+          "label": "同为齐国田氏柱石，横任相国、光任守相，临淄失守后分走博阳与城阳抗汉"
+        },
+        {
+          "targetId": "tian_ji_qi",
+          "kind": "colleague",
+          "label": "齐田氏宗室大将，临淄破后与横分据胶东、博阳抗汉，终战死于曹参之手"
+        },
+        {
+          "targetId": "tian_xi",
+          "kind": "monarch_minister",
+          "label": "齐田氏将领，前203年十一月田横嬴下败走后，田吸据千乘继续抗汉，终为灌婴斩杀"
         }
       ],
       "relatedBeatIds": [
         "tj_v007_b18",
         "tj_v008_b04",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b07",
+        "tj_v010_b08"
       ]
     },
     {
@@ -7032,7 +7399,8 @@
       ],
       "activeVolumes": [
         8,
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "司马欣"
@@ -7084,6 +7452,11 @@
           "targetId": "xiang_yu",
           "label": "前207年七月随章邯于洹水南殷墟盟约降楚，项羽拜司马欣为上将军，统率秦降军为楚前行",
           "kind": "monarch_minister"
+        },
+        {
+          "targetId": "cao_jiu",
+          "kind": "colleague",
+          "label": "早年同为秦狱掾致书救项梁，前203年十月汜水败后同自刭于汜水上"
         }
       ],
       "relatedBeatIds": [
@@ -7093,7 +7466,9 @@
         "tj_v009_b03",
         "tj_v009_b04",
         "tj_v009_b05",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b07",
+        "tj_v010_b08"
       ]
     },
     {
@@ -7375,7 +7750,8 @@
         "齐王 / 楚王 / 淮阴侯"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "韩信"
@@ -7485,12 +7861,71 @@
           "kind": "rival",
           "label": "敌对",
           "note": "前205年九月破魏后挥师北进，于阏与大破代兵禽代相夏说"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "teacher_student",
+          "label": "井陉破赵后悬千金生得广武君，解缚东向坐而师事之，纳其「先声后实」策传檄不战定燕"
+        },
+        {
+          "targetId": "kuai_tong",
+          "kind": "guest_advisor",
+          "label": "听蒯彻激说渡河袭齐破历下；定齐为王后，彻再三力劝三分天下鼎足而居，信感汉恩犹豫谢却"
+        },
+        {
+          "targetId": "yuan_sheng",
+          "kind": "ally",
+          "label": "辕生献出武关南调项羽主力之计，为河北韩信安辑赵地、连结燕齐赢得宝贵战略时机"
+        },
+        {
+          "targetId": "baili_xi",
+          "kind": "commentary",
+          "label": "井陉破赵后援引「百里奚居虞而虞亡、在秦而秦霸」之典诚聘广武君李左车，申明贤才系于用与不用"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "rival",
+          "label": "前203年十一月于潍水设沙囊壅水之计佯退诱敌，决水大破楚军并阵斩龙且"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "ally",
+          "label": "楚营故交；楚亡后昧投奔楚王韩信，前201年云梦之会前昧怒斥信而自刭"
+        },
+        {
+          "targetId": "wu_she",
+          "kind": "ally",
+          "label": "前203年武涉奉项羽命来劝反汉三分天下，韩信以汉王解衣推食之恩谢绝之"
+        },
+        {
+          "targetId": "tian_guang_qi",
+          "kind": "rival",
+          "label": "前203年十月袭破历下入临淄，迫齐守相田光退走城阳，潍水既捷遂命灌婴追获之"
+        },
+        {
+          "targetId": "hua_wushang",
+          "kind": "rival",
+          "label": "前203年冬十月乘齐撤备渡河奔袭，击破华无伤、田解历下重兵，直取临淄"
+        },
+        {
+          "targetId": "tian_jie",
+          "kind": "rival",
+          "label": "前203年冬十月乘齐军撤备突袭历下，击破田解、华无伤所部，直捣临淄"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b04",
         "tj_v009_b08",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b01",
+        "tj_v010_b03",
+        "tj_v010_b04",
+        "tj_v010_b05",
+        "tj_v010_b06",
+        "tj_v010_b07",
+        "tj_v010_b08",
+        "tj_v010_b09",
+        "tj_v010_b10"
       ],
       "upstreamPersonKey": "hanxin"
     },
@@ -7510,7 +7945,8 @@
         "曲逆侯 / 汉左丞相"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "陈平"
@@ -7574,11 +8010,34 @@
           "kind": "recommended",
           "label": "受荐",
           "note": "经魏无知引荐归汉拜都尉、护军中尉"
+        },
+        {
+          "targetId": "ji_xin",
+          "kind": "colleague",
+          "label": "前204年五月荥阳突围协同设谋，陈平夜出女子二千余人于东门，纪信乘王车假降诳楚救出汉王"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "rival",
+          "label": "前204年纵四万斤金行反间于楚，首指龙且与亚父、钟离昩、周殷为楚骨鲠"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "rival",
+          "label": "前204年春行四万斤金反间，专造钟离昩等欲合汉灭项分地之谣以疑项羽"
+        },
+        {
+          "targetId": "zhou_yin",
+          "kind": "rival",
+          "label": "前204年献四万斤金反间策，列周殷为项羽四大骨鲠之臣而离间之"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b07",
-        "tj_v009_b09"
+        "tj_v009_b09",
+        "tj_v010_b04",
+        "tj_v010_b09",
+        "tj_v010_b10"
       ]
     },
     {
@@ -7597,6 +8056,7 @@
         "舞阳侯 / 左丞相"
       ],
       "activeVolumes": [
+        7,
         9
       ],
       "autoMatchForms": [
@@ -7681,6 +8141,11 @@
           "kind": "kin",
           "label": "姻亲：娶吕后之妹吕媭为妻，与高祖刘邦为连襟，属丰沛勋戚重臣",
           "note": "吕后妹夫，丰沛勋戚"
+        },
+        {
+          "targetId": "ji_xin",
+          "kind": "colleague",
+          "label": "前206年鸿门宴与纪信、夏侯婴、靳彊四人共持剑盾步走护从沛公脱险返霸上"
         }
       ],
       "relatedBeatIds": [
@@ -7784,7 +8249,8 @@
         "颍阴侯 / 太尉 / 汉丞相"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "灌婴"
@@ -7861,12 +8327,23 @@
           "kind": "colleague",
           "label": "前205年八月同佐左丞相韩信东伐魏王豹，汉王许灌婴当冯敬、曹参当项它，果全胜定魏",
           "note": "伐魏之役与曹参分当骑步主力"
+        },
+        {
+          "targetId": "tian_guang_qi",
+          "kind": "rival",
+          "label": "前203年十一月潍水破楚后率军追击，擒获齐守相田光，进而败田横于嬴下"
+        },
+        {
+          "targetId": "tian_xi",
+          "kind": "rival",
+          "label": "前203年十一月嬴下败田横后，乘胜进击千乘斩杀齐将田吸，与曹参共定全齐"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b03",
         "tj_v009_b09",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b08"
       ]
     },
     {
@@ -7885,7 +8362,8 @@
         "汝阴侯"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "夏侯婴",
@@ -7945,12 +8423,18 @@
           "kind": "colleague",
           "label": "前206年十二月鸿门宴沛公脱身独骑，夏侯婴与樊哙、靳彊、纪信持剑盾步走，道芷阳间行护还霸上",
           "note": "鸿门宴同持剑盾步走护主"
+        },
+        {
+          "targetId": "ji_xin",
+          "kind": "colleague",
+          "label": "前206年鸿门宴与纪信、樊哙、靳彊四人同护沛公自郦山间道驰归霸上"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b02",
         "tj_v009_b04",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b05"
       ]
     },
     {
@@ -7969,7 +8453,9 @@
         "平阳侯 / 汉相国"
       ],
       "activeVolumes": [
-        9
+        7,
+        9,
+        10
       ],
       "autoMatchForms": [
         "曹参"
@@ -8036,11 +8522,17 @@
           "kind": "colleague",
           "label": "前209年沛令从萧何、曹参之计遣樊哙召刘季起沛，同为汉初丰沛开国核心武将",
           "note": "同起沛县，丰沛开国勋将"
+        },
+        {
+          "targetId": "tian_ji_qi",
+          "kind": "rival",
+          "label": "前203年十一月率汉军东击胶东，攻破并斩杀齐将田既，与灌婴共定三齐"
         }
       ],
       "relatedBeatIds": [
         "tj_v007_b18",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b08"
       ]
     },
     {
@@ -8185,6 +8677,11 @@
           "kind": "monarch_minister",
           "label": "前205年八月汉王东赴荥阳，命丞相萧何留守关中侍奉太子，制法令、立宗庙社稷并转漕调兵以固根本",
           "note": "前205年八月起由萧何留守关中侍奉辅政"
+        },
+        {
+          "targetId": "zhou_chang",
+          "kind": "monarch_minister",
+          "label": "高祖欲易储之际，御史大夫周昌廷谏「期期不奉诏」，竭力保卫太子刘盈储位"
         }
       ],
       "relatedBeatIds": [
@@ -8208,7 +8705,8 @@
         "西汉临朝称制执政者"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "吕雉",
@@ -8280,11 +8778,22 @@
           "kind": "kin",
           "label": "翁媳",
           "note": "刘邦之妻与公公刘太公，彭城之败同陷楚军"
+        },
+        {
+          "targetId": "zhou_chang",
+          "kind": "ally",
+          "label": "感周昌廷争「期期不奉诏」力保太子刘盈之恩而跪谢之，后因赵王如意事与昌政见相左"
+        },
+        {
+          "targetId": "hou_gong",
+          "kind": "ally",
+          "label": "前203年九月因汉使侯公说动项羽议和，吕后与太公终得自楚营归汉"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b05",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b10"
       ]
     },
     {
@@ -8303,7 +8812,8 @@
         "汉御史大夫"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "周苛"
@@ -8350,10 +8860,28 @@
           "kind": "rival",
           "label": "前206年拜汉御史大夫佐汉抗楚，日后留守荥阳城陷被执，斥骂项羽拒降而遭烹杀",
           "note": "后留守荥阳城陷骂项羽遭烹"
+        },
+        {
+          "targetId": "ji_xin",
+          "kind": "colleague",
+          "label": "前204年五月纪信乘王车诳楚掩护汉王脱险，周苛留守荥阳城陷亦骂羽被烹，同称汉初殉节双烈"
+        },
+        {
+          "targetId": "cong_gong",
+          "kind": "colleague",
+          "label": "前204年五月同受命留守荥阳，合谋先诛反国之王魏豹；六月城陷，周苛骂羽被烹，枞公并遇害"
+        },
+        {
+          "targetId": "zhou_chang",
+          "kind": "kin",
+          "label": "从兄弟：周苛之从弟，同为泗水卒史归汉；前204年周苛守荥阳殉节后，次年周昌由中尉嗣任御史大夫"
         }
       ],
       "relatedBeatIds": [
-        "tj_v009_b05"
+        "tj_v009_b05",
+        "tj_v010_b04",
+        "tj_v010_b05",
+        "tj_v010_b10"
       ]
     },
     {
@@ -8372,7 +8900,8 @@
         "护军中尉（后任）"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "随何"
@@ -8415,7 +8944,8 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b02"
       ]
     },
     {
@@ -8500,7 +9030,8 @@
         "汉初异姓韩王"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "韩王信"
@@ -8553,10 +9084,17 @@
           "kind": "ally",
           "label": "张良五世相韩初辅韩王成；成遇害良归汉后，汉王别立故韩襄王孙信为韩王以收故韩人心",
           "note": "同系故韩复国脉络，韩成遇害后复立韩王"
+        },
+        {
+          "targetId": "cong_gong",
+          "kind": "colleague",
+          "label": "前204年五月同受汉王命留守荥阳孤城，六月城陷枞公见杀而韩王信被楚军所虏"
         }
       ],
       "relatedBeatIds": [
-        "tj_v009_b06"
+        "tj_v009_b06",
+        "tj_v010_b04",
+        "tj_v010_b05"
       ]
     },
     {
@@ -8650,7 +9188,8 @@
         "射阳侯"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "项伯"
@@ -8716,7 +9255,9 @@
       ],
       "relatedBeatIds": [
         "tj_v009_b02",
-        "tj_v009_b03"
+        "tj_v009_b03",
+        "tj_v010_b02",
+        "tj_v010_b07"
       ]
     },
     {
@@ -8924,6 +9465,11 @@
           "targetId": "zhao_xie",
           "label": "前207年率燕师随项羽北上救援巨鹿，助解赵王歇之围，遂以此功得封燕王",
           "kind": "ally"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "rival",
+          "label": "广武君献「先声后实」传檄威慑之计，韩信从之遣使使燕，燕王臧荼遂从风而靡"
         }
       ],
       "relatedBeatIds": [
@@ -9328,7 +9874,8 @@
         "复立齐王"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "田广"
@@ -9365,10 +9912,48 @@
           "targetId": "tian_fu",
           "label": "族兄弟：故齐王田儋子田巿之从弟；田荣杀田巿自立而败死，田横旋拥立田荣子广复承齐祚",
           "kind": "kin"
+        },
+        {
+          "targetId": "kuai_tong",
+          "kind": "rival",
+          "label": "齐王田广甫纳郦生言罢历下守备，蒯彻激韩信乘隙袭破历下直取临淄，致田广烹郦生而东走败亡"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "ally",
+          "label": "临淄失守后走高密向楚求救，与龙且合军潍水抗汉，龙且战死后逃亡被虏"
+        },
+        {
+          "targetId": "tian_guang_qi",
+          "kind": "monarch_minister",
+          "label": "齐国守相，临淄破后走城阳谋再举，潍水之败后为汉将灌婴追获"
+        },
+        {
+          "targetId": "tian_ji_qi",
+          "kind": "monarch_minister",
+          "label": "齐国将军，临淄失守后率军扼守胶东，潍水战后为汉将曹参击杀"
+        },
+        {
+          "targetId": "hua_wushang",
+          "kind": "monarch_minister",
+          "label": "遣其与田解屯重兵于历下距汉，后听郦食其言罢备，致历下军为韩信袭破"
+        },
+        {
+          "targetId": "tian_jie",
+          "kind": "monarch_minister",
+          "label": "命其与华无伤将重兵屯历下距汉，旋纳郦食其和议罢备，致历下军溃"
+        },
+        {
+          "targetId": "tian_xi",
+          "kind": "monarch_minister",
+          "label": "齐国将领，广于城阳被虏后，田吸仍守千乘抗汉，旋为灌婴进击斩杀"
         }
       ],
       "relatedBeatIds": [
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b06",
+        "tj_v010_b07",
+        "tj_v010_b08"
       ]
     },
     {
@@ -9435,7 +10020,8 @@
         "代国相国"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "夏说"
@@ -9488,7 +10074,8 @@
       "relatedBeatIds": [
         "tj_v009_b04",
         "tj_v009_b06",
-        "tj_v009_b10"
+        "tj_v009_b10",
+        "tj_v010_b01"
       ]
     },
     {
@@ -9506,7 +10093,8 @@
         "太上皇"
       ],
       "activeVolumes": [
-        9
+        9,
+        10
       ],
       "autoMatchForms": [
         "刘太公"
@@ -9551,11 +10139,1995 @@
           "kind": "kin",
           "label": "翁媳",
           "note": "刘邦之父与妻吕雉，彭城之败同为项羽所获质于楚军"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "ally",
+          "label": "丰邑中阳里故交卢氏之子，与刘邦同年同月同日生，两家素相友善"
+        },
+        {
+          "targetId": "hou_gong",
+          "kind": "ally",
+          "label": "前203年九月赖汉使侯公游说项羽订立鸿沟之约，刘太公始得自楚军获释归汉"
         }
       ],
       "relatedBeatIds": [
         "tj_v009_b05",
-        "tj_v009_b08"
+        "tj_v009_b08",
+        "tj_v010_b07",
+        "tj_v010_b10"
+      ]
+    },
+    {
+      "id": "li_zuoche",
+      "canonicalName": "李左车",
+      "surname": "李",
+      "givenName": "左车",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dai",
+      "factionLabel": "赵 / 代 → 汉 · 广武君 / 兵家谋士",
+      "activeSpan": "前204年前后活跃（赵名将李牧之孙，封广武君）",
+      "roles": [
+        "赵国广武君",
+        "兵家谋士",
+        "韩信宾师"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "李左车",
+        "广武君"
+      ],
+      "aliases": [
+        {
+          "name": "广武君",
+          "kind": "title_name",
+          "note": "赵封号广武君，卷十井陉之战及韩信解缚师事问策节多以封号称之"
+        }
+      ],
+      "summary": "战国末赵国名将武安君李牧之孙，秦末仕赵，封广武君，以深通兵略著称。前204年（汉高帝三年）冬十月，汉将韩信、张耳率兵数万东下井陉击赵，赵王歇与成安君陈余聚兵二十万守井陉口。李左车洞察汉军去国远斗、井陉道狭车不得方轨而粮运在后之虚实，向陈余献计：请假奇兵三万人由间路绝汉辎重，而陈余深沟高垒勿与战，使汉军前不得斗、退不得还、野无所掠，不出十日可致韩信、张耳首级于麾下，否则必为二子所擒。然陈余自矜义兵、不用诈谋奇计，竟拒而不纳。韩信遣间谍探知赵不用广武君策，大喜过望，遂敢引兵下井陉，以背水阵、轻骑拔帜立赤帜奇谋大破赵军，斩陈余于泜水上，擒赵王歇。战后韩信悬千金募生得广武君，既缚致麾下，亲解其缚、请东向坐而师事之，援引「百里奚居虞而虞亡、在秦而秦霸」之典诚心请教北伐燕、东伐齐之策。李左车遂献「以长击短、先声后实」大计：指出汉军虽威震天下而众劳卒疲，若顿兵燕坚城之下则情见势屈、齐必距境自强；莫如按甲休兵、镇抚赵民、牛酒飨士，北首燕路而遣辩士奉咫尺之书暴其所长于燕；燕必不敢不从，燕已从而东临齐，虽有智者亦莫知为齐计。韩信大服从其策，果传檄不战下燕，奠定北路平燕灭齐之全局。",
+      "scholarlyNotes": "将门世系与「先声后实」兵略：据《新唐书·宰相世系表》等谱牒及注家考证，广武君李左车为战国四大名将之一赵武安君李牧之孙，其井陉「奇兵绝粮、深沟高垒」之谋，深得李牧守雁门、拒秦师之稳健兵法神髓。卷十井陉节李左车为韩信所陈「善用兵者，不以短击长而以长击短」「兵固有先声而后实者」，精准分辨战略威望之「长」与疲师攻坚之「短」，以心理威慑与政治安抚代血战攻城，堪称古代兵法不战屈人之典范。",
+      "clan": {
+        "surname": "李氏（赵人，柏仁将门之后）",
+        "lineage": "赵武安君李牧之孙 · 赵广武君 · 韩信宾师",
+        "father": "李牧（祖父·赵武安君）",
+        "children": [],
+        "teachers": [],
+        "disciples": [
+          "韩信（井陉战后解缚东向坐而师事之）"
+        ]
+      },
+      "relations": [
+        {
+          "targetId": "li_mu",
+          "kind": "kin",
+          "label": "祖孙：战国末赵国名将武安君李牧之孙，深承家传兵略，井陉献奇兵绝粮、坚壁勿战之策"
+        },
+        {
+          "targetId": "chen_yu",
+          "kind": "guest_advisor",
+          "label": "前204年十月井陉之战献奇兵三万绝汉辎重之计，成安君陈余自称义兵拒而不纳，终致大败斩于泜水"
+        },
+        {
+          "targetId": "zhao_xie",
+          "kind": "monarch_minister",
+          "label": "仕赵封广武君，井陉之役为赵谋拒汉师，策不见用而赵军覆没、赵王歇被擒"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "teacher_student",
+          "label": "井陉战后韩信悬千金生得之，亲解其缚、东向坐而师事之，遂献「先声后实」按甲传檄定燕之策"
+        },
+        {
+          "targetId": "zhang_er",
+          "kind": "rival",
+          "label": "井陉之战谋截断张耳、韩信粮道；赵破归信后献策镇抚赵地，韩信因请以张耳王赵"
+        },
+        {
+          "targetId": "zang_tu",
+          "kind": "rival",
+          "label": "献「先声后实」传檄威慑之策，韩信遣使使燕，促燕王臧荼从风而靡、归附于汉"
+        },
+        {
+          "targetId": "baili_xi",
+          "kind": "commentary",
+          "label": "韩信援引「百里奚居虞而虞亡、在秦而秦霸」之典礼聘广武君，终促其释怀献下燕齐大计"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b01"
+      ]
+    },
+    {
+      "id": "kuai_tong",
+      "canonicalName": "蒯彻",
+      "surname": "蒯",
+      "givenName": "彻",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "燕 / 赵 → 汉 · 辩士 / 韩信谋客",
+      "activeSpan": "前209—前196前后活跃（范阳人，本名彻，《汉书》避讳作通）",
+      "roles": [
+        "范阳辩士",
+        "韩信谋客",
+        "纵横策士"
+      ],
+      "activeVolumes": [
+        7,
+        10
+      ],
+      "autoMatchForms": [
+        "蒯彻",
+        "蒯通"
+      ],
+      "aliases": [
+        {
+          "name": "蒯通",
+          "kind": "taboo_or_variant",
+          "note": "本名蒯彻，东汉班固撰《汉书》避汉武帝刘彻讳，改书为「蒯通」"
+        },
+        {
+          "name": "蒯生",
+          "kind": "short_name",
+          "note": "卷十汉四年说齐王韩信三分天下鼎足而居节，文中互称「蒯彻」「蒯生」"
+        }
+      ],
+      "summary": "范阳（今河北定兴南）人，秦汉之际最具纵横锋芒之辩士，本名彻，后世因《汉书》避汉武帝讳亦称「蒯通」。前209年（秦二世元年）秋，陈胜部将武臣（武信君）徇赵北击范阳，蒯彻往说武信君，劝其勿如前十城诛杀秦吏，而以侯印、朱轮华毂礼迎畏死而贪之范阳令徐公，令燕赵边城望风归降；武臣从之，燕赵不战以城下者三十余城。楚汉相争之际，蒯彻游事汉将韩信。前204年（汉高帝三年）秋，汉使郦食其已凭三寸之舌说下齐王田广，齐罢历下守备；韩信引兵东至平原闻讯欲止，蒯彻遂激说韩信：将军受诏击齐，汉独发间使下齐而无诏止将军，岂可为将数岁反不如一竖儒伏轼下七十余城之功？韩信然其言，遂渡河袭破历下军、直取临淄，致齐王怒烹郦食其。前203年（汉高帝四年）春，韩信既斩龙且、平定齐地封齐王，楚使武涉往说韩信反汉联楚未果；蒯彻深察楚汉两主之命皆悬于韩信，遂托相人之术进说「相君之面，不过封侯，又危不安；相君之背，贵乃不可言」，力陈「勇略震主者身危，功盖天下者不赏」「野兽尽而猎狗烹」之理，举张耳与陈余刎颈相杀、大夫种存越见诛为鉴，再三切劝韩信「参分天下，鼎足而居」，警以「天与弗取，反受其咎；时至不行，反受其殃」。韩信犹感汉王解衣推食之恩、自恃功高不忍倍汉，遂辞谢不从。蒯彻知说不行，恐祸及己，乃辞去佯狂为巫。日后韩信临刑叹悔不用其计，高祖捕彻欲烹，彻以「跖之狗吠尧，各为其主」从容自辩，竟获赦免。",
+      "scholarlyNotes": "避讳异名与纵横余响：《资治通鉴》卷七范阳说武臣节胡三省注特辨「蒯彻，即蒯通，班《书》避武帝讳，改『彻』为『通』」，并据《左传》晋大夫蒯得考蒯氏音丘怪翻；司马光编《通鉴》依《史记》复书本名「蒯彻」。卷十蒯彻先激韩信袭齐酿郦生被烹之变，继于武涉既去后两度进「三分天下」长篇纵横大论，直剖功臣「勇略震主」之专制宿命，词气纵横捭阖、警句迭出，为战国纵横之学在秦汉之际的最后绝响。",
+      "clan": {
+        "surname": "蒯氏（范阳人，古晋大夫蒯得之后）",
+        "lineage": "范阳辩士 · 秦末说武信君下燕赵三十余城 · 楚汉间为韩信谋客",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_xin",
+          "kind": "guest_advisor",
+          "label": "先于平原激说韩信无止诏遂渡河袭齐，复以相面背之术两度苦劝齐王韩信三分天下鼎足而居，信犹豫谢却，彻乃佯狂为巫"
+        },
+        {
+          "targetId": "wu_chen",
+          "kind": "guest_advisor",
+          "label": "前209年秋说武信君武臣以侯印礼迎范阳令徐公，促燕赵三十余城不战而降"
+        },
+        {
+          "targetId": "li_yiji",
+          "kind": "rival",
+          "label": "前204年郦食其已说下齐国，蒯彻激说韩信渡河袭破历下，致使齐王田广疑郦生卖己而烹杀之"
+        },
+        {
+          "targetId": "tian_guang",
+          "kind": "rival",
+          "label": "齐王田广方纳郦生之言罢历下守备，蒯彻激韩信乘隙渡河突袭临淄，致田广烹郦生、东走高密旋败亡"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "rival",
+          "label": "力劝手握强齐之韩信背汉三分天下、鼎足而居；日后虽以韩信临刑之言被捕，终以「跖狗吠尧」自辩获赦"
+        },
+        {
+          "targetId": "wu_she",
+          "kind": "colleague",
+          "label": "前203年楚使武涉游说韩信反汉连楚既去，蒯彻随即进「三分天下」之策，先后共指韩信握天下之权"
+        },
+        {
+          "targetId": "zhang_er",
+          "kind": "commentary",
+          "label": "说韩信三分天下时，举常山王张耳与陈余刎颈之交卒相禽于泜水为例，警醒人心难测、忠信难固"
+        },
+        {
+          "targetId": "chen_yu",
+          "kind": "commentary",
+          "label": "引张耳、陈余布衣至欢终因多欲头足异处之鉴，力谏韩信勿恃汉王厚遇而不虑身危"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v007_b18",
+        "tj_v010_b06",
+        "tj_v010_b09"
+      ]
+    },
+    {
+      "id": "ji_xin",
+      "canonicalName": "纪信",
+      "surname": "纪",
+      "givenName": "信",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 将军 / 殉节忠臣",
+      "activeSpan": "？—前204（鸿门护驾，汉三年五月荥阳诳楚殉难）",
+      "roles": [
+        "汉军将军",
+        "鸿门护驾四将之一",
+        "荥阳诳楚殉节忠臣"
+      ],
+      "activeVolumes": [
+        9,
+        10
+      ],
+      "autoMatchForms": [
+        "纪信"
+      ],
+      "aliases": [
+        {
+          "name": "将军纪信",
+          "kind": "title_name",
+          "note": "卷十汉三年五月荥阳危急节书「将军纪信言于汉王」"
+        }
+      ],
+      "summary": "汉王刘邦帐下忠烈将领。前206年（汉高帝元年）十二月鸿门宴危局中，沛公托词如厕脱身独骑，自郦山间道驰归霸上，纪信与樊哙、夏侯婴、靳彊四人持剑盾步走护从，使沛公得以安返军营。前204年（汉高帝三年）夏四月，项羽率楚军急围汉王于荥阳，侵夺甬道致汉军乏食，城陷在即；虽经陈平施反间计疑走亚父范增，而重围未解。五月，将军纪信挺身请命于汉王曰：「事急矣！臣请诳楚，王可以间出。」于是陈平夜出女子二千余人于东门，楚军四面击之；纪信则乘汉王车驾，张黄屋、建左纛，扬言「食尽，汉王降」。楚军闻之皆高呼万岁，争趋城东观望，西门防守顿弛。汉王遂得与数十骑自西门遁去，留韩王信、周苛、魏豹、枞公守荥阳。项羽既见纪信，惊问「汉王安在」，纪信从容对曰「已出去矣」。项羽大怒，遂下令烧杀纪信。纪信以身代主、从容赴火，为汉室保全统帅中枢，成楚汉争霸史上最为壮烈之死节典范。",
+      "scholarlyNotes": "乘舆仪仗与殉节祀典：卷十汉三年五月载纪信「乘王车，黄屋，左纛」，胡三省引古注详考「黄屋」为天子车驾黄缯盖里、「左纛」为衡左牦牛尾大羽葆，盖借帝王仪仗以乱楚军视听。纪信与同役守荥阳骂羽被烹之周苛并称汉初死节双烈；然纪信身殉汉业而史籍未载其后受封，后世郑州、荥阳等地历代立庙奉祀，甚或尊为城隍，以彰其忠义。",
+      "clan": {
+        "surname": "纪氏",
+        "lineage": "汉初将军 · 鸿门护驾 · 荥阳乘王车假降诳楚烧死殉节",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "monarch_minister",
+          "label": "前206年鸿门宴持剑盾步走护沛公脱归霸上；前204年五月荥阳危急，乘王车假降诳楚，掩护汉王自西门遁脱"
+        },
+        {
+          "targetId": "chen_ping",
+          "kind": "colleague",
+          "label": "前204年五月荥阳突围协同配合，陈平夜出女子二千余人诱楚于东门，纪信乘王车假降诳楚"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "rival",
+          "label": "乘汉王车黄屋左纛诳称汉王降，诱楚兵尽趋城东；既见项羽直告汉王已出，遭羽怒而烧杀"
+        },
+        {
+          "targetId": "fan_kuai",
+          "kind": "colleague",
+          "label": "前206年鸿门宴与樊哙、夏侯婴、靳彊四人共持剑盾步走护从沛公脱险返霸上"
+        },
+        {
+          "targetId": "xiahou_ying",
+          "kind": "colleague",
+          "label": "前206年鸿门宴与夏侯婴、樊哙、靳彊四人同护沛公自郦山间道驰归霸上"
+        },
+        {
+          "targetId": "zhou_ke",
+          "kind": "colleague",
+          "label": "前204年五月纪信诳楚掩护汉王脱险后，周苛受命留守荥阳，城陷亦骂羽被烹，并称汉初殉节忠臣"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v009_b02",
+        "tj_v010_b04"
+      ]
+    },
+    {
+      "id": "cong_gong",
+      "canonicalName": "枞公",
+      "surname": "枞",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 荥阳守将 / 殉节臣",
+      "activeSpan": "？—前204（汉三年留守荥阳，诛魏豹，城陷殉难）",
+      "roles": [
+        "汉军将领",
+        "荥阳留守守将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "枞公"
+      ],
+      "aliases": [],
+      "summary": "汉王刘邦帐下将领，史佚其名，称「枞公」。前204年（汉高帝三年）夏五月，楚军急围荥阳，将军纪信乘王车诳楚，汉王刘邦得以数十骑自西门突围而出，入关收兵；临行命韩王信、御史大夫周苛、故魏王魏豹与枞公共同留守荥阳以牵制楚军主力。魏豹前曾叛汉附楚，兵败被擒复归汉，周苛与枞公相谋曰：「反国之王，难与守城！」为防孤城危急再生内变，二人遂果断联手诛杀魏豹，据城死守。同年六月，项羽东破彭越后闻汉王复军成皋，乃引精兵西拔荥阳城，生执周苛、枞公与韩王信。项羽欲以三万户上将军招降周苛，周苛大骂不屈惨遭烹杀，项羽并杀枞公，而虏韩王信。枞公虽史传简略，然与周苛同心诛叛、守土死节，成功迟滞楚军主力月余，为汉王重振关东战局赢得生机。",
+      "scholarlyNotes": "姓氏音读与称公旧制：《资治通鉴》卷十汉三年五月书「令韩王信与周苛、魏豹、枞公守荥阳」，胡三省据《姓谱》考「枞」为古姓、读七容翻；秦汉之际对宿将或县令多尊称「公」而不书名，如滕公、董公、终公、薛公、侯公皆然。孤城危局中周苛、枞公先诛反覆之魏豹而后同赴国难，亦为后世兵家守城肃清内患之严峻镜鉴。",
+      "clan": {
+        "surname": "枞氏（史佚其名）",
+        "lineage": "汉军将领 · 留守荥阳诛魏豹，城陷与周苛同殉",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "monarch_minister",
+          "label": "前204年五月汉王突围出荥阳，受命与周苛、韩王信、魏豹留守孤城，六月城陷殉节"
+        },
+        {
+          "targetId": "zhou_ke",
+          "kind": "colleague",
+          "label": "同受命留守荥阳，相谓「反国之王难与守城」而联手诛杀魏豹；六月城陷，周苛被烹、枞公并遇害"
+        },
+        {
+          "targetId": "wei_bao",
+          "kind": "rival",
+          "label": "留守荥阳期间，虑魏豹乃反国之王难与共守危城，与周苛合谋诛杀之"
+        },
+        {
+          "targetId": "han_wang_xin",
+          "kind": "colleague",
+          "label": "前204年五月同受汉王命留守荥阳，六月城破，枞公见杀而韩王信被楚军所虏"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "rival",
+          "label": "死守荥阳抗楚月余，前204年六月项羽西拔荥阳城，烹杀周苛并杀枞公"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b04",
+        "tj_v010_b05"
+      ]
+    },
+    {
+      "id": "zhou_chang",
+      "canonicalName": "周昌",
+      "surname": "周",
+      "givenName": "昌",
+      "courtesyName": "",
+      "posthumousTitle": "悼侯",
+      "factionId": "han_empire",
+      "factionLabel": "秦 → 汉 · 中尉 / 御史大夫 / 汾阴侯",
+      "activeSpan": "？—前192（沛人，汉四年嗣兄周苛拜御史大夫，后为赵相）",
+      "roles": [
+        "故秦泗水卒史",
+        "汉中尉 / 御史大夫",
+        "汾阴侯 / 赵相"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "周昌"
+      ],
+      "aliases": [
+        {
+          "name": "汾阴侯",
+          "kind": "title_name",
+          "note": "汉高帝六年以从起沛、击项籍功封汾阴侯，食邑二千八百户"
+        },
+        {
+          "name": "汾阴悼侯",
+          "kind": "posthumous",
+          "note": "汉惠帝三年（前192年）卒，谥曰悼"
+        }
+      ],
+      "summary": "沛（今江苏沛县）人，汉首任御史大夫周苛之从弟。秦时与从兄周苛同为泗水卒史；沛公刘邦击破泗水守、监，周苛、周昌兄弟遂归附沛公。周昌以职志（掌旗帜）随沛公入关破秦，屡从征伐，汉政权建立后擢任中尉，以耿介刚直、敢于犯颜直谏闻名。前204年（汉高帝三年）六月，从兄周苛死守荥阳、城陷骂项羽被烹；次年（前203年，汉高帝四年），汉王感周苛忠烈并嘉周昌端方强直，遂以中尉周昌嗣任御史大夫，掌副丞相以振朝纲。汉定天下后论功封汾阴侯。周昌为人强力敢直言，自萧何、曹参皆卑下之；尝燕见高祖拥戚姬，口吃直斥「陛下即桀、纣之主也」，高祖笑而容之。高祖晚年欲废太子刘盈而立赵王如意，周昌廷争固谏「臣口不能言，然臣期期知其不可；陛下虽欲废太子，臣期期不奉诏」，终保太子之位；后复出任赵相竭力护卫赵王如意，终以忠直骨鲠垂名西汉史册。",
+      "scholarlyNotes": "兄弟嗣府与中尉官制：《资治通鉴》卷十汉四年特书「是岁，以中尉周昌为御史大夫。昌，苛从弟也」，前后遥应卷九汉元年「以内史沛周苛为御史大夫」及卷十汉三年周苛荥阳殉节诸节。中尉为秦汉掌徼循京师之重职，御史大夫位上卿、掌副宰相；周昌由中尉嗣兄居二府高位，既彰汉王褒恤死节之家，亦见高祖倚重刚直之臣以维系中枢法度。",
+      "clan": {
+        "surname": "周氏（沛人）",
+        "lineage": "故秦泗水卒史 · 御史大夫周苛之从弟 · 嗣任御史大夫、封汾阴侯",
+        "father": "",
+        "children": [
+          "周开方（嗣汾阴侯）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhou_ke",
+          "kind": "kin",
+          "label": "从兄弟：汉首任御史大夫周苛之从弟，同为泗水卒史归汉；前204年周苛守荥阳殉节后，次年周昌由中尉嗣任御史大夫"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "monarch_minister",
+          "label": "从沛公入关破秦，历任中尉、御史大夫，以刚直敢谏著称，后封汾阴侯、徙任赵相"
+        },
+        {
+          "targetId": "xiao_he",
+          "kind": "colleague",
+          "label": "前203年嗣任御史大夫掌副丞相，与丞相萧何共佐汉室中枢，素以刚直为萧、曹所敬惮"
+        },
+        {
+          "targetId": "liu_ying_hui",
+          "kind": "monarch_minister",
+          "label": "高祖晚年欲易储之际，周昌廷谏「臣期期知其不可」「期期不奉诏」，力保太子刘盈储位"
+        },
+        {
+          "targetId": "lv_zhi",
+          "kind": "ally",
+          "label": "吕后感周昌廷争「期期不奉诏」保太子大恩而跪谢之，日后昌相赵护如意遂与吕后政见相左"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b10"
+      ]
+    },
+    {
+      "id": "lu_wan",
+      "canonicalName": "卢绾",
+      "surname": "卢",
+      "givenName": "绾",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 太尉 / 燕王（高祖同日生发小）",
+      "activeSpan": "前256—前194（沛丰邑中阳里人，与刘邦同年同月同日生）",
+      "roles": [
+        "汉军将军 / 太尉",
+        "长安侯",
+        "燕王"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "卢绾"
+      ],
+      "aliases": [
+        {
+          "name": "长安侯",
+          "kind": "title_name",
+          "note": "楚汉相争时拜太尉，封长安侯，常侍中出入卧内，恩宠冠诸功臣"
+        },
+        {
+          "name": "燕王绾",
+          "kind": "title_name",
+          "note": "高帝五年平臧荼后，高祖特立亲信卢绾为燕王，晚年因交通陈豨、匈奴事泄亡入匈奴"
+        }
+      ],
+      "summary": "沛县丰邑中阳里人，父与汉高祖之父刘太公素相友善，卢绾更与刘邦同年同月同日生，两家持羊酒相贺，自幼同里游学、相爱至深；及刘邦为布衣亡匿时，卢绾常随出入上下，恩遇非群臣可比。刘邦起兵沛县后，卢绾以客从入汉中，为将军，常侍中出入卧内，衣被饮食赏赐冠于萧何、曹参。前204年（汉高帝三年）秋八月，汉王夺韩信、张耳军复振，屯小脩武，纳郎中郑忠深堑高垒勿战之计，特遣将军刘贾与卢绾率步卒二万人、骑数百，南渡白马津深入楚地，佐彭越焚烧楚军粮草积聚、破坏项羽后方补给线，有效牵制楚军并助彭越攻下梁地睢阳、外黄等十七城。其后拜太尉，封长安侯；前202年平定燕王臧荼叛乱后，高祖因宠幸特立卢绾为燕王，在诸异姓王中最为亲信。然高祖晚年屡诛异姓诸侯王，卢绾自疑不安，阴与叛将陈豨及匈奴交通；前195年事泄，高祖遣樊哙、周勃击燕，卢绾亡走塞下候高祖病愈欲谢罪，闻高祖崩遂率数千人亡入匈奴，受封东胡卢王，年余卒于胡中。",
+      "scholarlyNotes": "丰沛发小与白马津断粮偏师：卷十汉三年八月「使将军刘贾、卢绾将卒二万人，骑数百，渡白马津，入楚地，佐彭越，烧楚积聚」，乃卢绾在《通鉴》正文之初见。汉王于成皋失守、小脩武初振之际，特委宗室从兄刘贾与同日生挚友卢绾共率二万偏师渡白马津袭楚腹背，正见其对「烧楚积聚、绝敌军食」战略支点之高度倚重。卢绾以布衣至交得封燕王而终亡匈奴，亦折射西汉初年异姓王体制下君臣猜忌之结构性悲剧。",
+      "clan": {
+        "surname": "卢氏（沛县丰邑中阳里人）",
+        "lineage": "丰邑中阳里卢氏 · 父与刘太公相善，与刘邦同年同月同日生",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "monarch_minister",
+          "label": "丰邑中阳里同年同日生挚友，以客从起沛县、侍中亲信；前204年八月受命与刘贾渡白马津入楚烧楚积聚，后拜太尉封燕王"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "colleague",
+          "label": "前204年八月共将步卒二万、骑数百渡白马津深入楚地，佐彭越焚烧楚军积聚、断项羽军食"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "ally",
+          "label": "前204年八月与刘贾渡白马津入楚地，协同游击梁地之彭越焚楚积聚，助越攻下梁十七城"
+        },
+        {
+          "targetId": "zheng_zhong",
+          "kind": "colleague",
+          "label": "前204年八月郎中郑忠说止汉王勿战，汉王从其计遂遣卢绾、刘贾偏师渡白马津袭楚后方"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "rival",
+          "label": "率汉军偏师渡白马津深入楚境焚毁积聚，破坏西楚后方粮草补给"
+        },
+        {
+          "targetId": "liu_taigong",
+          "kind": "ally",
+          "label": "卢绾之父与刘太公世为丰邑中阳里善邻，绾与刘邦同日生，两家持羊酒相贺"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b06"
+      ]
+    },
+    {
+      "id": "liu_jia",
+      "canonicalName": "刘贾",
+      "surname": "刘",
+      "givenName": "贾",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 宗室将军 / 荆王",
+      "activeSpan": "？—前196（汉高祖从父兄，汉三年渡白马津袭楚，汉六年封荆王）",
+      "roles": [
+        "汉宗室将军",
+        "西汉荆王"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "刘贾"
+      ],
+      "aliases": [
+        {
+          "name": "荆王贾",
+          "kind": "title_name",
+          "note": "汉高帝六年（前201年）分故楚地淮东五十三城立为荆王，为汉初首封宗室同姓王之一"
+        }
+      ],
+      "summary": "汉王刘邦宗室从父兄（《史记》称「诸刘，不知其何属」，《汉书》明载为高祖从父兄）。汉元年还定三秦时，刘贾已为将军定塞地；东击项羽，屡任偏师要职。前204年（汉高帝三年）秋八月，汉王于小脩武纳郎中郑忠高垒深堑勿战之计，遣将军刘贾与卢绾将步卒二万人、骑数百，南渡白马津深入楚地，佐助彭越焚烧楚军粮草积聚，以破楚业、绝项羽军食。楚兵闻讯来击刘贾，贾谨守坚壁不肯轻战，而与彭越互为犄角相保，使楚军顾此失彼，彭越遂乘机攻徇梁地、连下睢阳与外黄等十七城。其后刘贾于前202年围寿春、遣使招降楚大司马周殷并合淮南王英布北击项羽，助定垓下；高帝六年（前201年）韩信废为淮阴侯后，高祖分故楚地淮东五十三城立刘贾为荆王，以宗室镇抚东南，与楚王刘交东西屏藩汉室。前196年淮南王英布反汉，挥师东击荆国，刘贾迎战败走富陵，为布军所杀，无后而国除。",
+      "scholarlyNotes": "宗室属籍考辨与坚壁相保之略：《史记·荆燕世家》载「荆王刘贾者，诸刘，不知其何属」，而《汉书·荆燕吴传》径称「高帝从父兄也」，后世史注多两存而主从兄之说。卷十汉三年八月记「楚兵击刘贾，贾辄坚壁不肯与战，而与彭越相保」，正与前文郑忠「高垒深堑勿与战」形成战略呼应——汉军正面深壁耗楚，侧面以刘贾、卢绾配彭越行「烧积聚、坚壁相保」游击消耗战，逐步将项羽拖入粮尽兵疲之绝境。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "汉高祖刘邦从父兄（一说诸刘不知其何属） · 西汉首封荆王",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "kin",
+          "label": "族兄弟：汉王刘邦从父兄（一说诸刘），前204年八月受命与卢绾渡白马津入楚佐彭越烧楚积聚，汉六年封荆王"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "colleague",
+          "label": "前204年八月共将步卒二万、骑数百渡白马津深入楚境，佐彭越烧楚积聚、破项羽后方补给"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "ally",
+          "label": "前204年八月渡白马津入楚佐彭越烧楚积聚，遇楚兵来击辄坚壁不战而与彭越相保，掩护越下梁十七城"
+        },
+        {
+          "targetId": "zheng_zhong",
+          "kind": "colleague",
+          "label": "前204年八月郎中郑忠说止汉王轻战，汉王从之遣刘贾、卢绾偏师渡白马津袭楚后方"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "rival",
+          "label": "深入楚地焚毁粮草积聚、坚壁不战以疲楚师，日后更招降周殷、合攻垓下"
+        },
+        {
+          "targetId": "zhou_yin",
+          "kind": "ally",
+          "label": "汉五年围寿春遣使招降楚大司马周殷，率九江兵迎淮南王英布北击项羽，助破西楚"
+        },
+        {
+          "targetId": "ying_bu",
+          "kind": "rival",
+          "label": "汉五年尝与英布合兵击楚；前196年淮南王英布反汉东击荆国，刘贾迎战败走富陵遇害"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b06"
+      ]
+    },
+    {
+      "id": "zheng_zhong",
+      "canonicalName": "郑忠",
+      "surname": "郑",
+      "givenName": "忠",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 郎中 / 谋士",
+      "activeSpan": "前204年前后活跃（汉王郎中，小脩武献深堑坚壁绝楚粮策）",
+      "roles": [
+        "汉王郎中",
+        "战略谋士"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "郑忠"
+      ],
+      "aliases": [
+        {
+          "name": "郎中郑忠",
+          "kind": "title_name",
+          "note": "卷十汉三年八月书「郎中郑忠说止汉王，使高垒深堑勿与战」"
+        }
+      ],
+      "summary": "汉王刘邦帐下郎中。前204年（汉高帝三年）夏六月，荥阳、成皋相继陷落，汉王单骑北渡黄河入赵壁夺张耳、韩信军，兵势复振。秋八月，汉王引兵临河南向、军于小脩武，急欲渡河再与项羽决战。郎中郑忠洞悉楚军野战锋锐尚盛而粮运漫长之势，及时进谏力止汉王，劝其「高垒深堑勿与战」，避免以新整之师与项羽正面硬拼。汉王深纳其计，遂按兵小脩武深壁固守，改遣将军刘贾、卢绾率步卒二万、骑数百南渡白马津深入楚地，佐助彭越焚烧楚军积聚、断绝项羽军食。此策确立楚汉相持阶段「正面坚壁避锋、侧翼袭扰断粮」的消耗战法，为随后汉军复取成皋、据敖仓之粟并最终耗垮西楚铺平道路。",
+      "scholarlyNotes": "近侍进言与消耗战转折：秦汉郎中秩比三百石，虽位卑而掌守门户、出充车骑，得以常侍君侧，危急之际往往能献一言而定大计。郑忠于正史仅此一见，却以寥寥数语止住刘邦急于决战的冲动，直接催生刘贾、卢绾渡白马津佐彭越的侧翼断粮之役，与辕生出武关军宛叶调楚之策前后相承，俱为卷十汉方微末谋士扭转战局之佳例。",
+      "clan": {
+        "surname": "郑氏",
+        "lineage": "汉王帐下郎中 · 小脩武献高垒深堑勿战之策",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "monarch_minister",
+          "label": "前204年八月汉王军小脩武欲复与楚决战，郎中郑忠说止汉王令高垒深堑勿战，汉王深纳其计"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "colleague",
+          "label": "汉王采纳郑忠坚壁勿战之策，转遣将军刘贾与卢绾渡白马津入楚佐彭越烧楚积聚"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "colleague",
+          "label": "献高垒深堑勿战之计，促成汉王改遣卢绾、刘贾偏师渡白马津袭扰楚军后方"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "ally",
+          "label": "献策正面深壁避楚锐锋而遣偏师助彭越烧楚积聚，助彭越在梁地连下睢阳、外黄等十七城"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b06"
+      ]
+    },
+    {
+      "id": "yuan_sheng",
+      "canonicalName": "辕生",
+      "surname": "辕",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 谋士 / 策士",
+      "activeSpan": "前204年前后活跃（汉三年五月献出武关宛叶调楚分兵策）",
+      "roles": [
+        "汉军谋士",
+        "战略策士"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "辕生"
+      ],
+      "aliases": [],
+      "summary": "汉王刘邦帐下谋士，史佚其名，称「辕生」。前204年（汉高帝三年）夏五月，汉王赖纪信诳楚自荥阳脱围，经成皋入关收兵，欲急复东出争荥阳。辕生洞察汉楚相距荥阳数岁而汉常受困之弊，进献「出武关、军宛叶、分楚力」之战略机动大策：请汉王勿径赴荥阳与楚正面硬拼，宜引兵南出武关、进军宛（今河南南阳）、叶（今河南叶县）之间，项羽闻之必引主力南走；届时汉王深壁勿战，即可令荥阳、成皋间暂得休息，同时掩护韩信等从容安辑河北赵地、连结燕齐，待楚军所备者多而兵力分散，汉王再复走荥阳决战，破楚必矣。汉王从其计，果出军宛、叶间，与九江王黥布同行收兵。项羽闻汉王在宛，果引主力南下，汉王坚壁不与战，成功将西楚主力拖入南北奔命之局，为荥阳与河北双线赢得关键战略空间。",
+      "scholarlyNotes": "姓氏源流与宛叶调敌战略：古「辕」「袁」二字相通，皆本春秋陈公族涛涂以王父字为氏；秦汉之际对儒士、策士每以姓缀「生」（如郦生、陆生、韩生、蒯生、辕生）。辕生此策堪称楚汉战史上经典的「外线牵制与间接路线」战略：以南出武关、驻兵宛叶为饵，迫使项羽主力疲于奔命于南阳、梁地与成皋之间，化西楚野战之长为多线分兵之短，实为汉军脱离荥阳死局之重要转折。",
+      "clan": {
+        "surname": "辕氏（古与袁通，陈公族之后，史佚其名）",
+        "lineage": "汉王帐下谋士 · 献出武关军宛叶调楚分兵之策",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "guest_advisor",
+          "label": "前204年五月汉王脱荥阳入关收兵欲复东，辕生献出武关军宛叶、深壁分楚力之策，汉王从之"
+        },
+        {
+          "targetId": "ying_bu",
+          "kind": "ally",
+          "label": "汉王采纳辕生之计出军宛、叶间，与归汉之九江王黥布同行收兵、坚壁牵制项羽主力"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "ally",
+          "label": "献出武关南调项羽主力之计，意在掩护河北韩信从容安辑赵地、连结燕齐"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "rival",
+          "label": "巧设出武关军宛叶之谋，诱使项羽果引主力南下而汉坚壁不战，致楚所备者多、兵力分散"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b04"
+      ]
+    },
+    {
+      "id": "hou_gong",
+      "canonicalName": "侯公",
+      "surname": "侯",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "汉 · 辩士 / 平国君",
+      "activeSpan": "前203年前后活跃（汉四年说项羽割鸿沟、迎归太公吕后，封平国君）",
+      "roles": [
+        "汉王说客",
+        "鸿沟议和使者",
+        "平国君"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "侯公"
+      ],
+      "aliases": [
+        {
+          "name": "平国君",
+          "kind": "title_name",
+          "note": "说项羽归还太公、吕后功成，汉王封为平国君，叹其「天下辩士，所居倾国」而不复见之"
+        }
+      ],
+      "summary": "汉王刘邦帐下辩士，史佚其名，称「侯公」。前203年（汉高帝四年）秋，楚汉长期对峙广武，项羽自知少助食尽，韩信既平齐又进兵南击楚，楚军深以为患。汉王先遣陆贾往说项羽请归太公、吕后未果，乃改遣辩士侯公出使楚营游说项羽。侯公精准拿捏项羽粮尽疲敝、亟欲罢兵东归之势，巧辞陈说利害，终使项羽答应与汉订立和约：「中分天下，割洪沟以西为汉，以东为楚」。同年九月，项羽如约归还自彭城之败以来陷质楚军逾两年之刘太公与吕后，随即引兵解围东归。侯公仅凭口舌既全汉王父妻之亲，又促楚军撤兵解围，使汉王随即采张良、陈平之议挥师东追，开启垓下决战序幕。事成后，汉王封侯公为「平国君」，却戒左右勿复召见，叹曰：「此天下辩士，所居倾国，故号为平国君。」",
+      "scholarlyNotes": "洪沟异文与「平国君」深意：卷十汉四年九月作「割洪沟以西为汉」，洪沟即《史记》之「鸿沟」，乃战国魏惠王引河水东南注圃田泽、经大梁之古运河，既为楚汉中分天下之界河，亦成后世象棋「楚河汉界」典故所本。据《史记》《汉书》，前使陆贾未能说动项羽，独侯公一说而归太公、吕后；汉王厚封「平国君」而终不复见，既彰侯公倾国辩才，亦深见开国雄主对纵横游士「用其功而忌其术」的帝王驭下心术。",
+      "clan": {
+        "surname": "侯氏（史佚其名）",
+        "lineage": "汉初辩士 · 奉使说项羽割鸿沟归太公吕后，封平国君",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_bang",
+          "kind": "guest_advisor",
+          "label": "前203年秋奉汉王命说项羽订鸿沟之约、迎归太公与吕后，汉王封为平国君，叹其辩士倾国而不复见"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "rival",
+          "label": "前203年秋趁楚军食尽少助之际游说项羽，促成割鸿沟中分天下之约并令楚归还太公、吕后引兵东归"
+        },
+        {
+          "targetId": "liu_taigong",
+          "kind": "ally",
+          "label": "前203年九月凭口舌说动项羽订立鸿沟之约，迎归陷质楚军逾两年之汉王父刘太公"
+        },
+        {
+          "targetId": "lv_zhi",
+          "kind": "ally",
+          "label": "说项羽割鸿沟议和，于前203年九月迎归陷质楚军之吕后，助汉王骨肉团聚"
+        },
+        {
+          "targetId": "lu_jia",
+          "kind": "successor",
+          "label": "汉王初遣陆贾请太公于楚而项羽不听，乃改遣侯公再往游说，终成鸿沟归质之功"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b10"
+      ]
+    },
+    {
+      "id": "xun_yue",
+      "canonicalName": "荀悦",
+      "surname": "荀",
+      "givenName": "悦",
+      "courtesyName": "仲豫",
+      "posthumousTitle": "",
+      "factionId": "han_empire",
+      "factionLabel": "东汉 · 史学家 / 思想家（《汉纪》作者）",
+      "activeSpan": "148—209（东汉颍川颍阴人，献帝朝侍中，著《汉纪》《申鉴》）",
+      "roles": [
+        "东汉史学家",
+        "编年体断代史开创者",
+        "献帝朝侍中 / 思想家"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "荀悦"
+      ],
+      "aliases": [
+        {
+          "name": "荀仲豫",
+          "kind": "courtesy",
+          "note": "字仲豫，颍川颍阴人，颍川荀淑之孙、荀彧从兄"
+        }
+      ],
+      "summary": "东汉末颍川颍阴（今河南许昌）人，字仲豫，战国大儒荀况（荀子）之后，颍川名士荀淑之孙、荀俭之子、荀彧从兄。年十二能说《春秋》，家贫无书而过目成诵，博学沉静。东汉献帝初，曹操迎天子都许，迁荀悦为黄门侍郎、秘书监、侍中，常侍讲禁中。献帝以班固《汉书》文繁难省，乃诏荀悦依《左传》编年体例删繁就简，撰成三十卷《汉纪》（又名《前汉纪》），开创中国史学「编年体断代史」之先河；另著政论名作《申鉴》五篇。司马光编纂《资治通鉴》，于卷十前204年汉王采张良八不可之谏急销六国印之际，特全文采录「荀悦论曰」一段名论：荀悦提炼出「立策决胜之术，其要有三：一曰形，二曰势，三曰情」，连举三大史例精辟剖析「策同、事等而功殊」之理——其一，张耳、陈余说陈涉立六国为行虚惠获实福，而郦食其说汉王立六国则为割己有以资敌，谓之「同事而异形」；其二，宋义安阳待秦赵之毙虽同于昔日卞庄刺虎，然战国缓势与秦楚势不并立之急势迥异，谓之「同事而异势」；其三，韩信泜水背水破赵与汉王睢水彭城大败皆临水而战，然孤军必死与逸豫怠惰之心志悬殊，谓之「同事而异情」——终结以「权不可豫设，变不可先图；与时迁移，应物变化，设策之机也」，堪称中国古代政治军事方法论的千古名篇。",
+      "scholarlyNotes": "《通鉴》采录《汉纪》史论与史学脉络：荀悦《汉纪》上承《左传》编年笔法，下启司马光《资治通鉴》体例，司马光极推重其史识，书中屡以「荀悦论曰」直入正文。卷十此论紧扣张良借前箸画八不可止郦食其复立六国之事，跳出就事论事之局限，将楚汉之际三组经典成败公案（陈涉与汉王立六国、宋义待毙与卞庄刺虎、泜水背水阵与彭城睢水之败）统摄于「形、势、情」三术框架之下，深刻揭示战略决策不可刻舟求剑的辩证精义。",
+      "clan": {
+        "surname": "荀氏（东汉颍川颍阴人，战国荀况之后）",
+        "lineage": "战国大儒荀况（荀子）后裔 · 东汉颍川荀淑—荀俭—荀悦（仲豫），荀彧从兄",
+        "father": "荀俭（颍川荀淑长子）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_kuang",
+          "kind": "kin",
+          "label": "族孙：东汉荀悦为战国大儒荀况（荀子）之后裔，承荀氏儒学传统而著《汉纪》《申鉴》"
+        },
+        {
+          "targetId": "li_yiji",
+          "kind": "commentary",
+          "label": "卷十《汉纪》史论评郦食其说汉王复立六国乃「割己之有以资敌、设虚名而受实祸」，与陈涉立六国「同事而异形」"
+        },
+        {
+          "targetId": "zhang_liang",
+          "kind": "commentary",
+          "label": "于张良借前箸画八不可止汉王立六国处发「形、势、情」三术长论，阐发设策须与时迁移、应物变化之机"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "commentary",
+          "label": "以汉王销六国印论「异形」，复以汉王彭城睢水置酒逸豫大败对照韩信泜水背水阵论「异情」"
+        },
+        {
+          "targetId": "chen_sheng",
+          "kind": "commentary",
+          "label": "以陈涉初起采张耳、陈余立六国之策为「多己之党而益秦之敌」，与汉王立六国对举论证「同事而异形」"
+        },
+        {
+          "targetId": "zhang_er",
+          "kind": "commentary",
+          "label": "评张耳、陈余昔说陈涉复立六国乃取非其有以与人、行虚惠而获实福，适得亡秦之「形」"
+        },
+        {
+          "targetId": "chen_yu",
+          "kind": "commentary",
+          "label": "与张耳同说陈涉立六国，荀悦举其策与郦生对举，明「策同、事等而功殊」之理"
+        },
+        {
+          "targetId": "song_yi",
+          "kind": "commentary",
+          "label": "评宋义安阳待秦赵之毙虽同卞庄刺虎，然秦楚势不并立、呼吸成变，误施战国缓计乃「同事而异势」"
+        },
+        {
+          "targetId": "bian_zhuangzi",
+          "kind": "commentary",
+          "label": "援引春秋鲁勇士「卞庄刺虎」之说对照宋义待毙，辨战国累力待时与秦末呼吸成变之「势」异"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "commentary",
+          "label": "评韩信泜水背水阵军孤必死、选精兵以守大破赵军，与汉王睢水彭城之败对举论证「同事而异情」"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "commentary",
+          "label": "评项羽彭城之役挟丧都愤激之气、选精兵急攻而破怠惰汉军，阐明战心士气之「情」"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b03"
+      ]
+    },
+    {
+      "id": "baili_xi",
+      "canonicalName": "百里奚",
+      "surname": "百里",
+      "givenName": "奚",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qin",
+      "factionLabel": "虞 → 秦 · 春秋名相 / 五羖大夫",
+      "activeSpan": "约前725—前621（春秋虞大夫，后相秦穆公成就西戎霸业）",
+      "roles": [
+        "春秋虞国大夫",
+        "秦穆公贤相",
+        "五羖大夫"
+      ],
+      "activeVolumes": [
+        6,
+        10
+      ],
+      "autoMatchForms": [
+        "百里奚"
+      ],
+      "aliases": [
+        {
+          "name": "五羖大夫",
+          "kind": "title_name",
+          "note": "秦穆公以五张黑公羊皮自楚赎回百里奚、授以国政，世号五羖大夫"
+        }
+      ],
+      "summary": "春秋时期著名政治家，秦穆公朝贤相，世称「五羖大夫」。本为虞国大夫，前655年晋献公以「假途灭虢」之计袭灭虞国，虞公不听谏言而亡，百里奚沦为囚虏，被晋国充作陪嫁媵臣送往秦国。百里奚耻为臣虏，中途逃亡至楚地宛（今河南南阳），为楚鄙人所执。秦穆公素闻其贤，恐重金求赎反令楚人留用，乃佯以亡媵贱隶之礼，仅用五张黑公羊皮将其赎归秦国，亲释其囚、与语国事三日大悦，遂授以国政，尊称「五羖大夫」。百里奚自言年老不如其友蹇叔，力荐蹇叔为秦上大夫，复佐秦穆公广纳客卿、修明内政、西霸戎狄，终成春秋霸业。《资治通鉴》两度援引其典：卷六前237年李斯上《谏逐客书》，举秦穆公「东得百里于宛」而成霸业，力劝秦王政罢逐客令；卷十前204年井陉破赵后，韩信亲解广武君李左车之缚、东向坐而师事之，慨然引「百里奚居虞而虞亡，在秦而秦霸；非愚于虞而智于秦也，用与不用，听与不听也」之名言，终感化李左车倾囊献策，不战传檄定燕。",
+      "scholarlyNotes": "史典援引与君臣遇合：百里奚本春秋早期人物，早于《资治通鉴》开篇周威烈王二十三年（前403年）两百余年，故在书中皆作为经典历史典故出现。卷六前237年李斯《谏逐客书》省称「东得百里于宛」，胡三省注详补晋灭虞虏百里奚、亡走宛、穆公赎而授政并荐蹇叔之始末；卷十韩信借「居虞而虞亡、在秦而秦霸」宽慰败军之虏李左车，一语道破谋士成败系于主帅「用与不用，听与不听」，成为中国政治史最著名的人才遇合之论。",
+      "clan": {
+        "surname": "百里氏（春秋虞人，宛人）",
+        "lineage": "春秋虞大夫 · 秦穆公贤相（五羖大夫） · 子孟明视（百里视）为秦名将",
+        "father": "",
+        "children": [
+          "百里视（孟明视）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_xin",
+          "kind": "commentary",
+          "label": "前204年井陉破赵后，韩信援引「百里奚居虞而虞亡、在秦而秦霸」之典礼聘广武君，申明贤才系于「用与不用」"
+        },
+        {
+          "targetId": "li_zuoche",
+          "kind": "commentary",
+          "label": "韩信举百里奚在虞、在秦迥异之遇宽慰败虏广武君李左车，促其委心献「先声后实」下燕齐大计"
+        },
+        {
+          "targetId": "li_si",
+          "kind": "commentary",
+          "label": "前237年李斯上《谏逐客书》举秦穆公「东得百里于宛」成霸业之典，力谏秦王政罢除逐客令"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v006_b19",
+        "tj_v010_b01"
+      ]
+    },
+    {
+      "id": "bian_zhuangzi",
+      "canonicalName": "卞庄子",
+      "surname": "卞",
+      "givenName": "庄",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "lu",
+      "factionLabel": "鲁 · 春秋勇士 / 卞邑大夫",
+      "activeSpan": "春秋时期鲁国勇士（「卞庄刺虎」典故主人公）",
+      "roles": [
+        "春秋鲁国卞邑大夫",
+        "以勇闻名之士",
+        "「卞庄刺虎」典故主人公"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "卞庄子",
+        "卞庄"
+      ],
+      "aliases": [
+        {
+          "name": "卞庄",
+          "kind": "short_name",
+          "note": "卷十荀悦论曰省称「与昔卞庄刺虎同说者也」"
+        }
+      ],
+      "summary": "春秋时期鲁国卞邑（今山东泗水东）大夫，素以绝伦勇力闻名，孔子在《论语》中亦赞「卞庄子之勇」。据《史记·张仪列传》与《战国策》所载「卞庄子刺虎」名典：卞庄子尝见两虎共食一牛，欲拔剑直前刺之，馆竖子急止之曰：「两虎方且食牛，食甘必争，争则必斗，斗则大者伤、小者死；从伤而刺之，一举必有双虎之名。」卞庄子深以为然，遂按剑立须之；顷之两虎果争斗，大者伤、小者死，庄子乃从伤者而刺之，一举果获双虎之功。战国楚臣陈轸尝首引此典游说秦惠文王坐观韩魏相攻而收渔翁之利；《资治通鉴》卷十所采东汉荀悦史论，则以「卞庄刺虎」之术对照秦末楚上将军宋义滞留安阳「待秦、赵之毙」，一针见血指出：战国列强久立、无朝夕存亡之急，故可效卞庄累力待时、乘敌之毙；而秦末楚赵与秦势不并立、安危决于呼吸之间，进则定功、退则受祸，宋义生搬卞庄刺虎之旧说而昧于「同事而异势」，终招杀身之祸。",
+      "scholarlyNotes": "典故流变与「异势」史识：卞庄子本春秋鲁人，早于《资治通鉴》纪年，其「刺虎」故事原系战国纵横家陈轸说秦王坐山观斗之譬喻，后世凝练为「坐山观虎斗」「一举两得」之战略母题。卷十荀悦论曰敏锐揭破策略模仿的边界条件：同样是「待敌自毙」，施于战国相持则合于「势」，施于秦末巨鹿危局则失于「势」，使「卞庄刺虎」不仅为权谋典故，更成为检验战略语境适配性的经典反例。",
+      "clan": {
+        "surname": "卞氏（春秋鲁国卞邑大夫）",
+        "lineage": "春秋鲁国勇士 · 卞邑大夫（孔子称「卞庄子之勇」）",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_yue",
+          "kind": "commentary",
+          "label": "卷十东汉荀悦论立策「形、势、情」三术，举「卞庄刺虎」对照宋义待毙以阐明「同事而异势」之理"
+        },
+        {
+          "targetId": "song_yi",
+          "kind": "commentary",
+          "label": "宋义安阳按兵待秦赵之毙与「卞庄刺虎」同说，然秦末安危决于呼吸、势异战国，荀悦特以此对举辨析"
+        },
+        {
+          "targetId": "chen_zhen",
+          "kind": "commentary",
+          "label": "战国纵横家陈轸尝首引「卞庄刺虎」典故游说秦惠文王坐观韩魏相斗而渔利，此说流播后世"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b03"
+      ]
+    },
+    {
+      "id": "long_ju",
+      "canonicalName": "龙且",
+      "surname": "龙",
+      "givenName": "且",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 楚将 / 大将",
+      "activeSpan": "？—前203（汉四年十一月潍水战死）",
+      "roles": [
+        "西楚大将",
+        "项羽骨鲠之臣"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "龙且"
+      ],
+      "aliases": [
+        {
+          "name": "楚将龙且",
+          "kind": "title_name",
+          "note": "西楚核心主力大将，陈平称其与亚父、钟离昩、周殷皆项王骨鲠之臣"
+        }
+      ],
+      "summary": "西楚头号主力悍将，项羽最倚重之骨鲠重臣，早年从项梁、项羽起兵反秦，转战定陶、救赵、破汉。前204年（汉高帝三年）冬，九江王英布听从汉使随何游说，斩楚使起兵叛楚；项羽急遣龙且与项声率师南攻九江，激战数月大破九江军，迫使英布抛弃封国间行归汉。同年春，汉王刘邦用陈平离间计，陈平直言项王骨鲠之臣唯亚父范增、钟离昩、龙且、周殷数人，遂纵黄金四万斤行反间于楚军，项羽由是猜忌诸将。前203年（汉高帝四年）冬十月，韩信袭破齐历下军、进据临淄，齐王田广东走高密遣使求救；项羽命龙且统兵号称二十万北上救齐，与田广合军高密。有客献策指出汉兵远斗穷战、锋不可当，而齐楚自战其地为散地、士卒易散，宜深壁固守并遣信臣招复齐国亡城，断汉军粮道使之不战自降；然龙且轻视韩信昔日寄食漂母、受辱胯下，且欲以战功分取齐地之半，拒不采纳。十一月，齐楚联军与汉军夹潍水列阵，韩信连夜命士卒盛沙万余囊壅塞上流，次日率军半渡佯败而退。龙且果以为韩信怯懦，挥师渡水猛追；韩信急令决开沙囊，上游大水奔涌而下，龙且所部大半隔阻东岸不得渡，韩信挥师急击，阵斩龙且于潍水，水东楚军溃散，齐王田广逃亡被俘。龙且一死，西楚主力精锐尽丧，项羽大惧而遣武涉游说韩信，楚汉胜负之势至此彻底逆转。",
+      "scholarlyNotes": "姓源读音与潍水散地之鉴：卷十「项王骨鲠之臣，亚父、钟离昩、龙且、周殷之属」下，胡三省引颜师古注音「且，子余翻」（读若居），并考龙姓出自龙伯氏或虞舜纳言之龙。潍水之役节，胡注引《孙子》九地篇与曹操注点出「诸侯自战其地为散地，士卒恋土，道近易散」，又引《水经注》定高密故城西潍水古战场；龙且既轻敌骄矜，复为一己之功违背地利兵理，遂成楚汉战局最具决定性之转折点。",
+      "clan": {
+        "surname": "龙氏（胡注云出于龙伯氏或舜纳言之龙）",
+        "lineage": "西楚核心将领 · 项羽骨鲠之臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "西楚骨鲠大将，奉项羽命破九江、救齐国，潍水战死后项羽大惧，楚汉全局遂倾"
+        },
+        {
+          "targetId": "xiang_sheng",
+          "kind": "colleague",
+          "label": "前204年冬同奉项羽之命领兵南攻九江，数月间破九江王英布军"
+        },
+        {
+          "targetId": "ying_bu",
+          "kind": "rival",
+          "label": "前204年冬九江王英布叛楚归汉，龙且奉命南征数月大破九江军，迫布间行奔汉"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "colleague",
+          "label": "同为西楚主力大将，为陈平点名之项王骨鲠之臣，同遭汉军黄金反间"
+        },
+        {
+          "targetId": "zhou_yin",
+          "kind": "colleague",
+          "label": "同列西楚核心重臣，与亚父、钟离昩并称项羽骨鲠之臣"
+        },
+        {
+          "targetId": "fan_zeng",
+          "kind": "colleague",
+          "label": "同为西楚股肱重臣，前204年春同列陈平反间计所指项王骨鲠之臣"
+        },
+        {
+          "targetId": "chen_ping",
+          "kind": "rival",
+          "label": "前204年春陈平向汉王献四万斤金反间策，首指龙且与亚父、钟离昩、周殷为楚骨鲠"
+        },
+        {
+          "targetId": "tian_guang",
+          "kind": "ally",
+          "label": "前203年冬率楚军号二十万北上救齐，与齐王田广合军高密夹潍水抗汉，战死后广走城阳被虏"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "rival",
+          "label": "前203年十一月潍水之战轻韩信怯懦而渡水追击，中沙囊壅水之计被急击斩杀"
+        },
+        {
+          "targetId": "wu_she",
+          "kind": "colleague",
+          "label": "前203年龙且战死潍水后项羽大惧，遂遣盱台人武涉赴齐游说韩信反汉连楚"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b02",
+        "tj_v010_b04",
+        "tj_v010_b08",
+        "tj_v010_b09"
+      ]
+    },
+    {
+      "id": "zhongli_mo",
+      "canonicalName": "钟离昩",
+      "surname": "钟离",
+      "givenName": "昩",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 楚将 / 大将",
+      "activeSpan": "？—前201（项羽骨鲠名将，汉六年自刭）",
+      "roles": [
+        "西楚大将",
+        "项羽骨鲠之臣"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "钟离昩",
+        "钟离昧"
+      ],
+      "aliases": [
+        {
+          "name": "钟离昧",
+          "kind": "taboo_or_variant",
+          "note": "《史记》《汉书》与《资治通鉴》本字作「昩」（从日从末），胡三省引颜师古注辨其字从本末之末；传世刻本与今通行文本每相混作「昧」"
+        }
+      ],
+      "summary": "楚地伊庐人，复姓钟离，西楚霸王项羽麾下最善战之骨鲠名将，亦与早年执戟楚营的韩信素相友善。前204年（汉高帝三年）春，汉王刘邦困于荥阳，与陈平商议破楚之策；陈平指出项羽骨鲠之臣仅亚父范增、钟离昩、龙且、周殷数人，而项羽为人意忌信谗，宜重金行反间以离间楚国君臣。汉王遂出黄金四万斤任陈平纵反间于楚军，散播谣言称钟离昩等诸将功高而终不得裂地封王，欲与汉联合灭项氏而分王其地。项羽果中计生疑，渐疏远而不复信用钟离昩。前203年（汉高帝四年）冬十月，楚大司马曹咎兵败汜水、成皋失守之际，钟离昩仍独率所部驻守荥阳东，为汉军重围，直至项羽自梁地急驰回师，汉军闻羽至惊走险阻，荥阳东之围方解。垓下楚亡后，高祖刘邦怨钟离昩昔日屡困汉军，悬赏急捕，钟离昩亡归故交楚王韩信。前201年（汉高帝六年），高祖伪游云梦将袭韩信，有客劝信斩昩头献帝自保，钟离昩怒斥韩信「汉所以不击取楚，以昩在公所；若欲捕我以自媚于汉，吾今日死，公亦随手亡矣」，遂自刭而死，韩信持其首谒高祖，旋即被缚削去王爵。",
+      "scholarlyNotes": "姓源与「昩」「昧」字形音考：卷十「亚父、钟离昩、龙且、周殷之属」下，胡三省注考钟离复姓出自古钟离子国，以国为氏；复引颜师古注特辨「昩，莫曷翻，其字从本末之末」，然传世刻本与今通行文本「昩」「昧」二字每相混用，故并存其形以备检索。陈平反间虽未立斩钟离昩，却使项羽自毁长城、君臣离心，为西楚败亡深因之一。",
+      "clan": {
+        "surname": "钟离氏（古钟离子之后，以国为姓）",
+        "lineage": "西楚骨鲠名将 · 与韩信有故交",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "西楚骨鲠大将；前204年遭陈平反间后渐为项羽猜忌不信，然前203年仍扼守荥阳东待羽解围"
+        },
+        {
+          "targetId": "chen_ping",
+          "kind": "rival",
+          "label": "前204年春陈平奉四万斤金纵反间于楚，专造钟离昩等欲合汉灭项之谣离间楚君臣"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "rival",
+          "label": "前204年汉王资陈平重金反间离间之，前203年汉军围之荥阳东；楚亡后高祖悬赏急捕"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "colleague",
+          "label": "同为西楚主力大将，前204年春并列陈平所指项王骨鲠之臣"
+        },
+        {
+          "targetId": "zhou_yin",
+          "kind": "colleague",
+          "label": "同列西楚骨干重臣，与亚父、龙且并称项王骨鲠之臣"
+        },
+        {
+          "targetId": "fan_zeng",
+          "kind": "colleague",
+          "label": "同为项羽股肱重臣，前204年春同受陈平四万斤金反间之害，增愤去而昩见疑"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "ally",
+          "label": "楚营故交；楚亡后昩亡匿楚王韩信处，前201年云梦之会前昩怒斥信欲捕己媚汉而自刭"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b04",
+        "tj_v010_b07"
+      ]
+    },
+    {
+      "id": "cao_jiu",
+      "canonicalName": "曹咎",
+      "surname": "曹",
+      "givenName": "咎",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 大司马 / 海春侯",
+      "activeSpan": "？—前203（故蕲狱掾，汉四年十月自刭汜水）",
+      "roles": [
+        "西楚大司马",
+        "海春侯",
+        "故秦蕲县狱掾"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "曹咎"
+      ],
+      "aliases": [
+        {
+          "name": "大司马咎",
+          "kind": "title_name",
+          "note": "卷十汉四年冬十月成皋汜水之役正文直称「楚大司马咎」"
+        },
+        {
+          "name": "海春侯",
+          "kind": "title_name",
+          "note": "《史记·项羽本纪》载曹咎在西楚爵封海春侯，官拜大司马"
+        }
+      ],
+      "summary": "秦末故蕲县狱掾，与秦栎阳狱掾司马欣、西楚项氏素有旧谊。早年项梁尝犯事遭栎阳官府逮捕，托曹咎致书司马欣相救，事遂得解，项氏由是深德二人。项羽称西楚霸王后，任曹咎为大司马、封海春侯，位居楚军高秩。前204年（汉高帝三年）九月，彭越攻徇梁地连下睢阳、外黄等十七城，项羽不得不亲率主力东征梁地，临行前郑重叮嘱留守成皋之曹咎：「谨守成皋！即汉王欲挑战，慎勿与战，勿令得东而已。我十五日必定梁地，复从将军。」次月（汉高帝四年冬十月），汉军屡次赴成皋城下挑战，曹咎初尚谨遵羽命坚守不出；汉军乃遣使者连日于阵前极口辱骂激怒之。数日后曹咎果不能忍，盛怒之下违命引兵渡汜水迎战。楚军士卒方渡至中流半渡之际，汉军趁势猛击，大破楚军，尽获楚军所储金玉货赂。曹咎与同守成皋之故塞王司马欣兵败无颜复见项羽，皆自刭于汜水之上。成皋与敖仓要冲由此复归汉军掌控，项羽被迫回师广武，西楚腹背受敌、粮道日窘。",
+      "scholarlyNotes": "狱掾旧谊与汜水地理考辨：卷九戏下分封节胡三省注已追叙「项梁尝有栎阳逮，请蕲狱掾曹咎书以抵欣而事得已」，正说明曹咎与司马欣早年同以文吏旧恩见重于项氏，而终同殉于汜水。卷十汜水之战下，胡注博引张晏、如淳、臣瓒、颜师古、《索隐》及《括地志》详辨此汜水乃成皋城东发源方山之汜水（读音似、祀），非襄城「郑地汜」亦非济阴郡汜水；曹咎刚愎易怒，终违十五日谨守之约，一战尽丧楚军重宝与中原锁钥。",
+      "clan": {
+        "surname": "曹氏（故秦蕲县狱掾）",
+        "lineage": "秦末文吏旧谊归楚 · 西楚大司马海春侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "西楚大司马；前204年九月奉项羽严命谨守成皋十五日，次月怒受汉辱违命渡汜水大败自刭"
+        },
+        {
+          "targetId": "sima_xin",
+          "kind": "colleague",
+          "label": "早年同为秦狱掾，尝致书司马欣救项梁于栎阳；前203年十月汜水兵败后与欣同自刭汜水上"
+        },
+        {
+          "targetId": "xiang_liang",
+          "kind": "ally",
+          "label": "秦末项梁尝有栎阳逮，请蕲狱掾曹咎致书栎阳狱掾司马欣而事得已，项氏由是深德之"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "rival",
+          "label": "前203年十月遭汉军连日辱骂激怒，渡汜水半渡为汉王大破，尽失楚金玉货赂并失成皋"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "rival",
+          "label": "前204年九月因彭越连下梁地十七城，项羽东击越而留咎守成皋，遂酿汜水败局"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b06",
+        "tj_v010_b07"
+      ]
+    },
+    {
+      "id": "xiang_sheng",
+      "canonicalName": "项声",
+      "surname": "项",
+      "givenName": "声",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 宗室将领",
+      "activeSpan": "前204年前后活跃（攻九江、战下邳）",
+      "roles": [
+        "西楚宗室将领",
+        "项氏族亲"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "项声"
+      ],
+      "aliases": [],
+      "summary": "楚下相人，西楚霸王项羽宗室将领，在楚汉相争中期屡奉项羽之命独当外线征伐重任。前204年（汉高帝三年）冬，九江王英布受汉使随何游说，斩杀楚使举兵叛楚；项羽急遣项声与大将龙且合兵南征九江，历战数月终由龙且攻破九江军，迫使英布抛下妻小间行归汉，西楚得以暂时稳住淮南侧翼。同年夏五月，彭越率游兵自河上渡睢水南下抄掠楚后方粮道，项声复与楚将薛公迎战彭越于下邳，然楚军失利大败，薛公战死，彭越声势复振，迫使项羽不得不留终公守成皋而亲率主力东击彭越，遂给汉王刘邦留下北破终公、复据成皋之可乘之机。",
+      "scholarlyNotes": "项氏宗室用将之局：郦食其游说齐王称西楚「非项氏莫得用事」，正反映项羽军政重权高度集中于项氏宗亲之格局。卷十连书项声冬从龙且平九江、夏与薛公拒彭越于下邳两役，可见其为项羽翼侧机动重将，然下邳之败折损薛公、牵动项羽亲征梁地，与卷十成皋屡易其手之战局紧密相连。",
+      "clan": {
+        "surname": "项氏（楚下相人）",
+        "lineage": "项氏宗室 · 西楚外线将领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "kin",
+          "label": "族亲：项氏宗室将领，奉项羽命先与龙且南攻九江，复与薛公于下邳迎击彭越"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "colleague",
+          "label": "前204年冬同奉项羽之命领兵攻九江，历数月击破九江王英布军"
+        },
+        {
+          "targetId": "ying_bu",
+          "kind": "rival",
+          "label": "前204年冬英布叛楚，项声与龙且率楚师南征九江，破其军迫布走汉"
+        },
+        {
+          "targetId": "xue_gong_chu",
+          "kind": "colleague",
+          "label": "前204年夏五月同领楚军与彭越战于下邳，楚师大败，薛公战死"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "rival",
+          "label": "前204年夏五月彭越渡睢水袭楚后粮，项声与薛公迎战于下邳为越所破，薛公阵亡"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b02",
+        "tj_v010_b05"
+      ]
+    },
+    {
+      "id": "zhou_yin",
+      "canonicalName": "周殷",
+      "surname": "周",
+      "givenName": "殷",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 → 汉 · 大司马",
+      "activeSpan": "前204—前202年前后活跃（楚大司马，后叛楚归汉）",
+      "roles": [
+        "西楚大司马",
+        "项羽骨鲠之臣",
+        "舒城叛楚将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "周殷"
+      ],
+      "aliases": [
+        {
+          "name": "楚大司马周殷",
+          "kind": "title_name",
+          "note": "《史记》《资治通鉴》载其为西楚大司马，前202年叛楚举九江兵迎汉"
+        }
+      ],
+      "summary": "西楚核心重臣，官至大司马，与亚父范增、钟离昩、龙且并称项羽麾下最得力之「骨鲠之臣」。前204年（汉高帝三年）春，汉王刘邦被困荥阳，问破楚之策于陈平；陈平明确指出项王所赖骨鲠之臣唯亚父、钟离昩、龙且、周殷数人，献计捐黄金四万斤纵反间于楚军，借项羽意忌信谗之性使其君臣离心。项羽果渐疑诸将，西楚核心统帅层自此生隙。至前202年（汉高帝五年）楚汉垓下决战前夕，汉王遣将军刘贾南渡淮水招降周殷，周殷遂于舒城举九江之众叛楚归汉，屠六县，会合刘贾与淮南王英布渡淮北上合围项羽于垓下，成为瓦解西楚东南根本、促成垓下合围之关键倒戈重将。",
+      "scholarlyNotes": "「骨鲠之臣」反间伏笔与后势倒戈：卷十仅于陈平献反间计时一见周殷之名，与范增、钟离昩、龙且并举为西楚四大股肱，足见其在楚军中地位极重；而正是陈平四万斤金反间种下西楚君臣猜忌之根，至高帝五年周殷终在刘贾招降下举九江倒戈归汉，与范增愤死、钟离昩见疑、龙且阵亡共同构成西楚支柱次第崩塌之全过程。",
+      "clan": {
+        "surname": "周氏",
+        "lineage": "西楚大司马 · 项羽骨鲠重臣（后叛楚归汉）",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "西楚骨鲠重臣、大司马；前204年遭陈平反间后楚君臣生隙，前202年终叛楚举九江兵助汉合围垓下"
+        },
+        {
+          "targetId": "chen_ping",
+          "kind": "rival",
+          "label": "前204年春陈平向汉王献四万斤金反间计，直指周殷与亚父、钟离昩、龙且为项王骨鲠之臣"
+        },
+        {
+          "targetId": "fan_zeng",
+          "kind": "colleague",
+          "label": "同为项羽股肱重臣，前204年春并列陈平反间计所指楚营骨鲠之臣"
+        },
+        {
+          "targetId": "zhongli_mo",
+          "kind": "colleague",
+          "label": "同列西楚骨干大将，与亚父、龙且同为陈平反间计首要离间对象"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "colleague",
+          "label": "同为西楚股肱大将，并称项羽骨鲠之臣"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "ally",
+          "label": "前202年楚汉决战前夕，受汉将刘贾南渡淮水招降，遂叛楚举九江兵会汉军合围项羽"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b04"
+      ]
+    },
+    {
+      "id": "wu_she",
+      "canonicalName": "武涉",
+      "surname": "武",
+      "givenName": "涉",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 盱台辩士 / 楚使",
+      "activeSpan": "前203年前后活跃（汉四年奉项羽命说韩信）",
+      "roles": [
+        "西楚使者",
+        "盱台辩士"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "武涉"
+      ],
+      "aliases": [
+        {
+          "name": "盱台人武涉",
+          "kind": "title_name",
+          "note": "卷十汉四年书「使盱台人武涉往说齐王信」，胡三省注音盱台为吁怡"
+        }
+      ],
+      "summary": "楚地盱台（今江苏盱眙）人，西楚辩士。前203年（汉高帝四年）冬十一月，楚大将龙且率二十万大军救齐，于潍水为韩信囊沙壅水所破并阵亡，齐地尽平，韩信旋于次年二月受封为齐王。项羽闻龙且战死大为震惧，深感腹背受敌，乃遣武涉北上赴齐游说韩信。武涉见韩信后，先斥汉王刘邦贪得无厌、数次落入项羽掌中得活而旋即背约复攻，终不可亲信；复剖析时局称韩信今日得以苟存乃因项羽尚在，如今刘项成败之权尽系韩信一身——「足下右投则汉王胜，左投则项王胜；项王今日亡，则次取足下」，劝其念与项羽旧谊，反汉连楚、三分天下而王之。然韩信感念昔日事项羽官不过郎中、位不过执戟、言不听计不用，而汉王授以上将军印、解衣推食、言听计用，自言「夫人深亲信我，我倍之不祥，虽死不易」，婉拒武涉并令其代谢项羽。武涉无功而返，旋即触发齐人蒯彻以相术再度进谏「三分天下鼎足而居」，成为楚汉之际最著名的战略分水岭对话。",
+      "scholarlyNotes": "盱台古音与三分天下之议：卷十「使盱台人武涉往说齐王信」下，胡三省特注「盱台，音吁怡」（即今江苏盱眙）。武涉游说韩信实开「三分天下而王之」大计之先声，紧接其后蒯彻复加申论「功盖天下者不赏」「勇略震主者身危」，二人一楚使、一齐士，立场迥异而所见略同，皆精准预言韩信日后兔死狗烹之结局，亦凸显汉四年西楚在军事失势后试图以外交裂解汉营的最后挣扎。",
+      "clan": {
+        "surname": "武氏（楚盱台人）",
+        "lineage": "盱台辩士 · 奉西楚霸王命说齐王韩信",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "前203年项羽闻龙且战死大惧，遣盱台人武涉赴齐游说韩信反汉连楚、三分天下"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "ally",
+          "label": "前203年奉项羽命赴齐游说齐王韩信，陈项亡次及之害、劝连楚三分天下，为韩信婉拒"
+        },
+        {
+          "targetId": "long_ju",
+          "kind": "colleague",
+          "label": "因龙且于潍水战死、西楚东翼骤崩，项羽大惧而遣武涉赴齐游说韩信以挽危局"
+        },
+        {
+          "targetId": "kuai_tong",
+          "kind": "colleague",
+          "label": "武涉说韩信三分天下未果而去后，辩士蒯彻随即以相术续说韩信鼎足而居，前后呼应"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "rival",
+          "label": "奉项羽命游说韩信时，斥汉王数背盟约、贪吞天下必终禽信，图从外交瓦解汉营"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b09"
+      ]
+    },
+    {
+      "id": "zhong_gong",
+      "canonicalName": "终公",
+      "surname": "终",
+      "givenName": "（史佚）",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 楚将 / 成皋守将",
+      "activeSpan": "前204年前后活跃（汉三年夏守成皋败于汉王）",
+      "roles": [
+        "西楚将领",
+        "成皋守将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "终公"
+      ],
+      "aliases": [],
+      "summary": "西楚将领，史佚其名，以「终公」见称。前204年（汉高帝三年）夏五月，彭越渡睢水于下邳大破楚将项声、斩杀薛公，抄断西楚后方粮道；项羽不得已亲率主力东击彭越，临行前特命终公领兵留守中原要冲成皋。此前汉王刘邦用辕生之策出武关屯兵宛、叶牵制楚军，闻项羽东进梁地、成皋守备单薄，遂迅速引兵北上突袭成皋，一举击破终公，复据成皋重镇。项羽虽于六月破走彭越，闻成皋已失，不得不急引兵西还拔荥阳、复围成皋，楚军奔命东西两线，疲于应付。",
+      "scholarlyNotes": "终姓渊源与成皋拉锯：卷十「羽乃使终公守成皋」下，胡三省注考「终，姓也。《姓谱》曰：陆终之后」。按楚地尊称长者或将领每曰「某公」（如枞公、薛公、滕公、终公），正合秦楚之际称谓旧俗。终公守成皋一役虽在《通鉴》仅十余字，却是项羽两度东征彭越、两度失守成皋（先终公败、后曹咎亡）之首轮转折，凸显西楚战略纵深不足、顾此失彼之痼疾。",
+      "clan": {
+        "surname": "终氏（胡注引《姓谱》称陆终之后）",
+        "lineage": "西楚留守将领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "前204年夏五月项羽东击彭越时委以重任留守成皋，未几为汉王北击所破，致羽急师西还"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "rival",
+          "label": "前204年夏五月汉王趁项羽东击彭越之际自宛叶引兵北上，击破终公并复军成皋"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "rival",
+          "label": "因彭越于下邳破楚杀薛公、牵制项羽亲率主力东征，终公遂受命独守成皋而遭汉王击破"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b05"
+      ]
+    },
+    {
+      "id": "xue_gong_chu",
+      "canonicalName": "薛公（楚将）",
+      "surname": "（史佚）",
+      "givenName": "（史佚）",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 楚将 / 薛地守将",
+      "activeSpan": "？—前204（汉三年五月下邳战死）",
+      "roles": [
+        "西楚将领",
+        "下邳迎战主将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [],
+      "aliases": [
+        {
+          "name": "薛公",
+          "kind": "title_name",
+          "note": "楚地守令或将领尊称，卷十汉三年五月书「与项声、薛公战下邳」，非战国齐孟尝君田文，亦非赵地隐士薛公"
+        }
+      ],
+      "summary": "西楚将领，史佚其姓名，盖尝为薛地守令或封君，故依楚俗尊称「薛公」。汉王刘邦彭城兵败西退后，彭越尽失所下梁城，独率所部北居黄河沿岸，常为汉军游兵袭扰西楚后方、截断楚军粮道。前204年（汉高帝三年）夏五月，彭越率师南渡睢水深入楚境腹心，薛公与西楚宗室将领项声合兵迎战于下邳（今江苏睢宁西北）。此役楚军大败，薛公阵亡于下邳。下邳败讯传至荥阳前线，项羽大惊后路受威胁，被迫留终公守成皋而自率主力东击彭越，遂直接引发汉军乘虚北复成皋之连锁变局。",
+      "scholarlyNotes": "史籍「薛公」同名辨析：《资治通鉴》秦汉以前屡见「薛公」之称，凡有多人：战国卷二至卷四之薛公乃齐靖郭君田婴之子孟尝君田文；卷五至卷六隐于赵卖浆家、与毛公同劝信陵君归救魏者，则另为赵地处士薛公；至卷十下邳阵亡之薛公，则为西楚项羽麾下将领，与前人时代、阵营全别（汉高帝十一年黥布反时，高祖所询之故楚令尹薛公又别为一人）。此役楚将薛公战死下邳，正是彭越游兵绝粮战法在楚汉拉锯战中初显奇效之关键节点。",
+      "clan": {
+        "surname": "姓名史佚（盖薛地故官或封君，从楚俗称公）",
+        "lineage": "西楚东线将领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "西楚将领，前204年五月与项声迎战彭越于下邳战死，迫使项羽亲率主力东击彭越"
+        },
+        {
+          "targetId": "xiang_sheng",
+          "kind": "colleague",
+          "label": "前204年夏五月同领楚军于下邳迎击彭越，楚军战败，薛公阵亡"
+        },
+        {
+          "targetId": "peng_yue",
+          "kind": "rival",
+          "label": "前204年夏五月彭越渡睢水袭楚后粮，与项声迎战于下邳，大败为彭越所杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b05"
+      ]
+    },
+    {
+      "id": "gong_ao",
+      "canonicalName": "共敖",
+      "surname": "共",
+      "givenName": "敖",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 楚柱国 / 临江王",
+      "activeSpan": "？—前204（前206年封临江王，汉三年七月薨）",
+      "roles": [
+        "楚义帝柱国",
+        "临江王"
+      ],
+      "activeVolumes": [
+        9,
+        10
+      ],
+      "autoMatchForms": [
+        "共敖",
+        "临江王敖"
+      ],
+      "aliases": [
+        {
+          "name": "临江王",
+          "kind": "title_name",
+          "note": "前206年二月项羽戏下分封十八诸侯，以共敖击南郡功多立为临江王、都江陵"
+        },
+        {
+          "name": "临江王敖",
+          "kind": "title_name",
+          "note": "卷十汉三年秋七月书「临江王敖薨，子尉嗣」"
+        }
+      ],
+      "summary": "秦末楚怀王（义帝）熊心麾下柱国重臣，受西楚霸王项羽封为临江王。秦末大乱之际，共敖任楚柱国，统兵西攻秦南郡（今湖北江陵一带），克地建功甚多。前206年（汉高帝元年）春二月，项羽主盟戏下分封十八路诸侯王，嘉共敖攻定南郡之功，立为临江王，以南郡故治江陵为都。同年冬十月（汉高帝二年），项羽既徙义帝于长沙郴县，旋密令九江王英布、衡山王吴芮与临江王共敖联手截击义帝，共敖等遂弑义帝于江中，此举为汉王刘邦后来发丧讨逆大兴义师埋下口实。此后楚汉连年激战中原，共敖据守江陵一隅，始终附庸西楚而不归汉。前204年（汉高帝三年）秋七月，共敖病逝于临江国，其子共尉嗣立为临江王，继续据江陵抗汉直至项羽败亡。",
+      "scholarlyNotes": "姓氏读音与南郡改临江考：卷九戏下分封节「义帝柱国共敖将兵击南郡，功多，因立敖为临江王，都江陵」下，胡三省注特明读音与姓源曰：「共，音龚，人姓也。《姓谱》：共，商诸侯之国。晋有左行共华。又云：郑共叔段后。」并引孟康注考「临江本南郡，汉改为临江国，江陵县属焉」。共敖本为义帝柱国，却受项羽封王后奉密令与英布、吴芮同弑旧主，至卷十秋七月薨逝由子共尉嗣位，见证西楚分封体系中荆楚藩镇之存续。",
+      "clan": {
+        "surname": "共氏（胡注云音龚，出自商诸侯共国或郑共叔段之后）",
+        "lineage": "楚义帝柱国 · 临江王始封之君",
+        "father": "",
+        "children": [
+          "共尉"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "gong_wei",
+          "kind": "kin",
+          "label": "父子：临江王共敖之子；前204年秋七月敖薨后，共尉嗣立为临江王，继续据江陵抗汉"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "前206年戏下分封受项羽立为临江王、都江陵，同年冬奉羽密令与英布、吴芮合击弑义帝于江中"
+        },
+        {
+          "targetId": "chu_huaiwang_xin",
+          "kind": "monarch_minister",
+          "label": "原为楚怀王（义帝）柱国，率兵攻定南郡；封临江王后反奉项羽密令参与弑杀义帝于江中"
+        },
+        {
+          "targetId": "ying_bu",
+          "kind": "ally",
+          "label": "前206年戏下同封诸侯王，同年冬奉项羽密令与九江王英布、衡山王吴芮共同截杀义帝于江中"
+        },
+        {
+          "targetId": "wu_rui",
+          "kind": "ally",
+          "label": "同为西楚所封江南诸侯王，前206年冬奉项羽密令与衡山王吴芮、九江王英布共击义帝"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v009_b03",
+        "tj_v009_b06",
+        "tj_v010_b05"
+      ]
+    },
+    {
+      "id": "gong_wei",
+      "canonicalName": "共尉",
+      "surname": "共",
+      "givenName": "尉",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "chu_xichu",
+      "factionLabel": "西楚 · 临江王",
+      "activeSpan": "？—前202（汉三年七月嗣临江王，汉五年抗汉败死）",
+      "roles": [
+        "临江王",
+        "临江王共敖之子"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "共尉"
+      ],
+      "aliases": [
+        {
+          "name": "临江王尉",
+          "kind": "title_name",
+          "note": "前204年秋七月嗣父共敖为临江王，卷十汉三年书「临江王敖薨，子尉嗣」"
+        }
+      ],
+      "summary": "临江王共敖之子，西楚末年最后坚持抗汉之诸侯王。前204年（汉高帝三年）秋七月，临江王共敖病薨于江陵，共尉依藩国世袭之制嗣立为临江王，仍都江陵并坚守附楚立场。楚汉垓下决战期间，中原与江淮诸侯纷纷背楚归汉，唯共尉据守江陵要地不降。至前202年（汉高帝五年）春项羽败亡乌江、天下初定之后，共尉仍独抗汉命不肯归附；汉王刘邦乃遣卢绾、刘贾率军南下围攻江陵，数月后攻克临江国，生擒共尉并押送洛阳斩首，汉廷遂改临江国为南郡。共尉之灭，标志着西楚分封体系中最后一支忠楚割据势力彻底终结。",
+      "scholarlyNotes": "嗣藩终始与南郡复置：卷十仅于汉三年秋七月简笔直书「临江王敖薨，子尉嗣」，紧承上卷共敖以义帝柱国封王江陵之脉络，亦为下卷高帝五年卢绾、刘贾南定临江埋下伏笔。西楚所封江南三王之中，九江王英布早叛归汉、衡山王吴芮转附汉廷，独临江共氏父子两代终始不背西楚，至项羽既灭而后被卢绾、刘贾攻克，其地理与政治韧性颇值注目。",
+      "clan": {
+        "surname": "共氏（音龚，临江王共敖之子）",
+        "lineage": "临江王共敖之子 · 末代临江王",
+        "father": "共敖",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "gong_ao",
+          "kind": "kin",
+          "label": "父子：临江王共敖之子；前204年秋七月父薨后嗣立为临江王，都江陵"
+        },
+        {
+          "targetId": "xiang_yu",
+          "kind": "monarch_minister",
+          "label": "嗣立为临江王后终始忠附西楚，至前202年项羽垓下败亡后仍据江陵拒不降汉"
+        },
+        {
+          "targetId": "liu_bang",
+          "kind": "rival",
+          "label": "项羽既灭后仍据临江不降，前202年遭汉王遣卢绾、刘贾攻克江陵生擒斩于洛阳"
+        },
+        {
+          "targetId": "lu_wan",
+          "kind": "rival",
+          "label": "前202年项羽败亡后共尉仍抗汉，汉将军卢绾与刘贾率师南下攻克江陵并虏杀共尉"
+        },
+        {
+          "targetId": "liu_jia",
+          "kind": "rival",
+          "label": "前202年汉将刘贾与卢绾奉命南征临江国，破江陵生擒共尉，复置南郡"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b05"
+      ]
+    },
+    {
+      "id": "tian_guang_qi",
+      "canonicalName": "田光（齐守相）",
+      "surname": "妫（田氏）",
+      "givenName": "光",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qi",
+      "factionLabel": "齐 · 守相 / 宗室大臣",
+      "activeSpan": "？—前203（汉四年十一月为灌婴追获）",
+      "roles": [
+        "齐国守相",
+        "田氏宗室重臣"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [],
+      "aliases": [
+        {
+          "name": "守相田光",
+          "kind": "title_name",
+          "note": "卷十汉四年冬十月书「守相田光走城阳」，胡注音相为息亮翻；战国末燕处士另有同名田光，时代国别全异"
+        }
+      ],
+      "summary": "秦汉之际齐国田氏宗室大臣，任齐王田广朝中守相（镇守留相之重职），协助相国田横总揽齐国军政守备。前204年（汉高帝三年）秋，齐王田广听信汉使郦食其之言与汉议和，罢撤历下重兵守备，日与郦食其纵酒为乐。同年冬十月（汉高帝四年），汉将韩信采纳蒯彻之策，趁齐军弛备挥师渡河，一举袭破历下守军，长驱直入齐都临淄。齐王田广怒烹郦食其，东走高密求救于楚，齐相田横走博阳，守相田光则向南退走城阳（春秋莒故墟）收拢残部以谋再举。十一月，韩信于潍水囊沙大破楚齐联军、阵斩龙且并追虏齐王田广于城阳；汉将灌婴率轻骑疾追，遂擒获齐守相田光（《史记·樊郦滕灌列传》记灌婴追破齐军并斩田光），随后进军博阳、嬴下大败田横，齐国主力彻底瓦解。",
+      "scholarlyNotes": "守相官名、城阳辨地与古今同名考：卷十「守相田光走城阳」下，胡三省注音「相，息亮翻」，按战国秦汉间国相在外统兵时，留镇国都或要邑摄理政事者称「守相」；时田横为齐相国，故田光居守相之任。下文韩信追北至城阳节，胡注力辨此处城阳乃汉城阳国（春秋莒地，今山东莒县），非济阴郡雷泽城阳。另秦末燕太子丹尝礼聘燕处士田光荐荆轲刺秦，与本传齐守相田光同名而异人，时代相隔二十余年，不可混淆。",
+      "clan": {
+        "surname": "妫姓田氏（故齐王族宗室）",
+        "lineage": "齐田氏宗室重臣 · 齐王田广朝守相",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tian_guang",
+          "kind": "monarch_minister",
+          "label": "齐王田广朝中守相；前203年十月韩信破临淄后，广东走高密而光南走城阳，潍水败后俱为汉军所获"
+        },
+        {
+          "targetId": "tian_heng",
+          "kind": "colleague",
+          "label": "同为齐田氏宗室重臣，横为相国、光为守相；临淄失守后横走博阳、光走城阳，分兵拒汉"
+        },
+        {
+          "targetId": "guan_ying",
+          "kind": "rival",
+          "label": "前203年十一月潍水之战后，汉将灌婴率军疾追，于城阳博阳间擒获齐守相田光"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "rival",
+          "label": "前203年十月韩信袭破历下入临淄，迫守相田光走城阳，复破齐楚于潍水使齐军全面崩解"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b07",
+        "tj_v010_b08"
+      ]
+    },
+    {
+      "id": "tian_ji_qi",
+      "canonicalName": "田既",
+      "surname": "妫（田氏）",
+      "givenName": "既",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qi",
+      "factionLabel": "齐 · 齐将 / 胶东守将",
+      "activeSpan": "？—前203（汉四年十一月战死胶东）",
+      "roles": [
+        "齐国将军",
+        "胶东守将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "田既"
+      ],
+      "aliases": [
+        {
+          "name": "将军田既",
+          "kind": "title_name",
+          "note": "卷十汉四年冬十月书「将军田既军于胶东」"
+        }
+      ],
+      "summary": "秦汉之际齐国田氏宗室大将，官拜将军，奉齐王田广与相国田横之命镇守齐东重地胶东（治即墨一带）。前203年（汉高帝四年）冬十月，汉将韩信袭破历下守军、攻占齐都临淄，齐王田广烹杀郦食其后东走高密向西楚求救，相国田横走博阳，守相田光走城阳，将军田既则率部扼守胶东以为齐国东海屏障。同年十一月，韩信于潍水大破龙且二十万楚军并追虏齐王田广，灌婴擒田光、败田横于嬴下、斩田吸于千乘；与此同时，汉将曹参分兵东征胶东，猛攻田既军，大破并斩杀田既。随着田吸、田既先后阵亡，三齐七十余城彻底为汉军平定。",
+      "scholarlyNotes": "胶东即墨地理考辨：卷十「将军田既军于胶东」下，胡三省引《括地志》注云：「即墨故城在莱州胶水县南六十里，古齐地，汉为胶东国，以其地在胶水之东也。」当年田单凭即墨一城光复故齐，此时齐人临淄失守后仍分兵保博阳、城阳、高密、胶东四角以待楚援，田既正扼最东之胶东要塞；然潍水既溃、援楚已绝，曹参乘胜东捣胶东斩杀田既，齐人复国之最后一隅遂告倾覆。",
+      "clan": {
+        "surname": "妫姓田氏（故齐王族宗室）",
+        "lineage": "齐田氏宗室将领 · 胶东镇守将军",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tian_guang",
+          "kind": "monarch_minister",
+          "label": "齐王田广麾下大将；前203年十月临淄失守后，广东走高密、田既领军扼守胶东以作犄角"
+        },
+        {
+          "targetId": "tian_heng",
+          "kind": "colleague",
+          "label": "同为齐国田氏核心军政将领，临淄既破分守博阳与胶东抗汉"
+        },
+        {
+          "targetId": "cao_can",
+          "kind": "rival",
+          "label": "前203年十一月潍水战后，汉将曹参分兵东击胶东，大破齐军并斩杀田既，尽定胶东"
+        },
+        {
+          "targetId": "tian_xi",
+          "kind": "colleague",
+          "label": "同为齐国末期独当一面之田氏将领，前203年十一月分守胶东与千乘，同为曹参、灌婴击杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b07",
+        "tj_v010_b08"
+      ]
+    },
+    {
+      "id": "hua_wushang",
+      "canonicalName": "华无伤",
+      "surname": "华",
+      "givenName": "无伤",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qi",
+      "factionLabel": "齐 · 齐将 / 历下守将",
+      "activeSpan": "前204—前203年前后活跃（屯重兵历下距汉）",
+      "roles": [
+        "齐国将领",
+        "历下守将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "华无伤"
+      ],
+      "aliases": [],
+      "summary": "秦汉之际齐国大将，与齐将田解同掌齐西前沿防务。前204年（汉高帝三年）秋，齐王田广闻汉将韩信平定赵燕后将挥师东渡黄河击齐，遂命华无伤与田解率齐国重兵屯驻历下（今山东济南历城），筑垒设防以遏制汉军东进咽喉。未几，汉王刘邦遣辩士郦食其赴齐游说，历陈汉兴楚亡之大势；齐王田广信其言而遣使与汉讲和，旋即下令撤罢历下守战防备，日与郦食其纵酒为乐。前203年（汉高帝四年）冬十月，韩信采纳蒯彻之计，乘齐军历下撤备不防之际突然渡河奔袭，一举击溃华无伤、田解所部历下军，直捣齐都临淄，致使齐国西部防线瞬间崩塌、全境动摇。",
+      "scholarlyNotes": "华姓古读与历下地理考辨：卷十「先是，齐闻韩信且东兵，使华无伤、田解将重兵屯历下，军以距汉」下，胡三省注云：「华，户化翻，姓也。《姓谱》：宋华父督始立华氏。」即作姓氏读去声；又引张揖注并据《汉书·郦食其传》「军于历城」考订「历下即济南郡历城县」，乃春秋齐晋鞍之战故地、齐西门户咽喉。华无伤、田解初屯重兵固守本得地利，却因齐王轻信和议骤罢守备而遭韩信奇袭溃败，遂启全齐覆灭之祸。",
+      "clan": {
+        "surname": "华氏（胡注音户化翻，出自宋华父督之后）",
+        "lineage": "齐国西线重将 · 历下守军主将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tian_guang",
+          "kind": "monarch_minister",
+          "label": "奉齐王田广命与田解将重兵屯历下距汉；广纳郦食其和议骤罢守备，致历下军为韩信袭破"
+        },
+        {
+          "targetId": "tian_jie",
+          "kind": "colleague",
+          "label": "前204年秋同奉齐王之命统重兵屯驻历下防备汉军，旋因齐廷罢备遭韩信突袭溃败"
+        },
+        {
+          "targetId": "li_yiji",
+          "kind": "rival",
+          "label": "前204年秋郦食其说下齐王田广、促成齐廷撤罢华无伤等历下守战之备，间接酿成历下惨败"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "rival",
+          "label": "前203年冬十月韩信听蒯彻策渡河奇袭，一举击破华无伤、田解所统齐历下军，直克临淄"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b06"
+      ]
+    },
+    {
+      "id": "tian_jie",
+      "canonicalName": "田解",
+      "surname": "妫（田氏）",
+      "givenName": "解",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qi",
+      "factionLabel": "齐 · 齐将 / 历下守将",
+      "activeSpan": "前204—前203年前后活跃（屯重兵历下距汉）",
+      "roles": [
+        "齐国将领",
+        "历下守将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "田解"
+      ],
+      "aliases": [],
+      "summary": "秦汉之际齐国田氏宗室将领，与大将华无伤共同镇守齐国西疆门户历下。前204年（汉高帝三年）秋，汉军已定魏、赵、燕，齐王田广探知韩信将挥师东攻，乃派田解与华无伤率领重兵进驻历下（今山东济南历城），凭山川城邑之险拒守汉师。未久，汉使郦食其单车入临淄游说齐王，田广信汉诚意，遣使归附并立罢历下守战之备，使前线重兵解甲弛防。前203年（汉高帝四年）冬十月，韩信在平原津听从辩士蒯彻之计，以未奉汉王止兵之诏为由，连夜渡河疾袭历下；田解与华无伤猝不及防，历下大军一战溃散，韩信乘胜直下临淄，齐王田广怒烹郦食其而出走高密，齐国自此一蹶不振。",
+      "scholarlyNotes": "历下防线与和战失据：卷十于汉三年末先伏笔「先是，齐闻韩信且东兵，使华无伤、田解将重兵屯历下，军以距汉」，次年十月即接叙「信袭破齐历下军，遂至临淄」。田解以田氏宗亲领重兵扼守济南历城咽喉，本足以持久消耗客战之汉师，然齐王轻解边备而韩信乘隙掩袭，遂使历下重镇不战而溃，构成《通鉴》所述楚汉外交与军事脱节之经典案例。",
+      "clan": {
+        "surname": "妫姓田氏（故齐王族宗室）",
+        "lineage": "齐田氏宗室将领 · 历下守军主将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tian_guang",
+          "kind": "monarch_minister",
+          "label": "奉齐王田广命与华无伤屯重兵于历下距汉，因广听郦食其言罢撤守备而遭韩信突袭溃败"
+        },
+        {
+          "targetId": "hua_wushang",
+          "kind": "colleague",
+          "label": "前204年秋同领齐国重兵屯守历下以拒韩信，旋因齐廷弛备同遭袭破"
+        },
+        {
+          "targetId": "li_yiji",
+          "kind": "rival",
+          "label": "前204年秋郦食其说降齐王促使历下撤备，成为田解所部遭韩信袭破之直接诱因"
+        },
+        {
+          "targetId": "han_xin",
+          "kind": "rival",
+          "label": "前203年冬十月韩信乘齐罢备渡河奇袭，大破田解、华无伤历下军并进克临淄"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b06"
+      ]
+    },
+    {
+      "id": "tian_xi",
+      "canonicalName": "田吸",
+      "surname": "妫（田氏）",
+      "givenName": "吸",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qi",
+      "factionLabel": "齐 · 齐将 / 千乘守将",
+      "activeSpan": "？—前203（汉四年十一月战死千乘）",
+      "roles": [
+        "齐国将领",
+        "千乘守将"
+      ],
+      "activeVolumes": [
+        10
+      ],
+      "autoMatchForms": [
+        "田吸"
+      ],
+      "aliases": [
+        {
+          "name": "齐将田吸",
+          "kind": "title_name",
+          "note": "卷十汉四年十一月书「婴进击齐将田吸于千乘」"
+        }
+      ],
+      "summary": "秦汉之际齐国田氏宗室将领，于齐国危亡之际统兵镇守济北滨海重邑千乘（今山东高青一带）。前203年（汉高帝四年）冬十一月，韩信于潍水囊沙壅水大破楚齐联军、斩杀龙且并追虏齐王田广于城阳；汉将灌婴先追获齐守相田光，复于嬴下击溃自立为齐王的田横，迫使田横逃亡梁地投奔彭越。田横败走后，齐国残余武装尚有田吸据千乘、田既据胶东负隅顽抗。灌婴遂率汉军乘胜北进千乘，击破齐将田吸所部并阵斩田吸；与此同时曹参亦攻破胶东斩杀田既，齐国最后一股田氏军事抵抗力量自此全数覆灭，三齐全境尽入韩信掌控。",
+      "scholarlyNotes": "千乘古县与齐地收官之役：卷十「婴进击齐将田吸于千乘」下，胡三省注云：「千乘县属北海郡，高祖分置千乘郡。《括地志》：千乘故城，在淄州高苑县北二十五里。乘，绳证翻。」千乘扼济水下游入海通津，与胶东即墨遥为呼应；田横败奔彭越后，田吸与田既分拒千乘、胶东，灌婴、曹参兵分两路并斩二将，遂成《通鉴》「皆杀之，尽定齐地」之结局，韩信亦借此平齐全功而请封假王。",
+      "clan": {
+        "surname": "妫姓田氏（故齐王族宗室）",
+        "lineage": "齐田氏宗室将领 · 千乘镇守将领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tian_heng",
+          "kind": "monarch_minister",
+          "label": "齐田氏宗室将领；前203年十一月田横自立为齐王旋败走梁地，田吸仍据千乘拒汉而战死"
+        },
+        {
+          "targetId": "tian_guang",
+          "kind": "monarch_minister",
+          "label": "齐国末期将领；齐王田广于潍水战败被虏后，田吸犹据千乘抵抗汉军"
+        },
+        {
+          "targetId": "guan_ying",
+          "kind": "rival",
+          "label": "前203年冬十一月汉将灌婴既败田横于嬴下，遂进兵千乘击破并阵斩齐将田吸"
+        },
+        {
+          "targetId": "tian_ji_qi",
+          "kind": "colleague",
+          "label": "同为齐国末期负隅拒汉之田氏将领，分据千乘与胶东，前203年十一月同为灌婴、曹参斩杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v010_b08"
       ]
     }
   ]

@@ -1207,6 +1207,18 @@ body.tj-studio-active.tj-dock-left #genealogy-card {
   transition: stroke-opacity 0.14s ease, stroke-width 0.14s ease;
 }
 
+.tj-pg-svg.is-dense-hub .tj-pg-cross-edge {
+  stroke-opacity: 0.08;
+}
+
+.tj-pg-svg.is-wide-vb .tj-pg-node-txt {
+  font-size: 12px;
+}
+
+.tj-pg-svg.is-wide-vb .tj-pg-pill-txt {
+  font-size: 10px;
+}
+
 .tj-pg-tree-edge {
   fill: none;
   stroke-width: 1.55;
