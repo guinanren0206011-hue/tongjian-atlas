@@ -1,0 +1,1891 @@
+{
+  "beatSplits": [
+    {
+      "id": "tj_v014_b01",
+      "year": -177,
+      "eraLabel": "汉文帝前元三年 · 冬—秋",
+      "paraRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v014_b02",
+      "year": -177,
+      "eraLabel": "汉文帝前元三年 · 岁末",
+      "paraRange": [
+        9,
+        15
+      ]
+    },
+    {
+      "id": "tj_v014_b03",
+      "year": -176,
+      "eraLabel": "汉文帝前元四年",
+      "paraRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v014_b04",
+      "year": -175,
+      "eraLabel": "汉文帝前元五年",
+      "paraRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v014_b05",
+      "year": -174,
+      "eraLabel": "汉文帝前元六年 · 冬—秋",
+      "paraRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v014_b06",
+      "year": -174,
+      "eraLabel": "汉文帝前元六年 · 岁中",
+      "paraRange": [
+        5,
+        9
+      ]
+    },
+    {
+      "id": "tj_v014_b07",
+      "year": -174,
+      "eraLabel": "汉文帝前元六年 · 治安策上",
+      "paraRange": [
+        9,
+        16
+      ]
+    },
+    {
+      "id": "tj_v014_b08",
+      "year": -174,
+      "eraLabel": "汉文帝前元六年 · 治安策下",
+      "paraRange": [
+        16,
+        24
+      ]
+    },
+    {
+      "id": "tj_v014_b09",
+      "year": -173,
+      "eraLabel": "汉文帝前元七年",
+      "paraRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v014_b10",
+      "year": -172,
+      "eraLabel": "汉文帝前元八年",
+      "paraRange": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "tj_v014_b11",
+      "year": -171,
+      "eraLabel": "汉文帝前元九年",
+      "paraRange": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "tj_v014_b12",
+      "year": -170,
+      "eraLabel": "汉文帝前元十年",
+      "paraRange": [
+        0,
+        3
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v014_b01": {
+      "title": "免周勃就国拜灌婴为相、城阳王章薨、淮南王长杀审食其、灌婴高奴击匈奴右贤王与柴武平济北王兴居之叛",
+      "shortTitle": "击右贤王·平济北叛",
+      "eraLabel": "汉文帝前元三年 · 冬—秋",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高奴",
+          "resolvedCoord": [
+            109.49,
+            36.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河南地",
+          "resolvedCoord": [
+            109.6,
+            39.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中都",
+          "resolvedCoord": [
+            112.12,
+            37.14
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "真定",
+          "resolvedCoord": [
+            114.58,
+            38.09
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_gaonu_youxianwang_177",
+          "label": "高奴逐匈奴右贤王",
+          "fromFaction": "匈奴",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "高奴",
+          "radiusKm": 80,
+          "note": "前177年五月，匈奴右贤王入居河南地（河套），侵盗上郡保塞蛮夷。汉文帝亲幸甘泉，遣丞相灌婴率车骑八万五千诣高奴击走右贤王，复自甘泉至高奴、因幸太原赐故群臣并复晋阳、中都民三岁租。"
+        },
+        {
+          "id": "patch_jibei_revolt_177",
+          "label": "济北王兴居举兵叛",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "济北",
+          "radiusKm": 70,
+          "note": "东牟侯刘兴居自以诛诸吕功大而被绌封济北王，闻文帝幸太原误以为天子且自击胡，遂举兵谋反。文帝急罢击胡兵还长安，命大将军柴武将十万众东讨、祁侯缯贺军荥阳，并下招降赦诏，秋八月兴居兵败自杀。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "河南地",
+          "toPlace": "高奴",
+          "label": "右贤王南侵上郡逼高奴"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "高奴",
+          "label": "灌婴车骑八万五千击胡"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "高奴",
+          "toPlace": "太原",
+          "label": "文帝幸太原复晋阳中都租"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "荥阳",
+          "label": "祁侯缯贺率师屯守荥阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "济北",
+          "label": "柴武将十万讨平济北叛"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "下诏免丞相周勃率列侯就国、以灌婴为丞相并罢太尉官；感淮南王刘长为母复仇宽赦其杀审食其罪；五月亲幸甘泉遣灌婴高奴击退右贤王并巡幸太原；闻济北王兴居举兵反急罢击胡兵归长安，遣柴武十万众讨平"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "丞相勃"
+          ],
+          "roleInBeat": "十二月奉文帝「为朕率列侯之国」之诏免丞相职，遣就封国绛县"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "太尉灌婴",
+            "丞相灌婴",
+            "灌婴"
+          ],
+          "roleInBeat": "十二月乙亥由太尉拜为丞相并兼统太尉事；五月率车骑八万五千诣高奴击走匈奴右贤王，寻因济北反奉诏归长安"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "城阳景王章",
+            "朱虚侯",
+            "朱虚"
+          ],
+          "roleInBeat": "夏四月薨于城阳王位，谥景王；追叙其诛吕功尤大而因初欲立齐王被绌功仅封齐一郡"
+        },
+        {
+          "personId": "liu_xingju",
+          "surfaceForms": [
+            "东牟侯",
+            "东牟",
+            "济北王兴居",
+            "王兴居",
+            "兴居"
+          ],
+          "roleInBeat": "自以诛吕功大遭绌封济北王心怀怏怏，闻文帝幸太原遂举兵谋反；柴武大军压境兼诏赦降众，秋八月兵败自杀"
+        },
+        {
+          "personId": "zhang_ao",
+          "surfaceForms": [
+            "赵王敖"
+          ],
+          "roleInBeat": "追叙昔日献美人于高祖，得幸有娠生淮南王刘长"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖"
+          ],
+          "roleInBeat": "追叙纳赵王敖美人，贯高案后美人系河内生子自杀，名子曰长令吕后母之、葬其母真定，后封长为淮南王"
+        },
+        {
+          "personId": "guan_gao",
+          "surfaceForms": [
+            "贯高"
+          ],
+          "roleInBeat": "追叙贯高谋刺高祖案发，赵美人亦坐系河内饮恨自尽"
+        },
+        {
+          "personId": "shen_yiji",
+          "surfaceForms": [
+            "辟阳侯审食其",
+            "辟阳侯"
+          ],
+          "roleInBeat": "追叙昔未强争救赵美人于吕后，本年入朝之淮南王刘长往见之，自袖铁椎椎杀并令从者魏敬刭之"
+        },
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "吕后"
+          ],
+          "roleInBeat": "追叙昔日嫉妒赵美人弗肯白、复奉高祖命抚育淮南王刘长，及大臣诛诸吕旧事"
+        },
+        {
+          "personId": "liu_ying_hui",
+          "surfaceForms": [
+            "孝惠"
+          ],
+          "roleInBeat": "追叙孝惠帝、吕后临朝时淮南王刘长因常附吕后而得无患"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [
+            "淮南王",
+            "长"
+          ],
+          "roleInBeat": "追叙身世失母之恨；本年入朝称文帝「大兄」，自袖铁椎椎杀辟阳侯审食其并驰阙谢罪，获文帝宽赦后归国愈益骄恣称警跸拟天子"
+        },
+        {
+          "personId": "bo_taihou",
+          "surfaceForms": [
+            "薄太后"
+          ],
+          "roleInBeat": "淮南王刘长骄横椎杀审食其而不坐罪，薄太后及太子、诸大臣皆深惮之"
+        },
+        {
+          "personId": "liu_qi_jing",
+          "surfaceForms": [
+            "太子"
+          ],
+          "roleInBeat": "淮南王刘长骄横失法，时与薄太后、诸大臣皆惮淮南王之势"
+        },
+        {
+          "personId": "yuan_ang",
+          "surfaceForms": [
+            "袁盎"
+          ],
+          "roleInBeat": "见淮南王归国称警跸拟天子，直谏「诸侯太骄必生患」，惜文帝未听"
+        },
+        {
+          "personId": "liu_xiang_qi",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "追叙朱虚、东牟二侯诛吕之初欲立齐王刘襄，文帝即位闻之遂绌二人功封"
+        },
+        {
+          "personId": "chai_wu",
+          "surfaceForms": [
+            "棘蒲侯柴武",
+            "柴武"
+          ],
+          "roleInBeat": "汉文帝拜为大将军，统率四将军、十万大军东征平定济北王刘兴居之叛"
+        }
+      ]
+    },
+    "tj_v014_b02": {
+      "title": "袁盎荐张释之、虎圈谏止超迁啬夫、劾太子梁王不下司马门、霸陵薄葬论与中渭桥犯跸盗玉环持法",
+      "shortTitle": "张释之法·天下之平",
+      "eraLabel": "汉文帝前元三年 · 岁末",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上林",
+          "resolvedCoord": [
+            108.78,
+            34.26
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "霸陵",
+          "resolvedCoord": [
+            109.1,
+            34.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中渭桥",
+          "resolvedCoord": [
+            108.87,
+            34.39
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长陵",
+          "resolvedCoord": [
+            108.88,
+            34.43
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhangshizhi_law_177",
+          "label": "张释之持法·天下之平",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 50,
+          "note": "前177年，袁盎荐久不得调之骑郎张释之为谒者仆射。释之于虎圈以周勃、张相如长者风范谏止超迁利口啬夫，拜公车令追劾太子、梁王不下司马门，升廷尉后于中渭桥犯跸、盗高庙玉环两案力争「法者天下公共」「廷尉天下之平」，奠定汉初依法断狱典范。"
+        },
+        {
+          "id": "patch_baling_thin_burial_177",
+          "label": "霸陵薄葬之议",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "霸陵",
+          "radiusKm": 30,
+          "note": "文帝从行至霸陵，叹北山石椁陈漆之固；张释之直言「使其中有可欲者，虽锢南山犹有隙；使其中无可欲者，虽无石椁，又何戚焉」，文帝深以为善，终成霸陵崇俭薄葬之制。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "霸陵",
+          "label": "从幸霸陵陈薄葬之义"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "中渭桥",
+          "label": "出中渭桥惊马犯跸案"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "用北山岩石做外，把麻絮切碎",
+          "用北山岩石做外椁，把麻絮切碎"
+        ],
+        [
+          "即便是没有石墩，又有什么可忧虑的啊",
+          "即便是没有石椁，又有什么可忧虑的啊"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "采张释之谏止迁虎圈啬夫并拜为公车令；因太子、梁王不下司马门向薄太后免冠谢过；称善霸陵薄葬论；更于中渭桥犯跸与盗高庙玉环两案屈己从法，成就清明法治"
+        },
+        {
+          "personId": "yuan_ang",
+          "surfaceForms": [
+            "袁盎"
+          ],
+          "roleInBeat": "识骑郎张释之十年不得调之贤，力荐拜为谒者仆射，开启释之直谏持法之业"
+        },
+        {
+          "personId": "zhang_shizhi",
+          "surfaceForms": [
+            "张释之",
+            "释之"
+          ],
+          "roleInBeat": "南阳人，经袁盎荐起家，于虎圈谏止超迁利口啬夫、拜公车令追劾太子梁王不下司马门、从幸霸陵陈薄葬大义，任廷尉后于中渭桥犯跸与盗玉环两案力争「法者天下公共」「廷尉天下之平」"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "绛侯周勃",
+            "绛侯"
+          ],
+          "roleInBeat": "张释之举绛侯周勃、东阳侯张相如言事不能出口之长者敦朴，谏文帝勿以虎圈啬夫喋喋利口超迁"
+        },
+        {
+          "personId": "liu_qi_jing",
+          "surfaceForms": [
+            "太子"
+          ],
+          "roleInBeat": "与弟梁王共车入朝经司马门未下，遭公车令张释之追止并劾奏不敬，赖薄太后承诏赦免方得入殿"
+        },
+        {
+          "personId": "liu_wu_liang",
+          "surfaceForms": [
+            "梁王"
+          ],
+          "roleInBeat": "与兄太子刘启共车入朝不下司马门，遭张释之追止劾奏，经薄太后赦免乃得入殿"
+        },
+        {
+          "personId": "bo_taihou",
+          "surfaceForms": [
+            "薄太后",
+            "太后"
+          ],
+          "roleInBeat": "闻张释之劾太子、梁王不下司马门，受文帝免冠谢教子不谨后使使承诏赦免二人；盗高庙玉环案中文帝亦白太后乃许释之依法奏当"
+        }
+      ]
+    },
+    "tj_v014_b03": {
+      "title": "灌婴薨而阳武张苍拜相、季布谏毁誉、贾谊谪为长沙王太傅、周勃下狱薄太后掷冒絮明冤与作顾成庙",
+      "shortTitle": "张苍拜相·周勃下狱",
+      "eraLabel": "汉文帝前元四年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳武",
+          "resolvedCoord": [
+            113.97,
+            35.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "绛",
+          "resolvedCoord": [
+            111.55,
+            35.6
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhoubo_prison_176",
+          "label": "周勃下狱·薄后掷冒絮",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "绛",
+          "radiusKm": 55,
+          "note": "绛侯周勃就国于绛，畏诛常被甲持兵见河东守尉，遭上书告反逮系长安廷尉狱。勃贿狱吏得「以公主为证」之示，薄太后复以冒絮提文帝责其绝无反理，勃乃获持节赦复爵邑，出叹「吾尝将百万军，然安知狱吏之贵乎」。"
+        },
+        {
+          "id": "patch_jiayi_changsha_176",
+          "label": "贾谊谪长沙王太傅",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长沙",
+          "radiusKm": 65,
+          "note": "文帝议任贾谊为公卿，遭旧臣毁短为「洛阳之人，年少初学，专欲擅权，纷乱诸事」，由是见疏，出为长沙王吴差太傅。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "长沙",
+          "label": "贾谊见疏出傅长沙王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "绛",
+          "toPlace": "长安",
+          "label": "周勃告反逮系廷尉狱"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "河东",
+          "toPlace": "长安",
+          "label": "河东守季布召京直谏"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "冒，复也；老人所以复其头",
+          "冒，覆也；老人所以覆其头"
+        ]
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "颍阴懿侯灌婴",
+            "灌婴"
+          ],
+          "roleInBeat": "汉文帝前元四年冬十二月薨于丞相任，谥懿侯"
+        },
+        {
+          "personId": "zhang_cang",
+          "surfaceForms": [
+            "阳武张苍",
+            "张苍",
+            "苍"
+          ],
+          "roleInBeat": "春正月甲午由御史大夫拜为丞相，好书博闻，尤精律历之学"
+        },
+        {
+          "personId": "ji_bu",
+          "surfaceForms": [
+            "河东守季布",
+            "季布"
+          ],
+          "roleInBeat": "由河东守被召拟拜御史大夫，留邸一月见罢，遂直谏文帝勿以一人之誉召、一人之毁去，使天下有识窥朝廷浅深"
+        },
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "贾谊"
+          ],
+          "roleInBeat": "文帝议任公卿而为诸大臣毁短「年少初学、专欲擅权」，遂见疏不用其议，外放长沙王太傅"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "绛侯周勃",
+            "绛侯",
+            "勃"
+          ],
+          "roleInBeat": "就国绛县畏诛常被甲见郡守尉，遭告反逮系廷尉受吏侵辱；贿狱吏书牍背「以公主为证」，赖薄太后掷冒絮明冤得赦复爵邑，出叹「安知狱吏之贵」"
+        },
+        {
+          "personId": "bo_taihou",
+          "surfaceForms": [
+            "薄太后",
+            "太后"
+          ],
+          "roleInBeat": "深知周勃无反理，于文帝入朝时以冒絮提帝直斥「始诛诸吕绾玺北军不反，今居一小县顾欲反邪」，终助周勃洗冤复爵"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "拜张苍为丞相、受季布直谏自惭、疏贾谊出傅长沙、初系周勃于狱旋因狱辞与薄太后怒斥持节赦复爵邑，并作顾成庙"
+        }
+      ]
+    },
+    "tj_v014_b04": {
+      "title": "更造四铢钱放民自铸、贾谊贾山力谏不听、赐邓通严道铜山与吴王濞豫章铜山煮盐富强及徙刘武淮阳",
+      "shortTitle": "四铢放铸·吴邓富强",
+      "eraLabel": "汉文帝前元五年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "严道",
+          "resolvedCoord": [
+            102.85,
+            29.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_dengtong_yandao_175",
+          "label": "邓通严道铜山铸钱",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "严道",
+          "radiusKm": 65,
+          "note": "前175年夏四月，文帝以荚钱物价腾踊更造四铢钱、除盗铸钱令使民自铸，不听贾谊收铜禁铸与贾山「富贵乃人主操柄」之谏，反赐宠臣太中大夫邓通蜀郡严道（今四川雅安荥经）铜山铸钱。"
+        },
+        {
+          "id": "patch_wuwang_yuzhang_175",
+          "label": "吴王濞铜山盐铁富强",
+          "fromFaction": "汉",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "豫章",
+          "radiusKm": 80,
+          "note": "吴王刘濞封内有豫章铜山，广招天下亡命铸钱，又东煮海水为盐，以故无赋而国用饶足，「吴、邓钱布天下」，既坏币制一统，亦蓄积异日七国之乱的强藩资财。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "严道",
+          "label": "赐邓通蜀严道铜山铸钱"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2d6b3f",
+          "fromPlace": "豫章",
+          "toPlace": "吴",
+          "label": "招亡命采铜铸吴钱行天下"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "代",
+          "toPlace": "淮阳",
+          "label": "徙代王武为淮阳王"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "法钱百文，赏重一斤十六铢",
+          "法钱百文，当重一斤十六铢"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "统一市场币的话",
+          "统一市场货币的话"
+        ],
+        [
+          "甚至于杀戳",
+          "甚至于杀戮"
+        ],
+        [
+          "不足以禁上盗铸",
+          "不足以禁止盗铸"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "更造四铢钱并除盗铸令使民自铸，拒纳贾谊、贾山收铜禁铸切谏；赐宠臣邓通蜀严道铜山铸钱，并徙子武王淮阳、以参为代王尽得故地"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖"
+          ],
+          "roleInBeat": "追叙嫌秦半两钱重难用，更铸轻小荚钱，酿成米至石万钱之物价腾踊"
+        },
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "贾谊"
+          ],
+          "roleInBeat": "上疏痛陈放民自铸必致殽杂铅铁、县法诱民、市肆钱文大乱、弃农采铜与法禁数溃之弊，力主国家收铜统掌币权"
+        },
+        {
+          "personId": "jia_shan",
+          "surfaceForms": [
+            "贾山"
+          ],
+          "roleInBeat": "上书谏止放民铸钱，直指「钱者亡用器而可以易富贵，富贵者人主之操柄，不可与民共操」，惜文帝弗听"
+        },
+        {
+          "personId": "deng_tong",
+          "surfaceForms": [
+            "太中大夫邓通",
+            "邓通",
+            "邓"
+          ],
+          "roleInBeat": "太中大夫，方受文帝宠幸，获赐蜀郡严道铜山自铸钱币，「吴、邓钱布天下」"
+        },
+        {
+          "personId": "liu_pi",
+          "surfaceForms": [
+            "吴王濞"
+          ],
+          "roleInBeat": "凭封内豫章铜山广招天下亡命铸钱，又东煮海水为盐，无赋而国用饶足，吴钱布天下而国势渐骄"
+        },
+        {
+          "personId": "liu_wu_liang",
+          "surfaceForms": [
+            "皇子武",
+            "代王武",
+            "淮阳王"
+          ],
+          "roleInBeat": "原以皇子分代国封代王，汉文帝前元五年徙封为淮阳王"
+        },
+        {
+          "personId": "liu_can_dai",
+          "surfaceForms": [
+            "太原王参",
+            "太原王",
+            "参"
+          ],
+          "roleInBeat": "原以太原王分治代地，汉文帝前元五年改封代王，尽得故代国全境"
+        }
+      ]
+    },
+    "tj_v014_b05": {
+      "title": "淮南厉王刘长擅法不逊、薄昭书谏、与柴奇谋反谷口事泄废徙蜀严道、袁盎苦谏与刘长绝食死于雍",
+      "shortTitle": "淮南谋反·刘长绝食",
+      "eraLabel": "汉文帝前元六年 · 冬—秋",
+      "places": [
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮南",
+          "resolvedCoord": [
+            117,
+            32.63
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "谷口",
+          "resolvedCoord": [
+            108.66,
+            34.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "严道",
+          "resolvedCoord": [
+            102.85,
+            29.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "闽越",
+          "resolvedCoord": [
+            119.3,
+            26.08
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_huainan_gukou_plot_174",
+          "label": "谷口谋反事泄",
+          "fromFaction": "楚",
+          "toFaction": "汉",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "谷口",
+          "radiusKm": 50,
+          "note": "淮南厉王刘长擅法逐汉吏、拒薄昭书谏，令大夫但、士伍开章等七十人与柴武太子柴奇合谋以辇车四十乘反于长安北险阻谷口，并遣使通闽越、匈奴；事觉召讯长安，张苍、冯敬等奏当弃市，尽诛同谋。"
+        },
+        {
+          "id": "patch_liuchang_yong_death_174",
+          "label": "刘长绝食死于雍",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "雍",
+          "radiusKm": 50,
+          "note": "文帝赦长死罪废徙蜀郡严道邛邮，封辎车传驿西行。袁盎力谏恐长刚烈病死使帝负杀弟之名，文帝言「吾特苦之耳」；然长果愤恚不食死于雍，文帝大悲，尽斩沿途不发封馈侍县吏，以列侯礼葬长于雍。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "寿春",
+          "toPlace": "长安",
+          "label": "谋反事觉召赴长安受讯"
+        },
+        {
+          "faction": "楚",
+          "tint": "#2d6b3f",
+          "fromPlace": "寿春",
+          "toPlace": "闽越",
+          "label": "遣使通闽越谋内外响应"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "雍",
+          "label": "封辎车西传至雍绝食死"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "雍",
+          "toPlace": "严道",
+          "label": "原诏徙处蜀严道邛邮"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "雍县属抹风",
+          "雍县属扶风"
+        ]
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "初曲意容忍淮南王并使薄昭书谏；谋反事泄赦死废徙蜀严道，未听袁盎谏致长绝食死雍，深悲而尽诛沿途不发封县吏并以列侯葬长于雍"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [
+            "淮南厉王长",
+            "淮南厉王",
+            "淮南王",
+            "长"
+          ],
+          "roleInBeat": "自作法令逐汉吏、拒薄昭书谏，令党羽与柴奇谋反谷口并通闽越匈奴；事泄召讯长安，获赦死废徙蜀严道，封辎车传至雍县愤恚绝食而死"
+        },
+        {
+          "personId": "bo_zhao",
+          "surfaceForms": [
+            "薄昭"
+          ],
+          "roleInBeat": "奉文帝命致书讽谕淮南厉王刘长，援引管蔡、代顷王及济北王兴居覆辙以为儆戒"
+        },
+        {
+          "personId": "liu_xi_dai",
+          "surfaceForms": [
+            "代顷王"
+          ],
+          "roleInBeat": "高祖兄刘喜（仲），薄昭书谏淮南王时引其弃国废侯旧事以为儆戒"
+        },
+        {
+          "personId": "liu_xingju",
+          "surfaceForms": [
+            "济北王兴居"
+          ],
+          "roleInBeat": "薄昭致书讽谕淮南王时，引前岁济北王刘兴居举兵败亡近事以为深戒"
+        },
+        {
+          "personId": "chai_wu",
+          "surfaceForms": [
+            "棘蒲侯柴武"
+          ],
+          "roleInBeat": "棘蒲侯，其太子柴奇阴与淮南王党羽大夫但等谋以辇车四十乘反于谷口"
+        },
+        {
+          "personId": "zhang_cang",
+          "surfaceForms": [
+            "丞相张苍"
+          ],
+          "roleInBeat": "丞相，与典客冯敬、宗正、廷尉联奏淮南王刘长罪当弃市；长死雍后奉诏逮考诸县不发封馈侍官吏"
+        },
+        {
+          "personId": "yuan_ang",
+          "surfaceForms": [
+            "袁盎",
+            "盎"
+          ],
+          "roleInBeat": "力谏暴折刚烈之淮南王必致病死而使文帝负杀弟之名，文帝未听；长果死雍后文帝泣询补救，盎请斩丞相御史以谢天下"
+        }
+      ]
+    },
+    "tj_v014_b06": {
+      "title": "冒顿致书言西破月氏定西域二十六国、冒顿死老上单于稽粥立与中行说傅翁主降胡筹划抗汉",
+      "shortTitle": "老上嗣立·中行说胡",
+      "eraLabel": "汉文帝前元六年 · 岁中",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "单于庭",
+          "resolvedCoord": [
+            110,
+            40.9
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "月氏",
+          "resolvedCoord": [
+            100.451,
+            38.931
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "楼兰",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "呼揭",
+          "resolvedCoord": [
+            88.1,
+            45.2
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xiongnu_yuezhi_174",
+          "label": "匈奴破月氏定西域",
+          "fromFaction": "月氏",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "月氏",
+          "radiusKm": 120,
+          "note": "前174年，冒顿单于致书汉廷，言罚右贤王西击夷灭河西月氏，并定楼兰、乌孙、呼揭及旁二十六国，诸引弓之民并为一家，匈奴势力由此囊括漠北与河西西域。"
+        },
+        {
+          "id": "patch_laoshang_zhonghangyue_174",
+          "label": "老上嗣立·中行说降胡",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "单于庭",
+          "radiusKm": 95,
+          "note": "冒顿卒，子稽粥立为老上单于。汉复遣宗室翁主和亲，强使燕人宦者中行说傅行；说降胡受亲幸，力戒匈奴迷恋汉缯絮食物、教疏记人畜、改书牍倨称「天地所生、日月所置、匈奴大单于」并折汉使，成为西汉北边劲患。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "单于庭",
+          "toPlace": "月氏",
+          "label": "右贤王西击破河西月氏"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "月氏",
+          "toPlace": "楼兰",
+          "label": "定楼兰乌孙等二十六国"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "单于庭",
+          "label": "复约和亲·中行说傅翁主"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "modu_chanyu",
+          "surfaceForms": [
+            "匈奴单于",
+            "冒顿"
+          ],
+          "roleInBeat": "致书汉文帝归咎右贤王并夸耀西破月氏、定楼兰乌孙呼揭等二十六国而请复和亲旧约；未几病死，子稽粥立为老上单于"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "报书冒顿单于嘉许复故约；老上单于初立复遣宗室翁主和亲，强令燕人宦者中行说傅行反酿长患"
+        },
+        {
+          "personId": "laoshang_chanyu",
+          "surfaceForms": [
+            "老上单于",
+            "稽粥"
+          ],
+          "roleInBeat": "冒顿单于之子，冒顿死后嗣立为老上单于；复与汉和亲并亲幸降胡之燕人宦者中行说，采其策强化匈奴自立与倨傲汉廷之势"
+        },
+        {
+          "personId": "zhonghang_yue",
+          "surfaceForms": [
+            "中行说",
+            "说"
+          ],
+          "roleInBeat": "燕人宦者，受汉廷强遣傅宗室翁主和亲，扬言「必为汉患」；至匈奴即降老上单于获亲幸，力戒胡人好汉缯絮食物、教疏记人畜、改书牍倨称并屡折汉使"
+        }
+      ]
+    },
+    "tj_v014_b07": {
+      "title": "梁太傅贾谊上《治安策》痛陈抱火积薪之危、论众建诸侯而少其力与天下病大瘇𨂂盭之患",
+      "shortTitle": "治安策上·众建诸侯",
+      "eraLabel": "汉文帝前元六年 · 治安策上",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "睢阳",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮南",
+          "resolvedCoord": [
+            117,
+            32.63
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhian_ce_feudal_174",
+          "label": "《治安策》众建诸侯方略",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "前174年，梁怀王太傅贾谊上千古名疏《治安策》，痛陈「抱火厝之积薪之下」「病大瘇又苦𨂂盭」之藩国隐忧，提出「众建诸侯而少其力」、割齐赵楚分封诸子孙以如身使臂、臂使指的制度宏策。"
+        },
+        {
+          "id": "patch_changsha_loyal_174",
+          "label": "长沙二万五千户最忠",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长沙",
+          "radiusKm": 60,
+          "note": "贾谊考镜汉初异姓王兴废，指出长沙国仅二万五千户，功少而最完、势疏而最忠，非独本性异人，实乃国小势弱之客观形势所致。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "睢阳",
+          "toPlace": "长安",
+          "label": "梁太傅贾谊上《治安策》"
+        }
+      ],
+      "translationReplacements": [
+        [
+          "封王多 次遭受祸殃",
+          "封王多次遭受祸殃"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "梁太傅贾谊",
+            "贾谊"
+          ],
+          "roleInBeat": "由长沙征拜梁怀王太傅，上《治安策》陈一痛哭、二流涕、六长太息，以长沙最忠为鉴首倡「众建诸侯而少其力」，剖析同姓大国大瘇𨂂盭之痼疾"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "贾谊《治安策》进谏对象，誉其春秋鼎盛、可使顾成庙称太宗上配太祖，切劝及早分削大国以安万世"
+        },
+        {
+          "personId": "wu_rui",
+          "surfaceForms": [
+            "长沙王"
+          ],
+          "excludeForms": [
+            "性异人"
+          ],
+          "roleInBeat": "汉初异姓长沙王，贾谊举其国仅二万五千户而功少最完、势疏最忠，力证国小则无邪心之理"
+        },
+        {
+          "personId": "fan_kuai",
+          "surfaceForms": [
+            "樊"
+          ],
+          "roleInBeat": "贾谊并举「樊、郦、绛、灌」，假设功臣据数十城而王亦必残亡，以反证列为彻侯方得保全"
+        },
+        {
+          "personId": "li_shang",
+          "surfaceForms": [
+            "郦"
+          ],
+          "roleInBeat": "曲周侯郦商，贾谊并举「樊、郦、绛、灌」及「樊、郦等」，借功臣列为彻侯方免菹醢为例论证抑强藩之计"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "绛"
+          ],
+          "roleInBeat": "贾谊举绛侯周勃等列为彻侯得以保全为例，说明分封大小决定君臣相疑之势"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "灌"
+          ],
+          "roleInBeat": "贾谊以「樊、郦、绛、灌」据数十城而王恐已残亡为设喻，论证抑强藩之必要"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [
+            "信"
+          ],
+          "roleInBeat": "贾谊设言若韩信、彭越之伦初仅列为彻侯而居，虽至今存可也，以证形势驱反"
+        },
+        {
+          "personId": "peng_yue",
+          "surfaceForms": [
+            "越"
+          ],
+          "roleInBeat": "贾谊与韩信并举为「信、越之伦」，谓国大势强乃致夷灭之根由"
+        },
+        {
+          "personId": "liu_fei",
+          "surfaceForms": [
+            "悼惠王",
+            "惠王"
+          ],
+          "roleInBeat": "齐悼惠王刘肥，贾谊建议割齐地分封其子孙，并指其后嗣已渐疏远而犹制大权"
+        },
+        {
+          "personId": "liu_you_zhao",
+          "surfaceForms": [
+            "幽王"
+          ],
+          "roleInBeat": "赵幽王刘友，贾谊建议割赵地分封其子孙以众建少力"
+        },
+        {
+          "personId": "liu_jiao",
+          "surfaceForms": [
+            "元王"
+          ],
+          "roleInBeat": "楚元王刘交，贾谊建议割楚地分封其子孙，并言今之楚王已属从弟之子而握重权"
+        },
+        {
+          "personId": "liu_pi",
+          "surfaceForms": [
+            "吴"
+          ],
+          "roleInBeat": "贾谊指「今吴又见告矣」，预警吴王刘濞不循汉法之强藩隐患"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "roleInBeat": "贾谊《治安策》暗指其为「亲弟谋为东帝」并与济北并举，警示大国诸侯冠壮擅权必生叛变"
+        },
+        {
+          "personId": "liu_xingju",
+          "roleInBeat": "贾谊《治安策》暗指其为「亲兄之子西乡而击」并与淮南并举，痛陈同姓大国势必袭异姓王叛迹"
+        }
+      ]
+    },
+    "tj_v014_b08": {
+      "title": "《治安策》续陈匈奴倒悬、秦俗败坏、早谕教太子、礼禁将然法禁已然与投鼠忌器养大臣廉耻",
+      "shortTitle": "治安策下·礼法廉耻",
+      "eraLabel": "汉文帝前元六年 · 治安策下",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "望夷",
+          "resolvedCoord": [
+            108.89,
+            34.49
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "单于庭",
+          "resolvedCoord": [
+            110,
+            40.9
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhian_ce_rites_174",
+          "label": "礼法廉耻·养臣有节",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "贾谊于《治安策》下篇痛论匈奴倒悬之耻、商君遗礼致秦俗败坏、三代早谕教太子之具，提出「礼禁于将然之前，法禁于已然之后」与「欲投鼠而忌器」名论，暗讽周勃下狱事；文帝深纳其言，此后大臣有罪皆令自裁不受刑辱。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "单于庭",
+          "toPlace": "长安",
+          "label": "贾谊痛陈匈奴倒悬之耻"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "船必复矣",
+          "船必覆矣"
+        ],
+        [
+          "前车复，后车诫",
+          "前车覆，后车诫"
+        ],
+        [
+          "后车又将复也",
+          "后车又将覆也"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "前车复，后车诫",
+          "前车覆，后车诫"
+        ],
+        [
+          "复车的辙迹",
+          "覆车的辙迹"
+        ],
+        [
+          "后车又将倾复",
+          "后车又将倾覆"
+        ],
+        [
+          "地载天复",
+          "地载天覆"
+        ],
+        [
+          "完全复灭了",
+          "完全覆灭了"
+        ],
+        [
+          "驾车的马 的年龄",
+          "驾车的马的年龄"
+        ],
+        [
+          "而说是‘不饰’",
+          "而说是‘簠簋不饰’"
+        ],
+        [
+          "犯了污秽yínnn乱",
+          "犯了污秽淫乱"
+        ],
+        [
+          "而是说他‘帷薄不’",
+          "而是说他‘帷薄不修’"
+        ],
+        [
+          "显赫的大臣即是确实犯了罪",
+          "显赫的大臣即使确实犯了罪"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "谊"
+          ],
+          "excludeForms": [
+            "礼谊",
+            "智谊"
+          ],
+          "roleInBeat": "续陈匈奴倒悬、秦俗浇薄、早谕教太子、礼禁将然法禁已然及投鼠忌器养廉耻诸大端，借周勃无罪下狱事深讽文帝，终促汉廷改行大臣有罪自裁不受刑之礼"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "躬衣皂绨崇尚节俭，深纳贾谊「投鼠忌器」养臣廉耻之谏，此后养臣下有节，大臣有罪皆令自杀不受刑辱"
+        },
+        {
+          "personId": "shang_yang",
+          "surfaceForms": [
+            "商君"
+          ],
+          "roleInBeat": "贾谊追批判商鞅遗礼义、弃仁恩、并心进取，行之二岁使秦俗日败，流风余弊犹害汉世"
+        },
+        {
+          "personId": "zhao_gao",
+          "surfaceForms": [
+            "赵高"
+          ],
+          "roleInBeat": "贾谊引秦使赵高傅胡亥而教之狱、日习斩劓夷三族，作为不早选左右谕教太子之前车覆辙"
+        },
+        {
+          "personId": "qin_ershi",
+          "surfaceForms": [
+            "胡亥",
+            "二世"
+          ],
+          "excludeForms": [
+            "二世而亡"
+          ],
+          "roleInBeat": "贾谊举胡亥即位次日射人、视杀人若刈草菅，并终见当重法于望夷宫，证秦教导失理且无忌上之风"
+        },
+        {
+          "personId": "qin_shihuang",
+          "surfaceForms": [
+            "秦王"
+          ],
+          "roleInBeat": "贾谊以秦王置天下于法令刑罚十余岁大败、子孙诛绝，对照商汤周武置天下于仁义礼乐数十世之明效大验"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "绛侯"
+          ],
+          "roleInBeat": "贾谊因绛侯周勃先前逮系廷尉狱卒无罪事，特以「投鼠忌器」养大臣廉耻之论切讽文帝"
+        }
+      ]
+    },
+    "tj_v014_b09": {
+      "title": "诏禁擅征捕列侯家室与二千石、夏大赦、未央宫东阙罘罳灾与民歌「一尺布一斗粟」令文帝病怀",
+      "shortTitle": "一尺布歌·文帝病怀",
+      "eraLabel": "汉文帝前元七年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮南",
+          "resolvedCoord": [
+            117,
+            32.63
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yichibu_ballad_173",
+          "label": "「一尺布」民谣动帝怀",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 50,
+          "note": "前173年，汉廷既诏禁擅征捕列侯太夫人、夫人、诸侯王子及吏二千石，夏六月未央宫东阙罘罳灾；民间传唱「一尺布，尚可缝；一斗粟，尚可舂；兄弟二人不相容」讥淮南厉王之死，文帝闻而深病之。"
+        }
+      ],
+      "arrows": [],
+      "segmentReplacements": [
+        [
+          "以复重刻垣墉处",
+          "以覆重刻垣墉处"
+        ],
+        [
+          "罘者，复也",
+          "罘者，覆也"
+        ],
+        [
+          "亦为屋以复屛墙",
+          "亦为屋以覆屏墙"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "东阙上的楼阁罘发生火灾",
+          "东阙上的楼阁罘罳发生火灾"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "冬诏禁擅征捕列侯家室、诸侯王子及吏二千石，夏四月大赦天下；闻民间传唱「一尺布、一斗粟」民谣刺己不容淮南王弟，深怀病愧"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [
+            "淮南王"
+          ],
+          "roleInBeat": "身死于雍后，民间传唱「一尺布、一斗粟，兄弟二人不相容」民谣哀歌淮南王，深动汉文帝之怀"
+        }
+      ]
+    },
+    "tj_v014_b10": {
+      "title": "封淮南厉王子刘安等四人为列侯、贾谊上疏力谏复王喻以「假贼兵为虎翼」不听与长星出东方",
+      "shortTitle": "封淮南子·贾谊复谏",
+      "eraLabel": "汉文帝前元八年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮南",
+          "resolvedCoord": [
+            117,
+            32.63
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_huainan_four_marquis_172",
+          "label": "封淮南四子为列侯",
+          "fromFaction": "汉",
+          "toFaction": "楚",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "淮南",
+          "radiusKm": 70,
+          "note": "前172年夏，文帝因「一尺布」民谣追怜淮南厉王，封其四子刘安、刘勃、刘赐、刘良为列侯。贾谊料帝必将复王之，急疏引白公胜、伍子胥、专诸、荆轲及黥布往事痛陈「假贼兵，为虎翼」之危，然文帝弗听；同年长星出东方。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "淮南",
+          "label": "封淮南厉王四子为列侯"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "夏封淮南厉王子刘安等四人为列侯，未采贾谊「假贼兵为虎翼」之切谏"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [
+            "淮南厉王",
+            "淮南王"
+          ],
+          "roleInBeat": "文帝追怜之而封其四子为列侯；贾谊疏称其悖逆无道自疾而死，谏止异日复王其子"
+        },
+        {
+          "personId": "liu_an_huainan",
+          "surfaceForms": [
+            "子安"
+          ],
+          "roleInBeat": "淮南厉王刘长长子，汉文帝前元八年夏与三弟同受封为列侯，伏异日复王淮南并终酿谋反之远因"
+        },
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "贾谊"
+          ],
+          "roleInBeat": "预见文帝必将复立淮南厉王诸子为王，上疏援引白公胜、伍子胥、专诸、荆轲与黥布旧事力谏「假贼兵，为虎翼」，惜不获采纳"
+        },
+        {
+          "personId": "ying_bu",
+          "surfaceForms": [
+            "黥布"
+          ],
+          "roleInBeat": "贾谊引昔日黥布尝以淮南举兵几危汉室，警诫不可复以淮南资权授仇人之子"
+        },
+        {
+          "personId": "jing_ke",
+          "surfaceForms": [
+            "荆轲"
+          ],
+          "roleInBeat": "贾谊并举专诸、荆轲起于两柱之间，预警复封怨子恐生朝堂刺变与复仇之祸"
+        }
+      ]
+    },
+    "tj_v014_b11": {
+      "title": "汉文帝前元九年春关中及天下大旱",
+      "shortTitle": "文帝九年·关中大旱",
+      "eraLabel": "汉文帝前元九年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_drought_171",
+          "label": "文帝九年春大旱",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 85,
+          "note": "前171年（汉文帝前元九年）春大旱。《资治通鉴》本年特书「春，大旱」三字，印证贾谊《论积贮疏》所忧水旱之警，亦为文帝力行务农减赋之背景。"
+        }
+      ],
+      "arrows": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v014_b12": {
+      "title": "文帝冬幸甘泉、外戚将军薄昭杀汉使者群臣丧服哭之自杀与司马光驳李德裕赞魏文帝论法治外戚",
+      "shortTitle": "薄昭伏法·臣光论礼",
+      "eraLabel": "汉文帝前元十年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_bozhao_law_170",
+          "label": "薄昭伏法·公器如一",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "前170年，薄太后唯一弟、将军薄昭杀汉使者。汉文帝不以私亲废公法，先使公卿从饮欲令自引分不肯，乃使群臣丧服往哭迫其自杀。司马光史论驳李德裕之非，申明「法者天下之公器，亲疏如一」，并深取魏文帝外戚「当养育以恩而不当假借以权」之论。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "冬行幸甘泉宫"
+        }
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "surfaceForms": [
+            "汉文帝",
+            "文帝"
+          ],
+          "excludeForms": [
+            "魏文帝"
+          ],
+          "roleInBeat": "冬行幸甘泉；外戚舅父薄昭杀汉使者，不忍明诛乃令群臣丧服往哭迫其自裁，守天下公法而不徇私亲"
+        },
+        {
+          "personId": "bo_zhao",
+          "surfaceForms": [
+            "薄昭",
+            "昭"
+          ],
+          "roleInBeat": "外戚将军、薄太后唯一弟，因骄纵杀汉使者，初公卿从饮不肯自引分，终在群臣丧服往哭之下自杀伏法"
+        },
+        {
+          "personId": "bo_taihou",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "司马光转引李德裕以「太后尚存，唯一弟薄昭」疑文帝诛昭之论，并结以「欲慰母心者，将慎之于始乎」"
+        },
+        {
+          "personId": "sima_guang",
+          "surfaceForms": [
+            "臣光"
+          ],
+          "roleInBeat": "史论批驳李德裕以文帝诛薄昭为未安于义之说，申明「法者天下之公器，亲疏如一」，并赞魏文帝论舅后之家当养以恩而不假以权，结以「欲慰母心者，将慎之于始乎」"
+        }
+      ]
+    }
+  }
+}

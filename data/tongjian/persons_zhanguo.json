@@ -127,6 +127,11 @@
           "targetId": "xun_yue",
           "kind": "commentary",
           "label": "卷十于汉王采张良谏销六国印之际，特采录东汉荀悦《汉纪》「形、势、情」三术史论，总论设策应变之机"
+        },
+        {
+          "targetId": "bo_zhao",
+          "kind": "commentary",
+          "label": "卷十四文帝十年撰「臣光曰」，驳李德裕讥文帝杀舅薄昭于义未安之说，申明法者天下公器、亲疏如一，并赞魏文帝慎之于始之论"
         }
       ],
       "relatedBeatIds": [
@@ -149,7 +154,8 @@
         "tj_v012_b03",
         "tj_v012_b06",
         "tj_v012_b13",
-        "tj_v012_b16"
+        "tj_v012_b16",
+        "tj_v014_b12"
       ],
       "upstreamPersonKey": "simaguang"
     },
@@ -2634,7 +2640,8 @@
         "tj_v002_b23",
         "tj_v002_b24",
         "tj_v006_b01",
-        "tj_v006_b19"
+        "tj_v006_b19",
+        "tj_v014_b08"
       ],
       "upstreamPersonKey": "shangyang"
     },
@@ -7918,7 +7925,8 @@
         "tj_v005_b12",
         "tj_v006_b05",
         "tj_v006_b11",
-        "tj_v006_b14"
+        "tj_v006_b14",
+        "tj_v015_b05"
       ]
     },
     {
@@ -8306,6 +8314,16 @@
           "targetId": "zhang_cang",
           "kind": "teacher_student",
           "label": "弟子：荀卿门人，与李斯、韩非同出荀门，先仕秦御史主柱下方书，入汉封北平侯定历数章程，文帝朝拜丞相"
+        },
+        {
+          "targetId": "mu_sheng",
+          "kind": "teacher_student",
+          "label": "再传弟子：与楚元王刘交、鲁申公同受《诗》于荀况门人浮丘伯，承先秦荀学—西汉鲁诗之教"
+        },
+        {
+          "targetId": "shen_gong",
+          "kind": "teacher_student",
+          "label": "再传弟子：鲁人申培受《诗》于荀况门人浮丘伯，开西汉今文《鲁诗》一宗，授徒千余人"
         }
       ],
       "relatedBeatIds": [
@@ -12242,6 +12260,11 @@
           "targetId": "ren_xiao",
           "kind": "monarch_minister",
           "label": "遣任嚣等平定岭南置南海、桂林、象三郡，以任嚣为南海郡尉镇守番禺"
+        },
+        {
+          "targetId": "jia_shan",
+          "kind": "commentary",
+          "label": "前178年西汉贾山上《至言》借秦始皇以千八百国之民自养、退诽谤杀直谏而身死数月宗庙灭绝为鉴，规劝汉文帝纳谏节游"
         }
       ],
       "relatedBeatIds": [
@@ -12273,7 +12296,9 @@
         "tj_v008_b04",
         "tj_v008_b10",
         "tj_v010_b07",
-        "tj_v012_b08"
+        "tj_v012_b08",
+        "tj_v013_b13",
+        "tj_v014_b08"
       ],
       "upstreamPersonKey": "qinshihuang"
     },

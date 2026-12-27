@@ -15,13 +15,13 @@ An interactive historical atlas for year-by-year reading of the *Zizhi Tongjian*
 
 - **编年伴读与胡三省原注**。默认加载《资治通鉴》卷一（周纪一，公元前 403 年至前 369 年，共 30 个年度事件节），完整收录 262 条胡三省原注，正文点击 `[胡注]` 即弹出浮动注疏卡片。
 - **逐段就地白话对照**。每段文言文末提供 `[译]` 按钮，支持单段展开或顶栏一键切换全部白话译文，不打断原典行文节奏。
-- **精确年份、跨卷翻页与续读直链**。保留精确年份输入框、`-1 年` / `+1 年` 按钮与上下事件步进控件，支持键盘 `←` / `→` 切换事件节并在卷末/卷首跨卷无缝衔接；事件芯片采用全 239 节精校春秋笔法短标题（`shortTitle`）清晰展示核心史事；通过 `localStorage` 自动记忆阅读进度与白话展开偏好，并提供 `#beat=...` 一键直链分享。
+- **精确年份、跨卷翻页与续读直链**。保留精确年份输入框、`-1 年` / `+1 年` 按钮与上下事件步进控件，支持键盘 `←` / `→` 切换事件节并在卷末/卷首跨卷无缝衔接；事件芯片采用全 298 节精校春秋笔法短标题（`shortTitle`）清晰展示核心史事；通过 `localStorage` 自动记忆阅读进度与白话展开偏好，并提供 `#beat=...` 一键直链分享。
 - **事件驱动疆域演进**。随当前事件节同步渲染疆域变动图层，支持「对照变动前」与「重播易手」脉冲提示，且不改动上游 `data/atlas/` 目录下的 189 份原始历代底图快照。
 - **无重叠注记排布与底图去重**。`js/tongjian/overlay_layer.js` 在屏幕空间执行模拟退火布局（`solveLabelsSA`），自动避开底图文字、行军箭头与相邻注记，并隐藏与当前事件重名的底图城市标签。
-- **人物志、异名考辨与关系图谱**。内置 364 位战国、秦末与楚汉西汉核心人物规范库（按时代三分片为 `persons_zhanguo.json` 163 位、`persons_qinhan.json` 145 位与 `persons_xihan.json` 56 位，按初始卷次定向首屏预加载并在空闲时补齐其余分片），正文自动框选人名并按节消歧省称；点击人名展开「人物志」抽屉，查阅字号/谥号/异名考辨、交互式 SVG 自我中心关系图谱与氏族师承谱系树，并支持一键桥接地图生平行迹。
+- **人物志、异名考辨与关系图谱**。内置 434 位战国、秦末与楚汉西汉核心人物规范库（按时代三分片为 `persons_zhanguo.json` 163 位、`persons_qinhan.json` 145 位与 `persons_xihan.json` 126 位，按初始卷次定向首屏预加载并在空闲时补齐其余分片），正文自动框选人名并按节消歧省称；点击人名展开「人物志」抽屉，查阅字号/谥号/异名考辨、交互式 SVG 自我中心关系图谱与氏族师承谱系树，并支持一键桥接地图生平行迹。
 - **政权本末世系与跨卷返航**。点击地图政权色块或图例可打开右侧「势力详情」面板，查阅 18 个政权（含战国诸雄、秦末张楚、西楚、西汉、三秦、赵代、南越、匈奴与闽越）的国祚、都城、纪事本末与君主世系；跳转其他事件正文后，顶栏自动记录反向链接以便一键（或 `Alt + ←`）回到原阅读位置。
-- **全局快搜无缝融合**。`js/tongjian/search_bridge.js` 以零上游侵入方式将通鉴人物及别名（如「子夏」「魏文侯」「李悝」「韩信」「冒顿」）与编年事件、胡注关键词、政权本末融入左上角全局快搜，同时完整保留上游古今地名、州府与帝王年号检索。
-- **按卷「搭积木」导入与站内关于指南**。顶栏内置常驻选卷下拉框（已收录十二卷完整编年，涵盖公元前 403 至前 188 年：卷一至卷五《周纪》全五卷、卷六至卷八《秦纪》全三卷及卷九至卷十二《汉纪一》至《汉纪四》，合计 239 节、3,509 条胡注），可通过「积木/JSON」抽屉在本地浏览器实时加载并校验自定义单卷 JSON；「关于游目通鉴」与「数据源与声明」均以站内多语言弹窗呈现使用说明、卷目概况与开源许可信息。
+- **全局快搜无缝融合**。`js/tongjian/search_bridge.js` 以零上游侵入方式将通鉴人物及别名（如「子夏」「魏文侯」「李悝」「韩信」「冒顿」「张释之」「贾谊」「晁错」「周亚夫」「李广」「汉武帝」）与编年事件、胡注关键词、政权本末融入左上角全局快搜，同时完整保留上游古今地名、州府与帝王年号检索。
+- **按卷「搭积木」导入与站内关于指南**。顶栏内置常驻选卷下拉框（已收录十六卷完整编年，涵盖公元前 403 至前 141 年：卷一至卷五《周纪》全五卷、卷六至卷八《秦纪》全三卷及卷九至卷十六《汉纪一》至《汉纪八》，合计 298 节、4,775 条胡注），可通过「积木/JSON」抽屉在本地浏览器实时加载并校验自定义单卷 JSON；「关于游目通鉴」与「数据源与声明」均以站内多语言弹窗呈现使用说明、卷目概况与开源许可信息。
 - **完整继承上游舆图能力、首屏按需加载、严格 CSP 与移动端适配**。保留江山时序原有历代疆域浏览、古今地名溯源、人物行迹与古琴雅乐功能；手机端自动切换上地图、下三档可拖拽抽屉（`peek` / `half` / `full`）布局，并配备 `<head>` 级当前卷与时代人物分片预加载、非首屏模块（`about_modal.js`、`json_import_drawer.js`、`schema.js`、`person_graph.js`）严格 CSP `'self'` 懒加载、紧凑单源目录、安全响应头（`edgeone.json`）与内容哈希防缓存机制。
 
 ## 本地运行
@@ -41,7 +41,7 @@ python -m http.server 8000
 新增其他卷次的编年数据时，可使用内置 Python 流水线解析维基文库胡注 HTML 与白话对照 Markdown，并自动执行 JSON Schema 校验。
 
 ```bash
-# 从线上拉取并构建单卷编年 JSON（支持卷一至卷十二完整精校）
+# 从线上拉取并构建单卷编年 JSON（支持卷一至卷十六完整精校）
 python scripts/tongjian/build_volume.py --volume 1 --title 周纪一 --fetch --out data/tongjian/vol_001.json
 python scripts/tongjian/build_volume.py --volume 2 --title 周纪二 --fetch --out data/tongjian/vol_002.json
 python scripts/tongjian/build_volume.py --volume 3 --title 周纪三 --fetch --out data/tongjian/vol_003.json
@@ -54,6 +54,10 @@ python scripts/tongjian/build_volume.py --volume 9 --title 汉纪一 --fetch --o
 python scripts/tongjian/build_volume.py --volume 10 --title 汉纪二 --fetch --out data/tongjian/vol_010.json
 python scripts/tongjian/build_volume.py --volume 11 --title 汉纪三 --fetch --out data/tongjian/vol_011.json
 python scripts/tongjian/build_volume.py --volume 12 --title 汉纪四 --fetch --out data/tongjian/vol_012.json
+python scripts/tongjian/build_volume.py --volume 13 --title 汉纪五 --fetch --out data/tongjian/vol_013.json
+python scripts/tongjian/build_volume.py --volume 14 --title 汉纪六 --fetch --out data/tongjian/vol_014.json
+python scripts/tongjian/build_volume.py --volume 15 --title 汉纪七 --fetch --out data/tongjian/vol_015.json
+python scripts/tongjian/build_volume.py --volume 16 --title 汉纪八 --fetch --out data/tongjian/vol_016.json
 
 # 同步紧凑单源目录 js/tongjian/catalog_data.js（含卷目、节次索引与统计数）
 node scripts/tongjian/sync_catalog.js
@@ -63,7 +67,7 @@ node scripts/tongjian/sync_catalog.js --check
 node scripts/tongjian/stamp_asset_versions.js
 node scripts/tongjian/stamp_asset_versions.js --check
 
-# 单独校验单卷 JSON 或运行 9 项统一确定性仓库与学术完整性审计（含按节消歧、跨卷同名古地名坐标一致性与 239 节春秋短标题检查）
+# 单独校验单卷 JSON 或运行 9 项统一确定性仓库与学术完整性审计（含按节消歧、跨卷同名古地名坐标一致性与 298 节春秋短标题检查）
 node scripts/tongjian/validate_volume.js data/tongjian/vol_001.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_002.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_003.json
@@ -76,10 +80,14 @@ node scripts/tongjian/validate_volume.js data/tongjian/vol_009.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_010.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_011.json
 node scripts/tongjian/validate_volume.js data/tongjian/vol_012.json
+node scripts/tongjian/validate_volume.js data/tongjian/vol_013.json
+node scripts/tongjian/validate_volume.js data/tongjian/vol_014.json
+node scripts/tongjian/validate_volume.js data/tongjian/vol_015.json
+node scripts/tongjian/validate_volume.js data/tongjian/vol_016.json
 node scripts/tongjian/test_schema.js
 node scripts/tongjian/audit_tongjian.js
 
-# 启动本地带 CSP 响应头的无头 Chrome 端到端实测（桌面 1440x900 + 移动 390x844；默认扫全部 12 卷完整编年，支持 --vols all）
+# 启动本地带 CSP 响应头的无头 Chrome 端到端实测（桌面 1440x900 + 移动 390x844；默认扫全部 16 卷完整编年，支持 --vols all）
 node scripts/tongjian/verify_live.js
 node scripts/tongjian/verify_live.js --vols all
 ```
@@ -122,20 +130,24 @@ tongjian-atlas/
 │   ├── vol_010.json                 # 卷十（汉纪二）10 节同年份多战役完整编年、187 条胡注、白话对照与动态疆域
 │   ├── vol_011.json                 # 卷十一（汉纪三）10 节同年份多战役完整编年、262 条胡注、白话对照与动态疆域
 │   ├── vol_012.json                 # 卷十二（汉纪四）19 节完整编年、298 条胡注、白话对照与动态疆域
+│   ├── vol_013.json                 # 卷十三（汉纪五）14 节完整编年、311 条胡注、白话对照与动态疆域
+│   ├── vol_014.json                 # 卷十四（汉纪六）12 节完整编年、292 条胡注、白话对照与动态疆域
+│   ├── vol_015.json                 # 卷十五（汉纪七）16 节完整编年、315 条胡注、白话对照与动态疆域
+│   ├── vol_016.json                 # 卷十六（汉纪八）17 节完整编年、348 条胡注、白话对照与动态疆域
 │   ├── vol_002_demo.json            # PR-01 Schema 回归黄金测试夹具
 │   ├── factions_zhanguo.json        # 战国、秦末与楚汉西汉 18 个主要政权本末与君主世系（含匈奴、闽越）
 │   ├── persons_zhanguo.json         # 163 位战国与秦初核心人物规范库（异名、氏族师承与关系网）
 │   ├── persons_qinhan.json          # 145 位秦末楚汉与西汉核心人物规范库
-│   ├── persons_xihan.json           # 56 位西汉高祖惠帝及匈奴南越闽越核心人物规范库（三分片合计 364 位）
+│   ├── persons_xihan.json           # 126 位西汉高祖惠帝吕后文景及匈奴南越闽越核心人物规范库（三分片合计 434 位）
 │   ├── catalog_en_meta.json         # 编年英文检索标题、别名与卷目展示模板元数据
-│   ├── curation/                    # 分卷精校配置（vol_001.json ~ vol_012.json：地名定标、疆域补丁、行军箭头与按节人物消歧）
+│   ├── curation/                    # 分卷精校配置（vol_001.json ~ vol_016.json：地名定标、疆域补丁、行军箭头与按节人物消歧）
 │   └── LICENSE_MITNC.md             # 独立原创数据集 MITNC-1.0 许可文本
 ├── scripts/tongjian/
 │   ├── build_volume.py              # 维基文库与白话对照解析、对齐与构建脚本
 │   ├── sync_catalog.js              # 单源紧凑目录生成与一致性校验脚本（输出 js/tongjian/catalog_data.js）
 │   ├── validate_volume.js           # Node 命令行 Schema 校验入口
 │   ├── test_schema.js               # Schema 单元测试与性能回归套件
-│   ├── audit_tongjian.js            # 9 项统一确定性仓库与学术完整性审计器（含图谱碰撞、按节消歧、3 分片路由、跨卷同名古地名坐标一致性与 239 节短标题检查）
+│   ├── audit_tongjian.js            # 9 项统一确定性仓库与学术完整性审计器（含图谱碰撞、按节消歧、3 分片路由、跨卷同名古地名坐标一致性与 298 节短标题检查）
 │   ├── verify_live.js               # 统一无头 Chrome CDP 双端（桌面 + 移动）端到端实测脚本（默认动态全完整卷，支持 --vols all）
 │   ├── stamp_asset_versions.js      # 静态资源、懒加载脚本与数据文件 SHA-256 内容哈希防缓存打标脚本
 │   └── prompts/extract_beats.md     # 事件与地理标注抽取提示词模板
@@ -178,7 +190,11 @@ tongjian-atlas/
 - [x] 汉纪三分片基建升级（Unit H1：人物规范库扩展为三时代分片 `persons_zhanguo.json` 163 位 + `persons_qinhan.json` 145 位 + `persons_xihan.json` 56 位合计 364 位，按卷定向预加载 `vol 1–5 / 6–7 / 8–10 / 11–12 / 13+`；新增匈奴与闽越政权百科至 18 个）
 - [x] 卷十一（汉纪三，前 202—前 200 年）10 节同年份多战役完整编年、262 条胡注、逐段白话对照与动态疆域上线（含垓下灭楚乌江自刎、定陶称帝南宫论三杰、田横五百士与赦季布斩丁公、娄敬张良议都关中、伪游云梦缚韩信、冒顿鸣镝统一匈奴、叔孙通定朝仪与白登之围；累计 11 卷、220 节、3,211 条胡注）
 - [x] 卷十二（汉纪四，前 199—前 188 年）19 节完整编年、298 条胡注、逐段白话对照、动态疆域与 364 位战国秦汉人物志上线（含柏人脱险与和亲匈奴、贯高谋逆、陈豨反代、长乐钟室诛韩信、彭越英布覆亡、陆贾使南越封赵佗、商山四皓安太子、《大风歌》、高祖崩与惠帝即位、萧规曹随、冒顿嫚书季布止战、封东海王摇与除秦挟书律；累计 12 卷、239 节、3,509 条胡注、18 政权）
-- [ ] 后续编年卷目（卷十三《汉纪五》起）
+- [x] 卷十三（汉纪五，前 187—前 178 年）14 节完整编年、311 条胡注、逐段白话对照与动态疆域上线（含吕太后王诸吕与白马之盟、除三族罪妖言令、赵佗称南越武帝、刘章《耕田歌》斩吕、陆贾调和将相、周勃北军左袒平诸吕、迎立代王刘恒为汉文帝、陆贾再使南越赵佗去帝称藩、吴公荐贾谊、贾山《至言》、袁盎揽辔却慎夫人坐与贾谊《论积贮疏》；累计 13 卷、253 节、3,820 条胡注）
+- [x] 卷十四（汉纪六，前 177—前 170 年）12 节完整编年、292 条胡注、逐段白话对照、动态疆域与 398 位战国秦汉人物志上线（含灌婴高奴击匈奴与柴武平济北王兴居、张释之虎圈谏啬夫与中渭桥持法「天下之平」、张苍拜相、季布谏毁誉、薄太后掷冒絮明周勃冤、四铢钱与邓通吴王濞铜山、淮南厉王刘长谋反死雍、老上单于嗣立与中行说降胡、贾谊《治安策》、「一尺布」民歌与薄昭自杀司马光论公法外戚；三分片 163 + 145 + 90 合计 398 位人物，更新 `vol 11–14 -> [qinhan, xihan]` 与 `vol 15+ -> [xihan]` 路由；累计 14 卷、265 节、4,112 条胡注、18 政权）
+- [x] 卷十五（汉纪七，前 169—前 155 年）16 节完整编年、315 条胡注、逐段白话对照与动态疆域上线（含贾谊再谏徙刘武王梁、晁错《言兵事疏》《守边劝农疏》《论贵粟疏》、河决酸枣、缇萦上书救父除肉刑与尽除田租、老上单于十四万骑入萧关与冯唐论廉颇李牧赦魏尚、分齐为六国分淮南为三国、新垣平玉杯改元诛夷、申屠嘉折辱邓通、军臣单于嗣立、周亚夫细柳营劳军、汉文帝遗诏短丧崩葬霸陵与汉景帝即位行三十税一；累计 15 卷、281 节、4,427 条胡注）
+- [x] 卷十六（汉纪八，前 154—前 141 年）17 节完整编年、348 条胡注、逐段白话对照、动态疆域与 434 位战国秦汉人物志上线（含吴楚七国之乱爆发、袁盎请斩晁错于东市、周亚夫委梁绝粮道大破吴楚、东越鏦杀吴王濞与栾布郦寄平定齐赵、废栗太子立王皇后与刘彻为皇太子、苍鹰郅都、临江王刘荣自杀、梁孝王刺杀袁盎与田叔焚狱辞、分梁为五国与定箠令、李广百骑解鞍退胡、宁成任中尉、周亚夫下狱呕血死、汉景帝崩葬阳陵与汉武帝刘彻即位及班固赞文景之治极盛；三分片 `163 + 145 + 126` 合计 434 位人物，更新 `vol 11–15 -> [qinhan, xihan]` 与 `vol 16+ -> [xihan]` 纯单分片首屏路由；吕后与文景之治暨七国之乱（卷十三至卷十六）全线收官；累计 16 卷、298 节、4,775 条胡注、18 政权）
+- [ ] 后续编年卷目（卷十七《汉纪九》起：汉武帝建元元年至征和年间）
 
 ## 致谢与来源参考
 

@@ -1120,8 +1120,9 @@ def _is_annalistic_year_para(para: Dict[str, Any]) -> Tuple[bool, Optional[int],
         return False, None, "", None
 
     note_parts = [s["content"] for s in para["segments"] if s["type"] == "hu_note"]
-    combined = body + " " + " ".join(note_parts)
-    yr = extract_year_from_text(combined)
+    yr = extract_year_from_text(" ".join(note_parts))
+    if yr is None:
+        yr = extract_year_from_text(body)
     if yr is None:
         return False, None, "", None
 
@@ -1182,7 +1183,10 @@ def _parse_annalistic_year_heading(heading: str) -> Tuple[bool, Optional[int], s
     m = _HEADING_YEAR_PREFIX_RE.match(raw)
     if not m:
         return False, None, ""
-    yr = extract_year_from_text(raw)
+    tail = raw[m.end() :]
+    yr = extract_year_from_text(tail) if tail else None
+    if yr is None:
+        yr = extract_year_from_text(raw)
     if yr is None:
         return False, None, ""
     return True, yr, m.group(1)
@@ -1998,7 +2002,7 @@ def apply_beat_splits(
 
     splits_by_year: Dict[int, List[Dict[str, Any]]] = {}
     for spec in splits:
-        if not isinstance(spec, dict) or not isinstance(spec.get("year"), int):
+        if not isinstance(spec, dict) or not isinstance(spec.get("year"), int) or isinstance(spec.get("year"), bool):
             raise ValueError(f"Invalid beatSplits entry: {spec}")
         splits_by_year.setdefault(spec["year"], []).append(spec)
 
@@ -2021,7 +2025,11 @@ def apply_beat_splits(
         out_hu_count = 0
         for spec in yr_specs:
             pr = spec.get("paraRange")
-            if not (isinstance(pr, list) and len(pr) == 2 and all(isinstance(x, int) for x in pr)):
+            if not (
+                isinstance(pr, list)
+                and len(pr) == 2
+                and all(isinstance(x, int) and not isinstance(x, bool) for x in pr)
+            ):
                 raise ValueError(f"beatSplits entry missing valid paraRange [start, end): {spec}")
             p0, p1 = pr
             if p0 != cursor or p1 <= p0 or p1 > total_w:
@@ -2033,9 +2041,52 @@ def apply_beat_splits(
             sub_segs = _join_paragraph_segments(para_groups[p0:p1])
             out_hu_count += sum(1 for s in sub_segs if s.get("type") == "hu_note")
 
-            tr_range = spec.get("trRange", pr)
+            tr_range = spec.get("trRange")
+            if tr_range is None:
+                tr_range = [0, total_t] if (len(yr_specs) == 1 and p0 == 0 and p1 == total_w) else pr
+            elif not (
+                isinstance(tr_range, list)
+                and len(tr_range) == 2
+                and all(isinstance(x, int) and not isinstance(x, bool) for x in tr_range)
+                and 0 <= tr_range[0] <= tr_range[1]
+            ):
+                raise ValueError(f"beatSplits entry has invalid trRange [start, end): {spec}")
             t0, t1 = tr_range[0], tr_range[1]
             sub_t = t_paras[t0:t1] if total_t else []
+
+            merge_groups = spec.get("trMergeGroups")
+            if merge_groups is not None:
+                if not isinstance(merge_groups, list):
+                    raise ValueError(f"beatSplits entry trMergeGroups must be a list of index groups: {spec}")
+                validated_groups: List[List[int]] = []
+                for grp in merge_groups:
+                    if (
+                        not isinstance(grp, list)
+                        or len(grp) < 2
+                        or not all(isinstance(idx, int) and not isinstance(idx, bool) for idx in grp)
+                    ):
+                        raise ValueError(
+                            f"beatSplits trMergeGroups group must be a list of >= 2 integers for year {yr}: {grp!r}"
+                        )
+                    if not all(grp[i] == grp[i - 1] + 1 for i in range(1, len(grp))):
+                        raise ValueError(
+                            f"beatSplits trMergeGroups group must be sorted contiguous indices for year {yr}: {grp!r}"
+                        )
+                    if grp[0] < 0 or grp[-1] >= len(sub_t):
+                        raise ValueError(
+                            f"beatSplits trMergeGroups group out of range for year {yr} (sub_t len={len(sub_t)}): {grp!r}"
+                        )
+                    validated_groups.append(grp)
+                validated_groups.sort(key=lambda g: g[0])
+                for i in range(1, len(validated_groups)):
+                    if validated_groups[i][0] <= validated_groups[i - 1][-1]:
+                        raise ValueError(
+                            f"beatSplits trMergeGroups overlapping groups for year {yr}: "
+                            f"{validated_groups[i - 1]!r} vs {validated_groups[i]!r}"
+                        )
+                for grp in reversed(validated_groups):
+                    sub_t[grp[0] : grp[-1] + 1] = ["".join(sub_t[grp[0] : grp[-1] + 1])]
+
             if spec.get("trJoinTail") and len(sub_t) > (p1 - p0):
                 keep = (p1 - p0) - 1
                 sub_t = sub_t[:keep] + ["".join(sub_t[keep:])]

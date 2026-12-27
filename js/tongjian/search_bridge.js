@@ -704,6 +704,23 @@
       const titleNorm = applyFallbackT2S(displayTitle).toLowerCase();
       const bareNorm = titleNorm.replace(/[（(][^）)]*[）)]/g, '').trim();
 
+      const primaryTitles = new Set();
+      if (titleNorm) primaryTitles.add(titleNorm);
+      if (bareNorm) primaryTitles.add(bareNorm);
+      const slashParts = bareNorm
+        .split(/\s*[/／]\s*/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      for (let pi = 0; pi < slashParts.length; pi++) {
+        primaryTitles.add(slashParts[pi]);
+      }
+      if (meta && meta.title) {
+        const metaTitleNorm = applyFallbackT2S(meta.title).toLowerCase();
+        const metaBareNorm = metaTitleNorm.replace(/[（(][^）)]*[）)]/g, '').trim();
+        if (metaTitleNorm) primaryTitles.add(metaTitleNorm);
+        if (metaBareNorm) primaryTitles.add(metaBareNorm);
+      }
+
       const aliasSet = new Set();
       if (meta && Array.isArray(meta.aliases)) meta.aliases.forEach((a) => aliasSet.add(a));
       if (Array.isArray(fac.aliases)) fac.aliases.forEach((a) => a && aliasSet.add(String(a)));
@@ -721,8 +738,8 @@
       let matchDetail = '';
 
       if (!isAscii) {
-        if (titleNorm === normQ || bareNorm === normQ) {
-          score = normQ.length === 1 ? 106 : 144;
+        if (primaryTitles.has(normQ)) {
+          score = normQ.length === 1 ? 106 : 160;
         } else {
           const exactAlias = aliases.find((a) => applyFallbackT2S(a).toLowerCase() === normQ);
           if (exactAlias) {

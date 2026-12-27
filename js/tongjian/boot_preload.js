@@ -25,6 +25,10 @@
     if (y >= -204 && y <= -203) return 10;
     if (y >= -202 && y <= -200) return 11;
     if (y >= -199 && y <= -188) return 12;
+    if (y >= -187 && y <= -178) return 13;
+    if (y >= -177 && y <= -170) return 14;
+    if (y >= -169 && y <= -155) return 15;
+    if (y >= -154 && y <= -141) return 16;
     return null;
   }
 
@@ -109,10 +113,10 @@
       appendJsonPreload('data/tongjian/persons_qinhan.json', assetVersions);
     } else if (initVol >= 8 && initVol <= 10) {
       appendJsonPreload('data/tongjian/persons_qinhan.json', assetVersions);
-    } else if (initVol === 11 || initVol === 12) {
+    } else if (initVol >= 11 && initVol <= 15) {
       appendJsonPreload('data/tongjian/persons_qinhan.json', assetVersions);
       appendJsonPreload('data/tongjian/persons_xihan.json', assetVersions);
-    } else if (initVol >= 13) {
+    } else if (initVol >= 16) {
       if (assetVersions['data/tongjian/persons_xihan.json']) {
         appendJsonPreload('data/tongjian/persons_xihan.json', assetVersions);
       } else {

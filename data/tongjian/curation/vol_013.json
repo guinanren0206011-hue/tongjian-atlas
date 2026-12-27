@@ -1,0 +1,3022 @@
+{
+  "beatSplits": [
+    {
+      "id": "tj_v013_b01",
+      "year": -187,
+      "eraLabel": "汉高皇后元年",
+      "paraRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v013_b02",
+      "year": -186,
+      "eraLabel": "汉高皇后二年",
+      "paraRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v013_b03",
+      "year": -185,
+      "eraLabel": "汉高皇后三年",
+      "paraRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v013_b04",
+      "year": -184,
+      "eraLabel": "汉高皇后四年",
+      "paraRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v013_b05",
+      "year": -183,
+      "eraLabel": "汉高皇后五年",
+      "paraRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v013_b06",
+      "year": -182,
+      "eraLabel": "汉高皇后六年",
+      "paraRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v013_b07",
+      "year": -181,
+      "eraLabel": "汉高皇后七年",
+      "paraRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v013_b08",
+      "year": -180,
+      "eraLabel": "汉高皇后八年 · 冬十月—秋八月",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        9
+      ],
+      "trJoinTail": true
+    },
+    {
+      "id": "tj_v013_b09",
+      "year": -180,
+      "eraLabel": "汉高皇后八年 · 秋九月",
+      "paraRange": [
+        8,
+        16
+      ],
+      "trRange": [
+        9,
+        17
+      ]
+    },
+    {
+      "id": "tj_v013_b10",
+      "year": -180,
+      "eraLabel": "汉高皇后八年 · 后九月",
+      "paraRange": [
+        16,
+        21
+      ],
+      "trRange": [
+        17,
+        22
+      ]
+    },
+    {
+      "id": "tj_v013_b11",
+      "year": -179,
+      "eraLabel": "汉文帝前元元年 · 冬—春",
+      "paraRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v013_b12",
+      "year": -179,
+      "eraLabel": "汉文帝前元元年 · 夏—秋",
+      "paraRange": [
+        8,
+        17
+      ]
+    },
+    {
+      "id": "tj_v013_b13",
+      "year": -178,
+      "eraLabel": "汉文帝前元二年 · 冬十月—十一月",
+      "paraRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v013_b14",
+      "year": -178,
+      "eraLabel": "汉文帝前元二年 · 春正月—秋九月",
+      "paraRange": [
+        10,
+        19
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v013_b01": {
+      "title": "吕太后议王诸吕罢王陵、以审食其为左丞相、除三族罪妖言令与割齐济南郡立吕台为吕王",
+      "shortTitle": "白马之盟·始王诸吕",
+      "eraLabel": "汉高皇后元年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上党",
+          "resolvedCoord": [
+            113.111,
+            36.191
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沛",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄城",
+          "resolvedCoord": [
+            113.48,
+            33.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "轵",
+          "resolvedCoord": [
+            112.69,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "壶关",
+          "resolvedCoord": [
+            113.21,
+            36.11
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "恒山",
+          "resolvedCoord": [
+            114.47,
+            37.76
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_baima_lv_regency_187",
+          "label": "白马之盟廷争·审食其监宫",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 52,
+          "note": "前187年冬，吕太后临朝议王诸吕，右丞相王陵引高帝「非刘氏而王，天下共击之」白马之盟廷争，左丞相陈平、太尉周勃顺旨称可而密以「全社稷、定刘氏之后」相期。十一月王陵明升帝太傅实夺相权而病免，陈平迁右丞相，辟阳侯审食其为左丞相不治事而监宫中；又罢赵尧、用上党守任敖为御史大夫，春正月除秦三族罪与妖言令。"
+        },
+        {
+          "id": "patch_jinan_lv_kingdom_187",
+          "label": "割齐济南置吕国",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "济南",
+          "radiusKm": 65,
+          "note": "前187年夏四月，鲁元公主薨，封其子张偃为鲁王。太后先立所名孝惠子刘彊为淮阳王、刘不疑为恒山王，又使大谒者张释讽大臣奏请，割齐国济南郡（治东平陵，今山东济南东）另置吕国，封吕泽长子郦侯吕台为吕王，自此打破高帝白马之盟，开启分王诸吕之局。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "济南",
+          "label": "割齐济南封吕王台"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "上党",
+          "toPlace": "长安",
+          "label": "任敖入拜御史大夫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "封公主之子张偃为鲁元王",
+          "封公主之子张偃为鲁王"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "临朝称制首议分王诸吕，夺面折廷争之右丞相王陵相权，升陈平、以审食其监宫中、罢赵尧用任敖；除三族罪妖言令，追尊父兄为王，终借张释讽大臣割齐济南郡立吕台为吕王"
+        },
+        {
+          "personId": "wang_ling_han",
+          "surfaceForms": [
+            "右丞相陵",
+            "王陵",
+            "陵"
+          ],
+          "roleInBeat": "任右丞相，当廷引高帝刑白马之盟「非刘氏而王，天下共击之」力阻王诸吕，罢朝责陈平周勃阿意背约；十一月遭明升帝太傅实夺相权，遂病免归家"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "左丞相平",
+            "陈平",
+            "平"
+          ],
+          "roleInBeat": "朝议顺旨答称「太后称制王诸吕无所不可」，私以「全社稷定刘氏之后君亦不如臣」折王陵；王陵免后由左丞相迁任右丞相"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "太尉勃",
+            "绛侯",
+            "勃"
+          ],
+          "roleInBeat": "任太尉，与陈平共顺太后议王诸吕之旨，罢朝对王陵明志「面折廷争不如君，全社稷定刘氏之后君亦不如臣」"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高帝"
+          ],
+          "roleInBeat": "王陵援引其刑白马啑血之盟「非刘氏而王，天下共击之」以拒分王诸吕，成汉初宗室与外戚法统争锋之核心依据"
+        },
+        {
+          "personId": "shen_yiji",
+          "surfaceForms": [
+            "辟阳侯审食其",
+            "审食其",
+            "食其",
+            "辟阳侯"
+          ],
+          "roleInBeat": "以辟阳侯拜左丞相而不治外朝职事，专令监宫中如郎中令；因故得幸于吕太后，公卿皆因之决事"
+        },
+        {
+          "personId": "zhao_yao",
+          "surfaceForms": [
+            "赵尧",
+            "尧"
+          ],
+          "roleInBeat": "因昔年曾为赵隐王刘如意谋全赵相，遭吕太后宿怨抵罪罢免御史大夫"
+        },
+        {
+          "personId": "ren_ao",
+          "surfaceForms": [
+            "任敖"
+          ],
+          "roleInBeat": "上党守，昔为沛狱吏时尝护卫有德于吕太后，高后元年因罢赵尧而受拔拜御史大夫"
+        },
+        {
+          "personId": "liu_ruyi",
+          "surfaceForms": [
+            "赵隐王"
+          ],
+          "roleInBeat": "谥号赵隐王，吕太后追怨赵尧昔年为其谋策而抵尧罪"
+        },
+        {
+          "personId": "luyuan_gongzhu",
+          "surfaceForms": [
+            "鲁元公主",
+            "鲁元太后",
+            "公主"
+          ],
+          "roleInBeat": "高后元年夏四月薨，太后封其子张偃为鲁王，追谥曰鲁元太后"
+        },
+        {
+          "personId": "liu_ying_hui",
+          "surfaceForms": [
+            "孝惠"
+          ],
+          "roleInBeat": "吕太后先立所名孝惠子刘山、刘朝、刘武为侯，刘彊、刘不疑为淮阳王、恒山王，以作分封诸吕之铺垫"
+        },
+        {
+          "personId": "zhang_shi_yezhe",
+          "surfaceForms": [
+            "大谒者张释"
+          ],
+          "roleInBeat": "受吕太后指使讽谕群臣奏请立吕台为吕王，为太后打破白马之盟、分王诸吕之关键内廷推手"
+        },
+        {
+          "personId": "lv_tai",
+          "surfaceForms": [
+            "郦侯台",
+            "吕王"
+          ],
+          "roleInBeat": "追尊悼武王吕泽长子，以郦侯受割齐济南郡立为吕王，开吕氏外戚裂土称王之先河"
+        }
+      ]
+    },
+    "tj_v013_b02": {
+      "title": "吕肃王台薨、羌道武都山崩、封朱虚侯章入宿卫娶吕禄女与复行八铢钱",
+      "shortTitle": "封朱虚侯·行八铢钱",
+      "eraLabel": "汉高皇后二年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "羌道",
+          "resolvedCoord": [
+            104.39,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武都",
+          "resolvedCoord": [
+            104.92,
+            33.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邳",
+          "resolvedCoord": [
+            117.16,
+            34.81
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "朱虚",
+          "resolvedCoord": [
+            118.78,
+            36.51
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "恒山",
+          "resolvedCoord": [
+            114.47,
+            37.76
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_qiangdao_wudu_quake_186",
+          "label": "羌道武都地震山崩",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8b5a2b",
+          "mode": "halo",
+          "centerPlace": "武都",
+          "radiusKm": 75,
+          "note": "前186年春正月乙卯，陇西羌道（今甘肃宕昌、舟曲一带）与武都道（今甘肃陇南武都区一带）发生大地震并山体崩裂；六月丙戌晦复现日食。"
+        },
+        {
+          "id": "patch_zhuxu_suwei_bazhu_186",
+          "label": "封朱虚侯宿卫·行八铢钱",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 48,
+          "note": "前186年夏五月，吕太后封楚元王子刘郢客为上邳侯、齐悼惠王子刘章为朱虚侯，召入长安宿卫并以吕禄女妻刘章，本意笼络刘氏宗室，反为日后刘章内应诛吕埋下伏笔。秋恒山哀王刘不疑薨，立襄成侯刘山代王更名义；又因民间患榆荚钱过轻，复行重如秦半两之八铢钱。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "朱虚",
+          "toPlace": "长安",
+          "label": "朱虚侯章入宫宿卫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "lv_zhi",
+          "roleInBeat": "封宗室子弟刘郢客、刘章为列侯并召入宿卫，以吕禄女妻刘章；复行八铢钱，并于恒山哀王薨后立襄成侯刘山为恒山王、更名刘义"
+        },
+        {
+          "personId": "lv_tai",
+          "surfaceForms": [
+            "吕肃王台"
+          ],
+          "roleInBeat": "高后二年冬十一月薨，谥号吕肃王，子吕嘉嗣王"
+        },
+        {
+          "personId": "liu_jiao",
+          "surfaceForms": [
+            "楚元王"
+          ],
+          "roleInBeat": "其子刘郢客于高后二年夏五月受封上邳侯，入长安宿卫"
+        },
+        {
+          "personId": "liu_fei",
+          "surfaceForms": [
+            "齐悼惠王"
+          ],
+          "roleInBeat": "其子刘章于高后二年夏五月受封朱虚侯，入宿卫并尚吕禄女"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚侯",
+            "章"
+          ],
+          "roleInBeat": "齐悼惠王刘肥次子，高后二年夏五月封朱虚侯入长安宿卫并娶吕禄女，反埋日后内应诛吕伏笔"
+        },
+        {
+          "personId": "lv_lu",
+          "surfaceForms": [
+            "吕禄"
+          ],
+          "roleInBeat": "高后二年以女嫁入宫宿卫之朱虚侯刘章，吕太后本意借联姻笼络刘氏宗室"
+        }
+      ]
+    },
+    "tj_v013_b03": {
+      "title": "夏江水汉水大溢流四千余家、秋星昼见与伊洛汝水泛滥灾民二千四百余家",
+      "shortTitle": "江汉洛溢·星现白昼",
+      "eraLabel": "汉高皇后三年",
+      "places": [
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江夏",
+          "resolvedCoord": [
+            114.27,
+            30.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁阳",
+          "resolvedCoord": [
+            112.9,
+            33.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝水",
+          "resolvedCoord": [
+            113.52,
+            33.76
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jianghan_flood_185",
+          "label": "江汉大溢流四千余家",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "江夏",
+          "radiusKm": 90,
+          "note": "前185年夏，长江与汉水流域暴雨泛滥成灾，漂流民居四千余家；胡三省于此详考《禹贡》《汉志》《水经》漾、沔、汉水发源及入江水道之异同。"
+        },
+        {
+          "id": "patch_yiluo_rushui_flood_185",
+          "label": "伊洛汝水并溢",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 75,
+          "note": "前185年秋，白昼见星，河洛江淮水患继作：伊水、洛水并溢，流民千六百余家；南阳、颍川间汝水亦溢，流民八百余家。"
+        }
+      ],
+      "arrows": [],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "[1]夏，江水、汉水溢，流四千余家。",
+          "[1]夏季，长江、汉水泛滥成灾，淹没了四千多户人家。"
+        ],
+        [
+          "[2]秋，星昼见。",
+          "[2]秋季，星星在白昼出现。"
+        ],
+        [
+          "[3]伊水、洛水溢，流千六百余家。汝水溢，流八百余家。",
+          "[3]伊水、洛水泛滥，冲毁了一千六百多户人家的房屋。汝水泛滥，冲毁了八百多户人家的房屋。"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v013_b04": {
+      "title": "封女弟吕媭为临光侯、幽杀少帝立刘弘、曹窋任御史大夫与禁南越关市铁器",
+      "shortTitle": "幽废少帝·禁越铁器",
+      "eraLabel": "汉高皇后四年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "昌平",
+          "resolvedCoord": [
+            116.23,
+            40.18
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "恒山",
+          "resolvedCoord": [
+            114.47,
+            37.76
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阳",
+          "resolvedCoord": [
+            111.521,
+            36.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "番禺",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yongxiang_shaodi_184",
+          "label": "永巷幽杀少帝·立刘弘",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 52,
+          "note": "前184年春封刘太为昌平侯，夏四月破例封妹吕媭为临光侯。前少帝渐长知非张皇后所生且生母遇害，出怨言「我壮即为变」，吕太后遂幽之永巷诈称帝病，迫群臣奉诏废杀之；五月丙辰立恒山王刘义为帝、更名刘弘，以太后称制不改元年，以轵侯刘朝王恒山，并以平阳侯曹窋为御史大夫。"
+        },
+        {
+          "id": "patch_nanyue_iron_ban_184",
+          "label": "禁南越关市铁器",
+          "fromFaction": "汉",
+          "toFaction": "南越",
+          "tint": "#c28a3e",
+          "mode": "halo",
+          "centerPlace": "番禺",
+          "radiusKm": 80,
+          "note": "前184年，汉有司奏请禁绝南越关市与铁器输出。南越王赵佗怒指高后听谗臣别异蛮夷，疑为长沙王欲倚中原击灭南越并王其地之计，汉越关系彻底破裂，直接诱发次年赵佗称帝北攻长沙。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "番禺",
+          "label": "诏禁南越关市铁器"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "太后封立她的妹妹吕为临光侯。",
+          "太后封立她的妹妹吕媭为临光侯。"
+        ],
+        [
+          "这一年，太后任命平阳侯曹为御史大夫。",
+          "这一年，太后任命平阳侯曹窋为御史大夫。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "皇太后",
+            "太后",
+            "高后"
+          ],
+          "roleInBeat": "封妹吕媭为临光侯；闻前少帝出怨言，遂幽之永巷迫群臣奉诏废杀，另立恒山王刘义为帝更名弘而不称元年；又纳有司议禁南越关市铁器，致赵佗怨畔"
+        },
+        {
+          "personId": "lv_xu",
+          "surfaceForms": [
+            "女弟𡡓",
+            "𡡓"
+          ],
+          "roleInBeat": "吕太后之妹，高后四年夏四月丙申以妇人破格受封临光侯"
+        },
+        {
+          "personId": "liu_ying_hui",
+          "surfaceForms": [
+            "孝惠"
+          ],
+          "roleInBeat": "吕太后封所名孝惠子刘太为昌平侯"
+        },
+        {
+          "personId": "zhang_huanghou_hui",
+          "surfaceForms": [
+            "皇后",
+            "后"
+          ],
+          "roleInBeat": "前少帝渐长自知非张皇后所出且生母为吕氏所杀，怒斥「后安能杀吾母而名我」，遂触怒太后遭幽杀"
+        },
+        {
+          "personId": "cao_zhu",
+          "surfaceForms": [
+            "平阳侯曹窋",
+            "曹窋"
+          ],
+          "roleInBeat": "曹参之子、平阳侯，高后四年受拜为御史大夫"
+        },
+        {
+          "personId": "zhao_tuo",
+          "surfaceForms": [
+            "南越王佗"
+          ],
+          "roleInBeat": "闻汉廷禁绝南越关市铁器，怒斥高后听谗臣别异蛮夷，疑为长沙王欲倚中原击灭南越并王其地之谋，决意抗汉"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高帝"
+          ],
+          "roleInBeat": "南越王赵佗追称昔日高帝册立通使物之旧约，以责汉廷禁绝关市铁器之举"
+        }
+      ]
+    },
+    "tj_v013_b05": {
+      "title": "赵佗自称南越武帝攻长沙败数县、立刘武为淮阳王、发骑屯北地与初令戍卒岁更",
+      "shortTitle": "赵佗称帝·戍卒岁更",
+      "eraLabel": "汉高皇后五年",
+      "places": [
+        {
+          "name": "番禺",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上党",
+          "resolvedCoord": [
+            113.111,
+            36.191
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_nanyue_attack_changsha_183",
+          "label": "赵佗称武帝攻长沙",
+          "fromFaction": "汉",
+          "toFaction": "南越",
+          "tint": "#c28a3e",
+          "mode": "halo",
+          "centerPlace": "长沙",
+          "radiusKm": 75,
+          "settledUntilYear": -183,
+          "note": "前183年春，南越王赵佗因汉廷禁绝关市铁器，于番禺自称「南越武帝」，发兵北越五岭攻长沙国边邑，败数县而后退去，汉越兵戎遂启。"
+        },
+        {
+          "id": "patch_beidi_cavalry_suigeng_183",
+          "label": "发骑屯北地·戍卒岁更",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "北地",
+          "radiusKm": 70,
+          "settledUntilYear": -183,
+          "note": "前183年秋八月淮阳怀王刘彊薨，以壶关侯刘武嗣王淮阳；九月汉廷征发河东、上党骑兵西屯北地郡以备匈奴。同年始革秦代戍卒连年不归之虐，初令边防戍卒一岁一更。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "南越",
+          "tint": "#c28a3e",
+          "fromPlace": "番禺",
+          "toPlace": "长沙",
+          "label": "赵佗称帝北攻长沙"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "河东",
+          "toPlace": "北地",
+          "label": "发河东骑兵屯北地"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "上党",
+          "toPlace": "北地",
+          "label": "发上党骑兵屯北地"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "[1]春，佗自称南越武帝，发兵攻长沙，败数县而去。",
+          "[1]春季，赵佗自称南越武帝，发兵进攻长沙国，打败几个县的守军之后离去。"
+        ],
+        [
+          "[2]秋，八月，淮阳怀王强薨，以壶关侯武为淮阳王。",
+          "[2]秋季，八月，淮阳怀王刘强去世，太后立壶关侯刘武为淮阳王。"
+        ],
+        [
+          "[3]九月，发河东、上党骑屯北地。",
+          "[3]九月，征发河东郡和上党郡的骑兵，屯守北地郡。"
+        ],
+        [
+          "[4]初令戍卒岁更。",
+          "[4]朝廷首次下令实行戍卒每年一轮换的制度。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "zhao_tuo",
+          "surfaceForms": [
+            "南越武帝",
+            "佗"
+          ],
+          "roleInBeat": "高后五年春自称南越武帝，发兵北攻长沙国，败数县而去，与西汉朝廷公开对峙"
+        }
+      ]
+    },
+    "tj_v013_b06": {
+      "title": "废吕王嘉立吕产为吕王、封东牟侯兴居入宿卫、匈奴寇狄道攻阿阳、行五分钱与张敖卒",
+      "shortTitle": "吕产王吕·匈奴寇边",
+      "eraLabel": "汉高皇后六年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东牟",
+          "resolvedCoord": [
+            121.6,
+            37.39
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河南地（河套）",
+          "resolvedCoord": [
+            109.6,
+            39.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阿阳",
+          "resolvedCoord": [
+            105.62,
+            35.22
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xiongnu_didao_ayang_182",
+          "label": "匈奴寇狄道攻阿阳",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "狄道",
+          "radiusKm": 75,
+          "settledUntilYear": -182,
+          "note": "前182年，匈奴骑兵突破西汉西北边防，大举寇掠陇西郡治狄道（今甘肃临洮），并东进猛攻天水郡阿阳（今甘肃静宁西南），陇右边患陡起。"
+        },
+        {
+          "id": "patch_lvchan_dongmou_182",
+          "label": "吕产嗣王·封东牟侯",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 48,
+          "note": "前182年冬，吕太后以吕台子吕嘉居处骄恣废之，十一月改立吕肃王弟吕产为吕王。夏四月大赦，封朱虚侯刘章弟刘兴居为东牟侯并入宿卫，又改行五分荚钱；同年宣平侯张敖卒，因尚鲁元公主赐谥鲁元王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "河南地（河套）",
+          "toPlace": "狄道",
+          "label": "匈奴南寇陇西狄道"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "狄道",
+          "toPlace": "阿阳",
+          "label": "东攻天水阿阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "东牟",
+          "toPlace": "长安",
+          "label": "东牟侯兴居入宿卫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "废骄恣之吕王吕嘉，改立吕产为吕王；封刘兴居为东牟侯入宿卫，改行五分钱，并赐卒故婿张敖谥鲁元王"
+        },
+        {
+          "personId": "lv_jia_wang",
+          "surfaceForms": [
+            "吕王嘉"
+          ],
+          "roleInBeat": "吕肃王吕台之子，袭位吕王后居处骄恣，高后六年冬十月遭太后废除王爵"
+        },
+        {
+          "personId": "lv_tai",
+          "roleInBeat": "吕肃王吕台，其子吕嘉因骄恣被废，太后乃改立其弟吕产继为吕王"
+        },
+        {
+          "personId": "lv_chan",
+          "surfaceForms": [
+            "肃王弟产",
+            "吕王"
+          ],
+          "roleInBeat": "吕肃王吕台之弟，高后六年十一月代废王吕嘉受立为吕王，自此成为诸吕实权核心"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚侯章"
+          ],
+          "roleInBeat": "朱虚侯刘章，其弟刘兴居于是年夏受封东牟侯同入京师宿卫"
+        },
+        {
+          "personId": "liu_xingju",
+          "surfaceForms": [
+            "东牟侯",
+            "兴居"
+          ],
+          "roleInBeat": "朱虚侯刘章之弟，高后六年夏受封东牟侯并入长安宿卫，与兄共为宗室宫禁内应"
+        },
+        {
+          "personId": "zhang_ao",
+          "surfaceForms": [
+            "宣平侯张敖",
+            "张敖",
+            "鲁元王"
+          ],
+          "roleInBeat": "高后六年以宣平侯卒，因尚鲁元公主之故，赐谥曰鲁元王"
+        }
+      ]
+    },
+    "tj_v013_b07": {
+      "title": "匈奴再寇狄道、幽饿赵王友逼死赵王恢、封刘泽王琅邪、刘章行军法斩吕、陆贾劝将相交欢与周灶击南越",
+      "shortTitle": "幽杀二王·将相交欢",
+      "eraLabel": "汉高皇后七年",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河南地（河套）",
+          "resolvedCoord": [
+            109.6,
+            39.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济川",
+          "resolvedCoord": [
+            116.72,
+            36.55
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "番禺",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xiongnu_didao_raid_181",
+          "label": "匈奴再寇狄道略二千余人",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "狄道",
+          "radiusKm": 72,
+          "settledUntilYear": -181,
+          "note": "前181年冬十二月，匈奴骑兵连续第二年南下侵掠陇西狄道（今甘肃临洮），掳掠汉边民二千余人而去，西北边防持续告急。"
+        },
+        {
+          "id": "patch_zhao_two_kings_dead_181",
+          "label": "幽杀赵王友·逼死赵王恢",
+          "fromFaction": "赵",
+          "toFaction": "汉",
+          "tint": "#b54434",
+          "mode": "halo",
+          "centerPlace": "邯郸",
+          "radiusKm": 65,
+          "note": "前181年春正月，赵幽王刘友为吕氏王后所谗，召至长安幽围赵邸饿死；二月徙梁王刘恢王赵、改封吕产为梁王留任帝太傅，六月刘恢因爱姬遭吕产女鸩杀而悲愤自杀、国除。代王刘恒辞徙赵而固守代边，太后遂立吕禄为赵王；九月燕灵王刘建薨，太后杀其遗腹美人子、国除，刘氏诸王折损惨重。"
+        },
+        {
+          "id": "patch_zhuxu_jiangxiang_181",
+          "label": "朱虚斩吕·将相交欢",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 52,
+          "note": "前181年，朱虚侯刘章侍太后宴请以军法行酒，歌《耕田歌》「深耕穊种，立苗欲疏；非其种者，锄而去之」，并当筵拔剑斩亡酒诸吕一人，自是诸吕惮章、大臣多依附之。右丞相陈平燕居深忧，陆贾直入献「将相和调则士豫附」之策，陈平以五百金为太尉周勃寿、厚具乐饮，周勃报亦如之，将相深相结，奠定次年诛吕安刘之核心联盟。"
+        },
+        {
+          "id": "patch_zhouzao_nanyue_181",
+          "label": "遣隆虑侯周灶击南越",
+          "fromFaction": "汉",
+          "toFaction": "南越",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长沙",
+          "radiusKm": 75,
+          "settledUntilYear": -181,
+          "note": "前181年秋，吕太后遣隆虑侯周灶领兵南下，进抵长沙前线讨伐自称南越武帝之赵佗；然南越暑湿多疫，汉军士卒多病未能逾越五岭，至次年高后崩遂罢兵。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "河南地（河套）",
+          "toPlace": "狄道",
+          "label": "冬十二月再寇狄道"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "长沙",
+          "label": "周灶将兵南下长沙"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长沙",
+          "toPlace": "番禺",
+          "label": "进击南越武帝赵佗"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b54434",
+          "fromPlace": "大梁",
+          "toPlace": "邯郸",
+          "label": "徙梁王恢王赵"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "徙梁王恢为赵王，吕王产梁王。",
+          "徙梁王恢为赵王，吕王产为梁王。"
+        ],
+        [
+          "立曲欲疏",
+          "立苗欲疏"
+        ],
+        [
+          "在两军掌握耳",
+          "在两君掌握耳"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "[6]吕之女是将军、营陵侯刘泽的妻子。",
+          "[6]吕媭之女是将军、营陵侯刘泽的妻子。"
+        ],
+        [
+          "于是散度。",
+          "于是散席。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "幽饿赵幽王刘友于长安赵邸，逼死赵王刘恢并废其嗣，改封吕产王梁留任太傅、立吕禄王赵、割齐琅邪封刘泽、杀燕灵王遗孤除燕国；复遭朱虚侯刘章行军法斩诸吕震慑，遣周灶将兵击南越"
+        },
+        {
+          "personId": "liu_you_zhao",
+          "surfaceForms": [
+            "赵幽王友",
+            "友"
+          ],
+          "roleInBeat": "因不爱诸吕王后而遭诬告「太后百岁后必击之」，高后七年春正月召入长安幽围赵邸绝食，丁丑饿死，以民礼葬长安民冢次"
+        },
+        {
+          "personId": "liu_hui_liang",
+          "surfaceForms": [
+            "梁王恢",
+            "赵王恢"
+          ],
+          "roleInBeat": "高后七年二月由梁王徙王赵，心怀不乐；配吕产女为王后而从官皆诸吕微伺擅权，爱姬遭王后鸩杀，六月不胜悲愤自杀，太后废其嗣"
+        },
+        {
+          "personId": "lv_chan",
+          "surfaceForms": [
+            "吕王产",
+            "吕产",
+            "梁王"
+          ],
+          "roleInBeat": "由吕王改封梁王而不就国，留长安任帝太傅掌握中枢；其女配赵王刘恢为王后并鸩杀恢爱姬"
+        },
+        {
+          "personId": "lv_xu",
+          "surfaceForms": [
+            "吕𡡓"
+          ],
+          "roleInBeat": "其女为营陵侯刘泽之妻，田生借此缘说大谒者张卿促太后割齐琅邪郡封刘泽为王以固诸吕王位"
+        },
+        {
+          "personId": "liu_ze",
+          "surfaceForms": [
+            "营陵侯刘泽",
+            "营陵侯泽",
+            "泽",
+            "琅邪王"
+          ],
+          "roleInBeat": "高祖从祖昆弟、宗室最长，娶吕媭女；借田生游说大谒者张卿，获割齐琅邪郡受封琅邪王"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖"
+          ],
+          "roleInBeat": "营陵侯刘泽为其从祖昆弟、宗室最长，田生以此说太后封泽王琅邪"
+        },
+        {
+          "personId": "zhang_shi_yezhe",
+          "surfaceForms": [
+            "大谒者张卿",
+            "张卿"
+          ],
+          "roleInBeat": "受齐人田生游说入言吕太后，促成割齐琅邪郡封营陵侯刘泽为琅邪王以稳固诸吕王位"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚侯章",
+            "朱虚侯",
+            "章"
+          ],
+          "roleInBeat": "年二十有气力，侍太后燕饮请以军法行酒，歌《耕田歌》「非其种者锄而去之」，并拔剑斩亡酒诸吕一人，自是诸吕惮之、大臣多依附"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "陈平",
+            "陈丞相"
+          ],
+          "roleInBeat": "患诸吕专横而力不能制，燕居深念；纳陆贾「将相和调」之策，以五百金为太尉周勃寿、厚具乐饮深相结，又厚遗陆贾奴婢车马钱五百万，自是吕氏谋益衰"
+        },
+        {
+          "personId": "lu_jia",
+          "surfaceForms": [
+            "陆贾",
+            "陆生"
+          ],
+          "roleInBeat": "直入见燕居深念之陈平，一言点破其患诸吕少主之忧，陈「天下安注意相、天下危注意将，将相和调则士豫附」大计，力劝陈平交欢周勃并画制吕数事"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "太尉绛侯",
+            "绛侯",
+            "太尉"
+          ],
+          "roleInBeat": "官太尉、封绛侯，素易陆贾戏言，受陈平五百金为寿厚具乐饮后报亦如之，自是将相深相结，奠定诛吕安刘根基"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "surfaceForms": [
+            "代王"
+          ],
+          "roleInBeat": "赵王刘恢自杀后，吕太后遣使欲徙之王赵，刘恒深自韬晦谢绝，愿固守代边而免罹诸吕之祸"
+        },
+        {
+          "personId": "lv_lu",
+          "surfaceForms": [
+            "吕禄",
+            "禄"
+          ],
+          "roleInBeat": "高后七年代王刘恒辞徙赵后，吕太后遂立兄子吕禄为赵王，并追尊其父吕释之为赵昭王"
+        },
+        {
+          "personId": "lv_shizhi",
+          "surfaceForms": [
+            "建成康侯释之",
+            "赵昭王"
+          ],
+          "roleInBeat": "吕禄之父，高后七年吕禄受封赵王时，吕太后追尊建成康侯释之为赵昭王"
+        },
+        {
+          "personId": "zhou_zao",
+          "surfaceForms": [
+            "隆虑侯周灶"
+          ],
+          "roleInBeat": "高后七年秋受遣将兵南下击自称南越武帝之赵佗"
+        }
+      ]
+    },
+    "tj_v013_b08": {
+      "title": "高后崩逝托产禄南北军、刘章密约齐王襄诛召平诈琅邪西攻济南与灌婴屯荥阳合纵连和",
+      "shortTitle": "太后崩逝·齐楚合纵",
+      "eraLabel": "汉高皇后八年 · 冬十月—秋八月",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "轵道",
+          "resolvedCoord": [
+            109.03,
+            34.34
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_lvhou_death_nbeijun_180",
+          "label": "高后崩逝·产禄握南北军",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "前180年春三月，吕太后祓还过轵道遇苍犬撠掖成疾；秋七月病甚，命赵王吕禄为上将军居北军、吕王吕产居南军，严诫「必据兵卫宫，慎毋送丧」。辛巳高后崩，遗诏以吕产为相国、吕禄女为帝后；诸吕既专南北禁军，列侯群臣莫敢先发。"
+        },
+        {
+          "id": "patch_qi_uprising_linzi_180",
+          "label": "齐王举兵·西攻济南",
+          "fromFaction": "齐",
+          "toFaction": "齐",
+          "tint": "#2b7270",
+          "mode": "halo",
+          "centerPlace": "临淄",
+          "radiusKm": 75,
+          "note": "朱虚侯刘章以吕禄女为妇得悉诸吕谋变，密告兄齐王刘襄举兵西向而己与东牟侯兴居为内应。八月丙午，齐中尉魏勃诈夺齐相召平兵围相府迫其自杀，郎中令祝午复东诈琅邪王刘泽至临淄并其国兵；齐王遂发兵西攻吕氏封地济南，遗书诸侯共讨诸吕。"
+        },
+        {
+          "id": "patch_guanying_xingyang_coalition_180",
+          "label": "灌婴屯荥阳连和齐楚",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "荥阳",
+          "radiusKm": 65,
+          "note": "相国吕产急遣颍阴侯灌婴将兵东击齐王；灌婴行至荥阳，深虑「破齐还报，此益吕氏之资」，遂留屯荥阳不进，暗遣使谕齐王及关东诸侯连和结约，静待关中吕氏发难共诛之。齐王闻讯乃还兵西界待约，吕产、吕禄由此进退失据、犹豫未决。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "琅邪",
+          "toPlace": "临淄",
+          "label": "祝午诈并琅邪兵"
+        },
+        {
+          "faction": "齐",
+          "tint": "#2b7270",
+          "fromPlace": "临淄",
+          "toPlace": "荥阳",
+          "label": "齐师西攻济南·连和荥阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "荥阳",
+          "label": "灌婴东出留屯荥阳"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "③诸吕欲为乱",
+          "⑤诸吕欲为乱"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "待机而动。[5]吕禄、吕产想发起变乱",
+          "待机而动。吕禄、吕产想发起变乱"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "太后",
+            "高后"
+          ],
+          "roleInBeat": "春祓还过轵道遇苍犬撠掖成疾；秋七月病甚，托赵王吕禄居北军、吕王吕产居南军，严诫据兵卫宫毋送丧；辛巳崩，遗诏以吕产为相国、吕禄女为帝后"
+        },
+        {
+          "personId": "lv_tai",
+          "surfaceForms": [
+            "吕肃王"
+          ],
+          "roleInBeat": "高后八年冬十月辛丑，太后立其子东平侯吕通为燕王、封通弟吕庄为东平侯"
+        },
+        {
+          "personId": "liu_ruyi",
+          "surfaceForms": [
+            "赵王如意"
+          ],
+          "roleInBeat": "吕太后过轵道遭苍犬撠掖得病，卜者云「赵王如意为祟」"
+        },
+        {
+          "personId": "zhang_ao",
+          "surfaceForms": [
+            "张敖"
+          ],
+          "roleInBeat": "太后为外孙鲁王张偃年少孤弱，夏四月封张敖前姬两子张侈、张寿为列侯以辅鲁王"
+        },
+        {
+          "personId": "zhang_shi_yezhe",
+          "surfaceForms": [
+            "中大谒者张释"
+          ],
+          "roleInBeat": "以昔年劝王诸吕之功，夏四月获吕太后赏封为建陵侯"
+        },
+        {
+          "personId": "lv_lu",
+          "surfaceForms": [
+            "赵王禄",
+            "吕禄",
+            "禄"
+          ],
+          "roleInBeat": "高后病甚时授上将军居北军，遗诏以女为帝后；因女为朱虚侯妇而泄诸吕作乱之谋"
+        },
+        {
+          "personId": "lv_chan",
+          "surfaceForms": [
+            "吕王产",
+            "相国吕产",
+            "吕产",
+            "产"
+          ],
+          "roleInBeat": "受高后托付居南军，遗诏拜相国；闻齐王举兵西攻济南，急遣颍阴侯灌婴将兵东击"
+        },
+        {
+          "personId": "shen_yiji",
+          "surfaceForms": [
+            "左丞相审食其",
+            "审食其"
+          ],
+          "roleInBeat": "高后既葬，由左丞相改任帝太傅"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "绛"
+          ],
+          "roleInBeat": "高后崩后诸吕欲作乱，深畏大臣绛侯周勃、灌婴等而未敢骤发"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "颍阴侯灌婴",
+            "灌婴",
+            "灌"
+          ],
+          "roleInBeat": "奉相国吕产命将兵东击齐王，行至荥阳深虑破齐益吕氏之资，遂留屯荥阳遣使与齐王及诸侯连和待变"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚侯"
+          ],
+          "roleInBeat": "因娶吕禄女获知诸吕谋变，密使人告兄齐王刘襄发兵西向，约与弟东牟侯为京师内应以诛诸吕"
+        },
+        {
+          "personId": "liu_xingju",
+          "surfaceForms": [
+            "东牟侯"
+          ],
+          "roleInBeat": "与兄朱虚侯刘章同在长安，约作齐王刘襄举兵西讨诸吕之京师内应"
+        },
+        {
+          "personId": "liu_xiang_qi",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "闻弟朱虚侯密报，与驷钧、祝午、魏勃密谋起兵逼杀齐相召平，又诈琅邪王刘泽尽并其兵，西攻吕氏济南并遗书诸侯共讨诸吕，旋与荥阳灌婴连和待约"
+        },
+        {
+          "personId": "wei_bo",
+          "surfaceForms": [
+            "魏勃",
+            "勃"
+          ],
+          "roleInBeat": "齐中尉，诈以无汉虎符诳齐相召平夺其兵反围相府迫其自杀，旋拜齐将军随齐王起兵"
+        },
+        {
+          "personId": "liu_ze",
+          "surfaceForms": [
+            "琅邪王",
+            "泽"
+          ],
+          "roleInBeat": "为祝午诈至临淄遭齐王扣留并尽发琅邪国兵，随机应变以宗室最长之身说动齐王具车送己西入关计事"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高皇帝",
+            "高帝"
+          ],
+          "roleInBeat": "祝午称琅邪王自高帝旧将，刘泽亦称齐王为高皇帝嫡长孙以说动齐王放己入关"
+        }
+      ]
+    },
+    "tj_v013_b09": {
+      "title": "陈平周勃劫郦商绐吕禄、纪通矫节入北军左袒、刘章斩吕产夷诸吕、灌婴罢魏勃与班固赞郦寄",
+      "shortTitle": "矫节北军·左袒诛吕",
+      "eraLabel": "汉高皇后八年 · 秋九月",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阳",
+          "resolvedCoord": [
+            111.521,
+            36.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄平",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "常山",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_beijun_zuotan_zhulv_180",
+          "label": "矫节入北军·左袒诛诸吕",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "前180年九月庚申，陈平、周勃先劫曲周侯郦商遣其子郦寄绐说吕禄，复因平阳侯曹窋急报贾寿促吕产入宫之变，令襄平侯纪通矫节纳周勃入北军，遣郦寄、刘揭迫吕禄交印。周勃入军一呼「为刘氏左袒」，士皆左袒，遂掌控北军；旋遣朱虚侯刘章率卒千余入未央宫杀吕产于郎中府厕中、驰斩长乐卫尉吕更始，分部悉夷诸吕男女，辛酉斩吕禄、笞杀吕媭、诛燕王吕通、废鲁王张偃。"
+        },
+        {
+          "id": "patch_xingyang_disband_weibo_180",
+          "label": "灌婴召魏勃·罢荥阳兵",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "荥阳",
+          "radiusKm": 55,
+          "note": "诸吕既平，朝廷遣朱虚侯刘章驰告齐王罢兵；屯守荥阳之灌婴召问初教齐王起兵之魏勃，魏勃以「失火之家岂暇先言丈人」应答后股战失语，灌婴笑称其「妄庸人」乃罢免魏勃，旋亦撤荥阳汉军西归长安。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "临淄",
+          "label": "刘章驰告齐王罢兵"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "荥阳",
+          "toPlace": "长安",
+          "label": "灌婴罢荥阳兵西归"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "拜见其姑母吕。吕大怒说",
+          "拜见其姑母吕媭。吕媭大怒说"
+        ],
+        [
+          "吕氏如今将无处容身了！”吕把家中的",
+          "吕氏如今将无处容身了！”吕媭把家中的"
+        ],
+        [
+          "平阳侯曹，前来与相国吕产议事",
+          "平阳侯曹窋，前来与相国吕产议事"
+        ],
+        [
+          "平阳侯曹听到了贾寿的话",
+          "平阳侯曹窋听到了贾寿的话"
+        ],
+        [
+          "又令平阳侯曹告诉统率",
+          "又令平阳侯曹窋告诉统率"
+        ],
+        [
+          "将吕乱棒打死",
+          "将吕媭乱棒打死"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "lv_lu",
+          "surfaceForms": [
+            "赵王禄",
+            "吕禄"
+          ],
+          "roleInBeat": "居北军犹豫不决，轻信郦寄、刘揭所绐，解上将军印授太尉周勃而失禁军，辛酉遭捕斩"
+        },
+        {
+          "personId": "lv_chan",
+          "surfaceForms": [
+            "梁王产",
+            "相国产",
+            "吕产",
+            "梁王",
+            "产"
+          ],
+          "roleInBeat": "以梁王任相国居南军，闻贾寿告急仓促入未央宫作乱而不得入殿门，终为朱虚侯刘章率卒逐杀于郎中府吏厕中"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "太尉绛侯勃",
+            "绛侯",
+            "太尉"
+          ],
+          "roleInBeat": "与陈平谋劫郦商令郦寄绐吕禄，借襄平侯纪通矫节入北军，一呼「为刘氏左袒」尽收北军，遣刘章入宫诛吕产，分部悉夷诸吕"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "丞相陈平",
+            "陈平",
+            "丞相平",
+            "丞相"
+          ],
+          "roleInBeat": "与绛侯周勃共谋劫郦商绐吕禄，闻平阳侯曹窋急报，并于周勃既将北军后召朱虚侯刘章佐太尉诛灭南军吕产"
+        },
+        {
+          "personId": "li_shang",
+          "surfaceForms": [
+            "曲周侯郦商",
+            "郦商"
+          ],
+          "roleInBeat": "开国功臣、曲周侯，老病家居而遭周勃、陈平使人劫持，迫令其子郦寄往绐挚友吕禄交兵"
+        },
+        {
+          "personId": "li_ji_quzhou",
+          "surfaceForms": [
+            "郦寄",
+            "郦况",
+            "寄"
+          ],
+          "roleInBeat": "曲周侯郦商之子，素与吕禄交善，为救父命两度说绐吕禄交出北军将印；班固赞其「谊存君亲」非见利卖友"
+        },
+        {
+          "personId": "lv_xu",
+          "surfaceForms": [
+            "吕𡡓",
+            "𡡓"
+          ],
+          "roleInBeat": "吕禄之姑，闻吕禄欲弃北军大怒散珠玉宝器堂下斥其亡吕；辛酉诸吕覆灭之际遭大臣笞杀"
+        },
+        {
+          "personId": "cao_zhu",
+          "surfaceForms": [
+            "平阳侯窋",
+            "平阳侯"
+          ],
+          "roleInBeat": "行御史大夫事，偶闻贾寿促吕产入宫作乱之语，驰告陈平、周勃，并传令卫尉闭殿门拒吕产，复驰报太尉促发兵诛产"
+        },
+        {
+          "personId": "ji_tong",
+          "surfaceForms": [
+            "襄平侯纪通"
+          ],
+          "roleInBeat": "掌天子符节，受陈平、周勃之谋矫持符节纳太尉周勃入北军，成为夺取禁军之关键一环"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚侯章",
+            "朱虚侯"
+          ],
+          "roleInBeat": "奉陈平、周勃命监北军门并率千余卒入未央宫逐杀相国吕产、因节信驰斩长乐卫尉吕更始，诸吕既夷后受遣驰告齐王罢兵"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "灌婴",
+            "灌将军"
+          ],
+          "roleInBeat": "屯荥阳与齐楚连和，诸吕既平后召问魏勃，笑其股战失语为「妄庸人」而罢免之，旋罢荥阳兵西归"
+        },
+        {
+          "personId": "wei_bo",
+          "surfaceForms": [
+            "魏勃"
+          ],
+          "roleInBeat": "因首倡齐王举兵遭灌婴召责，虽巧辩「失火之家岂暇先言丈人」，旋股战不能言，为灌婴笑作「妄庸人」罢免"
+        },
+        {
+          "personId": "liu_xiang_qi",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "诸吕平定后，朝廷遣朱虚侯刘章驰告齐王罢兵，灌婴亦因魏勃本教齐王举兵而召责之"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高帝"
+          ],
+          "roleInBeat": "郦寄说吕禄时追称「高帝与吕后共定天下」，以麻痹吕禄之心"
+        },
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "吕后",
+            "太后"
+          ],
+          "roleInBeat": "郦寄绐说吕禄时称高帝与吕后共定天下、今太后崩宜归印就国"
+        },
+        {
+          "personId": "ban_gu",
+          "surfaceForms": [
+            "班固"
+          ],
+          "roleInBeat": "东汉史家，于《汉书》赞论平反孝文时天下斥郦寄卖友之议，以为父遭执劫而摧吕禄安社稷实乃「谊存君亲」"
+        }
+      ]
+    },
+    "tj_v013_b10": {
+      "title": "大臣议弃齐王迎立代王刘恒、张武宋昌辩行、晋阳赴高陵渭桥即位与东牟侯滕公清宫除少帝",
+      "shortTitle": "代王入京·即天子位",
+      "eraLabel": "汉高皇后八年 · 后九月",
+      "places": [
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高陵",
+          "resolvedCoord": [
+            109.09,
+            34.54
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "渭桥",
+          "resolvedCoord": [
+            108.9,
+            34.39
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝阴",
+          "resolvedCoord": [
+            115.81,
+            32.89
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_daiwang_jinyang_council_180",
+          "label": "代邸决策·大横之兆",
+          "fromFaction": "代",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "晋阳",
+          "radiusKm": 65,
+          "note": "周勃、陈平诸大臣忌齐王舅驷钧「虎而冠」，议立高帝见存最长子、仁孝宽厚且外家薄氏谨良之代王刘恒。晋阳代廷中，郎中令张武疑汉将新喋血京师劝称疾勿往，中尉宋昌独析刘氏磐石之宗与天下人心力劝速行；占卜得「大横庚庚，余为天王」，复遣薄昭赴长安验实，代王遂启程南下入京。"
+        },
+        {
+          "id": "patch_weiqiao_wen_accession_180",
+          "label": "渭桥受玺·代邸即位",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "代王抵高陵休止，先遣宋昌驰观渭桥；及代王至渭桥，宋昌以「王者无私」折周勃请闲之议，周勃遂跪上天子玺符。后九月己酉晦，代王于长安代邸西向让三、南向让再，即皇帝位；东牟侯刘兴居与滕公夏侯婴清宫徙少帝，文帝当夜入未央宫，即拜宋昌为卫将军镇南北军、张武为郎中令行殿中，迅即掌控宫禁与兵权，有司分部诛少帝及梁、淮阳、恒山诸王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "代",
+          "tint": "#8a5a8c",
+          "fromPlace": "晋阳",
+          "toPlace": "高陵",
+          "label": "代王南赴高陵驻驿"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "高陵",
+          "toPlace": "长安",
+          "label": "渭桥受玺入代邸即位"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "【胡三省注】卒，子恤翻；下问。",
+          "【胡三省注】卒，子恤翻；下同。"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "代王于是命令宋昌做为自己的陪乘",
+          "代王于是命令宋昌作为自己的陪乘"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "surfaceForms": [
+            "代王",
+            "文帝"
+          ],
+          "roleInBeat": "以高帝见存最长子、仁孝宽厚且母家薄氏谨良获大臣迎立；纳宋昌议、卜得大横吉兆并遣薄昭验实后南赴长安，渭桥受玺、代邸让位即皇帝位，当夜入未央宫拜宋昌镇南北军、张武行殿中，迅定大局"
+        },
+        {
+          "personId": "zhang_wu",
+          "surfaceForms": [
+            "张武"
+          ],
+          "roleInBeat": "代郎中令，疑汉大臣多谋诈劝代王称疾观变；从诣长安后于文帝入未央宫当夜拜郎中令行殿中"
+        },
+        {
+          "personId": "song_chang",
+          "surfaceForms": [
+            "宋昌",
+            "昌"
+          ],
+          "roleInBeat": "代中尉，力排众议析磐石之宗与人心归刘劝代王速行，参乘先驰渭桥观变并以「王者无私」折周勃请闲；文帝入宫即夜拜卫将军镇抚南北军"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "丞相陈平",
+            "陈平",
+            "丞相"
+          ],
+          "roleInBeat": "迎代王于渭桥，复随群臣诣代邸再拜劝进，言子弘等非孝惠真子，请代王即天子位"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "太尉勃",
+            "绛侯",
+            "太尉"
+          ],
+          "roleInBeat": "为薄昭陈说迎立本意；渭桥迎驾请闲为宋昌所折，遂跪上天子玺符；代王入未央宫端门时亲谕十谒者掊兵罢去"
+        },
+        {
+          "personId": "bo_taihou",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "代王之母，大臣盛称外家薄氏谨良；代王获迎后报与太后共议，并遣太后弟薄昭先赴长安验实"
+        },
+        {
+          "personId": "bo_zhao",
+          "surfaceForms": [
+            "薄昭",
+            "昭"
+          ],
+          "roleInBeat": "薄太后之弟，受代王遣先赴长安往见绛侯周勃验实迎立之意，还报「信矣毋可疑者」，遂定入京大计"
+        },
+        {
+          "personId": "liu_xingju",
+          "surfaceForms": [
+            "东牟侯兴居",
+            "东牟"
+          ],
+          "roleInBeat": "宋昌言朝中内有朱虚、东牟之亲；代王即位后自请清宫，与滕公夏侯婴入未央宫废徙少帝"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚"
+          ],
+          "roleInBeat": "宋昌分析关中局势，称「内有朱虚、东牟之亲」，诸大臣势难生变"
+        },
+        {
+          "personId": "xiahou_ying",
+          "surfaceForms": [
+            "太仆汝阴侯滕公",
+            "滕公"
+          ],
+          "roleInBeat": "太仆、汝阴侯，与东牟侯刘兴居同入未央宫斥罢执戟卫士，以乘舆车载少帝出舍少府，并奉法驾迎代王入宫"
+        },
+        {
+          "personId": "zhang_shi_yezhe",
+          "surfaceForms": [
+            "宦者令张释"
+          ],
+          "roleInBeat": "任宦者令，于东牟侯、滕公清宫之际谕告数名不肯去兵之宫卫解甲罢去"
+        },
+        {
+          "personId": "liu_xiang_qi",
+          "surfaceForms": [
+            "齐王"
+          ],
+          "roleInBeat": "大臣议立新君时或言其为高帝长孙可立，然诸臣深忌其舅驷钧「虎而冠」恐复成吕氏，遂舍齐王而迎代王"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [
+            "淮南王"
+          ],
+          "roleInBeat": "宋昌进言称「方今高帝子，独淮南王与大王」，衬托代王最当立为天子"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高帝"
+          ],
+          "roleInBeat": "群臣议立高帝见存最长子代王刘恒，宋昌盛称高帝封建磐石之宗与汉兴德政"
+        },
+        {
+          "personId": "liu_ying_hui",
+          "surfaceForms": [
+            "孝惠"
+          ],
+          "roleInBeat": "诸大臣以少帝及梁、淮阳、恒山诸王皆非真孝惠子为由废杀之而改迎代王"
+        },
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "吕太后",
+            "吕后"
+          ],
+          "roleInBeat": "大臣斥其诈名他人子冒孝惠嗣并以外家几危宗庙，宋昌亦言其严威终为北军一呼所灭"
+        }
+      ]
+    },
+    "tj_v013_b11": {
+      "title": "封燕赵王、陈平让右相周勃、袁盎谏功臣骄、除收帑相坐律、立太子启窦皇后、振贷养老与楚元王薨",
+      "shortTitle": "除收帑律·窦氏立后",
+      "eraLabel": "汉文帝前元元年 · 冬—春",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉安陵",
+          "resolvedCoord": [
+            108.82,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "清河",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wen_shounu_dou_queen_179",
+          "label": "除收帑律·建储立窦后",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "前179年冬春，文帝初政以宽仁立基：陈平让右丞相于周勃，灌婴任太尉，归还诸吕所夺齐、楚故地；纳郎中袁盎谏肃正君臣朝礼。十二月下诏废除秦以来一人犯法株连家属没为官奴之「收帑诸相坐律令」；春正月立长子刘启为太子，三月立清河窦氏为皇后，绛、灌慎选节行之士辅二窦以防外戚复蹈吕氏覆辙；复诏振贷鳏寡孤独、按龄月赐米肉帛絮并遣都吏督查。"
+        },
+        {
+          "id": "patch_yan_zhao_enfeoff_179",
+          "label": "徙封燕王·复立赵国",
+          "fromFaction": "汉",
+          "toFaction": "燕",
+          "tint": "#365880",
+          "mode": "halo",
+          "centerPlace": "蓟",
+          "radiusKm": 60,
+          "note": "文帝元年冬十月庚戌，录诛诸吕迎立之功，徙失国入京之琅邪王刘泽为燕王（都蓟），同时封赵幽王刘友长子刘遂为赵王（都邯郸），重建河北藩屏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#365880",
+          "fromPlace": "琅邪",
+          "toPlace": "蓟",
+          "label": "徙琅邪王泽为燕王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "邯郸",
+          "label": "复封赵幽王子遂王赵"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "朝，直翻；下同。",
+          "朝，直遥翻；下同。"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "都经历了 一千多年的长治久安",
+          "都经历了一千多年的长治久安"
+        ],
+        [
+          "我等不 死，命运就将取决于此两人",
+          "我等不死，命运就将取决于此两人"
+        ],
+        [
+          "不敢 以皇后至亲的尊贵地位对人骄矜",
+          "不敢以皇后至亲的尊贵地位对人骄矜"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "初政宽仁立基：徙刘泽王燕、复立赵国，纳陈平让相以周勃为右相、灌婴为太尉，归还齐楚故地；听袁盎谏肃正君臣朝礼；下诏除收帑相坐律、建长子启为太子、立窦氏为皇后，并诏振贷鳏寡养老赐物"
+        },
+        {
+          "personId": "liu_ze",
+          "surfaceForms": [
+            "琅邪王泽"
+          ],
+          "roleInBeat": "文帝元年冬十月庚戌，以诛吕迎立功由琅邪王徙封燕王"
+        },
+        {
+          "personId": "liu_you_zhao",
+          "surfaceForms": [
+            "赵幽王"
+          ],
+          "roleInBeat": "文帝元年冬十月，朝廷封赵幽王刘友之子刘遂为赵王，复立赵国"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "陈平",
+            "平"
+          ],
+          "excludeForms": [
+            "平天下"
+          ],
+          "roleInBeat": "谢病让右丞相于诛吕首功之周勃，十一月辛巳由右丞相改任左丞相"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "右丞相勃",
+            "太尉勃",
+            "绛侯",
+            "丞相",
+            "勃"
+          ],
+          "excludeForms": [
+            "左丞相",
+            "右丞相"
+          ],
+          "roleInBeat": "受陈平推让由太尉迁右丞相，朝罢意得甚而遭袁盎谏止骄色，自后畏敬；又与灌婴共为窦后二弟择选有节行之士防外戚复蹈吕氏覆辙"
+        },
+        {
+          "personId": "guan_ying",
+          "surfaceForms": [
+            "大将军灌婴",
+            "灌婴",
+            "灌将军"
+          ],
+          "roleInBeat": "十一月辛巳由大将军拜为太尉；三月立窦皇后后，与周勃共议为窦长君、窦少君择选节行师傅宾客"
+        },
+        {
+          "personId": "yuan_ang",
+          "surfaceForms": [
+            "袁盎"
+          ],
+          "roleInBeat": "安陵人、任郎中，直谏文帝不可过度谦让而纵右丞相周勃生骄主之色，促成君臣肃礼"
+        },
+        {
+          "personId": "liu_qi_jing",
+          "surfaceForms": [
+            "子启",
+            "太子"
+          ],
+          "excludeForms": [
+            "建太子",
+            "以为太子"
+          ],
+          "roleInBeat": "文帝长子，有司赞其「纯厚慈仁」，文帝元年春正月获立为皇太子，三月立其母窦氏为皇后"
+        },
+        {
+          "personId": "dou_huanghou",
+          "surfaceForms": [
+            "窦氏",
+            "窦后",
+            "皇后"
+          ],
+          "excludeForms": [
+            "为皇后"
+          ],
+          "roleInBeat": "清河观津人、太子刘启之母，三月立为皇后；失散之弟窦广国闻窦后立上书相认，遂与兄窦长君同家于长安"
+        },
+        {
+          "personId": "liu_jiao",
+          "surfaceForms": [
+            "楚元王交",
+            "楚王"
+          ],
+          "roleInBeat": "文帝季父，建储议中为文帝举称有德宗室之一；同年楚元王刘交薨"
+        },
+        {
+          "personId": "liu_pi",
+          "surfaceForms": [
+            "吴王"
+          ],
+          "roleInBeat": "文帝从兄，建储谦让之际文帝举之与楚王、淮南王并称可承大统之贤宗室"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [
+            "淮南王"
+          ],
+          "roleInBeat": "文帝少弟，建储议中为文帝举称可备选举之宗室近亲"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖",
+            "高帝"
+          ],
+          "roleInBeat": "陈平比较高祖时与诛诸吕功让相周勃；有司亦引高帝平天下为太祖、子孙世嗣之志固请早建太子"
+        }
+      ]
+    },
+    "tj_v013_b12": {
+      "title": "齐楚震崩、却千里马不受献、陈平论宰相职、陆贾再使南越赵佗去帝称藩与吴公荐贾谊超迁",
+      "shortTitle": "却千里马·陆贾再越",
+      "eraLabel": "汉文帝前元元年 · 夏—秋",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "番禺",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阳山",
+          "resolvedCoord": [
+            112.63,
+            24.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "真定",
+          "resolvedCoord": [
+            114.58,
+            38.09
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "壮武",
+          "resolvedCoord": [
+            120.28,
+            36.42
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wen_qianlima_chancellor_179",
+          "label": "却千里马·陈平论相职",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "前179年夏秋，文帝诏却千里马、颁令四方毋求来献，先施惠天下而后封代来功臣宋昌为壮武侯；朝会问决狱钱谷数，左丞相陈平畅论「各有主者、宰相理阴阳使百官各任其职」，八月辛未周勃愧惧谢病免相，陈平专为丞相。旋召治平天下第一之河南守吴公为廷尉，吴公荐洛阳青年贾谊，一岁超迁至太中大夫，已倡改制更法，文帝谦让未遑。"
+        },
+        {
+          "id": "patch_nanyue_lujia_second_embassy_179",
+          "label": "陆贾再使·赵佗去帝称藩",
+          "fromFaction": "南越",
+          "toFaction": "汉",
+          "tint": "#7d5a38",
+          "mode": "halo",
+          "centerPlace": "番禺",
+          "radiusKm": 90,
+          "note": "先是隆虑侯周灶击南越逢暑湿大疫不能逾五岭而罢，赵佗因威赂役属闽越、西瓯、骆，东西万余里，乘黄屋左纛称帝。文帝改行柔远德化，为佗真定先冢置守邑、尊宠其昆弟、罢长沙屯将，复遣陆贾持赐书南下番禺，以谦仁直陈「两帝并立是争而不让」；赵佗惶恐顿首谢罪，下令国中去帝制黄屋左纛，上书称「蛮夷大长老夫臣佗」，岭南复奉汉藩贡职。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "番禺",
+          "label": "陆贾再使南越·赵佗去帝称藩"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "真定",
+          "label": "修赵佗先冢·尊宠昆弟"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "吴公召拜廷尉·荐贾谊入朝"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "会暑濕，士卒大疫",
+          "会暑湿，士卒大疫"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "所以那时没有与您通信问侯",
+          "所以那时没有与您通信问候"
+        ],
+        [
+          "十分惶恐，顿道谢罪",
+          "十分惶恐，顿首谢罪"
+        ],
+        [
+          "老夫私下怀疑是长沙王 阴谋陷害我",
+          "老夫私下怀疑是长沙王阴谋陷害我"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "surfaceForms": [
+            "代王"
+          ],
+          "roleInBeat": "却千里马不受献、封宋昌壮武侯；朝问决狱钱谷嘉纳陈平宰相职分论；为赵佗修真定先冢尊宠其族并复遣陆贾持赐书柔服南越；召河南守吴公为廷尉、超迁贾谊至太中大夫"
+        },
+        {
+          "personId": "song_chang",
+          "surfaceForms": [
+            "宋昌",
+            "壮武侯"
+          ],
+          "roleInBeat": "文帝施惠天下后乃修代来之功，封宋昌为壮武侯"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "右丞相勃",
+            "右丞相",
+            "绛侯",
+            "勃"
+          ],
+          "roleInBeat": "朝见文帝问决狱钱谷皆汗出不知，闻陈平论相职大惭自知能不如平远甚，又闻或说功高位尊致祸遂谢病，秋八月辛未免右丞相归印"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "左丞相平",
+            "陈平",
+            "平"
+          ],
+          "excludeForms": [
+            "御史平",
+            "治平"
+          ],
+          "roleInBeat": "巧对文帝决狱钱谷各有主者，畅论「宰相上佐天子理阴阳、使卿大夫各任其职」深获帝善；八月周勃免后专为丞相"
+        },
+        {
+          "personId": "zhou_zao",
+          "surfaceForms": [
+            "隆虑侯灶",
+            "将军隆虑侯",
+            "隆虑侯"
+          ],
+          "roleInBeat": "先前击南越逢暑湿士卒大疫未能逾岭，高后崩后罢兵；赵佗亦尝致书将军隆虑侯求亲昆弟请罢长沙两将军"
+        },
+        {
+          "personId": "zhao_tuo",
+          "surfaceForms": [
+            "赵佗",
+            "南越王",
+            "臣佗",
+            "佗"
+          ],
+          "roleInBeat": "乘周灶罢兵威赂役属闽越西瓯骆称帝；感汉文帝修先冢尊昆弟及陆贾持谦仁赐书至，顿首谢罪下令去帝制黄屋左纛，上书称「蛮夷大长老夫臣佗」复奉藩贡"
+        },
+        {
+          "personId": "lu_jia",
+          "surfaceForms": [
+            "陆贾",
+            "贾"
+          ],
+          "roleInBeat": "奉汉文帝命持赐书再度出使南越，不费一兵促成赵佗惶恐顿首、去帝称藩"
+        },
+        {
+          "personId": "liu_xiang_qi",
+          "surfaceForms": [
+            "齐哀王襄"
+          ],
+          "roleInBeat": "汉文帝前元元年薨逝，谥号齐哀王"
+        },
+        {
+          "personId": "wu_gong",
+          "surfaceForms": [
+            "河南守吴公",
+            "吴公"
+          ],
+          "roleInBeat": "河南守，治平为天下第一，文帝召拜为廷尉；入朝力荐洛阳青年才俊贾谊，开启贾谊一岁超迁之路"
+        },
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "贾谊",
+            "贾生"
+          ],
+          "roleInBeat": "洛阳人，年二十余经吴公荐召为博士，帝爱其辞博一岁超迁至太中大夫，初请改正朔、易服色、定官名、兴礼乐以立汉制更秦法"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高皇帝"
+          ],
+          "roleInBeat": "文帝赐赵佗书自称高皇帝侧室之子并引高皇帝分介长沙土之制，赵佗覆书亦追感高皇帝赐玺立为南越王旧恩"
+        },
+        {
+          "personId": "liu_ying_hui",
+          "surfaceForms": [
+            "孝惠皇帝"
+          ],
+          "roleInBeat": "文帝与赵佗往复国书并追述孝惠皇帝即世及义不忍绝厚赐南越旧事"
+        },
+        {
+          "personId": "lv_zhi",
+          "surfaceForms": [
+            "高皇后",
+            "高后"
+          ],
+          "roleInBeat": "周灶因高后崩罢南越兵；赵佗覆书申辩高后别异蛮夷禁器物削籍乃致激而生变"
+        }
+      ]
+    },
+    "tj_v013_b13": {
+      "title": "陈平薨周勃复相、诏列侯之国、日食举贤良方正直言极谏、贾山上至言与袁盎霸陵揽辔却慎夫人坐",
+      "shortTitle": "举贤良诏·袁盎揽辔",
+      "eraLabel": "汉文帝前元二年 · 冬十月—十一月",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "霸陵",
+          "resolvedCoord": [
+            109.1,
+            34.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上林",
+          "resolvedCoord": [
+            108.78,
+            34.26
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "曲逆",
+          "resolvedCoord": [
+            115.13,
+            38.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wen_xianliang_jiashan_178",
+          "label": "日食举贤良·贾山进至言",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "前178年冬十月，曲逆献侯陈平薨，诏列侯各就封国；十一月周勃复为丞相。癸卯晦日食，文帝下罪己求言诏，首创「举贤良方正能直言极谏」之制，并省徭费、罢卫将军、缩太仆马给传置。颍阴侯骑贾山上书借秦亡为鉴，劝谏勿与方正之士日日驰猎而当朝不失礼，文帝嘉纳，每朝必止辇受疏。"
+        },
+        {
+          "id": "patch_baling_yuanang_remonstrance_178",
+          "label": "霸陵揽辔·郎署却坐",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "霸陵",
+          "radiusKm": 38,
+          "note": "文帝自霸陵上欲西驰下峻阪，中郎将袁盎并车揽辔，以「千金之子坐不垂堂」「柰高庙、太后何」力谏止之；旋于上林郎署引却宠姬慎夫人坐席，以「尊卑有序」及昔日「人彘」之祸直陈利害，文帝转怒为喜，慎夫人亦赐盎黄金五十斤。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "霸陵",
+          "label": "幸霸陵·袁盎揽辔谏止"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "上林",
+          "label": "幸郎署·引却慎夫人坐"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "班《表》：左·右曹",
+          "班《表》：左、右曹"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "现在功业刚刚建立 ，好名声刚刚传播",
+          "现在功业刚刚建立，好名声刚刚传播"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "陈平薨后诏列侯就国、复以周勃为丞相；因日食下罪己诏首开举贤良方正直言极谏之制，嘉纳贾山《至言》止辇受疏；霸陵纳袁盎揽辔之谏、郎署转怒为喜纳却慎夫人坐之言"
+        },
+        {
+          "personId": "chen_ping",
+          "surfaceForms": [
+            "曲逆献侯陈平"
+          ],
+          "roleInBeat": "汉文帝前元二年冬十月薨于丞相位，谥号献侯"
+        },
+        {
+          "personId": "zhou_bo",
+          "surfaceForms": [
+            "周勃"
+          ],
+          "roleInBeat": "陈平薨后，十一月乙亥复起拜为丞相"
+        },
+        {
+          "personId": "jia_shan",
+          "surfaceForms": [
+            "贾山"
+          ],
+          "roleInBeat": "颍阴侯骑，借秦亡不闻过失为鉴上《至言》，力谏文帝勿与方正之士日日驰猎而当「游不失乐、朝不失礼」，深获嘉纳"
+        },
+        {
+          "personId": "yuan_ang",
+          "surfaceForms": [
+            "袁盎",
+            "盎"
+          ],
+          "roleInBeat": "任中郎将，于霸陵并车揽辔以「千金之子坐不垂堂」谏止文帝驰下峻阪；复于郎署引却慎夫人坐席，直陈尊卑有序与「人彘」前鉴，终得帝悦及慎夫人厚赐"
+        },
+        {
+          "personId": "shen_furen",
+          "surfaceForms": [
+            "慎夫人"
+          ],
+          "roleInBeat": "文帝宠姬，禁中常与皇后同席；郎署坐席遭袁盎引却初怒不肯坐，闻文帝转述「人彘」之警而悟，反赐袁盎黄金五十斤"
+        },
+        {
+          "personId": "dou_huanghou",
+          "surfaceForms": [
+            "皇后"
+          ],
+          "roleInBeat": "慎夫人在禁中常与之同席坐，袁盎于郎署引却慎夫人坐以正嫡庶尊卑之序"
+        },
+        {
+          "personId": "bo_taihou",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "袁盎霸陵揽辔谏止文帝驰下峻阪时，急呼「陛下纵自轻，柰高庙、太后何」"
+        },
+        {
+          "personId": "qin_shihuang",
+          "surfaceForms": [
+            "秦皇帝"
+          ],
+          "roleInBeat": "贾山《至言》痛举秦皇帝以千八百国之民自养、退诽谤杀直谏致身死数月宗庙灭绝，以为汉廷殷鉴"
+        }
+      ]
+    },
+    "tj_v013_b14": {
+      "title": "贾谊上论积贮疏、文帝亲耕借田、分封河间城阳济北与三皇子、除诽谤妖言法、赐半田租与燕王泽薨",
+      "shortTitle": "论积贮疏·赐半田租",
+      "eraLabel": "汉文帝前元二年 · 春正月—秋九月",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河间",
+          "resolvedCoord": [
+            116.19,
+            38.13
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "城阳",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wen_jizhu_jitian_halftax_178",
+          "label": "论积贮·亲耕借田·赐半租",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前178年春，太中大夫贾谊上《论积贮疏》，痛陈汉兴近四十年公私积贮尚薄，倡驱民归农、抑末厚本。文帝深感其言，正月丁亥诏开借田亲耕以率天下；五月引古「进善之旌、诽谤之木」诏除诽谤、妖言罪以广开言路；九月再下重农诏，赐天下民当年田租之半，开启文景轻徭薄赋、蓄积富民之治。"
+        },
+        {
+          "id": "patch_split_qi_zhao_enfeoff_178",
+          "label": "分封齐赵·三皇子就藩",
+          "fromFaction": "齐",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "济北",
+          "radiusKm": 75,
+          "note": "三月有司请立皇子为王，文帝先推恩宗室并潜行分国之策：割赵置河间封刘辟强，割齐置城阳、济北封诛吕功臣刘章、刘兴居，既酬功又析大藩；旋封皇子刘武为代王、刘参为太原王、刘揖为梁王，屏护关中与北疆。同年燕敬王刘泽薨。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "城阳",
+          "label": "割齐封章城阳·兴居济北"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "太原",
+          "label": "封皇子武代·参太原·揖梁"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "孟康曰：泛，方勇翻，复也。",
+          "孟康曰：泛，方勇翻，覆也。"
+        ]
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_heng_wen",
+          "roleInBeat": "感贾谊《论积贮疏》开借田亲耕；三月先分齐赵封刘辟彊、刘章、刘兴居，然后立三皇子为王；五月诏除诽谤妖言罪；九月赐天下民今年田租之半"
+        },
+        {
+          "personId": "jia_yi",
+          "surfaceForms": [
+            "贾谊",
+            "谊"
+          ],
+          "roleInBeat": "上《论积贮疏》引《管子》痛陈汉兴近四十年公私积贮犹薄，倡驱民归农、厚本抑末，感发汉文帝亲耕借田与减半田租之政"
+        },
+        {
+          "personId": "liu_you_zhao",
+          "surfaceForms": [
+            "赵幽王"
+          ],
+          "roleInBeat": "文帝二年三月分赵国置河间，先立赵幽王少子刘辟彊为河间王"
+        },
+        {
+          "personId": "liu_zhang_zhuxu",
+          "surfaceForms": [
+            "朱虚侯章",
+            "城阳王"
+          ],
+          "roleInBeat": "三月文帝割齐地封朱虚侯刘章为城阳王，既酬诛吕功亦析大国之势"
+        },
+        {
+          "personId": "liu_xingju",
+          "surfaceForms": [
+            "东牟侯兴居",
+            "济北王"
+          ],
+          "roleInBeat": "三月文帝割齐地封东牟侯刘兴居为济北王，兴居以未得尽王梁地反怀怨望"
+        },
+        {
+          "personId": "liu_wu_liang",
+          "surfaceForms": [
+            "皇子武",
+            "代王"
+          ],
+          "roleInBeat": "文帝次子，前元二年三月受封为代王"
+        },
+        {
+          "personId": "liu_can_dai",
+          "surfaceForms": [
+            "参",
+            "太原王"
+          ],
+          "roleInBeat": "文帝第三子，前元二年三月分代地受封为太原王"
+        },
+        {
+          "personId": "liu_ze",
+          "surfaceForms": [
+            "燕敬王泽"
+          ],
+          "roleInBeat": "汉文帝前元二年薨于燕王位，谥号燕敬王"
+        }
+      ]
+    }
+  }
+}

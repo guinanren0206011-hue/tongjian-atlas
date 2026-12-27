@@ -2282,6 +2282,380 @@ async function runSuite() {
       `[PASS] Vol 12 Person Wiki DOM disambiguation (双韩信/陆贾赵佗/英布薛公隔离/萧规曹随/冒顿季布东海王 + zhao_tuo journey & liu_bang ${vol12PersonCheck.lbExpectedSpokes}-neighbor 5-ring 0-overlap SVG)`
     );
 
+    const vol13PersonCheck = await cdp.evalExpr(`(async () => {
+      const waitForGraphSvg = async (expectedView, maxMs = 800) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const svg = document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+          if (svg && (!expectedView || svg.getAttribute('data-view') === expectedView)) return svg;
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        return document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+      };
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_013.json', { initialIndex: 8, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v013_b09') break;
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      await new Promise((r) => setTimeout(r, 120));
+      const b09LiShang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="li_shang"]').length;
+      const b09LiJi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="li_ji_quzhou"]').length;
+      const b09LvXu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="lv_xu"]').length;
+      const b09CaoZhu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="cao_zhu"]').length;
+      const b09JiTong = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ji_tong"]').length;
+      const b09BanGu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ban_gu"]').length;
+
+      window.TongjianReader.selectBeat(11);
+      await new Promise((r) => setTimeout(r, 120));
+      const b12WuGongSurfaces = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wu_gong"]').map((el) => el.getAttribute('data-surface'));
+      const b12WuQi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wu_qi"]').length;
+
+      window.TongjianReader.selectBeat(12);
+      await new Promise((r) => setTimeout(r, 120));
+      const b13JiaShan = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="jia_shan"]').length;
+      const b13YuanAng = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="yuan_ang"]').length;
+      const b13ShenFuren = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="shen_furen"]').length;
+
+      window.TongjianPersonDrawer.openPerson('wu_gong');
+      await waitForGraphSvg(null, 800);
+      const wgLinBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="lineage"]');
+      if (wgLinBtn) wgLinBtn.click();
+      const wgLinSvg = await waitForGraphSvg('lineage', 600);
+      const wgLinNodes = wgLinSvg
+        ? Array.from(wgLinSvg.querySelectorAll('[data-node-id]')).map((el) => el.getAttribute('data-node-id'))
+        : [];
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b09LiShang,
+        b09LiJi,
+        b09LvXu,
+        b09CaoZhu,
+        b09JiTong,
+        b09BanGu,
+        b12WuGongSurfaces,
+        b12WuQi,
+        b13JiaShan,
+        b13YuanAng,
+        b13ShenFuren,
+        wgLinHasSvg: Boolean(wgLinSvg),
+        wgLinNodes,
+      };
+    })()`);
+    assert(
+      vol13PersonCheck.b09LiShang >= 1 &&
+        vol13PersonCheck.b09LiJi >= 1 &&
+        vol13PersonCheck.b09LvXu >= 1 &&
+        vol13PersonCheck.b09CaoZhu >= 1 &&
+        vol13PersonCheck.b09JiTong >= 1 &&
+        vol13PersonCheck.b09BanGu >= 1,
+      'Vol 13 b09 missing li_shang/li_ji_quzhou/lv_xu/cao_zhu/ji_tong/ban_gu tags: ' + JSON.stringify(vol13PersonCheck)
+    );
+    assert(
+      vol13PersonCheck.b12WuGongSurfaces.includes('吴公'),
+      'Vol 13 b12 吴公 must map to wu_gong: ' + JSON.stringify(vol13PersonCheck.b12WuGongSurfaces)
+    );
+    assert.strictEqual(vol13PersonCheck.b12WuQi, 0, 'Vol 13 b12 吴公 must NOT mislink to wu_qi');
+    assert(
+      vol13PersonCheck.b13JiaShan >= 1 && vol13PersonCheck.b13YuanAng >= 1 && vol13PersonCheck.b13ShenFuren >= 1,
+      'Vol 13 b13 missing jia_shan/yuan_ang/shen_furen tags'
+    );
+    assert.strictEqual(vol13PersonCheck.wgLinHasSvg, true, 'wu_gong Lineage Tree SVG missing');
+    assert(
+      vol13PersonCheck.wgLinNodes.includes('xun_kuang') &&
+        vol13PersonCheck.wgLinNodes.includes('li_si') &&
+        vol13PersonCheck.wgLinNodes.includes('jia_yi'),
+      'wu_gong Lineage Tree missing xun_kuang/li_si/jia_yi: ' + JSON.stringify(vol13PersonCheck.wgLinNodes)
+    );
+    console.log(
+      '[PASS] Vol 13 Person Wiki DOM disambiguation (诛诸吕/吴公隔离吴起/贾山袁盎慎夫人 + wu_gong Lineage Tree xun_kuang->li_si->wu_gong->jia_yi)'
+    );
+
+    const vol14PersonCheck = await cdp.evalExpr(`(async () => {
+      const waitForGraphSvg = async (expectedView, maxMs = 800) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const svg = document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+          if (svg && (!expectedView || svg.getAttribute('data-view') === expectedView)) return svg;
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        return document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+      };
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_014.json', { initialIndex: 1, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v014_b02') break;
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      await new Promise((r) => setTimeout(r, 120));
+      const b02ZhangShizhi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhang_shizhi"]').length;
+      const b02YuanAng = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="yuan_ang"]').length;
+      const b02BoTaihou = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="bo_taihou"]').length;
+
+      window.TongjianReader.selectBeat(5);
+      await new Promise((r) => setTimeout(r, 120));
+      const b06Laoshang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="laoshang_chanyu"]').length;
+      const b06Zhonghang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhonghang_yue"]').length;
+
+      window.TongjianReader.selectBeat(6);
+      await new Promise((r) => setTimeout(r, 120));
+      const b07Html = (document.getElementById('tj-reader-scroll') || {}).innerHTML || '';
+      const b07JiaYi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="jia_yi"]').length;
+      const b07QinZhuangxiang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="qin_zhuangxiangwang"]').length;
+
+      window.TongjianPersonDrawer.openPerson('laoshang_chanyu');
+      await waitForGraphSvg(null, 800);
+      const lsClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (lsClanBtn) lsClanBtn.click();
+      const lsClanSvg = await waitForGraphSvg('clan', 600);
+      const lsClanNodes = lsClanSvg
+        ? Array.from(lsClanSvg.querySelectorAll('[data-node-id]')).map((el) => el.getAttribute('data-node-id'))
+        : [];
+
+      window.TongjianPersonDrawer.openPerson('liu_qi_jing');
+      await waitForGraphSvg(null, 800);
+      const lqjJourneyBtn = document.querySelector('#tj-person-view [data-upstream-person="hanjingdi"]');
+      const lqjHasJourneyBtn = Boolean(lqjJourneyBtn && !lqjJourneyBtn.disabled);
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b02ZhangShizhi,
+        b02YuanAng,
+        b02BoTaihou,
+        b06Laoshang,
+        b06Zhonghang,
+        b07PlainXingyiren: b07Html.includes('性异人'),
+        b07JiaYi,
+        b07QinZhuangxiang,
+        lsClanHasSvg: Boolean(lsClanSvg),
+        lsClanNodes,
+        lqjHasJourneyBtn,
+      };
+    })()`);
+    assert(
+      vol14PersonCheck.b02ZhangShizhi >= 1 && vol14PersonCheck.b02YuanAng >= 1 && vol14PersonCheck.b02BoTaihou >= 1,
+      'Vol 14 b02 missing zhang_shizhi/yuan_ang/bo_taihou tags'
+    );
+    assert(
+      vol14PersonCheck.b06Laoshang >= 1 && vol14PersonCheck.b06Zhonghang >= 1,
+      'Vol 14 b06 missing laoshang_chanyu/zhonghang_yue tags'
+    );
+    assert(vol14PersonCheck.b07JiaYi >= 1, 'Vol 14 b07 missing jia_yi tag');
+    assert.strictEqual(vol14PersonCheck.b07PlainXingyiren, true, 'Vol 14 b07 性异人 must stay plain text');
+    assert.strictEqual(vol14PersonCheck.b07QinZhuangxiang, 0, 'Vol 14 b07 性异人 must NOT mislink to qin_zhuangxiangwang');
+    assert.strictEqual(vol14PersonCheck.lsClanHasSvg, true, 'laoshang_chanyu Clan Tree SVG missing');
+    assert(
+      vol14PersonCheck.lsClanNodes.includes('modu_chanyu') && vol14PersonCheck.lsClanNodes.includes('touman_chanyu'),
+      'laoshang_chanyu Clan Tree missing modu_chanyu/touman_chanyu: ' + JSON.stringify(vol14PersonCheck.lsClanNodes)
+    );
+    assert.strictEqual(
+      vol14PersonCheck.lqjHasJourneyBtn,
+      true,
+      'liu_qi_jing missing upstream journey CTA (data-upstream-person="hanjingdi")'
+    );
+    console.log(
+      '[PASS] Vol 14 Person Wiki DOM disambiguation (张释之/老上单于中行说/贾谊《治安策》性异人隔离 + laoshang_chanyu Clan Tree & liu_qi_jing hanjingdi journey CTA)'
+    );
+
+    const vol15PersonCheck = await cdp.evalExpr(`(async () => {
+      const waitForGraphSvg = async (expectedView, maxMs = 800) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const svg = document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+          if (svg && (!expectedView || svg.getAttribute('data-view') === expectedView)) return svg;
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        return document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+      };
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_015.json', { initialIndex: 3, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v015_b04') break;
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      await new Promise((r) => setTimeout(r, 120));
+      const b04Tiying = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="chunyu_tiying"]').length;
+      const b04ChunyuYi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="chunyu_yi"]').length;
+      const b04ZhangCang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhang_cang"]').length;
+
+      window.TongjianReader.selectBeat(9);
+      await new Promise((r) => setTimeout(r, 120));
+      const b10Laoshang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="laoshang_chanyu"]').length;
+      const b10Junchen = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="junchen_chanyu"]').length;
+
+      window.TongjianReader.selectBeat(12);
+      await new Promise((r) => setTimeout(r, 120));
+      const b13ZhouYafu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhou_yafu"]').length;
+
+      window.TongjianPersonDrawer.openPerson('laoshang_chanyu');
+      await waitForGraphSvg(null, 800);
+      const lsClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (lsClanBtn) lsClanBtn.click();
+      const lsClanSvg = await waitForGraphSvg('clan', 600);
+      const lsClanNodes = lsClanSvg
+        ? Array.from(lsClanSvg.querySelectorAll('.tj-pg-node[data-node-id]')).map((el) => ({
+            id: el.getAttribute('data-node-id'),
+            isCenter: el.classList.contains('is-center'),
+            isClickable: el.classList.contains('is-clickable') && el.getAttribute('data-clickable') === 'true',
+          }))
+        : [];
+      const lsClanExternalCount = lsClanSvg ? lsClanSvg.querySelectorAll('.tj-pg-node.is-external').length : -1;
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b04Tiying,
+        b04ChunyuYi,
+        b04ZhangCang,
+        b10Laoshang,
+        b10Junchen,
+        b13ZhouYafu,
+        lsClanHasSvg: Boolean(lsClanSvg),
+        lsClanNodes,
+        lsClanExternalCount,
+      };
+    })()`);
+    assert(
+      vol15PersonCheck.b04Tiying >= 1 && vol15PersonCheck.b04ChunyuYi >= 1 && vol15PersonCheck.b04ZhangCang >= 1,
+      'Vol 15 b04 missing chunyu_tiying/chunyu_yi/zhang_cang tags: ' + JSON.stringify(vol15PersonCheck)
+    );
+    assert(
+      vol15PersonCheck.b10Laoshang >= 1 && vol15PersonCheck.b10Junchen >= 1,
+      'Vol 15 b10 missing laoshang_chanyu/junchen_chanyu tags: ' + JSON.stringify(vol15PersonCheck)
+    );
+    assert(vol15PersonCheck.b13ZhouYafu >= 1, 'Vol 15 b13 missing zhou_yafu tag');
+    assert.strictEqual(vol15PersonCheck.lsClanHasSvg, true, 'Vol 15 laoshang_chanyu Clan Tree SVG missing');
+    assert.strictEqual(vol15PersonCheck.lsClanExternalCount, 0, 'Vol 15 laoshang_chanyu Clan Tree must have 0 dashed external nodes');
+    assert(
+      vol15PersonCheck.lsClanNodes.some((n) => n.id === 'touman_chanyu' && n.isClickable) &&
+        vol15PersonCheck.lsClanNodes.some((n) => n.id === 'modu_chanyu' && n.isClickable) &&
+        vol15PersonCheck.lsClanNodes.some((n) => n.id === 'laoshang_chanyu' && n.isCenter) &&
+        vol15PersonCheck.lsClanNodes.some((n) => n.id === 'junchen_chanyu' && n.isClickable),
+      'Vol 15 laoshang_chanyu Clan Tree missing 4 solid generations (touman/modu/laoshang/junchen): ' +
+        JSON.stringify(vol15PersonCheck.lsClanNodes)
+    );
+    console.log(
+      '[PASS] Vol 15 Person Wiki DOM disambiguation (缇萦救父/军臣单于嗣立/周亚夫细柳营 + laoshang_chanyu 4-gen solid Clan Tree)'
+    );
+
+    const vol16PersonCheck = await cdp.evalExpr(`(async () => {
+      const waitForGraphSvg = async (expectedView, maxMs = 800) => {
+        const start = performance.now();
+        while (performance.now() - start < maxMs) {
+          const svg = document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+          if (svg && (!expectedView || svg.getAttribute('data-view') === expectedView)) return svg;
+          await new Promise((r) => setTimeout(r, 30));
+        }
+        return document.querySelector('#tj-person-graph-slot svg.tj-pg-svg');
+      };
+      const readTags = (sel) => Array.from(document.querySelectorAll(sel));
+
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_016.json', { initialIndex: 1, syncMap: true });
+      for (let i = 0; i < 60; i++) {
+        const st = window.TongjianReader.getState();
+        if (st.currentBeat && st.currentBeat.id === 'tj_v016_b02') break;
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      await new Promise((r) => setTimeout(r, 120));
+      const b02ZhouYafu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhou_yafu"]').length;
+      const b02ChaoCuo = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="chao_cuo"]').length;
+      const b02YuanAng = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="yuan_ang"]').length;
+      const b02DengGong = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="deng_gong"]').length;
+
+      window.TongjianReader.selectBeat(3);
+      await new Promise((r) => setTimeout(r, 120));
+      const b04LiuPi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="liu_pi"]').length;
+      const b04LuZhongdafu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="lu_zhongdafu"]').length;
+      const b04WeiWan = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="wei_wan"]').length;
+
+      window.TongjianReader.selectBeat(13);
+      await new Promise((r) => setTimeout(r, 120));
+      const b14LiGuang = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="li_guang"]').length;
+      const b14ZhiDu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="zhi_du"]').length;
+      const b14NingCheng = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ning_cheng"]').length;
+
+      window.TongjianReader.selectBeat(16);
+      await new Promise((r) => setTimeout(r, 120));
+      const b17LiuChe = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="liu_che_wu"]').length;
+      const b17TianFen = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="tian_fen"]').length;
+      const b17BanGu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="ban_gu"]').length;
+      const b17BaiQi = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="bai_qi"]').length;
+      const b17LiMu = readTags('#tj-reader-scroll .tj-classical-body .tj-person-tag[data-person-id="li_mu"]').length;
+
+      window.TongjianPersonDrawer.openPerson('liu_che_wu');
+      await waitForGraphSvg(null, 800);
+      const lcwJourneyBtn = document.querySelector('#tj-person-view [data-upstream-person="hanwudi"]');
+      const lcwHasJourneyBtn = Boolean(lcwJourneyBtn && !lcwJourneyBtn.disabled);
+      const lcwClanBtn = document.querySelector('#tj-person-graph-slot [data-pg-mode="clan"]');
+      if (lcwClanBtn) lcwClanBtn.click();
+      const lcwClanSvg = await waitForGraphSvg('clan', 600);
+      const lcwClanNodes = lcwClanSvg
+        ? Array.from(lcwClanSvg.querySelectorAll('[data-node-id]')).map((el) => el.getAttribute('data-node-id'))
+        : [];
+      window.TongjianPersonDrawer.closePerson({ restoreScroll: false });
+
+      return {
+        b02ZhouYafu,
+        b02ChaoCuo,
+        b02YuanAng,
+        b02DengGong,
+        b04LiuPi,
+        b04LuZhongdafu,
+        b04WeiWan,
+        b14LiGuang,
+        b14ZhiDu,
+        b14NingCheng,
+        b17LiuChe,
+        b17TianFen,
+        b17BanGu,
+        b17BaiQi,
+        b17LiMu,
+        lcwHasJourneyBtn,
+        lcwClanHasSvg: Boolean(lcwClanSvg),
+        lcwClanNodes,
+      };
+    })()`);
+    assert(
+      vol16PersonCheck.b02ZhouYafu >= 1 &&
+        vol16PersonCheck.b02ChaoCuo >= 1 &&
+        vol16PersonCheck.b02YuanAng >= 1 &&
+        vol16PersonCheck.b02DengGong >= 1,
+      'Vol 16 b02 missing zhou_yafu/chao_cuo/yuan_ang/deng_gong tags: ' + JSON.stringify(vol16PersonCheck)
+    );
+    assert(
+      vol16PersonCheck.b04LiuPi >= 1 && vol16PersonCheck.b04LuZhongdafu >= 1 && vol16PersonCheck.b04WeiWan >= 1,
+      'Vol 16 b04 missing liu_pi/lu_zhongdafu/wei_wan tags: ' + JSON.stringify(vol16PersonCheck)
+    );
+    assert(
+      vol16PersonCheck.b14LiGuang >= 1 && vol16PersonCheck.b14ZhiDu >= 1 && vol16PersonCheck.b14NingCheng >= 1,
+      'Vol 16 b14 missing li_guang/zhi_du/ning_cheng tags: ' + JSON.stringify(vol16PersonCheck)
+    );
+    assert(
+      vol16PersonCheck.b17LiuChe >= 1 && vol16PersonCheck.b17TianFen >= 1 && vol16PersonCheck.b17BanGu >= 1,
+      'Vol 16 b17 missing liu_che_wu/tian_fen/ban_gu tags: ' + JSON.stringify(vol16PersonCheck)
+    );
+    assert.strictEqual(vol16PersonCheck.b17BaiQi, 0, 'Vol 16 b17 武安侯 must NOT mislink to bai_qi');
+    assert.strictEqual(vol16PersonCheck.b17LiMu, 0, 'Vol 16 b17 武安侯 must NOT mislink to li_mu');
+    assert.strictEqual(
+      vol16PersonCheck.lcwHasJourneyBtn,
+      true,
+      'liu_che_wu missing eager upstream journey CTA (data-upstream-person="hanwudi")'
+    );
+    assert.strictEqual(vol16PersonCheck.lcwClanHasSvg, true, 'liu_che_wu Clan Tree SVG missing');
+    assert(
+      vol16PersonCheck.lcwClanNodes.includes('liu_qi_jing') && vol16PersonCheck.lcwClanNodes.includes('liu_heng_wen'),
+      'liu_che_wu Clan Tree missing liu_qi_jing/liu_heng_wen: ' + JSON.stringify(vol16PersonCheck.lcwClanNodes)
+    );
+    console.log(
+      '[PASS] Vol 16 Person Wiki DOM disambiguation (东市斩错/平定七国/李广退胡/汉武即位武安侯隔离 + liu_che_wu hanwudi journey CTA & Han Imperial Clan Tree)'
+    );
+
     const polityContainCheck = await cdp.evalExpr(`(async () => {
       const waitForCameraIdle = async (maxWaitMs = 1100) => {
         const app = window.atlasApp;
@@ -3404,6 +3778,214 @@ async function runSuite() {
     );
     console.log(
       `[PASS] Vol 11 3-Shard Boot Check (/#beat=tj_v011_b01 boots 2/${expectedTotalShards} shards = ${expectedVol11BootCount} qinhan+xihan, 0 zhanguo, then on-demand hydrates to ${CatalogData.STATS.personCount})`
+    );
+
+    // ---------------- VOL 13 3-SHARD BOOT CHECK ----------------
+    await collectDomCsp();
+    await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url: 'about:blank' }));
+    captureBootReqs = [];
+    let v13BootBeforeReqs = [];
+    let v13BootState = null;
+    try {
+      await waitForLoadEvent(cdp, () =>
+        cdp.send('Page.navigate', { url: `http://127.0.0.1:${httpPort}/#beat=tj_v013_b09` })
+      );
+      for (let i = 0; i < 60; i++) {
+        const ready = await cdp.evalExpr(`(() => {
+          if (!window.TongjianReader || !window.TongjianPersonDrawer) return false;
+          const st = window.TongjianReader.getState();
+          const ps = window.TongjianPersonDrawer.getState();
+          return Boolean(st && st.currentBeat && st.currentBeat.id === 'tj_v013_b09' && ps && ps.loaded && ps.loadedShardCount >= 2);
+        })()`);
+        if (ready) break;
+        await sleep(30);
+      }
+      v13BootBeforeReqs = captureBootReqs.slice();
+      v13BootState = await cdp.evalExpr(`(() => {
+        const st = window.TongjianReader.getState();
+        const ps = window.TongjianPersonDrawer.getState();
+        const ids = window.TongjianPersonDrawer.getPersons().map((p) => p.id);
+        return {
+          volumeNumber: st.volumeNumber,
+          beatId: st.currentBeat ? st.currentBeat.id : null,
+          loadedShardCount: ps.loadedShardCount,
+          totalShardCount: ps.totalShardCount,
+          personCount: ps.personCount,
+          hasLiShang: ids.includes('li_shang'),
+          hasZhouBo: ids.includes('zhou_bo'),
+          hasSunBinBefore: ids.includes('sun_bin'),
+        };
+      })()`);
+    } finally {
+      captureBootReqs = null;
+    }
+
+    assert.strictEqual(v13BootState.volumeNumber, 13, 'Vol 13 3-Shard Boot #beat=tj_v013_b09 did not boot Vol 13');
+    assert.strictEqual(v13BootState.beatId, 'tj_v013_b09', 'Vol 13 3-Shard Boot did not land on tj_v013_b09');
+    assert.strictEqual(
+      v13BootState.loadedShardCount,
+      2,
+      `Vol 13 3-Shard Boot expected loadedShardCount === 2, got ${v13BootState.loadedShardCount}`
+    );
+    assert.strictEqual(
+      v13BootState.totalShardCount,
+      expectedTotalShards,
+      `Vol 13 3-Shard Boot expected totalShardCount === ${expectedTotalShards}`
+    );
+    assert.strictEqual(
+      v13BootState.personCount,
+      expectedVol11BootCount,
+      `Vol 13 3-Shard Boot expected ${expectedVol11BootCount} persons (qinhan + xihan), got ${v13BootState.personCount}`
+    );
+    assert.strictEqual(v13BootState.hasLiShang, true, 'Vol 13 3-Shard Boot missing li_shang');
+    assert.strictEqual(v13BootState.hasZhouBo, true, 'Vol 13 3-Shard Boot missing zhou_bo');
+    assert.strictEqual(v13BootState.hasSunBinBefore, false, 'Vol 13 3-Shard Boot must not eagerly load sun_bin');
+    assert(
+      v13BootBeforeReqs.some((u) => u.includes('persons_qinhan.json')) &&
+        v13BootBeforeReqs.some((u) => u.includes('persons_xihan.json')),
+      'Vol 13 3-Shard Boot must fetch both persons_qinhan.json and persons_xihan.json at boot'
+    );
+    assert(
+      !v13BootBeforeReqs.some((u) => u.includes('persons_zhanguo.json')),
+      'Vol 13 3-Shard Boot eagerly fetched persons_zhanguo.json at boot'
+    );
+    console.log(
+      `[PASS] Vol 13 3-Shard Boot Check (/#beat=tj_v013_b09 boots 2/${expectedTotalShards} shards = ${expectedVol11BootCount} qinhan+xihan, 0 zhanguo)`
+    );
+
+    // ---------------- VOL 16 PURE SINGLE-SHARD BOOT CHECK ----------------
+    await collectDomCsp();
+    await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url: 'about:blank' }));
+    captureBootReqs = [];
+    let v16BootBeforeReqs = [];
+    let v16BootAfterReqs = [];
+    let v16BootCheck = null;
+    try {
+      await waitForLoadEvent(cdp, () =>
+        cdp.send('Page.navigate', { url: `http://127.0.0.1:${httpPort}/#beat=tj_v016_b01` })
+      );
+      for (let i = 0; i < 60; i++) {
+        const ready = await cdp.evalExpr(`(() => {
+          if (!window.TongjianReader || !window.TongjianPersonDrawer) return false;
+          const st = window.TongjianReader.getState();
+          const ps = window.TongjianPersonDrawer.getState();
+          return Boolean(st && st.currentBeat && st.currentBeat.id === 'tj_v016_b01' && ps && ps.loaded && ps.loadedShardCount >= 1);
+        })()`);
+        if (ready) break;
+        await sleep(30);
+      }
+      v16BootBeforeReqs = captureBootReqs.slice();
+      const beforeState = await cdp.evalExpr(`(() => {
+        const st = window.TongjianReader.getState();
+        const ps = window.TongjianPersonDrawer.getState();
+        const ids = window.TongjianPersonDrawer.getPersons().map((p) => p.id);
+        return {
+          volumeNumber: st.volumeNumber,
+          beatId: st.currentBeat ? st.currentBeat.id : null,
+          loadedShardCount: ps.loadedShardCount,
+          totalShardCount: ps.totalShardCount,
+          personCount: ps.personCount,
+          hasChaoCuo: ids.includes('chao_cuo'),
+          hasLiuCheWu: ids.includes('liu_che_wu'),
+          hasHanXinBefore: ids.includes('han_xin'),
+          hasSunBinBefore: ids.includes('sun_bin'),
+        };
+      })()`);
+
+      const afterHydrate = await cdp.evalExpr(`(async () => {
+        const inp = document.getElementById('inp-map-search');
+        inp.focus();
+        inp.value = '孙膑';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        window.atlasApp._renderQuickSearchDropdown();
+        const deadline = performance.now() + 2500;
+        while (performance.now() < deadline) {
+          const ps = window.TongjianPersonDrawer.getState();
+          const hitText = Array.from(document.querySelectorAll('#map-search-results li .sr-main'))
+            .map((el) => (el.textContent || '').trim())
+            .join('|');
+          if (
+            ps.loadedShardCount >= ${expectedTotalShards} &&
+            ps.personCount >= ${CatalogData.STATS.personCount} &&
+            hitText.includes('孙膑')
+          ) {
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        const ps = window.TongjianPersonDrawer.getState();
+        const searchHits = Array.from(document.querySelectorAll('#map-search-results li .sr-main')).map((el) =>
+          (el.textContent || '').trim()
+        );
+        if (typeof window.atlasApp._clearQuickSearchInput === 'function') {
+          window.atlasApp._clearQuickSearchInput();
+        }
+        return {
+          loadedShardCount: ps.loadedShardCount,
+          personCount: ps.personCount,
+          searchHits,
+        };
+      })()`);
+      v16BootAfterReqs = captureBootReqs.slice();
+      v16BootCheck = { beforeState, afterHydrate };
+    } finally {
+      captureBootReqs = null;
+    }
+
+    assert.strictEqual(v16BootCheck.beforeState.volumeNumber, 16, 'Vol 16 Single-Shard Boot #beat=tj_v016_b01 did not boot Vol 16');
+    assert.strictEqual(v16BootCheck.beforeState.beatId, 'tj_v016_b01', 'Vol 16 Single-Shard Boot did not land on tj_v016_b01');
+    assert.strictEqual(
+      v16BootCheck.beforeState.loadedShardCount,
+      1,
+      `Vol 16 Single-Shard Boot expected loadedShardCount === 1, got ${v16BootCheck.beforeState.loadedShardCount}`
+    );
+    assert.strictEqual(
+      v16BootCheck.beforeState.totalShardCount,
+      expectedTotalShards,
+      `Vol 16 Single-Shard Boot expected totalShardCount === ${expectedTotalShards}`
+    );
+    assert.strictEqual(
+      v16BootCheck.beforeState.personCount,
+      expectedXihanCount,
+      `Vol 16 Single-Shard Boot expected ${expectedXihanCount} persons from persons_xihan.json, got ${v16BootCheck.beforeState.personCount}`
+    );
+    assert.strictEqual(v16BootCheck.beforeState.hasChaoCuo, true, 'Vol 16 Single-Shard Boot missing chao_cuo');
+    assert.strictEqual(v16BootCheck.beforeState.hasLiuCheWu, true, 'Vol 16 Single-Shard Boot missing liu_che_wu');
+    assert.strictEqual(v16BootCheck.beforeState.hasHanXinBefore, false, 'Vol 16 Single-Shard Boot must not eagerly load han_xin from persons_qinhan.json');
+    assert.strictEqual(v16BootCheck.beforeState.hasSunBinBefore, false, 'Vol 16 Single-Shard Boot must not eagerly load sun_bin from persons_zhanguo.json');
+    assert(
+      v16BootBeforeReqs.some((u) => u.includes('persons_xihan.json')),
+      'Vol 16 Single-Shard Boot did not fetch persons_xihan.json at boot'
+    );
+    assert(
+      !v16BootBeforeReqs.some((u) => u.includes('persons_zhanguo.json')),
+      'Vol 16 Single-Shard Boot eagerly fetched persons_zhanguo.json at boot'
+    );
+    assert(
+      !v16BootBeforeReqs.some((u) => u.includes('persons_qinhan.json')),
+      'Vol 16 Single-Shard Boot eagerly fetched persons_qinhan.json at boot'
+    );
+    assert.strictEqual(
+      v16BootCheck.afterHydrate.loadedShardCount,
+      expectedTotalShards,
+      `Vol 16 on-demand search hydration did not reach loadedShardCount === ${expectedTotalShards}`
+    );
+    assert.strictEqual(
+      v16BootCheck.afterHydrate.personCount,
+      CatalogData.STATS.personCount,
+      `Vol 16 on-demand search hydration expected ${CatalogData.STATS.personCount} persons, got ${v16BootCheck.afterHydrate.personCount}`
+    );
+    assert(
+      v16BootCheck.afterHydrate.searchHits.some((t) => t.includes('孙膑')),
+      'Vol 16 on-demand search hydration did not render 孙膑 result: ' + JSON.stringify(v16BootCheck.afterHydrate.searchHits)
+    );
+    assert(
+      v16BootAfterReqs.some((u) => u.includes('persons_zhanguo.json')) &&
+        v16BootAfterReqs.some((u) => u.includes('persons_qinhan.json')),
+      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan shards'
+    );
+    console.log(
+      `[PASS] Vol 16 Pure Single-Shard Boot Check (/#beat=tj_v016_b01 boots 1/${expectedTotalShards} shard = ${expectedXihanCount} persons_xihan, 0 zhanguo/qinhan, then on-demand search hydrates to ${CatalogData.STATS.personCount})`
     );
 
     await collectDomCsp();

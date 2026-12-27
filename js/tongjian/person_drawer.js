@@ -114,7 +114,7 @@
   );
 
   // Upstream Warring States, Qin/Chu-Han & Western Han journey keys registered lazily inside js/lore_detail.js (PERSON_PROFILES_LAZY)
-  // Note: 'simaqian' lives in eager js/lore_core.js (PERSON_PROFILES), so it is resolved directly without a lazy override.
+  // Note: 'hanwudi' and 'simaqian' live in eager js/lore_core.js (PERSON_PROFILES), so they are resolved directly without lazy overrides.
   const LAZY_UPSTREAM_PERSON_KEYS = Object.freeze(new Set([
     'sunbin',
     'mengzi',
@@ -132,6 +132,7 @@
     'hanxin',
     'zhaotuo',
     'hanwendi',
+    'hanjingdi',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -1130,8 +1131,8 @@
       if (volumeNumber >= 1 && volumeNumber <= 5) return [list[0]];
       if (volumeNumber === 6 || volumeNumber === 7) return [list[0], list[1]];
       if (volumeNumber >= 8 && volumeNumber <= 10) return [list[1]];
-      if (volumeNumber === 11 || volumeNumber === 12) return list[2] ? [list[1], list[2]] : [list[1]];
-      if (volumeNumber >= 13) return list[2] ? [list[2]] : list.slice(-1);
+      if (volumeNumber >= 11 && volumeNumber <= 15) return list[2] ? [list[1], list[2]] : [list[1]];
+      if (volumeNumber >= 16) return list[2] ? [list[2]] : list.slice(-1);
     }
     return list.slice();
   }
