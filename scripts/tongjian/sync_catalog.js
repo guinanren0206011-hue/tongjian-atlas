@@ -31,6 +31,7 @@ const CANONICAL_PERSON_ORDER = Object.freeze([
   'data/tongjian/persons_zhanguo.json',
   'data/tongjian/persons_qinhan.json',
   'data/tongjian/persons_xihan.json',
+  'data/tongjian/persons_donghan.json',
 ]);
 
 const FACTION_TINTS = Object.freeze({
@@ -62,6 +63,12 @@ const FACTION_TINTS = Object.freeze({
   minyue: '#3a7a6d',
   sanqin: '#c8923a',
   dai: '#8a5a8c',
+  xin: '#9b5b34',
+  gengshi: '#a63a50',
+  chimei: '#d46b27',
+  donghan: '#a4432c',
+  chengjia: '#b89830',
+  weixiao: '#6b7d47',
 });
 
 const CN_DIGITS = Object.freeze(['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']);

@@ -377,6 +377,14 @@ function main() {
     );
 
     const volCount = CatalogData.VOLUMES_CATALOG.length;
+    const duplicatedTitles = CatalogData.VOLUMES_CATALOG
+      .filter((v) => /资治通鉴\s*·\s*卷\d+.*资治通鉴\s*·\s*卷\d+/.test(String(v.title || '')))
+      .map((v) => `Vol ${v.volume}: ${v.title}`);
+    assert.strictEqual(
+      duplicatedTitles.length,
+      0,
+      `Duplicated volume title prefix detected: ${duplicatedTitles.join('; ')}`
+    );
     const catalogBytes = Buffer.byteLength(actualCatalog, 'utf8');
     const beatsIndexBytes = Buffer.byteLength(actualBeatsIndex, 'utf8');
     const maxCatalogBytes = Math.min(65 * 1024, Math.floor(1024 * (11.8 + volCount * 0.2)));
@@ -2673,7 +2681,7 @@ function main() {
       0,
       'Vol 19 -119 (tj_v019_b08 Mobei campaign) must not draw permanent north-of-Great-Wall annexation polygons'
     );
-    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]) {
+    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]) {
       const vb = liveVolumes.find((v) => v.spec.volume === volNum).data.beats;
       for (const beat of vb) {
         assert.strictEqual(
@@ -2905,6 +2913,15 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('赵、代'), 'dai');
     assert.strictEqual(Faction.normalizeFactionId('诸侯'), 'chu_xichu');
     assert.strictEqual(Faction.normalizeFactionId('楚'), 'chu');
+    assert.strictEqual(Faction.normalizeFactionId('新朝'), 'xin');
+    assert.strictEqual(Faction.normalizeFactionId('绿林军'), 'gengshi');
+    assert.strictEqual(Faction.normalizeFactionId('更始'), 'gengshi');
+    assert.strictEqual(Faction.normalizeFactionId('赤眉军'), 'chimei');
+    assert.strictEqual(Faction.normalizeFactionId('东汉'), 'donghan');
+    assert.strictEqual(Faction.normalizeFactionId('刘秀'), 'donghan');
+    assert.strictEqual(Faction.normalizeFactionId('公孙述（蜀）'), 'chengjia');
+    assert.strictEqual(Faction.normalizeFactionId('成家'), 'chengjia');
+    assert.strictEqual(Faction.normalizeFactionId('隗嚣'), 'weixiao');
     const qin220 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -220 });
     assert(qin220.some((m) => m.isCurrent && m.name.includes('始皇帝')), 'Qin -220 must highlight 秦始皇帝');
     const qin208 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -208 });
@@ -3028,6 +3045,26 @@ function main() {
       Person.selectPersonShardsForVolume(16),
       ['data/tongjian/persons_xihan.json'],
       'Vol 16 must route to [xihan]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(37),
+      ['data/tongjian/persons_xihan.json'],
+      'Vol 37 must route to [xihan]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(38),
+      ['data/tongjian/persons_xihan.json', 'data/tongjian/persons_donghan.json'],
+      'Vol 38 must route to [xihan, donghan]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(39),
+      ['data/tongjian/persons_xihan.json', 'data/tongjian/persons_donghan.json'],
+      'Vol 39 must route to [xihan, donghan]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(40),
+      ['data/tongjian/persons_donghan.json'],
+      'Vol 40 must route to [donghan]'
     );
 
     const xunKuangClan = Graph.buildLineageTreeLayout('xun_kuang', personById, 'clan');

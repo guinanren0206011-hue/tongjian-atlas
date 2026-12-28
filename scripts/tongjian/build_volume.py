@@ -2170,9 +2170,15 @@ def build_volume_from_passages(
             beat["arrows"] = item["arrows"]
         beats.append(beat)
 
+    prefix = f"资治通鉴 · 卷{volume} · "
+    clean_title = str(volume_title or "").strip()
+    while clean_title.startswith(prefix):
+        clean_title = clean_title[len(prefix):].strip()
+    full_title = f"{prefix}{clean_title}" if clean_title else f"资治通鉴 · 卷{volume}"
+
     return {
         "volume": volume,
-        "title": f"资治通鉴 · 卷{volume} · {volume_title}",
+        "title": full_title,
         "beats": beats,
     }
 

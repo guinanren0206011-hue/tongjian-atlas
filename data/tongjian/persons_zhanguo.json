@@ -197,6 +197,21 @@
           "targetId": "zhai_fangjin",
           "kind": "commentary",
           "label": "卷三十三绥和二年论方进罪不至死而隐诛厚葬，评成帝移灾卿佐之非"
+        },
+        {
+          "targetId": "zhuo_mao",
+          "kind": "commentary",
+          "label": "卷四十臣光论：赞光武初即位即访举卓茂寘诸群公之首，示天下崇德尚化先务本原"
+        },
+        {
+          "targetId": "feng_yi",
+          "kind": "commentary",
+          "label": "卷四十臣光论：因光武命冯异代邓禹定关中，论王者之兵要在平定安集而不以攻城多杀为功"
+        },
+        {
+          "targetId": "liu_xiu",
+          "kind": "commentary",
+          "label": "卷四十臣光论：赞光武推诚待物、崇礼循吏并谨守安民平定之本，非诸雄所能及"
         }
       ],
       "relatedBeatIds": [
@@ -235,7 +250,9 @@
         "tj_v028_b02",
         "tj_v028_b07",
         "tj_v029_b05",
-        "tj_v033_b01"
+        "tj_v033_b01",
+        "tj_v040_b03",
+        "tj_v040_b08"
       ],
       "upstreamPersonKey": "simaguang"
     },
@@ -8002,6 +8019,11 @@
           "targetId": "yan_wangxi",
           "kind": "rival",
           "label": "前251年燕王喜趁赵长平新败发兵攻赵，廉颇大破栗腹于鄗并追北五百余里围蓟"
+        },
+        {
+          "targetId": "lian_dan",
+          "kind": "kin",
+          "label": "先祖后裔：赵名将廉颇之后裔廉丹，新朝拜更始将军战死成昌"
         }
       ],
       "relatedBeatIds": [
@@ -8013,7 +8035,8 @@
         "tj_v006_b14",
         "tj_v015_b05",
         "tj_v030_b04",
-        "tj_v033_b02"
+        "tj_v033_b02",
+        "tj_v040_b07"
       ]
     },
     {
@@ -8088,7 +8111,8 @@
         "tj_v004_b19",
         "tj_v005_b02",
         "tj_v005_b03",
-        "tj_v005_b12"
+        "tj_v005_b12",
+        "tj_v040_b07"
       ]
     },
     {
@@ -12033,7 +12057,8 @@
         "tj_v007_b07",
         "tj_v007_b17",
         "tj_v008_b04",
-        "tj_v008_b06"
+        "tj_v008_b06",
+        "tj_v037_b01"
       ]
     },
     {
@@ -12393,7 +12418,9 @@
         "tj_v028_b07",
         "tj_v031_b07",
         "tj_v031_b10",
-        "tj_v034_b06"
+        "tj_v034_b06",
+        "tj_v037_b05",
+        "tj_v038_b08"
       ],
       "upstreamPersonKey": "qinshihuang"
     },

@@ -1,0 +1,1748 @@
+{
+  "volume": 36,
+  "title": "汉纪二十八",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ],
+    "颍川": [
+      113.471,
+      34.211
+    ],
+    "陇西": [
+      103.861,
+      35.381
+    ],
+    "北海郡": [
+      119.08,
+      36.62
+    ],
+    "辽东": [
+      123.171,
+      41.271
+    ],
+    "南郡": [
+      112.19,
+      30.406
+    ],
+    "新野": [
+      112.36,
+      32.52
+    ],
+    "东郡": [
+      114.82,
+      35.42
+    ],
+    "渤海": [
+      116.86,
+      38.3
+    ],
+    "鲜水": [
+      100.18,
+      36.9
+    ],
+    "梁": [
+      115.65,
+      34.42
+    ],
+    "南郑": [
+      107.021,
+      33.071
+    ],
+    "蜀郡": [
+      104.071,
+      30.571
+    ],
+    "广平": [
+      114.8,
+      36.68
+    ],
+    "琅邪": [
+      119.92,
+      35.65
+    ],
+    "武功": [
+      107.88,
+      34.28
+    ],
+    "汉中": [
+      107.021,
+      33.071
+    ],
+    "定陶": [
+      115.57,
+      35.07
+    ],
+    "合浦": [
+      109.2,
+      21.66
+    ],
+    "宛": [
+      112.531,
+      33.001
+    ],
+    "沛郡": [
+      116.93,
+      34.73
+    ],
+    "汧": [
+      107.13,
+      34.89
+    ],
+    "函谷关": [
+      110.92,
+      34.64
+    ],
+    "武关": [
+      110.57,
+      33.66
+    ],
+    "东平": [
+      116.57,
+      35.93
+    ],
+    "圉": [
+      114.78,
+      34.5
+    ],
+    "陈": [
+      114.881,
+      33.781
+    ],
+    "盩厔": [
+      108.22,
+      34.16
+    ],
+    "濮阳": [
+      115.03,
+      35.76
+    ],
+    "无盐": [
+      116.46,
+      35.99
+    ],
+    "汝南": [
+      114.63,
+      32.96
+    ],
+    "临淄": [
+      118.351,
+      36.821
+    ],
+    "巴": [
+      106.551,
+      29.561
+    ],
+    "广汉": [
+      105.16,
+      31.64
+    ],
+    "雍": [
+      107.39,
+      34.48
+    ],
+    "楚": [
+      117.181,
+      34.261
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v036_b01",
+      "year": 3,
+      "eraLabel": "汉平帝元始三年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v036_b02",
+      "year": 4,
+      "eraLabel": "汉平帝元始四年",
+      "paraRange": [
+        0,
+        15
+      ],
+      "trRange": [
+        0,
+        15
+      ]
+    },
+    {
+      "id": "tj_v036_b03",
+      "year": 5,
+      "eraLabel": "汉平帝元始五年 · 孔光薨与王莽九锡",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v036_b04",
+      "year": 5,
+      "eraLabel": "汉平帝元始五年 · 毒弑平帝与白石居摄",
+      "paraRange": [
+        9,
+        19
+      ],
+      "trRange": [
+        9,
+        19
+      ]
+    },
+    {
+      "id": "tj_v036_b05",
+      "year": 6,
+      "eraLabel": "汉孺子婴居摄元年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v036_b06",
+      "year": 7,
+      "eraLabel": "汉孺子婴居摄二年",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v036_b07",
+      "year": 8,
+      "eraLabel": "汉孺子婴初始元年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v036_b01": {
+      "eraLabel": "汉平帝元始三年",
+      "title": "纳采王莽女聘后、王宇吕宽洒血恐莽案发饮药死、莽尽灭卫氏并逼杀敬武公主王立王仁何武鲍宣、逢萌挂冠浮海客辽东与何并徙治颍川",
+      "shortTitle": "吕宽洒血·诛忠直",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ],
+          "modern": "今河北定州（中山孝王后卫氏所在，王宇暗通卫宝求入京师）"
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified",
+          "coord": [
+            113.471,
+            34.211
+          ],
+          "modern": "今河南禹州（颍川郡治阳翟，征严诩、徙何并捕杀钟威及赵季李款）"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified",
+          "coord": [
+            103.861,
+            35.381
+          ],
+          "modern": "今甘肃临洮一带（何并原任陇西太守）"
+        },
+        {
+          "name": "北海郡",
+          "resolvedCoord": [
+            119.08,
+            36.62
+          ],
+          "status": "verified",
+          "coord": [
+            119.08,
+            36.62
+          ],
+          "modern": "今山东潍坊昌乐一带（北海逢萌知三纲已绝，挂冠东都门归乡浮海）"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified",
+          "coord": [
+            123.171,
+            41.271
+          ],
+          "modern": "今辽宁辽阳（逢萌携家属浮海客居之地）"
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified",
+          "coord": [
+            112.19,
+            30.406
+          ],
+          "modern": "今湖北荆州（南郡太守辛伯坐吕宽狱死）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_lvkuan_3",
+          "label": "吕宽洒血狱·诛杀数百人",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "公元3年夏，王莽长子王宇与吴章、吕宽谋以血洒莽第惊惧之令归政卫氏，事觉被杀，云敞自劾收葬吴章。莽穷治党与，迫杀敬武公主、王立、王仁、何武、鲍宣、乐昌侯王安、辛庆忌三子及辛伯等数百人；又因金钦争宗庙大宗礼下狱死。"
+        },
+        {
+          "id": "patch_yingchuan_hebing_3",
+          "label": "颍川郡乱·征严诩徙何并",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "颍川",
+          "radiusKm": 55,
+          "note": "颍川太守严诩以柔弱治郡致乱，王莽征诩为美俗使者，徙陇西太守何并代守颍川，捕杀钟元弟威及阳翟轻侠赵季、李款，郡中震栗。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "中山",
+          "toPlace": "长安",
+          "label": "王宇私通卫氏教上书求入京"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "陇西",
+          "toPlace": "颍川",
+          "label": "徙陇西太守何并治颍川镇乱"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "北海郡",
+          "label": "北海逢萌挂冠东都门弃学归"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "北海郡",
+          "toPlace": "辽东",
+          "label": "逢萌携家属浮海客居辽东"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "卜史令",
+          "太史令"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "行太常事·太中大夫刘秀（即经学家刘歆，哀帝时改名秀），与孔光等杂卜筮纳采王莽女，非东汉光武帝"
+        },
+        {
+          "personId": "wang_shang_lechang",
+          "surfaceForms": [],
+          "excludeForms": [
+            "乐昌侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「王商子乐昌侯安」中「乐昌侯」为其子王安（坐吕宽狱死），非其父王商"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后",
+            "太皇太后",
+            "王政君"
+          ],
+          "roleInBeat": "遣使纳采王莽女，又受甄邯等白，下诏嘉王莽「行管、蔡之诛」"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "安汉公",
+            "王莽"
+          ],
+          "roleInBeat": "纳女为后、奏定车服制度、借吕宽案大诛卫氏及忠直数百人"
+        },
+        {
+          "personId": "wang_li_hongyang",
+          "surfaceForms": [
+            "红阳侯",
+            "红阳侯王立"
+          ],
+          "roleInBeat": "王莽叔父，被王莽以太皇太后诏遣使迫守自杀"
+        },
+        {
+          "personId": "he_wu",
+          "surfaceForms": [
+            "何武"
+          ],
+          "roleInBeat": "前任前将军，因素不附王莽而坐吕宽狱被杀"
+        },
+        {
+          "personId": "bao_xuan",
+          "surfaceForms": [
+            "鲍宣"
+          ],
+          "roleInBeat": "前任司隶校尉，因强项不附王莽而坐吕宽狱死"
+        },
+        {
+          "personId": "xin_qingji",
+          "surfaceForms": [
+            "辛庆忌"
+          ],
+          "roleInBeat": "前左将军，其三子辛通、辛遵、辛茂皆因不屈附王莽而坐吕宽狱死"
+        },
+        {
+          "personId": "jin_midi",
+          "surfaceForms": [
+            "金日磾",
+            "日磾"
+          ],
+          "roleInBeat": "秺侯，王莽以其曾孙金当绍封赏爵，以明「为人后之谊」"
+        }
+      ]
+    },
+    "tj_v036_b02": {
+      "eraLabel": "汉平帝元始四年",
+      "title": "迎王莽女入未央宫为皇后、莽加号宰衡位在诸侯王上、起明堂辟雍征学者与治河议、诱西羌献鲜水置西海郡及废梁王立徙南郑",
+      "shortTitle": "莽加宰衡·置西海郡",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "新野",
+          "resolvedCoord": [
+            112.36,
+            32.52
+          ],
+          "status": "verified",
+          "coord": [
+            112.36,
+            32.52
+          ],
+          "modern": "今河南新野（有司请益封王莽新野田，莽独辞减之）"
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified",
+          "coord": [
+            114.82,
+            35.42
+          ],
+          "modern": "今河南濮阳西南（关并言黄河决常于平原、东郡左右）"
+        },
+        {
+          "name": "渤海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified",
+          "coord": [
+            116.86,
+            38.3
+          ],
+          "modern": "今河北沧州渤海湾一带（王横言河入勃海地势高于九河故道）"
+        },
+        {
+          "name": "鲜水",
+          "resolvedCoord": [
+            100.18,
+            36.9
+          ],
+          "status": "verified",
+          "coord": [
+            100.18,
+            36.9
+          ],
+          "modern": "今青海湖一带（羌豪良愿献鲜水海、盐池，王莽受置西海郡并徙犯者）"
+        },
+        {
+          "name": "梁",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified",
+          "coord": [
+            115.65,
+            34.42
+          ],
+          "modern": "今河南商丘睢阳（梁王刘立封国）"
+        },
+        {
+          "name": "南郑",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "coord": [
+            107.021,
+            33.071
+          ],
+          "modern": "今陕西汉中（梁王刘立坐与卫氏交通废徙南郑自杀）"
+        },
+        {
+          "name": "蜀郡",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ],
+          "modern": "今四川成都（太保王舜饰言蜀郡男子路建闻莽辞封惭怍辍讼）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_zaiheng_4",
+          "label": "迎王后·加宰衡·筑明堂辟雍",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "元始四年二月丁未迎王莽女入未央宫为皇后；夏加莽号宰衡位在诸侯王上，母为功显君，二子安、临封侯；奏起明堂、辟雍、灵台，筑舍万区，网罗通经异能之士千数，并分京师置前煇光、后丞烈二郡。"
+        },
+        {
+          "id": "patch_xihai_xianshui_4",
+          "label": "诱羌良愿献鲜水置西海郡",
+          "fromFaction": "西羌",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "鲜水",
+          "radiusKm": 80,
+          "note": "王莽遣中郎将平宪等持金币诱塞外羌豪良愿献鲜水海、允谷、盐池内属，冬置西海郡，并增法五十条，犯者徙西海以千万数，民始怨。"
+        },
+        {
+          "id": "patch_bohai_huanghe_4",
+          "label": "议治黄河·王横主西山行河",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "渤海",
+          "radiusKm": 65,
+          "note": "征能治河者百余人，关并主空曹卫百八十里，韩牧主略穿九河，王横辨勃海地高宜缘西山足开空，桓谭典其议而莽但崇空语无施行者。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "鲜水",
+          "label": "遣平宪诱羌献地置西海郡徙犯"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "梁",
+          "toPlace": "南郑",
+          "label": "梁王立坐通卫氏废徙南郑自杀"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "东郡",
+          "toPlace": "渤海",
+          "label": "征关并韩牧王横等议东郡治河"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "蜀郡",
+          "toPlace": "长安",
+          "label": "王舜奏言蜀郡路建慕德辍讼"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "迷惑诌媚取悦",
+          "迷惑谄媚取悦"
+        ],
+        [
+          "废弃刘询父亲刘据祭庙",
+          "废弃刘询父亲史皇孙祭庙"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "安汉公",
+            "王莽"
+          ],
+          "roleInBeat": "以女为皇后、升宰衡位在诸侯王上、兴建明堂辟雍并置西海郡"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后",
+            "太皇太后"
+          ],
+          "roleInBeat": "王莽迎合其意四时巡狩四郊、赂遗左右并尊其姊妹为君"
+        },
+        {
+          "personId": "kong_guang",
+          "surfaceForms": [
+            "太师光",
+            "孔光"
+          ],
+          "roleInBeat": "以太师疏言赏未直功，旋愈恐辞位，诏十日一入省中"
+        },
+        {
+          "personId": "liu_xun_xuan",
+          "surfaceForms": [
+            "刘询"
+          ],
+          "roleInBeat": "汉宣帝，王莽尊孝宣庙为中宗而毁其皇考史皇孙庙"
+        }
+      ]
+    },
+    "tj_v036_b03": {
+      "eraLabel": "汉平帝元始五年 · 孔光薨与王莽九锡",
+      "title": "祫祭明堂与复长安南北郊、太师孔光薨而马宫代、策命王莽九锡、羲和刘秀治明堂封十二侯及广平班穉琅邪公孙闳忤莽获罪",
+      "shortTitle": "孔光薨·王莽受九锡",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "广平",
+          "resolvedCoord": [
+            114.8,
+            36.68
+          ],
+          "status": "verified",
+          "coord": [
+            114.8,
+            36.68
+          ],
+          "modern": "今河北邯郸鸡泽一带（广平相班穉独不上嘉瑞及歌谣）"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified",
+          "coord": [
+            119.92,
+            35.65
+          ],
+          "modern": "今山东青岛胶南一带（琅邪太守公孙闳言灾害，甄丰劾之下狱诛）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_jiuxi_5",
+          "label": "孔光薨·王莽受九锡专制礼乐",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "元始五年正月祫祭明堂、复长安南北郊，郡国各置宗师；四月乙未孔光薨，马宫代为太师；五月四十八万人上书请赏，乃策命王莽九锡；闰月封治明堂辟雍刘秀等四人及行风俗王恽等八人为列侯。"
+        },
+        {
+          "id": "patch_guangping_ban_5",
+          "label": "班穉不上嘉瑞·免相补园郎",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "广平",
+          "radiusKm": 55,
+          "note": "广平相班穉独不上嘉瑞及颂德歌谣，甄丰遣属讽吏民劾其不道；太后以班倢伃贤家哀而赦之，班穉惧而归相印补延陵园郎。"
+        },
+        {
+          "id": "patch_langya_hong_5",
+          "label": "公孙闳言灾害·被劾下狱诛",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "琅邪",
+          "radiusKm": 55,
+          "note": "琅邪太守公孙闳言灾害于公府，甄丰遣属驰至琅邪讽吏民劾以空造不祥、嫉害圣政，独下狱诛死。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "广平",
+          "label": "甄丰遣属驰赴广平胁劾班穉"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "琅邪",
+          "label": "甄丰遣属驰至琅邪逮捕公孙闳"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "羲和刘秀（即经学家刘歆），闰五月因治明堂、辟雍之功封红休侯，非东汉光武帝"
+        },
+        {
+          "personId": "kong_guang",
+          "surfaceForms": [
+            "孔光",
+            "博山简烈侯孔光",
+            "博山侯"
+          ],
+          "roleInBeat": "四月乙未薨，葬送车万余两，马宫继为太师"
+        },
+        {
+          "personId": "ban_jieyu",
+          "surfaceForms": [
+            "班倢伃"
+          ],
+          "roleInBeat": "成帝贤妃，太皇太后念其贤家而特免其弟广平相班穉死罪"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后",
+            "太皇太后"
+          ],
+          "roleInBeat": "下诏催奏王莽九锡礼仪，又赦免班穉"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "安汉公",
+            "王莽"
+          ],
+          "roleInBeat": "受九锡大礼、复长安南北郊、奏立象刑制"
+        }
+      ]
+    },
+    "tj_v036_b04": {
+      "eraLabel": "汉平帝元始五年 · 毒弑平帝与白石居摄",
+      "title": "王莽发掘傅太后丁姬冢徙葬定陶、马宫辞免、通子午道径汉中、腊日椒酒毒弑汉平帝及武功白石丹书符命启莽居摄",
+      "shortTitle": "毒弑平帝·白石居摄",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "武功",
+          "resolvedCoord": [
+            107.88,
+            34.28
+          ],
+          "status": "verified",
+          "coord": [
+            107.88,
+            34.28
+          ],
+          "modern": "今陕西眉县东北（前辉光所属武功县，县长孟通浚井得丹书白石）"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "coord": [
+            107.021,
+            33.071
+          ],
+          "modern": "今陕西汉中（王莽修通子午道自杜陵直绝南山径达汉中）"
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ],
+          "modern": "今山东菏泽定陶（发共王母傅太后冢徙归定陶改葬共王冢次）"
+        },
+        {
+          "name": "合浦",
+          "resolvedCoord": [
+            109.2,
+            21.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.2,
+            21.66
+          ],
+          "modern": "今广西合浦（王莽隳坏共皇庙，徙当初造议者泠褒、段犹至合浦）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_jushe_5",
+          "label": "椒酒弑平帝·白石符命居摄",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "十二月平帝怨卫后事，王莽腊日进椒酒置毒弑帝而藏策金縢诈请命；旋恶宣帝曾孙长大而征玄孙，借武功丹书白石符命迫太后听许，自称假皇帝、摄皇帝居摄践祚。"
+        },
+        {
+          "id": "patch_dingtao_dig_5",
+          "label": "发傅丁冢·改木棺徙葬定陶",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "定陶",
+          "radiusKm": 60,
+          "note": "王莽发掘傅太后及丁姬故冢，取回帝太后、皇太太后玺绶并去珠玉衣改用木棺，二旬间铲平故冢周以棘刺，徙傅太后归定陶葬共王冢次，马宫惭惧乞骸骨。"
+        },
+        {
+          "id": "patch_wugong_stone_5",
+          "label": "武功浚井得白石丹书符命",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "武功",
+          "radiusKm": 45,
+          "note": "前辉光谢嚣奏武功长孟通浚井得上圆下方白石，丹书「告安汉公莽为皇帝」，符命自此起，武功亦成莽采地汉光邑。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "定陶",
+          "label": "掘平傅丁冢徙傅太后归葬定陶"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "合浦",
+          "label": "废共皇庙流放泠褒段犹至合浦"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "汉中",
+          "label": "通子午道绝南山直达汉中郡"
+        },
+        {
+          "faction": "汉",
+          "tint": "#9b5b34",
+          "fromPlace": "武功",
+          "toPlace": "长安",
+          "label": "前辉光谢嚣奏武功白石符命"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "用普通木棺休替，剥去玉衣",
+          "用普通木棺代替，剥去玉衣"
+        ],
+        [
+          "派遣子弟，以弟儒生",
+          "派遣子弟，以及儒生"
+        ],
+        [
+          "已经命令主管官吏征召孝宣皇帝曾孙二十三人",
+          "已经命令主管官吏征召孝宣皇帝玄孙二十三人"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "ding_taihou",
+          "surfaceForms": [
+            "丁姬",
+            "帝太后"
+          ],
+          "roleInBeat": "汉哀帝生母，元始五年被王莽掘平故冢、夺帝太后玺绶、去珠玉衣改木棺葬媵妾之次（覆写屏蔽秦赵姬的全局「帝太后」匹配）"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "傅太后",
+            "皇太太后"
+          ],
+          "roleInBeat": "汉哀帝祖母，元始五年被掘墓夺皇太太后玺绶、改木棺徙葬定陶共王冢次"
+        },
+        {
+          "personId": "liu_kang_dingtao",
+          "surfaceForms": [
+            "定陶共王"
+          ],
+          "roleInBeat": "哀帝父，王莽毁其共皇庙并徙傅太后归葬其冢次"
+        },
+        {
+          "personId": "shi_dan",
+          "surfaceForms": [
+            "师丹"
+          ],
+          "roleInBeat": "昔年谏阻尊丁傅而被免，至是征拜关内侯、更封义阳侯旋薨"
+        },
+        {
+          "personId": "ban_gu",
+          "surfaceForms": [
+            "班固"
+          ],
+          "roleInBeat": "史论引其赞语，评王莽在孝平之世矫饰休征而不能文饰变异与民怨"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后",
+            "太皇太后"
+          ],
+          "roleInBeat": "初拒发傅丁冢与白石符命，然力不能制，终诏许王莽居摄"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "安汉公",
+            "王莽"
+          ],
+          "roleInBeat": "发傅丁冢、椒酒毒弑平帝、借白石符命居摄践祚称假皇帝"
+        }
+      ]
+    },
+    "tj_v036_b05": {
+      "eraLabel": "汉孺子婴居摄元年",
+      "title": "三月立二岁孺子刘婴为皇太子、王舜甄丰甄邯居四辅、四月安众侯刘崇起兵攻宛败死及西羌庞恬傅幡反攻西海郡",
+      "shortTitle": "立孺子婴·刘崇攻宛",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "沛郡",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified",
+          "coord": [
+            116.93,
+            34.73
+          ],
+          "modern": "今江苏沛县一带（广戚侯国属沛郡，孺子刘婴乃广戚侯显之子）"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ],
+          "modern": "今河南南阳（南阳郡治宛城，安众侯刘崇起兵百余人攻宛败死，刘嘉张竦请猪其宫室）"
+        },
+        {
+          "name": "鲜水",
+          "resolvedCoord": [
+            100.18,
+            36.9
+          ],
+          "status": "verified",
+          "coord": [
+            100.18,
+            36.9
+          ],
+          "modern": "今青海湖一带（西羌庞恬、傅幡怨莽夺地反攻西海太守程永，窦况击之）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_ruzi_6",
+          "label": "立二岁孺子婴·莽称假皇帝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "居摄元年三月立二岁刘婴为皇太子号孺子，以王舜为太傅、甄丰为太阿、甄邯为太保；五月太后诏莽朝见称假皇帝；十二月改安汉公庐为摄省、府为摄殿、第为摄宫。"
+        },
+        {
+          "id": "patch_wan_liuchong_6",
+          "label": "安众侯刘崇起兵攻宛败死",
+          "fromFaction": "新朝",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "宛",
+          "radiusKm": 55,
+          "note": "四月安众侯刘崇与相张绍谋诛莽，率百余人进攻宛城不得入而败；张竦为崇族父刘嘉作奏请猪崇宫室，皆获封侯，自后谋反皆毁室为汙池。"
+        },
+        {
+          "id": "patch_xihai_qiang_6",
+          "label": "西羌庞恬傅幡反攻西海郡",
+          "fromFaction": "西羌",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "鲜水",
+          "radiusKm": 75,
+          "note": "西羌庞恬、傅幡等怨王莽夺其鲜水海地，反攻西海太守程永；永奔走被诛，莽遣护羌校尉窦况出兵击之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#9b5b34",
+          "fromPlace": "沛郡",
+          "toPlace": "长安",
+          "label": "征广戚侯子刘婴入京立为孺子"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "宛",
+          "toPlace": "长安",
+          "label": "刘嘉张竦诣阙上奏请猪崇宫室"
+        },
+        {
+          "faction": "汉",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "鲜水",
+          "label": "遣护羌校尉窦况西击西海叛羌"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "张辣",
+          "张竦"
+        ],
+        [
+          "张柏松",
+          "张伯松"
+        ],
+        [
+          "内关内侯",
+          "关内侯"
+        ],
+        [
+          "毫社",
+          "亳社"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "王莽",
+            "安汉公"
+          ],
+          "roleInBeat": "改元居摄、立孺子婴、称假皇帝并改公第为摄宫"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后",
+            "太皇太后"
+          ],
+          "roleInBeat": "五月甲辰诏许王莽朝见太后称假皇帝"
+        }
+      ]
+    },
+    "tj_v036_b06": {
+      "eraLabel": "汉孺子婴居摄二年",
+      "title": "窦况破西羌、造错刀契刀大钱、东郡太守翟义立严乡侯刘信起兵讨莽至十余万、三辅赵朋霍鸿起兵逼长安及孙建王邑破菑围圉斩义于陈",
+      "shortTitle": "翟义讨莽·三辅兵起",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "鲜水",
+          "resolvedCoord": [
+            100.18,
+            36.9
+          ],
+          "status": "verified",
+          "coord": [
+            100.18,
+            36.9
+          ],
+          "modern": "今青海湖一带（居摄二年春，护羌校尉窦况等击破西羌）"
+        },
+        {
+          "name": "汧",
+          "resolvedCoord": [
+            107.13,
+            34.89
+          ],
+          "status": "verified",
+          "coord": [
+            107.13,
+            34.89
+          ],
+          "modern": "今陕西陇县南（三辅自茂陵以西至汧二十三县盗贼并发，槐里赵朋霍鸿东逼长安）"
+        },
+        {
+          "name": "函谷关",
+          "resolvedCoord": [
+            110.92,
+            34.64
+          ],
+          "status": "verified",
+          "coord": [
+            110.92,
+            34.64
+          ],
+          "modern": "今河南灵宝东北（太仆武让为积弩将军屯函谷关以拒关东义军）"
+        },
+        {
+          "name": "武关",
+          "resolvedCoord": [
+            110.57,
+            33.66
+          ],
+          "status": "verified",
+          "coord": [
+            110.57,
+            33.66
+          ],
+          "modern": "今陕西丹凤东南（将作大匠逯并为横野将军屯武关）"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ],
+          "modern": "今河南南阳（羲和红休侯刘秀即刘歆为扬武将军屯宛）"
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified",
+          "coord": [
+            114.82,
+            35.42
+          ],
+          "modern": "今河南濮阳西南（东郡太守翟义九月都试日斩观令起兵讨莽）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东东平（翟义并东平王匡兵，立严乡侯刘信为天子）"
+        },
+        {
+          "name": "圉",
+          "resolvedCoord": [
+            114.78,
+            34.5
+          ],
+          "status": "verified",
+          "coord": [
+            114.78,
+            34.5
+          ],
+          "modern": "今河南杞县南（王邑孙建破菑城斩刘璜后，十二月围破翟义于圉城）"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified",
+          "coord": [
+            114.881,
+            33.781
+          ],
+          "modern": "今河南淮阳（翟义败走至固始界中被捕，尸磔于陈都市）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_dongjun_zhaiyi_7",
+          "label": "翟义东郡起兵立刘信讨莽",
+          "fromFaction": "新朝",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "东郡",
+          "radiusKm": 75,
+          "note": "九月东郡太守翟义与上蔡陈丰、东郡都尉刘宇、严乡侯刘信、武平侯刘璜结谋，斩观令并东平兵，立刘信为天子，移檄郡国讨莽，至山阳众十余万；十二月败于圉城，翟义被执磔于陈市。"
+        },
+        {
+          "id": "patch_qian_sanfu_7",
+          "label": "三辅二十三县赵朋霍鸿起兵",
+          "fromFaction": "新朝",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "汧",
+          "radiusKm": 65,
+          "note": "三辅闻翟义起，自茂陵以西至汧二十三县群起攻烧官寺，槐里赵朋、霍鸿拥众十余万乘京师空虚逼近长安，火照未央宫前殿。"
+        },
+        {
+          "id": "patch_changan_defend_7",
+          "label": "王莽惊惧拜将分防·作大诰",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "王莽惶惧不能食，拜孙建、王邑等七将军东击翟义，武让屯函谷关、逯并屯武关、刘秀[歆]屯宛，甄邯为大将军屯城外，王级、阎迁西击赵朋等，并依《周书》作《大诰》谕天下。"
+        },
+        {
+          "id": "patch_xihai_win_7",
+          "label": "窦况等击破西海叛羌",
+          "fromFaction": "西羌",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "鲜水",
+          "radiusKm": 65,
+          "note": "居摄二年春，护羌校尉窦况等击破西羌庞恬、傅幡。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "东郡",
+          "toPlace": "东平",
+          "label": "翟义起兵并东平众立刘信为帝"
+        },
+        {
+          "faction": "汉",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "函谷关",
+          "label": "拜武让屯函谷关扼守关东门户"
+        },
+        {
+          "faction": "汉",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "宛",
+          "label": "遣羲和刘秀[歆]屯宛防南阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "圉",
+          "label": "孙建王邑东出破菑围破翟义"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "东郡",
+          "toPlace": "陈",
+          "label": "翟义败奔固始被执尸磔陈市"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "汧",
+          "toPlace": "长安",
+          "label": "赵朋霍鸿合三辅十余万逼长安"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "羲和、红休侯刘秀（即经学家刘歆），居摄二年拜扬武将军屯宛以防翟义南下，非东汉光武帝"
+        },
+        {
+          "personId": "wang_shang_chengdu",
+          "surfaceForms": [],
+          "excludeForms": [
+            "成都侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「光禄勋、成都侯王邑」为王商之子王邑，非其父成帝朝成都景成侯王商"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "新都侯",
+            "王莽"
+          ],
+          "roleInBeat": "造错刀契刀大钱、拜七将讨翟义并作《大诰》"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后"
+          ],
+          "roleInBeat": "见王莽惶惧，谓左右「我虽妇人，亦知莽必以此自危」"
+        },
+        {
+          "personId": "zhai_fangjin",
+          "surfaceForms": [
+            "方进",
+            "翟方进"
+          ],
+          "roleInBeat": "西汉故丞相，东郡太守翟义之父"
+        }
+      ]
+    },
+    "tj_v036_b07": {
+      "eraLabel": "汉孺子婴初始元年",
+      "title": "王邑西灭赵朋霍鸿、莽发翟方进冢并五所标尸、齐井巴石牛雍石符命叠至、哀章献金匮策书而王莽即真代汉建新及元后投玺",
+      "shortTitle": "王莽篡汉建新·夺玺",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "盩厔",
+          "resolvedCoord": [
+            108.22,
+            34.16
+          ],
+          "status": "verified",
+          "coord": [
+            108.22,
+            34.16
+          ],
+          "modern": "今陕西周至（王邑王级合击平定赵朋霍鸿，于盩厔、槐里聚尸建表木）"
+        },
+        {
+          "name": "濮阳",
+          "resolvedCoord": [
+            115.03,
+            35.76
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            35.76
+          ],
+          "modern": "今河南濮阳（东郡治所，聚翟义党众尸建表木五所之一）"
+        },
+        {
+          "name": "无盐",
+          "resolvedCoord": [
+            116.46,
+            35.99
+          ],
+          "status": "verified",
+          "coord": [
+            116.46,
+            35.99
+          ],
+          "modern": "今山东东平东（聚翟义党众尸建表木五所之一）"
+        },
+        {
+          "name": "圉",
+          "resolvedCoord": [
+            114.78,
+            34.5
+          ],
+          "status": "verified",
+          "coord": [
+            114.78,
+            34.5
+          ],
+          "modern": "今河南杞县南（聚翟义党众尸建表木五所之一）"
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified",
+          "coord": [
+            114.63,
+            32.96
+          ],
+          "modern": "今河南平舆一带（王莽发翟义父方进及先祖在汝南之冢，焚棺夷三族）"
+        },
+        {
+          "name": "临淄",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ],
+          "modern": "今山东淄博临淄（广饶侯刘京奏齐郡临淄昌兴亭现新井符命）"
+        },
+        {
+          "name": "巴",
+          "resolvedCoord": [
+            106.551,
+            29.561
+          ],
+          "status": "verified",
+          "coord": [
+            106.551,
+            29.561
+          ],
+          "modern": "今重庆（车骑将军千人扈云奏巴郡献石牛符命至未央宫）"
+        },
+        {
+          "name": "广汉",
+          "resolvedCoord": [
+            105.16,
+            31.64
+          ],
+          "status": "verified",
+          "coord": [
+            105.16,
+            31.64
+          ],
+          "modern": "今四川三台一带（广汉梓潼人哀章伪造铜匮金策书献于高庙）"
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ],
+          "modern": "今陕西凤翔（太保属臧鸿奏扶风雍县石文并得铜符帛图）"
+        },
+        {
+          "name": "楚",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ],
+          "modern": "今江苏徐州（期门郎张充等六人谋劫莽立楚王纡，发觉诛死）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_xin_8",
+          "label": "王莽受金匮篡汉建新朝",
+          "fromFaction": "汉",
+          "toFaction": "新朝",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 70,
+          "note": "十一月王莽改元始初并去「摄」称，十二月戊辰受哀章所献金匮神禅，御王冠坐未央宫前殿即真天子位，定有天下之号曰新，改正朔易服色；安阳侯王舜迫太皇太后交出传国玺，太后投玺于地骂其兄弟将族灭。"
+        },
+        {
+          "id": "patch_runan_zhai_8",
+          "label": "发汝南翟方进冢·五所标尸",
+          "fromFaction": "新朝",
+          "toFaction": "新朝",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "汝南",
+          "radiusKm": 60,
+          "note": "王莽大封功臣三百九十五人及附城数百人，发翟方进及先祖在汝南之冢焚柩夷三族，以棘五毒同阬葬之，并聚义及朋鸿党尸于濮阳、无盐、圉、槐里、盩厔五所建表木。"
+        },
+        {
+          "id": "patch_linzi_well_8",
+          "label": "齐郡临淄亭新井符命",
+          "fromFaction": "新朝",
+          "toFaction": "新朝",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "临淄",
+          "radiusKm": 55,
+          "note": "广饶侯刘京奏齐郡临淄昌兴亭长辛当梦天公使告「摄皇帝当为真」，亭中果现百尺新井。"
+        },
+        {
+          "id": "patch_ba_stoneox_8",
+          "label": "巴郡献石牛·梓潼哀章献匮",
+          "fromFaction": "新朝",
+          "toFaction": "新朝",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "巴",
+          "radiusKm": 55,
+          "note": "巴郡献石牛并扶风雍石文冬至前后俱至未央宫前殿，广汉梓潼人哀章遂作铜匮图策以成王莽篡位之阶。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新朝",
+          "tint": "#9b5b34",
+          "fromPlace": "濮阳",
+          "toPlace": "长安",
+          "label": "王邑平东郡还师振旅西合讨朋"
+        },
+        {
+          "faction": "新朝",
+          "tint": "#8c6239",
+          "fromPlace": "临淄",
+          "toPlace": "长安",
+          "label": "广饶侯刘京奏齐郡临淄新井瑞"
+        },
+        {
+          "faction": "新朝",
+          "tint": "#8c6239",
+          "fromPlace": "巴",
+          "toPlace": "长安",
+          "label": "巴郡石牛入献未央宫前殿"
+        },
+        {
+          "faction": "新朝",
+          "tint": "#8c6239",
+          "fromPlace": "雍",
+          "toPlace": "长安",
+          "label": "扶风雍石文并铜符帛图入呈"
+        },
+        {
+          "faction": "新朝",
+          "tint": "#9b5b34",
+          "fromPlace": "广汉",
+          "toPlace": "长安",
+          "label": "梓潼哀章诣长安作金匮献高庙"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "巴都的石牛",
+          "巴郡的石牛"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_yin",
+          "surfaceForms": [],
+          "excludeForms": [
+            "安阳侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「太保安阳侯舜」「安阳侯舜」为王音之子王舜，非成帝朝安阳敬侯王音"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [],
+          "excludeForms": [
+            "王嘉"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「令光子嘉嗣爵为侯」（白话作「王光的儿子王嘉」）为王莽兄孙王嘉，非西汉哀帝朝丞相王嘉"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "王莽",
+            "新都"
+          ],
+          "roleInBeat": "平定关中三辅、受金匮神禅即真天子位建立新朝"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后",
+            "太皇太后",
+            "孝元后",
+            "孝元皇后",
+            "王政君",
+            "元后"
+          ],
+          "roleInBeat": "初拒交汉传国玺，终被迫投玺于地并改号新室文母太皇太后"
+        },
+        {
+          "personId": "zhai_fangjin",
+          "surfaceForms": [
+            "方进",
+            "翟方进"
+          ],
+          "roleInBeat": "翟义父，王莽发掘其在汝南墓冢并焚棺夷三族"
+        }
+      ]
+    }
+  }
+}

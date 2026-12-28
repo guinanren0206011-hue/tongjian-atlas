@@ -1,0 +1,1885 @@
+{
+  "volume": 37,
+  "title": "汉纪二十九",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "洛阳": [
+      112.451,
+      34.621
+    ],
+    "邯郸": [
+      114.491,
+      36.611
+    ],
+    "临菑": [
+      118.351,
+      36.821
+    ],
+    "宛": [
+      112.531,
+      33.001
+    ],
+    "成都": [
+      104.071,
+      30.571
+    ],
+    "广汉": [
+      105.16,
+      31.64
+    ],
+    "齐": [
+      118.351,
+      36.821
+    ],
+    "济北": [
+      116.38,
+      36.42
+    ],
+    "即墨": [
+      120.22,
+      36.73
+    ],
+    "玄菟": [
+      127.53,
+      39.92
+    ],
+    "乐浪": [
+      125.751,
+      39.031
+    ],
+    "益州": [
+      102.751,
+      24.671
+    ],
+    "句町": [
+      105.06,
+      24.12
+    ],
+    "西域都护府": [
+      84.25,
+      41.78
+    ],
+    "漠北单于庭": [
+      104.8,
+      46.8
+    ],
+    "真定": [
+      114.58,
+      38.09
+    ],
+    "常山": [
+      114.501,
+      37.071
+    ],
+    "汧": [
+      107.13,
+      34.89
+    ],
+    "广阳": [
+      116.32,
+      39.88
+    ],
+    "鲁": [
+      116.99,
+      35.6
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ],
+    "乌桓": [
+      119.8,
+      42.8
+    ],
+    "朔方": [
+      107.45,
+      40.75
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "五原": [
+      109.84,
+      40.66
+    ],
+    "云中": [
+      111.201,
+      40.251
+    ],
+    "代郡": [
+      114.7,
+      39.88
+    ],
+    "西河": [
+      111.18,
+      39.58
+    ],
+    "渔阳": [
+      116.84,
+      40.37
+    ],
+    "张掖": [
+      100.45,
+      38.93
+    ],
+    "丁令": [
+      101.5,
+      52.8
+    ],
+    "北假": [
+      108.45,
+      40.92
+    ],
+    "鴈门": [
+      112.45,
+      39.85
+    ],
+    "魏郡": [
+      114.48,
+      36.32
+    ],
+    "清河": [
+      115.67,
+      37.07
+    ],
+    "元城": [
+      115.28,
+      36.26
+    ],
+    "太原": [
+      112.551,
+      37.871
+    ],
+    "楚": [
+      117.181,
+      34.261
+    ],
+    "牂柯": [
+      106.7,
+      26.4
+    ],
+    "辽西": [
+      119.55,
+      40.25
+    ],
+    "乌孙": [
+      78.39,
+      42.42
+    ],
+    "焉耆": [
+      86.57,
+      42.06
+    ],
+    "巴": [
+      106.551,
+      29.561
+    ],
+    "蜀": [
+      104.071,
+      30.571
+    ],
+    "犍为": [
+      104.64,
+      28.77
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v037_b01",
+      "year": 9,
+      "eraLabel": "新始建国元年 · 去汉号拜十一公",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v037_b02",
+      "year": 9,
+      "eraLabel": "新始建国元年 · 罢五铢行王田与五威将",
+      "paraRange": [
+        12,
+        21
+      ],
+      "trRange": [
+        12,
+        21
+      ]
+    },
+    {
+      "id": "tj_v037_b03",
+      "year": 10,
+      "eraLabel": "新始建国二年 · 废诸侯与五均六筦",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v037_b04",
+      "year": 10,
+      "eraLabel": "新始建国二年 · 伐匈奴与甄丰狱",
+      "paraRange": [
+        8,
+        20
+      ],
+      "trRange": [
+        8,
+        20
+      ]
+    },
+    {
+      "id": "tj_v037_b05",
+      "year": 11,
+      "eraLabel": "新始建国三年",
+      "paraRange": [
+        0,
+        13
+      ],
+      "trRange": [
+        0,
+        13
+      ]
+    },
+    {
+      "id": "tj_v037_b06",
+      "year": 12,
+      "eraLabel": "新始建国四年",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v037_b07",
+      "year": 13,
+      "eraLabel": "新始建国五年",
+      "paraRange": [
+        0,
+        6
+      ],
+      "trRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v037_b08",
+      "year": 14,
+      "eraLabel": "新天凤元年",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v037_b01": {
+      "eraLabel": "新始建国元年 · 去汉号拜十一公",
+      "title": "王莽受玺去汉号建立新朝、策封孺子婴为定安公、拜王舜平晏刘歆哀章等十一公、尽改官名郡县并降汉诸侯王及四夷王号",
+      "shortTitle": "王莽建新·拜十一公",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "广汉",
+          "resolvedCoord": [
+            105.16,
+            31.64
+          ],
+          "status": "verified",
+          "coord": [
+            105.16,
+            31.64
+          ],
+          "modern": "今四川三台/梓潼一带（广汉梓潼哀章籍贯）"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified",
+          "coord": [
+            116.38,
+            36.42
+          ]
+        },
+        {
+          "name": "齐",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_xin_founding_9",
+          "label": "王莽代汉建新·改制降王号",
+          "fromFaction": "汉",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 90,
+          "note": "始建国元年正月朔，王莽奉策去汉号建新朝，策封孺子婴为定安公、立妻王氏为后、子临为太子；依金匮拜王舜、平晏、刘秀（刘歆）、哀章等十一公，尽易百官郡县名，降汉诸侯王三十二人为公、王子侯百八十一人为子，四夷王皆降为侯。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "广汉",
+          "toPlace": "长安",
+          "label": "广汉梓潼哀章献金匮拜国将"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "齐",
+          "label": "追尊田王先祖并降汉诸侯号"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "国师公刘秀（原名刘歆），前为少阿、羲和，始建国元年正月按金匮封拜为国师、嘉新公，列四辅上公"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后"
+          ],
+          "roleInBeat": "孝元皇后王政君；王莽率公侯卿士上新制皇太后玺韨于太皇太后，去汉号"
+        },
+        {
+          "personId": "qi_wangjian",
+          "surfaceForms": [
+            "齐王建"
+          ],
+          "roleInBeat": "战国末代齐王田建，王莽托其孙济北王田安失国后齐人谓之「王家」而自附黄帝、虞舜苗裔"
+        }
+      ]
+    },
+    "tj_v037_b02": {
+      "eraLabel": "新始建国元年 · 罢五铢行王田与五威将",
+      "title": "王莽罢五铢钱行王田私属之制、徐乡侯刘快起兵攻即墨败死长广、遣五威将王奇等十二人班符命四方并改易匈奴西域句町王印",
+      "shortTitle": "行王田·五威将四出",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "即墨",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified",
+          "coord": [
+            120.22,
+            36.73
+          ]
+        },
+        {
+          "name": "玄菟",
+          "resolvedCoord": [
+            127.53,
+            39.92
+          ],
+          "status": "verified",
+          "coord": [
+            127.53,
+            39.92
+          ]
+        },
+        {
+          "name": "乐浪",
+          "resolvedCoord": [
+            125.751,
+            39.031
+          ],
+          "status": "verified",
+          "coord": [
+            125.751,
+            39.031
+          ]
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南昆明晋宁一带（汉益州郡，五威将南出历益州改句町王为侯）"
+        },
+        {
+          "name": "句町",
+          "resolvedCoord": [
+            105.06,
+            24.12
+          ],
+          "status": "verified",
+          "coord": [
+            105.06,
+            24.12
+          ],
+          "modern": "今云南广南（古句町国）"
+        },
+        {
+          "name": "西域都护府",
+          "resolvedCoord": [
+            84.25,
+            41.78
+          ],
+          "status": "verified",
+          "coord": [
+            84.25,
+            41.78
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "真定",
+          "resolvedCoord": [
+            114.58,
+            38.09
+          ],
+          "status": "verified",
+          "coord": [
+            114.58,
+            38.09
+          ]
+        },
+        {
+          "name": "常山",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified",
+          "coord": [
+            114.501,
+            37.071
+          ]
+        },
+        {
+          "name": "汧",
+          "resolvedCoord": [
+            107.13,
+            34.89
+          ],
+          "status": "verified",
+          "coord": [
+            107.13,
+            34.89
+          ],
+          "modern": "今陕西陇县南（汧陇之固）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_wangtian_9",
+          "label": "罢五铢行小钱·更名王田私属",
+          "fromFaction": "汉",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 80,
+          "note": "王莽禁刚卯、金刀，罢错刀、契刀与五铢钱，并行小钱直一与大钱五十；又下诏更天下田为「王田」、奴婢为「私属」，皆不得买卖，以男口盈八一井限田。"
+        },
+        {
+          "id": "patch_jimo_liukuai_9",
+          "label": "徐乡侯刘快起兵攻即墨",
+          "fromFaction": "新",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "即墨",
+          "radiusKm": 65,
+          "note": "夏四月，故胶东王子徐乡侯刘快结党数千人举兵攻即墨；其兄扶崇公刘殷闭城自系狱，吏民距快，快败走长广而死。"
+        },
+        {
+          "id": "patch_juting_demote_9",
+          "label": "贬句町王为侯伏西南乱",
+          "fromFaction": "新",
+          "toFaction": "西南夷",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "句町",
+          "radiusKm": 65,
+          "note": "秋，五威将帅南出历益州郡，收句町故汉王印而贬为侯，句町王邯怨怒不附，遂埋西南夷叛乱之祸根。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "五威将北出匈奴庭易印改章"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "西域都护府",
+          "label": "五威将西出改西域诸王为侯"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "玄菟",
+          "label": "五威将东出至玄菟乐浪句骊"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "句町",
+          "label": "五威将南出历益州贬句町王"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "古代一夫分田一百庙",
+          "古代一夫分田一百亩"
+        ],
+        [
+          "去掉：“玺”改称“章”。",
+          "去掉“玺”改称“章”。"
+        ],
+        [
+          "王莽派遣又谏大夫五十人",
+          "王莽又派遣谏大夫五十人"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v037_b03": {
+      "eraLabel": "新始建国二年 · 废诸侯与五均六筦",
+      "title": "新室尽废汉诸侯王为民、班固论周秦汉分封得失、国师公刘秀鲁匡行五均六筦赊贷及榷酒酤之法",
+      "shortTitle": "废汉诸侯·立五均六筦",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified",
+          "coord": [
+            114.491,
+            36.611
+          ]
+        },
+        {
+          "name": "临菑",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ]
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ]
+        },
+        {
+          "name": "广阳",
+          "resolvedCoord": [
+            116.32,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            116.32,
+            39.88
+          ]
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified",
+          "coord": [
+            116.99,
+            35.6
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_wujun_10",
+          "label": "废汉诸侯为民·行五均六筦",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 85,
+          "note": "始建国二年春，汉诸侯王为公者悉上玺绶为民（独广阳王嘉、鲁王闵、中山王成都以献符命封列侯）。旋采国师公刘秀（刘歆）与羲和鲁匡议，开赊贷、设五均司市钱府、税不耕不毛及工商十一之贡并榷酒酤。"
+        },
+        {
+          "id": "patch_luoyang_wujun_10",
+          "label": "洛阳等五都立五均司市",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 65,
+          "note": "王莽于长安及洛阳、邯郸、临菑、宛、成都立五均司市、钱府官，仲月定上中下物价以平市抑兼并。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "立五均司市钱府官于洛阳"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "邯郸",
+          "label": "立五均司市钱府官于邯郸"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "临菑",
+          "label": "立五均司市钱府官于临菑"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "宛",
+          "label": "立五均司市钱府官于宛城"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "成都",
+          "label": "立五均司市钱府官于成都"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "哀弱之时",
+          "衰弱之时"
+        ],
+        [
+          "谷谷谷水、泗水以南",
+          "谷水、泗水以南"
+        ],
+        [
+          "也就复亡了",
+          "也就覆亡了"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "国师公刘秀（原名刘歆），引《周官》泉府与《易》理财之义建言设五均、赊贷、六筦"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [],
+          "excludeForms": [
+            "广阳王嘉",
+            "王嘉"
+          ],
+          "roleInBeat": "消歧屏蔽：故广阳王嘉（燕王刘旦玄孙刘嘉）献符命封扶美侯，非汉哀帝朝已故丞相王嘉"
+        },
+        {
+          "personId": "ban_gu",
+          "surfaceForms": [
+            "班固"
+          ],
+          "roleInBeat": "班固史论，对比周代八百余年与暴秦二世而亡之国势，评汉代分封由盛转弱终为王莽所乘"
+        }
+      ]
+    },
+    "tj_v037_b04": {
+      "eraLabel": "新始建国二年 · 伐匈奴与甄丰狱",
+      "title": "陈饶椎破匈奴单于玺、车师叛附匈奴与陈良终带杀戊己校尉、王莽遣十二将三十万分道伐匈奴、行二十八品宝货与甄丰甄寻符命大狱",
+      "shortTitle": "破玺伐匈奴·甄丰狱",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "乌桓",
+          "resolvedCoord": [
+            119.8,
+            42.8
+          ],
+          "status": "verified",
+          "coord": [
+            119.8,
+            42.8
+          ]
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.45,
+            40.75
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified",
+          "coord": [
+            111.201,
+            40.251
+          ]
+        },
+        {
+          "name": "代郡",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            114.7,
+            39.88
+          ]
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified",
+          "coord": [
+            111.18,
+            39.58
+          ],
+          "modern": "今内蒙古鄂尔多斯准格尔旗一带（两汉西河郡）"
+        },
+        {
+          "name": "渔阳",
+          "resolvedCoord": [
+            116.84,
+            40.37
+          ],
+          "status": "verified",
+          "coord": [
+            116.84,
+            40.37
+          ]
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ]
+        },
+        {
+          "name": "丁令",
+          "resolvedCoord": [
+            101.5,
+            52.8
+          ],
+          "status": "verified",
+          "coord": [
+            101.5,
+            52.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_zhenfeng_10",
+          "label": "行宝货二十八品·甄丰符命狱",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "王莽更作五物六名二十八品宝货，民心溃乱而农商失业；尚书大夫赵并验治符命，甄寻妄言黄皇室主为妻，甄丰自杀，甄寻逃华山被捕，连坐刘秀子刘棻、刘泳及丁隆等死者数百人。莽旋起八风台，以玉汁渍五粱禾。"
+        },
+        {
+          "id": "patch_mobei_breakseal_10",
+          "label": "陈饶椎破单于玺·匈奴构怨",
+          "fromFaction": "新",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 85,
+          "note": "五威将王骏等易「匈奴单于玺」为「新匈奴单于章」，右帅陈饶引斧椎破故玺以绝后求。单于大恨，加之护乌桓构衅，乃遣兵万骑屯朔方塞下。"
+        },
+        {
+          "id": "patch_cheshi_revolt_10",
+          "label": "车师叛附匈奴·陈良终带北降",
+          "fromFaction": "新",
+          "toFaction": "匈奴",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 70,
+          "note": "西域都护但钦斩车师后王须置离，其兄狐兰支亡降匈奴并还攻车师；戊己校尉史陈良、终带等杀校尉刁护，胁略吏士二千余人入匈奴。"
+        },
+        {
+          "id": "patch_wuhuan_raid_10",
+          "label": "匈奴击乌桓掠千人",
+          "fromFaction": "乌桓",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "乌桓",
+          "radiusKm": 65,
+          "note": "新使者禁乌桓输匈奴皮布税，乌桓杀匈奴使，单于发左贤王兵击乌桓，驱掠妇女弱小近千人。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "王骏陈饶使匈奴易印破玺"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "乌桓",
+          "label": "单于发左贤王兵击掠乌桓"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "朔方",
+          "label": "匈奴万骑勒兵朔方塞下"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "车师",
+          "toPlace": "漠北单于庭",
+          "label": "狐兰支与陈良终带亡降匈奴"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "渔阳",
+          "toPlace": "漠北单于庭",
+          "label": "严尤杨俊等东路诸将屯边伐胡"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "张掖",
+          "toPlace": "漠北单于庭",
+          "label": "王骏王晏等西路诸将屯边伐胡"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "丁令",
+          "label": "莽诏三十万众穷追匈奴入丁令"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "戊已校尉",
+          "戊己校尉"
+        ],
+        [
+          "代虏侯刘泳",
+          "伐虏侯刘泳"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "国师公刘秀（原名刘歆），早年与甄丰、王舜共为王莽腹心；甄寻符命狱起，连坐其子刘棻、刘泳"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [],
+          "excludeForms": [
+            "王嘉"
+          ],
+          "roleInBeat": "消歧屏蔽：出代郡之振武将军王嘉为新莽将领，非汉哀帝朝已故丞相平陵王嘉"
+        }
+      ]
+    },
+    "tj_v037_b05": {
+      "eraLabel": "新始建国三年",
+      "title": "蔺苞戴级诱胁匈奴咸助为单于招致边患、严尤谏伐匈奴陈五难、龚胜拒莽绝食十四日死与黄河决魏郡泛清河",
+      "shortTitle": "严尤五难·龚胜绝食死",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "北假",
+          "resolvedCoord": [
+            108.45,
+            40.92
+          ],
+          "status": "verified",
+          "coord": [
+            108.45,
+            40.92
+          ]
+        },
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified",
+          "coord": [
+            111.201,
+            40.251
+          ]
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.45,
+            40.75
+          ]
+        },
+        {
+          "name": "鴈门",
+          "resolvedCoord": [
+            112.45,
+            39.85
+          ],
+          "status": "verified",
+          "coord": [
+            112.45,
+            39.85
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "魏郡",
+          "resolvedCoord": [
+            114.48,
+            36.32
+          ],
+          "status": "verified",
+          "coord": [
+            114.48,
+            36.32
+          ]
+        },
+        {
+          "name": "清河",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ]
+        },
+        {
+          "name": "元城",
+          "resolvedCoord": [
+            115.28,
+            36.26
+          ],
+          "status": "verified",
+          "coord": [
+            115.28,
+            36.26
+          ]
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified",
+          "coord": [
+            112.551,
+            37.871
+          ]
+        },
+        {
+          "name": "楚",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yunzhong_raid_11",
+          "label": "匈奴入云中杀鴈门朔方守尉",
+          "fromFaction": "新",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "云中",
+          "radiusKm": 90,
+          "note": "蔺苞、戴级出云中塞诱胁咸与助、登为单于，乌珠留单于大怒，遣兵大入云中益寿塞，杀鴈门、朔方太守都尉；严尤疏陈周中策、汉下策、秦无策与伐胡五难，莽不听，北边虚空暴骨。"
+        },
+        {
+          "id": "patch_chu_gongsheng_11",
+          "label": "楚人龚胜拒辟绝食十四日死",
+          "fromFaction": "新",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "楚",
+          "radiusKm": 65,
+          "note": "王莽遣使奉安车驷马拜楚人龚胜为太子师友祭酒，胜称「谊岂以一身事二姓」，遂不饮食十四日死，年七十九。时薛方、郇越、郇相、郭钦、蒋诩、陈咸等皆守节不仕。"
+        },
+        {
+          "id": "patch_weijun_flood_11",
+          "label": "河决魏郡泛清河·护元城不塞",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#52788a",
+          "mode": "halo",
+          "centerPlace": "魏郡",
+          "radiusKm": 80,
+          "note": "是岁濒河郡蝗生，黄河决魏郡泛清河以东数郡；王莽见河水东去不害元城先世冢墓，遂不复堤塞。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "五原",
+          "toPlace": "北假",
+          "label": "田禾将军赵并屯田五原北假"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "云中",
+          "toPlace": "长安",
+          "label": "蔺苞诱胁咸子登助传送长安"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "云中",
+          "label": "匈奴入云中益寿塞大杀吏民"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "朔方",
+          "label": "单于诸部入塞杀朔方鴈门守尉"
+        },
+        {
+          "faction": "新",
+          "tint": "#52788a",
+          "fromPlace": "魏郡",
+          "toPlace": "清河",
+          "label": "黄河决魏郡东泛清河数郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "与纪逡、唐林、唐遵完全不同",
+          "与纪逡、唐林、唐尊完全不同"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "chen_xian",
+          "surfaceForms": [],
+          "excludeForms": [
+            "陈咸"
+          ],
+          "roleInBeat": "消歧屏蔽：此处沛国隐士陈咸（后汉陈宠曾祖）与卷三十二成帝绥和元年以淳于长事废归忧死之沛郡相人陈咸各是一人"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [],
+          "excludeForms": [
+            "王嘉"
+          ],
+          "roleInBeat": "消歧屏蔽：胡注所提及新朝太子四友王嘉非汉哀帝朝已故丞相王嘉"
+        },
+        {
+          "personId": "ban_gu",
+          "surfaceForms": [
+            "班固"
+          ],
+          "roleInBeat": "班固赞曰，论清节之士而盛赞龚胜守死善道、薛方贞而不谅及郭钦蒋诩不汙其节"
+        },
+        {
+          "personId": "qin_shihuang",
+          "surfaceForms": [
+            "秦始皇",
+            "始皇"
+          ],
+          "roleInBeat": "严尤《五难论》追评秦始皇筑长城万里转输竭国而为无策"
+        },
+        {
+          "personId": "bao_xuan",
+          "surfaceForms": [
+            "鲍宣"
+          ],
+          "roleInBeat": "陈咸见何武、鲍宣遇害而乞骸去职；班固赞亦以龚胜、鲍宣并论"
+        },
+        {
+          "personId": "he_wu",
+          "surfaceForms": [
+            "何武"
+          ],
+          "roleInBeat": "陈咸痛何武、鲍宣死而挂冠归里"
+        }
+      ]
+    },
+    "tj_v037_b06": {
+      "eraLabel": "新始建国四年",
+      "title": "新室杀匈奴质子登、定洛阳为东都、弛王田私属买卖禁、牂柯诈杀句町王引发西南夷乱与严尤诱斩高句骊侯驺、莽毁孝元庙而太皇太后愤泣",
+      "shortTitle": "弛王田·杀高句骊侯",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "牂柯",
+          "resolvedCoord": [
+            106.7,
+            26.4
+          ],
+          "status": "verified",
+          "coord": [
+            106.7,
+            26.4
+          ]
+        },
+        {
+          "name": "句町",
+          "resolvedCoord": [
+            105.06,
+            24.12
+          ],
+          "status": "verified",
+          "coord": [
+            105.06,
+            24.12
+          ]
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified",
+          "coord": [
+            119.55,
+            40.25
+          ]
+        },
+        {
+          "name": "玄菟",
+          "resolvedCoord": [
+            127.53,
+            39.92
+          ],
+          "status": "verified",
+          "coord": [
+            127.53,
+            39.92
+          ],
+          "modern": "今朝鲜咸兴一带（汉武帝置玄菟郡以辖高句骊）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_yuanmiao_12",
+          "label": "弛王田禁·毁孝元庙建长寿宫",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "王莽斩咸子登于长安市；定洛阳为东都、常安为西都；因天下謷謷下诏暂弛王田私属买卖之禁；又毁孝元庙而起长寿宫，文母太皇太后王政君见之惊泣，犹令官属着汉黑貂行汉正腊。"
+        },
+        {
+          "id": "patch_juting_rebel_12",
+          "label": "牂柯诈杀句町王·承起兵反",
+          "fromFaction": "新",
+          "toFaction": "西南夷",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "句町",
+          "radiusKm": 75,
+          "note": "王莽讽牂柯大尹周歆诈杀句町王邯，邯弟承起兵杀歆，州郡连击不能服。"
+        },
+        {
+          "id": "patch_xuantu_koguryo_12",
+          "label": "高句骊侯驺被斩·濊貉大乱",
+          "fromFaction": "新",
+          "toFaction": "濊貉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "玄菟",
+          "radiusKm": 80,
+          "note": "莽强发高句骊兵伐匈奴，高句骊亡出塞杀辽西大尹田谭；莽不纳严尤慰安之议，令尤诱斩高句骊侯驺并更名「下句骊」，东、北边陲自此交乱。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "诏定洛阳为东都常安为西都"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "牂柯",
+          "toPlace": "句町",
+          "label": "牂柯大尹周歆诈杀句町王邯"
+        },
+        {
+          "faction": "濊貉",
+          "tint": "#8c6239",
+          "fromPlace": "玄菟",
+          "toPlace": "辽西",
+          "label": "高句骊出塞寇掠杀辽西田谭"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "玄菟",
+          "toPlace": "长安",
+          "label": "严尤诱斩高句骊侯驺传首长安"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "文母太后",
+            "文母",
+            "太皇太后",
+            "太后"
+          ],
+          "roleInBeat": "新室文母太后王政君，见孝元庙被毁惊泣斥莽「此人慢神多矣」，犹令官属着汉黑貂行汉正、腊日"
+        }
+      ]
+    },
+    "tj_v037_b07": {
+      "eraLabel": "新始建国五年",
+      "title": "文母皇太后王政君崩葬渭陵、焉耆叛杀西域都护但钦致西域瓦解、满昌谏乌孙使坐次免官、乌珠留单于死而须卜当立乌累单于",
+      "shortTitle": "王政君崩·西域瓦解",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_wangzhengjun_13",
+          "label": "文母太后王政君崩·汉统绝祀",
+          "fromFaction": "汉",
+          "toFaction": "新",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 70,
+          "note": "春二月，文母皇太后王政君崩，年八十四，葬渭陵与元帝合而沟绝之，新室主祭而元帝配坐床下。"
+        },
+        {
+          "id": "patch_yanqi_revolt_13",
+          "label": "焉耆杀都护但钦·西域瓦解",
+          "fromFaction": "新",
+          "toFaction": "西域",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "焉耆",
+          "radiusKm": 85,
+          "note": "西域诸国以王莽积失恩信，焉耆先叛，杀西域都护但钦，自宣帝神爵二年所置西域秩序遂至瓦解。"
+        },
+        {
+          "id": "patch_mobei_wulei_13",
+          "label": "乌珠留单于死·乌累单于立",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 85,
+          "note": "匈奴乌珠留若鞮单于死，右骨都侯须卜当与妻伊墨居次云（王昭君女）素主和亲，见咸曾受莽孝单于拜，遂立咸为乌累若鞮单于。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西域",
+          "tint": "#8c6239",
+          "fromPlace": "乌孙",
+          "toPlace": "长安",
+          "label": "乌孙大小昆弥遣使入贡新室"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "文母皇太后",
+            "太后"
+          ],
+          "roleInBeat": "王政君，始建国五年二月崩，年八十四，葬渭陵而作沟隔绝元帝，王莽为之服丧三年"
+        },
+        {
+          "personId": "wuzhuliu_chanyu",
+          "surfaceForms": [
+            "乌珠留单于"
+          ],
+          "roleInBeat": "匈奴乌珠留若鞮单于，始建国五年死，须卜当等越其子苏屠胡而立咸为乌累单于"
+        },
+        {
+          "personId": "wang_zhaojun",
+          "surfaceForms": [
+            "王昭君"
+          ],
+          "roleInBeat": "元帝宫人王昭君，其女伊墨居次云与婿须卜当谋与中国和亲，推立乌累单于咸"
+        }
+      ]
+    },
+    "tj_v037_b08": {
+      "eraLabel": "新天凤元年",
+      "title": "平晏王邑营洛阳宅兆、改置百二十五郡、王歙使匈奴赎陈良终带归焚杀、缘边大饥暂罢屯旋复寇掠与冯茂发巴蜀兵击益州蛮夷",
+      "shortTitle": "谋迁洛·边饥与西南乱",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified",
+          "coord": [
+            111.18,
+            39.58
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "乌桓",
+          "resolvedCoord": [
+            119.8,
+            42.8
+          ],
+          "status": "verified",
+          "coord": [
+            119.8,
+            42.8
+          ]
+        },
+        {
+          "name": "蜀",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ]
+        },
+        {
+          "name": "巴",
+          "resolvedCoord": [
+            106.551,
+            29.561
+          ],
+          "status": "verified",
+          "coord": [
+            106.551,
+            29.561
+          ]
+        },
+        {
+          "name": "犍为",
+          "resolvedCoord": [
+            104.64,
+            28.77
+          ],
+          "status": "verified",
+          "coord": [
+            104.64,
+            28.77
+          ]
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_admin_14",
+          "label": "分置百二十五郡·改行货布货泉",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#9b5b34",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "王莽分三辅为六尉郡、河内河东弘农河南颍川南阳为六队郡，析天下为百二十五郡、二千二百零三县，郡名岁有改易至不可纪；又罢大小钱而改行货布、货泉二品，民愈破业。"
+        },
+        {
+          "id": "patch_xihe_famine_14",
+          "label": "缘边大饥暂罢屯·旋复防胡",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "西河",
+          "radiusKm": 80,
+          "note": "缘边大饥至于人相食，王莽从如普言暂罢边兵、免陈钦等十八人；乌累单于既知子登已死，内利寇掠，寇虏从左地入不绝，莽复发军屯塞。"
+        },
+        {
+          "id": "patch_yizhou_revolt_14",
+          "label": "益州蛮夷杀程降·冯茂进击",
+          "fromFaction": "新",
+          "toFaction": "西南夷",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "益州",
+          "radiusKm": 80,
+          "note": "益州蛮夷愁扰尽反，复杀益州大尹程降；莽遣平蛮将军冯茂发巴、蜀、犍为吏士，重敛取足于民以击之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "平晏王邑至洛阳营相宅兆"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "王歙王飒使匈奴购赎陈良终带"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "西河",
+          "label": "单于遣使诣西河制虏塞旋复寇边"
+        },
+        {
+          "faction": "新",
+          "tint": "#9b5b34",
+          "fromPlace": "蜀",
+          "toPlace": "益州",
+          "label": "冯茂发巴蜀犍为吏士南击益州"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "因为敢于挟击大臣",
+          "因为敢于弹击大臣"
+        ],
+        [
+          "匈奴乌累若单于栾提咸",
+          "匈奴乌累若鞮单于栾提咸"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_zhaojun",
+          "surfaceForms": [
+            "王昭君"
+          ],
+          "roleInBeat": "和亲侯王歙为王昭君兄子，奉命与弟王飒出使匈奴贺乌累单于立并购还陈良、终带"
+        }
+      ]
+    }
+  }
+}

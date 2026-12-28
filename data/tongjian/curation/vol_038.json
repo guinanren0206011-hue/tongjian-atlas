@@ -1,0 +1,1866 @@
+{
+  "volume": 38,
+  "title": "汉纪三十",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "漠北单于庭": [
+      104.8,
+      46.8
+    ],
+    "济南": [
+      117.001,
+      36.651
+    ],
+    "五原": [
+      109.84,
+      40.66
+    ],
+    "代郡": [
+      114.7,
+      39.88
+    ],
+    "邯郸": [
+      114.491,
+      36.611
+    ],
+    "天水": [
+      105.72,
+      34.58
+    ],
+    "陇西": [
+      103.861,
+      35.381
+    ],
+    "僰道": [
+      104.64,
+      28.77
+    ],
+    "越巂": [
+      102.26,
+      27.89
+    ],
+    "益州": [
+      102.751,
+      24.671
+    ],
+    "句町": [
+      105.06,
+      24.12
+    ],
+    "长沙": [
+      112.941,
+      28.231
+    ],
+    "焉耆": [
+      86.57,
+      42.06
+    ],
+    "龟兹": [
+      82.96,
+      41.72
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "莎车": [
+      77.25,
+      38.42
+    ],
+    "会稽": [
+      120.58,
+      30
+    ],
+    "海曲": [
+      119.46,
+      35.42
+    ],
+    "绿林山": [
+      113.07,
+      31.05
+    ],
+    "南郡": [
+      112.19,
+      30.406
+    ],
+    "江夏": [
+      114.27,
+      30.58
+    ],
+    "南阳": [
+      112.531,
+      33.001
+    ],
+    "颍川": [
+      113.471,
+      34.211
+    ],
+    "莒": [
+      118.84,
+      35.58
+    ],
+    "泰山": [
+      117.101,
+      36.256
+    ],
+    "东海": [
+      118.35,
+      34.62
+    ],
+    "巨鹿": [
+      115.03,
+      37.07
+    ],
+    "东莱": [
+      120.76,
+      37.8
+    ],
+    "洛阳": [
+      112.451,
+      34.621
+    ],
+    "汝南": [
+      114.63,
+      32.96
+    ],
+    "西河": [
+      111.18,
+      39.58
+    ],
+    "朔方": [
+      107.45,
+      40.75
+    ],
+    "渔阳": [
+      116.84,
+      40.37
+    ],
+    "平原": [
+      116.43,
+      37.15
+    ],
+    "齐": [
+      118.351,
+      36.821
+    ],
+    "敖仓": [
+      113.35,
+      34.92
+    ],
+    "成昌": [
+      116.4,
+      35.91
+    ],
+    "新市": [
+      113.12,
+      31.02
+    ],
+    "平林": [
+      113.45,
+      31.65
+    ],
+    "宛": [
+      112.531,
+      33.001
+    ],
+    "舂陵": [
+      112.77,
+      32.16
+    ],
+    "新野": [
+      112.36,
+      32.52
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v038_b01",
+      "year": 15,
+      "eraLabel": "新天凤二年",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v038_b02",
+      "year": 16,
+      "eraLabel": "新天凤三年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v038_b03",
+      "year": 17,
+      "eraLabel": "新天凤四年",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v038_b04",
+      "year": 18,
+      "eraLabel": "新天凤五年",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v038_b05",
+      "year": 19,
+      "eraLabel": "新天凤六年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v038_b06",
+      "year": 20,
+      "eraLabel": "新地皇元年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v038_b07",
+      "year": 21,
+      "eraLabel": "新地皇二年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v038_b08",
+      "year": 22,
+      "eraLabel": "新地皇三年 · 绿林分兵与成昌破廉丹",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v038_b09",
+      "year": 22,
+      "eraLabel": "新地皇三年 · 舂陵起兵与小长安之战",
+      "paraRange": [
+        14,
+        21
+      ],
+      "trRange": [
+        14,
+        21
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v038_b01": {
+      "eraLabel": "新天凤二年",
+      "title": "天凤二年王莽杀陈钦遣王咸王歙归单于子丧并谕改恭奴善于、中郎将公士交错郡县而五原代郡边兵盗起与邯郸大雨水灾",
+      "shortTitle": "改单于号·五原盗起",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified",
+          "coord": [
+            117.001,
+            36.651
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "代郡",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            114.7,
+            39.88
+          ]
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified",
+          "coord": [
+            114.491,
+            36.611
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_xin_15",
+          "label": "新莽改制·宦官领帑藏",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "天凤二年王莽锐思地理、制礼作乐而荒狱讼，宦官领帑藏与封事，十一公士及绣衣执法交错郡县，边兵二十余万仰食县官。"
+        },
+        {
+          "id": "patch_xiongnu_gongnu_15",
+          "label": "改匈奴号恭奴·寇盗如故",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 85,
+          "note": "王莽杀陈钦，五月遣济南王咸、和亲侯王歙归侍子登丧，谕改匈奴曰「恭奴」、单于曰「善于」，封须卜当为后安公；单于贪金币曲听之，然寇盗如故。"
+        },
+        {
+          "id": "patch_wuyuan_revolt_15",
+          "label": "五原代郡边兵怨起为盗",
+          "fromFaction": "新",
+          "toFaction": "民变",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "五原",
+          "radiusKm": 80,
+          "note": "边兵二十余万仰衣食县官，五原、代郡尤被其毒，起为盗贼，数千人为辈，转入旁郡，王莽遣捕盗将军孔仁合击岁余乃定。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "遣王咸王歙归登丧谕改号"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "五原",
+          "label": "遣孔仁率师赴五原代郡讨贼"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v038_b02": {
+      "eraLabel": "新天凤三年",
+      "title": "天凤三年地震大雪与赋十五等吏禄、宋弘任萌屯边、冯茂廉丹击句町受挫而冯英谏罢兵、西域焉耆伏杀王骏而李崇保龟兹",
+      "shortTitle": "击句町·王骏死焉耆",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "天水",
+          "resolvedCoord": [
+            105.72,
+            34.58
+          ],
+          "status": "verified",
+          "coord": [
+            105.72,
+            34.58
+          ]
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified",
+          "coord": [
+            103.861,
+            35.381
+          ]
+        },
+        {
+          "name": "僰道",
+          "resolvedCoord": [
+            104.64,
+            28.77
+          ],
+          "status": "verified",
+          "coord": [
+            104.64,
+            28.77
+          ]
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified",
+          "coord": [
+            102.26,
+            27.89
+          ]
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南昆明晋宁（汉益州郡治滇池，本卷西南夷战区）"
+        },
+        {
+          "name": "句町",
+          "resolvedCoord": [
+            105.06,
+            24.12
+          ],
+          "status": "verified",
+          "coord": [
+            105.06,
+            24.12
+          ],
+          "modern": "今云南广南（古句町国）"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified",
+          "coord": [
+            112.941,
+            28.231
+          ]
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ]
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "莎车",
+          "resolvedCoord": [
+            77.25,
+            38.42
+          ],
+          "status": "verified",
+          "coord": [
+            77.25,
+            38.42
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_xin_16",
+          "label": "赋吏禄十五等·宋弘屯边",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "天凤三年地震大雨雪，五月复定十五等吏禄而课计不可理，吏终不得禄各因官职为奸；泾水壅流，遣宋弘、任萌屯边；剖剥翟义党王孙庆。"
+        },
+        {
+          "id": "patch_gouting_revolt_16",
+          "label": "句町抗新·冯茂廉丹受挫",
+          "fromFaction": "新",
+          "toFaction": "句町",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "句町",
+          "radiusKm": 90,
+          "note": "平蛮将军冯茂击句町，士卒疾疫死什六七，征还下狱死；冬更遣廉丹、史熊发二十万人击之，军粮不继，就都大尹冯英谏宜罢兵屯田；越巂任贵亦杀太守。"
+        },
+        {
+          "id": "patch_yanqi_xiyu_16",
+          "label": "焉耆伏杀王骏·西域遂绝",
+          "fromFaction": "新",
+          "toFaction": "西域",
+          "tint": "#52788a",
+          "mode": "halo",
+          "centerPlace": "焉耆",
+          "radiusKm": 110,
+          "note": "五威将王骏、西域都护李崇、戊己校尉郭钦出西域，焉耆诈降联合姑墨、尉犁、危须伏杀骏；郭钦后至杀焉耆老弱从车师还；李崇保龟兹，及莽败而没，西域遂绝。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "句町",
+          "label": "遣冯茂廉丹等发二十万击句町"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "焉耆",
+          "label": "遣王骏李崇郭钦出使西域"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "焉耆",
+          "toPlace": "车师",
+          "label": "郭钦袭杀焉耆老弱从车师还塞"
+        },
+        {
+          "faction": "汉",
+          "tint": "#52788a",
+          "fromPlace": "焉耆",
+          "toPlace": "龟兹",
+          "label": "李崇收余士退保龟兹"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "僰僰僰道县",
+          "僰道县"
+        ],
+        [
+          "戊已校尉郭钦",
+          "戊己校尉郭钦"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v038_b03": {
+      "eraLabel": "新天凤四年",
+      "title": "天凤四年明堂授茅土与南郊铸威斗、羲和命士督六筦调奴婢税、琅邪吕母杀海曲宰及王匡王凤绿林山起义",
+      "shortTitle": "吕母起兵·绿林山聚义",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "海曲",
+          "resolvedCoord": [
+            119.46,
+            35.42
+          ],
+          "status": "verified",
+          "coord": [
+            119.46,
+            35.42
+          ],
+          "modern": "今山东日照西（古海曲县，吕母起兵地）"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified",
+          "coord": [
+            120.58,
+            30
+          ]
+        },
+        {
+          "name": "绿林山",
+          "resolvedCoord": [
+            113.07,
+            31.05
+          ],
+          "status": "verified",
+          "coord": [
+            113.07,
+            31.05
+          ],
+          "modern": "今湖北京山绿林镇（大洪山，绿林起义发源地）"
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified",
+          "coord": [
+            112.19,
+            30.406
+          ]
+        },
+        {
+          "name": "江夏",
+          "resolvedCoord": [
+            114.27,
+            30.58
+          ],
+          "status": "verified",
+          "coord": [
+            114.27,
+            30.58
+          ]
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ]
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified",
+          "coord": [
+            113.471,
+            34.211
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_weidou_17",
+          "label": "明堂授土·作威斗督六筦",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "天凤四年六月莽授诸侯王茅土于明堂，八月南郊铸威斗以厌兵，置羲和命士督五均六筦、科调奴婢税，纳言冯常谏而免官。"
+        },
+        {
+          "id": "patch_haiqu_lvmu_17",
+          "label": "琅邪吕母攻杀海曲宰",
+          "fromFaction": "新",
+          "toFaction": "起义军",
+          "tint": "#c83e2b",
+          "mode": "halo",
+          "centerPlace": "海曲",
+          "radiusKm": 75,
+          "note": "琅邪吕母散财厚贫穷少年，聚党数千攻杀海曲宰以祭子墓，入海中为盗至万数，开新末民变先声。"
+        },
+        {
+          "id": "patch_lulin_uprising_17",
+          "label": "王匡王凤绿林山起义",
+          "fromFaction": "新",
+          "toFaction": "绿林军",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "绿林山",
+          "radiusKm": 85,
+          "note": "荆州大饥，民众掘凫茈而食。新市人王匡、王凤推为渠帅，南阳马武、颍川王常、成丹往从，共攻离乡聚，藏于绿林山中，数月间至七八千人；南郡张霸、江夏羊牧等皆万人。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "南阳",
+          "toPlace": "绿林山",
+          "label": "马武王常成丹往从绿林"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "绿林山",
+          "label": "莽遣使者即赦盗贼不服"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_feng_lulin",
+          "surfaceForms": [
+            "王凤"
+          ],
+          "roleInBeat": "新市人，天凤四年与王匡同被推为绿林渠帅，共攻离乡聚藏于绿林山中（覆盖西汉大司马阳平侯王凤）"
+        },
+        {
+          "personId": "wang_kuang_lulin",
+          "surfaceForms": [
+            "王匡"
+          ],
+          "roleInBeat": "新市人，与王凤同起兵绿林山，南郡张霸、江夏羊牧等皆与之俱起"
+        }
+      ]
+    },
+    "tj_v038_b04": {
+      "eraLabel": "新天凤五年",
+      "title": "天凤五年费兴免官与敛边吏财、王宗王兴自杀、扬雄卒而桓谭叹其必传、琅邪樊崇起兵于莒及匈奴立单于舆胁须卜当",
+      "shortTitle": "樊崇起于莒·扬雄卒",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "莒",
+          "resolvedCoord": [
+            118.84,
+            35.58
+          ],
+          "status": "verified",
+          "coord": [
+            118.84,
+            35.58
+          ]
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified",
+          "coord": [
+            117.101,
+            36.256
+          ]
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            37.07
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_ju_fanchong_18",
+          "label": "樊崇起兵于莒·转掠青徐",
+          "fromFaction": "新",
+          "toFaction": "赤眉军",
+          "tint": "#c83e2b",
+          "mode": "halo",
+          "centerPlace": "莒",
+          "radiusKm": 95,
+          "note": "天凤五年琅邪樊崇起兵于莒，转入泰山至万余人，同郡逄安、东海徐宣、谢禄、杨音合数万人从之，共还攻莒不下，转掠青、徐；刁子都亦起徐、兖。"
+        },
+        {
+          "id": "patch_changan_xubudang_18",
+          "label": "扬雄卒·王莽胁立须卜单于",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "扬雄卒，作《太玄》《法言》；王莽杀王宗、王兴，又遣王歙至制虏塞胁迫云、须卜当归长安，拜当为须卜单于，兵调度不合。"
+        },
+        {
+          "id": "patch_xiongnu_yu_18",
+          "label": "舆立为单于·匈奴大寇北边",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 85,
+          "note": "乌累单于死，弟左贤王舆立为呼都而尸道皋若鞮单于；因须卜当被胁至长安，匈奴愈怒，并入北边为寇。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "赤眉军",
+          "tint": "#c83e2b",
+          "fromPlace": "东海",
+          "toPlace": "莒",
+          "label": "徐宣谢禄杨音合兵从樊崇攻莒"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "遣王歙塞下胁迎云与须卜当"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "长安",
+          "label": "大且渠奢随入长安·单于入寇"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "国师公刘歆（改名刘秀），成帝世与扬雄、王莽并列黄门郎，时唯刘秀与范逡敬重扬雄《太玄》《法言》（屏蔽东汉光武帝刘秀）"
+        }
+      ]
+    },
+    "tj_v038_b05": {
+      "eraLabel": "新天凤六年",
+      "title": "天凤六年推三万六千岁历与献新乐、益州栋蚕若豆叛而召廉丹还、募猪突豨勇并试飞翼策免严尤、范升谏王邑及田况韩博事",
+      "shortTitle": "募猪突豨勇·严尤谏免",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ]
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified",
+          "coord": [
+            102.26,
+            27.89
+          ]
+        },
+        {
+          "name": "代郡",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            114.7,
+            39.88
+          ]
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified",
+          "coord": [
+            120.76,
+            37.8
+          ]
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_zhutuxiyong_19",
+          "label": "募猪突豨勇·试飞翼策免严尤",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "天凤六年王莽募丁男、死罪囚及奴曰猪突豨勇，税赀三十取一输长安，试大鸟翮飞翼理军；大司马严尤固言先忧山东盗贼被策免，韩博献巨毋霸讽莽弃市。"
+        },
+        {
+          "id": "patch_yizhou_dongcan_19",
+          "label": "益州栋蚕若豆叛·廉丹无功还",
+          "fromFaction": "新",
+          "toFaction": "西南夷",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "益州",
+          "radiusKm": 85,
+          "note": "更始将军廉丹击益州不能克，益州夷栋蚕、若豆起兵杀郡守，越巂大牟亦叛；莽召丹还，更遣郭兴、李曅击之。"
+        },
+        {
+          "id": "patch_donghai_diaozidu_19",
+          "label": "关东饥旱·刁子都众至六七万",
+          "fromFaction": "新",
+          "toFaction": "起义军",
+          "tint": "#c83e2b",
+          "mode": "halo",
+          "centerPlace": "东海",
+          "radiusKm": 85,
+          "note": "翼平连率田况奏赀民不实复三十取一，青徐民流亡；关东饥旱连年，刁子都等党众寝多至六七万。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "益州",
+          "label": "召廉丹还而遣郭兴李曅击若豆"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "代郡",
+          "label": "匈奴寇北边甚·范升奏记谏远役"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "东莱",
+          "toPlace": "长安",
+          "label": "韩博载巨毋霸诣阙讽莽弃市"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v038_b06": {
+      "eraLabel": "新地皇元年",
+      "title": "地皇元年改元斩人都市、风毁王路堂而贬太子临、起九庙卒徒死者万数、巨鹿马适求谋举燕赵诛莽败死与唐尊拜相郅恽系狱",
+      "shortTitle": "地皇起九庙·诛马适求",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            37.07
+          ]
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified",
+          "coord": [
+            114.63,
+            32.96
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_jiumiao_20",
+          "label": "地皇改元·起九庙卒徒死万数",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "地皇元年春夏斩人都市、道路以目；七月大风毁王路堂，贬临为统义阳王；九月于长安城南大起九庙，卒徒死者万数；轻私铸钱法而唐尊矫饰拜太傅。"
+        },
+        {
+          "id": "patch_julu_mashiqiu_20",
+          "label": "马适求谋举燕赵诛莽败死",
+          "fromFaction": "新",
+          "toFaction": "起义军",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "巨鹿",
+          "radiusKm": 80,
+          "note": "巨鹿男子马适求等谋举燕、赵兵诛莽，王丹发觉告发，三公大夫逮治连及郡国豪杰数千人皆诛死。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "巨鹿",
+          "label": "遣三公大夫逮治马适求党数千人"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "汝南",
+          "toPlace": "长安",
+          "label": "汝南郅恽上书请还政于汉系狱"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v038_b07": {
+      "eraLabel": "新地皇二年",
+      "title": "地皇二年太子临与刘愔自杀、公孙禄廷斥群奸左迁鲁匡、转谷帛西河五原谋北伐、绿林破荆州军于云杜及田况保齐见征",
+      "shortTitle": "云杜大捷·田况拒赤眉",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified",
+          "coord": [
+            111.18,
+            39.58
+          ],
+          "modern": "今内蒙古鄂尔多斯准格尔旗一带（西汉/新朝西河郡，与五原、朔方相邻）"
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.45,
+            40.75
+          ]
+        },
+        {
+          "name": "渔阳",
+          "resolvedCoord": [
+            116.84,
+            40.37
+          ],
+          "status": "verified",
+          "coord": [
+            116.84,
+            40.37
+          ]
+        },
+        {
+          "name": "句町",
+          "resolvedCoord": [
+            105.06,
+            24.12
+          ],
+          "status": "verified",
+          "coord": [
+            105.06,
+            24.12
+          ]
+        },
+        {
+          "name": "绿林山",
+          "resolvedCoord": [
+            113.07,
+            31.05
+          ],
+          "status": "verified",
+          "coord": [
+            113.07,
+            31.05
+          ]
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified",
+          "coord": [
+            112.19,
+            30.406
+          ]
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified",
+          "coord": [
+            116.43,
+            37.15
+          ]
+        },
+        {
+          "name": "齐",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_gongsunlu_21",
+          "label": "王临自杀·公孙禄廷折群奸",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "地皇二年太子临与刘愔谋泄自杀，铸钱坐没十万众琅当诣钟官，莽斧坏汉高庙；公孙禄廷斥宗宣、唐尊、刘秀、鲁匡等，鲁匡左迁五原。"
+        },
+        {
+          "id": "patch_lulin_yundu_21",
+          "label": "王匡马武云杜大破荆州牧",
+          "fromFaction": "新",
+          "toFaction": "绿林军",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "绿林山",
+          "radiusKm": 90,
+          "note": "荆州牧发奔命二万讨绿林，王匡、马武等于云杜大破牧军，攻拔竟陵、转击安陆，还入绿林至五万余口；南郡秦丰亦起众近万。"
+        },
+        {
+          "id": "patch_qi_tiankuang_21",
+          "label": "田况保齐破贼·见疑西征",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#52788a",
+          "mode": "halo",
+          "centerPlace": "齐",
+          "radiusKm": 85,
+          "note": "翼平连率田况发民四万余人拒樊崇屡捷，上疏请息使者并大城固守；莽畏恶其能，阴代而征诣长安，齐地遂败；平原迟昭平亦聚众。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "五原",
+          "label": "转谷帛百万诣西河五原朔方"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "句町",
+          "label": "遣曹放助郭兴击句町不克"
+        },
+        {
+          "faction": "新",
+          "tint": "#52788a",
+          "fromPlace": "齐",
+          "toPlace": "长安",
+          "label": "莽忌田况代其兵征还师尉"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "绿林山",
+          "toPlace": "南郡",
+          "label": "绿林军大破牧军拔竟陵诸邑"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wei_cheng",
+          "surfaceForms": [],
+          "excludeForms": [
+            "魏成"
+          ],
+          "roleInBeat": "消歧屏蔽：地皇二年「魏成大尹」系王莽所改魏郡官名，非战国魏相魏成子"
+        },
+        {
+          "personId": "wang_kuang_lulin",
+          "surfaceForms": [
+            "王匡"
+          ],
+          "roleInBeat": "绿林军统帅王匡，于云杜大破荆州牧二万军（不匹配前文王莽庶子王匡）"
+        },
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "国师公",
+            "国师嘉信公秀"
+          ],
+          "roleInBeat": "国师嘉信公刘秀（刘歆），女刘愔因太子王临案自杀，公孙禄廷斥其颠倒《五经》"
+        }
+      ]
+    },
+    "tj_v038_b08": {
+      "eraLabel": "新地皇三年 · 绿林分兵与成昌破廉丹",
+      "title": "地皇三年正月九庙成、绿林遇疫分兵下江新市平林、关东人相食与流民饥死而赤眉成昌大破杀太师王匡更始廉丹",
+      "shortTitle": "绿林分兵·成昌破廉丹",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "敖仓",
+          "resolvedCoord": [
+            113.35,
+            34.92
+          ],
+          "status": "verified",
+          "coord": [
+            113.35,
+            34.92
+          ]
+        },
+        {
+          "name": "成昌",
+          "resolvedCoord": [
+            116.4,
+            35.91
+          ],
+          "status": "verified",
+          "coord": [
+            116.4,
+            35.91
+          ],
+          "modern": "今山东东平北（东平国成昌聚，赤眉破廉丹处）"
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ]
+        },
+        {
+          "name": "新市",
+          "resolvedCoord": [
+            113.12,
+            31.02
+          ],
+          "status": "verified",
+          "coord": [
+            113.12,
+            31.02
+          ],
+          "modern": "今湖北京山东北（江夏郡新市县，非河北中山新市）"
+        },
+        {
+          "name": "平林",
+          "resolvedCoord": [
+            113.45,
+            31.65
+          ],
+          "status": "verified",
+          "coord": [
+            113.45,
+            31.65
+          ],
+          "modern": "今湖北随州东北（随县平林聚，陈牧廖湛起兵地）"
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified",
+          "coord": [
+            112.19,
+            30.406
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_jiuyao_22",
+          "label": "九庙落成·流民入关饥死",
+          "fromFaction": "新",
+          "toFaction": "新",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "地皇三年正月九庙成，大驾乘六马、造九重华盖；流民入关数十万，使者小吏盗禀，饥死者什七八，王业犹市肉羹欺莽；莽分遣孔仁、严尤、陈茂、王寻、董忠四出备御。"
+        },
+        {
+          "id": "patch_chengchang_chimei_22",
+          "label": "赤眉成昌大破廉丹王匡",
+          "fromFaction": "新",
+          "toFaction": "赤眉军",
+          "tint": "#c83e2b",
+          "mode": "halo",
+          "centerPlace": "成昌",
+          "radiusKm": 95,
+          "note": "樊崇等皆朱其眉号「赤眉」，二月杀景尚；夏四月太师王匡、更始将军廉丹率十万众东讨，冬拔无盐；匡不听丹与冯衍之言独进，与赤眉董宪等战于成昌，匡败走，丹及校尉汝云等二十余人战死。"
+        },
+        {
+          "id": "patch_xinshi_split_22",
+          "label": "绿林疾疫分兵下江新市平林",
+          "fromFaction": "新",
+          "toFaction": "绿林军",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "新市",
+          "radiusKm": 80,
+          "note": "绿林遇疾疫死者且半，遂分兵：王常、成丹西入南郡为下江兵；王凤、王匡、马武、朱鲔、张卬北入南阳为新市兵，进攻随县；陈牧、廖湛聚众平林应之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "成昌",
+          "label": "太师王匡廉丹十万东讨败殁"
+        },
+        {
+          "faction": "新",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "遣王寻十余万屯洛阳·阳浚守敖仓"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "新市",
+          "toPlace": "南阳",
+          "label": "王凤王匡马武北入南阳号新市兵"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "新市",
+          "toPlace": "南郡",
+          "label": "王常成丹西入南郡号下江兵"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "平林",
+          "toPlace": "南阳",
+          "label": "陈牧廖湛平林起兵应新市"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "谦丹和王匡攻陷无盐",
+          "廉丹和王匡攻陷无盐"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_feng_lulin",
+          "surfaceForms": [
+            "王凤"
+          ],
+          "roleInBeat": "绿林分兵后与王匡、马武等北入南阳，号「新市兵」"
+        },
+        {
+          "personId": "wang_kuang_xin",
+          "surfaceForms": [
+            "太师王匡",
+            "太师匡"
+          ],
+          "excludeForms": [
+            "王匡"
+          ],
+          "roleInBeat": "新莽太师王匡，与廉丹将十余万讨赤眉于成昌败走；同节另有绿林「王匡」并见，故屏蔽裸名「王匡」免混"
+        }
+      ]
+    },
+    "tj_v038_b09": {
+      "eraLabel": "新地皇三年 · 舂陵起兵与小长安之战",
+      "title": "刘縯刘秀舂陵起兵号柱天都部、会新市平林拔棘阳、战甄阜于小长安聚大败、旋说合王常下江兵夜袭蓝乡尽获其辎重",
+      "shortTitle": "舂陵起兵·合兵袭蓝乡",
+      "places": [
+        {
+          "name": "舂陵",
+          "resolvedCoord": [
+            112.77,
+            32.16
+          ],
+          "status": "verified",
+          "coord": [
+            112.77,
+            32.16
+          ],
+          "modern": "今湖北枣阳吴店（白水乡，刘縯刘秀起兵发源地）"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ]
+        },
+        {
+          "name": "新野",
+          "resolvedCoord": [
+            112.36,
+            32.52
+          ],
+          "status": "verified",
+          "coord": [
+            112.36,
+            32.52
+          ],
+          "modern": "今河南新野（邓晨故里）"
+        },
+        {
+          "name": "平林",
+          "resolvedCoord": [
+            113.45,
+            31.65
+          ],
+          "status": "verified",
+          "coord": [
+            113.45,
+            31.65
+          ]
+        },
+        {
+          "name": "新市",
+          "resolvedCoord": [
+            113.12,
+            31.02
+          ],
+          "status": "verified",
+          "coord": [
+            113.12,
+            31.02
+          ]
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified",
+          "coord": [
+            112.19,
+            30.406
+          ]
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified",
+          "coord": [
+            112.941,
+            28.231
+          ]
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            37.07
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_chongling_uprising_22",
+          "label": "刘縯刘秀舂陵起兵·柱天都部",
+          "fromFaction": "新",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "舂陵",
+          "radiusKm": 70,
+          "note": "地皇三年十月，宛人李通、李轶约结刘縯、刘秀（李守族诛）；縯自发舂陵子弟七八千人，自称「柱天都部」，秀绛衣大冠起兵，联新市、平林攻屠唐子乡、杀湖阳尉、进拔棘阳。"
+        },
+        {
+          "id": "patch_wan_xiaochangan_22",
+          "label": "小长安之败·合下江兵袭蓝乡",
+          "fromFaction": "新",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "宛",
+          "radiusKm": 70,
+          "note": "刘縯进攻宛城，至小长安聚遇大雾与甄阜、梁丘赐战大败，姊元及弟仲死，退保棘阳；旋与秀、李通亲造宜秋说合王常下江兵，十二月晦分六部夜袭蓝乡，尽获阜、赐辎重。"
+        },
+        {
+          "id": "patch_nanjun_xiajiang_22",
+          "label": "下江兵破荆州牧·宜秋合从",
+          "fromFaction": "新",
+          "toFaction": "绿林军",
+          "tint": "#2d6b3f",
+          "mode": "halo",
+          "centerPlace": "南郡",
+          "radiusKm": 85,
+          "note": "严尤、陈茂破下江兵；成丹、王常、张卬入蒌溪复振，于上唐大破荆州牧；旋进抵宜秋与刘縯、新市、平林合兵共讨甄阜。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "舂陵",
+          "toPlace": "宛",
+          "label": "刘縯刘秀拔棘阳进击宛·败小长安"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "新市",
+          "toPlace": "舂陵",
+          "label": "新市兵应刘嘉招说西击会师"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "平林",
+          "toPlace": "舂陵",
+          "label": "陈牧平林兵西会舂陵汉军"
+        },
+        {
+          "faction": "绿林军",
+          "tint": "#2d6b3f",
+          "fromPlace": "南郡",
+          "toPlace": "舂陵",
+          "label": "王常下江兵破荆州牧北上合从"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_feng_lulin",
+          "surfaceForms": [
+            "王凤"
+          ],
+          "roleInBeat": "新市兵统帅，与平林陈牧受刘嘉招说，与汉军合击长聚、拔棘阳"
+        },
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "国师公刘秀"
+          ],
+          "roleInBeat": "蔡少公图谶言「刘秀当为天子」，坐客误指新朝国师公刘秀（刘歆），与光武帝刘秀同名"
+        },
+        {
+          "personId": "liu_xiu",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "东汉光武帝，时年二十八，绛衣大冠随兄刘縯起兵舂陵，散宗人财物安众，小长安败后与縯说合王常袭蓝乡"
+        }
+      ]
+    }
+  }
+}

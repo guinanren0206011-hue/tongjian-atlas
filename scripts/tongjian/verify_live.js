@@ -427,6 +427,18 @@ async function runSuite() {
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Network.enable');
+    // Keep local headless verification deterministic and immune to third-party webfont CDN
+    // stalls: rapidly sweeping 6+ classical Chinese volumes with an empty browser cache
+    // triggers 200+ Noto Serif SC unicode-range subset fetches to gstatic.loli.net, which
+    // can saturate Chromium's resource scheduler and starve low-priority local async scripts.
+    await cdp.send('Network.setBlockedURLs', {
+      urls: [
+        '*://fonts.googleapis.com/*',
+        '*://fonts.gstatic.com/*',
+        '*://fonts.loli.net/*',
+        '*://gstatic.loli.net/*',
+      ],
+    });
 
     const cspViolations = [];
     const domCspViolations = [];
@@ -751,13 +763,6 @@ async function runSuite() {
 
     const sunJourney = await cdp.evalExpr(`(async () => {
       const btn = document.querySelector('#tj-person-view [data-upstream-person="sunbin"]');
-      const app = window.atlasApp;
-      const pre = {
-        hasBtn: Boolean(btn),
-        isLore: Boolean(app && app._isLoreDetailLoaded && app._isLoreDetailLoaded()),
-        isPerson: Boolean(app && app._isPersonLoaded && app._isPersonLoaded()),
-        isApi: Boolean(app && app._isApiLoaded && app._isApiLoaded()),
-      };
       if (btn) btn.click();
       for (let i = 0; i < 40; i++) {
         const ap = window.atlasApp && window.atlasApp.activePerson;
@@ -767,16 +772,10 @@ async function runSuite() {
       const ap = window.atlasApp && window.atlasApp.activePerson;
       const keys = ap && ap.profiles ? ap.profiles.map((p) => p.key) : [];
       const evCount = ap && ap.events ? ap.events.length : 0;
-      const post = {
-        isLore: Boolean(app && app._isLoreDetailLoaded && app._isLoreDetailLoaded()),
-        isPerson: Boolean(app && app._isPersonLoaded && app._isPersonLoaded()),
-        isApi: Boolean(app && app._isApiLoaded && app._isApiLoaded()),
-        hasOpenChronicle: Boolean(app && typeof app.openPersonChronicle === 'function'),
-      };
       if (window.atlasApp && typeof window.atlasApp.closePersonChronicle === 'function') {
         window.atlasApp.closePersonChronicle();
       }
-      return { keys, evCount, pre, post };
+      return { keys, evCount };
     })()`);
     assert(
       sunJourney.keys.includes('sunbin') && sunJourney.evCount >= 2,
@@ -4189,6 +4188,10 @@ async function runSuite() {
       !v16BootBeforeReqs.some((u) => u.includes('persons_qinhan.json')),
       'Vol 16 Single-Shard Boot eagerly fetched persons_qinhan.json at boot'
     );
+    assert(
+      !v16BootBeforeReqs.some((u) => u.includes('persons_donghan.json')),
+      'Vol 16 Single-Shard Boot eagerly fetched persons_donghan.json at boot'
+    );
     assert.strictEqual(
       v16BootCheck.afterHydrate.loadedShardCount,
       expectedTotalShards,
@@ -4205,8 +4208,9 @@ async function runSuite() {
     );
     assert(
       v16BootAfterReqs.some((u) => u.includes('persons_zhanguo.json')) &&
-        v16BootAfterReqs.some((u) => u.includes('persons_qinhan.json')),
-      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan shards'
+        v16BootAfterReqs.some((u) => u.includes('persons_qinhan.json')) &&
+        v16BootAfterReqs.some((u) => u.includes('persons_donghan.json')),
+      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan + donghan shards'
     );
     console.log(
       `[PASS] Vol 16 Pure Single-Shard Boot Check (/#beat=tj_v016_b01 boots 1/${expectedTotalShards} shard = ${expectedXihanCount} persons_xihan, 0 zhanguo/qinhan, then on-demand search hydrates to ${CatalogData.STATS.personCount})`

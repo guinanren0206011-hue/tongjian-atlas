@@ -1,0 +1,1278 @@
+{
+  "volume": 35,
+  "title": "汉纪二十七",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "凉州": [
+      102.641,
+      37.931
+    ],
+    "新都": [
+      112.4,
+      32.56
+    ],
+    "平阿": [
+      117.07,
+      32.96
+    ],
+    "定陶": [
+      115.57,
+      35.07
+    ],
+    "新野": [
+      112.36,
+      32.52
+    ],
+    "河内": [
+      113.24,
+      35.22
+    ],
+    "东平": [
+      116.57,
+      35.93
+    ],
+    "漠北单于庭": [
+      104.8,
+      46.8
+    ],
+    "乌孙": [
+      78.39,
+      42.42
+    ],
+    "西域都护府": [
+      84.25,
+      41.78
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ],
+    "合浦": [
+      109.2,
+      21.66
+    ],
+    "红阳": [
+      112.6,
+      33.15
+    ],
+    "益州": [
+      102.751,
+      24.671
+    ],
+    "广阳": [
+      116.32,
+      39.88
+    ],
+    "南阳": [
+      112.531,
+      33.001
+    ],
+    "山阳": [
+      116.1,
+      35.38
+    ],
+    "南海": [
+      113.261,
+      23.131
+    ],
+    "越巂": [
+      102.26,
+      27.89
+    ],
+    "青州": [
+      118.471,
+      36.701
+    ],
+    "巨鹿": [
+      115.03,
+      37.07
+    ],
+    "会稽": [
+      120.58,
+      30
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "玉门": [
+      93.86,
+      40.35
+    ],
+    "乌桓": [
+      119.8,
+      42.8
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v035_b01",
+      "year": -2,
+      "eraLabel": "汉哀帝元寿元年 · 傅太后崩与王莽还京",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v035_b02",
+      "year": -2,
+      "eraLabel": "汉哀帝元寿元年 · 王嘉死狱与董贤拜相",
+      "paraRange": [
+        12,
+        25
+      ],
+      "trRange": [
+        12,
+        25
+      ]
+    },
+    {
+      "id": "tj_v035_b03",
+      "year": -1,
+      "eraLabel": "汉哀帝元寿二年",
+      "paraRange": [
+        0,
+        17
+      ],
+      "trRange": [
+        0,
+        17
+      ]
+    },
+    {
+      "id": "tj_v035_b04",
+      "year": 1,
+      "eraLabel": "汉平帝元始元年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v035_b05",
+      "year": 2,
+      "eraLabel": "汉平帝元始二年",
+      "paraRange": [
+        0,
+        15
+      ],
+      "trRange": [
+        0,
+        15
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v035_b01": {
+      "eraLabel": "汉哀帝元寿元年 · 傅太后崩与王莽还京",
+      "title": "元寿元年正月日食求言、王嘉杜邺鲍宣切谏外戚丁傅与宠臣董贤、傅晏息夫躬罢免、征王莽王仁还京师与皇太太后傅氏崩",
+      "shortTitle": "傅太后崩·王莽还京",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "凉州",
+          "resolvedCoord": [
+            102.641,
+            37.931
+          ],
+          "status": "verified",
+          "coord": [
+            102.641,
+            37.931
+          ],
+          "modern": "今甘肃武威一带（杜邺曾任凉州刺史）"
+        },
+        {
+          "name": "新都",
+          "resolvedCoord": [
+            112.4,
+            32.56
+          ],
+          "status": "verified",
+          "coord": [
+            112.4,
+            32.56
+          ],
+          "modern": "今河南南阳新野东（王莽所封新都侯国，就国三年至是征还京师）"
+        },
+        {
+          "name": "平阿",
+          "resolvedCoord": [
+            117.07,
+            32.96
+          ],
+          "status": "verified",
+          "coord": [
+            117.07,
+            32.96
+          ],
+          "modern": "今安徽蚌埠怀远西南（平阿侯王仁封国）"
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ],
+          "modern": "今山东菏泽定陶（定陶共皇寝庙及傅氏外戚渊薮）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_yuanshou_2",
+          "label": "元寿元年日食求言·傅太后崩",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前2年春正月辛丑朔，哀帝拜傅晏、丁明并为大司马，是日日食，诏举直言；丞相王嘉、前凉州刺史杜邺、鲍宣切谏董贤奢僭与外戚并用。旋征王莽、王仁还京师，收傅晏印绶、免息夫躬孙宠；丁巳皇太太后傅氏崩，合葬渭陵。"
+        },
+        {
+          "id": "patch_xindu_recall_2",
+          "label": "吏民上书讼冤·王莽自新都还朝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "新都",
+          "radiusKm": 55,
+          "note": "王莽就国新都三岁，切责中子获杀奴自杀以搏清名，吏民及贤良周护、宋崇盛讼其功德，遂得征还京师侍太皇太后。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "新都",
+          "toPlace": "长安",
+          "label": "征新都侯王莽还京侍太后"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "平阿",
+          "toPlace": "长安",
+          "label": "征平阿侯王仁还京师"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "凉州",
+          "toPlace": "长安",
+          "label": "前凉州刺史杜邺对策直言"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "票骑将军",
+            "骠骑将军"
+          ],
+          "roleInBeat": "消歧屏蔽：元寿元年正月拜大司马、票骑将军者为阳安侯丁明，非西汉武帝朝冠军侯霍去病"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "丞相嘉",
+            "臣嘉"
+          ],
+          "roleInBeat": "汉哀帝丞相，日食后上封事痛陈董贤起第赐田二千余顷、破坏均田之弊（精确绑定丞相嘉、臣嘉，免误连申屠嘉及嘉美、嘉瑞）"
+        },
+        {
+          "personId": "zhao_ji_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "帝太后"
+          ],
+          "roleInBeat": "消歧屏蔽：防范「帝太后」误连秦庄襄王后赵姬"
+        },
+        {
+          "personId": "dong_gong",
+          "surfaceForms": [],
+          "excludeForms": [
+            "董公"
+          ],
+          "roleInBeat": "消歧屏蔽：防范「董公」误连秦末汉初隐士董公"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后"
+          ],
+          "roleInBeat": "孝元皇后王政君，哀帝征王莽、王仁还京师侍奉太皇太后，后又为鲍宣、王莽等所依"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "皇太太后",
+            "傅太后"
+          ],
+          "roleInBeat": "元帝傅昭仪、哀帝祖母，正月丁巳崩，合葬渭陵称孝元傅皇后"
+        },
+        {
+          "personId": "dong_xian",
+          "surfaceForms": [
+            "董贤",
+            "高安侯贤"
+          ],
+          "roleInBeat": "驸马都尉、高安侯，起官寺上林、治大第北阙并赐田二千余顷，因日食沮傅晏等谋而益专宠"
+        }
+      ]
+    },
+    "tj_v035_b02": {
+      "eraLabel": "汉哀帝元寿元年 · 王嘉死狱与董贤拜相",
+      "title": "王嘉封还益封董贤诏书呕血死狱、孔光复相卑事董贤、丁明免而年二十二董贤拜大司马、帝戏言禅贤与王闳直谏",
+      "shortTitle": "王嘉死狱·董贤拜相",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "新野",
+          "resolvedCoord": [
+            112.36,
+            32.52
+          ],
+          "status": "verified",
+          "coord": [
+            112.36,
+            32.52
+          ],
+          "modern": "今河南新野（王嘉封新甫侯，国于南阳新野）"
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified",
+          "coord": [
+            113.24,
+            35.22
+          ],
+          "modern": "今河南焦作武陟一带（傅氏本河内温人，侍中傅嘉免归故郡）"
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ],
+          "modern": "今山东菏泽定陶（韦赏故为定陶太傅，十一月拜大司马旋卒）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东泰安东平（王嘉前荐疑东平王云狱之梁相等，因以触怒哀帝下狱）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_wangjia_2",
+          "label": "王嘉死狱·年二十二董贤拜大司马",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "王嘉封还益封董贤诏书，帝怒以荐梁相等罪召诣都船诏狱，嘉不食呕血死。旋复孔光为相，卑迎董贤；免丁明，十二月以年二十二之董贤为大司马、卫将军，哀帝酒酣欲法尧禅舜，王闳正言力谏。"
+        },
+        {
+          "id": "patch_dongping_yun_case_2",
+          "label": "东平王云旧狱牵连王嘉",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "东平",
+          "radiusKm": 60,
+          "note": "前廷尉梁相等治东平王刘云狱疑其冤、欲移长安公卿复治，坐顾望免；王嘉在大赦后疏荐相等为国惜才，遂成下狱致死之由。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "新野",
+          "label": "收王嘉丞相新甫侯印绶"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "河内",
+          "label": "免傅嘉庶人归故郡河内"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "东平",
+          "toPlace": "长安",
+          "label": "东平王云冤狱旧案发难"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "票骑将军",
+            "骠骑将军"
+          ],
+          "roleInBeat": "消歧屏蔽：防止票骑/骠骑将军误连霍去病"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "王嘉",
+            "臣嘉",
+            "嘉"
+          ],
+          "excludeForms": [
+            "傅嘉"
+          ],
+          "roleInBeat": "丞相、新甫侯，封还益封董贤诏书，拒引决而装出诣廷尉诏狱，不食呕血而死；并屏蔽侍中傅嘉"
+        },
+        {
+          "personId": "zhao_ji_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "帝太后"
+          ],
+          "roleInBeat": "消歧屏蔽：防范「帝太后」误连秦赵姬"
+        },
+        {
+          "personId": "dong_gong",
+          "surfaceForms": [],
+          "excludeForms": [
+            "董公"
+          ],
+          "roleInBeat": "消歧屏蔽：萧咸谓王闳「董公为大司马」指董贤（亦防误连汉初董公及董恭）"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后"
+          ],
+          "roleInBeat": "孝元皇后王政君，托傅太后遗诏益贤户，后为王闳向哀帝谢罪召还"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "傅太后",
+            "永信太后"
+          ],
+          "roleInBeat": "已崩傅太后，哀帝托其遗诏令增董贤户及赐三侯国"
+        },
+        {
+          "personId": "dong_xian",
+          "surfaceForms": [
+            "董贤",
+            "高安侯"
+          ],
+          "roleInBeat": "年二十二拜大司马、卫将军，册文用「允执其中」，孔光迎谒甚谨，权与人主侔"
+        }
+      ]
+    },
+    "tj_v035_b03": {
+      "eraLabel": "汉哀帝元寿二年",
+      "title": "匈奴单于乌孙大昆弥来朝、六月哀帝崩太皇太后收玺召王莽、董贤自杀、贬诛赵傅丁氏与迎立中山王为平帝",
+      "shortTitle": "哀帝崩·王莽秉政",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "西域都护府",
+          "resolvedCoord": [
+            84.25,
+            41.78
+          ],
+          "status": "verified",
+          "coord": [
+            84.25,
+            41.78
+          ],
+          "modern": "今新疆轮台东北乌垒城（西域五十国佩汉印绶者凡三百七十六人）"
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ],
+          "modern": "今河北定州一带（王舜持节迎中山王刘箕子即位为平帝）"
+        },
+        {
+          "name": "合浦",
+          "resolvedCoord": [
+            109.2,
+            21.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.2,
+            21.66
+          ],
+          "modern": "今广西北海合浦东北（王莽徙傅晏、董恭家族及毋将隆等远戍之地）"
+        },
+        {
+          "name": "红阳",
+          "resolvedCoord": [
+            112.6,
+            33.15
+          ],
+          "status": "verified",
+          "coord": [
+            112.6,
+            33.15
+          ],
+          "modern": "今河南南阳宛城北（红阳侯王立为王莽胁迫遣就国）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_mang_coup_1",
+          "label": "哀帝崩·董贤死·王莽复秉政",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 70,
+          "note": "前1年六月戊午哀帝崩，太皇太后王政君即日收玺绶驰召王莽，收董贤印绶，贤夫妇自杀；莽复为大司马领尚书事，贬废赵飞燕及傅皇后致死，剪除傅丁党与，逐叔父红阳侯立，引王舜、王邑、甄丰、刘秀（刘歆）等为腹心。"
+        },
+        {
+          "id": "patch_zhongshan_pingdi_1",
+          "label": "迎中山王箕子入嗣为汉平帝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "中山",
+          "radiusKm": 65,
+          "note": "七月遣车骑将军王舜与大鸿胪左咸持节迎中山王刘箕子；九月辛酉平帝即位，年九岁，太皇太后临朝而政归王莽。"
+        },
+        {
+          "id": "patch_xiyu_50states_1",
+          "label": "西域五十国佩汉印绶",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "西域都护府",
+          "radiusKm": 130,
+          "note": "是时西域凡五十国，自译长至将相侯王皆佩汉印绶凡三百七十六人；康居、大月氏、安息、罽宾、乌弋以绝远不属都护。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "长安",
+          "label": "乌珠留单于正月入朝长安"
+        },
+        {
+          "faction": "乌孙",
+          "tint": "#8c6239",
+          "fromPlace": "乌孙",
+          "toPlace": "长安",
+          "label": "乌孙大昆弥伊秩靡来朝"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "中山",
+          "toPlace": "长安",
+          "label": "王舜迎中山王箕子入继"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "合浦",
+          "label": "徙傅晏董恭毋将隆等合浦"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "红阳",
+          "label": "王莽胁遣红阳侯王立就国"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_yin",
+          "surfaceForms": [],
+          "excludeForms": [
+            "安阳侯"
+          ],
+          "roleInBeat": "消歧屏蔽：元寿二年安阳侯为车骑将军王舜（王莽从弟），非早薨之王音"
+        },
+        {
+          "personId": "wang_shang_chengdu",
+          "surfaceForms": [],
+          "excludeForms": [
+            "成都侯"
+          ],
+          "roleInBeat": "消歧屏蔽：防范「成都侯」误连成帝朝成都侯王商"
+        },
+        {
+          "personId": "zhao_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "赵太后"
+          ],
+          "roleInBeat": "消歧屏蔽：防范「赵太后」误连战国赵威后"
+        },
+        {
+          "personId": "zhao_feiyan",
+          "surfaceForms": [
+            "皇太后",
+            "孝成皇后"
+          ],
+          "roleInBeat": "成帝皇后赵飞燕，被王莽贬为孝成皇后徙北宫，八月废为庶人就其园自杀"
+        },
+        {
+          "personId": "zhao_hede",
+          "surfaceForms": [
+            "昭仪"
+          ],
+          "roleInBeat": "赵飞燕女弟赵昭仪，诏指前与太后专宠锢寝、残灭继嗣"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后",
+            "太后"
+          ],
+          "roleInBeat": "孝元皇后王政君，哀帝崩日驰入未央宫收玺绶召王莽，九月平帝立而临朝，实受莽胁持"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "定陶共王太后",
+            "故定陶太后",
+            "傅太后"
+          ],
+          "roleInBeat": "已崩傅太后，被王莽贬号为定陶共王母"
+        },
+        {
+          "personId": "ding_taihou",
+          "surfaceForms": [
+            "丁太后",
+            "丁姬"
+          ],
+          "roleInBeat": "已崩丁太后，被王莽贬号曰丁姬"
+        },
+        {
+          "personId": "feng_taihou_yuan",
+          "surfaceForms": [
+            "中山冯太后",
+            "冯太后"
+          ],
+          "roleInBeat": "元帝冯昭仪（中山孝王祖母），王莽借昔年治中山冯太后狱冤案免毋将隆等"
+        },
+        {
+          "personId": "liu_xin_scholar",
+          "surfaceForms": [
+            "刘秀"
+          ],
+          "roleInBeat": "经学家刘歆（建平中改名刘秀），为王莽引为腹心典文章，子刘棻亦受宠幸"
+        },
+        {
+          "personId": "wuzhuliu_chanyu",
+          "surfaceForms": [
+            "单于"
+          ],
+          "roleInBeat": "乌珠留若鞮单于，正月入朝长安，舍蒲陶宫知太岁厌胜之事而不悦"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "王莽",
+            "新都侯",
+            "大司马莽",
+            "莽"
+          ],
+          "roleInBeat": "因哀帝崩骤复大司马秉政，迫杀董贤、贬诛赵傅丁氏并迎立九岁平帝"
+        }
+      ]
+    },
+    "tj_v035_b04": {
+      "eraLabel": "汉平帝元始元年",
+      "title": "元始元年王莽风益州献白雉受号安汉公、分封东平中山宗室、禁外戚卫氏入京并罢申屠刚、封周公孔子后与置十三州农官",
+      "shortTitle": "公元元年·莽号安汉公",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南昆明晋宁一带（王莽风益州令塞外蛮夷自称越裳氏重译献白雉）"
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ],
+          "modern": "今河北定州（平帝母卫姬及舅卫宝等留居中山，不得至京师；复立成都为中山王）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东泰安东平（复立故东平王刘云太子开明为王）"
+        },
+        {
+          "name": "广阳",
+          "resolvedCoord": [
+            116.32,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            116.32,
+            39.88
+          ],
+          "modern": "甄丰封广阳侯（胡注据《恩泽侯表》在南阳）"
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ],
+          "modern": "今河南南阳（褒鲁侯公子宽食邑南阳郡）"
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            35.38
+          ],
+          "modern": "今山东济宁金乡西北（褒成侯孔均食邑山阳瑕丘）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_anhan_1",
+          "label": "公元元年·王莽受号安汉公",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "公元1年（元始元年）春正月，群臣借越裳白雉之瑞盛颂王莽比周公，二月拜太傅、号安汉公（辞益封而倍俸赐），以孔光为太师、王舜为太保、甄丰为少傅，并考问天下初除奏事吏，权与人主侔。"
+        },
+        {
+          "id": "patch_yizhou_baizhi_1",
+          "label": "风益州塞外献越裳白雉",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "益州",
+          "radiusKm": 80,
+          "note": "王莽自比周公辅成王，乃密风益州令塞外蛮夷自称越裳氏重译献白雉一、黑雉二，以成周公之瑞。"
+        },
+        {
+          "id": "patch_zhongshan_weishi_1",
+          "label": "留平帝母卫氏居中山不得入京",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "中山",
+          "radiusKm": 65,
+          "note": "六月王莽恐平帝外家卫氏夺权，遣甄丰奉玺绶即拜卫姬为中山孝王后，留卫宝、卫玄等于中山；申屠刚对策请召中山太后入京，被罢归。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "益州",
+          "toPlace": "长安",
+          "label": "益州塞外重译献白雉黑雉"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "中山",
+          "label": "遣甄丰授卫姬玺绶留中山"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "东平",
+          "label": "复立刘开明为东平王"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_yin",
+          "surfaceForms": [],
+          "excludeForms": [
+            "安阳侯"
+          ],
+          "roleInBeat": "消歧屏蔽：元始元年太保、安阳侯为王舜，非王音"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后"
+          ],
+          "excludeForms": [
+            "中山太后"
+          ],
+          "roleInBeat": "太皇太后王政君临朝下诏加封安汉公；并屏蔽「中山太后」（平帝生母卫姬）"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "王莽",
+            "安汉公",
+            "新都侯",
+            "莽"
+          ],
+          "roleInBeat": "受太傅、安汉公号，假谦让而施恩泽、考问除吏并禁绝卫氏外戚入京"
+        }
+      ]
+    },
+    "tj_v035_b05": {
+      "eraLabel": "汉平帝元始二年",
+      "title": "元始二年黄支国献犀牛、越巂上黄龙孙宝谏免、青州旱蝗梅福隐会稽、车师后王姑句与唐兜叛降匈奴旋伏诛及王莽颁四条纳女立后",
+      "shortTitle": "黄支献犀·西域四条",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "南海",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified",
+          "coord": [
+            113.261,
+            23.131
+          ],
+          "modern": "今广东广州一带（黄支国在南海中，去京师三万里，春献犀牛）"
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified",
+          "coord": [
+            102.26,
+            27.89
+          ],
+          "modern": "今四川西昌（越巂郡奏上黄龙游江中）"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified",
+          "coord": [
+            118.471,
+            36.701
+          ],
+          "modern": "今山东青州一带（郡国大旱蝗，青州尤甚）"
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            37.07
+          ],
+          "modern": "今河北平乡西南（六月陨石于巨鹿二）"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified",
+          "coord": [
+            120.58,
+            30
+          ],
+          "modern": "今浙江绍兴（梅福知王莽必篡，弃妻子隐于会稽吴市）"
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ],
+          "modern": "今新疆吐鲁番交河及吉木萨尔一带（车师后王姑句怨戊己校尉徐普开新道而突走匈奴）"
+        },
+        {
+          "name": "玉门",
+          "resolvedCoord": [
+            93.86,
+            40.35
+          ],
+          "status": "verified",
+          "coord": [
+            93.86,
+            40.35
+          ],
+          "modern": "今甘肃敦煌西北小方盘城（去胡来王唐兜东守玉门关不内，亡降匈奴）"
+        },
+        {
+          "name": "西域都护府",
+          "resolvedCoord": [
+            84.25,
+            41.78
+          ],
+          "status": "verified",
+          "coord": [
+            84.25,
+            41.78
+          ],
+          "modern": "今新疆轮台乌垒城（都护但钦不时救唐兜，致其怨叛）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "乌桓",
+          "resolvedCoord": [
+            119.8,
+            42.8
+          ],
+          "status": "verified",
+          "coord": [
+            119.8,
+            42.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_mang_girl_2",
+          "label": "斩姑句唐兜·王莽聘女立后",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "王莽于长安会西域诸王陈军斩姑句、唐兜；又献田宅起五里居贫民，终以公卿诸生守阙请愿，令采己女为平帝皇后以固权。"
+        },
+        {
+          "id": "patch_qingzhou_drought_2",
+          "label": "郡国大旱蝗·青州尤甚",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "青州",
+          "radiusKm": 90,
+          "note": "元始二年郡国大旱、蝗，青州尤甚，民多流亡；王莽阳素食损膳并上书献钱田助赈以邀民誉。"
+        },
+        {
+          "id": "patch_cheshi_yumen_2",
+          "label": "车师姑句与唐兜叛降匈奴",
+          "fromFaction": "西域",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 85,
+          "note": "戊己校尉徐普欲开新道通玉门关，系车师后王姑句，姑句突高昌壁奔匈奴；去胡来王唐兜为赤水羌所困，都护但钦不救，东守玉门关不内亦降匈奴。"
+        },
+        {
+          "id": "patch_xiongnu_fourrules_2",
+          "label": "单于奉四条·囊知牙斯改单名知",
+          "fromFaction": "匈奴",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 95,
+          "note": "乌珠留单于遣王昭君女须卜居次云入侍太后，复因汉使韩隆责让而执还姑句、唐兜；王莽遣王骏等班不得受降「四条」，并风单于囊知牙斯更单名「知」。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "南海",
+          "toPlace": "长安",
+          "label": "黄支国经南海献犀牛"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "越巂",
+          "toPlace": "长安",
+          "label": "越巂郡奏上黄龙游江中"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "车师",
+          "toPlace": "漠北单于庭",
+          "label": "车师姑句突围降匈奴"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "玉门",
+          "toPlace": "漠北单于庭",
+          "label": "唐兜守玉门不内降匈奴"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#2f6f8e",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "长安",
+          "label": "单于执还二虏并遣云入侍"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "王骏等班四条谕单于更名"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_yin",
+          "surfaceForms": [],
+          "excludeForms": [
+            "安阳侯"
+          ],
+          "roleInBeat": "消歧屏蔽：防范「安阳侯」误连王音"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "太皇太后王政君，被王莽饰素食、献瑞与公卿守阙请愿所惑，终听采莽女为平帝后"
+        },
+        {
+          "personId": "wuzhuliu_chanyu",
+          "surfaceForms": [
+            "单于",
+            "囊知牙斯"
+          ],
+          "roleInBeat": "乌珠留若鞮单于，遣王昭君女须卜居次云入侍、执还姑句唐兜，从莽风旨奉四条并更单名「知」"
+        },
+        {
+          "personId": "wang_mang",
+          "surfaceForms": [
+            "王莽",
+            "安汉公",
+            "莽"
+          ],
+          "roleInBeat": "厚遗黄支耀威德、佯素食赈灾、诛姑句唐兜班四条于匈奴，并促公卿诸生请立己女为后"
+        }
+      ]
+    }
+  }
+}
