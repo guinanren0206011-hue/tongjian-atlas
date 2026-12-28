@@ -2970,10 +2970,18 @@
     }
     state.personRegistry = nextMap;
 
-    // Re-highlight current beat cleanly without resetting scrollTop or moving map camera
+    // Re-highlight current beat cleanly without resetting scrollTop, open paragraph translations, or moving map camera
     const beat = state.beats[state.currentIndex];
     if (beat && state.els.classicalBody) {
       const prevScroll = state.els.readerScroll ? state.els.readerScroll.scrollTop : 0;
+      const openParaIndices = [];
+      if (!state.translationExpanded && typeof state.els.classicalBody.querySelectorAll === 'function') {
+        const openBtns = state.els.classicalBody.querySelectorAll('.tj-para-trans-btn.is-open[data-para-idx]');
+        for (let i = 0; i < openBtns.length; i++) {
+          const idx = openBtns[i].getAttribute('data-para-idx');
+          if (idx !== null) openParaIndices.push(idx);
+        }
+      }
       const personConfig = buildBeatPersonMatchers(beat, state.personRegistry);
       const rendered = renderInterleavedBodyHtml(beat.segments, beat.places, beat.translation, {
         expandAll: state.translationExpanded,
@@ -2982,6 +2990,16 @@
       });
       state.currentNotes = rendered.notes;
       state.els.classicalBody.innerHTML = rendered.html;
+      if (openParaIndices.length > 0 && typeof state.els.classicalBody.querySelector === 'function') {
+        for (let i = 0; i < openParaIndices.length; i++) {
+          const btn = state.els.classicalBody.querySelector(
+            `.tj-para-trans-btn[data-para-idx="${openParaIndices[i]}"]`
+          );
+          if (btn && btn.getAttribute('aria-expanded') !== 'true') {
+            toggleSingleParagraphTranslation(btn);
+          }
+        }
+      }
       if (state.els.metaSection) state.els.metaSection.innerHTML = renderMetaHtml(beat, rendered.matchedPersons);
       if (state.els.readerScroll) state.els.readerScroll.scrollTop = prevScroll;
     }

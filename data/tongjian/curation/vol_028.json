@@ -1,0 +1,1644 @@
+{
+  "volume": 28,
+  "title": "汉纪二十",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "杜陵": [
+      109.02,
+      34.18
+    ],
+    "东郡": [
+      114.82,
+      35.42
+    ],
+    "平恩": [
+      115.17,
+      36.81
+    ],
+    "琅邪": [
+      119.92,
+      35.65
+    ],
+    "齐": [
+      118.351,
+      36.821
+    ],
+    "云中": [
+      111.201,
+      40.251
+    ],
+    "五原": [
+      109.84,
+      40.66
+    ],
+    "光禄塞": [
+      109.85,
+      41.25
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "甘泉": [
+      108.55,
+      34.97
+    ],
+    "会稽": [
+      120.58,
+      30
+    ],
+    "陇西": [
+      103.861,
+      35.381
+    ],
+    "清河": [
+      115.67,
+      37.07
+    ],
+    "广陵": [
+      119.41,
+      32.41
+    ],
+    "太原": [
+      112.551,
+      37.871
+    ],
+    "鲁": [
+      116.99,
+      35.6
+    ],
+    "南越": [
+      113.261,
+      23.131
+    ],
+    "珠崖": [
+      110.35,
+      20.02
+    ],
+    "山南": [
+      109.52,
+      18.45
+    ],
+    "儋耳": [
+      109.577,
+      19.521
+    ],
+    "朔方": [
+      107.45,
+      40.75
+    ],
+    "茂陵": [
+      108.57,
+      34.34
+    ],
+    "长沙": [
+      112.941,
+      28.231
+    ],
+    "河东": [
+      110.88,
+      35.02
+    ],
+    "汾阴": [
+      110.45,
+      35.36
+    ],
+    "雍": [
+      107.39,
+      34.48
+    ],
+    "北假": [
+      108.45,
+      40.92
+    ],
+    "东海": [
+      118.35,
+      34.62
+    ],
+    "坚昆": [
+      91.4,
+      53.7
+    ],
+    "康居": [
+      68.25,
+      43.3
+    ],
+    "乌孙": [
+      78.39,
+      42.42
+    ],
+    "赤谷城": [
+      78.39,
+      42.49
+    ],
+    "槐里": [
+      108.53,
+      34.28
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ],
+    "漠北单于庭": [
+      104.8,
+      46.8
+    ],
+    "首阳": [
+      104.21,
+      35.14
+    ],
+    "临洮": [
+      104.04,
+      34.44
+    ],
+    "白石": [
+      103.18,
+      35.58
+    ],
+    "定襄": [
+      111.82,
+      40.38
+    ],
+    "弋阳": [
+      115.05,
+      32.13
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v028_b01",
+      "year": -48,
+      "eraLabel": "汉元帝初元元年",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v028_b02",
+      "year": -47,
+      "eraLabel": "汉元帝初元二年 · 恭显构陷望之",
+      "paraRange": [
+        0,
+        17
+      ],
+      "trRange": [
+        0,
+        17
+      ]
+    },
+    {
+      "id": "tj_v028_b03",
+      "year": -47,
+      "eraLabel": "汉元帝初元二年 · 石显专政与罢珠崖议",
+      "paraRange": [
+        17,
+        19
+      ],
+      "trRange": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "tj_v028_b04",
+      "year": -46,
+      "eraLabel": "汉元帝初元三年",
+      "paraRange": [
+        0,
+        6
+      ],
+      "trRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v028_b05",
+      "year": -45,
+      "eraLabel": "汉元帝初元四年",
+      "paraRange": [
+        0,
+        1
+      ],
+      "trRange": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "tj_v028_b06",
+      "year": -44,
+      "eraLabel": "汉元帝初元五年",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v028_b07",
+      "year": -43,
+      "eraLabel": "汉元帝永光元年",
+      "paraRange": [
+        0,
+        16
+      ],
+      "trRange": [
+        0,
+        16
+      ]
+    },
+    {
+      "id": "tj_v028_b08",
+      "year": -42,
+      "eraLabel": "汉元帝永光二年",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v028_b01": {
+      "eraLabel": "汉元帝初元元年",
+      "title": "葬孝宣皇帝于杜陵、立皇后王政君封王禁阳平侯与许嘉平恩侯、关东大水振贫、贡禹进谏节俭、云中五原转谷济呼韩邪及初置戊己校尉屯田车师",
+      "shortTitle": "元帝即位·屯田车师",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "杜陵",
+          "resolvedCoord": [
+            109.02,
+            34.18
+          ],
+          "status": "verified",
+          "coord": [
+            109.02,
+            34.18
+          ]
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified",
+          "coord": [
+            114.82,
+            35.42
+          ]
+        },
+        {
+          "name": "平恩",
+          "resolvedCoord": [
+            115.17,
+            36.81
+          ],
+          "status": "verified",
+          "coord": [
+            115.17,
+            36.81
+          ],
+          "modern": "今河北邯郸市曲周县、邱县一带（西汉平恩侯国，初元元年封许嘉为平恩侯）"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified",
+          "coord": [
+            119.92,
+            35.65
+          ]
+        },
+        {
+          "name": "齐",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        },
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified",
+          "coord": [
+            111.201,
+            40.251
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "光禄塞",
+          "resolvedCoord": [
+            109.85,
+            41.25
+          ],
+          "status": "verified",
+          "coord": [
+            109.85,
+            41.25
+          ],
+          "modern": "今内蒙古包头市固阳县西北阴山一线（汉太初三年徐自为所筑受降要塞）"
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yuandi_accession_48",
+          "label": "立后王政君·罢宫馆减马",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "前48年三月丙午立皇后王氏（王政君），封父王禁为阳平侯、外祖族子许嘉为平恩侯；以公田苑囿振业贫民。征琅邪贡禹为谏大夫，禹陈说减乘舆器物、放归后宫及陵园女、罢齐三服官之奢，元帝纳之，下诏勿缮治希御幸宫馆并减太仆食马、水衡肉兽。司马光《臣光曰》讥禹不言元帝优柔不断、谗佞用权之大患。"
+        },
+        {
+          "id": "patch_duling_burial_48",
+          "label": "正月辛丑葬宣帝于杜陵",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "杜陵",
+          "radiusKm": 40,
+          "note": "初元元年正月辛丑，距宣帝崩逝二十八日，奉葬孝宣皇帝于长安南五十里之杜陵，大赦天下。"
+        },
+        {
+          "id": "patch_guandong_flood_48",
+          "label": "关东十一郡大水转谷赈饥",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "齐",
+          "radiusKm": 95,
+          "note": "夏六月民疾疫，太官损膳、减乐府员、省苑马以振困乏；是岁关东郡国十一大水成灾，民饥甚至人相食，朝廷转调旁郡钱谷相救。"
+        },
+        {
+          "id": "patch_cheshi_tuntian_48",
+          "label": "初置戊己校尉屯田车师",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 75,
+          "note": "宣帝元康二年曾以车师地予匈奴；今因呼韩邪单于款附，汉廷初置戊己校尉，率卒屯田车师故地以控扼西域北道。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "东郡",
+          "label": "封后父王禁为阳平侯"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "琅邪",
+          "toPlace": "长安",
+          "label": "征琅邪贡禹入京陈节俭"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "云中",
+          "toPlace": "光禄塞",
+          "label": "云中五原转谷济呼韩邪"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "车师",
+          "label": "遣戊己校尉屯田车师地"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_huanghou_jing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "皇后王氏"
+          ],
+          "roleInBeat": "消歧屏蔽：本年三月丙午所立「皇后王氏」为汉元帝皇后王政君（后父王禁封阳平侯），非汉景帝皇后王娡"
+        }
+      ]
+    },
+    "tj_v028_b02": {
+      "eraLabel": "汉元帝初元二年 · 恭显构陷望之",
+      "title": "萧望之周堪刘更生建白罢中书宦官、史高弘恭石显勾结郑朋华龙两度构陷、立子骜为皇太子、陇西地震与齐地饥、萧望之被围第饮鸩自杀",
+      "shortTitle": "恭显构陷·望之饮鸩",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "杜陵",
+          "resolvedCoord": [
+            109.02,
+            34.18
+          ],
+          "status": "verified",
+          "coord": [
+            109.02,
+            34.18
+          ]
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified",
+          "coord": [
+            120.58,
+            30
+          ]
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified",
+          "coord": [
+            103.861,
+            35.381
+          ]
+        },
+        {
+          "name": "清河",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ]
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified",
+          "coord": [
+            119.41,
+            32.41
+          ]
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified",
+          "coord": [
+            112.551,
+            37.871
+          ]
+        },
+        {
+          "name": "齐",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified",
+          "coord": [
+            116.99,
+            35.6
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_gongxian_changan_47",
+          "label": "恭显史高擅权·更生下狱",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "前将军萧望之、光禄大夫周堪与刘更生、金敞欲以古制匡政并请罢中书宦官，与领尚书事史高及中书令弘恭、仆射石显决裂。恭、显唆使郑朋、华龙诬告，诈令「召致廷尉」收狱，借史高言免望之、堪、更生为庶人；秋复征堪、更生为中郎，更生使其外亲上变事直指地震由恭等擅权所致，复遭考掠下狱免官。"
+        },
+        {
+          "id": "patch_wangzhi_duling_47",
+          "label": "围第逼胁·萧望之饮鸩",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "杜陵",
+          "radiusKm": 40,
+          "note": "夏四月立皇子刘骜为皇太子，赐望之关内侯；元帝仍欲相望之，会望之子萧伋上书讼冤，石显等以「屈之牢狱塞其怏怏心」诱骗元帝可其奏，冬十二月急令太常发执金吾车骑驰围萧望之杜陵私第。望之采门下生鲁人朱云言，呼其字「游，趣和药来」饮鸩自裁，元帝哭而不能诛恭、显。"
+        },
+        {
+          "id": "patch_longxi_quake_47",
+          "label": "二月陇西大震压杀民众",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "陇西",
+          "radiusKm": 75,
+          "note": "二月戊午陇西郡发生强烈地震，毁坏城郭屋室，压死民众甚众；秋七月己酉京畿一带再次地震。"
+        },
+        {
+          "id": "patch_qi_famine_47",
+          "label": "关东大饥·齐地人相食",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "齐",
+          "radiusKm": 85,
+          "note": "承上年大水余殃，本年关东再发大饥荒，齐地灾情尤烈，出现人相食惨状。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月上幸甘泉宫郊泰畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "清河",
+          "label": "二月立皇弟刘竟为清河王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "广陵",
+          "label": "三月复立刘霸为广陵王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "太原",
+          "toPlace": "长安",
+          "label": "征太原守张敞途病卒"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8f3a2e",
+          "fromPlace": "会稽",
+          "toPlace": "长安",
+          "label": "会稽郑朋附许史陷望之"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v028_b03": {
+      "eraLabel": "汉元帝初元二年 · 石显专政与罢珠崖议",
+      "title": "弘恭病死而石显迁中书令独专朝政、珠崖山南县连年反叛、待诏贾捐之抗疏陈利害力主弃珠崖恤关东、丞相于定国附议而元帝从之",
+      "shortTitle": "石显专政·议罢珠崖",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "南越",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified",
+          "coord": [
+            113.261,
+            23.131
+          ]
+        },
+        {
+          "name": "珠崖",
+          "resolvedCoord": [
+            110.35,
+            20.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.35,
+            20.02
+          ],
+          "modern": "今海南省海口市琼山区东南（汉武帝元鼎六年所置珠崖郡治所）"
+        },
+        {
+          "name": "山南",
+          "resolvedCoord": [
+            109.52,
+            18.45
+          ],
+          "status": "verified",
+          "coord": [
+            109.52,
+            18.45
+          ],
+          "modern": "今海南省五指山/黎母山以南三亚、保亭一带（汉珠崖郡山南县）"
+        },
+        {
+          "name": "儋耳",
+          "resolvedCoord": [
+            109.577,
+            19.521
+          ],
+          "status": "verified",
+          "coord": [
+            109.577,
+            19.521
+          ]
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.45,
+            40.75
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shixian_zhongshu_47",
+          "label": "弘恭病死·石显任中书令",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "萧望之既死，是岁弘恭病卒，石显正式升任中书令，独掌枢机，内结许、史外戚，专横益甚。"
+        },
+        {
+          "id": "patch_zhuya_revolt_47",
+          "label": "珠崖连年叛·贾捐之议弃",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "珠崖",
+          "radiusKm": 80,
+          "note": "初元元年珠崖山南县反，诸县更叛连年不定。元帝欲大发军，待诏贾捐之（贾谊曾孙）上疏极陈暴师远征、雾露毒蛇及关东饥困卖妻卖子之危，主张「非冠带之国，皆可且无以为」，专以救恤关东为念；丞相于定国历数前役护军校尉十一人仅存二人、死者万人以上、费钱三万万余而未能尽降，赞同捐之议，元帝从之。"
+        },
+        {
+          "id": "patch_daner_merged_47",
+          "label": "儋耳旧并珠崖隔海阻绝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "儋耳",
+          "radiusKm": 55,
+          "note": "武帝灭南越后在海中洲置珠崖、儋耳二郡（昭帝始元五年已并儋耳入珠崖），二十余年间六反、宣帝时再反，吏卒多侵陵而民情隔绝难驯。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "南越",
+          "label": "昔平南越置海岛二郡"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "珠崖",
+          "label": "连年渡海讨珠崖山南叛"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v028_b04": {
+      "eraLabel": "汉元帝初元三年",
+      "title": "春诏罢珠崖郡许慕义者内属、茂陵白鹤馆灾大赦、夏旱、立长沙炀王弟宗为王、纳贡禹言罢甘泉建章宫卫令就农、复擢周堪张猛",
+      "shortTitle": "诏罢珠崖·宽减宫卫",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "珠崖",
+          "resolvedCoord": [
+            110.35,
+            20.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.35,
+            20.02
+          ],
+          "modern": "今海南省海口市琼山区东南（汉武帝元鼎六年所置珠崖郡治所）"
+        },
+        {
+          "name": "茂陵",
+          "resolvedCoord": [
+            108.57,
+            34.34
+          ],
+          "status": "verified",
+          "coord": [
+            108.57,
+            34.34
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified",
+          "coord": [
+            112.941,
+            28.231
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhuya_abolished_46",
+          "label": "诏罢珠崖郡许慕义内属",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "珠崖",
+          "radiusKm": 85,
+          "note": "春，元帝采纳贾捐之、于定国之议下诏：以万民饥饿之危重于远蛮不讨，正式撤销珠崖郡；当地民众慕义愿内属者便处安置，不愿者勿强求。"
+        },
+        {
+          "id": "patch_maoling_fire_46",
+          "label": "茂陵白鹤馆灾大赦天下",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "茂陵",
+          "radiusKm": 45,
+          "note": "夏四月乙未晦，武帝茂陵旁白鹤馆发生火灾，元帝以灾异大赦天下；是夏天下旱。"
+        },
+        {
+          "id": "patch_changan_kanmeng_46",
+          "label": "周堪张猛复起·罢宫卫",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "六月采长信少府贡禹奏言，罢甘泉宫、建章宫卫士令就农，并令百官条奏省费。是岁复擢周堪为光禄勋，堪弟子张猛（张骞之孙）为光禄大夫、给事中，大见信任。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "珠崖",
+          "label": "春诏弃珠崖郡不强征蛮"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "长沙",
+          "label": "立长沙炀王弟刘宗嗣封"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "甘泉",
+          "toPlace": "长安",
+          "label": "罢甘泉建章宫卫令就农"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v028_b05": {
+      "eraLabel": "汉元帝初元四年",
+      "title": "春正月上行幸甘泉郊泰畤、三月行幸河东祠后土并赦汾阴徒",
+      "shortTitle": "幸甘泉·河东祠后土",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.88,
+            35.02
+          ]
+        },
+        {
+          "name": "汾阴",
+          "resolvedCoord": [
+            110.45,
+            35.36
+          ],
+          "status": "verified",
+          "coord": [
+            110.45,
+            35.36
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_ganquan_jiao_45",
+          "label": "正月幸甘泉郊祀泰畤",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "甘泉",
+          "radiusKm": 50,
+          "note": "初元四年春正月，汉元帝北幸甘泉宫，依汉制郊祀泰畤天神。"
+        },
+        {
+          "id": "patch_fenyin_houtu_45",
+          "label": "三月祠后土赦汾阴刑徒",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "汾阴",
+          "radiusKm": 55,
+          "note": "春三月，元帝东幸河东郡，赴汾阴后土祠行祭地大礼，并赦免当地服役刑徒。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月北巡甘泉宫郊祭"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "甘泉",
+          "toPlace": "河东",
+          "label": "三月东渡黄河巡幸河东"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "河东",
+          "toPlace": "汾阴",
+          "label": "赴汾阴祠后土大赦刑徒"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v028_b06": {
+      "eraLabel": "汉元帝初元五年",
+      "title": "封周承休侯、幸雍祠五畤、用贡禹言罢齐三服官北假田官盐铁官及常平仓并省刑七十余事、贡禹卒、郅支单于怒杀汉使谷吉并西迁康居击乌孙",
+      "shortTitle": "谷吉殉节·郅支西迁",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "齐",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        },
+        {
+          "name": "北假",
+          "resolvedCoord": [
+            108.45,
+            40.92
+          ],
+          "status": "verified",
+          "coord": [
+            108.45,
+            40.92
+          ],
+          "modern": "今内蒙古巴彦淖尔五原至乌拉特前旗黄河故道北岸一带（秦汉北假屯田之所）"
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "坚昆",
+          "resolvedCoord": [
+            91.4,
+            53.7
+          ],
+          "status": "verified",
+          "coord": [
+            91.4,
+            53.7
+          ],
+          "modern": "今叶尼塞河上游米努辛斯克盆地一带（郅支单于初元五年所居王庭）"
+        },
+        {
+          "name": "康居",
+          "resolvedCoord": [
+            68.25,
+            43.3
+          ],
+          "status": "verified",
+          "coord": [
+            68.25,
+            43.3
+          ],
+          "modern": "今锡尔河中游塔什干至奇姆肯特一带（西域强国康居王庭所在）"
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "赤谷城",
+          "resolvedCoord": [
+            78.39,
+            42.49
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.49
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_reform_44",
+          "label": "罢盐铁常平仓·谷吉请行",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "初元五年春封周后为周承休侯，上幸雍祠五畤；采贡禹等儒臣议罢角抵、齐三服官、北假田官、盐铁官与常平仓，广太学博士弟子员、通一经者皆复，省刑罚七十余事；六月贡禹为御史大夫，冬十二月卒以薛广德代之。是岁郅支单于求侍子，贡禹、匡衡皆以为勿送过塞，独卫司马谷吉愿护送至庭以全信义。"
+        },
+        {
+          "id": "patch_jiankun_guji_44",
+          "label": "郅支居坚昆怒杀使者谷吉",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "坚昆",
+          "radiusKm": 85,
+          "note": "郅支单于怨汉独拥护呼韩邪、先困辱汉使江乃始，及卫司马谷吉送其侍子远抵坚昆王庭，郅支竟怒杀谷吉等；自知负汉且畏呼韩邪益强，遂决意西徙。"
+        },
+        {
+          "id": "patch_kangju_zhizhi_44",
+          "label": "康居迎郅支联姻倚威",
+          "fromFaction": "康居",
+          "toFaction": "匈奴",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "康居",
+          "radiusKm": 95,
+          "note": "康居王数困于乌孙，遣使赴坚昆迎郅支居东边共图乌孙；郅支引众西迁中寒道死，余仅三千人抵康居，与康居王互相嫁女结姻，康居欲倚其威以胁西域诸国。"
+        },
+        {
+          "id": "patch_wusun_chigu_44",
+          "label": "郅支借兵破乌孙赤谷城",
+          "fromFaction": "乌孙",
+          "toFaction": "匈奴",
+          "tint": "#8f6b32",
+          "mode": "halo",
+          "centerPlace": "赤谷城",
+          "radiusKm": 75,
+          "note": "郅支既结康居，数借兵攻伐宿敌乌孙，长驱深入至乌孙都城赤谷城，杀掠民人、驱畜产而去，乌孙不敢追击，西边空虚不居（胡注引《陈汤传》作且千里）。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "雍",
+          "label": "元帝西幸雍地祭祀五畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "坚昆",
+          "label": "卫司马谷吉送侍子至庭"
+        },
+        {
+          "faction": "康居",
+          "tint": "#3a7a6d",
+          "fromPlace": "康居",
+          "toPlace": "坚昆",
+          "label": "康居遣使至坚昆结郅支"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "坚昆",
+          "toPlace": "康居",
+          "label": "郅支引兵西迁冻馁至康居"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "康居",
+          "toPlace": "赤谷城",
+          "label": "郅支借康居兵攻乌孙赤谷"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v028_b07": {
+      "eraLabel": "汉元帝永光元年",
+      "title": "薛广德两谏元帝、陨霜大饥于定国史高薛广德三相乞骸、孔霸让相、石显构贬周堪张猛并诛杀贾捐之、徙清河王竟为中山王与呼韩邪单于北归王庭",
+      "shortTitle": "三相乞骸·呼韩北归",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.88,
+            35.02
+          ]
+        },
+        {
+          "name": "槐里",
+          "resolvedCoord": [
+            108.53,
+            34.28
+          ],
+          "status": "verified",
+          "coord": [
+            108.53,
+            34.28
+          ]
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified",
+          "coord": [
+            119.92,
+            35.65
+          ]
+        },
+        {
+          "name": "清河",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ]
+        },
+        {
+          "name": "光禄塞",
+          "resolvedCoord": [
+            109.85,
+            41.25
+          ],
+          "status": "verified",
+          "coord": [
+            109.85,
+            41.25
+          ],
+          "modern": "今内蒙古包头市固阳县西北阴山一线（汉太初三年徐自为所筑受降要塞）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_sanxiang_qihai_43",
+          "label": "霜杀稼大饥·三相乞骸骨",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "永光元年春薛广德谏止甘泉射猎，秋酎祭复联合张猛谏元帝舍楼船从渭桥；九月陨霜杀稼天下大饥，丞相于定国、大司马史高、御史大夫薛广德俱以灾异乞骸骨，韦玄成代为御史大夫、王接为车骑将军、帝师孔霸辞相位。"
+        },
+        {
+          "id": "patch_kanmeng_demoted_43",
+          "label": "周堪贬河东·石显害捐之",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "河东",
+          "radiusKm": 55,
+          "note": "石显忌周堪、张猛，刘更生上书痛陈「出令如反汗，用贤如转石，去佞如拔山」之弊；杨兴迎合上意、城门校尉诸葛丰反戈告堪猛，元帝免丰为庶人而左迁周堪为河东太守、张猛为槐里令。贾捐之与杨兴互为荐奏并欲迎合石显求进，遭石显反告下狱，捐之弃市、兴髡钳为城旦。"
+        },
+        {
+          "id": "patch_huhanye_north_43",
+          "label": "呼韩邪北归庭·匈奴遂定",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#8f6b32",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 95,
+          "note": "呼韩邪单于休养生息日久，民众益盛而塞下禽兽已尽，自恃足以自卫且不复畏惧远遁西域之郅支单于，乃采大臣劝归之议，辞别汉塞北归漠北单于庭，离散匈奴部众渐次归附，其国遂定。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "春正月幸甘泉射猎即还"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "河东",
+          "label": "贬周堪守河东张猛令槐里"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "清河",
+          "toPlace": "中山",
+          "label": "徙清河王刘竟为中山王"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#8f6b32",
+          "fromPlace": "光禄塞",
+          "toPlace": "漠北单于庭",
+          "label": "呼韩邪辞塞北归漠北王庭"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v028_b08": {
+      "eraLabel": "汉元帝永光二年",
+      "title": "韦玄成相、郑弘御史大夫、日食频赦匡衡上疏陈教化并荀悦赦论、陇西羌彡姐旁种反、冯奉世任立韩昌任千秋合兵六万余大破羌虏",
+      "shortTitle": "匡衡上疏·奉世破羌",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified",
+          "coord": [
+            103.861,
+            35.381
+          ]
+        },
+        {
+          "name": "首阳",
+          "resolvedCoord": [
+            104.21,
+            35.14
+          ],
+          "status": "verified",
+          "coord": [
+            104.21,
+            35.14
+          ],
+          "modern": "今甘肃省定西市渭源县东北一带（汉陇西郡首阳县，永光二年冯奉世中军所屯）"
+        },
+        {
+          "name": "临洮",
+          "resolvedCoord": [
+            104.04,
+            34.44
+          ],
+          "status": "verified",
+          "coord": [
+            104.04,
+            34.44
+          ]
+        },
+        {
+          "name": "白石",
+          "resolvedCoord": [
+            103.18,
+            35.58
+          ],
+          "status": "verified",
+          "coord": [
+            103.18,
+            35.58
+          ],
+          "modern": "今甘肃省临夏州临夏县西北一带（汉金城郡白石县，永光二年右军任立所屯）"
+        },
+        {
+          "name": "定襄",
+          "resolvedCoord": [
+            111.82,
+            40.38
+          ],
+          "status": "verified",
+          "coord": [
+            111.82,
+            40.38
+          ]
+        },
+        {
+          "name": "弋阳",
+          "resolvedCoord": [
+            115.05,
+            32.13
+          ],
+          "status": "verified",
+          "coord": [
+            115.05,
+            32.13
+          ],
+          "modern": "今河南省信阳市潢川县西（西汉汝南郡弋阳侯国，任千秋封邑）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_kuangheng_remonstrance_42",
+          "label": "日食大赦·匡衡疏陈教化",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "永光二年二月大赦，韦玄成为丞相、郑弘为御史大夫；三月日食、六月复赦。给事中匡衡因灾变上疏指出「朝廷者天下之桢干」，频赦不能止奸而贵在崇礼移俗，迁光禄大夫。荀悦论大赦唯乱世拨乱乃可用，平世数赦则失时宜。"
+        },
+        {
+          "id": "patch_longxi_qiang_42",
+          "label": "彡姐旁种羌反·破两校尉",
+          "fromFaction": "汉",
+          "toFaction": "羌",
+          "tint": "#8f6b32",
+          "mode": "halo",
+          "centerPlace": "陇西",
+          "radiusKm": 85,
+          "note": "秋七月陇西羌彡姐旁种反叛。右将军冯奉世力陈「善用兵者役不再兴、一举疾决」宜发四万，廷臣惜费只遣万二千骑，以奉世为中军屯首阳、典属国任立为右军屯白石、护军都尉韩昌为前军屯临洮；韩昌先遣两校尉战羌，果为众盛之羌兵所破杀。"
+        },
+        {
+          "id": "patch_shouyang_victory_42",
+          "label": "发兵六万大破羌留屯要害",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "首阳",
+          "radiusKm": 70,
+          "note": "奉世具上地形部众之计请增三万六千人，天子遂大发兵六万余人，八月拜太常弋阳侯任千秋为奋武将军助之；十月毕至陇西，十一月并进大破羌虏，斩首数千级，余悉走出塞；定襄太守韩安国募士万人未进闻破而还，乃留屯田备要害处。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "首阳",
+          "label": "冯奉世任中军出屯首阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "首阳",
+          "toPlace": "临洮",
+          "label": "前军韩昌屯临洮战失利"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "陇西",
+          "toPlace": "白石",
+          "label": "右军任立分兵屯守白石"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "陇西",
+          "label": "增兵六万遣任千秋助战"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "定襄",
+          "toPlace": "陇西",
+          "label": "发定襄募士韩安国闻破还"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "han_anguo",
+          "surfaceForms": [],
+          "excludeForms": [
+            "韩安国"
+          ],
+          "roleInBeat": "消歧屏蔽：本年定襄太守、建威将军韩安国另有其人（胡注「自别有此韩安国，非武帝时人也」），非景武朝梁内史韩长孺"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1805 @@
+{
+  "volume": 25,
+  "title": "汉纪十七",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "胶东": [
+      120.22,
+      36.73
+    ],
+    "东海": [
+      118.35,
+      34.62
+    ],
+    "巨鹿": [
+      115.03,
+      37.07
+    ],
+    "涿郡": [
+      115.98,
+      39.48
+    ],
+    "安定": [
+      106.67,
+      35.54
+    ],
+    "蜀": [
+      104.071,
+      30.571
+    ],
+    "武威": [
+      102.64,
+      37.93
+    ],
+    "会稽": [
+      120.58,
+      30
+    ],
+    "渠犂": [
+      86.15,
+      41.76
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "焉耆": [
+      86.57,
+      42.06
+    ],
+    "乌孙": [
+      78.39,
+      42.42
+    ],
+    "漠北单于庭": {
+      "coord": [
+        104.8,
+        46.8
+      ],
+      "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）",
+      "status": "verified"
+    },
+    "山阳": [
+      116.1,
+      35.38
+    ],
+    "济阴": [
+      115.57,
+      35.07
+    ],
+    "广川": [
+      115.69,
+      37.56
+    ],
+    "清河": [
+      115.67,
+      37.07
+    ],
+    "房陵": [
+      110.74,
+      32.06
+    ],
+    "勃海": [
+      116.86,
+      38.3
+    ],
+    "北海郡": [
+      119.08,
+      36.62
+    ],
+    "庐江": [
+      117.28,
+      31.25
+    ],
+    "龟兹": [
+      82.96,
+      41.72
+    ],
+    "泰山": [
+      117.101,
+      36.256
+    ],
+    "陈留": [
+      114.55,
+      34.72
+    ],
+    "彭城": [
+      117.181,
+      34.261
+    ],
+    "泗水": [
+      117.2,
+      34.27
+    ],
+    "平原": [
+      116.43,
+      37.15
+    ],
+    "河东": [
+      110.88,
+      35.02
+    ],
+    "上党": [
+      113.111,
+      36.191
+    ],
+    "伊循": [
+      88.94,
+      39.03
+    ],
+    "鄯善": [
+      89.84,
+      40.52
+    ],
+    "莎车": [
+      77.25,
+      38.42
+    ],
+    "大宛": [
+      71.78,
+      40.38
+    ],
+    "张掖": [
+      100.45,
+      38.93
+    ],
+    "酒泉": [
+      98.51,
+      39.74
+    ],
+    "淮阳": [
+      114.881,
+      33.781
+    ],
+    "渭城": [
+      108.857,
+      34.414
+    ],
+    "济阳": [
+      115.1,
+      34.92
+    ],
+    "海昏": [
+      115.94,
+      29.03
+    ],
+    "北地": [
+      107.64,
+      35.71
+    ],
+    "兰陵": [
+      117.99,
+      34.86
+    ],
+    "颍川": [
+      113.471,
+      34.211
+    ],
+    "许": [
+      113.97,
+      34.03
+    ],
+    "大河": [
+      116.57,
+      35.93
+    ],
+    "河南": [
+      112.451,
+      34.621
+    ],
+    "先零": [
+      101.05,
+      36.65
+    ],
+    "湟中": [
+      101.78,
+      36.62
+    ],
+    "令居": [
+      103.32,
+      36.73
+    ],
+    "敦煌": [
+      94.66,
+      40.14
+    ],
+    "槐里": [
+      108.53,
+      34.28
+    ]
+  },
+  "annals": {
+    "tj_v025_b01": {
+      "eraLabel": "汉宣帝地节三年",
+      "title": "立皇太子刘奭、魏相拜相疏广为太傅、置廷尉平与萧望之上疏、夺霍氏兵权出诸婿及郑吉司马憙屯田渠犂破车师",
+      "shortTitle": "削霍兵权·郑吉破车师",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "胶东",
+          "resolvedCoord": [
+            120.22,
+            36.73
+          ],
+          "status": "verified",
+          "coord": [
+            120.22,
+            36.73
+          ]
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            37.07
+          ]
+        },
+        {
+          "name": "涿郡",
+          "resolvedCoord": [
+            115.98,
+            39.48
+          ],
+          "status": "verified",
+          "coord": [
+            115.98,
+            39.48
+          ]
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified",
+          "coord": [
+            106.67,
+            35.54
+          ]
+        },
+        {
+          "name": "蜀",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ]
+        },
+        {
+          "name": "武威",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified",
+          "coord": [
+            102.64,
+            37.93
+          ]
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified",
+          "coord": [
+            120.58,
+            30
+          ]
+        },
+        {
+          "name": "渠犂",
+          "resolvedCoord": [
+            86.15,
+            41.76
+          ],
+          "status": "verified",
+          "coord": [
+            86.15,
+            41.76
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xuan_centralize_67",
+          "label": "立储拜相削夺霍氏兵权",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "前67年夏四月宣帝立子刘奭为皇太子，五月韦贤致仕，六月魏相拜相、丙吉为御史大夫、疏广疏受傅太子。京师大雨雹、九月地震，萧望之谏一姓专权、路温舒请尚德缓刑，十二月置廷尉平四人。宣帝并外放霍氏诸婿任胜守安定、张朔守蜀郡、王汉守武威，以张安世统两宫卫尉及北军，贬霍禹为无印绶空名大司马。"
+        },
+        {
+          "id": "patch_zhengji_cheshi_67",
+          "label": "郑吉破车师始置三百人田",
+          "fromFaction": "车师",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 85,
+          "note": "车师王乌贵与匈奴联姻，教匈奴遮汉通乌孙道。侍郎郑吉与校尉司马憙率免刑罪人屯田渠犂，发城郭诸国兵万余人合田士千五百人破车师；匈奴援兵不敢前，乌贵奔乌孙，郑吉送其妻子诣长安，并始派吏卒三百人屯田车师故地。"
+        },
+        {
+          "id": "patch_jiaodong_wangcheng_67",
+          "label": "胶东相王成虚增流民蒙赏",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "胶东",
+          "radiusKm": 60,
+          "note": "春三月宣帝以胶东相王成招怀流民自占八万余口，赐爵关内侯、秩中二千石；成卒官后郡国上计吏揭其伪增户口，自是俗吏多为虚名。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "渠犂",
+          "toPlace": "车师",
+          "label": "郑吉司马憙发兵破车师"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "车师",
+          "label": "匈奴发兵争车师不敢前"
+        },
+        {
+          "faction": "车师",
+          "tint": "#c4942b",
+          "fromPlace": "车师",
+          "toPlace": "乌孙",
+          "label": "车师王乌贵轻骑奔乌孙"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "车师",
+          "toPlace": "长安",
+          "label": "郑吉传乌贵妻子诣长安"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "安定",
+          "label": "外放霍婿任胜守安定郡"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "武威",
+          "label": "外放霍孙婿王汉守武威"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "蜀",
+          "label": "外放霍姐夫张朔守蜀郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "既使是唐尧",
+          "即使是唐尧"
+        ],
+        [
+          "薄册",
+          "簿册"
+        ],
+        [
+          "立儿子刘为皇太子",
+          "立儿子刘奭为皇太子"
+        ],
+        [
+          "太子刘的外祖父",
+          "太子刘奭的外祖父"
+        ],
+        [
+          "霍显听说刘被立为太子",
+          "霍显听说刘奭被立为太子"
+        ],
+        [
+          "刘是皇上为平民时生的儿子",
+          "刘奭是皇上为平民时生的儿子"
+        ],
+        [
+          "张塑",
+          "张朔"
+        ],
+        [
+          "触犯法律＊＊，纷纷作乱",
+          "触犯法律，纷纷作乱"
+        ],
+        [
+          "既使是古代以善于",
+          "即使是古代以善于"
+        ],
+        [
+          "既使是在地上画",
+          "即使是在地上画"
+        ],
+        [
+          "校尉司马，",
+          "校尉司马憙，"
+        ],
+        [
+          "郑吉、司马率兵",
+          "郑吉、司马憙率兵"
+        ],
+        [
+          "郑吉、司马便留下",
+          "郑吉、司马憙便留下"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v025_b02": {
+      "eraLabel": "汉宣帝地节四年",
+      "title": "霍禹霍云霍山谋反夷灭废霍后、减盐价课囚死、龚遂治勃海卖剑买牛与朱邑入为大司农及龟兹王绛宾请朝",
+      "shortTitle": "霍氏夷灭·龚遂治勃海",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            35.38
+          ]
+        },
+        {
+          "name": "济阴",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ]
+        },
+        {
+          "name": "广川",
+          "resolvedCoord": [
+            115.69,
+            37.56
+          ],
+          "status": "verified",
+          "coord": [
+            115.69,
+            37.56
+          ]
+        },
+        {
+          "name": "清河",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ]
+        },
+        {
+          "name": "房陵",
+          "resolvedCoord": [
+            110.74,
+            32.06
+          ],
+          "status": "verified",
+          "coord": [
+            110.74,
+            32.06
+          ]
+        },
+        {
+          "name": "勃海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified",
+          "coord": [
+            116.86,
+            38.3
+          ]
+        },
+        {
+          "name": "北海郡",
+          "resolvedCoord": [
+            119.08,
+            36.62
+          ],
+          "status": "verified",
+          "coord": [
+            119.08,
+            36.62
+          ]
+        },
+        {
+          "name": "庐江",
+          "resolvedCoord": [
+            117.28,
+            31.25
+          ],
+          "status": "verified",
+          "coord": [
+            117.28,
+            31.25
+          ]
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_huo_purge_66",
+          "label": "霍禹霍云谋反夷灭废霍后",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "前66年，霍显以毒杀许皇后实情告禹、山、云，霍氏遂谋借置酒刺杀魏相、许广汉而废天子立禹。秋七月事发觉，霍云、霍山、范明友自杀，霍禹要斩，霍显及诸女昆弟弃市，连坐数十家；八月废霍皇后处昭台宫，封张章、董忠、杨恽、金安上、史高为列侯，茂陵徐福以「曲突徙薪」之先见赐帛为郎。"
+        },
+        {
+          "id": "patch_gongsui_bohai_66",
+          "label": "龚遂治勃海卖剑买牛息盗",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "勃海",
+          "radiusKm": 75,
+          "note": "勃海岁饥盗起，龚遂对宣帝「治乱民犹治乱绳，不可急也」，单车至府罢逐捕吏，令持农器皆为良民，盗贼即时解散；遂开仓假贫民、劝务农桑，使民卖剑买牛、卖刀买犊，郡中殷实狱讼止息，是岁与北海太守朱邑并入为列卿。"
+        },
+        {
+          "id": "patch_shanyang_hail_66",
+          "label": "山阳济阴大雹张敞上封事",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "山阳",
+          "radiusKm": 60,
+          "note": "夏五月山阳、济阴雹如鸡子、深二尺五寸。山阳太守张敞上封事引春秋世卿之戒，建言请罢霍氏三侯就第、赐张安世几杖归休，宣帝善之而未召。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "山阳",
+          "toPlace": "长安",
+          "label": "张敞自山阳上封事请抑霍"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "清河",
+          "toPlace": "房陵",
+          "label": "清河王刘年坐罪废迁房陵"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "勃海",
+          "label": "龚遂单车赴勃海安抚流民"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "勃海",
+          "toPlace": "长安",
+          "label": "龚遂治勃海平入为水衡"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "北海郡",
+          "toPlace": "长安",
+          "label": "朱邑治北海第一入大司农"
+        },
+        {
+          "faction": "龟兹",
+          "tint": "#c4942b",
+          "fromPlace": "龟兹",
+          "toPlace": "长安",
+          "label": "龟兹王绛宾上书请入朝"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "列候",
+          "列侯"
+        ],
+        [
+          "前车骑将军金日弟弟的儿子",
+          "前车骑将军金日磾弟弟的儿子"
+        ],
+        [
+          "小池溏",
+          "小池塘"
+        ],
+        [
+          "家蓄",
+          "家畜"
+        ],
+        [
+          "既使是周公",
+          "即使是周公"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v025_b03": {
+      "eraLabel": "汉宣帝元康元年",
+      "title": "龟兹王绛宾及夫人来朝、初作杜陵立皇考庙、赵广汉要斩、尹翁归入为右扶风、萧望之征少府与冯奉世矫节斩莎车王",
+      "shortTitle": "绛宾来朝·奉世斩莎车",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ]
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified",
+          "coord": [
+            117.101,
+            36.256
+          ]
+        },
+        {
+          "name": "陈留",
+          "resolvedCoord": [
+            114.55,
+            34.72
+          ],
+          "status": "verified",
+          "coord": [
+            114.55,
+            34.72
+          ]
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ]
+        },
+        {
+          "name": "泗水",
+          "resolvedCoord": [
+            117.2,
+            34.27
+          ],
+          "status": "verified",
+          "coord": [
+            117.2,
+            34.27
+          ]
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified",
+          "coord": [
+            116.43,
+            37.15
+          ]
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "上党",
+          "resolvedCoord": [
+            113.111,
+            36.191
+          ],
+          "status": "verified",
+          "coord": [
+            113.111,
+            36.191
+          ]
+        },
+        {
+          "name": "伊循",
+          "resolvedCoord": [
+            88.94,
+            39.03
+          ],
+          "status": "verified",
+          "coord": [
+            88.94,
+            39.03
+          ]
+        },
+        {
+          "name": "鄯善",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "莎车",
+          "resolvedCoord": [
+            77.25,
+            38.42
+          ],
+          "status": "verified",
+          "coord": [
+            77.25,
+            38.42
+          ]
+        },
+        {
+          "name": "大宛",
+          "resolvedCoord": [
+            71.78,
+            40.38
+          ],
+          "status": "verified",
+          "coord": [
+            71.78,
+            40.38
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shache_campaign_65",
+          "label": "冯奉世矫节攻拔斩莎车王",
+          "fromFaction": "莎车",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "莎车",
+          "radiusKm": 90,
+          "note": "前65年，呼屠征杀莎车王万年及汉使奚充国，劫南道诸国畔汉。卫候冯奉世持节送大宛客至伊循城，恐西域危急，遂矫节发南北道诸国兵万五千人攻拔莎车城，莎车王自杀传首长安，西至大宛得名马象龙而还；萧望之谏不宜封侯以防边使邀功，宣帝乃拜奉世为光禄大夫。"
+        },
+        {
+          "id": "patch_changan_xuan_65",
+          "label": "诛赵广汉任尹翁归萧望之",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 70,
+          "note": "京兆尹赵广汉以私怨杀荣畜，复率吏卒入丞相府胁魏相夫人，坐要斩，吏民守阙号泣数万人。宣帝征平原太守萧望之入守少府，又以东海太守尹翁归治郡高第入为右扶风；同年作杜陵、立皇考庙。"
+        },
+        {
+          "id": "patch_cheshi_repulse_65",
+          "label": "匈奴再攻车师城不克退兵",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 75,
+          "note": "莎车叛乱之际，匈奴复发兵攻车师城，不能下而去；都护郑吉、校尉司马憙镇抚北道诸国。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "龟兹",
+          "tint": "#c4942b",
+          "fromPlace": "龟兹",
+          "toPlace": "长安",
+          "label": "龟兹王绛宾及夫人来朝"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "伊循",
+          "label": "冯奉世持节护客至伊循"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "伊循",
+          "toPlace": "莎车",
+          "label": "矫节发诸国兵攻拔莎车"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "莎车",
+          "toPlace": "大宛",
+          "label": "威振西域至大宛得象龙"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "车师",
+          "label": "匈奴复攻车师城不克去"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "东海",
+          "toPlace": "长安",
+          "label": "尹翁归由东海入为右扶风"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "平原",
+          "toPlace": "长安",
+          "label": "萧望之由平原征入守少府"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "泗水",
+          "label": "宋畴议彭城凤皇贬泗水"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "列候",
+          "列侯"
+        ],
+        [
+          "校尉司马都在",
+          "校尉司马憙都在"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v025_b04": {
+      "eraLabel": "汉宣帝元康二年",
+      "title": "立长陵王皇后、更名刘询、郑吉渠犂再争车师常惠迎还、魏相谏止兴兵、萧望之迁左冯翊、丙吉旧恩与张敞条奏昌邑王",
+      "shortTitle": "魏相谏兵·郑吉护南道",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "渠犂",
+          "resolvedCoord": [
+            86.15,
+            41.76
+          ],
+          "status": "verified",
+          "coord": [
+            86.15,
+            41.76
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ]
+        },
+        {
+          "name": "鄯善",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ]
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ]
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            35.38
+          ]
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified",
+          "coord": [
+            114.881,
+            33.781
+          ]
+        },
+        {
+          "name": "渭城",
+          "resolvedCoord": [
+            108.857,
+            34.414
+          ],
+          "status": "verified",
+          "coord": [
+            108.857,
+            34.414
+          ]
+        },
+        {
+          "name": "济阳",
+          "resolvedCoord": [
+            115.1,
+            34.92
+          ],
+          "status": "verified",
+          "coord": [
+            115.1,
+            34.92
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_cheshi_yielding_64",
+          "label": "车师民徙渠犂故地让匈奴",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 85,
+          "note": "匈奴数击车师田者，郑吉率渠犂卒七千救之被围。宣帝采魏相谏止兴兵，遣常惠将张掖、酒泉骑迎吉还渠犂，召焉耆车师太子军宿立为王，尽徙车师国民居渠犂，遂以车师故地与匈奴。"
+        },
+        {
+          "id": "patch_zhengji_nandao_64",
+          "label": "郑吉任卫司马护西域南道",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "渠犂",
+          "radiusKm": 85,
+          "note": "车师既内徙渠犂，宣帝以郑吉为卫司马，专使护鄯善以西南道诸国，积谷屯守。"
+        },
+        {
+          "id": "patch_weixiang_stopwar_64",
+          "label": "魏相上五兵论谏止击匈奴",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 70,
+          "note": "宣帝欲因匈奴衰弱与赵充国议出兵击其右地，丞相魏相上书陈「义、应、忿、贪、骄」五兵之戒，引「军旅之后必有凶年」及「萧墙之内」谏止远征。宣帝并立长陵王倢伃为后母养太子、更讳询，感丙吉不伐前恩并赏渭城胡组、淮阳郭征卿。"
+        },
+        {
+          "id": "patch_shanyang_liuhe_64",
+          "label": "张敞密察故昌邑王刘贺状",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "山阳",
+          "radiusKm": 60,
+          "note": "宣帝心忌居昌邑之故王刘贺，密诏山阳太守张敞警察；敞条奏贺「清狂不惠」之实状，宣帝乃知贺不足忌。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "车师",
+          "label": "匈奴数击车师围汉田卒"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "渠犂",
+          "toPlace": "车师",
+          "label": "郑吉率七千屯卒北救车师"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "张掖",
+          "toPlace": "车师",
+          "label": "常惠将张掖酒泉骑解围"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "车师",
+          "toPlace": "渠犂",
+          "label": "迎郑吉还徙车师民居渠犂"
+        },
+        {
+          "faction": "汉",
+          "tint": "#c4942b",
+          "fromPlace": "焉耆",
+          "toPlace": "渠犂",
+          "label": "立焉耆军宿为王徙渠犂"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "山阳",
+          "toPlace": "长安",
+          "label": "张敞自山阳密奏刘贺状"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "馆陶公主的母亲华及淮阳宪王的母亲张、楚孝王的母亲卫",
+          "馆陶公主的母亲华倢伃及淮阳宪王的母亲张倢伃、楚孝王的母亲卫倢伃"
+        ],
+        [
+          "立张为皇后",
+          "立张倢伃为皇后"
+        ],
+        [
+          "害死皇太子刘的教训",
+          "害死皇太子刘奭的教训"
+        ],
+        [
+          "立长陵人王为皇后",
+          "立长陵人王倢伃为皇后"
+        ],
+        [
+          "接郑吉及其所率将士还回渠。",
+          "接郑吉及其所率将士还回渠犁。"
+        ],
+        [
+          "让他们到渠居住",
+          "让他们到渠犁居住"
+        ],
+        [
+          "歌舞宫女张等十人",
+          "歌舞宫女张脩等十人"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v025_b05": {
+      "eraLabel": "汉宣帝元康三年",
+      "title": "封故昌邑王贺为海昏侯、褒封丙吉张彭祖史氏许氏旧恩、张安世辞禄求外补、二疏辞官归东海兰陵与黄霸治颍川天下第一",
+      "shortTitle": "封海昏侯·二疏辞归",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            35.38
+          ]
+        },
+        {
+          "name": "海昏",
+          "resolvedCoord": [
+            115.94,
+            29.03
+          ],
+          "status": "verified",
+          "coord": [
+            115.94,
+            29.03
+          ]
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ]
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified",
+          "coord": [
+            114.881,
+            33.781
+          ]
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "兰陵",
+          "resolvedCoord": [
+            117.99,
+            34.86
+          ],
+          "status": "verified",
+          "coord": [
+            117.99,
+            34.86
+          ]
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified",
+          "coord": [
+            113.471,
+            34.211
+          ]
+        },
+        {
+          "name": "许",
+          "resolvedCoord": [
+            113.97,
+            34.03
+          ],
+          "status": "verified",
+          "coord": [
+            113.97,
+            34.03
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_haihun_enfeoff_63",
+          "label": "刘贺改封海昏侯就国豫章",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "海昏",
+          "radiusKm": 65,
+          "note": "前63年春三月，宣帝既察知故昌邑王贺不足忌，乃诏封为海昏侯，食邑豫章郡海昏县（今江西南昌新建），就国南迁；同年诏封丙吉、张彭祖、史曾、史玄、许舜、许延寿等旧恩皆为列侯，张安世辞禄求子延寿补北地太守。"
+        },
+        {
+          "id": "patch_huangba_yingchuan_63",
+          "label": "黄霸治颍川政绩天下第一",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "颍川",
+          "radiusKm": 65,
+          "note": "颍川太守黄霸为条教、置父老师帅，务耕桑畜养、力行教化而后诛罚，全安老廉许县丞而戒数易长吏之弊；外宽内明，户口岁增，治为天下第一，征守京兆尹寻复归颍川。"
+        },
+        {
+          "id": "patch_ershu_lanling_63",
+          "label": "疏广疏受乞骸归东海兰陵",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "兰陵",
+          "radiusKm": 60,
+          "note": "夏四月立皇子钦为淮阳王。皇太子年十二通《论语》《孝经》，太傅疏广、少傅疏受引「知足不辱，知止不殆」乞骸骨，公卿供张东都门外送车数百两；二疏归东海兰陵卖金飨族人，称「贤而多财则损其志，愚而多财则益其过」。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "山阳",
+          "toPlace": "海昏",
+          "label": "故昌邑王贺封海昏侯南徙"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "北地",
+          "label": "张安世为子延寿求补北地"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "淮阳",
+          "label": "夏四月封皇子钦为淮阳王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "兰陵",
+          "label": "疏广疏受挂冠辞归兰陵"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "颍川",
+          "toPlace": "长安",
+          "label": "黄霸治颍川第一征京兆"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "既使是朝廷大臣",
+          "即使是朝廷大臣"
+        ],
+        [
+          "皇太子刘年十二岁",
+          "皇太子刘奭年十二岁"
+        ],
+        [
+          "饲养家蓄",
+          "饲养家畜"
+        ],
+        [
+          "寻找红索",
+          "寻找线索"
+        ],
+        [
+          "询问其分潜伏的问题",
+          "询问其中潜伏的问题"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v025_b06": {
+      "eraLabel": "汉宣帝元康四年",
+      "title": "尹翁归卒张安世薨、韦玄成狂痴让爵拜河南太守、乌孙送车师王乌贵诣阙与义渠安国行诸羌及先零渡湟水解仇借兵匈奴",
+      "shortTitle": "乌孙送乌贵·先零渡湟",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "大河",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ]
+        },
+        {
+          "name": "河南",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "先零",
+          "resolvedCoord": [
+            101.05,
+            36.65
+          ],
+          "status": "verified",
+          "coord": [
+            101.05,
+            36.65
+          ]
+        },
+        {
+          "name": "湟中",
+          "resolvedCoord": [
+            101.78,
+            36.62
+          ],
+          "status": "verified",
+          "coord": [
+            101.78,
+            36.62
+          ]
+        },
+        {
+          "name": "令居",
+          "resolvedCoord": [
+            103.32,
+            36.73
+          ],
+          "status": "verified",
+          "coord": [
+            103.32,
+            36.73
+          ]
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ]
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ]
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ]
+        },
+        {
+          "name": "鄯善",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ]
+        },
+        {
+          "name": "槐里",
+          "resolvedCoord": [
+            108.53,
+            34.28
+          ],
+          "status": "verified",
+          "coord": [
+            108.53,
+            34.28
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xianling_huangzhong_62",
+          "label": "先零渡湟水与诸羌解仇盟",
+          "fromFaction": "汉",
+          "toFaction": "先零羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "先零",
+          "radiusKm": 80,
+          "note": "前62年，光禄大夫义渠安国行诸羌，奏闻先零豪请渡湟水北畜牧；赵充国劾其奉使不敬，羌人遂抵冒渡湟水，先零与诸羌豪二百余人解仇交质盟诅。赵充国策匈奴困于西方必遣使诱羌，未几羌侯狼何果遣使至匈奴借兵。"
+        },
+        {
+          "id": "patch_xiyu_road_threat_62",
+          "label": "羌侯狼何图借兵攻敦煌道",
+          "fromFaction": "汉",
+          "toFaction": "先零羌",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "敦煌",
+          "radiusKm": 80,
+          "note": "羌侯狼何遣使至匈奴借兵欲击鄯善、敦煌以绝汉道，先零、䍐、幵解仇作约；赵充国预陈「到秋马肥变必起」，两府复遣义渠安国行视诸羌分别善恶，伏下神爵元年西羌大乱。"
+        },
+        {
+          "id": "patch_henan_weixuancheng_62",
+          "label": "韦玄成让爵高节拜河南守",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "河南",
+          "radiusKm": 60,
+          "note": "扶阳节侯韦贤薨而长子弘系狱，韦家矫令立次子大河都尉韦玄成为后，玄成阳狂让爵，宣帝高其节勿劾，引拜授爵而以为河南太守。同年尹翁归卒、张安世薨，复高祖功臣周广汉等百三十六家，比年丰稔谷石五钱。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "大河",
+          "toPlace": "河南",
+          "label": "韦玄成让爵高节迁河南守"
+        },
+        {
+          "faction": "乌孙",
+          "tint": "#2b7270",
+          "fromPlace": "乌孙",
+          "toPlace": "长安",
+          "label": "汉使责乌孙送乌贵诣阙"
+        },
+        {
+          "faction": "先零羌",
+          "tint": "#8c6239",
+          "fromPlace": "先零",
+          "toPlace": "湟中",
+          "label": "先零羌强渡湟水北畜牧"
+        },
+        {
+          "faction": "先零羌",
+          "tint": "#8c6239",
+          "fromPlace": "先零",
+          "toPlace": "漠北单于庭",
+          "label": "羌侯狼何遣使赴匈奴借兵"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "先零",
+          "label": "匈奴数诱诸羌图张掖酒泉"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "湟中",
+          "label": "再遣义渠安国行视诸羌"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "先零、、等羌人部落",
+          "先零、䍐、幵等羌人部落"
+        ]
+      ],
+      "persons": []
+    }
+  }
+}

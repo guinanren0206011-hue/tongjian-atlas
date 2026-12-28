@@ -157,6 +157,31 @@
           "targetId": "huo_guang",
           "kind": "commentary",
           "label": "卷二十二后元二年称武帝「晚而改过，顾托得人」，明指霍光等辅少主安社稷使汉免于亡秦之祸"
+        },
+        {
+          "targetId": "liu_xun_xuan",
+          "kind": "commentary",
+          "label": "卷二十五至二十七论宣帝信赏必罚而叹「赵盖韩杨之死皆不厌众心」"
+        },
+        {
+          "targetId": "liu_shi_yuan",
+          "kind": "commentary",
+          "label": "卷二十八初元二年萧望之自杀下叹「甚矣孝元之为君，易欺而难悟也」"
+        },
+        {
+          "targetId": "xiao_wangzhi",
+          "kind": "commentary",
+          "label": "卷二十七、二十八评萧望之持节对抗弘石而不幸殉于元帝易欺之手"
+        },
+        {
+          "targetId": "jia_juanzhi",
+          "kind": "commentary",
+          "label": "卷二十八永光元年论贾捐之案叹「以邪攻邪，其能免乎」"
+        },
+        {
+          "targetId": "yang_yun",
+          "kind": "commentary",
+          "label": "卷二十七五凤四年悼杨恽死不厌众心而斥孙会宗、戴长乐之倾轧"
         }
       ],
       "relatedBeatIds": [
@@ -186,7 +211,14 @@
         "tj_v022_b05",
         "tj_v022_b09",
         "tj_v022_b12",
-        "tj_v022_b14"
+        "tj_v022_b14",
+        "tj_v023_b10",
+        "tj_v025_b02",
+        "tj_v027_b05",
+        "tj_v027_b06",
+        "tj_v028_b01",
+        "tj_v028_b02",
+        "tj_v028_b07"
       ],
       "upstreamPersonKey": "simaguang"
     },
@@ -12329,7 +12361,8 @@
         "tj_v010_b07",
         "tj_v012_b08",
         "tj_v013_b13",
-        "tj_v014_b08"
+        "tj_v014_b08",
+        "tj_v028_b07"
       ],
       "upstreamPersonKey": "qinshihuang"
     },

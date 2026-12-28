@@ -629,16 +629,23 @@ async function runSuite() {
           reader.selectBeat(i);
           await new Promise((r) => setTimeout(r, 40));
           const huBtn = document.querySelector('#tj-reader-scroll .tj-hu-badge');
-          const trBtn = document.querySelector('#tj-reader-scroll .tj-para-trans-btn');
-          if (huBtn && trBtn) {
+          const trBtnInitial = document.querySelector('#tj-reader-scroll .tj-para-trans-btn');
+          if (huBtn && trBtnInitial) {
             huBtn.click();
             await new Promise((r) => setTimeout(r, 50));
             huPopoverOpened = !document.getElementById('tj-hu-popover').classList.contains('is-hidden');
             reader.closeHuPopover();
-            trBtn.click();
-            await new Promise((r) => setTimeout(r, 50));
-            transToggled = trBtn.getAttribute('aria-expanded') === 'true';
-            trBtn.click();
+            const trBtn = document.querySelector('#tj-reader-scroll .tj-para-trans-btn');
+            const pIdx = trBtn ? trBtn.getAttribute('data-para-idx') : null;
+            if (trBtn && pIdx !== null) {
+              trBtn.click();
+              await new Promise((r) => setTimeout(r, 50));
+              const trBtnAfter = document.querySelector(
+                '#tj-reader-scroll .tj-para-trans-btn[data-para-idx="' + pIdx + '"]'
+              );
+              transToggled = Boolean(trBtnAfter && trBtnAfter.getAttribute('aria-expanded') === 'true');
+              if (trBtnAfter) trBtnAfter.click();
+            }
             break;
           }
         }
@@ -744,7 +751,14 @@ async function runSuite() {
 
     const sunJourney = await cdp.evalExpr(`(async () => {
       const btn = document.querySelector('#tj-person-view [data-upstream-person="sunbin"]');
-      btn.click();
+      const app = window.atlasApp;
+      const pre = {
+        hasBtn: Boolean(btn),
+        isLore: Boolean(app && app._isLoreDetailLoaded && app._isLoreDetailLoaded()),
+        isPerson: Boolean(app && app._isPersonLoaded && app._isPersonLoaded()),
+        isApi: Boolean(app && app._isApiLoaded && app._isApiLoaded()),
+      };
+      if (btn) btn.click();
       for (let i = 0; i < 40; i++) {
         const ap = window.atlasApp && window.atlasApp.activePerson;
         if (ap && ap.profiles && ap.profiles.some((p) => p.key === 'sunbin')) break;
@@ -753,10 +767,16 @@ async function runSuite() {
       const ap = window.atlasApp && window.atlasApp.activePerson;
       const keys = ap && ap.profiles ? ap.profiles.map((p) => p.key) : [];
       const evCount = ap && ap.events ? ap.events.length : 0;
+      const post = {
+        isLore: Boolean(app && app._isLoreDetailLoaded && app._isLoreDetailLoaded()),
+        isPerson: Boolean(app && app._isPersonLoaded && app._isPersonLoaded()),
+        isApi: Boolean(app && app._isApiLoaded && app._isApiLoaded()),
+        hasOpenChronicle: Boolean(app && typeof app.openPersonChronicle === 'function'),
+      };
       if (window.atlasApp && typeof window.atlasApp.closePersonChronicle === 'function') {
         window.atlasApp.closePersonChronicle();
       }
-      return { keys, evCount };
+      return { keys, evCount, pre, post };
     })()`);
     assert(
       sunJourney.keys.includes('sunbin') && sunJourney.evCount >= 2,
