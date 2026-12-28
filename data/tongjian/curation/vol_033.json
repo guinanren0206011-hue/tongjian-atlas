@@ -1,0 +1,793 @@
+{
+  "volume": 33,
+  "title": "汉纪二十五",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "甘泉": [
+      108.55,
+      34.97
+    ],
+    "河东": [
+      110.88,
+      35.02
+    ],
+    "楚": [
+      117.181,
+      34.261
+    ],
+    "梁": [
+      115.65,
+      34.42
+    ],
+    "南阳": [
+      112.531,
+      33.001
+    ],
+    "定陶": [
+      115.57,
+      35.07
+    ],
+    "齐": [
+      118.351,
+      36.821
+    ],
+    "河间": [
+      116.19,
+      38.13
+    ],
+    "魏郡": [
+      114.48,
+      36.32
+    ],
+    "九江曲阳": [
+      117.3,
+      32.48
+    ],
+    "黎阳": [
+      114.55,
+      35.68
+    ],
+    "馆陶": [
+      115.29,
+      36.54
+    ],
+    "勃海": [
+      116.86,
+      38.3
+    ],
+    "荥阳": [
+      113.38,
+      34.79
+    ],
+    "汝南": [
+      114.63,
+      32.96
+    ],
+    "蜀郡": [
+      104.071,
+      30.571
+    ],
+    "敦煌": [
+      94.66,
+      40.14
+    ],
+    "北地": [
+      107.64,
+      35.71
+    ],
+    "辽西": [
+      119.55,
+      40.25
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v033_b01",
+      "year": -7,
+      "eraLabel": "汉成帝绥和二年 · 翟方进自杀与成帝暴崩",
+      "paraRange": [
+        0,
+        15
+      ],
+      "trRange": [
+        0,
+        15
+      ]
+    },
+    {
+      "id": "tj_v033_b02",
+      "year": -7,
+      "eraLabel": "汉成帝绥和二年 · 师丹限田与王莽罢相",
+      "paraRange": [
+        15,
+        26
+      ],
+      "trRange": [
+        15,
+        26
+      ]
+    },
+    {
+      "id": "tj_v033_b03",
+      "year": -7,
+      "eraLabel": "汉成帝绥和二年 · 贾让治河三策与讼陈汤",
+      "paraRange": [
+        26,
+        40
+      ],
+      "trRange": [
+        26,
+        40
+      ]
+    },
+    {
+      "id": "tj_v033_b04",
+      "year": -6,
+      "eraLabel": "汉哀帝建平元年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v033_b01": {
+      "eraLabel": "汉成帝绥和二年 · 翟方进自杀与成帝暴崩",
+      "title": "荧惑守心丞相翟方进自杀、成帝幸甘泉河东旋暴崩于未央宫、赵昭仪自杀、孔光拜相、张放哭死、哀帝即位与葬延陵",
+      "shortTitle": "方进自杀·成帝暴崩",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.88,
+            35.02
+          ]
+        },
+        {
+          "name": "楚",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ]
+        },
+        {
+          "name": "梁",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified",
+          "coord": [
+            115.65,
+            34.42
+          ]
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ],
+          "modern": "今河南南阳一带（汉博山侯孔光封邑食于南阳顺阳）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_chengdi_7",
+          "label": "方进自杀·成帝崩哀帝立",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前7年二月壬子荧惑守心，成帝赐册责让以移天变，丞相翟方进即日自杀，司马光讥成帝诬天诬人；三月丙戌成帝暴崩于未央宫，赵昭仪自杀，孔光于大行前拜受丞相、博山侯印绶，富平侯张放闻帝崩哭泣而死；夏四月丙午太子刘欣即位为汉哀帝，复长安南北郊，己卯葬成帝于延陵。"
+        },
+        {
+          "id": "patch_hedong_sac_7",
+          "label": "三月幸河东祠后土旋崩",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "河东",
+          "radiusKm": 55,
+          "note": "绥和二年春正月成帝幸甘泉郊泰畤，三月行幸河东郡祠后土；归返未央宫后旋即于三月丙戌暴崩。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月成帝北幸甘泉郊天"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "河东",
+          "label": "三月东幸河东祠后土神"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "楚",
+          "toPlace": "长安",
+          "label": "楚王衍梁王立入朝辞还"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "南阳",
+          "label": "孔光拜相封博山侯南阳"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "zhang_anshi",
+          "surfaceForms": [],
+          "excludeForms": [
+            "富平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「富平侯」为张放（张安世曾孙，成帝崩后哭泣而死），非宣帝朝大司马张安世"
+        }
+      ]
+    },
+    "tj_v033_b02": {
+      "eraLabel": "汉成帝绥和二年 · 师丹限田与王莽罢相",
+      "title": "尊傅丁二太后、刘歆奏《七略》、师丹建言限田罢齐三服官、王莽争坐位罢相就第、傅喜养病与司隶解光劾免王根王况",
+      "shortTitle": "师丹限田·王莽罢相",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ]
+        },
+        {
+          "name": "齐",
+          "resolvedCoord": [
+            118.351,
+            36.821
+          ],
+          "status": "verified",
+          "coord": [
+            118.351,
+            36.821
+          ]
+        },
+        {
+          "name": "河间",
+          "resolvedCoord": [
+            116.19,
+            38.13
+          ],
+          "status": "verified",
+          "coord": [
+            116.19,
+            38.13
+          ]
+        },
+        {
+          "name": "魏郡",
+          "resolvedCoord": [
+            114.48,
+            36.32
+          ],
+          "status": "verified",
+          "coord": [
+            114.48,
+            36.32
+          ]
+        },
+        {
+          "name": "九江曲阳",
+          "resolvedCoord": [
+            117.3,
+            32.48
+          ],
+          "status": "verified",
+          "coord": [
+            117.3,
+            32.48
+          ],
+          "modern": "今安徽定远西北（西汉九江郡曲阳县，王根封曲阳侯食邑）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_mang_xiantian_7",
+          "label": "奏七略议限田·王莽罢相",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前7年夏五月哀帝尊定陶傅太后为恭皇太后、丁姬为恭皇后，封立丁傅外戚；六月罢乐府官，刘歆更名秀典领《五经》奏《七略》；师丹建言限民名田及奴婢，因贵戚不便遂寝不行，并罢齐三服官与任子令；秋七月王莽以席位忤傅太后罢大司马就第，师丹代为大司马。"
+        },
+        {
+          "id": "patch_dingtao_hou_7",
+          "label": "尊定陶共皇·丁傅外戚起",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "定陶",
+          "radiusKm": 65,
+          "note": "哀帝本定陶共王嗣，即位后在傅太后迫挟下尊父定陶共王为恭皇，尊傅太后、丁姬并置左右詹事，封丁明阳安侯、丁满平周侯、傅晏孔乡侯，汉室政局由此转入丁傅与王氏消长之争。"
+        },
+        {
+          "id": "patch_hejian_liang_7",
+          "label": "河间惠王丧如礼益封万户",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "河间",
+          "radiusKm": 60,
+          "note": "河间惠王刘良承袭献王遗风，母太后薨而服丧悉合古礼，哀帝下诏褒扬，益封万户以为宗室仪表。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8f3a2e",
+          "fromPlace": "定陶",
+          "toPlace": "长安",
+          "label": "丁傅外戚入朝贵宠用事"
+        },
+        {
+          "faction": "汉",
+          "tint": "#3a7a6d",
+          "fromPlace": "齐",
+          "toPlace": "长安",
+          "label": "诏罢齐三服官停织作输"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "九江曲阳",
+          "label": "解光弹劾遣王根归曲阳"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "魏郡",
+          "label": "王况免为庶人归故魏郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "du_yannian",
+          "surfaceForms": [],
+          "excludeForms": [
+            "建平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「建平侯」为杜业（杜延年之孙），非昭宣朝御史大夫杜延年"
+        },
+        {
+          "personId": "ding_taihou",
+          "surfaceForms": [
+            "帝太后",
+            "丁姬",
+            "恭皇后"
+          ],
+          "roleInBeat": "哀帝生母定陶丁氏，本年五月诏尊为恭皇后"
+        }
+      ]
+    },
+    "tj_v033_b03": {
+      "eraLabel": "汉成帝绥和二年 · 贾让治河三策与讼陈汤",
+      "title": "九月京师至北边地震与李寻对灾、贾让奏《治河三策》、王舜刘歆议留武帝庙、师丹谏改政及耿育冤讼陈汤还卒长安",
+      "shortTitle": "贾让治河·耿育讼汤",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "黎阳",
+          "resolvedCoord": [
+            114.55,
+            35.68
+          ],
+          "status": "verified",
+          "coord": [
+            114.55,
+            35.68
+          ],
+          "modern": "今河南鹤壁浚县东北（贾让《治河三策》所言「河从河内黎阳至魏郡昭阳」「决黎阳遮害亭」）"
+        },
+        {
+          "name": "馆陶",
+          "resolvedCoord": [
+            115.29,
+            36.54
+          ],
+          "status": "verified",
+          "coord": [
+            115.29,
+            36.54
+          ],
+          "modern": "今河北邯郸馆陶（冀州下游放河北流东薄金堤要道）"
+        },
+        {
+          "name": "勃海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified",
+          "coord": [
+            116.86,
+            38.3
+          ]
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified",
+          "coord": [
+            113.38,
+            34.79
+          ]
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified",
+          "coord": [
+            114.63,
+            32.96
+          ]
+        },
+        {
+          "name": "蜀郡",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ]
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_quake_7",
+          "label": "地震灾变·议留武帝庙",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "九月庚申地震自京师至北边郡国三十余处压杀四百余人，李寻对策极陈日、月、水、地四变并请抑外亲；太仆王舜、中垒校尉刘歆驳彭宣等五十三人议，保孝武皇帝宗庙不毁；冬十月何武策免，师丹为大司空数切谏勿仓卒封爵改政。"
+        },
+        {
+          "id": "patch_liyang_river_7",
+          "label": "贾让上《治河三策》",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "黎阳",
+          "radiusKm": 75,
+          "note": "骑都尉平当领河堤请博求浚川疏河者，待诏贾让因河从黎阳至昭阳堤防迫阨，奏陈《治河三策》：上策徙冀州当水冲之民决黎阳遮害亭放河北入海，中策自淇口以东作石堤多张水门灌田分怒，下策缮完故堤劳费无已。"
+        },
+        {
+          "id": "patch_dunhuang_chentang_7",
+          "label": "耿育讼冤·诏还陈汤",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "敦煌",
+          "radiusKm": 70,
+          "note": "议郎耿育上疏追述甘延寿、陈汤远征康居诛郅支单于之威，痛陈无罪老弃敦煌西域通道为遗虏所笑；哀帝纳之，诏还陈汤，寻卒于长安。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "黎阳",
+          "toPlace": "馆陶",
+          "label": "贾让上策决黎阳北注冀境"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "馆陶",
+          "toPlace": "勃海",
+          "label": "放河顺北道直趋勃海入海"
+        },
+        {
+          "faction": "汉",
+          "tint": "#3a7a6d",
+          "fromPlace": "荥阳",
+          "toPlace": "黎阳",
+          "label": "中策引荥阳漕渠法分流"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "敦煌",
+          "toPlace": "长安",
+          "label": "耿育讼冤诏还陈汤卒京师"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "蜀郡",
+          "toPlace": "长安",
+          "label": "何武后母滞蜀被讥策免归"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v033_b04": {
+      "eraLabel": "汉哀帝建平元年",
+      "title": "北地虞县陨石、解光揭赵氏杀皇子案与耿育护赵太后、傅喜为大司马、师丹争庙议免、傅太后陷杀中山冯太后与唐林贬敦煌",
+      "shortTitle": "解光劾赵·冯太后冤",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ]
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified",
+          "coord": [
+            119.55,
+            40.25
+          ]
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ]
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_xieguang_6",
+          "label": "解光劾赵氏·傅喜任司马",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前6年司隶校尉解光奏发成帝与赵昭仪杀曹宫、许美人皇子案，耿育上疏护赵太后而哀帝遂不竟其事；傅喜为大司马；泠褒、段犹复请去定陶名而立共皇庙京师，孔光、傅喜、师丹力争不可，丹旋以漏泄封事策免，朱博代为大司空。"
+        },
+        {
+          "id": "patch_zhongshan_feng_6",
+          "label": "傅太后陷杀中山冯太后",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "中山",
+          "radiusKm": 80,
+          "note": "中山王刘箕子幼有眚病，祖母冯太后祷祠；中郎谒者张由狂发西归长安诬告冯太后祝诅。傅太后挟元帝朝旧怨，使中谒者令史立严讯逼死冯太后，宗亲宜乡侯冯参等十七人死，孙宝请复治狱而唐林争之反遭左迁。"
+        },
+        {
+          "id": "patch_beidi_meteor_6",
+          "label": "正月北地陨石十六",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "北地",
+          "radiusKm": 60,
+          "note": "建平元年春正月，北地郡陨石十六，汉廷大赦天下；秋九月梁国虞县复陨石二。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8f3a2e",
+          "fromPlace": "长安",
+          "toPlace": "辽西",
+          "label": "免赵钦赵訢家属徙辽西"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "定陶",
+          "toPlace": "长安",
+          "label": "泠褒请去定陶号立庙京师"
+        },
+        {
+          "faction": "汉",
+          "tint": "#6e5238",
+          "fromPlace": "中山",
+          "toPlace": "长安",
+          "label": "张由狂归诬告冯太后祝诅"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "长安",
+          "toPlace": "敦煌",
+          "label": "唐林争孙宝狱左迁敦煌候"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "zhao_feiyan",
+          "surfaceForms": [
+            "赵太后"
+          ],
+          "roleInBeat": "汉成帝皇后赵飞燕，哀帝即位尊为皇太后，本节因曾助立哀帝而与傅太后相结"
+        }
+      ]
+    }
+  }
+}

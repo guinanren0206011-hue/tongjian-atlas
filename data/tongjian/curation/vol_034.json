@@ -1,0 +1,1168 @@
+{
+  "volume": 34,
+  "title": "汉纪二十六",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "定陶": [
+      115.57,
+      35.07
+    ],
+    "陈留": [
+      114.55,
+      34.72
+    ],
+    "新都": [
+      112.4,
+      32.56
+    ],
+    "平阿": [
+      117.07,
+      32.96
+    ],
+    "渤海": [
+      116.86,
+      38.3
+    ],
+    "敦煌": [
+      94.66,
+      40.14
+    ],
+    "乌孙": [
+      78.39,
+      42.42
+    ],
+    "漠北单于庭": [
+      104.8,
+      46.8
+    ],
+    "甘泉": [
+      108.55,
+      34.97
+    ],
+    "汾阴": [
+      110.45,
+      35.36
+    ],
+    "东平": [
+      116.57,
+      35.93
+    ],
+    "房陵": [
+      110.74,
+      32.06
+    ],
+    "广平": [
+      114.8,
+      36.68
+    ],
+    "河内": [
+      113.24,
+      35.22
+    ],
+    "东郡": [
+      114.82,
+      35.42
+    ],
+    "南阳": [
+      112.531,
+      33.001
+    ],
+    "沛郡": [
+      116.93,
+      34.73
+    ],
+    "西域都护府": [
+      84.25,
+      41.78
+    ],
+    "平城": [
+      113.301,
+      40.081
+    ],
+    "狼居胥山": [
+      109.001,
+      48.001
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v034_b01",
+      "year": -5,
+      "eraLabel": "汉哀帝建平二年 · 朱博拜相与丁太后崩",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v034_b02",
+      "year": -5,
+      "eraLabel": "汉哀帝建平二年 · 夏贺良伏诛与朱博自杀",
+      "paraRange": [
+        12,
+        20
+      ],
+      "trRange": [
+        12,
+        20
+      ]
+    },
+    {
+      "id": "tj_v034_b03",
+      "year": -4,
+      "eraLabel": "汉哀帝建平三年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v034_b04",
+      "year": -3,
+      "eraLabel": "汉哀帝建平四年 · 西王母筹与哀帝宠董贤",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v034_b05",
+      "year": -3,
+      "eraLabel": "汉哀帝建平四年 · 鲍宣七亡七死疏",
+      "paraRange": [
+        11,
+        16
+      ],
+      "trRange": [
+        11,
+        16
+      ]
+    },
+    {
+      "id": "tj_v034_b06",
+      "year": -3,
+      "eraLabel": "汉哀帝建平四年 · 扬雄谏纳单于与折息夫躬",
+      "paraRange": [
+        16,
+        23
+      ],
+      "trRange": [
+        16,
+        23
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v034_b01": {
+      "eraLabel": "汉哀帝建平二年 · 朱博拜相与丁太后崩",
+      "title": "建平二年朱博连傅晏构免傅喜孔光而拜丞相、复置御史大夫与部刺史、尊丁傅为帝太后帝太太后、六月丁太后崩归葬定陶",
+      "shortTitle": "朱博拜相·丁太后崩",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ],
+          "modern": "今山东菏泽定陶（定陶共皇陵园及帝太后丁氏归葬处）"
+        },
+        {
+          "name": "陈留",
+          "resolvedCoord": [
+            114.55,
+            34.72
+          ],
+          "status": "verified",
+          "coord": [
+            114.55,
+            34.72
+          ]
+        },
+        {
+          "name": "新都",
+          "resolvedCoord": [
+            112.4,
+            32.56
+          ],
+          "status": "verified",
+          "coord": [
+            112.4,
+            32.56
+          ],
+          "modern": "今河南南阳新野东（王莽所封新都侯国）"
+        },
+        {
+          "name": "平阿",
+          "resolvedCoord": [
+            117.07,
+            32.96
+          ],
+          "status": "verified",
+          "coord": [
+            117.07,
+            32.96
+          ],
+          "modern": "今安徽蚌埠怀远西南（王仁所封平阿侯国）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_zhubo_5",
+          "label": "朱博拜相·尊号四太后·复刺史",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "建平二年四月，朱博连孔乡侯傅晏构免傅喜、孔光，罢大司空复置御史大夫，自为丞相而拜赵玄为御史大夫，延登时有鼓妖如钟鸣。旋尊傅太后为帝太太后、丁太后为帝太后，立定陶共皇庙于京师，罢州牧复置部刺史，又遣新都侯王莽、平阿侯王仁就国，复封王邑为成都侯。"
+        },
+        {
+          "id": "patch_dingtao_burial_5",
+          "label": "丁太后崩·发五万人归葬定陶",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "定陶",
+          "radiusKm": 70,
+          "note": "六月庚申，帝太后丁氏崩，诏归葬定陶共皇园，发陈留、济阴近郡国五万人穿复土。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "定陶",
+          "label": "诏丁太后归葬定陶共皇园"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "陈留",
+          "toPlace": "定陶",
+          "label": "发陈留济阴五万人穿复土"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "新都",
+          "label": "新都侯王莽遣就国避丁傅"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "平阿",
+          "label": "平阿侯王仁坐匿赵氏就国"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "六月，庚中（初五）",
+          "六月，庚申（初五）"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "ding_taihou",
+          "surfaceForms": [
+            "帝太后",
+            "共皇后",
+            "丁氏"
+          ],
+          "roleInBeat": "汉哀帝生母定陶共王丁后，建平二年四月尊为帝太后称中安宫，六月崩归葬定陶"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后"
+          ],
+          "roleInBeat": "孝元皇后王政君，成帝母；傅太后既尊后与之齐尊，至谓之为「妪」，王氏亲属多避就国"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "帝太太后",
+            "傅太后"
+          ],
+          "roleInBeat": "哀帝祖母，迫哀帝逐傅喜、孔光而尊为帝太太后称永信宫，尤骄"
+        },
+        {
+          "personId": "zhao_hede",
+          "surfaceForms": [
+            "赵昭仪"
+          ],
+          "roleInBeat": "成帝赵昭仪，平阿侯王仁坐藏匿其亲属而被遣就国"
+        }
+      ]
+    },
+    "tj_v034_b02": {
+      "eraLabel": "汉哀帝建平二年 · 夏贺良伏诛与朱博自杀",
+      "title": "夏贺良陈说更受命改元太初元将寻无验伏诛、解光李寻徙敦煌、傅晏朱博迫夺傅喜侯爵案发博自杀、平当王嘉拜相与乌孙卑爰疐质子之争",
+      "shortTitle": "贺良伏诛·朱博自杀",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "渤海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified",
+          "coord": [
+            116.86,
+            38.3
+          ]
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_xiah_zhubo_5",
+          "label": "夏贺良改元伏诛·朱博自杀",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "夏贺良因解光、李寻引见，劝哀帝改建平二年为太初元年（号「陈圣刘太平皇帝」，百二十刻）；月余无验且欲退丞相御史，八月伏诛而解、李减死徙敦煌。旋朱博承傅晏风旨并奏夺傅喜、何武爵，赵玄辞服，诏召廷尉，博自杀，平当、王嘉继起。"
+        },
+        {
+          "id": "patch_wusun_biyuanzhi_5",
+          "label": "卑爰疐侵匈奴·送子趋逯质",
+          "fromFaction": "乌孙",
+          "toFaction": "匈奴",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "乌孙",
+          "radiusKm": 75,
+          "note": "乌孙卑爰疐侵盗匈奴西界，反为单于兵所破，恐而遣子趋逯入质匈奴。"
+        },
+        {
+          "id": "patch_xiongnu_hostage_5",
+          "label": "单于击乌孙·受汉诏归质子",
+          "fromFaction": "匈奴",
+          "toFaction": "乌孙",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 80,
+          "note": "单于以受卑爰疐质子状闻汉，汉以乌孙、匈奴并为汉臣不当擅受质，遣使责让，单于受诏遣归趋逯。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "渤海",
+          "toPlace": "长安",
+          "label": "渤海夏贺良待诏劝改元"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "敦煌",
+          "label": "解光李寻减死一等徙敦煌"
+        },
+        {
+          "faction": "乌孙",
+          "tint": "#8c6239",
+          "fromPlace": "乌孙",
+          "toPlace": "漠北单于庭",
+          "label": "卑爰疐侵匈奴惧而送子为质"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "汉使责让单于令归乌孙质子"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "乌孙",
+          "label": "单于受汉诏遣还卑爰疐质子"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "派孔乡侯博晏去暗示",
+          "派孔乡侯傅晏去暗示"
+        ],
+        [
+          "乌孙王国的卑爰侵犯",
+          "乌孙王国的卑爰疐侵犯"
+        ],
+        [
+          "卑爰大为恐慌",
+          "卑爰疐大为恐慌"
+        ],
+        [
+          "将人质归还卑爰。",
+          "将人质归还卑爰疐。"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "王喜"
+          ],
+          "roleInBeat": "以京兆尹拜御史大夫（《通鉴》作「王喜」，胡三省注据《汉书》考定「喜」当作「嘉」）"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "傅太后"
+          ],
+          "roleInBeat": "怨傅喜不已，使孔乡侯傅晏风示朱博奏免喜侯，反致朱博败死"
+        }
+      ]
+    },
+    "tj_v034_b03": {
+      "eraLabel": "汉哀帝建平三年",
+      "title": "平当拒封薨、王嘉拜相陈选贤久任疏、复甘泉泰畤汾阴后土祠、无盐瓠山石立与息夫躬孙宠告东平王刘云废徙自杀",
+      "shortTitle": "王嘉拜相·东平王狱",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "汾阴",
+          "resolvedCoord": [
+            110.45,
+            35.36
+          ],
+          "status": "verified",
+          "coord": [
+            110.45,
+            35.36
+          ]
+        },
+        {
+          "name": "广平",
+          "resolvedCoord": [
+            114.8,
+            36.68
+          ],
+          "status": "verified",
+          "coord": [
+            114.8,
+            36.68
+          ]
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified",
+          "coord": [
+            113.24,
+            35.22
+          ]
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ]
+        },
+        {
+          "name": "房陵",
+          "resolvedCoord": [
+            110.74,
+            32.06
+          ],
+          "status": "verified",
+          "coord": [
+            110.74,
+            32.06
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_wangjia_4",
+          "label": "王嘉拜相疏·遣官分祠甘泉汾阴",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "建平三年三月平当拒封而薨，四月王嘉拜相、王崇为御史大夫。嘉上疏论守相宜久任惜材，荐公孙光、满昌、萧咸、薛修；十一月复甘泉泰畤、汾阴后土祠而罢南北郊。"
+        },
+        {
+          "id": "patch_dongping_stone_4",
+          "label": "瓠山石立·东平王云巫蛊案发",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "东平",
+          "radiusKm": 70,
+          "note": "东平国无盐危山土起如驰道、瓠山石转立，东平王刘云与王后谒往祭。河内息夫躬、长安孙宠合右师谭因宋弘告发其祠祭诅祝谋立，案连王崇左迁，躬、宠骤贵。"
+        },
+        {
+          "id": "patch_fangling_yun_4",
+          "label": "刘云废徙房陵自杀·后谒弃市",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "房陵",
+          "radiusKm": 55,
+          "note": "有司请诛东平王云，诏废徙房陵，云自杀，王后谒及伍宏、安成共侯夫人放皆弃市。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "冬十一月遣官复祠甘泉泰畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "汾阴",
+          "label": "遣官复祠河东汾阴后土"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "广平",
+          "label": "正月立刘广汉为广平王"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "河内",
+          "toPlace": "长安",
+          "label": "河内息夫躬合孙宠上变告云"
+        },
+        {
+          "faction": "汉",
+          "tint": "#6e5238",
+          "fromPlace": "东平",
+          "toPlace": "房陵",
+          "label": "诏废东平王刘云徙房陵"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "恢复甘泉泰祠",
+          "恢复甘泉泰畤祠"
+        ],
+        [
+          "征召令尹逢",
+          "征召盩厔令尹逢"
+        ],
+        [
+          "干练能干的官吏",
+          "干练的官吏"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "王嘉",
+            "嘉"
+          ],
+          "roleInBeat": "建平三年四月拜丞相，上疏力陈守相不可数易、宜宽容惜材，并荐公孙光、满昌、萧咸、薛修"
+        },
+        {
+          "personId": "han_anguo",
+          "surfaceForms": [
+            "韩安国"
+          ],
+          "roleInBeat": "王嘉疏中引景帝擢韩安国于徒中为梁内史以安骨肉旧事"
+        },
+        {
+          "personId": "wang_zhengjun",
+          "surfaceForms": [
+            "太皇太后"
+          ],
+          "roleInBeat": "哀帝令太皇太后下诏复甘泉泰畤、汾阴后土祠而罢南、北郊"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "帝太太后"
+          ],
+          "roleInBeat": "所居桂宫正殿发生火灾"
+        }
+      ]
+    },
+    "tj_v034_b04": {
+      "eraLabel": "汉哀帝建平四年 · 西王母筹与哀帝宠董贤",
+      "title": "关东民惊走行西王母筹至京师、封傅商为汝昌侯、董贤断袖贵宠与郑崇谏死狱中、王嘉贾延阻封贤及毋将隆请收还武库兵",
+      "shortTitle": "西王母筹·哀帝断袖",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified",
+          "coord": [
+            114.82,
+            35.42
+          ]
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ]
+        },
+        {
+          "name": "沛郡",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified",
+          "coord": [
+            116.93,
+            34.73
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_dongxian_3",
+          "label": "哀帝断袖宠董贤·郑崇死狱",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "建平四年二月封傅商为汝昌侯。驸马都尉董贤因「断袖」极宠，赏赐累巨万，起大第北阙下并营墓义陵旁；尚书仆射郑崇力谏被赵昌诬陷死狱中，司隶孙宝讼冤亦免。王嘉、贾延阻封贤等不成，八月遂封贤、孙宠、息夫躬；执金吾毋将隆请收还武库兵并争官婢价，左迁沛郡都尉。"
+        },
+        {
+          "id": "patch_guandong_xiwangmu_3",
+          "label": "关东行西王母筹惊走入京",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "东郡",
+          "radiusKm": 90,
+          "note": "春正月大旱，关东民无故惊走，持禾秆或麻秆转相付与曰「行西王母筹」，经郡国二十六至京师，设博具歌舞祠之，至秋乃止。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "东郡",
+          "toPlace": "长安",
+          "label": "关东二十六郡国传筹至长安"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "南阳",
+          "label": "封孙宠方阳侯息夫躬宜陵侯"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "沛郡",
+          "label": "毋将隆直谏左迁沛郡都尉"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "在天之灵的保，",
+          "在天之灵的保佑，"
+        ],
+        [
+          "傅郑恽的儿子傅业",
+          "郑恽的儿子郑业"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "shentu_jia",
+          "surfaceForms": [],
+          "excludeForms": [
+            "丞相嘉"
+          ],
+          "roleInBeat": "消歧屏蔽：建平四年丞相为平陵王嘉，非汉文景朝故安侯申屠嘉"
+        },
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "王嘉",
+            "臣嘉",
+            "嘉"
+          ],
+          "excludeForms": [
+            "傅嘉"
+          ],
+          "roleInBeat": "建平四年以丞相与御史大夫贾延上封事阻封董贤等，并屏蔽侍中傅嘉以免误连"
+        },
+        {
+          "personId": "fu_taihou",
+          "surfaceForms": [
+            "帝太太后",
+            "皇太太后",
+            "傅太后"
+          ],
+          "roleInBeat": "六月再尊为皇太太后，怒郑崇谏封傅商，又贱买执金吾官婢致毋将隆左迁"
+        },
+        {
+          "personId": "dong_xian",
+          "surfaceForms": [
+            "董贤",
+            "高安侯"
+          ],
+          "roleInBeat": "云阳人，以断袖之宠贵震朝廷，八月改附东平王案封高安侯，赐武库兵、起第并营义陵旁冢"
+        },
+        {
+          "personId": "zheng_chong",
+          "surfaceForms": [
+            "郑崇"
+          ],
+          "roleInBeat": "尚书仆射，谏封傅商及宠董贤，对曰「臣门如市，臣心如水」，终为赵昌所陷死狱中"
+        }
+      ]
+    },
+    "tj_v034_b05": {
+      "eraLabel": "汉哀帝建平四年 · 鲍宣七亡七死疏",
+      "title": "谏大夫渤海鲍宣上七亡七死疏切谏外戚丁傅与宠臣董贤、请罢孙宠息夫躬并复起傅喜何武师丹孔光彭宣",
+      "shortTitle": "鲍宣七亡七死疏",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "渤海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified",
+          "coord": [
+            116.86,
+            38.3
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_baoxuan_3",
+          "label": "鲍宣上七亡七死疏切谏朝政",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "谏大夫鲍宣上书极陈民有七亡、七死，痛斥群臣营私与外戚、宠臣董贤「浆酒藿肉」，请罢孙宠、息夫躬并复征傅喜、何武、师丹、孔光、彭宣及用龚胜；哀帝以其名儒优容之。"
+        },
+        {
+          "id": "patch_bohai_minkun_3",
+          "label": "关东流民七亡七死·渤海名儒",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "渤海",
+          "radiusKm": 75,
+          "note": "鲍宣籍渤海，起自岩穴而直陈关东天下贫民菜食不厌、衣又穿空、父子夫妇不相保之惨状。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "渤海",
+          "toPlace": "长安",
+          "label": "擢渤海鲍宣为谏大夫进言"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "丞相嘉",
+            "王嘉"
+          ],
+          "roleInBeat": "建平四年现任丞相，与鲍宣疏中所言正色直臣相表里"
+        },
+        {
+          "personId": "bao_xuan",
+          "surfaceForms": [
+            "鲍宣"
+          ],
+          "roleInBeat": "渤海名儒、谏大夫，上《七亡七死疏》切谏外戚丁傅与幸臣董贤，言「治天下者当用天下之心为心」"
+        },
+        {
+          "personId": "dong_xian",
+          "surfaceForms": [
+            "董贤"
+          ],
+          "roleInBeat": "鲍宣疏中所抨击「独养外亲与幸臣董贤，奴从宾客浆酒藿肉」之主角"
+        }
+      ]
+    },
+    "tj_v034_b06": {
+      "eraLabel": "汉哀帝建平四年 · 扬雄谏纳单于与折息夫躬",
+      "title": "匈奴单于愿朝而公卿难之、扬雄上书极陈秦汉北边得失谏许单于来朝、息夫躬请诈离间乌孙匈奴并巡边斩守以公孙禄王嘉力折而止",
+      "shortTitle": "扬雄谏纳单于",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        },
+        {
+          "name": "西域都护府",
+          "resolvedCoord": [
+            84.25,
+            41.78
+          ],
+          "status": "verified",
+          "coord": [
+            84.25,
+            41.78
+          ]
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified",
+          "coord": [
+            113.301,
+            40.081
+          ]
+        },
+        {
+          "name": "狼居胥山",
+          "resolvedCoord": [
+            109.001,
+            48.001
+          ],
+          "status": "verified",
+          "coord": [
+            109.001,
+            48.001
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_yangxiong_3",
+          "label": "扬雄谏许单于朝·公孙禄折躬",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "公卿以虚费府帑及「上游来厌人」欲辞单于来朝，黄门郎扬雄上书历陈秦至元康边策「贵于未乱未战」与开西域本以制匈奴之义，哀帝醒悟许之。后息夫躬请诈为胡使并巡边斩守以立威，左将军公孙禄、丞相王嘉先后力折。"
+        },
+        {
+          "id": "patch_xiongnu_visit_3",
+          "label": "乌珠留单于愿朝·旋以疾改期",
+          "fromFaction": "匈奴",
+          "toFaction": "汉",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 85,
+          "note": "匈奴单于上书愿朝五年，汉初辞旋许之；单于未发会病，复遣使愿朝明年，上许之。"
+        },
+        {
+          "id": "patch_wusun_xifugong_3",
+          "label": "两昆弥弱·息夫躬议假胡使",
+          "fromFaction": "乌孙",
+          "toFaction": "匈奴",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "乌孙",
+          "radiusKm": 75,
+          "note": "息夫躬乘单于病未朝，言乌孙两昆弥弱而卑爰疐东结单于恐并乌孙，请令降胡诈为卑爰疐使以离间之，公孙禄斥其「逆诈不信」。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "长安",
+          "label": "匈奴单于遣使上书愿朝五年"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "纳扬雄谏召还使者更书许朝"
+        },
+        {
+          "faction": "乌孙",
+          "tint": "#8c6239",
+          "fromPlace": "乌孙",
+          "toPlace": "漠北单于庭",
+          "label": "息夫躬奏言卑爰疐东结单于"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "西域都护府",
+          "label": "扬雄论开西域本以制匈奴"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "平城",
+          "toPlace": "狼居胥山",
+          "label": "雄述武帝绝幕封狼居胥旧事"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "逃亡在外的卑爰则强盛",
+          "逃亡在外的卑爰疐则强盛"
+        ],
+        [
+          "假扮卑爰的使节",
+          "假扮卑爰疐的使节"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_jia",
+          "surfaceForms": [
+            "丞相嘉",
+            "嘉"
+          ],
+          "roleInBeat": "建平四年丞相，力折息夫躬巡边斩郡守立威之议，引秦穆公《秦誓》劝帝「无以先入之语为主」"
+        },
+        {
+          "personId": "yang_xiong",
+          "surfaceForms": [
+            "扬雄"
+          ],
+          "roleInBeat": "黄门郎，上书历陈秦汉匈奴和战得失与《六经》「贵于未乱未战」之旨，谏许单于来朝"
+        },
+        {
+          "personId": "xi_fugong",
+          "surfaceForms": [
+            "息夫躬"
+          ],
+          "roleInBeat": "宜陵侯，因单于病未朝奏请诈遣胡使离间乌孙、匈奴，并欲巡边斩守立威，遭公孙禄与王嘉批驳"
+        },
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [
+            "霍去病"
+          ],
+          "roleInBeat": "扬雄上疏追述汉武帝遣卫青、霍去病绝大幕、封狼居胥山旧事（确指冠军侯霍去病本人）"
+        },
+        {
+          "personId": "wei_qing",
+          "surfaceForms": [
+            "卫青"
+          ],
+          "roleInBeat": "扬雄上疏追述汉武帝遣卫青、霍去病绝大幕旧事"
+        }
+      ]
+    }
+  }
+}

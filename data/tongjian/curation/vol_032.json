@@ -1,0 +1,1367 @@
+{
+  "volume": 32,
+  "title": "汉纪二十四",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "甘泉": [
+      108.55,
+      34.97
+    ],
+    "河东": [
+      110.88,
+      35.02
+    ],
+    "梁": [
+      115.65,
+      34.42
+    ],
+    "蜀郡": [
+      104.071,
+      30.571
+    ],
+    "雍": [
+      107.39,
+      34.48
+    ],
+    "北地": [
+      107.64,
+      35.71
+    ],
+    "南郡": [
+      112.19,
+      30.406
+    ],
+    "天水": [
+      105.72,
+      34.58
+    ],
+    "漠北单于庭": {
+      "coord": [
+        104.8,
+        46.8
+      ],
+      "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）",
+      "status": "verified"
+    },
+    "广陵": [
+      119.41,
+      32.41
+    ],
+    "乌垒": [
+      84.25,
+      41.78
+    ],
+    "赤谷城": [
+      78.39,
+      42.49
+    ],
+    "康居": [
+      68.25,
+      43.3
+    ],
+    "弘农": [
+      110.9,
+      34.58
+    ],
+    "汉中": [
+      107.021,
+      33.071
+    ],
+    "定陶": [
+      115.57,
+      35.07
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ],
+    "沛": [
+      116.93,
+      34.73
+    ],
+    "张掖": [
+      100.45,
+      38.93
+    ],
+    "济南": [
+      117.001,
+      36.651
+    ],
+    "洛阳": [
+      112.451,
+      34.621
+    ],
+    "合浦": [
+      109.2,
+      21.66
+    ],
+    "元城": [
+      115.28,
+      36.26
+    ],
+    "红阳": [
+      112.6,
+      33.15
+    ],
+    "犍为": [
+      104.64,
+      28.77
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v032_b01",
+      "year": -13,
+      "eraLabel": "汉永始四年",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v032_b02",
+      "year": -12,
+      "eraLabel": "汉元延元年",
+      "paraRange": [
+        0,
+        17
+      ],
+      "trRange": [
+        0,
+        17
+      ]
+    },
+    {
+      "id": "tj_v032_b03",
+      "year": -11,
+      "eraLabel": "汉孝成皇帝二年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v032_b04",
+      "year": -10,
+      "eraLabel": "汉孝成皇帝三年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v032_b05",
+      "year": -9,
+      "eraLabel": "汉孝成皇帝四年",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v032_b06",
+      "year": -8,
+      "eraLabel": "汉成帝绥和元年 · 立定陶王与置三公",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v032_b07",
+      "year": -8,
+      "eraLabel": "汉成帝绥和元年 · 王莽代大司马与刘向卒",
+      "paraRange": [
+        10,
+        20
+      ],
+      "trRange": [
+        10,
+        20
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v032_b01": {
+      "eraLabel": "汉成帝永始四年",
+      "title": "成帝幸甘泉河东祠祭、长乐未央与霸陵灾及日食、王商病免、谷永谏缓梁王刘立狱与何武为京兆尹",
+      "shortTitle": "甘泉河东祠·缓梁狱",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.88,
+            35.02
+          ]
+        },
+        {
+          "name": "梁",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified",
+          "coord": [
+            115.65,
+            34.42
+          ],
+          "modern": "今河南商丘睢阳（汉梁王刘立封国）"
+        },
+        {
+          "name": "蜀郡",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ],
+          "modern": "今四川成都（何武籍贯）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_yongshi4_13",
+          "label": "宫阙火灾·王商病免",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前13年夏大旱，四月长乐临华殿、未央宫东司马门灾，六月霸陵园门阙灾，七月辛未晦日食；十一月卫将军王商病免；司隶校尉蜀郡何武迁京兆尹，守法尽公，去后见思。"
+        },
+        {
+          "id": "patch_liang_liuli_13",
+          "label": "梁王立骄恣·谷永谏缓",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "梁",
+          "radiusKm": 65,
+          "note": "梁王刘立骄恣至一日十一犯法，梁相禹奏其怨望，有司按验发其内乱请诛；太中大夫谷永引《春秋》为亲者讳，疏谏勿以偏辞断狱而汙宗室，成帝由是寝而不治。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月幸甘泉郊泰畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "河东",
+          "label": "三月幸河东祠后土"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "蜀郡",
+          "toPlace": "长安",
+          "label": "蜀郡何武拜京兆尹"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_shang_chengdu",
+          "surfaceForms": [
+            "王商"
+          ],
+          "roleInBeat": "成都侯王商（外戚五侯之一）时任卫将军，前13年十一月病免，非前任丞相乐昌侯王商"
+        }
+      ]
+    },
+    "tj_v032_b02": {
+      "eraLabel": "汉成帝元延元年",
+      "title": "星孛东井谷永刘向切谏、王商薨而王根拜大司马、张禹阿王氏与朱云折槛直谏、出张放于天水及车牙单于立",
+      "shortTitle": "朱云折槛·王根辅政",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ],
+          "modern": "今甘肃庆阳宁县（谷永时任北地太守）"
+        },
+        {
+          "name": "南郡",
+          "resolvedCoord": [
+            112.19,
+            30.406
+          ],
+          "status": "verified",
+          "coord": [
+            112.19,
+            30.406
+          ],
+          "modern": "今湖北荆州江陵（王立因南郡太守李尚占垦草田事败）"
+        },
+        {
+          "name": "天水",
+          "resolvedCoord": [
+            105.72,
+            34.58
+          ],
+          "status": "verified",
+          "coord": [
+            105.72,
+            34.58
+          ],
+          "modern": "今甘肃天水（富平侯张放出为天水属国都尉）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_zhuyun_12",
+          "label": "朱云折槛·王根拜司马",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前12年七月星孛东井，谷永、刘向极陈灾异切谏。十二月大将军王商薨，红阳侯王立因南郡占田事败被废，曲阳侯王根代为大司马、骠骑将军。安昌侯张禹阿附王氏释帝疑，故槐里令朱云请赐尚方斩马剑斩禹，攀折殿槛，赖左将军辛庆忌死争获免，帝命辑槛以旌直臣。"
+        },
+        {
+          "id": "patch_xiongnu_cheya_12",
+          "label": "搜谐卒·车牙单于立",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 85,
+          "note": "匈奴搜谐若鞮单于将入朝长安，未入塞而病死，弟且莫车立为车牙若鞮单于，以弟囊知牙斯为左贤王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "雍",
+          "label": "三月行幸雍祠五畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "北地",
+          "toPlace": "长安",
+          "label": "北地太守谷永对策切谏"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "南郡",
+          "toPlace": "长安",
+          "label": "孙宝发李尚王立占田案"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "天水",
+          "label": "太后责斥出张放居天水"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "wang_shang_chengdu",
+          "surfaceForms": [
+            "王商"
+          ],
+          "roleInBeat": "成都侯王商本年正月复为大司马卫将军、十二月拜大将军而薨，非乐昌侯王商"
+        },
+        {
+          "personId": "zhang_anshi",
+          "surfaceForms": [],
+          "excludeForms": [
+            "富平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「富平侯」指张安世四世孙张放，非麒麟阁功臣张安世"
+        },
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "骠骑将军",
+            "票骑将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本年十二月庚申所拜大司马「骠骑将军」为曲阳侯王根，非武帝朝霍去病"
+        }
+      ]
+    },
+    "tj_v032_b03": {
+      "eraLabel": "汉成帝元延二年",
+      "title": "幸甘泉河东游龙门、立广陵王守、段会宗三十弩诛番丘定乌孙及都护郭舜上言康居骄黠",
+      "shortTitle": "段会宗诛番丘定乌孙",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.88,
+            35.02
+          ]
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified",
+          "coord": [
+            119.41,
+            32.41
+          ]
+        },
+        {
+          "name": "乌垒",
+          "resolvedCoord": [
+            84.25,
+            41.78
+          ],
+          "status": "verified",
+          "coord": [
+            84.25,
+            41.78
+          ],
+          "modern": "今新疆轮台乌垒城（西域都护郭舜治所）"
+        },
+        {
+          "name": "赤谷城",
+          "resolvedCoord": [
+            78.39,
+            42.49
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.49
+          ],
+          "modern": "今吉尔吉斯斯坦伊塞克湖东南（乌孙王庭赤谷城）"
+        },
+        {
+          "name": "康居",
+          "resolvedCoord": [
+            68.25,
+            43.3
+          ],
+          "status": "verified",
+          "coord": [
+            68.25,
+            43.3
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_chigu_wusun_11",
+          "label": "段会宗三十弩诛番丘定乌孙",
+          "fromFaction": "乌孙",
+          "toFaction": "汉",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "赤谷城",
+          "radiusKm": 90,
+          "note": "乌孙末振将刺杀大昆弥雌栗靡后为难栖所杀，汉恨不自诛，复遣段会宗发戊己校尉诸国兵赴乌孙，留兵垫娄，自选精兵三十弩径至昆弥所在手剑斩末振将太子番丘，面对数千骑围困以宛王、郅支悬头旧事折服安犁靡，平定乌孙。"
+        },
+        {
+          "id": "patch_kangju_guoshun_11",
+          "label": "卑爰疐附康居·郭舜请绝",
+          "fromFaction": "康居",
+          "toFaction": "康居",
+          "tint": "#5c6b73",
+          "mode": "halo",
+          "centerPlace": "康居",
+          "radiusKm": 85,
+          "note": "末振将弟卑爰疐率众八万北附康居谋兼并两昆弥；康居遣子入侍却傲慢不拜汉使，西域都护郭舜上书请绝康居，汉廷重致远人，终羁縻不绝。"
+        },
+        {
+          "id": "patch_changan_guangling_11",
+          "label": "立广陵王·会宗赐爵还朝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 55,
+          "note": "夏四月立广陵孝王子刘守为广陵王；段会宗平定乌孙还朝奏事，天子赐爵关内侯、黄金百斤，复遣与孙建并力备卑爰疐。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月幸甘泉郊泰畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "河东",
+          "label": "三月幸河东游龙门登华山"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "广陵",
+          "label": "夏四月复封广陵孝王子守"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "乌垒",
+          "label": "遣段会宗发西域兵讨番丘"
+        },
+        {
+          "faction": "汉",
+          "tint": "#3a7a6d",
+          "fromPlace": "乌垒",
+          "toPlace": "赤谷城",
+          "label": "段会宗率三十弩入赤谷斩番丘"
+        },
+        {
+          "faction": "乌孙",
+          "tint": "#8f6b32",
+          "fromPlace": "赤谷城",
+          "toPlace": "康居",
+          "label": "卑爰疐率八万众北附康居"
+        },
+        {
+          "faction": "康居",
+          "tint": "#5c6b73",
+          "fromPlace": "康居",
+          "toPlace": "乌垒",
+          "label": "康居傲慢侍子且交通都护"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "各翎侯",
+          "各翕侯"
+        ],
+        [
+          "侯秩靡",
+          "伊秩靡"
+        ],
+        [
+          "弟弟卑爰，",
+          "弟弟卑爰疐，"
+        ],
+        [
+          "防范卑爰。",
+          "防范卑爰疐。"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v032_b04": {
+      "eraLabel": "汉成帝元延三年",
+      "title": "蜀郡岷山崩壅江三日、封淳于长为定陵侯、幸雍祠五畤与发民大猎南山长杨射熊馆",
+      "shortTitle": "岷山崩壅江·射熊大猎",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "弘农",
+          "resolvedCoord": [
+            110.9,
+            34.58
+          ],
+          "status": "verified",
+          "coord": [
+            110.9,
+            34.58
+          ]
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "coord": [
+            107.021,
+            33.071
+          ]
+        },
+        {
+          "name": "蜀郡",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shu_minshan_10",
+          "label": "岷山崩壅江竭·刘向忧亡",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "蜀郡",
+          "radiusKm": 75,
+          "note": "前10年正月丙寅，蜀郡岷山崩，土石壅塞长江三日而江水竭。刘向引周幽王时岐山崩三川竭之兆，言汉本起于蜀汉而今发祥地山崩川竭，复兼星孛摄提大角，深忧国祚将倾。"
+        },
+        {
+          "id": "patch_changan_shexiong_10",
+          "label": "封定陵侯·长杨射熊馆猎",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "二月封淳于长为定陵侯；秋帝欲向胡人夸耀多禽兽，命右扶风发民入南山张网捕熊罴，槛车载至长杨宫射熊馆纵胡人手搏自取，帝亲临观。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "雍",
+          "label": "三月行幸雍祠五畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "汉中",
+          "toPlace": "长安",
+          "label": "褒斜汉中捕兽输长杨馆"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "弘农",
+          "toPlace": "长安",
+          "label": "弘农东山围猎禽兽入京"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v032_b05": {
+      "eraLabel": "汉成帝元延四年",
+      "title": "定陶王欣与中山王兴入朝比才、傅太后厚赂赵氏王根劝立嗣、幸甘泉河东与谷永为大司农",
+      "shortTitle": "定陶中山朝·议立储嗣",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "河东",
+          "resolvedCoord": [
+            110.88,
+            35.02
+          ],
+          "status": "verified",
+          "coord": [
+            110.88,
+            35.02
+          ]
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_chuxu_09",
+          "label": "定陶入朝加冠·谷永病免",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "中山王兴、定陶王欣俱朝长安，定陶王刘欣通习礼法《诗》义，成帝大贤之，为加元服遣还，时年十七；定陶傅太后私赂赵皇后、赵昭仪及骠骑将军王根，共劝成帝立欣为嗣。王根荐谷永为大司农，帝以其党附王氏不甚亲信，病满三月即免，数月卒。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "定陶",
+          "toPlace": "长安",
+          "label": "定陶王欣尽从三官入朝"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "中山",
+          "toPlace": "长安",
+          "label": "中山王兴独从傅入朝见绌"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月行幸甘泉郊泰畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "河东",
+          "label": "三月行幸河东祠后土"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "骠骑将军",
+            "票骑将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本年所称「票骑将军」为曲阳侯王根（傅太后所赂劝立定陶王者），非武帝朝霍去病"
+        }
+      ]
+    },
+    "tj_v032_b06": {
+      "eraLabel": "汉成帝绥和元年 · 立定陶王与置三公",
+      "title": "立定陶王刘欣为皇太子、孔光左迁而何武建置三公官、封孔吉为殷绍嘉公与乌珠留单于拒汉使求张掖地",
+      "shortTitle": "立太子三公·单于拒地",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ]
+        },
+        {
+          "name": "沛",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified",
+          "coord": [
+            116.93,
+            34.73
+          ],
+          "modern": "今安徽淮北相城/江苏沛县（封孔吉殷绍嘉侯食邑）"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ]
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified",
+          "coord": [
+            117.001,
+            36.651
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_sangong_08",
+          "label": "立太子刘欣·何武建三公",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "前8年二月成帝从翟方进、王根议，立定陶王刘欣为皇太子，左迁持兄终弟及异议之孔光为廷尉；三月封孔吉为殷绍嘉公；四月采何武议建三公官，赐王根大司马印绶、罢骠骑将军官，何武为大司空封泛乡侯，至十月王根病免。"
+        },
+        {
+          "id": "patch_zhongshan_xing_08",
+          "label": "益中山国户·孝王兴薨",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "中山",
+          "radiusKm": 65,
+          "note": "二月立定陶王为皇太子时，封中山王舅冯参为宜乡侯并益中山国三万户以慰之；秋八月庚戌，中山孝王刘兴薨。"
+        },
+        {
+          "id": "patch_zhangye_xiongnu_08",
+          "label": "单于拒割张掖斗入汉地",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "张掖",
+          "radiusKm": 80,
+          "note": "匈奴乌珠留若鞮单于初立，王根授意汉使夏侯藩求匈奴斗入张掖郡之奇材箭竿地；单于询温偶駼王后以先父之地不敢失严词拒绝并上书诉状，帝乃徙藩济南太守以安匈奴。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "定陶",
+          "toPlace": "长安",
+          "label": "任宏持节征定陶王为太子"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "雍",
+          "label": "春行幸雍祠五畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "沛",
+          "label": "封孔吉殷绍嘉侯进爵公"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "漠北单于庭",
+          "label": "遣夏侯藩使匈奴求地遭拒"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "张掖",
+          "label": "单于问温偶駼王拒割张掖"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "济南",
+          "label": "徙夏侯藩济南避当匈奴"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "此照《尚书·盘庚》",
+          "比照《尚书·盘庚》"
+        ],
+        [
+          "孔吉为周承休侯",
+          "孔吉与周承休侯"
+        ],
+        [
+          "告诉夏侯蕃",
+          "告诉夏侯藩"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "骠骑将军",
+            "票骑将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本年四月「罢票骑将军官」指曲阳侯王根所领骠骑将军，非武帝朝霍去病"
+        }
+      ]
+    },
+    "tj_v032_b07": {
+      "eraLabel": "汉成帝绥和元年 · 王莽代大司马与刘向卒",
+      "title": "立楚王孙景为定陶王、王莽揭发淳于长狱拜大司马、赐废许后自杀、罢刺史置州牧与刘向谏兴辟雍而卒",
+      "shortTitle": "王莽代司马·刘向卒",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "定陶",
+          "resolvedCoord": [
+            115.57,
+            35.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.57,
+            35.07
+          ]
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ]
+        },
+        {
+          "name": "合浦",
+          "resolvedCoord": [
+            109.2,
+            21.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.2,
+            21.66
+          ]
+        },
+        {
+          "name": "元城",
+          "resolvedCoord": [
+            115.28,
+            36.26
+          ],
+          "status": "verified",
+          "coord": [
+            115.28,
+            36.26
+          ]
+        },
+        {
+          "name": "红阳",
+          "resolvedCoord": [
+            112.6,
+            33.15
+          ],
+          "status": "verified",
+          "coord": [
+            112.6,
+            33.15
+          ]
+        },
+        {
+          "name": "犍为",
+          "resolvedCoord": [
+            104.64,
+            28.77
+          ],
+          "status": "verified",
+          "coord": [
+            104.64,
+            28.77
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_wangmang_08",
+          "label": "王莽拜大司马·置州牧·刘向卒",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "王莽伺淳于长失势揭其受贿戏侮废许后事，帝以孔光持节赐许后药自杀，罢刺史更置州牧，十月丙寅年三十八之王莽继四父拜大司马辅政，折节散财饰名。刘向借古磬祥瑞终谏兴辟雍礼乐教化，居列大夫三十余年而卒。"
+        },
+        {
+          "id": "patch_luoyang_chunyuzhang_08",
+          "label": "淳于长死洛阳诏狱·逐党友",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 55,
+          "note": "红阳侯王立为淳于长求留京并迫嗣子王融自杀灭口，帝大疑之，遂逮淳于长系洛阳诏狱穷治大逆死狱中；丞相翟方进追劾王立就国并连坐罢免朱博、孙宝、萧育、杜业等二十余人。"
+        },
+        {
+          "id": "patch_qianwei_qing_08",
+          "label": "犍为得古磬·刘向请兴辟雍",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#3a7a6d",
+          "mode": "halo",
+          "centerPlace": "犍为",
+          "radiusKm": 60,
+          "note": "犍为郡于水滨得古磬十六枚，议者以为善祥；刘向因说帝宜兴辟雍、设庠序、陈礼乐以风化天下，帝虽议营长安城南辟雍而未作即罢。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "定陶",
+          "label": "十一月立楚孙景继定陶"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "逮淳于长下洛阳诏狱穷治"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "洛阳",
+          "toPlace": "合浦",
+          "label": "长妻子当坐者流徙合浦"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "洛阳",
+          "toPlace": "元城",
+          "label": "淳于长母若归魏郡故郡"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "红阳",
+          "label": "翟方进劾王立遣就红阳国"
+        },
+        {
+          "faction": "汉",
+          "tint": "#3a7a6d",
+          "fromPlace": "犍为",
+          "toPlace": "长安",
+          "label": "犍为献古磬刘向请兴礼乐"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "允许他到太子宫",
+          "允许她到太子宫"
+        ],
+        [
+          "许皇后的姐姐许，",
+          "许皇后的姐姐许孊，"
+        ],
+        [
+          "通过姐姐许",
+          "通过姐姐许孊"
+        ],
+        [
+          "许每次到",
+          "许孊每次到"
+        ],
+        [
+          "让许捎书信",
+          "让许孊捎书信"
+        ],
+        [
+          "辅政不臣的位置",
+          "辅政大臣的位置"
+        ],
+        [
+          "联的舅父",
+          "朕的舅父"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "xu_huanghou_cheng",
+          "surfaceForms": [
+            "许后",
+            "许皇后"
+          ],
+          "roleInBeat": "成帝废后许氏（许嘉女），居长定宫因姊许孊赂遗淳于长求立左皇后，遭王莽揭发后赐药自杀"
+        },
+        {
+          "personId": "du_yannian",
+          "surfaceForms": [],
+          "excludeForms": [
+            "建平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「函谷都尉、建平侯杜业」为杜延年之孙，非武昭宣朝建平敬侯杜延年"
+        }
+      ]
+    }
+  }
+}
