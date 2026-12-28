@@ -1,8 +1,8 @@
 /**
  * Tongjian Atlas Studio — Native In-Site About, Usage Guide & Attribution Modal
- * Pure zero-dependency UMD module:
+ * Pure zero-dependency Simplified Chinese UMD module:
  *   - Browser: intercepts #lnk-tj-about and #lnk-tj-disclaimer-about to open #tj-about-modal in-site,
- *     synced with TongjianReader locale hooks (zh / zh-tw / en), exports window.TongjianAboutModal
+ *     exports window.TongjianAboutModal
  *   - Node.js: exports pure helpers (renderModalInnerHtml, resolveLocale, getLocaleCopy, escapeHtml)
  */
 (function (root, factory) {
@@ -10,16 +10,10 @@
   if (typeof module === 'object' && module.exports) {
     module.exports = exported;
   } else {
-    const prevModal = root.TongjianAboutModal;
-    const prevLocale =
-      prevModal && typeof prevModal.getState === 'function' && prevModal.getState()
-        ? prevModal.getState().locale
-        : null;
     root.TongjianAboutModal = exported;
     if (typeof document !== 'undefined') {
       const bootstrap = () => {
         exported.mount();
-        if (prevLocale) exported.setLocale(prevLocale);
       };
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bootstrap, { once: true });
@@ -66,13 +60,6 @@
     return `${s}—${e}`;
   }
 
-  function formatSpanEn(start, end) {
-    if (!Number.isInteger(start) || !Number.isInteger(end)) return '';
-    if (start < 0 && end < 0) return `${-start}–${-end} BCE`;
-    if (start > 0 && end > 0) return `${start}–${end} CE`;
-    return `${start < 0 ? `${-start} BCE` : `${start} CE`}–${end < 0 ? `${-end} BCE` : `${end} CE`}`;
-  }
-
   function extractSubtitleFromTitle(title) {
     if (typeof title !== 'string' || !title.trim()) return '';
     const parts = title
@@ -82,53 +69,26 @@
     return parts.length >= 2 ? parts[parts.length - 1] : parts[0] || '';
   }
 
-  function toTwChronicleLabel(raw) {
-    return String(raw || '')
-      .replace(/纪/g, '紀')
-      .replace(/汉/g, '漢')
-      .replace(/齐/g, '齊')
-      .replace(/赵/g, '趙')
-      .replace(/韩/g, '韓')
-      .replace(/晋/g, '晉')
-      .replace(/国/g, '國');
-  }
-
-  function formatVolumeDetail(v, loc) {
+  function formatVolumeDetail(v) {
     const beats = Number.isFinite(v && v.beatCount) ? v.beatCount : 0;
     const notes = Number.isFinite(v && v.huNoteCount) ? v.huNoteCount : 0;
-    const raw =
-      loc === 'en'
-        ? v && v.aboutDetailEn
-        : loc === 'zh-tw'
-          ? (v && (v.aboutDetailTw || v.aboutDetailZh))
-          : v && v.aboutDetailZh;
-    const prefix =
-      loc === 'en'
-        ? `${beats} annual beats, ${notes} Hu Sanxing commentaries, and paragraph-aligned translations`
-        : loc === 'zh-tw'
-          ? `完整收錄 ${beats} 個年度事件節、${notes} 條胡三省原注與逐段對齊白話譯文`
-          : `完整收录 ${beats} 个年度事件节、${notes} 条胡三省原注与逐段对齐白话译文`;
+    const raw = v && typeof v.aboutDetailZh === 'string' ? v.aboutDetailZh.trim() : '';
+    const prefix = `完整收录 ${beats} 个年度事件节、${notes} 条胡三省原注与逐段对齐白话译文`;
 
-    if (typeof raw === 'string' && raw.trim()) {
+    if (raw) {
       const expanded = raw
-        .trim()
         .replace(/\{beatCount\}/g, String(beats))
         .replace(/\{huNoteCount\}/g, String(notes));
       if (expanded.includes(String(beats)) && expanded.includes(String(notes))) {
         return expanded;
       }
-      if (loc === 'en') {
-        const joiner = /^[a-z]/.test(expanded) ? ' ' : ': ';
-        return `${prefix}${joiner}${expanded}`;
-      }
       return `${prefix}，${expanded}`;
     }
 
-    return loc === 'en' ? `${prefix}.` : `${prefix}。`;
+    return `${prefix}。`;
   }
 
   function buildDataItems(locale, catalogData) {
-    const loc = resolveLocale(locale);
     const source = catalogData && typeof catalogData === 'object' ? catalogData : CATALOG_DATA;
     const volumes = source && Array.isArray(source.VOLUMES_CATALOG) ? source.VOLUMES_CATALOG : [];
     const stats = (source && source.STATS) || {
@@ -141,41 +101,6 @@
       const volNum = Number.isInteger(v && v.volume) ? v.volume : 1;
       const volCn = formatChineseNumeral(volNum);
       const isDemo = Boolean(v && v.isDemo);
-
-      if (loc === 'en') {
-        const badge =
-          (v && typeof v.badgeEn === 'string' && v.badgeEn.trim()) ||
-          `Vol. ${volNum} · ${isDemo ? 'Demo' : 'Complete'}`;
-        const rawSub =
-          (v && typeof v.subtitleEn === 'string' && v.subtitleEn.trim()) || `Volume ${volNum}`;
-        const span = formatSpanEn(v && v.yearStart, v && v.yearEnd);
-        const title = span && !/[（(].*\d/.test(rawSub) ? `${rawSub} (${span})` : rawSub;
-        return {
-          badge,
-          title,
-          detail: formatVolumeDetail(v, 'en'),
-        };
-      }
-
-      if (loc === 'zh-tw') {
-        const badge =
-          (v && typeof v.badgeTw === 'string' && v.badgeTw.trim()) ||
-          `卷${volCn} · ${isDemo ? '示例版' : '完整版'}`;
-        const fallbackSub = toTwChronicleLabel(extractSubtitleFromTitle(v && v.title) || `卷${volCn}`);
-        const rawSub =
-          (v && typeof v.subtitleTw === 'string' && v.subtitleTw.trim()) ||
-          (v && typeof v.subtitleZh === 'string' && v.subtitleZh.trim()
-            ? toTwChronicleLabel(v.subtitleZh.trim())
-            : fallbackSub);
-        const span = formatSpanZh(v && v.yearStart, v && v.yearEnd);
-        const title = span && !/[（(].*\d/.test(rawSub) ? `${rawSub}（${span}）` : rawSub;
-        return {
-          badge,
-          title,
-          detail: formatVolumeDetail(v, 'zh-tw'),
-        };
-      }
-
       const badge =
         (v && typeof v.badgeZh === 'string' && v.badgeZh.trim()) ||
         `卷${volCn} · ${isDemo ? '示例版' : '完整版'}`;
@@ -188,7 +113,7 @@
       return {
         badge,
         title,
-        detail: formatVolumeDetail(v, 'zh'),
+        detail: formatVolumeDetail(v),
       };
     });
 
@@ -202,55 +127,23 @@
         ? source.PERSON_REGISTRIES.map((p) => String(p).split('/').pop()).join(' + ')
         : 'persons_zhanguo.json';
 
-    if (loc === 'en') {
-      const volSpanEn = minVol === maxVol ? `Vol. ${minVol}` : `Vol. ${minVol}–${maxVol}`;
-      items.push(
-        {
-          badge: 'Person Registry',
-          title: `${personShardLabel} (${personCount} Canonical Figures)`,
-          detail: `${personCount} historical figures across ${volSpanEn} and Sima Guang with structured aliases, courtesy/posthumous titles, clan/master lineages, and relation edges.`,
-        },
-        {
-          badge: 'Faction Chronicles',
-          title: `factions_zhanguo.json (${factionCount} Major Polities)`,
-          detail: `Thematic Jishibenmo entries for ${factionCount} major polities, paired with upstream monarch genealogy timelines.`,
-        }
-      );
-    } else if (loc === 'zh-tw') {
-      const volSpanTw =
-        minVol === maxVol
-          ? `卷${formatChineseNumeral(minVol)}`
-          : `卷${formatChineseNumeral(minVol)}至卷${formatChineseNumeral(maxVol)}`;
-      items.push(
-        {
-          badge: '人物規範庫',
-          title: `${personShardLabel}（${personCount} 位核心人物）`,
-          detail: `收錄編年（${volSpanTw}）與司馬光等 ${personCount} 位人物的本名、字號、諡號、通假異名考辨、氏族師承與關係網絡。`,
-        },
-        {
-          badge: '政權本末庫',
-          title: `factions_zhanguo.json（${factionCount} 個主要政權）`,
-          detail: `收錄 ${factionCount} 個主要政權的紀事本末綱目，並複用上游世系引擎展示歷代君主在位年表。`,
-        }
-      );
-    } else {
-      const volSpanZh =
-        minVol === maxVol
-          ? `卷${formatChineseNumeral(minVol)}`
-          : `卷${formatChineseNumeral(minVol)}至卷${formatChineseNumeral(maxVol)}`;
-      items.push(
-        {
-          badge: '人物规范库',
-          title: `${personShardLabel}（${personCount} 位核心人物）`,
-          detail: `收录编年（${volSpanZh}）与司马光等 ${personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
-        },
-        {
-          badge: '政权本末库',
-          title: `factions_zhanguo.json（${factionCount} 个主要政权）`,
-          detail: `收录 ${factionCount} 个主要政权的纪事本末纲目，并复用上游世系引擎展示历代君主在位年表。`,
-        }
-      );
-    }
+    const volSpanZh =
+      minVol === maxVol
+        ? `卷${formatChineseNumeral(minVol)}`
+        : `卷${formatChineseNumeral(minVol)}至卷${formatChineseNumeral(maxVol)}`;
+
+    items.push(
+      {
+        badge: '人物规范库',
+        title: `${personShardLabel}（${personCount} 位核心人物）`,
+        detail: `收录编年（${volSpanZh}）与司马光等 ${personCount} 位人物的本名、字号、谥号、通假异名考辨、氏族师承与关系网络。`,
+      },
+      {
+        badge: '政权本末库',
+        title: `factions_zhanguo.json（${factionCount} 个主要政权）`,
+        detail: `收录 ${factionCount} 个主要政权的纪事本末纲目，并复用上游世系引擎展示历代君主在位年表。`,
+      }
+    );
 
     return items;
   }
@@ -331,144 +224,6 @@
       linkUpstream: '上游引擎 · DeanChensj/jiangshan-map',
       closeBtn: '返回读史',
     },
-    'zh-tw': {
-      seal: '遊目通鑑',
-      title: '關於遊目通鑑 · Tongjian Atlas',
-      subtitle: '《資治通鑑》編年伴讀與動態歷史輿圖 · 獨立開源衍生專案',
-      closeLabel: '關閉關於視窗',
-      introHeading: '專案簡介',
-      introParagraphs: [
-        '遊目通鑑（Tongjian Atlas）是一款面向《資治通鑑》逐年伴讀與胡三省音注研讀的動態歷史地圖應用，專案名取自《楚辭·離騷》「忽反顧以遊目兮，將往觀乎四荒」與王羲之《蘭亭集序》「遊目騁懷」。',
-        '本站基於開源專案江山時序（DeanChensj/jiangshan-map，GPL-3.0）二次開發，為獨立衍生站點，非 deanchen.me/jiangshan-map 官方站點。上游 189 份歷代底圖保持零修改，所有通鑑編年、人物志與勢力圖層均以獨立模組疊加呈現。',
-      ],
-      guideHeading: '快速使用指南',
-      guideItems: [
-        {
-          label: '年份與事件步進',
-          detail: '伴讀欄支援精確年份輸入、-1 年 / +1 年微調、事件標籤跳轉與鍵盤 ← / → 逐節翻閱，地圖疆域與戰局態勢同步聯動。',
-        },
-        {
-          label: '胡注與逐段譯文',
-          detail: '點擊正文內 [胡注] 彈出不遮擋閱讀流的胡三省原注浮卡；點擊段末 [譯] 可逐段展開白話對照，亦可在段首一鍵切換全節譯文。',
-        },
-        {
-          label: '人物志與關係圖譜',
-          detail: '點擊正文高亮人名進入「人物志」抽屜，查閱異名/諡號/避諱考辨、自我中心關係圖譜與氏族師承譜系樹，並可一鍵橋接地圖生平行跡。',
-        },
-        {
-          label: '勢力本末與跨卷返航',
-          detail: '點擊地圖政權色塊或圖例開啟「勢力詳情」，按當前年份排序瀏覽《通鑑紀事本末》與君主世系；跳轉他卷正文後可按 Alt + ← 一鍵返回原閱讀位置。',
-        },
-        {
-          label: '頂欄全局快搜',
-          detail: '左上角搜尋框支援直接檢索通鑑人物與別名（如「子夏」「魏文侯」「李悝」「韓信」）、卷內史事與胡注（如「三家分晉」「烹阿」）、戰國與秦漢政權（如「田齊」「西楚」「西漢」）以及上游古今地名、州府與帝王年號。',
-        },
-        {
-          label: '按卷「搭積木」匯入',
-          detail: '頂欄「積木/JSON」抽屜支援在本地瀏覽器記憶體中即時匯入並校驗自訂單卷 JSON，純前端運行，不上傳伺服器。',
-        },
-      ],
-      dataHeading: '當前上線卷目與資料集',
-      dataItems: buildDataItems('zh-tw', CATALOG_DATA),
-      licenseHeading: '來源致謝與授權聲明',
-      licenseRows: [
-        {
-          scope: '組合 Web 應用與衍生程式碼',
-          license: 'GNU GPL v3.0',
-          detail: '基於 DeanChensj/jiangshan-map 衍生（Copyright © 2026 DeanChensj），繼承其 SVG 地圖引擎、189 份歷代疆域底圖、古今地名溯源與君主世系引擎、SRTM/GMTED2010 地形暈渲及 Wikimedia Commons 古琴公有領域錄音；整體分發遵循 GPL-3.0。',
-        },
-        {
-          scope: '郡縣 / 州府政區邊界層（prefecture）',
-          license: 'CHGIS V6 非商業條款',
-          detail: '源自哈佛大學與復旦大學歷史地理研究中心 CHGIS V6 及 Hartwell GIS，不含於 GPL-3.0，僅限非商業學術展示，請勿單獨再分發。',
-        },
-        {
-          scope: '原創通鑑資料集（data/tongjian/）',
-          license: 'MITNC-1.0（獨立分發時）',
-          detail: 'data/tongjian/ 下原創編年、人物與勢力結構化資料獨立分發時適用 MIT + NO CLAUDE License (MITNC-1.0)；隨本組合 Web 應用整體分發時仍受 GPL-3.0 約束。',
-        },
-        {
-          scope: '古籍語料與史地考據參考',
-          license: '公有領域 / 開源語料',
-          detail: '原文與胡三省音注源自中文維基文庫校錄本；白話對照語料感謝 JY0284/zizhitongjian；繁簡轉換參考 OpenCC；史地考據參考譚其驤《中國歷史地圖集》與袁樞《通鑑紀事本末》。',
-        },
-      ],
-      disclaimer: '製圖聲明：歷史疆域、政區邊界與進軍路線均為示意性復原，不構成精確勘界依據。',
-      linksHeading: '相關連結（可選外部造訪）',
-      linkProject: '遊目通鑑倉庫 · tongjian-atlas',
-      linkIssues: '糾錯與建議 · GitHub Issues',
-      linkUpstream: '上游引擎 · DeanChensj/jiangshan-map',
-      closeBtn: '返回讀史',
-    },
-    en: {
-      seal: 'Youmu Tongjian',
-      title: 'About Youmu Tongjian · Tongjian Atlas',
-      subtitle: 'Year-by-Year Zizhi Tongjian Reader & Dynamic Historical Atlas · Independent Open-Source Derivative',
-      closeLabel: 'Close about dialog',
-      introHeading: 'Overview',
-      introParagraphs: [
-        'Youmu Tongjian (Tongjian Atlas) is an interactive historical atlas built for year-by-year study of Sima Guang’s Zizhi Tongjian alongside Hu Sanxing’s classical commentaries. Its name draws from the Chu Ci ("gaze across the four frontiers") and Wang Xizhi’s Lantingji Xu.',
-        'Built as an independent derivative of DeanChensj/jiangshan-map (GNU GPL v3.0), this site is not the official deanchen.me/jiangshan-map deployment. All 189 upstream historical map snapshots remain untouched while Tongjian annals, person profiles, and faction chronicles layer cleanly on top.',
-      ],
-      guideHeading: 'How to Use',
-      guideItems: [
-        {
-          label: 'Year & Event Stepping',
-          detail: 'Use the exact year input, -1 / +1 year buttons, event chips, or ← / → keys to step beat-by-beat with synchronized territory patches and campaign arrows.',
-        },
-        {
-          label: 'Hu Notes & Vernacular Translations',
-          detail: 'Click inline [胡注] badges for non-displacing Hu Sanxing commentary cards, and click [译] at any paragraph end (or the header toggle) for aligned modern Chinese translations.',
-        },
-        {
-          label: 'Person Wiki & Relation Graph',
-          detail: 'Click highlighted figures in the text to inspect canonical names, aliases/posthumous/taboo disambiguation, an interactive ego relation graph and clan/lineage tree, plus map journey links.',
-        },
-        {
-          label: 'Faction Chronicles & Backlink Return',
-          detail: 'Click any polity polygon or legend swatch to open thematic Jishibenmo chronicles and monarch genealogies; after jumping across beats or volumes, press Alt + ← to return to your exact reading scroll.',
-        },
-        {
-          label: 'Global Quick Search',
-          detail: 'Search directly from the top-left bar for Tongjian figures & aliases (e.g. Wei Si, Zixia, Han Xin), volume beats & Hu-note keywords (e.g. Three Jin), Warring States and Qin-Han polities (e.g. Tian Qi, Western Chu, Western Han), plus upstream places, eras, and regimes.',
-        },
-        {
-          label: 'Local Custom Volume Import',
-          detail: 'Open the JSON drawer to load and schema-validate custom volume JSON files locally in browser memory—nothing is uploaded to any server.',
-        },
-      ],
-      dataHeading: 'Current Volumes & Datasets',
-      dataItems: buildDataItems('en', CATALOG_DATA),
-      licenseHeading: 'Attribution, Data Sources & Licensing',
-      licenseRows: [
-        {
-          scope: 'Combined Web Application & Derivative Code',
-          license: 'GNU GPL v3.0',
-          detail: 'Derived from DeanChensj/jiangshan-map (Copyright © 2026 DeanChensj), inheriting its SVG map engine, 189 historical territory snapshots, place genealogy & monarch engines, SRTM/GMTED2010 relief tiles, and public-domain Wikimedia Commons guqin recordings.',
-        },
-        {
-          scope: 'Prefecture / Circuit Boundary Layer (prefecture)',
-          license: 'CHGIS V6 Non-Commercial Terms',
-          detail: 'Derived from Harvard/Fudan CHGIS V6 and Hartwell GIS. Excluded from GPL-3.0; strictly for non-commercial academic display—do not redistribute separately.',
-        },
-        {
-          scope: 'Original Structured Datasets (data/tongjian/)',
-          license: 'MITNC-1.0 (when standalone)',
-          detail: 'Original datasets under data/tongjian/ carry the MIT + NO CLAUDE License (MITNC-1.0) when distributed standalone; as part of this combined web app, overall distribution remains under GNU GPL v3.0.',
-        },
-        {
-          scope: 'Texts & Historical References',
-          license: 'Public Domain / Open Corpora',
-          detail: 'Classical text & Hu Sanxing notes from Chinese Wikisource; modern translation corpus via JY0284/zizhitongjian; Traditional/Simplified tables via OpenCC; cartographic references include Tan Qixiang’s Historical Atlas of China and Yuan Shu’s Tongjian Jishibenmo.',
-        },
-      ],
-      disclaimer: 'Cartographic Notice: Historical borders, administrative boundaries, and campaign routes are illustrative approximations, not surveyed boundaries.',
-      linksHeading: 'Optional External Links',
-      linkProject: 'Project Repo · tongjian-atlas',
-      linkIssues: 'Feedback & Errata · GitHub Issues',
-      linkUpstream: 'Upstream Engine · DeanChensj/jiangshan-map',
-      closeBtn: 'Back to Atlas',
-    },
   });
 
   /* --------------------------------------------------------------------------
@@ -484,32 +239,20 @@
       .replace(/'/g, '&#39;');
   }
 
-  function resolveLocale(locale) {
-    if (typeof locale === 'string' && locale.trim()) {
-      const low = locale.trim().toLowerCase();
-      if (low === 'en' || low.startsWith('en-')) return 'en';
-      if (low === 'zh-tw' || low.includes('hant') || low === 'zh-hk') return 'zh-tw';
-      return 'zh';
-    }
-    if (typeof window !== 'undefined' && window.atlasApp && typeof window.atlasApp.locale === 'string') {
-      return resolveLocale(window.atlasApp.locale);
-    }
-    if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
-      return resolveLocale(document.documentElement.lang);
-    }
+  function resolveLocale() {
     return 'zh';
   }
 
-  function getLocaleCopy(locale) {
-    return ABOUT_COPY[resolveLocale(locale)] || ABOUT_COPY.zh;
+  function getLocaleCopy() {
+    return ABOUT_COPY.zh;
   }
 
   function renderModalInnerHtml(locale, overrides = null) {
-    const loc = resolveLocale(locale);
-    const base = getLocaleCopy(loc);
-    const copy = overrides && typeof overrides === 'object' ? Object.assign({}, base, overrides) : Object.assign({}, base);
+    const base = getLocaleCopy(locale);
+    const copy =
+      overrides && typeof overrides === 'object' ? Object.assign({}, base, overrides) : Object.assign({}, base);
     if (overrides && overrides.catalog && !Array.isArray(overrides.dataItems)) {
-      copy.dataItems = buildDataItems(loc, overrides.catalog);
+      copy.dataItems = buildDataItems('zh', overrides.catalog);
     }
 
     const introHtml = (Array.isArray(copy.introParagraphs) ? copy.introParagraphs : [])
@@ -624,18 +367,16 @@
 
   function renderDom() {
     if (!state.modalEl) return;
-    state.modalEl.setAttribute('data-locale', state.locale);
-    state.modalEl.innerHTML = renderModalInnerHtml(state.locale);
+    state.modalEl.setAttribute('data-locale', 'zh');
+    state.modalEl.innerHTML = renderModalInnerHtml('zh');
   }
 
-  function setLocale(locale) {
-    const next = resolveLocale(locale);
-    const changed = next !== state.locale;
-    state.locale = next;
-    if (state.modalEl && (changed || !state.modalEl.firstChild)) {
+  function setLocale() {
+    state.locale = 'zh';
+    if (state.modalEl && !state.modalEl.firstChild) {
       renderDom();
     }
-    return state.locale;
+    return 'zh';
   }
 
   function open(options = {}) {
@@ -643,9 +384,7 @@
     if (!state.mounted) mount();
     if (!state.modalEl) return false;
 
-    const loc = resolveLocale(options.locale);
-    if (loc !== state.locale) {
-      state.locale = loc;
+    if (!state.modalEl.firstChild) {
       renderDom();
     }
 
@@ -665,7 +404,7 @@
     }
 
     if (typeof window !== 'undefined' && typeof CustomEvent === 'function') {
-      window.dispatchEvent(new CustomEvent('tongjian:about-open', { detail: { locale: state.locale } }));
+      window.dispatchEvent(new CustomEvent('tongjian:about-open', { detail: { locale: 'zh' } }));
     }
     return true;
   }
@@ -688,7 +427,7 @@
     }
 
     if (typeof window !== 'undefined' && typeof CustomEvent === 'function') {
-      window.dispatchEvent(new CustomEvent('tongjian:about-close', { detail: { locale: state.locale } }));
+      window.dispatchEvent(new CustomEvent('tongjian:about-close', { detail: { locale: 'zh' } }));
     }
     return true;
   }
@@ -712,7 +451,7 @@
     if (typeof window !== 'undefined' && window.__ATLAS_GUARD_BLOCKED) return false;
 
     state.mounted = true;
-    state.locale = resolveLocale();
+    state.locale = 'zh';
 
     let modal = document.getElementById('tj-about-modal');
     if (!modal) {
@@ -773,7 +512,7 @@
     getState: () => ({
       mounted: state.mounted,
       open: state.open,
-      locale: state.locale,
+      locale: 'zh',
     }),
   };
 });

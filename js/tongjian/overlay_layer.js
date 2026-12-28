@@ -742,6 +742,7 @@
       for (let j = 0; j < pastBeat.territoryPatches.length; j++) {
         const p = pastBeat.territoryPatches[j];
         if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
+        if (p.fromFaction && p.toFaction && p.fromFaction === p.toFaction) continue;
         if (currentPatchIds.has(p.id)) continue;
         if (Number.isInteger(p.settledUntilYear) && effectiveRefYear > p.settledUntilYear) continue;
         byId.set(p.id, {
@@ -795,6 +796,7 @@
       for (let j = 0; j < futureBeat.territoryPatches.length; j++) {
         const p = futureBeat.territoryPatches[j];
         if (!p || p.mode !== 'polygon' || !Array.isArray(p.polygon) || p.polygon.length < 3) continue;
+        if (p.fromFaction && p.toFaction && p.fromFaction === p.toFaction) continue;
         if (currentPatchIds.has(p.id) || seenIds.has(p.id)) continue;
         if (Number.isInteger(p.prespoilerFromYear) && refYear < p.prespoilerFromYear) continue;
         seenIds.add(p.id);
@@ -4205,7 +4207,8 @@
           const svgPerPx = computeOverlayPixelScale(this.camera, vw);
           const prevScale = state.lastLayoutScale || svgPerPx;
           const scaleDrift = Math.abs(svgPerPx - prevScale) / Math.max(0.01, prevScale);
-          if (!opts || !opts.zoomOnly || scaleDrift > 0.12) {
+          const settledFlightDrift = !this.flyRaf && !this._cameraSettleTimer && scaleDrift > 0.015;
+          if (!opts || !opts.zoomOnly || scaleDrift > 0.12 || settledFlightDrift) {
             relayoutActiveBeat();
           } else {
             applyFastZoomScale(svgPerPx);

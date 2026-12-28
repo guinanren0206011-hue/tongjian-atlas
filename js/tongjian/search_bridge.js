@@ -1,7 +1,7 @@
 /**
- * Tongjian Atlas Studio — Global Quick Search Bridge
+ * Tongjian Atlas Studio — Global Quick Search Bridge (Pure Chinese + Lazy beats_index Hydration)
  * Pure zero-dependency UMD module integrating Tongjian persons, volume beats/Hu-notes,
- * and Warring States factions into upstream #inp-map-search without editing js/app.js or js/atlas_search.js.
+ * and Warring States / Qin-Han factions into upstream #inp-map-search without editing js/app.js or js/atlas_search.js.
  *
  * Browser: window.TongjianSearchBridge | Node: CommonJS exports for unit testing.
  */
@@ -29,6 +29,15 @@
     typeof module === 'object' && module.exports
       ? require('./catalog_data.js')
       : (root && root.TongjianCatalogData) || null;
+
+  function getCatalogData() {
+    return CATALOG_DATA || (root && root.TongjianCatalogData) || null;
+  }
+
+  function getLiveBeatsIndex() {
+    const cd = getCatalogData();
+    return cd && Array.isArray(cd.BEATS_INDEX) ? cd.BEATS_INDEX : [];
+  }
 
   // Fallback Traditional -> Simplified table for queries arriving before js/zh_hant.js loads or in bare Node tests
   const FALLBACK_T =
@@ -66,192 +75,99 @@
     return String(n);
   }
 
-  const VOL_BEAT_INDEX = (CATALOG_DATA && CATALOG_DATA.BEATS_INDEX) || Object.freeze([]);
-  const BUILTIN_BEAT_FALLBACK = VOL_BEAT_INDEX;
-
   const FACTION_SEARCH_META = Object.freeze({
     qin: {
       title: '秦国',
-      enTitle: 'State of Qin',
       aliases: ['秦', '秦国', '嬴秦', '强秦'],
       capitals: ['咸阳', '栎阳', '雍'],
-      enAliases: ['qin', 'state of qin'],
     },
     chu: {
       title: '楚国',
-      enTitle: 'State of Chu',
       aliases: ['楚', '楚国', '荆楚'],
       capitals: ['郢', '陈', '寿春'],
-      enAliases: ['chu', 'state of chu'],
     },
     zhao: {
       title: '赵国',
-      enTitle: 'State of Zhao',
       aliases: ['赵', '赵国', '三晋'],
       capitals: ['邯郸', '中牟'],
-      enAliases: ['zhao', 'state of zhao', 'three jin'],
     },
     wei: {
       title: '魏国',
-      enTitle: 'State of Wei',
       aliases: ['魏', '魏国', '梁', '梁国', '三晋'],
       capitals: ['安邑', '大梁'],
-      enAliases: ['wei', 'state of wei', 'three jin'],
     },
     han: {
       title: '韩国',
-      enTitle: 'State of Han',
       aliases: ['韩', '韩国', '三晋'],
       capitals: ['阳翟', '新郑'],
-      enAliases: ['han', 'state of han', 'three jin'],
     },
     qi: {
       title: '齐国（田齐）',
-      enTitle: 'State of Qi (Tian Qi)',
       aliases: ['齐', '齐国', '田齐', '姜齐'],
       capitals: ['临淄'],
-      enAliases: ['qi', 'tian qi', 'state of qi'],
     },
     yan: {
       title: '燕国',
-      enTitle: 'State of Yan',
       aliases: ['燕', '燕国'],
       capitals: ['蓟'],
-      enAliases: ['yan', 'state of yan'],
     },
     zhou: {
       title: '东周（周王室）',
-      enTitle: 'Eastern Zhou Royal Court',
       aliases: ['周', '东周', '周王室', '西周公', '东周公'],
       capitals: ['洛邑', '王城'],
-      enAliases: ['zhou', 'eastern zhou'],
     },
     shu: {
       title: '古蜀国',
-      enTitle: 'Ancient State of Shu',
       aliases: ['蜀', '蜀国', '古蜀', '古蜀国', '开明蜀'],
       capitals: ['成都'],
-      enAliases: ['shu', 'ancient shu'],
     },
     ba: {
       title: '巴国',
-      enTitle: 'State of Ba',
       aliases: ['巴', '巴国', '巴子国'],
       capitals: ['江州', '阆中'],
-      enAliases: ['ba', 'state of ba'],
     },
     chu_zhangchu: {
       title: '楚（张楚 · 怀王）',
-      enTitle: 'Zhangchu / King Huai of Chu',
       aliases: ['张楚', '楚（张楚 · 怀王）', '楚怀王熊心', '后楚'],
       capitals: ['陈县', '盱眙', '彭城'],
-      enAliases: ['zhangchu', 'king huai of chu'],
     },
     chu_xichu: {
       title: '西楚',
-      enTitle: 'Western Chu (Xiang Yu)',
       aliases: ['西楚', '西楚霸王', '楚（怀王 · 项羽）'],
       capitals: ['彭城'],
-      enAliases: ['xichu', 'western chu'],
     },
     han_empire: {
       title: '汉（西汉）',
-      enTitle: 'Han Dynasty (Western Han)',
       aliases: ['汉', '汉国', '西汉', '汉朝'],
       capitals: ['南郑', '栎阳', '长安'],
-      enAliases: ['han dynasty', 'western han', 'xihan'],
     },
     xiongnu: {
       title: '匈奴',
-      enTitle: 'Xiongnu',
       aliases: ['匈奴', '冒顿', '单于', '头曼', '白登'],
       capitals: ['龙城', '头曼城'],
-      enAliases: ['xiongnu', 'modu'],
       tint: '#6e5238',
     },
     nanyue: {
       title: '南越',
-      enTitle: 'Nanyue Kingdom',
       aliases: ['南越', '南粤', '南越国'],
       capitals: ['番禺'],
-      enAliases: ['nanyue'],
     },
     minyue: {
       title: '闽越 / 东瓯',
-      enTitle: 'Minyue & Dongou',
       aliases: ['闽越', '东瓯', '东越', '无诸', '东海王摇'],
       capitals: ['东冶', '东瓯'],
-      enAliases: ['minyue', 'dongou'],
       tint: '#3a7a6d',
     },
     sanqin: {
       title: '三秦（雍·塞·翟）',
-      enTitle: 'Three Qin (Yong · Sai · Di)',
       aliases: ['三秦', '雍王', '塞王', '翟王'],
       capitals: ['废丘', '栎阳', '高奴'],
-      enAliases: ['sanqin', 'three qin'],
     },
     dai: {
       title: '赵、代（常山与代）',
-      enTitle: 'Zhao & Dai (Changshan & Dai)',
       aliases: ['赵代', '赵、代', '代', '代国', '常山', '常山代', '常山、代'],
       capitals: ['代', '襄国', '信都'],
-      enAliases: ['dai', 'changshan', 'zhao dai'],
     },
-  });
-
-  const EN_PERSON_OVERRIDES = Object.freeze({
-    sima_guang: { title: 'Sima Guang', aliases: ['sima guang', 'junshi', 'chen guang'] },
-    wei_si: { title: 'Wei Si (Marquis Wen of Wei)', aliases: ['wei si', 'marquis wen of wei', 'wei wenhou'] },
-    bu_shang: { title: 'Bu Shang (Zixia)', aliases: ['bu shang', 'zixia', 'bu zixia'] },
-    duangan_mu: { title: 'Duangan Mu', aliases: ['duangan mu'] },
-    li_ke: { title: 'Li Ke / Li Kui', aliases: ['li ke', 'li kui'] },
-    wu_qi: { title: 'Wu Qi', aliases: ['wu qi'] },
-    shang_yang: { title: 'Shang Yang (Wei Yang)', aliases: ['shang yang', 'wei yang'] },
-    sima_cuo: { title: 'Sima Cuo', aliases: ['sima cuo'] },
-    zhang_yi: { title: 'Zhang Yi', aliases: ['zhang yi'] },
-    tian_he: { title: 'Tian He', aliases: ['tian he'] },
-    qi_weiwang: { title: 'King Wei of Qi', aliases: ['king wei of qi', 'tian yinqi'] },
-    chu_daowang: { title: 'King Dao of Chu', aliases: ['king dao of chu'] },
-    chu_huaiwang: { title: 'King Huai of Chu', aliases: ['king huai of chu'] },
-    wei_ji: { title: 'Wei Ji (Marquis Wu of Wei)', aliases: ['wei ji', 'marquis wu of wei'] },
-    wei_ying: { title: 'King Hui of Wei', aliases: ['wei ying', 'king hui of wei'] },
-    zhao_ji: { title: 'Zhao Ji (Marquis Lie of Zhao)', aliases: ['zhao ji'] },
-    han_qian: { title: 'Han Qian (Marquis Jing of Han)', aliases: ['han qian'] },
-    zhi_yao: { title: 'Zhi Yao (Earl Zhi)', aliases: ['zhi yao', 'zhi bo'] },
-    yu_rang: { title: 'Yu Rang', aliases: ['yu rang'] },
-    nie_zheng: { title: 'Nie Zheng', aliases: ['nie zheng'] },
-    ximen_bao: { title: 'Ximen Bao', aliases: ['ximen bao'] },
-    yue_yang: { title: 'Yue Yang', aliases: ['yue yang'] },
-    kong_ji: { title: 'Kong Ji (Zisi)', aliases: ['kong ji', 'zisi'] },
-    qin_xiaogong: { title: 'Duke Xiao of Qin', aliases: ['duke xiao of qin', 'qin xiaogong'] },
-    qin_huiwenwang: { title: 'King Huiwen of Qin', aliases: ['king huiwen of qin', 'ying si'] },
-    sun_bin: { title: 'Sun Bin', aliases: ['sun bin', 'sunzi'] },
-    tian_ji: { title: 'Tian Ji', aliases: ['tian ji'] },
-    zou_ji: { title: 'Zou Ji (Marquis Cheng)', aliases: ['zou ji', 'marquis cheng'] },
-    qi_xuanwang: { title: 'King Xuan of Qi', aliases: ['king xuan of qi', 'tian pijiang', 'qi xuanwang'] },
-    tian_ying: { title: 'Tian Ying (Lord Jingguo)', aliases: ['tian ying', 'lord jingguo', 'jingguojun'] },
-    tian_wen_mengchang: { title: 'Tian Wen (Lord Mengchang)', aliases: ['lord mengchang', 'mengchangjun', 'mengchang', 'tian wen', 'duke of xue'] },
-    pang_juan: { title: 'Pang Juan', aliases: ['pang juan'] },
-    gongshu_cuo: { title: 'Gongshu Cuo', aliases: ['gongshu cuo', 'gongsun cuo'] },
-    wei_shen: { title: 'Crown Prince Shen of Wei', aliases: ['wei shen', 'prince shen', 'taizi shen'] },
-    gongzi_ang: { title: 'Prince Ang of Wei', aliases: ['gongzi ang', 'wei ang', 'prince ang'] },
-    qin_xiangong: { title: 'Duke Xian of Qin', aliases: ['duke xian of qin', 'qin xiangong', 'ying shixi'] },
-    gan_long: { title: 'Gan Long', aliases: ['gan long'] },
-    gongzi_qian: { title: 'Prince Qian of Qin', aliases: ['gongzi qian', 'ying qian', 'prince qian'] },
-    zhao_liang: { title: 'Zhao Liang', aliases: ['zhao liang'] },
-    gongsun_yan: { title: 'Gongsun Yan (Xishou)', aliases: ['gongsun yan', 'xishou'] },
-    han_zhaohou: { title: 'Marquis Zhao of Han', aliases: ['marquis zhao of han', 'han zhaohou', 'han wu'] },
-    shen_buhai: { title: 'Shen Buhai', aliases: ['shen buhai', 'shenzi'] },
-    han_xuanhuiwang: { title: 'King Xuanhui of Han', aliases: ['king xuanhui of han', 'han xuanhuiwang', 'han kang'] },
-    su_qin: { title: 'Su Qin', aliases: ['su qin', 'su jun'] },
-    meng_ke: { title: 'Mencius (Meng Ke)', aliases: ['mencius', 'mengzi', 'meng ke'] },
-    yan_wengong: { title: 'Duke Wen of Yan', aliases: ['duke wen of yan', 'yan wengong'] },
-    yan_yiwang: { title: 'King Yi of Yan', aliases: ['king yi of yan', 'yan yiwang'] },
-    zhao_suhou: { title: 'Marquis Su of Zhao', aliases: ['marquis su of zhao', 'zhao suhou', 'zhao yu'] },
-    zhao_wulingwang: { title: 'King Wuling of Zhao', aliases: ['king wuling of zhao', 'zhao wulingwang', 'zhao yong'] },
-    fei_yi: { title: 'Fei Yi', aliases: ['fei yi'] },
-    chu_weiwang: { title: 'King Wei of Chu', aliases: ['king wei of chu', 'chu weiwang', 'xiong shang'] },
   });
 
   /* --------------------------------------------------------------------------
@@ -328,11 +244,6 @@
     return year < 0 ? `前${-year}` : `${year}`;
   }
 
-  function formatYearEn(year) {
-    if (!Number.isInteger(year) || year === 0) return '';
-    return year < 0 ? `${-year} BCE` : `${year} CE`;
-  }
-
   function extractSnippet(rawText, normQ) {
     if (!rawText || !normQ) return '';
     const cleaned = String(rawText)
@@ -349,22 +260,6 @@
     const prefix = start > 0 ? '…' : '';
     const suffix = end < cleaned.length ? '…' : '';
     return `${prefix}${cleaned.slice(start, end)}${suffix}`;
-  }
-
-  function humanizePersonId(id) {
-    return String(id || '')
-      .split('_')
-      .filter(Boolean)
-      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-      .join(' ');
-  }
-
-  function personTitleEn(person) {
-    if (!person) return '';
-    const ov = EN_PERSON_OVERRIDES[person.id];
-    if (ov && ov.title) return ov.title;
-    const roman = humanizePersonId(person.id);
-    return roman ? `${roman} (${person.canonicalName || person.id})` : person.canonicalName || '';
   }
 
   function buildPersonSearchForms(person) {
@@ -393,26 +288,18 @@
     addAlias(person.courtesyName || person.courtesy, person.courtesyName || person.courtesy);
     addAlias(person.posthumousTitle || person.title, person.posthumousTitle || person.title);
 
-    const enForms = [];
-    const ov = EN_PERSON_OVERRIDES[person.id];
-    if (ov && Array.isArray(ov.aliases)) {
-      for (let i = 0; i < ov.aliases.length; i++) enForms.push(ov.aliases[i].toLowerCase());
-    }
-    if (person.id) {
-      const idSpaced = String(person.id).replace(/_/g, ' ').toLowerCase();
-      if (!enForms.includes(idSpaced)) enForms.push(idSpaced);
-    }
+    const idSpaced = person.id ? String(person.id).replace(/_/g, ' ').toLowerCase() : '';
 
     return {
       canonical,
       canonicalNorm: applyFallbackT2S(canonical).toLowerCase(),
       surnameNorm: applyFallbackT2S(String(person.surname || '').replace(/[（(][^）)]*[）)]/g, '').trim()).toLowerCase(),
       aliasForms,
-      enForms,
+      idSpaced,
     };
   }
 
-  function searchPersons(normQ, qFold, isAscii, persons, isEn) {
+  function searchPersons(normQ, qFold, isAscii, persons) {
     if (!Array.isArray(persons) || !persons.length) return [];
     const hits = [];
 
@@ -436,12 +323,11 @@
         }
       }
 
-      if (!score && isAscii && qFold.length >= 3) {
-        const exactEn = forms.enForms.find((e) => e === normQ || foldLatin(e) === qFold);
-        if (exactEn) {
+      if (!score && isAscii && qFold.length >= 3 && forms.idSpaced) {
+        if (forms.idSpaced === normQ || foldLatin(forms.idSpaced) === qFold) {
           score = 150;
           matchedSurface = forms.canonical;
-        } else if (forms.enForms.some((e) => e.startsWith(normQ) || foldLatin(e).startsWith(qFold))) {
+        } else if (forms.idSpaced.startsWith(normQ) || foldLatin(forms.idSpaced).startsWith(qFold)) {
           score = 118;
           matchedSurface = forms.canonical;
         }
@@ -502,23 +388,16 @@
       if (firstRole && !factionLbl.includes(firstRole)) subParts.push(firstRole);
 
       const subZh = subParts.slice(0, 3).join(' · ');
-      const subEnParts = [];
-      if (matchedViaAlias && matchedSurface !== forms.canonical) {
-        subEnParts.push(`aka ${matchedSurface}`);
-      }
-      if (person.activeSpan) subEnParts.push(person.activeSpan);
-      else if (factionLbl) subEnParts.push(factionLbl);
-      const subEn = subEnParts.join(' · ') || 'Tongjian Person Wiki';
 
       hits.push({
         tongjianKind: 'tj_person',
         kind: 'person',
         bucket: 'person_era',
-        dynasty: isEn ? { badge: 'Tongjian', title: 'Tongjian' } : { badge: '通鉴', title: '通鉴' },
+        dynasty: { badge: '通鉴', title: '通鉴' },
         titleZh: forms.canonical,
-        titleEn: personTitleEn(person),
+        titleEn: forms.canonical,
         subZh,
-        subEn,
+        subEn: subZh,
         score,
         personId: person.id,
         canonicalName: forms.canonical,
@@ -530,6 +409,7 @@
   }
 
   function mergeBeatsWithFallback(liveBeats) {
+    const beatsIndex = getLiveBeatsIndex();
     const byId = new Map();
     const out = [];
     if (Array.isArray(liveBeats)) {
@@ -540,18 +420,23 @@
         out.push(b);
       }
     }
-    for (let i = 0; i < VOL_BEAT_INDEX.length; i++) {
-      const fb = VOL_BEAT_INDEX[i];
-      if (!byId.has(fb.id)) {
+    for (let i = 0; i < beatsIndex.length; i++) {
+      const fb = beatsIndex[i];
+      if (fb && fb.id && !byId.has(fb.id)) {
         out.push(fb);
       }
     }
     return out;
   }
 
-  function searchBeats(normQ, qFold, isAscii, queryYear, liveBeats, isEn) {
+  function searchBeats(normQ, isAscii, queryYear, liveBeats) {
+    const beatsIndex = getLiveBeatsIndex();
     const beats = mergeBeatsWithFallback(liveBeats);
-    const fbById = new Map(VOL_BEAT_INDEX.map((b) => [b.id, b]));
+    const fbById = new Map();
+    for (let i = 0; i < beatsIndex.length; i++) {
+      const b = beatsIndex[i];
+      if (b && b.id) fbById.set(b.id, b);
+    }
     const hits = [];
 
     for (let i = 0; i < beats.length; i++) {
@@ -561,7 +446,6 @@
       const vol = Number.isInteger(beat.volume) ? beat.volume : (fb && fb.volume) || 1;
       const volCn = formatChineseNumeral(vol);
       const yrZh = formatYearZh(beat.year);
-      const yrEn = formatYearEn(beat.year);
       const titleNorm = applyFallbackT2S(beat.title).toLowerCase();
       const titleLead = titleNorm.split(/[：:]/)[0];
       const rawShortTitle =
@@ -648,50 +532,35 @@
             matchContext = `译文：${trSn}`;
           }
         }
-      } else if (qFold.length >= 3 && fb) {
-        const enTitle = (fb.enTitle || '').toLowerCase();
-        const enAliases = Array.isArray(fb.enAliases) ? fb.enAliases : [];
-        if (enAliases.some((a) => a === normQ || foldLatin(a) === qFold) || foldLatin(enTitle) === qFold) {
-          score = Math.max(score, 150);
-        } else if (
-          enTitle.includes(normQ) ||
-          foldLatin(enTitle).includes(qFold) ||
-          enAliases.some((a) => a.includes(normQ) || foldLatin(a).includes(qFold))
-        ) {
-          score = Math.max(score, 130);
-        }
       }
 
       if (score <= 0) continue;
 
       const baseMeta = [yrZh ? `${yrZh}年` : '', beat.eraLabel || `卷${volCn}`].filter(Boolean).join(' · ');
       const subZh = matchContext ? `${yrZh ? `${yrZh}年 · ` : ''}${matchContext}` : baseMeta;
-      const titleEn = (fb && fb.enTitle) ? `${fb.enTitle} (${beat.title})` : beat.title;
-      const subEn = `${yrEn ? `${yrEn} · ` : ''}Vol.${vol} Zizhi Tongjian`;
 
       hits.push({
         tongjianKind: 'tj_beat',
         kind: 'event',
         bucket: 'event',
-        dynasty: isEn
-          ? { badge: `Vol.${vol} · ${yrEn || ''}`.trim(), title: `Vol.${vol}` }
-          : { badge: `卷${volCn}·${yrZh}`, title: `卷${volCn}` },
+        dynasty: { badge: `卷${volCn}·${yrZh}`, title: `卷${volCn}` },
         titleZh: beat.title,
-        titleEn,
+        titleEn: beat.title,
         subZh,
-        subEn,
+        subEn: subZh,
         score,
         beatId: beat.id,
         year: beat.year,
         volumeNumber: vol,
+        volumeUrl: beat.volumeUrl || (fb && fb.volumeUrl) || '',
       });
     }
 
     return hits;
   }
 
-  function searchFactions(normQ, qFold, isAscii, factions, isEn) {
-    if (!Array.isArray(factions) || !factions.length) return [];
+  function searchFactions(normQ, isAscii, factions) {
+    if (!Array.isArray(factions) || !factions.length || isAscii) return [];
     const hits = [];
 
     for (let i = 0; i < factions.length; i++) {
@@ -737,42 +606,34 @@
       let score = 0;
       let matchDetail = '';
 
-      if (!isAscii) {
-        if (primaryTitles.has(normQ)) {
-          score = normQ.length === 1 ? 106 : 160;
-        } else {
-          const exactAlias = aliases.find((a) => applyFallbackT2S(a).toLowerCase() === normQ);
-          if (exactAlias) {
-            if (exactAlias === '三晋') {
-              score = 126;
-              matchDetail = '三晋之一 · 战国本末与君主世系';
-            } else {
-              score = normQ.length === 1 ? 106 : 148;
-              if (exactAlias !== displayTitle) matchDetail = `又称「${exactAlias}」`;
-            }
-          } else if (normQ.length >= 2) {
-            const matchedChron = jsbmList.find(
-              (j) => j && typeof j.title === 'string' && applyFallbackT2S(j.title).toLowerCase().includes(normQ)
-            );
-            if (matchedChron) {
-              score = 130;
-              matchDetail = `纪事本末：${matchedChron.title}`;
-            } else if (titleNorm.includes(normQ)) {
-              score = 114;
-            } else {
-              const hitCap = capitals.find((c) => applyFallbackT2S(c).toLowerCase() === normQ);
-              if (hitCap) {
-                score = 84;
-                matchDetail = `都城「${hitCap}」`;
-              }
+      if (primaryTitles.has(normQ)) {
+        score = normQ.length === 1 ? 106 : 160;
+      } else {
+        const exactAlias = aliases.find((a) => applyFallbackT2S(a).toLowerCase() === normQ);
+        if (exactAlias) {
+          if (exactAlias === '三晋') {
+            score = 126;
+            matchDetail = '三晋之一 · 战国本末与君主世系';
+          } else {
+            score = normQ.length === 1 ? 106 : 148;
+            if (exactAlias !== displayTitle) matchDetail = `又称「${exactAlias}」`;
+          }
+        } else if (normQ.length >= 2) {
+          const matchedChron = jsbmList.find(
+            (j) => j && typeof j.title === 'string' && applyFallbackT2S(j.title).toLowerCase().includes(normQ)
+          );
+          if (matchedChron) {
+            score = 130;
+            matchDetail = `纪事本末：${matchedChron.title}`;
+          } else if (titleNorm.includes(normQ)) {
+            score = 114;
+          } else {
+            const hitCap = capitals.find((c) => applyFallbackT2S(c).toLowerCase() === normQ);
+            if (hitCap) {
+              score = 84;
+              matchDetail = `都城「${hitCap}」`;
             }
           }
-        }
-      } else if (qFold.length >= 2 && meta && Array.isArray(meta.enAliases)) {
-        if (meta.enAliases.some((a) => a === normQ || foldLatin(a) === qFold)) {
-          score = normQ === 'three jin' ? 124 : 138;
-        } else if (qFold.length >= 3 && meta.enAliases.some((a) => a.startsWith(normQ) || foldLatin(a).startsWith(qFold))) {
-          score = 110;
         }
       }
 
@@ -781,20 +642,16 @@
       const chronCount = jsbmList.length;
       const defaultSubZh = chronCount ? `通鉴纪事本末（${chronCount} 篇）与君主世系` : '战国政权本末与君主世系';
       const subZh = matchDetail || defaultSubZh;
-      const titleEn = (meta && meta.enTitle) ? `${meta.enTitle} (${displayTitle})` : displayTitle;
-      const subEn = chronCount
-        ? `${chronCount} Jishibenmo chronicles & monarch lineage`
-        : 'Faction chronicles & monarch lineage';
 
       hits.push({
         tongjianKind: 'tj_faction',
         kind: 'polity',
         bucket: 'regime',
-        dynasty: isEn ? { badge: 'Tongjian', title: 'Tongjian' } : { badge: '通鉴', title: '通鉴' },
+        dynasty: { badge: '通鉴', title: '通鉴' },
         titleZh: displayTitle,
-        titleEn,
+        titleEn: displayTitle,
         subZh,
-        subEn,
+        subEn: subZh,
         score,
         factionId: fid,
       });
@@ -804,7 +661,7 @@
   }
 
   /**
-   * Pure search across Tongjian persons, volume beats (+ fallback directory), and Warring States factions.
+   * Pure search across Tongjian persons, volume beats (+ live BEATS_INDEX), and factions.
    * Returns TongjianSearchEntry[] sorted deterministically by score descending.
    */
   function searchTongjianCatalog(rawQuery, catalog = {}, options = {}) {
@@ -814,16 +671,15 @@
 
     const isAscii = /[a-z]/i.test(normQ) && !/[\u3400-\u9fff]/.test(normQ);
     const qFold = isAscii ? foldLatin(normQ) : '';
-    const isEn = Boolean(options && options.locale === 'en');
     const queryYear = parseYearQuery(normQ);
 
     const persons = Array.isArray(catalog && catalog.persons) ? catalog.persons : [];
     const beats = Array.isArray(catalog && catalog.beats) ? catalog.beats : [];
     const factions = Array.isArray(catalog && catalog.factions) ? catalog.factions : [];
 
-    const personHits = searchPersons(normQ, qFold, isAscii, persons, isEn);
-    const beatHits = searchBeats(normQ, qFold, isAscii, queryYear, beats, isEn);
-    const factionHits = searchFactions(normQ, qFold, isAscii, factions, isEn);
+    const personHits = searchPersons(normQ, qFold, isAscii, persons);
+    const beatHits = searchBeats(normQ, isAscii, queryYear, beats);
+    const factionHits = searchFactions(normQ, isAscii, factions);
 
     const combined = personHits.concat(beatHits, factionHits);
     const kindOrder = { tj_person: 0, tj_beat: 1, tj_faction: 2 };
@@ -908,9 +764,14 @@
      Browser Runtime Bridge (prototype & instance hooks, zero upstream edits)
      -------------------------------------------------------------------------- */
 
+  const SEARCH_INPUT_SELECTOR = '#inp-map-search, #search-input, #quick-search-input';
+
   const state = {
     mounted: false,
     hooked: false,
+    hydratingShards: false,
+    hydratingBeatsIndex: false,
+    beatsIndexPromise: null,
   };
 
   function getAtlasApp() {
@@ -929,6 +790,55 @@
 
   function getFactionDrawerApi() {
     return typeof window !== 'undefined' && window.TongjianFactionDrawer ? window.TongjianFactionDrawer : null;
+  }
+
+  function findActiveSearchInput() {
+    if (typeof document === 'undefined') return null;
+    return (
+      document.getElementById('inp-map-search') ||
+      document.getElementById('search-input') ||
+      document.getElementById('quick-search-input') ||
+      null
+    );
+  }
+
+  function rerenderActiveSearch(appOverride) {
+    const inp = findActiveSearchInput();
+    if (!inp || !inp.value || !inp.value.trim()) return;
+    const app = appOverride || getAtlasApp();
+    if (app && typeof app._renderQuickSearchDropdown === 'function') {
+      app._renderQuickSearchDropdown();
+    } else if (typeof Event === 'function') {
+      try {
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      } catch (_) {}
+    }
+  }
+
+  function ensureBeatsIndexForSearch(appOverride) {
+    const cd = getCatalogData();
+    if (!cd || typeof cd.ensureBeatsIndex !== 'function') return null;
+    if (typeof cd.isBeatsIndexLoaded === 'function' && cd.isBeatsIndexLoaded()) return null;
+    if (state.hydratingBeatsIndex && state.beatsIndexPromise) return state.beatsIndexPromise;
+
+    state.hydratingBeatsIndex = true;
+    let rawPromise;
+    try {
+      rawPromise = cd.ensureBeatsIndex();
+    } catch (_) {
+      state.hydratingBeatsIndex = false;
+      return null;
+    }
+    state.beatsIndexPromise = Promise.resolve(rawPromise)
+      .then(() => {
+        rerenderActiveSearch(appOverride);
+      })
+      .catch(() => {})
+      .finally(() => {
+        state.hydratingBeatsIndex = false;
+        state.beatsIndexPromise = null;
+      });
+    return state.beatsIndexPromise;
   }
 
   function getLiveCatalog() {
@@ -956,9 +866,10 @@
   }
 
   function resolveVolumeUrl(volumeNumber, reader) {
+    const cd = getCatalogData();
     const catalogs = [];
-    if (CATALOG_DATA && Array.isArray(CATALOG_DATA.VOLUMES_CATALOG)) {
-      catalogs.push(CATALOG_DATA.VOLUMES_CATALOG);
+    if (cd && Array.isArray(cd.VOLUMES_CATALOG)) {
+      catalogs.push(cd.VOLUMES_CATALOG);
     }
     if (reader && Array.isArray(reader.VOLUMES_CATALOG)) {
       catalogs.push(reader.VOLUMES_CATALOG);
@@ -1003,7 +914,7 @@
             return true;
           }
         }
-        const volUrl = resolveVolumeUrl(item.volumeNumber, reader);
+        const volUrl = item.volumeUrl || resolveVolumeUrl(item.volumeNumber, reader);
         if (volUrl && typeof reader.loadVolumeByUrl === 'function') {
           reader
             .loadVolumeByUrl(volUrl, { targetBeatId: item.beatId, syncMap: true })
@@ -1052,6 +963,8 @@
     const origQuery = target._queryQuickSearch;
     if (typeof origQuery === 'function' && !origQuery.__tjSearchWrapped) {
       const wrappedQuery = function (rawQuery, excludedPeople = null) {
+        ensureBeatsIndexForSearch(this);
+
         const pd = getPersonDrawerApi();
         if (pd && typeof pd.getState === 'function' && typeof pd.loadAllPersonShards === 'function') {
           const ps = pd.getState();
@@ -1060,12 +973,7 @@
             const selfApp = this;
             pd.loadAllPersonShards()
               .then(() => {
-                if (selfApp && typeof selfApp._renderQuickSearchDropdown === 'function') {
-                  const inp = typeof document !== 'undefined' ? document.getElementById('inp-map-search') : null;
-                  if (inp && inp.value && inp.value.trim()) {
-                    selfApp._renderQuickSearchDropdown();
-                  }
-                }
+                rerenderActiveSearch(selfApp);
               })
               .finally(() => {
                 state.hydratingShards = false;
@@ -1076,7 +984,6 @@
         if (excludedPeople) return upstream;
         const toHansFn = typeof this._toHans === 'function' ? this._toHans.bind(this) : null;
         const tjHits = searchTongjianCatalog(rawQuery, catalogFn(), {
-          locale: this && this.locale,
           toHans: toHansFn,
           excludedPeople,
         });
@@ -1107,11 +1014,7 @@
     const origSamples = target._getSearchSampleQueries;
     if (typeof origSamples === 'function' && !origSamples.__tjSearchWrapped) {
       const wrappedSamples = function () {
-        if (this && this.locale === 'en') {
-          return ['Wei Si', 'Three Jin', "Chang'an", 'Zhenguan'];
-        }
-        const base = ['三家分晋', '魏文侯', '子夏', '长安'];
-        return typeof this._zh === 'function' ? base.map((s) => this._zh(s)) : base;
+        return ['三家分晋', '魏文侯', '子夏', '长安'];
       };
       wrappedSamples.__tjSearchWrapped = true;
       target._getSearchSampleQueries = wrappedSamples;
@@ -1122,10 +1025,33 @@
     return hooked;
   }
 
+  function bindLazyBeatsIndexTriggers() {
+    if (typeof document === 'undefined' || document.__tjSearchHydrateBound) return;
+    document.__tjSearchHydrateBound = true;
+
+    const handleSearchInteraction = (e) => {
+      const t = e && e.target;
+      if (!t || typeof t.matches !== 'function') return;
+      if (!t.matches(SEARCH_INPUT_SELECTOR)) return;
+      ensureBeatsIndexForSearch();
+    };
+
+    document.addEventListener('focusin', handleSearchInteraction, true);
+    document.addEventListener('input', handleSearchInteraction, true);
+
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('tongjian:beats-index-ready', () => {
+        rerenderActiveSearch();
+      });
+    }
+  }
+
   function mount() {
     if (state.mounted || typeof window === 'undefined') return false;
     if (window.__ATLAS_GUARD_BLOCKED) return false;
     state.mounted = true;
+
+    bindLazyBeatsIndexTriggers();
 
     const tryHook = () => {
       let ok = false;
@@ -1153,10 +1079,13 @@
   }
 
   return {
-    VOL_BEAT_INDEX,
-    BUILTIN_BEAT_FALLBACK,
+    get VOL_BEAT_INDEX() {
+      return getLiveBeatsIndex();
+    },
+    get BUILTIN_BEAT_FALLBACK() {
+      return getLiveBeatsIndex();
+    },
     FACTION_SEARCH_META,
-    EN_PERSON_OVERRIDES,
     escapeHtml,
     formatChineseNumeral,
     resolveVolumeUrl,
@@ -1165,6 +1094,7 @@
     extractSnippet,
     searchTongjianCatalog,
     mergeSearchResults,
+    ensureBeatsIndexForSearch,
     hookAtlasSearch,
     mount,
     getState: () => ({

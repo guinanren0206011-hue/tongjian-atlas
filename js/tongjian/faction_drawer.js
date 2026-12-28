@@ -481,7 +481,46 @@
     },
   });
 
-  const BUILTIN_BEAT_DIRECTORY = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || Object.freeze({});
+  function getCatalogData() {
+    return CATALOG_DATA || (root && root.TongjianCatalogData) || null;
+  }
+
+  function getBeatDirectory() {
+    const cd = getCatalogData();
+    return cd && cd.BEAT_BY_ID && typeof cd.BEAT_BY_ID === 'object' ? cd.BEAT_BY_ID : null;
+  }
+
+  function formatFallbackBeatLabel(beatId) {
+    if (typeof beatId !== 'string') return { volume: 1, title: String(beatId || '') };
+    const m = beatId.match(/^tj_v0*(\d+)_b0*(\d+)$/i);
+    if (m) {
+      const vol = Number(m[1]);
+      const sec = Number(m[2]);
+      if (Number.isInteger(vol) && vol >= 1 && Number.isInteger(sec) && sec >= 1) {
+        return { volume: vol, title: `卷${vol} · 第${sec}节` };
+      }
+    }
+    return { volume: 1, title: beatId };
+  }
+
+  function resolveVolumeUrlForBeatId(beatId) {
+    if (typeof beatId !== 'string' || !beatId) return '';
+    const beatDir = getBeatDirectory();
+    if (beatDir && Object.prototype.hasOwnProperty.call(beatDir, beatId)) {
+      const entry = beatDir[beatId];
+      if (entry && typeof entry.volumeUrl === 'string' && entry.volumeUrl) {
+        return entry.volumeUrl;
+      }
+    }
+    const m = beatId.match(/^tj_v(\d{3})_b\d+$/);
+    if (!m) return '';
+    const volNum = Number(m[1]);
+    if (!Number.isInteger(volNum) || volNum < 1) return '';
+    const cd = getCatalogData();
+    const catalog = cd && Array.isArray(cd.VOLUMES_CATALOG) ? cd.VOLUMES_CATALOG : [];
+    const volEntry = catalog.find((v) => v && v.volume === volNum && typeof v.url === 'string' && v.url);
+    return volEntry ? volEntry.url : '';
+  }
 
   /* --------------------------------------------------------------------------
      Pure Helpers (strictly deterministic & unit-testable in Node)
@@ -1337,7 +1376,8 @@
         };
       }
     }
-    const known = BUILTIN_BEAT_DIRECTORY[beatId];
+    const beatDir = getBeatDirectory();
+    const known = beatDir && Object.prototype.hasOwnProperty.call(beatDir, beatId) ? beatDir[beatId] : null;
     if (known) {
       return {
         year: known.year,
@@ -1346,11 +1386,37 @@
         inCurrentVolume: false,
       };
     }
+    const fb = formatFallbackBeatLabel(beatId);
+    const fallbackVolUrl = resolveVolumeUrlForBeatId(beatId);
     return {
       year: null,
-      title: beatId,
+      title: fb.title,
+      volumeUrl: fallbackVolUrl || undefined,
       inCurrentVolume: false,
     };
+  }
+
+  function ensureBeatsIndexHydratedForFaction(record) {
+    if (typeof window === 'undefined' || !record) return;
+    const cd = getCatalogData();
+    if (!cd || typeof cd.ensureBeatsIndex !== 'function') return;
+    if (typeof cd.isBeatsIndexLoaded === 'function' && cd.isBeatsIndexLoaded()) return;
+
+    let rawPromise;
+    try {
+      rawPromise = cd.ensureBeatsIndex();
+    } catch (_) {
+      return;
+    }
+    Promise.resolve(rawPromise)
+      .then(() => {
+        if (state.viewMode !== 'faction' || state.activeRecord !== record || !state.els.view) return;
+        const bodyEl = state.els.view.querySelector('.tj-fac-body');
+        const prevBodyScroll = bodyEl ? bodyEl.scrollTop : 0;
+        renderFactionView(record);
+        if (bodyEl) bodyEl.scrollTop = prevBodyScroll;
+      })
+      .catch(() => {});
   }
 
   function ensureUpstreamGenealogyHydrated(record) {
@@ -1815,7 +1881,8 @@
       state.els.view.setAttribute('data-open-ms', String(state.lastOpenMs));
     }
 
-    // Lazily hydrate upstream genealogy & lore detail on demand instead of contending with initial boot
+    // Lazily hydrate beats_index.json & upstream genealogy/lore detail on demand instead of contending with initial boot
+    ensureBeatsIndexHydratedForFaction(record);
     ensureUpstreamGenealogyHydrated(record);
 
     window.dispatchEvent(
@@ -1993,11 +2060,11 @@
     }
 
     // 3. Fallback: load built-in volume URL via reader.loadVolumeByUrl with sequence lock
-    const dir = BUILTIN_BEAT_DIRECTORY[origin.beatId];
-    if (dir && dir.volumeUrl && typeof reader.loadVolumeByUrl === 'function') {
+    const volUrl = resolveVolumeUrlForBeatId(origin.beatId);
+    if (volUrl && typeof reader.loadVolumeByUrl === 'function') {
       const seq = ++state.jumpSeq;
       reader
-        .loadVolumeByUrl(dir.volumeUrl, { targetBeatId: origin.beatId, syncMap: true })
+        .loadVolumeByUrl(volUrl, { targetBeatId: origin.beatId, syncMap: true })
         .then((ok) => {
           if (!ok || seq !== state.jumpSeq) return;
           restoreScrollPosition(origin.scrollTop);
@@ -2047,12 +2114,12 @@
       }
     }
 
-    // 2. Load the matching built-in volume (Vol 1 or Vol 2) via reader.loadVolumeByUrl with sequence lock
-    const dir = BUILTIN_BEAT_DIRECTORY[beatId];
-    if (dir && dir.volumeUrl && typeof reader.loadVolumeByUrl === 'function') {
+    // 2. Load the matching built-in volume via reader.loadVolumeByUrl with sequence lock
+    const volUrl = resolveVolumeUrlForBeatId(beatId);
+    if (volUrl && typeof reader.loadVolumeByUrl === 'function') {
       const seq = ++state.jumpSeq;
       reader
-        .loadVolumeByUrl(dir.volumeUrl, { targetBeatId: beatId, syncMap: true })
+        .loadVolumeByUrl(volUrl, { targetBeatId: beatId, syncMap: true })
         .then((ok) => {
           if (!ok || seq !== state.jumpSeq) return;
           if (origin) {
@@ -2566,6 +2633,8 @@
     escapeHtml,
     formatYearShort,
     formatYearSpan,
+    formatFallbackBeatLabel,
+    resolveVolumeUrlForBeatId,
     normalizeFactionId,
     getEraContextualPolityMeta,
     resolveFactionRecord,

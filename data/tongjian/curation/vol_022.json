@@ -1,0 +1,3042 @@
+{
+  "volume": 22,
+  "title": "汉纪十四",
+  "extraGazetteer": {
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "茂陵": [
+      108.57,
+      34.34
+    ],
+    "甘泉": [
+      108.55,
+      34.97
+    ],
+    "泰山": [
+      117.101,
+      36.256
+    ],
+    "常山": [
+      114.501,
+      37.071
+    ],
+    "鴈门": [
+      112.45,
+      39.85
+    ],
+    "单于庭": [
+      110,
+      40.9
+    ],
+    "朔方": [
+      107.45,
+      40.75
+    ],
+    "五原": [
+      109.84,
+      40.66
+    ],
+    "居延": [
+      101.06,
+      41.95
+    ],
+    "余吾水": [
+      106.8,
+      43
+    ],
+    "昌邑": [
+      116.16,
+      35.16
+    ],
+    "回中": [
+      106.85,
+      34.65
+    ],
+    "谷口": [
+      108.66,
+      34.58
+    ],
+    "泾水": [
+      108.76,
+      34.66
+    ],
+    "栎阳": [
+      109.25,
+      34.62
+    ],
+    "渭中": [
+      109.05,
+      34.48
+    ],
+    "东海": [
+      118.35,
+      34.62
+    ],
+    "琅邪": [
+      119.92,
+      35.65
+    ],
+    "成山": [
+      122.68,
+      37.4
+    ],
+    "之罘": [
+      120.76,
+      37.8
+    ],
+    "东莱": [
+      120.76,
+      37.8
+    ],
+    "河间": [
+      116.19,
+      38.13
+    ],
+    "邯郸": [
+      114.491,
+      36.611
+    ],
+    "石闾": [
+      117.12,
+      36.18
+    ],
+    "不其": [
+      120.38,
+      36.32
+    ],
+    "建章宫": [
+      108.88,
+      34.34
+    ],
+    "雍": [
+      107.39,
+      34.48
+    ],
+    "安定": [
+      106.67,
+      35.54
+    ],
+    "北地": [
+      107.64,
+      35.71
+    ],
+    "上林": [
+      108.78,
+      34.26
+    ],
+    "江都": [
+      119.411,
+      32.391
+    ],
+    "阳陵": [
+      108.97,
+      34.44
+    ],
+    "涿郡": [
+      115.98,
+      39.48
+    ],
+    "中山": [
+      114.197,
+      38.328
+    ],
+    "未央宫": [
+      108.92,
+      34.33
+    ],
+    "长乐宫": [
+      108.96,
+      34.33
+    ],
+    "湖": [
+      110.67,
+      34.56
+    ],
+    "泉鸠里": [
+      110.72,
+      34.52
+    ],
+    "新安": [
+      111.87,
+      34.75
+    ],
+    "壶关": [
+      113.21,
+      36.11
+    ],
+    "敦煌": [
+      94.66,
+      40.14
+    ],
+    "山阳": [
+      116.1,
+      35.38
+    ],
+    "平干": [
+      114.7,
+      36.68
+    ],
+    "上谷": [
+      115.65,
+      40.32
+    ],
+    "渭桥": [
+      108.9,
+      34.39
+    ],
+    "西河": [
+      111.18,
+      39.58
+    ],
+    "酒泉": [
+      98.51,
+      39.74
+    ],
+    "浚稽山": [
+      102.5,
+      44.5
+    ],
+    "天山": [
+      93.2,
+      43.2
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "楼兰": [
+      89.84,
+      40.52
+    ],
+    "尉犂": [
+      86.15,
+      41.36
+    ],
+    "危须": [
+      86.57,
+      42.06
+    ],
+    "范夫人城": [
+      108.8,
+      42.8
+    ],
+    "郅居水": [
+      108.5,
+      44.5
+    ],
+    "燕然山": [
+      101.2,
+      47.2
+    ],
+    "城父": [
+      115.98,
+      33.66
+    ],
+    "淮阳": [
+      114.881,
+      33.781
+    ],
+    "圉": [
+      114.78,
+      34.5
+    ],
+    "巨定": [
+      118.62,
+      37.14
+    ],
+    "轮台": [
+      84.25,
+      41.78
+    ],
+    "张掖": [
+      100.45,
+      38.93
+    ],
+    "乌孙": [
+      78.39,
+      42.42
+    ],
+    "燕": [
+      116.401,
+      39.901
+    ],
+    "良乡": [
+      116.12,
+      39.72
+    ],
+    "安次": [
+      116.75,
+      39.42
+    ],
+    "文安": [
+      116.46,
+      38.87
+    ],
+    "广陵": [
+      119.41,
+      32.41
+    ],
+    "盩厔": [
+      108.22,
+      34.16
+    ],
+    "五柞宫": [
+      108.31,
+      34.12
+    ],
+    "济北": [
+      116.38,
+      36.42
+    ],
+    "漠北单于庭": {
+      "coord": [
+        104.8,
+        46.8
+      ],
+      "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）",
+      "status": "verified"
+    }
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v022_b01",
+      "year": -98,
+      "eraLabel": "汉武帝天汉三年",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v022_b02",
+      "year": -97,
+      "eraLabel": "汉武帝天汉四年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v022_b03",
+      "year": -96,
+      "eraLabel": "汉武帝太始元年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v022_b04",
+      "year": -95,
+      "eraLabel": "汉武帝太始二年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v022_b05",
+      "year": -94,
+      "eraLabel": "汉武帝太始三年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v022_b06",
+      "year": -93,
+      "eraLabel": "汉武帝太始四年",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v022_b07",
+      "year": -92,
+      "eraLabel": "汉武帝征和元年",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v022_b08",
+      "year": -91,
+      "eraLabel": "汉武帝征和二年 · 巫蛊发难",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v022_b09",
+      "year": -91,
+      "eraLabel": "汉武帝征和二年 · 太子败亡湖县",
+      "paraRange": [
+        9,
+        16
+      ],
+      "trRange": [
+        9,
+        16
+      ]
+    },
+    {
+      "id": "tj_v022_b10",
+      "year": -91,
+      "eraLabel": "汉武帝征和二年 · 匈奴入边",
+      "paraRange": [
+        16,
+        20
+      ],
+      "trRange": [
+        16,
+        20
+      ]
+    },
+    {
+      "id": "tj_v022_b11",
+      "year": -90,
+      "eraLabel": "汉武帝征和三年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v022_b12",
+      "year": -89,
+      "eraLabel": "汉武帝征和四年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v022_b13",
+      "year": -88,
+      "eraLabel": "汉武帝后元元年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v022_b14",
+      "year": -87,
+      "eraLabel": "汉武帝后元二年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v022_b01": {
+      "eraLabel": "汉武帝天汉三年",
+      "title": "执金吾杜周任御史大夫、初榷酒酤、东幸泰山修封明堂受计还祠常山与秋匈奴入雁门",
+      "shortTitle": "初榷酒酤·匈奴入雁门",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified",
+          "coord": [
+            117.101,
+            36.256
+          ]
+        },
+        {
+          "name": "常山",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified",
+          "coord": [
+            114.501,
+            37.071
+          ]
+        },
+        {
+          "name": "鴈门",
+          "resolvedCoord": [
+            112.45,
+            39.85
+          ],
+          "status": "verified",
+          "coord": [
+            112.45,
+            39.85
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yanmen_xiongnu_98",
+          "label": "匈奴入雁门·太守畏愞弃市",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "鴈门",
+          "radiusKm": 70,
+          "note": "前98年秋，匈奴南下侵入雁门郡，雁门太守坐畏愞不前弃市伏诛。"
+        },
+        {
+          "id": "patch_taishan_jiu_98",
+          "label": "初榷酒酤·泰山明堂受计",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "泰山",
+          "radiusKm": 65,
+          "note": "春二月王卿自杀，以酷吏杜周为御史大夫；初榷酒酤官营专卖以补边用。三月武帝东幸泰山修封、祀明堂受计，还祠常山瘗玄玉；方士入海求蓬莱终无验，帝益厌怪迂而犹羁縻不绝。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "泰山",
+          "label": "三月东幸泰山修封祀明堂"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "泰山",
+          "toPlace": "常山",
+          "label": "还幸常山瘗玄玉"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "鴈门",
+          "label": "秋匈奴南下入寇雁门"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v022_b02": {
+      "eraLabel": "汉武帝天汉四年",
+      "title": "甘泉朝诸侯、李广利路博德韩说公孙敖四路二十余万出塞击匈奴无功、误族李陵家与立皇子髆为昌邑王",
+      "shortTitle": "四路出塞·误族李陵家",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.45,
+            40.75
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "鴈门",
+          "resolvedCoord": [
+            112.45,
+            39.85
+          ],
+          "status": "verified",
+          "coord": [
+            112.45,
+            39.85
+          ]
+        },
+        {
+          "name": "居延",
+          "resolvedCoord": [
+            101.06,
+            41.95
+          ],
+          "status": "verified",
+          "coord": [
+            101.06,
+            41.95
+          ]
+        },
+        {
+          "name": "余吾水",
+          "resolvedCoord": [
+            106.8,
+            43
+          ],
+          "status": "verified",
+          "coord": [
+            106.8,
+            43
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        },
+        {
+          "name": "昌邑",
+          "resolvedCoord": [
+            116.16,
+            35.16
+          ],
+          "status": "verified",
+          "coord": [
+            116.16,
+            35.16
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yuwushui_campaign_97",
+          "label": "余吾水南李广利连斗十余日",
+          "fromFaction": "匈奴",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "余吾水",
+          "radiusKm": 95,
+          "note": "前97年春发天下七科谪及勇敢士，李广利十三万出朔方、路博德万余出居延会师、韩说三万出五原、公孙敖四万出雁门，凡四路二十余万北伐。匈奴悉远辎重于余吾水北，单于以十万兵迎战水南；广利连斗十余日引归，敖迎李陵无功反诬李陵教单于兵法，致武帝误族陵家。"
+        },
+        {
+          "id": "patch_changyi_enfeoff_97",
+          "label": "夏四月立皇子刘髆为昌邑王",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "昌邑",
+          "radiusKm": 55,
+          "note": "前97年夏四月，汉武帝封李夫人所生皇子刘髆为昌邑王，食邑山阳郡地，为后来征和三年刘屈氂、李广利谋立伏笔。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "朔方",
+          "toPlace": "余吾水",
+          "label": "李广利十三万出朔方战单于"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "居延",
+          "toPlace": "朔方",
+          "label": "路博德自居延东会贰师"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "五原",
+          "toPlace": "漠北单于庭",
+          "label": "韩说率步兵三万出五原"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "鴈门",
+          "toPlace": "余吾水",
+          "label": "公孙敖出雁门战左贤王不利"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "因杆将军",
+          "因杅将军"
+        ],
+        [
+          "汉武帝封皇子刘为昌邑王。",
+          "汉武帝封皇子刘髆为昌邑王。"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b03": {
+      "eraLabel": "汉武帝太始元年",
+      "title": "公孙敖坐妻巫蛊腰斩、徙郡国豪杰实茂陵与匈奴且鞮侯单于死狐鹿姑单于立",
+      "shortTitle": "徙豪茂陵·狐鹿姑立",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "茂陵",
+          "resolvedCoord": [
+            108.57,
+            34.34
+          ],
+          "status": "verified",
+          "coord": [
+            108.57,
+            34.34
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_maoling_relocation_96",
+          "label": "徙郡国豪杰实茂陵",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "茂陵",
+          "radiusKm": 55,
+          "note": "前96年春正月，公孙敖坐妻行巫蛊要斩；朝廷复徙郡国豪杰于武帝寿陵茂陵邑，以实关中、弱地方势力。"
+        },
+        {
+          "id": "patch_hulugu_succession_96",
+          "label": "且鞮侯死·狐鹿姑单于立",
+          "fromFaction": "匈奴",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "漠北单于庭",
+          "radiusKm": 90,
+          "note": "是岁匈奴且鞮侯单于卒。贵人初立次子左大将，左大将召长子左贤王让位，遂立为狐鹿姑单于，约定后传弟；左大将死后单于自以子为左贤王，其侄先贤掸改为日逐王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "茂陵",
+          "label": "徙郡国豪杰入关实茂陵"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "且侯单于",
+          "且鞮侯单于"
+        ],
+        [
+          "且侯有",
+          "且鞮侯有"
+        ],
+        [
+          "且侯死后",
+          "且鞮侯死后"
+        ],
+        [
+          "孤鹿姑单于",
+          "狐鹿姑单于"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b04": {
+      "eraLabel": "汉武帝太始二年",
+      "title": "春幸回中、杜周卒暴胜之为御史大夫与白公奏穿白渠引泾水注渭溉田四千五百余顷",
+      "shortTitle": "行幸回中·穿成白渠",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "回中",
+          "resolvedCoord": [
+            106.85,
+            34.65
+          ],
+          "status": "verified",
+          "coord": [
+            106.85,
+            34.65
+          ]
+        },
+        {
+          "name": "谷口",
+          "resolvedCoord": [
+            108.66,
+            34.58
+          ],
+          "status": "verified",
+          "coord": [
+            108.66,
+            34.58
+          ]
+        },
+        {
+          "name": "泾水",
+          "resolvedCoord": [
+            108.76,
+            34.66
+          ],
+          "status": "verified",
+          "coord": [
+            108.76,
+            34.66
+          ]
+        },
+        {
+          "name": "栎阳",
+          "resolvedCoord": [
+            109.25,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            109.25,
+            34.62
+          ]
+        },
+        {
+          "name": "渭中",
+          "resolvedCoord": [
+            109.05,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            109.05,
+            34.48
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_baiqu_irrigation_95",
+          "label": "穿白渠引泾注渭溉田四千余顷",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "polygon",
+          "polygon": [
+            [
+              108.6,
+              34.62
+            ],
+            [
+              109.28,
+              34.66
+            ],
+            [
+              109.32,
+              34.52
+            ],
+            [
+              108.65,
+              34.48
+            ]
+          ],
+          "note": "前95年，赵中大夫白公奏穿白渠，首起谷口引泾水、尾入栎阳注渭中，长二百里，溉田四千五百余顷，关中民得其饶，世歌「且溉且粪，长我禾黍」。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "回中",
+          "label": "春正月武帝西幸回中"
+        },
+        {
+          "faction": "汉",
+          "tint": "#2f6f8e",
+          "fromPlace": "谷口",
+          "toPlace": "栎阳",
+          "label": "白公穿渠二百里引泾入渭"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v022_b05": {
+      "eraLabel": "汉武帝太始三年",
+      "title": "东幸东海琅邪礼日成山登之罘、皇子刘弗陵生号尧母门、司马光论非名酿祸与江充任水衡都尉",
+      "shortTitle": "弗陵生尧母·江充得幸",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ]
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified",
+          "coord": [
+            119.92,
+            35.65
+          ]
+        },
+        {
+          "name": "成山",
+          "resolvedCoord": [
+            122.68,
+            37.4
+          ],
+          "status": "verified",
+          "coord": [
+            122.68,
+            37.4
+          ]
+        },
+        {
+          "name": "之罘",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified",
+          "coord": [
+            120.76,
+            37.8
+          ]
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified",
+          "coord": [
+            120.76,
+            37.8
+          ]
+        },
+        {
+          "name": "河间",
+          "resolvedCoord": [
+            116.19,
+            38.13
+          ],
+          "status": "verified",
+          "coord": [
+            116.19,
+            38.13
+          ]
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified",
+          "coord": [
+            114.491,
+            36.611
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yaomu_jiangchong_94",
+          "label": "号尧母门·江充任水衡都尉",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "前94年，河间赵倢伃孕十四月生皇子弗陵于钩弋宫，武帝号其门曰「尧母门」；司马光论皇后太子无恙而号尧母非名，遂启奸人危太子之心。同年，曾告废赵太子丹之江充因驰道劾太子家使见重，拜水衡都尉，威震朝廷。"
+        },
+        {
+          "id": "patch_chengshan_zhifu_94",
+          "label": "礼日成山登之罘浮海",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "之罘",
+          "radiusKm": 75,
+          "note": "春二月武帝东幸东海获赤雁，循琅邪礼日成山，北登东莱之罘山浮海而还。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月幸甘泉·江充劾太子家使"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "东海",
+          "label": "二月东幸东海获赤雁"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "东海",
+          "toPlace": "琅邪",
+          "label": "循琅邪礼日成山登之罘"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "邯郸",
+          "toPlace": "长安",
+          "label": "江充自赵诣阙告太子丹入侍"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "姓赵，受封为，住在钩弋宫",
+          "姓赵，受封为倢伃，住在钩弋宫"
+        ],
+        [
+          "十四十四个月才出生的，如今赵生这个孩子也是如此",
+          "十四个月才出生的，如今赵倢伃生这个孩子也是如此"
+        ],
+        [
+          "坐着马车皇帝专用的“驰道”上行走",
+          "坐着马车在皇帝专用的“驰道”上行走"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b06": {
+      "eraLabel": "汉武帝太始四年",
+      "title": "东幸泰山祀明堂修封禅石闾、四月幸不其、冬十月日食与十二月幸雍祠五畤西至安定北地",
+      "shortTitle": "修封泰山·西巡北地",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified",
+          "coord": [
+            117.101,
+            36.256
+          ]
+        },
+        {
+          "name": "石闾",
+          "resolvedCoord": [
+            117.12,
+            36.18
+          ],
+          "status": "verified",
+          "coord": [
+            117.12,
+            36.18
+          ]
+        },
+        {
+          "name": "不其",
+          "resolvedCoord": [
+            120.38,
+            36.32
+          ],
+          "status": "verified",
+          "coord": [
+            120.38,
+            36.32
+          ]
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified",
+          "coord": [
+            119.92,
+            35.65
+          ]
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified",
+          "coord": [
+            120.76,
+            37.8
+          ]
+        },
+        {
+          "name": "建章宫",
+          "resolvedCoord": [
+            108.88,
+            34.34
+          ],
+          "status": "verified",
+          "coord": [
+            108.88,
+            34.34
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified",
+          "coord": [
+            106.67,
+            35.54
+          ]
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_taishan_shilu_93",
+          "label": "春幸泰山修封·过琅邪东莱",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "泰山",
+          "radiusKm": 70,
+          "note": "前93年三月，武帝东幸泰山，祀高祖、孝景配上帝于明堂，修封禅石闾；四月过琅邪不其山，五月还建章宫大赦。"
+        },
+        {
+          "id": "patch_yong_beidi_93",
+          "label": "冬祠五畤西至安定北地",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "北地",
+          "radiusKm": 80,
+          "note": "冬十月甲寅晦日食；十二月武帝西幸雍祠五畤，复北巡安定、北地边郡。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "泰山",
+          "label": "三月东幸泰山配祀明堂修封"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "泰山",
+          "toPlace": "不其",
+          "label": "四月幸不其山还建章宫"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "雍",
+          "label": "十二月幸雍祠五畤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "雍",
+          "toPlace": "北地",
+          "label": "自雍西巡安定北地"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "祭祀于五。",
+          "祭祀于五畤。"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b07": {
+      "eraLabel": "汉武帝征和元年",
+      "title": "赵敬肃王彭祖薨立刘昌、建章宫带剑之变大搜上林闭长安十一日巫蛊始起与朱安世告发公孙贺父子",
+      "shortTitle": "大搜上林·巫蛊狱起",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "建章宫",
+          "resolvedCoord": [
+            108.88,
+            34.34
+          ],
+          "status": "verified",
+          "coord": [
+            108.88,
+            34.34
+          ]
+        },
+        {
+          "name": "上林",
+          "resolvedCoord": [
+            108.78,
+            34.26
+          ],
+          "status": "verified",
+          "coord": [
+            108.78,
+            34.26
+          ]
+        },
+        {
+          "name": "邯郸",
+          "resolvedCoord": [
+            114.491,
+            36.611
+          ],
+          "status": "verified",
+          "coord": [
+            114.491,
+            36.611
+          ]
+        },
+        {
+          "name": "江都",
+          "resolvedCoord": [
+            119.411,
+            32.391
+          ],
+          "status": "verified",
+          "coord": [
+            119.411,
+            32.391
+          ]
+        },
+        {
+          "name": "阳陵",
+          "resolvedCoord": [
+            108.97,
+            34.44
+          ],
+          "status": "verified",
+          "coord": [
+            108.97,
+            34.44
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shanglin_search_92",
+          "label": "大搜上林十一日·巫蛊始起",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#c9542b",
+          "mode": "halo",
+          "centerPlace": "上林",
+          "radiusKm": 55,
+          "note": "前92年，武帝居建章宫见男子带剑入中龙华门弗获，怒斩门候，冬十一月发三辅骑士大搜上林、闭长安城门十一日，巫蛊之狱自此始起。丞相公孙贺捕阳陵大侠朱安世以赎子敬声罪，安世遂自狱中上书反告敬声与阳石公主祝诅上于甘泉驰道。"
+        },
+        {
+          "id": "patch_zhao_chang_92",
+          "label": "立武始侯刘昌为赵王",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "邯郸",
+          "radiusKm": 60,
+          "note": "三月赵敬肃王刘彭祖薨，武帝舍多欲之淖子而立「无咎无誉」之武始侯刘昌为赵王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "建章宫",
+          "toPlace": "长安",
+          "label": "中龙华门变发三辅骑大搜上林长安"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "阳陵",
+          "toPlace": "长安",
+          "label": "捕阳陵朱安世下狱反告公孙贺父子"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "骄横奢侈。不遵守法纪",
+          "骄横奢侈，不遵守法纪"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b08": {
+      "eraLabel": "汉武帝征和二年 · 巫蛊发难",
+      "title": "公孙贺父子死狱中、刘屈氂拜相、诸邑阳石公主与卫伉诛、上幸甘泉与江充掘太子宫桐木人逼反",
+      "shortTitle": "江充构祸·掘蛊逼宫",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "涿郡",
+          "resolvedCoord": [
+            115.98,
+            39.48
+          ],
+          "status": "verified",
+          "coord": [
+            115.98,
+            39.48
+          ]
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified",
+          "coord": [
+            114.197,
+            38.328
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wugu_purge_91",
+          "label": "巫蛊大狱连坐数万人",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 75,
+          "note": "前91年春正月，公孙贺父子死狱中并族诛，以涿郡太守刘屈氂为丞相；闰月诸邑、阳石二公主及卫伉皆坐巫蛊诛。武帝病幸甘泉，江充惧太子刘据他日诛己，言疾祟在巫蛊，遣胡巫烧铁钳灼治狱，连坐数万人；复入太子宫称掘得桐木人尤多，少傅石德引扶苏事劝太子矫节收斩江充。"
+        },
+        {
+          "id": "patch_ganquan_isolated_91",
+          "label": "武帝养疾甘泉·音信隔绝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "甘泉",
+          "radiusKm": 55,
+          "note": "帝既梦木人惊寤体不平，居甘泉宫不报皇后、太子请问，遂使江充、苏文乘间构陷。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "涿郡",
+          "toPlace": "长安",
+          "label": "拜涿郡太守刘屈氂为丞相"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "武帝幸甘泉·东宫请问不报"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8f3a2e",
+          "fromPlace": "甘泉",
+          "toPlace": "长安",
+          "label": "江充入长安省中掘太子宫木人"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "李夫人生一子刘。",
+          "李夫人生一子刘髆。"
+        ],
+        [
+          "便竟相陷害太子",
+          "便竞相陷害太子"
+        ],
+        [
+          "一些女巫来于宫中",
+          "一些女巫来往于宫中"
+        ],
+        [
+          "负责查出巫蛊案",
+          "负责查治巫蛊案"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b09": {
+      "eraLabel": "汉武帝征和二年 · 太子败亡湖县",
+      "title": "戾太子矫节发兵、长安五日巷战死者数万、太子败奔湖县泉鸠里自经、卫后自杀与壶关三老上书",
+      "shortTitle": "长安巷战·太子亡湖",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "未央宫",
+          "resolvedCoord": [
+            108.92,
+            34.33
+          ],
+          "status": "verified",
+          "coord": [
+            108.92,
+            34.33
+          ]
+        },
+        {
+          "name": "长乐宫",
+          "resolvedCoord": [
+            108.96,
+            34.33
+          ],
+          "status": "verified",
+          "coord": [
+            108.96,
+            34.33
+          ]
+        },
+        {
+          "name": "建章宫",
+          "resolvedCoord": [
+            108.88,
+            34.34
+          ],
+          "status": "verified",
+          "coord": [
+            108.88,
+            34.34
+          ]
+        },
+        {
+          "name": "上林",
+          "resolvedCoord": [
+            108.78,
+            34.26
+          ],
+          "status": "verified",
+          "coord": [
+            108.78,
+            34.26
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "湖",
+          "resolvedCoord": [
+            110.67,
+            34.56
+          ],
+          "status": "verified",
+          "coord": [
+            110.67,
+            34.56
+          ]
+        },
+        {
+          "name": "泉鸠里",
+          "resolvedCoord": [
+            110.72,
+            34.52
+          ],
+          "status": "verified",
+          "coord": [
+            110.72,
+            34.52
+          ]
+        },
+        {
+          "name": "新安",
+          "resolvedCoord": [
+            111.87,
+            34.75
+          ],
+          "status": "verified",
+          "coord": [
+            111.87,
+            34.75
+          ]
+        },
+        {
+          "name": "壶关",
+          "resolvedCoord": [
+            113.21,
+            36.11
+          ],
+          "status": "verified",
+          "coord": [
+            113.21,
+            36.11
+          ]
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ]
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            35.38
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_changan_battle_91",
+          "label": "长安五日巷战·死数万人",
+          "fromFaction": "汉",
+          "toFaction": "戾太子",
+          "tint": "#c9542b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 60,
+          "note": "秋七月壬午，戾太子斩江充、炙胡巫上林，夜入未央宫发武库兵；苏文逃归甘泉告变，武帝怒还建章宫，命丞相刘屈氂发三辅兵讨伐。任安闭北军不出，太子驱四市人数万与官军大战长乐西阙下五日，死者数万；庚寅败走复盎门，卫皇后自杀，田仁、暴胜之、任安俱死。"
+        },
+        {
+          "id": "patch_huxian_quanjiuli_91",
+          "label": "八月辛亥太子自经泉鸠里",
+          "fromFaction": "戾太子",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "湖",
+          "radiusKm": 55,
+          "note": "壶关三老令狐茂上书陈「子盗父兵以救难自免」，帝感寤而未显赦；太子东逃匿湖县泉鸠里，八月辛亥为山阳卒张富昌、新安令史李寿围捕，入室距户自经，二皇孙遇害。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "甘泉",
+          "toPlace": "建章宫",
+          "label": "苏文奔甘泉告变·武帝疾还建章宫"
+        },
+        {
+          "faction": "戾太子",
+          "tint": "#c9542b",
+          "fromPlace": "长安",
+          "toPlace": "湖",
+          "label": "庚寅太子败出杜门东奔湖县泉鸠里"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "壶关",
+          "toPlace": "建章宫",
+          "label": "壶关三老令狐茂上书建章讼冤"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "敦煌",
+          "label": "被太子劫略吏士皆徙敦煌郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "倚华 将一切报告皇后，然后调发皇家马的马车运载射手",
+          "倚华将一切报告皇后，然后调发皇家马厩的马车运载射手"
+        ],
+        [
+          "所以发生这样的变故。因而派使臣召太子前来。",
+          "所以发生这样的变故。”因而派使臣召太子前来。"
+        ],
+        [
+          "奸臣们想乘机叛乱。汉武帝于是从甘泉宫返回",
+          "奸臣们想乘机叛乱。”汉武帝于是从甘泉宫返回"
+        ],
+        [
+          "并告诉胡人，：“如侯带来的符节是假的",
+          "并告诉胡人：“如侯带来的符节是假的"
+        ],
+        [
+          "鲜血像水一样留入街边的水沟",
+          "鲜血像水一样流入街边的水沟"
+        ],
+        [
+          "封其侯。",
+          "封其为秺侯。"
+        ],
+        [
+          "壶关三老令孤茂上书",
+          "壶关三老令狐茂上书"
+        ],
+        [
+          "市井中 的奴才罢了",
+          "市井中的奴才罢了"
+        ],
+        [
+          "便封李寿为侯，",
+          "便封李寿为邘侯，"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b10": {
+      "eraLabel": "汉武帝征和二年 · 匈奴入边",
+      "title": "八月癸亥地震、九月商丘成任御史大夫、立刘偃为平干王与匈奴入寇上谷五原杀略吏民",
+      "shortTitle": "地震·匈奴入上谷五原",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "平干",
+          "resolvedCoord": [
+            114.7,
+            36.68
+          ],
+          "status": "verified",
+          "coord": [
+            114.7,
+            36.68
+          ]
+        },
+        {
+          "name": "上谷",
+          "resolvedCoord": [
+            115.65,
+            40.32
+          ],
+          "status": "verified",
+          "coord": [
+            115.65,
+            40.32
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shanggu_wuyuan_91",
+          "mode": "halo",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "label": "匈奴入上谷五原杀略吏民",
+          "centerPlace": "五原",
+          "radiusKm": 100
+        },
+        {
+          "id": "patch_pinggan_enfeoff_91",
+          "label": "立赵王子刘偃为平干王",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "平干",
+          "radiusKm": 50,
+          "note": "封赵敬肃王刘彭祖少子刘偃为平干王，分赵广平之地立国。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "五原",
+          "label": "匈奴骑兵南侵五原郡"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "上谷",
+          "label": "匈奴分兵东掠上谷郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": []
+    },
+    "tj_v022_b11": {
+      "eraLabel": "汉武帝征和三年",
+      "title": "匈奴入五原酒泉、李广利商丘成马通三路出塞、刘屈氂腰斩李广利燕然山败降与田千秋讼冤作思子宫",
+      "shortTitle": "三路北伐·李广利败降",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified",
+          "coord": [
+            106.67,
+            35.54
+          ]
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ]
+        },
+        {
+          "name": "渭桥",
+          "resolvedCoord": [
+            108.9,
+            34.39
+          ],
+          "status": "verified",
+          "coord": [
+            108.9,
+            34.39
+          ]
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ]
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ]
+        },
+        {
+          "name": "浚稽山",
+          "resolvedCoord": [
+            102.5,
+            44.5
+          ],
+          "status": "verified",
+          "coord": [
+            102.5,
+            44.5
+          ]
+        },
+        {
+          "name": "天山",
+          "resolvedCoord": [
+            93.2,
+            43.2
+          ],
+          "status": "verified",
+          "coord": [
+            93.2,
+            43.2
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "楼兰",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ]
+        },
+        {
+          "name": "尉犂",
+          "resolvedCoord": [
+            86.15,
+            41.36
+          ],
+          "status": "verified",
+          "coord": [
+            86.15,
+            41.36
+          ]
+        },
+        {
+          "name": "危须",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ]
+        },
+        {
+          "name": "范夫人城",
+          "resolvedCoord": [
+            108.8,
+            42.8
+          ],
+          "status": "verified",
+          "coord": [
+            108.8,
+            42.8
+          ]
+        },
+        {
+          "name": "郅居水",
+          "resolvedCoord": [
+            108.5,
+            44.5
+          ],
+          "status": "verified",
+          "coord": [
+            108.5,
+            44.5
+          ]
+        },
+        {
+          "name": "余吾水",
+          "resolvedCoord": [
+            106.8,
+            43
+          ],
+          "status": "verified",
+          "coord": [
+            106.8,
+            43
+          ]
+        },
+        {
+          "name": "燕然山",
+          "resolvedCoord": [
+            101.2,
+            47.2
+          ],
+          "status": "verified",
+          "coord": [
+            101.2,
+            47.2
+          ]
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        },
+        {
+          "name": "城父",
+          "resolvedCoord": [
+            115.98,
+            33.66
+          ],
+          "status": "verified",
+          "coord": [
+            115.98,
+            33.66
+          ]
+        },
+        {
+          "name": "淮阳",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified",
+          "coord": [
+            114.881,
+            33.781
+          ]
+        },
+        {
+          "name": "圉",
+          "resolvedCoord": [
+            114.78,
+            34.5
+          ],
+          "status": "verified",
+          "coord": [
+            114.78,
+            34.5
+          ]
+        },
+        {
+          "name": "湖",
+          "resolvedCoord": [
+            110.67,
+            34.56
+          ],
+          "status": "verified",
+          "coord": [
+            110.67,
+            34.56
+          ]
+        },
+        {
+          "name": "泉鸠里",
+          "resolvedCoord": [
+            110.72,
+            34.52
+          ],
+          "status": "verified",
+          "coord": [
+            110.72,
+            34.52
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yanran_surrender_90",
+          "label": "李广利燕然山败降匈奴",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "燕然山",
+          "radiusKm": 100,
+          "note": "前90年春匈奴入五原、酒泉杀两都尉；三月遣李广利出五原、商丘成出西河、马通出酒泉。刘屈氂与李广利谋立昌邑王事泄，六月屈氂腰斩东市；广利闻家属下狱忧惧，北渡郅居水杀左大将后还至燕然山，遭单于五万骑夜堑遮击，军溃降敌，宗族遂灭。"
+        },
+        {
+          "id": "patch_cheshi_six_states_90",
+          "label": "开陵侯合六国兵围降车师",
+          "fromFaction": "匈奴",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "车师",
+          "radiusKm": 80,
+          "note": "马通四万骑至天山逼退偃渠，汉恐车师遮马通军，遣开陵侯成娩率楼兰、尉犂、危须等六国兵共围车师，尽得其王民众而还。"
+        },
+        {
+          "id": "patch_sizigong_lake_90",
+          "label": "田千秋讼太子冤·作思子宫",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "湖",
+          "radiusKm": 55,
+          "note": "高寝郎田千秋上急变「子弄父兵罪当笞」，武帝大感寤，立拜大鸿胪，族灭江充、焚苏文于横桥，作思子宫、归来望思台于湖县。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "五原",
+          "toPlace": "郅居水",
+          "label": "李广利七万出五原北渡郅居水"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "郅居水",
+          "toPlace": "燕然山",
+          "label": "贰师退抵燕然山遭夜堑大败"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "西河",
+          "toPlace": "浚稽山",
+          "label": "商丘成二万出西河追击至浚稽山"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "酒泉",
+          "toPlace": "天山",
+          "label": "马通四万骑出酒泉直抵天山"
+        },
+        {
+          "faction": "西域诸国",
+          "tint": "#3a7a6d",
+          "fromPlace": "楼兰",
+          "toPlace": "车师",
+          "label": "开陵侯率楼兰六国兵围降车师"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "湖",
+          "label": "田千秋讼冤·湖县建望思之台"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "匈奴侵入五原、酒泉、杀死二郡都尉。",
+          "匈奴侵入五原、酒泉，杀死二郡都尉。"
+        ],
+        [
+          "昌邑王刘为李广利的妹妹李夫人所生",
+          "昌邑王刘髆为李广利的妹妹李夫人所生"
+        ],
+        [
+          "乘坐四匹马拉的车来圉县",
+          "乘坐四匹马拉的车来到圉县"
+        ],
+        [
+          "经过调查发现多为有不实。",
+          "经过调查发现多为不实。"
+        ],
+        [
+          "这时高祖皇帝的神灵",
+          "这是高祖皇帝的神灵"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b12": {
+      "eraLabel": "汉武帝征和四年",
+      "title": "东莱罢方士、田千秋拜相封富民侯、桑弘羊请屯田轮台与武帝下《轮台罪己诏》推代田息民",
+      "shortTitle": "罢斥方士·轮台罪己诏",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified",
+          "coord": [
+            120.76,
+            37.8
+          ]
+        },
+        {
+          "name": "雍",
+          "resolvedCoord": [
+            107.39,
+            34.48
+          ],
+          "status": "verified",
+          "coord": [
+            107.39,
+            34.48
+          ]
+        },
+        {
+          "name": "巨定",
+          "resolvedCoord": [
+            118.62,
+            37.14
+          ],
+          "status": "verified",
+          "coord": [
+            118.62,
+            37.14
+          ]
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified",
+          "coord": [
+            117.101,
+            36.256
+          ]
+        },
+        {
+          "name": "石闾",
+          "resolvedCoord": [
+            117.12,
+            36.18
+          ],
+          "status": "verified",
+          "coord": [
+            117.12,
+            36.18
+          ]
+        },
+        {
+          "name": "轮台",
+          "resolvedCoord": [
+            84.25,
+            41.78
+          ],
+          "status": "verified",
+          "coord": [
+            84.25,
+            41.78
+          ]
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ]
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ]
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ]
+        },
+        {
+          "name": "乌孙",
+          "resolvedCoord": [
+            78.39,
+            42.42
+          ],
+          "status": "verified",
+          "coord": [
+            78.39,
+            42.42
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luntai_edict_89",
+          "label": "罢轮台屯田·下《轮台罪己诏》",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "轮台",
+          "radiusKm": 95,
+          "note": "前89年，桑弘羊等奏请募卒远屯轮台东五千顷、张掖酒泉骑为斥候以威西国辅乌孙；武帝鉴贰师败亡与开陵侯击车师道死数千之惨痛，下《轮台罪己诏》痛陈「当今务在禁苛暴、止擅赋、力本农」，严辞罢轮台屯田、不复出军。"
+        },
+        {
+          "id": "patch_fumin_daitian_89",
+          "label": "封富民侯·赵过推代田息民",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 65,
+          "note": "三月幸泰山明堂悉罢方士；六月丁巳以田千秋为丞相封富民侯明休息，并以赵过为搜粟都尉教民代田之法，司马光赞武帝息民重农而天下应之。同年八月，卫律嫉李广利宠，矫先单于言屠贰师以祠社。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "东莱",
+          "label": "正月幸东莱临海求仙遇风还"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "巨定",
+          "toPlace": "泰山",
+          "label": "三月耕巨定还泰山悉罢方士"
+        },
+        {
+          "faction": "汉",
+          "tint": "#8c6239",
+          "fromPlace": "张掖",
+          "toPlace": "轮台",
+          "label": "桑弘羊请自河西募卒屯轮台未行"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "轮台",
+          "toPlace": "长安",
+          "label": "下《轮台罪己诏》罢远征与民休息"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "马的四 蹄捆住",
+          "马的四蹄捆住"
+        ],
+        [
+          "名叫作弘的军候",
+          "名叫弘的军候"
+        ],
+        [
+          "属国都太尉等",
+          "属国都尉等"
+        ],
+        [
+          "至山必胜",
+          "至鬴山必胜"
+        ],
+        [
+          "前往山，并诏令",
+          "前往鬴山，并诏令"
+        ],
+        [
+          "作鬼也定要灭亡匈奴",
+          "做鬼也定要灭亡匈奴"
+        ],
+        [
+          "到后来修养百姓",
+          "到后来休养百姓"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b13": {
+      "eraLabel": "汉武帝后元元年",
+      "title": "幸甘泉安定、昌邑哀王薨、马何罗林光宫谋反金日磾搏擒、燕王旦削三县与赐钩弋夫人死",
+      "shortTitle": "日磾擒叛·赐死钩弋",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified",
+          "coord": [
+            106.67,
+            35.54
+          ]
+        },
+        {
+          "name": "燕",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified",
+          "coord": [
+            116.401,
+            39.901
+          ]
+        },
+        {
+          "name": "良乡",
+          "resolvedCoord": [
+            116.12,
+            39.72
+          ],
+          "status": "verified",
+          "coord": [
+            116.12,
+            39.72
+          ]
+        },
+        {
+          "name": "安次",
+          "resolvedCoord": [
+            116.75,
+            39.42
+          ],
+          "status": "verified",
+          "coord": [
+            116.75,
+            39.42
+          ]
+        },
+        {
+          "name": "文安",
+          "resolvedCoord": [
+            116.46,
+            38.87
+          ],
+          "status": "verified",
+          "coord": [
+            116.46,
+            38.87
+          ]
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified",
+          "coord": [
+            119.41,
+            32.41
+          ]
+        },
+        {
+          "name": "昌邑",
+          "resolvedCoord": [
+            116.16,
+            35.16
+          ],
+          "status": "verified",
+          "coord": [
+            116.16,
+            35.16
+          ]
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_linguang_coup_88",
+          "label": "林光宫搏擒马何罗·赐死钩弋",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "甘泉",
+          "radiusKm": 60,
+          "note": "前88年夏，马何罗兄弟因党江充惧及，乘武帝幸甘泉林光宫矫制夜起谋刺，侍中金日磾素觉其异，于卧内殿前搏擒何罗投殿下伏辜。武帝既定立幼子弗陵，先赐黄门画周公负成王图于霍光，复以「主少母壮」鉴吕后之祸赐钩弋夫人死。"
+        },
+        {
+          "id": "patch_yanwang_cut_88",
+          "label": "燕王旦谋入卫·削良乡等三县",
+          "fromFaction": "燕",
+          "toFaction": "汉",
+          "tint": "#8f3a2e",
+          "mode": "halo",
+          "centerPlace": "燕",
+          "radiusKm": 70,
+          "note": "昌邑哀王髆既薨，燕王旦自以次第当立，上书求入宿卫；帝怒斩其使于北阙，坐藏匿亡命削良乡、安次、文安三县，以其与广陵王胥皆多过失不立。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "甘泉",
+          "label": "正月幸甘泉林光宫·日磾殿中擒叛"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "甘泉",
+          "toPlace": "安定",
+          "label": "郊泰畤毕西幸安定"
+        },
+        {
+          "faction": "燕",
+          "tint": "#8f3a2e",
+          "fromPlace": "燕",
+          "toPlace": "长安",
+          "label": "燕王旦请入宿卫遭斩使削县"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "在泰祭祀天神",
+          "在泰畤祭祀天神"
+        ],
+        [
+          "昌邑哀王刘去世",
+          "昌邑哀王刘髆去世"
+        ],
+        [
+          "金日",
+          "金日磾"
+        ],
+        [
+          "闯进入宫中",
+          "闯入宫中"
+        ],
+        [
+          "所以不能先将她除掉。”",
+          "所以不得不先将她除掉。”"
+        ]
+      ],
+      "persons": []
+    },
+    "tj_v022_b14": {
+      "eraLabel": "汉武帝后元二年",
+      "title": "五柞宫托孤霍光金日磾上官桀桑弘羊、武帝崩葬茂陵、八岁汉昭帝即位、班固司马光总论武帝功过与匈奴入朔方",
+      "shortTitle": "五柞托孤·昭帝即位",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ]
+        },
+        {
+          "name": "甘泉",
+          "resolvedCoord": [
+            108.55,
+            34.97
+          ],
+          "status": "verified",
+          "coord": [
+            108.55,
+            34.97
+          ]
+        },
+        {
+          "name": "盩厔",
+          "resolvedCoord": [
+            108.22,
+            34.16
+          ],
+          "status": "verified",
+          "coord": [
+            108.22,
+            34.16
+          ]
+        },
+        {
+          "name": "五柞宫",
+          "resolvedCoord": [
+            108.31,
+            34.12
+          ],
+          "status": "verified",
+          "coord": [
+            108.31,
+            34.12
+          ]
+        },
+        {
+          "name": "未央宫",
+          "resolvedCoord": [
+            108.92,
+            34.33
+          ],
+          "status": "verified",
+          "coord": [
+            108.92,
+            34.33
+          ]
+        },
+        {
+          "name": "茂陵",
+          "resolvedCoord": [
+            108.57,
+            34.34
+          ],
+          "status": "verified",
+          "coord": [
+            108.57,
+            34.34
+          ]
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified",
+          "coord": [
+            116.38,
+            36.42
+          ]
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.45,
+            40.75
+          ]
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（前119年漠北之战后匈奴远遁漠北王庭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wuzuo_tuogu_87",
+          "label": "五柞托孤",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#b5452f",
+          "mode": "halo",
+          "centerPlace": "五柞宫",
+          "radiusKm": 55,
+          "note": "前87年二月武帝病笃盩厔五柞宫，乙丑立八岁弗陵为太子，丙寅拜霍光为大司马大将军、金日磾车骑将军、上官桀左将军、桑弘羊御史大夫受遗诏辅少主；丁卯崩于五柞宫，戊辰昭帝即位，光政自己出，尚符玺郎按剑守玺获嘉奖。"
+        },
+        {
+          "id": "patch_maoling_burial_87",
+          "label": "茂陵葬武帝",
+          "fromFaction": "汉",
+          "toFaction": "汉",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "茂陵",
+          "radiusKm": 45,
+          "note": "三月甲辰葬孝武皇帝于茂陵。班固赞武帝表章六经、兴太学、焕然制度而惜其不改文景恭俭；司马光论其穷奢外攘有亡秦之失，而以尊先王、晚年改过、顾托得人免亡秦之祸。"
+        },
+        {
+          "id": "patch_shuofang_winter_87",
+          "label": "匈奴入朔方",
+          "fromFaction": "汉",
+          "toFaction": "匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "朔方",
+          "radiusKm": 75,
+          "note": "前87年冬，匈奴复入朔方杀略吏民，汉廷发军屯西河，遣左将军上官桀巡行北边。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "甘泉",
+          "toPlace": "五柞宫",
+          "label": "幸五柞宫托孤"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "朔方",
+          "label": "匈奴寇朔方"
+        },
+        {
+          "faction": "汉",
+          "tint": "#b5452f",
+          "fromPlace": "长安",
+          "toPlace": "西河",
+          "label": "发军屯西河"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "前往县五柞宫",
+          "前往盩厔县五柞宫"
+        ],
+        [
+          "金日",
+          "金日磾"
+        ],
+        [
+          "yínnn乱行为",
+          "淫乱行为"
+        ],
+        [
+          "皇太子、时年八岁",
+          "皇太子，时年八岁"
+        ],
+        [
+          "班固赞曰：“汉朝",
+          "班固赞曰：汉朝"
+        ],
+        [
+          "臣司马光曰：“汉武帝",
+          "臣司马光曰：汉武帝"
+        ],
+        [
+          "既使是《诗经》",
+          "即使是《诗经》"
+        ],
+        [
+          "守住基业、能接受",
+          "守住基业，能接受"
+        ],
+        [
+          "不偏向，不结党、君王",
+          "不偏向，不结党，君王"
+        ]
+      ],
+      "persons": []
+    }
+  }
+}

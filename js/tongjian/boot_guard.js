@@ -1,7 +1,45 @@
-// Anti-wrapper guard: hard-blocks unauthorized mini-program <web-view> shells and non-embed
-// cross-origin iframes before heavy atlas assets download. Normal social in-app browsers,
-// same-origin iframes, standalone deployments, and ?embed=1 embeds are allowed.
+// Anti-wrapper guard & Simplified Chinese locale lock:
+// 1. Forces Simplified Chinese ('zh') before js/app.js boots (ignoring legacy ?lang= params).
+// 2. Hard-blocks unauthorized mini-program <web-view> shells and non-embed cross-origin iframes
+//    before heavy atlas assets download. Normal social in-app browsers, same-origin iframes,
+//    standalone deployments, and ?embed=1 embeds are allowed.
 (function () {
+  function enforceSimplifiedChineseLocale() {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage && typeof localStorage.setItem === 'function') {
+        localStorage.setItem('jiangshan_locale', 'zh');
+      }
+    } catch (_) {}
+    try {
+      if (
+        typeof location !== 'undefined' &&
+        location &&
+        typeof location.search === 'string' &&
+        /[?&]lang=/i.test(location.search) &&
+        typeof URLSearchParams === 'function' &&
+        typeof history !== 'undefined' &&
+        history &&
+        typeof history.replaceState === 'function'
+      ) {
+        var params = new URLSearchParams(location.search);
+        var keysToDelete = [];
+        params.forEach(function (_, k) {
+          if (String(k).toLowerCase() === 'lang') keysToDelete.push(k);
+        });
+        if (keysToDelete.length > 0) {
+          for (var i = 0; i < keysToDelete.length; i++) {
+            params.delete(keysToDelete[i]);
+          }
+          var qs = params.toString().replace(/%2C/gi, ',');
+          var nextUrl = (location.pathname || '') + (qs ? '?' + qs : '') + (location.hash || '');
+          history.replaceState(history.state || null, '', nextUrl);
+        }
+      }
+    } catch (_) {}
+  }
+
+  enforceSimplifiedChineseLocale();
+
   var OFFICIAL_ORIGIN = 'https://youmutongjian.top/';
   var OFFICIAL_HOSTS = {
     'youmutongjian.top': 1,
@@ -27,7 +65,7 @@
     if (!raw || raw === '?') return OFFICIAL_ORIGIN;
     try {
       var q = new URLSearchParams(raw);
-      ['embed', 'from', 'to', 'lock', 'autoplay'].forEach(function (k) { q.delete(k); });
+      ['embed', 'from', 'to', 'lock', 'autoplay', 'lang'].forEach(function (k) { q.delete(k); });
       var qs = q.toString().replace(/%2C/gi, ',');
       return OFFICIAL_ORIGIN + (qs ? '?' + qs : '');
     } catch (_) {
@@ -91,10 +129,7 @@
     };
   }
 
-  function guardLocale(search) {
-    var s = String(search || '');
-    if (/[?&]lang=en(?:&|$)/i.test(s)) return 'en';
-    if (/[?&]lang=zh-tw(?:&|$)/i.test(s)) return 'zh-tw';
+  function guardLocale() {
     return 'zh';
   }
 
@@ -133,55 +168,22 @@
 
   function mountGuardUi(verdict) {
     if (!verdict || typeof document === 'undefined' || !document.body) return;
-    var loc = guardLocale(typeof location !== 'undefined' ? location.search : '');
     var officialUrl = buildOfficialUrl(typeof location !== 'undefined' ? location.search : '');
     var copy = {
-      zh: {
-        seal: '游目通鉴',
-        miniTitle: '当前为非官方小程序搬运',
-        miniDesc: '《游目通鉴》目前仅提供免费网页版，未授权任何小程序或第三方收费应用。为保障完整伴读与地图体验，请访问官方网址：',
-        iframeTitle: '请直接访问《游目通鉴》官方网址',
-        iframeDesc: '完整版《游目通鉴》仅在官方网页提供免费交互体验。请直接访问官方网址浏览：',
-        copyBtn: '复制官方网址',
-        copied: '已复制',
-        openBtn: '前往官方网址打开',
-        miniHint: '复制后请粘贴到手机浏览器（Safari / Chrome）打开',
-        iframeHint: '博客、Notion 或课程站如需合法嵌入地图，请在链接中添加 ?embed=1 参数',
-        mirrorMsg: '非官方镜像站点 · 《游目通鉴》官方网址：youmutongjian.top（免费开源，切勿付费）',
-        mirrorOpen: '访问官网',
-        mirrorCopy: '复制链接',
-      },
-      'zh-tw': {
-        seal: '遊目通鑑',
-        miniTitle: '當前為非官方小程式搬運',
-        miniDesc: '《遊目通鑑》目前僅提供免費網頁版，未授權任何小程式或第三方收費應用。為保障完整伴讀與地圖體驗，請造訪官方網址：',
-        iframeTitle: '請直接造訪《遊目通鑑》官方網址',
-        iframeDesc: '完整版《遊目通鑑》僅在官方網頁提供免費互動體驗。請直接造訪官方網址瀏覽：',
-        copyBtn: '複製官方網址',
-        copied: '已複製',
-        openBtn: '前往官方網址開啟',
-        miniHint: '複製後請貼上到手機瀏覽器（Safari / Chrome）開啟',
-        iframeHint: '部落格、Notion 或課程站如需合法嵌入地圖，請在連結中加入 ?embed=1 參數',
-        mirrorMsg: '非官方鏡像站點 · 《遊目通鑑》官方網址：youmutongjian.top（免費開源，切勿付費）',
-        mirrorOpen: '造訪官網',
-        mirrorCopy: '複製連結',
-      },
-      en: {
-        seal: 'Youmu Tongjian',
-        miniTitle: 'Unofficial Mini-Program Wrapper',
-        miniDesc: 'Youmu Tongjian is a free open-source web application and has not authorized any mini-program or paid wrapper. Open the official site directly in your browser:',
-        iframeTitle: 'Open Full Youmu Tongjian on the Official Site',
-        iframeDesc: 'The full interactive Youmu Tongjian atlas is available free on the official website. Open it directly in your browser:',
-        copyBtn: 'Copy Official URL',
-        copied: 'Copied',
-        openBtn: 'Open Official Site',
-        miniHint: 'Paste the copied URL into Safari, Chrome, or your system browser',
-        iframeHint: 'Embedding in a blog, Notion page, or course site? Add ?embed=1 to the iframe URL.',
-        mirrorMsg: 'Third-party mirror · Official free site: youmutongjian.top (never pay third parties)',
-        mirrorOpen: 'Official Site',
-        mirrorCopy: 'Copy URL',
-      },
-    }[loc];
+      seal: '游目通鉴',
+      miniTitle: '当前为非官方小程序搬运',
+      miniDesc: '《游目通鉴》目前仅提供免费网页版，未授权任何小程序或第三方收费应用。为保障完整伴读与地图体验，请访问官方网址：',
+      iframeTitle: '请直接访问《游目通鉴》官方网址',
+      iframeDesc: '完整版《游目通鉴》仅在官方网页提供免费交互体验。请直接访问官方网址浏览：',
+      copyBtn: '复制官方网址',
+      copied: '已复制',
+      openBtn: '前往官方网址打开',
+      miniHint: '复制后请粘贴到手机浏览器（Safari / Chrome）打开',
+      iframeHint: '博客、Notion 或课程站如需合法嵌入地图，请在链接中添加 ?embed=1 参数',
+      mirrorMsg: '非官方镜像站点 · 《游目通鉴》官方网址：youmutongjian.top（免费开源，切勿付费）',
+      mirrorOpen: '访问官网',
+      mirrorCopy: '复制链接',
+    };
 
     if (verdict.mode === 'block') {
       if (document.getElementById('wrapper-guard-overlay')) return;
@@ -369,6 +371,7 @@
     buildOfficialUrl: buildOfficialUrl,
     detectWrapperContext: detectWrapperContext,
     enforceMirrorSeo: enforceMirrorSeo,
+    enforceSimplifiedChineseLocale: enforceSimplifiedChineseLocale,
     applyGuard: applyGuard,
   };
 

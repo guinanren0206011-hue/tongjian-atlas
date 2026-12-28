@@ -2,13 +2,16 @@
 'use strict';
 
 /**
- * Generates js/tongjian/catalog_data.js deterministically from canonical data/tongjian/*.json
- * files and data/tongjian/catalog_en_meta.json so all frontend modules (reader_panel,
- * faction_drawer, person_drawer, search_bridge, about_modal) share a single source of truth.
+ * Generates lightweight js/tongjian/catalog_data.js (eager boot manifest) and
+ * data/tongjian/beats_index.json (lazy-loaded full beat index) deterministically
+ * by zero-config auto-discovery over canonical data/tongjian/*.json files.
+ *
+ * Scales cleanly from 16 volumes to all 294 volumes of Zizhi Tongjian without
+ * any manual metadata manifest.
  *
  * Usage:
- *   node scripts/tongjian/sync_catalog.js         # write js/tongjian/catalog_data.js (LF, UTF-8 no BOM)
- *   node scripts/tongjian/sync_catalog.js --check # verify js/tongjian/catalog_data.js is in sync (CI gate)
+ *   node scripts/tongjian/sync_catalog.js         # write catalog_data.js + beats_index.json (LF, UTF-8 no BOM)
+ *   node scripts/tongjian/sync_catalog.js --check # verify both generated files are byte-for-byte in sync (CI gate)
  */
 
 const fs = require('fs');
@@ -16,25 +19,18 @@ const path = require('path');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 const DATA_DIR = path.join(REPO_ROOT, 'data', 'tongjian');
-const META_PATH = path.join(DATA_DIR, 'catalog_en_meta.json');
-const DEFAULT_FACTION_REGISTRIES = ['data/tongjian/factions_zhanguo.json'];
-const DEFAULT_PERSON_REGISTRIES = [
+const OUTPUT_PATH = path.join(REPO_ROOT, 'js', 'tongjian', 'catalog_data.js');
+const BEATS_INDEX_URL = 'data/tongjian/beats_index.json';
+const BEATS_INDEX_PATH = path.join(DATA_DIR, 'beats_index.json');
+
+const CANONICAL_FACTION_ORDER = Object.freeze([
+  'data/tongjian/factions_zhanguo.json',
+]);
+
+const CANONICAL_PERSON_ORDER = Object.freeze([
   'data/tongjian/persons_zhanguo.json',
   'data/tongjian/persons_qinhan.json',
   'data/tongjian/persons_xihan.json',
-];
-const OUTPUT_PATH = path.join(REPO_ROOT, 'js', 'tongjian', 'catalog_data.js');
-
-const OPTIONAL_VOLUME_ABOUT_FIELDS = Object.freeze([
-  'subtitleZh',
-  'subtitleTw',
-  'subtitleEn',
-  'badgeZh',
-  'badgeTw',
-  'badgeEn',
-  'aboutDetailZh',
-  'aboutDetailTw',
-  'aboutDetailEn',
 ]);
 
 const FACTION_TINTS = Object.freeze({
@@ -68,23 +64,100 @@ const FACTION_TINTS = Object.freeze({
   dai: '#8a5a8c',
 });
 
-function discoverFallbackVolumeSpecs() {
-  if (!fs.existsSync(DATA_DIR)) return [];
+const CN_DIGITS = Object.freeze(['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']);
+
+function compareAscii(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function formatChineseNumeral(n) {
+  if (!Number.isInteger(n) || n <= 0) {
+    return String(n === null || n === undefined ? '' : n);
+  }
+  if (n < 10) return CN_DIGITS[n];
+  if (n < 20) return n === 10 ? '十' : `十${CN_DIGITS[n % 10]}`;
+  if (n < 100) {
+    const tens = Math.floor(n / 10);
+    const ones = n % 10;
+    return `${CN_DIGITS[tens]}十${ones ? CN_DIGITS[ones] : ''}`;
+  }
+  if (n < 1000) {
+    const hundreds = Math.floor(n / 100);
+    const rem = n % 100;
+    if (rem === 0) return `${CN_DIGITS[hundreds]}百`;
+    if (rem < 10) return `${CN_DIGITS[hundreds]}百零${CN_DIGITS[rem]}`;
+    const tens = Math.floor(rem / 10);
+    const ones = rem % 10;
+    return `${CN_DIGITS[hundreds]}百${CN_DIGITS[tens]}十${ones ? CN_DIGITS[ones] : ''}`;
+  }
+  return String(n);
+}
+
+function extractSubtitleZh(title) {
+  if (typeof title !== 'string' || !title.trim()) return '';
+  const parts = title
+    .split(/[·・]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length >= 3) return parts[parts.length - 1];
+  if (parts.length === 2 && !/^卷\s*[\d一二三四五六七八九十百零]+$/.test(parts[1])) {
+    return parts[1];
+  }
+  return '';
+}
+
+function sortByCanonicalOrder(paths, canonicalOrder) {
+  const rank = new Map(canonicalOrder.map((rel, idx) => [rel, idx]));
+  return paths.slice().sort((a, b) => {
+    const ra = rank.has(a) ? rank.get(a) : Number.MAX_SAFE_INTEGER;
+    const rb = rank.has(b) ? rank.get(b) : Number.MAX_SAFE_INTEGER;
+    if (ra !== rb) return ra - rb;
+    return compareAscii(a, b);
+  });
+}
+
+function discoverVolumeSpecs(dataDir = DATA_DIR) {
+  if (!fs.existsSync(dataDir)) return [];
   return fs
-    .readdirSync(DATA_DIR)
-    .filter((name) => /^vol_\d{3}\.json$/.test(name))
-    .sort()
+    .readdirSync(dataDir)
     .map((name) => {
       const m = /^vol_(\d{3})\.json$/.exec(name);
+      if (!m) return null;
       const volume = parseInt(m[1], 10);
       return {
         id: `vol_${m[1]}`,
         volume,
         url: `data/tongjian/${name}`,
-        labelTemplate: `卷${volume}（{beatCount}节完整）`,
         isDemo: false,
       };
-    });
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.volume - b.volume);
+}
+
+function discoverFactionRegistries(dataDir = DATA_DIR) {
+  if (!fs.existsSync(dataDir)) return [];
+  const discovered = fs
+    .readdirSync(dataDir)
+    .filter((name) => /^factions_[^/\\]+\.json$/.test(name))
+    .map((name) => `data/tongjian/${name}`);
+  return sortByCanonicalOrder(discovered, CANONICAL_FACTION_ORDER);
+}
+
+function discoverPersonRegistries(dataDir = DATA_DIR) {
+  if (!fs.existsSync(dataDir)) return [];
+  const discovered = fs
+    .readdirSync(dataDir)
+    .filter((name) => /^persons_[^/\\]+\.json$/.test(name))
+    .map((name) => `data/tongjian/${name}`);
+  return sortByCanonicalOrder(discovered, CANONICAL_PERSON_ORDER);
+}
+
+function resolveDataFile(relPath, dataDir) {
+  if (dataDir && dataDir !== DATA_DIR && relPath.startsWith('data/tongjian/')) {
+    return path.join(dataDir, relPath.slice('data/tongjian/'.length));
+  }
+  return path.join(REPO_ROOT, relPath);
 }
 
 function readJson(filePath) {
@@ -94,13 +167,13 @@ function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
 
-function readRegistryItems(relPaths, wrapperKey, idKey) {
+function readRegistryItems(relPaths, wrapperKey, idKey, dataDir = DATA_DIR) {
   const out = [];
   const seenIds = new Set();
   for (let i = 0; i < relPaths.length; i++) {
     const rel = relPaths[i];
     if (typeof rel !== 'string' || !rel.trim()) continue;
-    const obj = readJson(path.join(REPO_ROOT, rel.trim()));
+    const obj = readJson(resolveDataFile(rel.trim(), dataDir));
     const list = Array.isArray(obj) ? obj : Array.isArray(obj[wrapperKey]) ? obj[wrapperKey] : [];
     for (let j = 0; j < list.length; j++) {
       const item = list[j];
@@ -141,23 +214,26 @@ function extractPlaceNames(places) {
 }
 
 function buildCatalogModel(options = null) {
-  const meta = options && options.meta && typeof options.meta === 'object' ? options.meta : readJson(META_PATH);
-  const registries = meta.registries && typeof meta.registries === 'object' ? meta.registries : null;
+  const dataDir = options && typeof options.dataDir === 'string' && options.dataDir ? options.dataDir : DATA_DIR;
   const factionPaths =
-    registries && Array.isArray(registries.factions) && registries.factions.length > 0
-      ? registries.factions
-      : DEFAULT_FACTION_REGISTRIES;
+    options && Array.isArray(options.factionPaths) && options.factionPaths.length > 0
+      ? options.factionPaths.slice()
+      : discoverFactionRegistries(dataDir);
   const personPaths =
-    registries && Array.isArray(registries.persons) && registries.persons.length > 0
-      ? registries.persons
-      : DEFAULT_PERSON_REGISTRIES;
-
-  const factionsList = readRegistryItems(factionPaths, 'factions', 'factionId');
-  const personsList = readRegistryItems(personPaths, 'persons', 'id');
-
+    options && Array.isArray(options.personPaths) && options.personPaths.length > 0
+      ? options.personPaths.slice()
+      : discoverPersonRegistries(dataDir);
   const volumeSpecs =
-    Array.isArray(meta.volumes) && meta.volumes.length > 0 ? meta.volumes : discoverFallbackVolumeSpecs();
-  const beatMetaMap = meta.beats && typeof meta.beats === 'object' ? meta.beats : {};
+    options && Array.isArray(options.volumeSpecs) && options.volumeSpecs.length > 0
+      ? options.volumeSpecs.slice()
+      : discoverVolumeSpecs(dataDir);
+
+  if (volumeSpecs.length === 0) {
+    throw new Error(`No canonical volume files (vol_XXX.json) found in ${path.relative(REPO_ROOT, dataDir) || dataDir}`);
+  }
+
+  const factionsList = readRegistryItems(factionPaths, 'factions', 'factionId', dataDir);
+  const personsList = readRegistryItems(personPaths, 'persons', 'id', dataDir);
 
   const volumesCatalog = [];
   const beatsIndex = [];
@@ -169,7 +245,7 @@ function buildCatalogModel(options = null) {
 
   for (let i = 0; i < volumeSpecs.length; i++) {
     const spec = volumeSpecs[i];
-    const volPath = path.join(REPO_ROOT, spec.url);
+    const volPath = resolveDataFile(spec.url, dataDir);
     const volObj = readJson(volPath);
     const beats = Array.isArray(volObj) ? volObj : Array.isArray(volObj.beats) ? volObj.beats : [];
     if (beats.length === 0) {
@@ -177,22 +253,30 @@ function buildCatalogModel(options = null) {
     }
 
     const volumeNum = Number.isInteger(volObj.volume) ? volObj.volume : spec.volume;
+    const paddedVol = String(volumeNum).padStart(3, '0');
+    const id = `vol_${paddedVol}`;
+    const url = spec.url || `data/tongjian/vol_${paddedVol}.json`;
     const beatCount = beats.length;
     const huNoteCount = countHuNotes(beats);
     const yearStart = beats[0].year;
     const yearEnd = beats[beats.length - 1].year;
-    const title = typeof volObj.title === 'string' && volObj.title.trim() ? volObj.title.trim() : `资治通鉴 · 卷${volumeNum}`;
-    const isDemo = Boolean(spec.isDemo);
-    const label = String(spec.labelTemplate || `卷${volumeNum}（{beatCount}节）`).replace(
-      /\{beatCount\}/g,
-      String(beatCount)
-    );
+    const title =
+      typeof volObj.title === 'string' && volObj.title.trim()
+        ? volObj.title.trim()
+        : `资治通鉴 · 卷${volumeNum}`;
+    const subtitleZh = extractSubtitleZh(title);
+    const volCn = formatChineseNumeral(volumeNum);
+    const label = subtitleZh
+      ? `卷${volCn} · ${subtitleZh}（${beatCount}节完整）`
+      : `卷${volCn}（${beatCount}节完整）`;
+    const isDemo = false;
 
     const volEntry = {
-      id: spec.id || `vol_${String(volumeNum).padStart(3, '0')}`,
-      url: spec.url,
       volume: volumeNum,
+      id,
+      url,
       title,
+      subtitleZh,
       label,
       beatCount,
       huNoteCount,
@@ -200,17 +284,11 @@ function buildCatalogModel(options = null) {
       yearEnd,
       isDemo,
     };
-    for (let k = 0; k < OPTIONAL_VOLUME_ABOUT_FIELDS.length; k++) {
-      const field = OPTIONAL_VOLUME_ABOUT_FIELDS[k];
-      if (typeof spec[field] === 'string' && spec[field].trim().length > 0) {
-        volEntry[field] = spec[field].trim();
-      }
-    }
     volumesCatalog.push(volEntry);
 
     perVolume[volumeNum] = {
-      id: volEntry.id,
-      url: volEntry.url,
+      id,
+      url,
       volume: volumeNum,
       title,
       beatCount,
@@ -226,39 +304,33 @@ function buildCatalogModel(options = null) {
     for (let j = 0; j < beats.length; j++) {
       const b = beats[j];
       if (!b || !b.id) {
-        throw new Error(`Beat at index ${j} in ${spec.url} is missing id`);
+        throw new Error(`Beat at index ${j} in ${url} is missing id`);
       }
       if (Object.prototype.hasOwnProperty.call(beatById, b.id)) {
         throw new Error(`Duplicate beat id "${b.id}" detected while syncing catalog`);
       }
-      const enMeta = beatMetaMap[b.id] || {};
-      const enTitle = typeof enMeta.enTitle === 'string' ? enMeta.enTitle : '';
-      const enAliases = Array.isArray(enMeta.enAliases)
-        ? enMeta.enAliases.filter((a) => typeof a === 'string' && a.trim().length > 0)
-        : [];
 
       const shortTitle = typeof b.shortTitle === 'string' ? b.shortTitle.trim() : '';
 
       beatsIndex.push({
         id: b.id,
         volume: volumeNum,
-        volumeUrl: spec.url,
+        volumeUrl: url,
         year: b.year,
         eraLabel: b.eraLabel || '',
         title: b.title || '',
         shortTitle,
-        enTitle,
-        enAliases,
         places: extractPlaceNames(b.places),
       });
 
       beatById[b.id] = {
         id: b.id,
         volume: volumeNum,
-        volumeUrl: spec.url,
+        volumeUrl: url,
         year: b.year,
         eraLabel: b.eraLabel || '',
         title: b.title || '',
+        shortTitle,
       };
     }
   }
@@ -276,6 +348,7 @@ function buildCatalogModel(options = null) {
     VOLUMES_CATALOG: volumesCatalog,
     BEATS_INDEX: beatsIndex,
     BEAT_BY_ID: beatById,
+    BEATS_INDEX_URL,
     FACTION_TINTS: Object.assign({}, FACTION_TINTS),
     FACTION_IDS: factionsList.map((f) => f.factionId),
     FACTION_REGISTRIES: factionPaths.slice(),
@@ -288,27 +361,51 @@ function compactJson(value) {
   return JSON.stringify(value);
 }
 
+function generateBeatsIndexSource(model) {
+  const data = model || buildCatalogModel();
+  return `${compactJson(data.BEATS_INDEX)}\n`;
+}
+
 function generateCatalogSource(model) {
   const data = model || buildCatalogModel();
   const factionTints = data.FACTION_TINTS && typeof data.FACTION_TINTS === 'object' ? data.FACTION_TINTS : FACTION_TINTS;
+  const volumeRows = (data.VOLUMES_CATALOG || []).map((v) => [
+    v.volume,
+    v.title,
+    v.subtitleZh || '',
+    v.label,
+    v.beatCount,
+    v.huNoteCount,
+    v.yearStart,
+    v.yearEnd,
+  ]);
+  const summaryCounts = {
+    volumeCount: data.STATS.volumeCount,
+    totalBeats: data.STATS.totalBeats,
+    totalHuNotes: data.STATS.totalHuNotes,
+    personCount: data.STATS.personCount,
+    factionCount: data.STATS.factionCount,
+  };
+
   const lines = [
     '/**',
-    ' * AUTO-GENERATED SINGLE-SOURCE CATALOG — DO NOT EDIT BY HAND.',
+    ' * AUTO-GENERATED SINGLE-SOURCE CATALOG MANIFEST — DO NOT EDIT BY HAND.',
     ' * Regenerate via: node scripts/tongjian/sync_catalog.js',
     ' * Verify parity via: node scripts/tongjian/sync_catalog.js --check',
     ' *',
-    ' * Derived deterministically from data/tongjian/vol_*.json, factions_zhanguo.json,',
-    ' * persons_*.json, and catalog_en_meta.json.',
+    ' * Derived deterministically from data/tongjian/vol_*.json, factions_*.json,',
+    ' * and persons_*.json. Full beat search index lives in data/tongjian/beats_index.json',
+    ' * (loaded lazily in browser via ensureBeatsIndex(), synchronously in Node.js).',
     ' * Pure zero-dependency UMD module (Browser: window.TongjianCatalogData | Node: CommonJS).',
     ' */',
     '(function (root, factory) {',
-    '  const exported = factory();',
+    '  const exported = factory(root);',
     "  if (typeof module === 'object' && module.exports) {",
     '    module.exports = exported;',
     '  } else {',
     '    root.TongjianCatalogData = exported;',
     '  }',
-    "})(typeof globalThis !== 'undefined' ? globalThis : this, function () {",
+    "})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {",
     "  'use strict';",
     '',
     '  function deepFreeze(obj) {',
@@ -321,43 +418,148 @@ function generateCatalogSource(model) {
     '    return obj;',
     '  }',
     '',
-    `  const VOLUMES_CATALOG = deepFreeze(${compactJson(data.VOLUMES_CATALOG)});`,
+    `  const BEATS_INDEX_URL = ${compactJson(BEATS_INDEX_URL)};`,
     '',
-    `  const BEATS_INDEX = deepFreeze(${compactJson(data.BEATS_INDEX)});`,
-    '',
-    '  const BEAT_BY_ID = {};',
-    '  for (let i = 0; i < BEATS_INDEX.length; i++) {',
-    '    const b = BEATS_INDEX[i];',
-    '    BEAT_BY_ID[b.id] = {',
-    '      id: b.id,',
-    '      volume: b.volume,',
-    '      volumeUrl: b.volumeUrl,',
-    '      year: b.year,',
-    '      eraLabel: b.eraLabel,',
-    '      title: b.title,',
+    `  const VOLUME_ROWS = ${compactJson(volumeRows)};`,
+    '  const VOLUMES_CATALOG = [];',
+    '  const perVolume = {};',
+    '  for (let i = 0; i < VOLUME_ROWS.length; i++) {',
+    '    const r = VOLUME_ROWS[i];',
+    "    const pad3 = String(r[0]).padStart(3, '0');",
+    '    const id = `vol_${pad3}`;',
+    '    const url = `data/tongjian/vol_${pad3}.json`;',
+    '    VOLUMES_CATALOG.push({',
+    '      volume: r[0],',
+    '      id,',
+    '      url,',
+    '      title: r[1],',
+    '      subtitleZh: r[2],',
+    '      label: r[3],',
+    '      beatCount: r[4],',
+    '      huNoteCount: r[5],',
+    '      yearStart: r[6],',
+    '      yearEnd: r[7],',
+    '      isDemo: false,',
+    '    });',
+    '    perVolume[r[0]] = {',
+    '      id,',
+    '      url,',
+    '      volume: r[0],',
+    '      title: r[1],',
+    '      beatCount: r[4],',
+    '      huNoteCount: r[5],',
+    '      yearStart: r[6],',
+    '      yearEnd: r[7],',
+    '      isDemo: false,',
     '    };',
     '  }',
-    '  deepFreeze(BEAT_BY_ID);',
+    '  deepFreeze(VOLUMES_CATALOG);',
+    '',
+    '  // Live mutable containers: populated synchronously in Node.js, lazily via ensureBeatsIndex() in browser.',
+    '  const BEATS_INDEX = [];',
+    '  const BEAT_BY_ID = {};',
+    '  let beatsIndexLoaded = false;',
+    '  let beatsIndexPromise = null;',
+    '',
+    '  function populateBeatsIndex(records) {',
+    '    if (!Array.isArray(records)) {',
+    "      throw new Error('Invalid beats_index.json payload: expected array');",
+    '    }',
+    '    BEATS_INDEX.length = 0;',
+    '    const existingKeys = Object.keys(BEAT_BY_ID);',
+    '    for (let i = 0; i < existingKeys.length; i++) {',
+    '      delete BEAT_BY_ID[existingKeys[i]];',
+    '    }',
+    '    for (let i = 0; i < records.length; i++) {',
+    '      const b = records[i];',
+    '      if (!b || !b.id) continue;',
+    '      BEATS_INDEX.push(b);',
+    '      BEAT_BY_ID[b.id] = {',
+    '        id: b.id,',
+    '        volume: b.volume,',
+    '        volumeUrl: b.volumeUrl,',
+    '        year: b.year,',
+    "        eraLabel: b.eraLabel || '',",
+    "        title: b.title || '',",
+    "        shortTitle: b.shortTitle || '',",
+    '      };',
+    '    }',
+    '    beatsIndexLoaded = true;',
+    '  }',
+    '',
+    "  if (typeof module === 'object' && module.exports && typeof require === 'function' && typeof __dirname === 'string') {",
+    "    const fs = require('fs');",
+    "    const path = require('path');",
+    "    const beatsPath = path.resolve(__dirname, '..', '..', BEATS_INDEX_URL);",
+    '    if (fs.existsSync(beatsPath)) {',
+    "      populateBeatsIndex(JSON.parse(fs.readFileSync(beatsPath, 'utf8')));",
+    '    }',
+    '  }',
+    '',
+    '  function isBeatsIndexLoaded() {',
+    '    return beatsIndexLoaded;',
+    '  }',
+    '',
+    '  function ensureBeatsIndex() {',
+    '    if (beatsIndexLoaded) {',
+    '      return Promise.resolve({ BEATS_INDEX, BEAT_BY_ID });',
+    '    }',
+    '    if (beatsIndexPromise) {',
+    '      return beatsIndexPromise;',
+    '    }',
+    '    beatsIndexPromise = Promise.resolve()',
+    '      .then(() => {',
+    "        const url = root && typeof root.__TONGJIAN_ASSET_URL__ === 'function'",
+    '          ? root.__TONGJIAN_ASSET_URL__(BEATS_INDEX_URL)',
+    '          : BEATS_INDEX_URL;',
+    "        if (root && typeof root.fetch === 'function') return root.fetch(url);",
+    "        if (typeof fetch === 'function') return fetch(url);",
+    "        throw new Error('fetch is unavailable for loading beats_index.json');",
+    '      })',
+    '      .then((res) => {',
+    '        if (!res || !res.ok) {',
+    "          throw new Error(`Failed to load ${BEATS_INDEX_URL}: HTTP ${res ? res.status : 'unknown'}`);",
+    '        }',
+    '        return res.json();',
+    '      })',
+    '      .then((records) => {',
+    '        populateBeatsIndex(records);',
+    "        const win = typeof window !== 'undefined' ? window : root;",
+    "        const EventCtor = (win && typeof win.CustomEvent === 'function' && win.CustomEvent) || (typeof CustomEvent === 'function' ? CustomEvent : null);",
+    "        if (win && typeof win.dispatchEvent === 'function' && EventCtor) {",
+    "          win.dispatchEvent(new EventCtor('tongjian:beats-index-ready', { detail: { count: BEATS_INDEX.length } }));",
+    '        }',
+    '        return { BEATS_INDEX, BEAT_BY_ID };',
+    '      })',
+    '      .catch((err) => {',
+    '        beatsIndexPromise = null;',
+    '        throw err;',
+    '      });',
+    '    return beatsIndexPromise;',
+    '  }',
     '',
     `  const FACTION_TINTS = deepFreeze(${compactJson(factionTints)});`,
     '',
     `  const FACTION_IDS = deepFreeze(${compactJson(data.FACTION_IDS || [])});`,
     '',
-    `  const FACTION_REGISTRIES = deepFreeze(${compactJson(data.FACTION_REGISTRIES || DEFAULT_FACTION_REGISTRIES)});`,
+    `  const FACTION_REGISTRIES = deepFreeze(${compactJson(data.FACTION_REGISTRIES || CANONICAL_FACTION_ORDER)});`,
     '',
-    `  const PERSON_REGISTRIES = deepFreeze(${compactJson(data.PERSON_REGISTRIES || DEFAULT_PERSON_REGISTRIES)});`,
+    `  const PERSON_REGISTRIES = deepFreeze(${compactJson(data.PERSON_REGISTRIES || CANONICAL_PERSON_ORDER)});`,
     '',
-    `  const STATS = deepFreeze(${compactJson(data.STATS)});`,
+    `  const STATS = deepFreeze(Object.assign(${compactJson(summaryCounts)}, { perVolume }));`,
     '',
     '  return Object.freeze({',
     '    VOLUMES_CATALOG,',
     '    BEATS_INDEX,',
     '    BEAT_BY_ID,',
+    '    BEATS_INDEX_URL,',
     '    FACTION_TINTS,',
     '    FACTION_IDS,',
     '    FACTION_REGISTRIES,',
     '    PERSON_REGISTRIES,',
     '    STATS,',
+    '    isBeatsIndexLoaded,',
+    '    ensureBeatsIndex,',
     '  });',
     '});',
     '',
@@ -368,32 +570,50 @@ function generateCatalogSource(model) {
 function main() {
   const checkOnly = process.argv.includes('--check');
   const model = buildCatalogModel();
-  const expected = generateCatalogSource(model);
+  const expectedCatalog = generateCatalogSource(model);
+  const expectedBeatsIndex = generateBeatsIndexSource(model);
 
   if (checkOnly) {
+    const errors = [];
     if (!fs.existsSync(OUTPUT_PATH)) {
-      console.error(
-        'FAIL: Missing js/tongjian/catalog_data.js. Run: node scripts/tongjian/sync_catalog.js'
-      );
+      errors.push('Missing js/tongjian/catalog_data.js.');
+    } else if (fs.readFileSync(OUTPUT_PATH, 'utf8') !== expectedCatalog) {
+      errors.push('js/tongjian/catalog_data.js is stale.');
+    }
+
+    if (!fs.existsSync(BEATS_INDEX_PATH)) {
+      errors.push('Missing data/tongjian/beats_index.json.');
+    } else if (fs.readFileSync(BEATS_INDEX_PATH, 'utf8') !== expectedBeatsIndex) {
+      errors.push('data/tongjian/beats_index.json is stale.');
+    }
+
+    if (errors.length > 0) {
+      console.error(`STALE CATALOG DATA DETECTED: ${errors.join(' ')} Run: node scripts/tongjian/sync_catalog.js`);
       process.exit(1);
     }
-    const actual = fs.readFileSync(OUTPUT_PATH, 'utf8');
-    if (actual !== expected) {
-      console.error(
-        'STALE CATALOG DATA DETECTED: js/tongjian/catalog_data.js does not match data/tongjian/*.json. Run: node scripts/tongjian/sync_catalog.js'
-      );
-      process.exit(1);
-    }
-    console.log('OK: js/tongjian/catalog_data.js is in sync with data/tongjian/*.json.');
+    console.log(
+      'OK: js/tongjian/catalog_data.js and data/tongjian/beats_index.json are byte-for-byte in sync with data/tongjian/*.json.'
+    );
     return;
   }
 
-  fs.writeFileSync(OUTPUT_PATH, expected, 'utf8');
+  fs.writeFileSync(BEATS_INDEX_PATH, expectedBeatsIndex, 'utf8');
+  fs.writeFileSync(OUTPUT_PATH, expectedCatalog, 'utf8');
   console.log(
     JSON.stringify(
       {
         status: 'SYNCED',
-        output: 'js/tongjian/catalog_data.js',
+        outputs: {
+          catalogManifest: {
+            path: 'js/tongjian/catalog_data.js',
+            bytes: Buffer.byteLength(expectedCatalog, 'utf8'),
+          },
+          beatsIndex: {
+            path: BEATS_INDEX_URL,
+            bytes: Buffer.byteLength(expectedBeatsIndex, 'utf8'),
+            beats: model.BEATS_INDEX.length,
+          },
+        },
         stats: model.STATS,
       },
       null,
@@ -407,14 +627,22 @@ if (require.main === module) {
 } else {
   module.exports = {
     REPO_ROOT,
+    DATA_DIR,
     OUTPUT_PATH,
-    META_PATH,
-    DEFAULT_FACTION_REGISTRIES,
-    DEFAULT_PERSON_REGISTRIES,
+    BEATS_INDEX_PATH,
+    BEATS_INDEX_URL,
+    CANONICAL_FACTION_ORDER,
+    CANONICAL_PERSON_ORDER,
+    DEFAULT_FACTION_REGISTRIES: CANONICAL_FACTION_ORDER,
+    DEFAULT_PERSON_REGISTRIES: CANONICAL_PERSON_ORDER,
     FACTION_TINTS,
-    OPTIONAL_VOLUME_ABOUT_FIELDS,
-    discoverFallbackVolumeSpecs,
+    formatChineseNumeral,
+    extractSubtitleZh,
+    discoverVolumeSpecs,
+    discoverFactionRegistries,
+    discoverPersonRegistries,
     buildCatalogModel,
     generateCatalogSource,
+    generateBeatsIndexSource,
   };
 }

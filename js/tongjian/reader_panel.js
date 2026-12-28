@@ -33,11 +33,16 @@
       ? require('./schema.js')
       : (root && root.TongjianSchema) || null;
 
+  function getCatalogData() {
+    return CATALOG_DATA || (root && root.TongjianCatalogData) || null;
+  }
+
   const DEFAULT_MIN_YEAR = -403;
   const DEFAULT_MAX_YEAR = 2026;
   const MOBILE_BREAKPOINT_PX = 768;
   const STORAGE_KEY = 'tongjian_reader_state_v1';
   const SAFE_BEAT_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
+  const BEAT_ID_VOL_RE = /^tj_v(\d{3})_b\d+$/;
   const SAFE_VOLUME_URL_RE = /^data\/tongjian\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.json$/;
   const MAX_STORED_STATE_LEN = 2048;
   const SHARE_BTN_DEFAULT_LABEL = '复制本节链接';
@@ -56,48 +61,28 @@
     siteUrl: 'https://youmutongjian.top/',
     aboutUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas#readme',
     issuesUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas/issues',
-    seal: { zh: '游目通鉴', 'zh-tw': '遊目通鑑', en: 'Youmu Tongjian' },
+    seal: { zh: '游目通鉴' },
     subtitle: {
       zh: '资治通鉴编年动态舆图 · 基于江山时序',
-      'zh-tw': '資治通鑑編年動態輿圖 · 基於江山時序',
-      en: 'Zizhi Tongjian Dynamic Atlas · Based on Jiangshan Map',
     },
     title: {
       zh: '游目通鉴 · 《资治通鉴》编年动态历史地图（基于江山时序）',
-      'zh-tw': '遊目通鑑 · 《資治通鑑》編年動態歷史地圖（基於江山時序）',
-      en: 'Youmu Tongjian · Dynamic Zizhi Tongjian Historical Atlas',
     },
     description: {
-      zh: '游目通鉴（Tongjian Atlas）：《资治通鉴》卷一至卷十（210 节编年、2,949 条胡三省注、逐段白话对照、308 位战国秦汉人物志与 16 政权本末）与动态历史舆图深度联动的开源交互读史工具，基于江山时序构建。',
-      'zh-tw': '遊目通鑑（Tongjian Atlas）：《資治通鑑》卷一至卷十（210 節編年、2,949 條胡三省注、逐段白話對照、308 位戰國秦漢人物志與 16 政權本末）與動態歷史輿圖深度聯動的開源互動讀史工具，基於江山時序建構。',
-      en: 'Youmu Tongjian (Tongjian Atlas): an open-source interactive reader pairing Zizhi Tongjian Vol. 1–10 (210 beats, 2,949 Hu Sanxing notes, paragraph translations, 308 Warring States & Qin-Han figures, 16 polities) with dynamic historical maps.',
+      zh: '游目通鉴（Tongjian Atlas）：《资治通鉴》卷一至卷十六（公元前403年至前141年，涵盖战国、秦、楚汉至汉初文景之治与吴楚七国之乱，按年收录通鉴原文、胡三省注、逐段白话对照、战国秦汉人物志与政权本末）与动态历史舆图深度联动的开源交互读史工具，基于江山时序（DeanChensj/jiangshan-map）构建。',
     },
-    aboutTitle: { zh: '关于游目通鉴', 'zh-tw': '關於遊目通鑑', en: 'About Youmu Tongjian' },
-    aboutSub: {
-      zh: '站内使用说明 · 卷目数据与开源致谢',
-      'zh-tw': '站內使用說明 · 卷目資料與開源致謝',
-      en: 'In-site Guide · Volumes, Data & Credits',
-    },
-    feedbackTitle: { zh: '纠错与建议反馈', 'zh-tw': '糾錯與建議回饋', en: 'Feedback & Errata' },
-    feedbackSub: {
-      zh: '前往游目通鉴 GitHub Issues 反馈',
-      'zh-tw': '前往遊目通鑑 GitHub Issues 回饋',
-      en: 'Open an issue on tongjian-atlas GitHub',
-    },
-    projectRepoTitle: { zh: '游目通鉴 · 本项目仓库', 'zh-tw': '遊目通鑑 · 本專案倉庫', en: 'Youmu Tongjian Repository' },
-    projectRepoSub: {
-      zh: 'guinanren0206011-hue/tongjian-atlas · 编年伴读与卷次数据',
-      'zh-tw': 'guinanren0206011-hue/tongjian-atlas · 編年伴讀與卷次資料',
-      en: 'guinanren0206011-hue/tongjian-atlas · Reader & Volume Data',
-    },
-    disclaimerLink: { zh: '数据源与声明', 'zh-tw': '資料源與聲明', en: 'Sources & notices' },
+    aboutTitle: { zh: '关于游目通鉴' },
+    aboutSub: { zh: '站内使用说明 · 卷目数据与开源致谢' },
+    feedbackTitle: { zh: '纠错与建议反馈' },
+    feedbackSub: { zh: '前往游目通鉴 GitHub Issues 反馈' },
+    projectRepoTitle: { zh: '游目通鉴 · 本项目仓库' },
+    projectRepoSub: { zh: 'guinanren0206011-hue/tongjian-atlas · 编年伴读与卷次数据' },
+    disclaimerLink: { zh: '数据源与声明' },
     projectRepoUrl: 'https://github.com/guinanren0206011-hue/tongjian-atlas',
     upstreamRepoUrl: 'https://github.com/DeanChensj/jiangshan-map',
   });
   const GITHUB_MENU_TITLES = Object.freeze({
     zh: '开源仓库与上游底图致谢',
-    'zh-tw': '開源倉庫與上游底圖致謝',
-    en: 'Repositories & Upstream Atlas Attribution',
   });
 
   /* --------------------------------------------------------------------------
@@ -179,6 +164,31 @@
       if (beats[i] && beats[i].year === year) return i;
     }
     return -1;
+  }
+
+  /**
+   * Find exact year match in beats, or fall back to the nearest beat by absolute year distance
+   * (breaking ties toward the latest beat on or before year).
+   */
+  function findNearestBeatIndexByYear(beats, year) {
+    if (!Array.isArray(beats) || !beats.length || !Number.isInteger(year) || year === 0) return -1;
+    const exactIdx = findBeatIndexByYear(beats, year);
+    if (exactIdx !== -1) return exactIdx;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < beats.length; i++) {
+      const b = beats[i];
+      if (!b || !Number.isInteger(b.year)) continue;
+      const dist = Math.abs(b.year - year);
+      if (
+        dist < bestDist ||
+        (dist === bestDist && b.year <= year && beats[bestIdx] && beats[bestIdx].year > year)
+      ) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
   }
 
   /**
@@ -400,15 +410,85 @@
       : null;
   }
 
+  function resolveVolumeUrlForBeatId(beatId, catalog = VOLUMES_CATALOG, beatById = null) {
+    if (!beatId || typeof beatId !== 'string') return '';
+    const liveBeatById =
+      beatById && typeof beatById === 'object'
+        ? beatById
+        : (getCatalogData() && getCatalogData().BEAT_BY_ID) || null;
+    const entry = lookupBeatEntry(liveBeatById, beatId);
+    if (entry) return entry.volumeUrl;
+
+    const match = beatId.match(BEAT_ID_VOL_RE);
+    if (!match) return '';
+    const volNum = Number(match[1]);
+    if (!Number.isInteger(volNum) || volNum < 1) return '';
+    const list = Array.isArray(catalog) ? catalog : VOLUMES_CATALOG;
+    const volEntry = list.find((v) => v && v.volume === volNum && typeof v.url === 'string' && v.url);
+    return volEntry ? volEntry.url : '';
+  }
+
+  function resolveVolumeEntryForYear(year, catalog = VOLUMES_CATALOG) {
+    if (!Number.isInteger(year) || year === 0) return null;
+    const list = Array.isArray(catalog) ? catalog : VOLUMES_CATALOG;
+    let minStart = Infinity;
+    let maxEnd = -Infinity;
+    const valid = [];
+
+    for (let i = 0; i < list.length; i++) {
+      const v = list[i];
+      if (
+        !v ||
+        typeof v.url !== 'string' ||
+        !v.url ||
+        !Number.isInteger(v.yearStart) ||
+        !Number.isInteger(v.yearEnd)
+      ) {
+        continue;
+      }
+      if (year >= v.yearStart && year <= v.yearEnd) {
+        return v;
+      }
+      if (v.yearStart < minStart) minStart = v.yearStart;
+      if (v.yearEnd > maxEnd) maxEnd = v.yearEnd;
+      valid.push(v);
+    }
+
+    // If year falls in a gap between two catalog volumes, pick the nearest volume boundary;
+    // years outside the catalog range return null so upstream map eras remain untouched.
+    if (valid.length && year >= minStart && year <= maxEnd) {
+      let best = null;
+      let bestDist = Infinity;
+      for (let i = 0; i < valid.length; i++) {
+        const v = valid[i];
+        const dist = Math.min(Math.abs(year - v.yearStart), Math.abs(year - v.yearEnd));
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = v;
+        }
+      }
+      return best;
+    }
+
+    return null;
+  }
+
   function resolveBootTarget({
     hash = '',
     search = '',
     storedState = null,
     catalog = VOLUMES_CATALOG,
-    beatById = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || {},
-    beatsIndex = (CATALOG_DATA && CATALOG_DATA.BEATS_INDEX) || [],
+    beatById = null,
+    beatsIndex = null,
     defaultUrl = DEFAULT_DEMO_URL,
   } = {}) {
+    const cd = getCatalogData();
+    const resolvedBeatById =
+      beatById && typeof beatById === 'object' ? beatById : (cd && cd.BEAT_BY_ID) || {};
+    const resolvedBeatsIndex = Array.isArray(beatsIndex)
+      ? beatsIndex
+      : (cd && Array.isArray(cd.BEATS_INDEX) ? cd.BEATS_INDEX : []);
+
     const fromHash = parseBeatDeepLink(hash);
     const fromSearch = parseBeatDeepLink(search);
     const urlBeatId = fromHash.beatId || fromSearch.beatId;
@@ -416,13 +496,12 @@
     const urlYear = fromHash.year !== null ? fromHash.year : fromSearch.year;
     const translationExpanded = Boolean(storedState && storedState.translationExpanded);
     const catalogList = Array.isArray(catalog) ? catalog : [];
-    const indexList = Array.isArray(beatsIndex) ? beatsIndex : [];
 
-    const urlBeatEntry = lookupBeatEntry(beatById, urlBeatId);
-    if (urlBeatEntry) {
+    const urlBeatVolUrl = resolveVolumeUrlForBeatId(urlBeatId, catalogList, resolvedBeatById);
+    if (urlBeatVolUrl) {
       return {
         source: 'url',
-        volumeUrl: urlBeatEntry.volumeUrl,
+        volumeUrl: urlBeatVolUrl,
         targetBeatId: urlBeatId,
         initialIndex: 0,
         translationExpanded,
@@ -443,7 +522,7 @@
     }
 
     if (urlYear !== null) {
-      const yearBeat = indexList.find(
+      const yearBeat = resolvedBeatsIndex.find(
         (b) => b && b.year === urlYear && typeof b.volumeUrl === 'string' && b.volumeUrl && typeof b.id === 'string' && b.id
       );
       if (yearBeat) {
@@ -451,6 +530,17 @@
           source: 'url',
           volumeUrl: yearBeat.volumeUrl,
           targetBeatId: yearBeat.id,
+          initialIndex: 0,
+          targetYear: urlYear,
+          translationExpanded,
+        };
+      }
+      const yearVolEntry = resolveVolumeEntryForYear(urlYear, catalogList);
+      if (yearVolEntry) {
+        return {
+          source: 'url',
+          volumeUrl: yearVolEntry.url,
+          targetBeatId: '',
           initialIndex: 0,
           targetYear: urlYear,
           translationExpanded,
@@ -468,11 +558,11 @@
     }
 
     const storedBeatId = storedState && typeof storedState.beatId === 'string' ? storedState.beatId : '';
-    const storedBeatEntry = lookupBeatEntry(beatById, storedBeatId);
-    if (storedBeatEntry) {
+    const storedBeatVolUrl = resolveVolumeUrlForBeatId(storedBeatId, catalogList, resolvedBeatById);
+    if (storedBeatVolUrl) {
       return {
         source: 'storage',
-        volumeUrl: storedBeatEntry.volumeUrl,
+        volumeUrl: storedBeatVolUrl,
         targetBeatId: storedBeatId,
         initialIndex: 0,
         translationExpanded,
@@ -1015,27 +1105,12 @@
       : null;
   }
 
-  function resolveBrandLocale(locale) {
-    const raw =
-      typeof locale === 'string' && locale.trim()
-        ? locale.trim().toLowerCase()
-        : (() => {
-            const app = getAtlasApp();
-            if (app && typeof app.locale === 'string' && app.locale.trim()) {
-              return app.locale.trim().toLowerCase();
-            }
-            if (typeof document !== 'undefined' && document.documentElement && document.documentElement.lang) {
-              return String(document.documentElement.lang).trim().toLowerCase();
-            }
-            return 'zh';
-          })();
-    if (raw === 'en' || raw.startsWith('en-')) return 'en';
-    if (raw === 'zh-tw' || raw.includes('hant') || raw === 'zh-hk') return 'zh-tw';
+  function resolveBrandLocale() {
     return 'zh';
   }
 
-  function syncBrandHeader(locale) {
-    const loc = resolveBrandLocale(locale);
+  function syncBrandHeader() {
+    const loc = 'zh';
     if (typeof document === 'undefined') return loc;
 
     const sealEl = document.getElementById('txt-seal');
@@ -1046,7 +1121,7 @@
 
     const titleText = TONGJIAN_BRAND.title[loc];
     const descText = TONGJIAN_BRAND.description[loc];
-    const canonicalUrl = loc === 'en' ? `${TONGJIAN_BRAND.siteUrl}?lang=en` : TONGJIAN_BRAND.siteUrl;
+    const canonicalUrl = TONGJIAN_BRAND.siteUrl;
     document.title = titleText;
 
     const setMetaAttr = (id, attr, val) => {
@@ -1115,7 +1190,6 @@
     if (typeof document === 'undefined') return;
     const pairs = [
       ['more-popover', 'act-more-menu', 'is-active'],
-      ['locale-popover', 'act-locale-menu', 'is-active'],
       ['layers-popover', 'act-layers-menu', 'is-active'],
     ];
     for (let i = 0; i < pairs.length; i++) {
@@ -1552,13 +1626,23 @@
       }
     }
 
-    // Otherwise check the canonical catalog index for an exact cross-volume beat match
-    if (syncBeat && !state.isCustomVolume && CATALOG_DATA && Array.isArray(CATALOG_DATA.BEATS_INDEX)) {
-      const catalogHit = CATALOG_DATA.BEATS_INDEX.find((b) => b && b.year === parsed && b.volumeUrl && b.id);
-      if (catalogHit) {
-        state.currentYear = parsed;
-        loadVolumeByUrl(catalogHit.volumeUrl, { targetBeatId: catalogHit.id, syncMap });
-        return parsed;
+    if (syncBeat && !state.isCustomVolume) {
+      const cd = getCatalogData();
+      const beatsIndex = cd && Array.isArray(cd.BEATS_INDEX) ? cd.BEATS_INDEX : [];
+      if (beatsIndex.length > 0) {
+        const catalogHit = beatsIndex.find((b) => b && b.year === parsed && b.volumeUrl && b.id);
+        if (catalogHit) {
+          state.currentYear = parsed;
+          loadVolumeByUrl(catalogHit.volumeUrl, { targetBeatId: catalogHit.id, syncMap });
+          return parsed;
+        }
+      } else {
+        const volHit = resolveVolumeEntryForYear(parsed, VOLUMES_CATALOG);
+        if (volHit && volHit.url && volHit.url !== state.volumeUrl) {
+          state.currentYear = parsed;
+          loadVolumeByUrl(volHit.url, { targetYear: parsed, exactYearOnly: true, syncMap });
+          return parsed;
+        }
       }
     }
 
@@ -1974,7 +2058,8 @@
   function handleHashChange() {
     if (typeof window === 'undefined' || !window.location) return;
     const parsed = parseBeatDeepLink(window.location.hash || '');
-    const beatById = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || {};
+    const cd = getCatalogData();
+    const beatById = (cd && cd.BEAT_BY_ID) || {};
 
     if (parsed.beatId) {
       const curBeat = state.beats[state.currentIndex];
@@ -1988,9 +2073,9 @@
         selectBeat(inLoadedIdx, { syncMap: true, emitEvent: true, syncUrl: false });
         return;
       }
-      const entry = lookupBeatEntry(beatById, parsed.beatId);
-      if (entry) {
-        loadVolumeByUrl(entry.volumeUrl, { targetBeatId: parsed.beatId, syncMap: true });
+      const targetVolUrl = resolveVolumeUrlForBeatId(parsed.beatId, VOLUMES_CATALOG, beatById);
+      if (targetVolUrl) {
+        loadVolumeByUrl(targetVolUrl, { targetBeatId: parsed.beatId, syncMap: true });
       }
       return;
     }
@@ -2460,6 +2545,9 @@
     cancelPendingVolumeFetch();
     const initialIndex = Number.isInteger(options.initialIndex) ? options.initialIndex : 0;
     const targetBeatId = typeof options.targetBeatId === 'string' ? options.targetBeatId : '';
+    const targetYear =
+      Number.isInteger(options.targetYear) && options.targetYear !== 0 ? options.targetYear : null;
+    const exactYearOnly = Boolean(options.exactYearOnly);
     const targetPosition =
       options.targetPosition === 'last' ? 'last' : options.targetPosition === 'first' ? 'first' : '';
     const syncMap = options.syncMap !== undefined ? Boolean(options.syncMap) : true;
@@ -2490,6 +2578,33 @@
         if (targetBeatId) {
           const foundIdx = beats.findIndex((b) => b && b.id === targetBeatId);
           if (foundIdx >= 0) resolvedIndex = foundIdx;
+        } else if (targetYear !== null) {
+          if (exactYearOnly) {
+            const exactIdx = findBeatIndexByYear(beats, targetYear);
+            if (exactIdx === -1) {
+              updateYearDisplay(targetYear, '');
+              if (state.els.panel) {
+                state.els.panel.setAttribute('data-current-year', String(targetYear));
+              }
+              if (state.els.yearInput) {
+                state.els.yearInput.value = String(targetYear);
+              }
+              if (state.els.yearFeedback && state.beats.length > 0) {
+                state.els.yearFeedback.textContent = `本卷${formatYearLabel(targetYear)}无独立事件节`;
+              }
+              if (syncMap) syncAtlasToYear(targetYear);
+              dispatchCustom('tongjian:year-change', {
+                year: targetYear,
+                matchedBeat: null,
+                beats: state.beats,
+              });
+              return false;
+            }
+            resolvedIndex = exactIdx;
+          } else {
+            const foundYearIdx = findNearestBeatIndexByYear(beats, targetYear);
+            if (foundYearIdx >= 0) resolvedIndex = foundYearIdx;
+          }
         } else if (targetPosition === 'last' && beats.length > 0) {
           resolvedIndex = beats.length - 1;
         } else if (targetPosition === 'first') {
@@ -3442,24 +3557,27 @@
       const hasExplicitDemoUrl = Boolean(options && typeof options.demoUrl === 'string' && options.demoUrl.trim());
       let bootUrl;
       let bootTargetBeatId = '';
+      let bootTargetYear = null;
       let bootInitialIndex = 0;
       let bootSyncMap = true;
 
       if (hasExplicitDemoUrl) {
         bootUrl = options.demoUrl;
       } else {
+        const cd = getCatalogData();
         const target = resolveBootTarget({
           hash: typeof window !== 'undefined' && window.location ? window.location.hash : '',
           search: typeof window !== 'undefined' && window.location ? window.location.search : '',
           storedState: readStoredReaderState(),
           catalog: VOLUMES_CATALOG,
-          beatById: CATALOG_DATA ? CATALOG_DATA.BEAT_BY_ID : {},
-          beatsIndex: CATALOG_DATA ? CATALOG_DATA.BEATS_INDEX : [],
+          beatById: cd ? cd.BEAT_BY_ID : {},
+          beatsIndex: cd ? cd.BEATS_INDEX : [],
           defaultUrl: DEFAULT_DEMO_URL,
         });
         state.translationExpanded = Boolean(target.translationExpanded);
         bootUrl = target.volumeUrl || DEFAULT_DEMO_URL;
         bootTargetBeatId = target.targetBeatId || '';
+        bootTargetYear = Number.isInteger(target.targetYear) && target.targetYear !== 0 ? target.targetYear : null;
         bootInitialIndex = Number.isInteger(target.initialIndex) ? target.initialIndex : 0;
         bootSyncMap = target.syncMapOnBoot !== false;
       }
@@ -3472,6 +3590,7 @@
         loadVolumeByUrl(bootUrl, {
           initialIndex: bootInitialIndex,
           targetBeatId: bootTargetBeatId,
+          targetYear: bootSyncMap ? bootTargetYear : null,
           syncMap: bootSyncMap,
           syncUrl: bootSyncMap,
           persist: bootSyncMap,
@@ -3518,6 +3637,7 @@
     parseYearInput,
     stepYear,
     findBeatIndexByYear,
+    findNearestBeatIndexByYear,
     formatYearLabel,
     resolveBeatBaseMapYear,
     formatBeatChipLabel,
@@ -3526,6 +3646,8 @@
     parseBeatDeepLink,
     formatBeatDeepLinkHash,
     parseStoredReaderState,
+    resolveVolumeUrlForBeatId,
+    resolveVolumeEntryForYear,
     resolveBootTarget,
     resolveCrossVolumeStep,
     isMobileViewportWidth,

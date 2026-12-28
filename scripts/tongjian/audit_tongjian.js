@@ -6,16 +6,18 @@
  * Pure zero-dependency Node CLI. Exits 0 on full pass, 1 on any hard failure.
  *
  * Checks:
- *   1. Single-source catalog sync parity (js/tongjian/catalog_data.js vs data/tongjian/*.json + catalog_en_meta.json)
+ *   1. Catalog split parity & eager size cap (js/tongjian/catalog_data.js + data/tongjian/beats_index.json vs sync_catalog.js, zero catalog_en_meta.json)
  *   2. Schema validation across all catalog volumes + golden fixture + factions + persons
  *   3. edgeone.json global /* security headers (6 required headers, printable ASCII, <= 1000 chars)
  *   4. Person registry integrity (zero dangling targetId/relatedBeatIds, no self-loops, Sima Guang commentary-only,
  *      zero forbidden ambiguous short titles / duplicate global autoMatchForms, zero leaked dev jargon)
  *   5. All N persons x 3 SVG graph views (ego, clan, lineage): 0 node overlaps, 0 pill overlaps, 0 out-of-bounds
  *   6. Beat-scoped homonym disambiguation invariants (131 critical beats across Vols 1-16)
- *   7. XSS escaping, About tri-locale attributions, Search bridge, 3-shard routing, Genealogy/Graph & Unit 0 Reader API
+ *   7. XSS escaping, Pure-Chinese About modal, Chinese Search bridge, 3-shard routing, Genealogy/Graph, Unit 0 Reader API & zero-config stamping
  *   8. Cross-volume place coordinate consistency (<= 0.05 deg tolerance, excluding documented homonymous places)
  *   9. Beat shortTitle Chunqiu completeness & adaptive chip invariants
+ *  10. Automated translation alignment, quote balance & classical-text leak hygiene across all live volumes
+ *  11. Zero duplicate arrow / territoryPatch labels across all live volumes
  *   Advisory: Non-blocking [ADVISORY] martial-verb beats lacking arrows & territoryPatches (--strict-advisory turns fatal)
  *
  * Usage:
@@ -185,6 +187,61 @@ const SHORT_TITLE_CTRL_RE = /[\r\n\t]/;
 const MARTIAL_VERB_RE = /[伐攻围拔克灭]/g;
 
 const MAX_PLACE_COORD_SPREAD_DEG = 0.05;
+const AUDIT_NORM_PREFIX_RE = /^\s*(?:\[\d+\]|[\u2460-\u2473\u3251-\u325f\u32b1-\u32bf])+\s*/g;
+const AUDIT_NORM_PUNCT_RE = /[\s\u3000，。、；：？！「」『』“”‘’（）()《》〈〉—…·,.!?;:"'~～\[\]【】]/g;
+const SHORT_QUOTED_DECREE_RE = /(?:下诏|诏书|诏令|诏曰|歌谣|民谣|谚语|谣曰|传唱|童谣)/;
+
+function normalizeAuditText(raw) {
+  return String(raw || '')
+    .replace(AUDIT_NORM_PREFIX_RE, '')
+    .replace(AUDIT_NORM_PUNCT_RE, '');
+}
+
+function computeCharBagOverlapRatio(classicalNorm, trNorm) {
+  if (!classicalNorm || !trNorm) return 0;
+  const counts = new Map();
+  for (let i = 0; i < classicalNorm.length; i++) {
+    const ch = classicalNorm[i];
+    counts.set(ch, (counts.get(ch) || 0) + 1);
+  }
+  let matched = 0;
+  for (let i = 0; i < trNorm.length; i++) {
+    const ch = trNorm[i];
+    const c = counts.get(ch) || 0;
+    if (c > 0) {
+      matched++;
+      counts.set(ch, c - 1);
+    }
+  }
+  return matched / trNorm.length;
+}
+
+function computeLcsLength(a, b) {
+  const n = a.length;
+  const m = b.length;
+  if (n === 0 || m === 0) return 0;
+  let prev = new Uint16Array(m + 1);
+  let curr = new Uint16Array(m + 1);
+  for (let i = 1; i <= n; i++) {
+    const ch = a.charCodeAt(i - 1);
+    for (let j = 1; j <= m; j++) {
+      if (ch === b.charCodeAt(j - 1)) {
+        curr[j] = prev[j - 1] + 1;
+      } else {
+        curr[j] = prev[j] > curr[j - 1] ? prev[j] : curr[j - 1];
+      }
+    }
+    const tmp = prev;
+    prev = curr;
+    curr = tmp;
+    curr.fill(0);
+  }
+  return prev[m];
+}
+
+function isShortQuotedDecreeOrSong(tr, normLen) {
+  return normLen < 45 && /“[^”]{12,}”/.test(tr) && SHORT_QUOTED_DECREE_RE.test(tr);
+}
 
 const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   桑丘: '楚北桑丘 (tj_v001_b04) vs 燕地桑丘 (tj_v001_b20)',
@@ -285,26 +342,57 @@ function main() {
   const personById = new Map(persons.map((p) => [p.id, p]));
   const beatById = new Map(allBeats.map((b) => [b.id, b]));
 
-  // 1. Catalog sync parity
-  check('1. Catalog sync parity (js/tongjian/catalog_data.js vs data/tongjian/*.json)', () => {
+  // 1. Catalog split parity & eager size cap
+  check('1. Catalog split parity & eager size cap (catalog_data.js + beats_index.json)', () => {
+    const obsoleteEnMetaPath = path.join(DATA_DIR, 'catalog_en_meta.json');
+    assert(
+      !fs.existsSync(obsoleteEnMetaPath),
+      'Obsolete data/tongjian/catalog_en_meta.json must not exist (pure-Chinese zero-config architecture)'
+    );
+
     const model = SyncCatalog.buildCatalogModel();
-    const expected = SyncCatalog.generateCatalogSource(model);
+    const expectedCatalog = SyncCatalog.generateCatalogSource(model);
+    const expectedBeatsIndex = SyncCatalog.generateBeatsIndexSource(model);
+
     assert(
       fs.existsSync(SyncCatalog.OUTPUT_PATH),
       'Missing js/tongjian/catalog_data.js. Run: node scripts/tongjian/sync_catalog.js'
     );
-    const actual = fs.readFileSync(SyncCatalog.OUTPUT_PATH, 'utf8');
+    const actualCatalog = fs.readFileSync(SyncCatalog.OUTPUT_PATH, 'utf8');
     assert.strictEqual(
-      actual,
-      expected,
+      actualCatalog,
+      expectedCatalog,
       'js/tongjian/catalog_data.js is stale. Run: node scripts/tongjian/sync_catalog.js'
     );
-    assert.strictEqual(CatalogData.VOLUMES_CATALOG.length, model.VOLUMES_CATALOG.length);
+
+    assert(
+      fs.existsSync(SyncCatalog.BEATS_INDEX_PATH),
+      'Missing data/tongjian/beats_index.json. Run: node scripts/tongjian/sync_catalog.js'
+    );
+    const actualBeatsIndex = fs.readFileSync(SyncCatalog.BEATS_INDEX_PATH, 'utf8');
+    assert.strictEqual(
+      actualBeatsIndex,
+      expectedBeatsIndex,
+      'data/tongjian/beats_index.json is stale. Run: node scripts/tongjian/sync_catalog.js'
+    );
+
+    const volCount = CatalogData.VOLUMES_CATALOG.length;
+    const catalogBytes = Buffer.byteLength(actualCatalog, 'utf8');
+    const beatsIndexBytes = Buffer.byteLength(actualBeatsIndex, 'utf8');
+    const maxCatalogBytes = Math.min(65 * 1024, Math.floor(1024 * (11.8 + volCount * 0.2)));
+    assert(
+      catalogBytes < maxCatalogBytes,
+      `Eager js/tongjian/catalog_data.js (${catalogBytes} bytes) exceeds cap ${maxCatalogBytes} bytes for ${volCount} vols`
+    );
+
+    assert.strictEqual(volCount, model.VOLUMES_CATALOG.length);
+    assert.strictEqual(CatalogData.BEATS_INDEX_URL, 'data/tongjian/beats_index.json');
+    assert.strictEqual(CatalogData.isBeatsIndexLoaded(), true, 'Node.js catalog_data.js must synchronously hydrate beats_index.json');
     assert.strictEqual(CatalogData.BEATS_INDEX.length, allBeats.length);
     assert.strictEqual(Object.keys(CatalogData.BEAT_BY_ID).length, allBeats.length);
     assert.strictEqual(CatalogData.STATS.personCount, persons.length);
     assert.strictEqual(CatalogData.STATS.factionCount, factions.length);
-    return `${CatalogData.VOLUMES_CATALOG.length} vols, ${CatalogData.BEATS_INDEX.length} beats, ${CatalogData.STATS.totalHuNotes} Hu notes`;
+    return `${volCount} vols, ${CatalogData.BEATS_INDEX.length} beats, ${CatalogData.STATS.totalHuNotes} Hu notes, eager=${(catalogBytes / 1024).toFixed(2)}KB (< ${(maxCatalogBytes / 1024).toFixed(1)}KB), lazy beats_index=${(beatsIndexBytes / 1024).toFixed(1)}KB`;
   });
 
   const totalDatasets = liveVolumes.length + 1 + factionShards.length + personShards.length;
@@ -1954,7 +2042,7 @@ function main() {
     }
   );
 
-  check('7. XSS escaping, About tri-locale attributions, Search bridge & Unit 0 Reader API', () => {
+  check('7. XSS escaping, Pure-Chinese About, Search bridge, Zero-Config Stamping & Unit 0 Reader API', () => {
     const ImportDrawer = require('../../js/tongjian/json_import_drawer.js');
     const badImport = {
       volume: 1,
@@ -2018,30 +2106,39 @@ function main() {
       'XSS or inline handler leaked in about_modal.js'
     );
 
-    for (const loc of ['zh', 'zh-tw', 'en']) {
-      const html = About.renderModalInnerHtml(loc);
-      assert(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html), `Inline handler found in about_modal.js for ${loc}`);
-      for (const token of ['GPL', 'CHGIS', 'MITNC-1.0', 'DeanChensj/jiangshan-map']) {
-        assert(html.includes(token), `Missing required attribution "${token}" in about_modal.js (${loc})`);
-      }
-      assert(html.includes(String(CatalogData.STATS.personCount)), `Missing dynamic personCount in about_modal.js (${loc})`);
-      for (const volStats of Object.values(CatalogData.STATS.perVolume)) {
-        assert(html.includes(String(volStats.beatCount)), `Missing dynamic Vol ${volStats.volume} beatCount in about_modal.js (${loc})`);
-        assert(html.includes(String(volStats.huNoteCount)), `Missing dynamic Vol ${volStats.volume} huNoteCount in about_modal.js (${loc})`);
-      }
+    assert.strictEqual(About.resolveLocale('zh'), 'zh', 'About.resolveLocale("zh") must return "zh"');
+    assert.strictEqual(About.resolveLocale('en'), 'zh', 'About.resolveLocale("en") must lock to "zh"');
+    assert.strictEqual(About.resolveLocale('zh-tw'), 'zh', 'About.resolveLocale("zh-tw") must lock to "zh"');
+
+    const aboutZhHtml = About.renderModalInnerHtml('zh');
+    assert.strictEqual(
+      About.renderModalInnerHtml('en'),
+      aboutZhHtml,
+      'About.renderModalInnerHtml("en") must render identical pure Simplified Chinese HTML'
+    );
+    assert(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(aboutZhHtml), 'Inline handler found in about_modal.js');
+    assert(aboutZhHtml.includes('关于游目通鉴'), 'Missing Simplified Chinese title in about_modal.js');
+    assert(
+      !aboutZhHtml.includes('About Youmu Tongjian') && !aboutZhHtml.includes('關於遊目通鑑'),
+      'Obsolete English or Traditional Chinese About copy leaked into about_modal.js'
+    );
+    for (const token of ['GPL', 'CHGIS', 'MITNC-1.0', 'DeanChensj/jiangshan-map']) {
+      assert(aboutZhHtml.includes(token), `Missing required attribution "${token}" in about_modal.js`);
+    }
+    assert(aboutZhHtml.includes(String(CatalogData.STATS.personCount)), 'Missing dynamic personCount in about_modal.js');
+    for (const volStats of Object.values(CatalogData.STATS.perVolume)) {
+      assert(aboutZhHtml.includes(String(volStats.beatCount)), `Missing dynamic Vol ${volStats.volume} beatCount in about_modal.js`);
+      assert(aboutZhHtml.includes(String(volStats.huNoteCount)), `Missing dynamic Vol ${volStats.volume} huNoteCount in about_modal.js`);
     }
 
     const catalog = { persons, beats: allBeats, factions };
     assert.strictEqual(Search.searchTongjianCatalog('子夏', catalog)[0].personId, 'bu_shang');
     assert.strictEqual(Search.searchTongjianCatalog('吳起', catalog)[0].personId, 'wu_qi');
-    assert.strictEqual(Search.searchTongjianCatalog('Sun Bin', catalog, { locale: 'en' })[0].personId, 'sun_bin');
-    assert.strictEqual(Search.searchTongjianCatalog('Meng Ke', catalog, { locale: 'en' })[0].personId, 'meng_ke');
-    assert.strictEqual(Search.searchTongjianCatalog('Su Qin', catalog, { locale: 'en' })[0].personId, 'su_qin');
-    assert.strictEqual(Search.searchTongjianCatalog('Gongsun Yan', catalog, { locale: 'en' })[0].personId, 'gongsun_yan');
-    assert.strictEqual(
-      Search.searchTongjianCatalog('Lord Mengchang', catalog, { locale: 'en' })[0].personId,
-      'tian_wen_mengchang'
-    );
+    assert.strictEqual(Search.searchTongjianCatalog('孙膑', catalog)[0].personId, 'sun_bin');
+    assert.strictEqual(Search.searchTongjianCatalog('孟轲', catalog)[0].personId, 'meng_ke');
+    assert.strictEqual(Search.searchTongjianCatalog('苏秦', catalog)[0].personId, 'su_qin');
+    assert.strictEqual(Search.searchTongjianCatalog('公孙衍', catalog)[0].personId, 'gongsun_yan');
+    assert.strictEqual(Search.searchTongjianCatalog('孟尝君', catalog)[0].personId, 'tian_wen_mengchang');
     const tianWenHits = Search.searchTongjianCatalog('田文', catalog)
       .filter((h) => h.tongjianKind === 'tj_person')
       .map((h) => h.personId);
@@ -2069,22 +2166,17 @@ function main() {
     assert.strictEqual(Search.searchTongjianCatalog('谏逐客书', catalog)[0].beatId, 'tj_v006_b19');
     assert.strictEqual(Search.searchTongjianCatalog('内史腾灭韩', catalog)[0].beatId, 'tj_v006_b26');
     assert.strictEqual(Search.searchTongjianCatalog('王翦灭赵', catalog)[0].beatId, 'tj_v006_b28');
-    assert.strictEqual(Search.searchTongjianCatalog('Zhengguo Canal', catalog, { locale: 'en' })[0].beatId, 'tj_v006_b10');
-    assert.strictEqual(Search.searchTongjianCatalog('Conquest of Han', catalog, { locale: 'en' })[0].beatId, 'tj_v006_b26');
     assert.strictEqual(Search.searchTongjianCatalog('荆轲刺秦', catalog)[0].beatId, 'tj_v007_b01');
     assert.strictEqual(Search.searchTongjianCatalog('灭齐一统', catalog)[0].beatId, 'tj_v007_b07');
     assert.strictEqual(Search.searchTongjianCatalog('博浪沙', catalog)[0].beatId, 'tj_v007_b10');
     assert.strictEqual(Search.searchTongjianCatalog('沙丘之谋', catalog)[0].beatId, 'tj_v007_b17');
     assert.strictEqual(Search.searchTongjianCatalog('大泽乡起义', catalog)[0].beatId, 'tj_v007_b18');
-    assert.strictEqual(Search.searchTongjianCatalog('Daze Village Uprising', catalog, { locale: 'en' })[0].beatId, 'tj_v007_b18');
     assert.strictEqual(Search.searchTongjianCatalog('张楚', catalog)[0].factionId, 'chu_zhangchu');
     assert.strictEqual(Search.searchTongjianCatalog('司马错', catalog)[0].personId, 'sima_cuo');
     assert.strictEqual(Search.searchTongjianCatalog('平原君', catalog)[0].personId, 'zhao_sheng_pingyuan');
     assert.strictEqual(Search.searchTongjianCatalog('宣太后', catalog)[0].personId, 'xuan_taihou');
     assert.strictEqual(Search.searchTongjianCatalog('乐毅', catalog)[0].personId, 'yue_yi');
     assert.strictEqual(Search.searchTongjianCatalog('甘茂', catalog)[0].personId, 'gan_mao');
-    assert.strictEqual(Search.searchTongjianCatalog('Yue Yi', catalog, { locale: 'en' })[0].personId, 'yue_yi');
-    assert.strictEqual(Search.searchTongjianCatalog('Gan Mao', catalog, { locale: 'en' })[0].personId, 'gan_mao');
     assert.strictEqual(Search.searchTongjianCatalog('白起', catalog)[0].personId, 'bai_qi');
     assert.strictEqual(Search.searchTongjianCatalog('廉颇', catalog)[0].personId, 'lian_po');
     assert.strictEqual(Search.searchTongjianCatalog('蔺相如', catalog)[0].personId, 'lin_xiangru');
@@ -2567,6 +2659,51 @@ function main() {
       0,
       'Vol 8 b07 (-207) must not carry forward expired -208 settled patches'
     );
+
+    const v19Beats = liveVolumes.find((v) => v.spec.volume === 19).data.beats;
+    const v19b05 = v19Beats.find((b) => b.id === 'tj_v019_b05');
+    const v19b08 = v19Beats.find((b) => b.id === 'tj_v019_b08');
+    assert.strictEqual(
+      Overlay.computePreConquestMasks(v19b05, v19Beats).length,
+      0,
+      'Vol 19 -121 (tj_v019_b05) must emit 0 prespoiler masks over Han northern border'
+    );
+    assert.strictEqual(
+      (v19b08.territoryPatches || []).filter((p) => p.mode === 'polygon').length,
+      0,
+      'Vol 19 -119 (tj_v019_b08 Mobei campaign) must not draw permanent north-of-Great-Wall annexation polygons'
+    );
+    for (const volNum of [17, 18, 19, 20, 21, 22]) {
+      const vb = liveVolumes.find((v) => v.spec.volume === volNum).data.beats;
+      for (const beat of vb) {
+        assert.strictEqual(
+          Overlay.computePreConquestMasks(beat, vb).length,
+          0,
+          `Vol ${volNum} ${beat.id} (${beat.year}) must emit 0 redundant prespoiler masks (upstream s_xihan snapshots already cover borders)`
+        );
+        assert.strictEqual(
+          Overlay.computeSettledPatches(beat.year, beat, vb).length,
+          0,
+          `Vol ${volNum} ${beat.id} (${beat.year}) must emit 0 stale settled polygons (raids/floods/canals must not linger)`
+        );
+        if (beat.year >= -119) {
+          const staleCourt = (beat.places || []).find((pl) => pl && pl.name === '单于庭');
+          assert.strictEqual(
+            Boolean(staleCourt),
+            false,
+            `Vol ${volNum} ${beat.id} (${beat.year}) must use 漠北单于庭 (north of Gobi) after -119 Mobei withdrawal, not 40.9N 单于庭`
+          );
+          const mobeiCourt = (beat.places || []).find((pl) => pl && pl.name === '漠北单于庭');
+          if (mobeiCourt) {
+            const c = mobeiCourt.coord || mobeiCourt.resolvedCoord;
+            assert(
+              Array.isArray(c) && c[1] >= 45.0,
+              `Vol ${volNum} ${beat.id} 漠北单于庭 latitude must be >= 45.0N (north of Gobi), got ${JSON.stringify(c)}`
+            );
+          }
+        }
+      }
+    }
     const v10Beats = liveVolumes.find((v) => v.spec.volume === 10).data.beats;
     const v10b08 = v10Beats.find((b) => b.id === 'tj_v010_b08');
     assert.strictEqual(
@@ -2987,12 +3124,24 @@ function main() {
     assert.strictEqual(Search.formatChineseNumeral(105), '一百零五');
     assert.strictEqual(Search.formatChineseNumeral(294), '二百九十四');
     assert.strictEqual(Search.resolveVolumeUrl(6), 'data/tongjian/vol_006.json');
+    const stampedDataAssets = StampAssets.getDataAssets();
     assert(
-      StampAssets.getDataAssets().includes('data/tongjian/vol_006.json'),
-      'stamp_asset_versions.js must dynamically derive vol_006.json from catalog_en_meta.json'
+      stampedDataAssets.includes('data/tongjian/vol_006.json') &&
+        stampedDataAssets.includes('data/tongjian/vol_016.json') &&
+        stampedDataAssets.includes('data/tongjian/beats_index.json'),
+      'stamp_asset_versions.js must auto-discover vol_006.json, vol_016.json, and beats_index.json'
+    );
+    assert(
+      !stampedDataAssets.includes('data/tongjian/catalog_en_meta.json'),
+      'stamp_asset_versions.js must have zero catalog_en_meta.json dependency'
+    );
+    const stampSource = fs.readFileSync(path.join(REPO_ROOT, 'scripts', 'tongjian', 'stamp_asset_versions.js'), 'utf8');
+    assert(
+      !stampSource.includes('catalog_en_meta.json'),
+      'stamp_asset_versions.js source must not reference catalog_en_meta.json'
     );
 
-    return 'XSS + 3-locale About + 124 Search bridge + 3-Shard Routing + Xiongnu/Minyue Genealogy + Unit 0 & 16-Vol regression assertions';
+    return 'XSS + Pure-Chinese About + Chinese Search bridge + Zero-Config Stamping + 3-Shard Routing + Xiongnu/Minyue Genealogy + Unit 0 & 16-Vol regressions';
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {
@@ -3161,6 +3310,148 @@ function main() {
     );
 
     return `${checkedBeats} live beats verified (max len ${maxObservedLen}), formatBeatChipLabel & shortTitle search OK`;
+  });
+
+  // 10. Automated translation alignment, quote balance & classical-text leak hygiene across all live volumes
+  check('10. Automated translation alignment, quote balance & classical-text leak hygiene (all live volumes)', () => {
+    let checkedBeats = 0;
+    let checkedParas = 0;
+    let maxObservedVerbatimRatio = 0;
+    const issues = [];
+
+    for (const { label: volFile, data: volObj } of liveVolumes) {
+      const beats = volObj.beats || [];
+      let quoteDepth = 0;
+
+      for (let bi = 0; bi < beats.length; bi++) {
+        const b = beats[bi];
+        checkedBeats++;
+        const built = Reader.buildInterleavedParagraphs(b.segments, b.translation);
+        if (!built.aligned) {
+          issues.push(`${volFile}/${b.id}: paragraph alignment mismatch (aligned=false)`);
+        }
+
+        const paras = built.paragraphs || [];
+        for (let pi = 0; pi < paras.length; pi++) {
+          checkedParas++;
+          const p = paras[pi];
+          const tr = typeof p.translation === 'string' ? p.translation.trim() : '';
+          if (!tr) {
+            issues.push(`${volFile}/${b.id}#p${pi}: empty translation paragraph`);
+            continue;
+          }
+
+          // Track Chinese double quotes (“ / ”) supporting GB/T 15834 multi-paragraph speech continuation
+          // and level-3 nested quotations (“...‘...“...”...’...”).
+          let startIdx = 0;
+          if (quoteDepth > 0) {
+            if (tr.startsWith('“')) {
+              startIdx = 1;
+            } else {
+              issues.push(
+                `${volFile}/${b.id}#p${pi}: previous paragraph left “ unclosed (depth=${quoteDepth}) and next paragraph does not continue with “`
+              );
+              quoteDepth = 0;
+            }
+          }
+          for (let ci = startIdx; ci < tr.length; ci++) {
+            const ch = tr[ci];
+            if (ch === '“') {
+              quoteDepth++;
+            } else if (ch === '”') {
+              quoteDepth--;
+              if (quoteDepth < 0) {
+                issues.push(`${volFile}/${b.id}#p${pi}: unmatched closing ”`);
+                quoteDepth = 0;
+              }
+            }
+          }
+
+          // Classical-text leak detection (>= 25 normalized chars)
+          const clsText = (p.segments || [])
+            .filter((s) => s && s.type === 'text')
+            .map((s) => s.content || '')
+            .join('');
+          const nCls = normalizeAuditText(clsText);
+          const nTr = normalizeAuditText(tr);
+          if (nTr.length >= 25 && nCls.length > 0) {
+            if (nTr === nCls) {
+              issues.push(`${volFile}/${b.id}#p${pi}: untranslated classical-text leak (exact match, ${nTr.length} chars)`);
+            } else if (computeCharBagOverlapRatio(nCls, nTr) >= 0.8) {
+              const lcs = computeLcsLength(nCls, nTr);
+              const verbatimRatio = lcs / nTr.length;
+              if (verbatimRatio > maxObservedVerbatimRatio) maxObservedVerbatimRatio = verbatimRatio;
+              if (verbatimRatio >= 0.8 && !isShortQuotedDecreeOrSong(tr, nTr.length)) {
+                issues.push(
+                  `${volFile}/${b.id}#p${pi}: untranslated classical-text leak (${(verbatimRatio * 100).toFixed(1)}% verbatim ordered overlap over ${nTr.length} chars)`
+                );
+              }
+            }
+          }
+        }
+
+        if (quoteDepth !== 0) {
+          const nextBeat = beats[bi + 1];
+          const nextBuilt = nextBeat ? Reader.buildInterleavedParagraphs(nextBeat.segments, nextBeat.translation) : null;
+          const nextFirstTr =
+            nextBuilt && nextBuilt.paragraphs && nextBuilt.paragraphs[0]
+              ? String(nextBuilt.paragraphs[0].translation || '').trim()
+              : '';
+          const isSplitBeatContinuation = Boolean(
+            quoteDepth === 1 && nextBeat && nextBeat.year === b.year && nextFirstTr.startsWith('“')
+          );
+          if (!isSplitBeatContinuation) {
+            issues.push(`${volFile}/${b.id}: unclosed Chinese double quote at beat end (depth=${quoteDepth})`);
+            quoteDepth = 0;
+          }
+        }
+      }
+
+      if (quoteDepth !== 0) {
+        issues.push(`${volFile}: unclosed Chinese double quote at volume end (depth=${quoteDepth})`);
+      }
+    }
+
+    assert.strictEqual(
+      issues.length,
+      0,
+      `${issues.length} translation hygiene violation(s): ${issues.join('; ')}`
+    );
+    return `${liveVolumes.length} vols, ${checkedBeats} beats, ${checkedParas} aligned paras verified (0 empty, 0 unbalanced quotes, 0 classical leaks; max checked ratio ${(maxObservedVerbatimRatio * 100).toFixed(1)}%)`;
+  });
+
+  // 11. Zero duplicate arrow / territoryPatch labels across all live volumes
+  check('11. Zero duplicate arrow / territoryPatch labels across all live volumes', () => {
+    let checkedBeats = 0;
+    let checkedLabels = 0;
+    const duplicates = [];
+
+    for (const { label: volFile, data: volObj } of liveVolumes) {
+      for (const b of volObj.beats || []) {
+        checkedBeats++;
+        const seen = new Map();
+        const inspect = (kind, item, idx) => {
+          const lbl = item && typeof item.label === 'string' ? item.label.trim() : '';
+          if (!lbl) return;
+          checkedLabels++;
+          const loc = `${kind}[${idx}]`;
+          if (seen.has(lbl)) {
+            duplicates.push(`${volFile}/${b.id}: "${lbl}" (${seen.get(lbl)} vs ${loc})`);
+          } else {
+            seen.set(lbl, loc);
+          }
+        };
+        (b.arrows || []).forEach((ar, idx) => inspect('arrows', ar, idx));
+        (b.territoryPatches || []).forEach((pt, idx) => inspect('territoryPatches', pt, idx));
+      }
+    }
+
+    assert.strictEqual(
+      duplicates.length,
+      0,
+      `${duplicates.length} duplicate arrow/territoryPatch label(s): ${duplicates.join('; ')}`
+    );
+    return `${checkedBeats} live beats, ${checkedLabels} arrow/patch labels verified (0 duplicates)`;
   });
 
   const completeVolumes = liveVolumes.filter((entry) => !entry.spec.isDemo);

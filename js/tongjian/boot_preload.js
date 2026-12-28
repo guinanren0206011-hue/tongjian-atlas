@@ -1,7 +1,8 @@
 // Deep links (?year=, ?place=, …) hide the Warring States placeholder text until js/app.js
 // jumps and loads the target dynasty's snapshot chunk. The relief image waits too (see the
 // script after #atlas-svg), so the borders arrive first.
-// Also preloads the active Tongjian volume JSON + era-primary person shard as early as <head>.
+// Also preloads the active Tongjian volume JSON + era-primary person shard as early as <head>
+// (never preloads beats_index.json eagerly on cold boot — it hydrates lazily on demand).
 (function () {
   if (window.__ATLAS_GUARD_BLOCKED) return;
 
@@ -12,23 +13,37 @@
     return /(?:^|slow-)2g/i.test(String(conn.effectiveType || ''));
   }
 
+  var VOLUME_YEAR_RANGES = [
+    [1, -403, -369],
+    [2, -368, -321],
+    [3, -320, -298],
+    [4, -297, -273],
+    [5, -272, -256],
+    [6, -255, -228],
+    [7, -227, -209],
+    [8, -208, -207],
+    [9, -206, -205],
+    [10, -204, -203],
+    [11, -202, -200],
+    [12, -199, -188],
+    [13, -187, -178],
+    [14, -177, -170],
+    [15, -169, -155],
+    [16, -154, -141],
+    [17, -140, -134],
+    [18, -133, -125],
+    [19, -124, -119],
+    [20, -118, -110],
+    [21, -109, -99],
+    [22, -98, -87],
+  ];
+
   function resolveVolFromYear(y) {
-    if (y >= -403 && y <= -369) return 1;
-    if (y >= -368 && y <= -321) return 2;
-    if (y >= -320 && y <= -298) return 3;
-    if (y >= -297 && y <= -273) return 4;
-    if (y >= -272 && y <= -256) return 5;
-    if (y >= -255 && y <= -228) return 6;
-    if (y >= -227 && y <= -209) return 7;
-    if (y >= -208 && y <= -207) return 8;
-    if (y >= -206 && y <= -205) return 9;
-    if (y >= -204 && y <= -203) return 10;
-    if (y >= -202 && y <= -200) return 11;
-    if (y >= -199 && y <= -188) return 12;
-    if (y >= -187 && y <= -178) return 13;
-    if (y >= -177 && y <= -170) return 14;
-    if (y >= -169 && y <= -155) return 15;
-    if (y >= -154 && y <= -141) return 16;
+    if (typeof y !== 'number' || !isFinite(y) || y === 0) return null;
+    for (var i = 0; i < VOLUME_YEAR_RANGES.length; i++) {
+      var r = VOLUME_YEAR_RANGES[i];
+      if (y >= r[1] && y <= r[2]) return r[0];
+    }
     return null;
   }
 
@@ -125,13 +140,6 @@
     }
   }
 
-  if (/[?&]lang=en(?:&|$)/i.test(location.search)) {
-    var i18n = document.createElement('link');
-    i18n.rel = 'preload';
-    i18n.as = 'script';
-    i18n.href = 'js/i18n_dict.js?v=7a8e5ca2';
-    document.head.appendChild(i18n);
-  }
   if (/[?&](?:person|event|journey)=/.test(location.search)) {
     var ps = document.createElement('link');
     ps.rel = 'preload';

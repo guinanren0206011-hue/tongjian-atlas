@@ -1054,7 +1054,7 @@
       "territoryPatches": [
         {
           "id": "patch_nanzheng_to_qin",
-          "label": "秦伐蜀取南郑",
+          "label": "秦取南郑（汉中）",
           "fromFaction": "蜀",
           "toFaction": "秦",
           "tint": "#3d3934",
@@ -1718,7 +1718,7 @@
       "territoryPatches": [
         {
           "id": "patch_zhao_wei_dubi73",
-          "label": "赵伐卫取都鄙七十三",
+          "label": "卫地七十三邑入赵",
           "fromFaction": "卫",
           "toFaction": "赵",
           "tint": "#b54434",
@@ -1771,7 +1771,7 @@
       "territoryPatches": [
         {
           "id": "patch_luyang_to_wei",
-          "label": "魏伐楚取鲁阳",
+          "label": "鲁阳归魏",
           "fromFaction": "楚",
           "toFaction": "魏",
           "tint": "#7a4988",

@@ -221,12 +221,14 @@ function startCspServer(port) {
         return;
       }
       const ext = path.extname(full).toLowerCase();
+      const body = fs.readFileSync(full);
       res.writeHead(200, {
         ...secHeaders,
         'Content-Type': MIME[ext] || 'application/octet-stream',
+        'Content-Length': body.length,
         'Cache-Control': 'no-store',
       });
-      fs.createReadStream(full).pipe(res);
+      res.end(body);
     });
     server.on('error', reject);
     server.listen(port, '127.0.0.1', () => resolve({ server, secHeaders }));
@@ -431,6 +433,8 @@ async function runSuite() {
     const pageErrors = [];
     const forbiddenReqs = [];
     let captureBootReqs = null;
+    let captureBootSizes = null;
+    const reqUrlById = new Map();
     const collectDomCsp = async () => {
       try {
         const evs = await cdp.evalExpr(`window.__tjCspEvents || []`);
@@ -447,8 +451,16 @@ async function runSuite() {
     });
     cdp.on('Network.requestWillBeSent', (p) => {
       const url = p.request && p.request.url ? p.request.url : '';
+      if (p.requestId && url) reqUrlById.set(p.requestId, url);
       if (FORBIDDEN_HOST_RE.test(url)) forbiddenReqs.push(url);
       if (captureBootReqs && url) captureBootReqs.push(url);
+    });
+    cdp.on('Network.loadingFinished', (p) => {
+      const url = p.requestId ? reqUrlById.get(p.requestId) : '';
+      if (p.requestId) reqUrlById.delete(p.requestId);
+      if (captureBootSizes && url) {
+        captureBootSizes.set(url, Number(p.encodedDataLength) || 0);
+      }
     });
 
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
@@ -570,16 +582,22 @@ async function runSuite() {
           return { pairsChecked, overlapPairs };
         };
 
-        const waitForCameraFlightDone = async (maxWaitMs = 950) => {
+        const waitForCameraFlightDone = async (maxWaitMs = 1800) => {
           const app = window.atlasApp;
           const start = performance.now();
+          let idleTicks = 0;
           while (performance.now() - start < maxWaitMs) {
             const busy = Boolean(app && (app.flyRaf || app._camRaf !== null || app._cameraSettleTimer));
             if (!busy) {
-              await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-              break;
+              idleTicks++;
+              if (idleTicks >= 3) {
+                await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+                break;
+              }
+            } else {
+              idleTicks = 0;
             }
-            await new Promise((r) => setTimeout(r, 40));
+            await new Promise((r) => setTimeout(r, 45));
           }
         };
 
@@ -599,7 +617,7 @@ async function runSuite() {
           }
           totalLabelPairsChecked += diag.pairsChecked;
           if (diag.overlapPairs.length > 0) {
-            const zoom = window.atlasApp && window.atlasApp.camera ? Number((window.atlasApp.camera.k || window.atlasApp.camera.scale || 0).toFixed(3)) : null;
+            const zoom = window.atlasApp && window.atlasApp.camera ? Number((window.atlasApp.camera.zoom || window.atlasApp.camera.k || window.atlasApp.camera.scale || 0).toFixed(3)) : null;
             overlapBeats.push({ idx: i, id: beats[i].id, year: beats[i].year, zoom, beatOverlaps: diag.overlapPairs.length, overlapPairs: diag.overlapPairs });
           }
         }
@@ -3168,32 +3186,47 @@ async function runSuite() {
     assert.strictEqual(focusCheck.b18After.maskShade, '#efefef', 'Vol 7 -209 after-phase rival mask must be #efefef');
     console.log('[PASS] Polity-focus persistence across beat/volume switches, tab reopen, and -209 live-era tint parity');
 
-    // 4. 3-hop cross-volume search + Obsidian backlink chain + dual 田文 + About modal tri-locale & ESC
+    // 4. 3-hop cross-volume search (hydrating lazy beats_index) + Obsidian backlink chain + dual 田文 + Pure-Chinese UI & About modal
     const chainCheck = await cdp.evalExpr(`(async () => {
       await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_001.json', { initialIndex: 0, syncMap: true });
       await new Promise((r) => setTimeout(r, 140));
       window.TongjianFactionDrawer.clearJumpHistory();
 
-      const pickSearch = async (q) => {
+      const pickSearch = async (q, expectSub) => {
         const inp = document.getElementById('inp-map-search');
         inp.focus();
         inp.value = q;
         inp.dispatchEvent(new Event('input', { bubbles: true }));
         window.atlasApp._renderQuickSearchDropdown();
-        await new Promise((r) => setTimeout(r, 80));
-        const topText = (document.querySelector('#map-search-results li .sr-main') || {}).textContent || '';
-        document.querySelector('#map-search-results li').click();
+        const deadline = performance.now() + 2500;
+        let topText = '';
+        while (performance.now() < deadline) {
+          const el = document.querySelector('#map-search-results li .sr-main');
+          topText = el ? (el.textContent || '').trim() : '';
+          if (
+            window.TongjianCatalogData &&
+            window.TongjianCatalogData.isBeatsIndexLoaded() &&
+            topText &&
+            (!expectSub || topText.includes(expectSub))
+          ) {
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        const firstLi = document.querySelector('#map-search-results li');
+        if (!firstLi) throw new Error('No search result rendered for query: ' + q);
+        firstLi.click();
         return topText;
       };
 
-      const top1 = await pickSearch('桂陵之战');
+      const top1 = await pickSearch('桂陵之战', '桂陵');
       for (let i = 0; i < 40; i++) {
         if (window.TongjianReader.getState().currentYear === -353) break;
         await new Promise((r) => setTimeout(r, 80));
       }
       const afterV2 = window.TongjianReader.getState().currentYear;
 
-      const top2 = await pickSearch('丹阳之战');
+      const top2 = await pickSearch('丹阳之战', '丹阳');
       for (let i = 0; i < 40; i++) {
         if (window.TongjianReader.getState().currentYear === -312) break;
         await new Promise((r) => setTimeout(r, 80));
@@ -3214,10 +3247,17 @@ async function runSuite() {
       inp.value = '田文';
       inp.dispatchEvent(new Event('input', { bubbles: true }));
       window.atlasApp._renderQuickSearchDropdown();
-      await new Promise((r) => setTimeout(r, 80));
-      const tianWenItems = Array.from(document.querySelectorAll('#map-search-results li .sr-main')).map((el) =>
-        el.textContent.trim()
-      );
+      const twDeadline = performance.now() + 2500;
+      let tianWenItems = [];
+      while (performance.now() < twDeadline) {
+        tianWenItems = Array.from(document.querySelectorAll('#map-search-results li .sr-main')).map((el) =>
+          (el.textContent || '').trim()
+        );
+        if (tianWenItems.some((t) => t.includes('魏相')) && tianWenItems.some((t) => t.includes('孟尝君'))) {
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 40));
+      }
       if (typeof window.atlasApp._clearQuickSearchInput === 'function') {
         window.atlasApp._clearQuickSearchInput();
       }
@@ -3238,14 +3278,17 @@ async function runSuite() {
     );
     console.log('[PASS] 3-hop cross-volume search (-403 -> -353 -> -312 -> -353 -> -403) & dual 田文 search');
 
-    const aboutCheck = await cdp.evalExpr(`(async () => {
+    const pureChineseAboutCheck = await cdp.evalExpr(`(async () => {
+      const hasLocaleMenu = Boolean(document.getElementById('act-locale-menu'));
+      const hasLocalePopover = Boolean(document.getElementById('locale-popover'));
+      const docLang = document.documentElement.lang || '';
       const urlBefore = location.href;
       const originPathBefore = location.origin + location.pathname;
       const hashBefore = location.hash;
       document.getElementById('act-more-menu').click();
       await new Promise((r) => setTimeout(r, 40));
       document.getElementById('lnk-tj-about').click();
-      const openDeadline = performance.now() + 500;
+      const openDeadline = performance.now() + 800;
       while (performance.now() < openDeadline) {
         const titleEl = document.getElementById('tj-about-title');
         if (
@@ -3262,21 +3305,11 @@ async function runSuite() {
       const navigatedOnClick =
         (location.origin + location.pathname) !== originPathBefore || location.hash !== hashBefore;
       const zhTitle = (document.getElementById('tj-about-title') || {}).textContent || '';
-      const waitTitle = async (substr) => {
-        for (let i = 0; i < 40; i++) {
-          const t = (document.getElementById('tj-about-title') || {}).textContent || '';
-          if (t.includes(substr)) return t;
-          await new Promise((r) => setTimeout(r, 60));
-        }
-        return (document.getElementById('tj-about-title') || {}).textContent || '';
-      };
-      document.querySelector('#locale-popover .locale-pop-item[data-locale="zh-tw"]').click();
-      const twTitle = await waitTitle('關於遊目通鑑');
-      document.querySelector('#locale-popover .locale-pop-item[data-locale="en"]').click();
-      const enTitle = await waitTitle('About Youmu Tongjian');
-      document.querySelector('#locale-popover .locale-pop-item[data-locale="zh"]').click();
-      const backZh = await waitTitle('关于游目通鉴');
+      const modalText = (document.getElementById('tj-about-modal') || {}).textContent || '';
       return {
+        hasLocaleMenu,
+        hasLocalePopover,
+        docLang,
         navigated: navigatedOnClick || (location.origin + location.pathname) !== originPathBefore,
         urlBefore,
         urlAfter: location.href,
@@ -3286,21 +3319,30 @@ async function runSuite() {
             window.TongjianAboutModal.isOpen()
         ),
         zhTitle,
-        twTitle,
-        enTitle,
-        backZh,
+        modalText,
       };
     })()`);
+    assert.strictEqual(pureChineseAboutCheck.hasLocaleMenu, false, '#act-locale-menu must be removed in Pure-Chinese UI');
+    assert.strictEqual(pureChineseAboutCheck.hasLocalePopover, false, '#locale-popover must be removed in Pure-Chinese UI');
+    assert.strictEqual(pureChineseAboutCheck.docLang, 'zh-CN', `Expected documentElement.lang === "zh-CN", got "${pureChineseAboutCheck.docLang}"`);
     assert.strictEqual(
-      aboutCheck.navigated,
+      pureChineseAboutCheck.navigated,
       false,
-      `#lnk-tj-about navigated away: before=${aboutCheck.urlBefore} after=${aboutCheck.urlAfter}`
+      `#lnk-tj-about navigated away: before=${pureChineseAboutCheck.urlBefore} after=${pureChineseAboutCheck.urlAfter}`
     );
-    assert.strictEqual(aboutCheck.open, true, 'About modal did not open');
-    assert(aboutCheck.zhTitle.includes('关于游目通鉴'));
-    assert(aboutCheck.twTitle.includes('關於遊目通鑑'));
-    assert(aboutCheck.enTitle.includes('About Youmu Tongjian'));
-    assert(aboutCheck.backZh.includes('关于游目通鉴'));
+    assert.strictEqual(pureChineseAboutCheck.open, true, 'About modal did not open');
+    assert(pureChineseAboutCheck.zhTitle.includes('关于游目通鉴'), 'About modal missing Simplified Chinese title');
+    assert(
+      !pureChineseAboutCheck.modalText.includes('About Youmu Tongjian') &&
+        !pureChineseAboutCheck.modalText.includes('關於遊目通鑑'),
+      'About modal leaked English or Traditional Chinese copy'
+    );
+    for (const token of ['卷一', '卷十六', String(CatalogData.STATS.personCount), 'GPL', 'CHGIS', 'MITNC-1.0', 'DeanChensj/jiangshan-map']) {
+      assert(
+        pureChineseAboutCheck.modalText.includes(token),
+        `About modal missing expected Simplified Chinese summary/attribution token "${token}"`
+      );
+    }
     await maybeShot(cdp, 'desktop_about_modal.png');
 
     const aboutEsc = await cdp.evalExpr(`(async () => {
@@ -3313,7 +3355,34 @@ async function runSuite() {
     })()`);
     assert.strictEqual(aboutEsc.closedByEsc, true, 'Escape did not close About modal');
     assert.strictEqual(aboutEsc.readerStillOpen, true, 'Escape collapsed reader panel');
-    console.log('[PASS] About modal tri-locale (zh / zh-tw / en) & Escape close verified');
+
+    await collectDomCsp();
+    await navigateFresh(cdp, `http://127.0.0.1:${httpPort}/?lang=en#beat=tj_v001_b01`);
+    const langStripCheck = await cdp.evalExpr(`(() => {
+      const st = window.TongjianReader.getState();
+      return {
+        search: location.search || '',
+        hash: location.hash || '',
+        docLang: document.documentElement.lang || '',
+        hasLocaleMenu: Boolean(document.getElementById('act-locale-menu')),
+        hasLocalePopover: Boolean(document.getElementById('locale-popover')),
+        storedLocale: localStorage.getItem('jiangshan_locale') || '',
+        sealText: ((document.getElementById('txt-seal') || {}).textContent || '').trim(),
+        subtitleText: ((document.getElementById('txt-subtitle') || {}).textContent || '').trim(),
+        beatId: st.currentBeat ? st.currentBeat.id : null,
+      };
+    })()`);
+    assert.strictEqual(langStripCheck.search, '', `boot_guard.js did not strip ?lang=en: search="${langStripCheck.search}"`);
+    assert.strictEqual(langStripCheck.hash, '#beat=tj_v001_b01', `Hash drifted after ?lang=en strip: "${langStripCheck.hash}"`);
+    assert.strictEqual(langStripCheck.docLang, 'zh-CN', `Expected zh-CN after ?lang=en strip, got "${langStripCheck.docLang}"`);
+    assert.strictEqual(langStripCheck.hasLocaleMenu, false, '#act-locale-menu present after ?lang=en navigation');
+    assert.strictEqual(langStripCheck.hasLocalePopover, false, '#locale-popover present after ?lang=en navigation');
+    assert.strictEqual(langStripCheck.storedLocale, 'zh', `Expected jiangshan_locale="zh", got "${langStripCheck.storedLocale}"`);
+    assert.strictEqual(langStripCheck.sealText, '游目通鉴', `Expected Simplified Chinese seal, got "${langStripCheck.sealText}"`);
+    assert(langStripCheck.subtitleText.includes('资治通鉴'), `Expected Simplified Chinese subtitle, got "${langStripCheck.subtitleText}"`);
+    assert.strictEqual(langStripCheck.beatId, 'tj_v001_b01', `Expected tj_v001_b01 after ?lang=en strip, got "${langStripCheck.beatId}"`);
+    assert.strictEqual(pageErrors.length, 0, 'JS errors after ?lang=en strip: ' + JSON.stringify(pageErrors));
+    console.log('[PASS] Pure-Chinese UI, zero language switcher, ?lang=en strip & About modal (zh-CN + Escape close)');
 
     const vol1Meta = CatalogData.VOLUMES_CATALOG.find((v) => v.volume === 1);
     const vol2Meta = CatalogData.VOLUMES_CATALOG.find((v) => v.volume === 2);
@@ -3851,6 +3920,141 @@ async function runSuite() {
     );
     console.log(
       `[PASS] Vol 13 3-Shard Boot Check (/#beat=tj_v013_b09 boots 2/${expectedTotalShards} shards = ${expectedVol11BootCount} qinhan+xihan, 0 zhanguo)`
+    );
+
+    // ---------------- COLD-BOOT ZERO-EAGER BEATS_INDEX + ON-DEMAND HYDRATION CHECK ----------------
+    await collectDomCsp();
+    await waitForLoadEvent(cdp, () => cdp.send('Page.navigate', { url: 'about:blank' }));
+    captureBootReqs = [];
+    captureBootSizes = new Map();
+    let lazyBeforeReqs = [];
+    let lazyAfterReqs = [];
+    let catalogTransferredBytes = 0;
+    let lazyCheck = null;
+    try {
+      await waitForLoadEvent(cdp, () =>
+        cdp.send('Page.navigate', { url: `http://127.0.0.1:${httpPort}/#beat=tj_v016_b01` })
+      );
+      for (let i = 0; i < 60; i++) {
+        const ready = await cdp.evalExpr(`(() => {
+          if (!window.TongjianReader || !window.TongjianCatalogData || !window.TongjianSearchBridge) return false;
+          const st = window.TongjianReader.getState();
+          return Boolean(
+            st &&
+            st.currentBeat &&
+            st.currentBeat.id === 'tj_v016_b01' &&
+            window.TongjianSearchBridge.getState().hooked
+          );
+        })()`);
+        if (ready) break;
+        await sleep(30);
+      }
+      await sleep(120);
+      lazyBeforeReqs = captureBootReqs.slice();
+      for (const [reqUrl, bytes] of captureBootSizes.entries()) {
+        if (reqUrl.includes('js/tongjian/catalog_data.js')) {
+          catalogTransferredBytes = bytes;
+          break;
+        }
+      }
+      const beforeState = await cdp.evalExpr(`(() => {
+        const st = window.TongjianReader.getState();
+        const cd = window.TongjianCatalogData;
+        return {
+          volumeNumber: st.volumeNumber,
+          beatId: st.currentBeat ? st.currentBeat.id : null,
+          isBeatsIndexLoaded: cd.isBeatsIndexLoaded(),
+          beatsIndexLen: cd.BEATS_INDEX.length,
+        };
+      })()`);
+
+      const afterHydrate = await cdp.evalExpr(`(async () => {
+        const inp = document.getElementById('inp-map-search');
+        inp.focus();
+        inp.value = '七国';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        window.atlasApp._renderQuickSearchDropdown();
+        const deadline = performance.now() + 2500;
+        let renderedItems = [];
+        while (performance.now() < deadline) {
+          const cd = window.TongjianCatalogData;
+          renderedItems = Array.from(document.querySelectorAll('#map-search-results li')).map((li) => ({
+            main: ((li.querySelector('.sr-main') || {}).textContent || '').trim(),
+            meta: (li.textContent || '').trim(),
+          }));
+          if (
+            cd.isBeatsIndexLoaded() &&
+            cd.BEATS_INDEX.length === ${CatalogData.STATS.totalBeats} &&
+            renderedItems.some((it) => it.meta.includes('七国') && it.meta.includes('卷十六'))
+          ) {
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 40));
+        }
+        await new Promise((r) => setTimeout(r, 120));
+        const cd = window.TongjianCatalogData;
+        if (typeof window.atlasApp._clearQuickSearchInput === 'function') {
+          window.atlasApp._clearQuickSearchInput();
+        }
+        return {
+          isBeatsIndexLoaded: cd.isBeatsIndexLoaded(),
+          beatsIndexLen: cd.BEATS_INDEX.length,
+          beatByIdLen: Object.keys(cd.BEAT_BY_ID).length,
+          renderedItems,
+        };
+      })()`);
+      lazyAfterReqs = captureBootReqs.slice();
+      lazyCheck = { beforeState, afterHydrate };
+    } finally {
+      captureBootReqs = null;
+      captureBootSizes = null;
+    }
+
+    const beatsIndexReqsBefore = lazyBeforeReqs.filter((u) => u.includes('data/tongjian/beats_index.json'));
+    const beatsIndexReqsAfter = lazyAfterReqs.filter((u) => u.includes('data/tongjian/beats_index.json'));
+    assert(
+      catalogTransferredBytes > 0 && catalogTransferredBytes < 15360,
+      `Expected catalog_data.js transfer in (0, 15360) bytes on cold boot, got ${catalogTransferredBytes} bytes`
+    );
+    assert.strictEqual(
+      beatsIndexReqsBefore.length,
+      0,
+      `Cold boot /#beat=tj_v016_b01 must issue 0 beats_index.json requests, got ${beatsIndexReqsBefore.length}`
+    );
+    assert.strictEqual(
+      lazyCheck.beforeState.isBeatsIndexLoaded,
+      false,
+      'Cold boot /#beat=tj_v016_b01 must keep isBeatsIndexLoaded() === false'
+    );
+    assert.strictEqual(
+      lazyCheck.beforeState.beatsIndexLen,
+      0,
+      `Cold boot must keep BEATS_INDEX empty before search interaction, got ${lazyCheck.beforeState.beatsIndexLen}`
+    );
+    assert.strictEqual(lazyCheck.beforeState.volumeNumber, 16, 'Cold boot /#beat=tj_v016_b01 did not boot Vol 16 without beats_index.json');
+    assert.strictEqual(lazyCheck.beforeState.beatId, 'tj_v016_b01', 'Cold boot /#beat=tj_v016_b01 did not land on Beat 1 without beats_index.json');
+    assert.strictEqual(
+      beatsIndexReqsAfter.length,
+      1,
+      `Search hydration for "七国" must fetch data/tongjian/beats_index.json exactly 1 time, got ${beatsIndexReqsAfter.length}`
+    );
+    assert.strictEqual(lazyCheck.afterHydrate.isBeatsIndexLoaded, true, 'isBeatsIndexLoaded() must be true after search hydration');
+    assert.strictEqual(
+      lazyCheck.afterHydrate.beatsIndexLen,
+      CatalogData.STATS.totalBeats,
+      `Expected BEATS_INDEX.length === ${CatalogData.STATS.totalBeats}, got ${lazyCheck.afterHydrate.beatsIndexLen}`
+    );
+    assert.strictEqual(
+      lazyCheck.afterHydrate.beatByIdLen,
+      CatalogData.STATS.totalBeats,
+      `Expected BEAT_BY_ID count === ${CatalogData.STATS.totalBeats}, got ${lazyCheck.afterHydrate.beatByIdLen}`
+    );
+    assert(
+      lazyCheck.afterHydrate.renderedItems.some((it) => it.meta.includes('七国') && it.meta.includes('卷十六')),
+      'Search "七国" after beats_index hydration did not render Vol 16 hits: ' + JSON.stringify(lazyCheck.afterHydrate.renderedItems)
+    );
+    console.log(
+      `[PASS] Cold-Boot Zero-Eager beats_index.json + On-Demand Hydration (catalog_data.js=${catalogTransferredBytes}B < 15KB, 0 eager reqs -> "七国" fetched beats_index.json 1x = ${CatalogData.STATS.totalBeats} beats & Vol 16 hits)`
     );
 
     // ---------------- VOL 16 PURE SINGLE-SHARD BOOT CHECK ----------------

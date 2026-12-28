@@ -3,7 +3,7 @@
 
 /**
  * Stamps 8-char SHA-256 content hashes (?v=<hash>) onto Tongjian CSS, JS, favicon,
- * PWA icons, manifest, and JSON data registry in index.html & manifest.webmanifest.
+ * PWA icons, manifest, and auto-discovered JSON data registry in index.html & manifest.webmanifest.
  *
  * Why: EdgeOne Pages / static CDNs serve .js/.css/.json/.png with max-age=31536000 (1 year).
  * Without content-hashed query parameters, returning visitors stay stuck on cached Wave N assets.
@@ -18,9 +18,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const DATA_DIR = path.join(ROOT, 'data', 'tongjian');
 const INDEX_PATH = path.join(ROOT, 'index.html');
 const MANIFEST_PATH = path.join(ROOT, 'manifest.webmanifest');
-const META_PATH = path.join(ROOT, 'data', 'tongjian', 'catalog_en_meta.json');
 
 const DIRECT_INDEX_ASSETS = [
   'css/tongjian_studio.css',
@@ -52,85 +52,87 @@ const MANIFEST_ICON_ASSETS = [
   'assets/icons/icon-512-maskable.png',
 ];
 
-const DEFAULT_REGISTRIES = Object.freeze({
-  fixtures: ['data/tongjian/vol_002_demo.json'],
-  factions: ['data/tongjian/factions_zhanguo.json'],
-  persons: [
-    'data/tongjian/persons_zhanguo.json',
-    'data/tongjian/persons_qinhan.json',
-    'data/tongjian/persons_xihan.json',
-  ],
-});
-
-const FALLBACK_DATA_ASSETS = Object.freeze([
-  'data/tongjian/vol_001.json',
-  'data/tongjian/vol_002.json',
-  'data/tongjian/vol_003.json',
-  'data/tongjian/vol_004.json',
-  'data/tongjian/vol_005.json',
-  'data/tongjian/vol_006.json',
-  'data/tongjian/vol_007.json',
-  'data/tongjian/vol_008.json',
-  'data/tongjian/vol_009.json',
-  'data/tongjian/vol_010.json',
-  'data/tongjian/vol_011.json',
-  'data/tongjian/vol_012.json',
-  'data/tongjian/vol_013.json',
-  'data/tongjian/vol_014.json',
-  'data/tongjian/vol_015.json',
-  'data/tongjian/vol_016.json',
-  ...DEFAULT_REGISTRIES.fixtures,
-  ...DEFAULT_REGISTRIES.factions,
-  ...DEFAULT_REGISTRIES.persons,
+const CANONICAL_FACTION_ORDER = Object.freeze([
+  'data/tongjian/factions_zhanguo.json',
 ]);
 
-function getDataAssets(metaSource = META_PATH) {
-  let meta = null;
-  if (metaSource && typeof metaSource === 'object') {
-    meta = metaSource;
-  } else {
-    const filePath = typeof metaSource === 'string' && metaSource ? metaSource : META_PATH;
-    if (!fs.existsSync(filePath)) {
-      return FALLBACK_DATA_ASSETS.slice();
-    }
-    meta = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+const CANONICAL_PERSON_ORDER = Object.freeze([
+  'data/tongjian/persons_zhanguo.json',
+  'data/tongjian/persons_qinhan.json',
+  'data/tongjian/persons_xihan.json',
+]);
+
+function compareAscii(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function sortByCanonicalOrder(paths, canonicalOrder) {
+  const rank = new Map(canonicalOrder.map((rel, idx) => [rel, idx]));
+  return paths.slice().sort((a, b) => {
+    const ra = rank.has(a) ? rank.get(a) : Number.MAX_SAFE_INTEGER;
+    const rb = rank.has(b) ? rank.get(b) : Number.MAX_SAFE_INTEGER;
+    if (ra !== rb) return ra - rb;
+    return compareAscii(a, b);
+  });
+}
+
+function getDataAssets(dataDir = DATA_DIR) {
+  const dir = typeof dataDir === 'string' && dataDir ? dataDir : DATA_DIR;
+  if (!fs.existsSync(dir)) {
+    return [];
   }
 
-  if (!meta || typeof meta !== 'object') {
-    return FALLBACK_DATA_ASSETS.slice();
+  const entries = fs.readdirSync(dir);
+  const volumes = [];
+  const demoFixtures = [];
+  const beatsIndex = [];
+  const factions = [];
+  const persons = [];
+
+  for (let i = 0; i < entries.length; i++) {
+    const name = entries[i];
+    const volMatch = /^vol_(\d{3})\.json$/.exec(name);
+    if (volMatch) {
+      volumes.push({ volume: parseInt(volMatch[1], 10), rel: `data/tongjian/${name}` });
+      continue;
+    }
+    if (name === 'vol_002_demo.json' || /^vol_\d{3}_demo\.json$/.test(name)) {
+      demoFixtures.push(`data/tongjian/${name}`);
+      continue;
+    }
+    if (name === 'beats_index.json') {
+      beatsIndex.push('data/tongjian/beats_index.json');
+      continue;
+    }
+    if (/^factions_[^/\\]+\.json$/.test(name)) {
+      factions.push(`data/tongjian/${name}`);
+      continue;
+    }
+    if (/^persons_[^/\\]+\.json$/.test(name)) {
+      persons.push(`data/tongjian/${name}`);
+      continue;
+    }
   }
+
+  volumes.sort((a, b) => a.volume - b.volume);
+  demoFixtures.sort(compareAscii);
+
+  const ordered = [
+    ...volumes.map((v) => v.rel),
+    ...demoFixtures,
+    ...beatsIndex,
+    ...sortByCanonicalOrder(factions, CANONICAL_FACTION_ORDER),
+    ...sortByCanonicalOrder(persons, CANONICAL_PERSON_ORDER),
+  ];
 
   const out = [];
   const seen = new Set();
-  const pushUnique = (rel) => {
-    if (typeof rel !== 'string') return;
-    const trimmed = rel.trim();
-    if (!trimmed || seen.has(trimmed)) return;
-    seen.add(trimmed);
-    out.push(trimmed);
-  };
-
-  const volumes = Array.isArray(meta.volumes) ? meta.volumes : [];
-  if (volumes.length === 0) {
-    return FALLBACK_DATA_ASSETS.slice();
+  for (let i = 0; i < ordered.length; i++) {
+    const rel = ordered[i];
+    if (!rel || seen.has(rel)) continue;
+    seen.add(rel);
+    out.push(rel);
   }
-  for (let i = 0; i < volumes.length; i++) {
-    const v = volumes[i];
-    if (v && typeof v.url === 'string') {
-      pushUnique(v.url);
-    }
-  }
-
-  const registries = meta.registries && typeof meta.registries === 'object' ? meta.registries : null;
-  const groups = ['fixtures', 'factions', 'persons'];
-  for (let g = 0; g < groups.length; g++) {
-    const key = groups[g];
-    const items = registries && Array.isArray(registries[key]) ? registries[key] : DEFAULT_REGISTRIES[key];
-    for (let j = 0; j < items.length; j++) {
-      pushUnique(items[j]);
-    }
-  }
-
   return out;
 }
 
@@ -273,12 +275,12 @@ if (require.main === module) {
 } else {
   module.exports = {
     ROOT,
-    META_PATH,
+    DATA_DIR,
     DIRECT_INDEX_ASSETS,
     LAZY_SCRIPT_ASSETS,
     MANIFEST_ICON_ASSETS,
-    DEFAULT_REGISTRIES,
-    FALLBACK_DATA_ASSETS,
+    CANONICAL_FACTION_ORDER,
+    CANONICAL_PERSON_ORDER,
     getDataAssets,
     shortHash,
     stampUrlInText,

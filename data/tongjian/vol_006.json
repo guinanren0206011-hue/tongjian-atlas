@@ -2991,7 +2991,7 @@
         },
         {
           "id": "patch_fanyang_to_zhao_245",
-          "label": "廉颇伐魏取繁阳",
+          "label": "繁阳入赵",
           "fromFaction": "魏",
           "toFaction": "赵",
           "tint": "#b54434",
@@ -4251,7 +4251,7 @@
           "tint": "#2d6b3f",
           "fromPlace": "陈",
           "toPlace": "寿春",
-          "label": "楚去陈徙都寿春"
+          "label": "楚徙寿春"
         },
         {
           "faction": "卫",

@@ -132,6 +132,31 @@
           "targetId": "bo_zhao",
           "kind": "commentary",
           "label": "卷十四文帝十年撰「臣光曰」，驳李德裕讥文帝杀舅薄昭于义未安之说，申明法者天下公器、亲疏如一，并赞魏文帝慎之于始之论"
+        },
+        {
+          "targetId": "li_guangli",
+          "kind": "commentary",
+          "label": "卷二十一大初元年特发史论，斥武帝欲侯宠姬李氏而授广利大兵伐宛乃「有见于封国，无见于置将」"
+        },
+        {
+          "targetId": "liu_fuling",
+          "kind": "commentary",
+          "label": "卷二十二太始三年论武帝命弗陵生门曰「尧母门」非名，泄露易储之意终致巫蛊大祸"
+        },
+        {
+          "targetId": "liu_ju",
+          "kind": "commentary",
+          "label": "卷二十二征和二年论立博望苑使太子自通宾客，致「正直难亲，谄谀易合」，宜其不终"
+        },
+        {
+          "targetId": "tian_qianqiu",
+          "kind": "commentary",
+          "label": "卷二十二征和四年盛赞武帝晚年罢兵息民、封富民侯及任赵过推代田，君好一变而得民利"
+        },
+        {
+          "targetId": "huo_guang",
+          "kind": "commentary",
+          "label": "卷二十二后元二年称武帝「晚而改过，顾托得人」，明指霍光等辅少主安社稷使汉免于亡秦之祸"
         }
       ],
       "relatedBeatIds": [
@@ -155,7 +180,13 @@
         "tj_v012_b06",
         "tj_v012_b13",
         "tj_v012_b16",
-        "tj_v014_b12"
+        "tj_v014_b12",
+        "tj_v017_b10",
+        "tj_v021_b07",
+        "tj_v022_b05",
+        "tj_v022_b09",
+        "tj_v022_b12",
+        "tj_v022_b14"
       ],
       "upstreamPersonKey": "simaguang"
     },

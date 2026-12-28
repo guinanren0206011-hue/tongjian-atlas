@@ -133,6 +133,8 @@
     'zhaotuo',
     'hanwendi',
     'hanjingdi',
+    'weiqing',
+    'suwu',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -158,7 +160,46 @@
     commentary: '史论',
   });
 
-  const BEAT_DIRECTORY = (CATALOG_DATA && CATALOG_DATA.BEAT_BY_ID) || Object.freeze({});
+  function getCatalogData() {
+    return CATALOG_DATA || (root && root.TongjianCatalogData) || null;
+  }
+
+  function getBeatDirectory() {
+    const cd = getCatalogData();
+    return cd && cd.BEAT_BY_ID && typeof cd.BEAT_BY_ID === 'object' ? cd.BEAT_BY_ID : null;
+  }
+
+  function formatFallbackBeatLabel(beatId) {
+    if (typeof beatId !== 'string') return { volume: 1, title: String(beatId || '') };
+    const m = beatId.match(/^tj_v0*(\d+)_b0*(\d+)$/i);
+    if (m) {
+      const vol = Number(m[1]);
+      const sec = Number(m[2]);
+      if (Number.isInteger(vol) && vol >= 1 && Number.isInteger(sec) && sec >= 1) {
+        return { volume: vol, title: `卷${vol} · 第${sec}节` };
+      }
+    }
+    return { volume: 1, title: beatId };
+  }
+
+  function resolveVolumeUrlForBeatId(beatId) {
+    if (typeof beatId !== 'string' || !beatId) return '';
+    const beatDir = getBeatDirectory();
+    if (beatDir && Object.prototype.hasOwnProperty.call(beatDir, beatId)) {
+      const entry = beatDir[beatId];
+      if (entry && typeof entry.volumeUrl === 'string' && entry.volumeUrl) {
+        return entry.volumeUrl;
+      }
+    }
+    const m = beatId.match(/^tj_v(\d{3})_b\d+$/);
+    if (!m) return '';
+    const volNum = Number(m[1]);
+    if (!Number.isInteger(volNum) || volNum < 1) return '';
+    const cd = getCatalogData();
+    const catalog = cd && Array.isArray(cd.VOLUMES_CATALOG) ? cd.VOLUMES_CATALOG : [];
+    const volEntry = catalog.find((v) => v && v.volume === volNum && typeof v.url === 'string' && v.url);
+    return volEntry ? volEntry.url : '';
+  }
 
   /* --------------------------------------------------------------------------
      Pure Helper Functions (strictly deterministic & unit-testable in Node)
@@ -243,6 +284,7 @@
       }
     }
 
+    const beatDir = getBeatDirectory();
     const out = [];
     const seen = new Set();
     for (let i = 0; i < person.relatedBeatIds.length; i++) {
@@ -250,12 +292,13 @@
       if (!bid || seen.has(bid)) continue;
       seen.add(bid);
       const live = liveMap.get(bid);
-      const dir = BEAT_DIRECTORY[bid];
+      const dir = beatDir && Object.prototype.hasOwnProperty.call(beatDir, bid) ? beatDir[bid] : null;
+      const fb = !live && !dir ? formatFallbackBeatLabel(bid) : null;
       out.push({
         beatId: bid,
         year: (live && live.year) || (dir && dir.year) || null,
-        title: (live && live.title) || (dir && dir.title) || bid,
-        volume: (live && live.volume) || (dir && dir.volume) || 1,
+        title: (live && live.title) || (dir && dir.title) || (fb ? fb.title : bid),
+        volume: (live && live.volume) || (dir && dir.volume) || (fb ? fb.volume : 1),
         inCurrentVolume: Boolean(live),
       });
     }
@@ -673,6 +716,8 @@
     renderPersonView(person, state.activeSurface);
     syncTabsUi();
 
+    ensureBeatsIndexHydratedForPerson(person.id);
+
     if (isPersonGraphLazy()) {
       loadPersonGraph();
     }
@@ -727,6 +772,19 @@
     }
     const app = getAtlasApp();
     if (app && typeof app._openPerson === 'function') {
+      if (
+        LAZY_UPSTREAM_PERSON_KEYS.has(upstreamKey) &&
+        typeof app._isLoreDetailLoaded === 'function' &&
+        !app._isLoreDetailLoaded() &&
+        typeof app._ensureLoreDetail === 'function'
+      ) {
+        Promise.resolve(app._ensureLoreDetail())
+          .catch(() => false)
+          .then(() => {
+            app._openPerson(upstreamKey, 0);
+          });
+        return true;
+      }
       app._openPerson(upstreamKey, 0);
       return true;
     }
@@ -756,7 +814,55 @@
         return true;
       }
     }
+    const volUrl = resolveVolumeUrlForBeatId(beatId);
+    if (reader && volUrl && typeof reader.loadVolumeByUrl === 'function') {
+      reader.loadVolumeByUrl(volUrl, { targetBeatId: beatId, syncMap: true });
+      return true;
+    }
     return false;
+  }
+
+  function ensureBeatsIndexHydratedForPerson(expectedPersonId) {
+    if (typeof window === 'undefined' || !state.mounted || !expectedPersonId) return;
+    const cd = getCatalogData();
+    if (!cd || typeof cd.ensureBeatsIndex !== 'function') return;
+    if (typeof cd.isBeatsIndexLoaded === 'function' && cd.isBeatsIndexLoaded()) return;
+
+    let rawPromise;
+    try {
+      rawPromise = cd.ensureBeatsIndex();
+    } catch (_) {
+      return;
+    }
+    Promise.resolve(rawPromise)
+      .then(() => {
+        if (
+          !state.open ||
+          !state.activePerson ||
+          state.activePerson.id !== expectedPersonId ||
+          !state.els.view
+        ) {
+          return;
+        }
+        const prevViewScroll = state.els.view.scrollTop;
+        const prevBody = state.els.view.querySelector('.tj-per-body');
+        const prevBodyScroll = prevBody ? prevBody.scrollTop : 0;
+
+        renderPersonView(state.activePerson, state.activeSurface);
+
+        state.els.view.scrollTop = prevViewScroll;
+        const nextBody = state.els.view.querySelector('.tj-per-body');
+        if (nextBody) nextBody.scrollTop = prevBodyScroll;
+
+        if (
+          window.TongjianPersonGraph &&
+          window.TongjianPersonGraph !== personGraphProxy &&
+          typeof window.TongjianPersonGraph.renderIntoSlot === 'function'
+        ) {
+          window.TongjianPersonGraph.renderIntoSlot(state.activePerson.id);
+        }
+      })
+      .catch(() => {});
   }
 
   function buildDom() {
@@ -1345,6 +1451,7 @@
     canJumpToFaction,
     hasUpstreamPersonProfile,
     resolvePersonByIdOrName,
+    formatFallbackBeatLabel,
     buildPersonAppearanceList,
     pushPersonHop,
     popPersonHop,
