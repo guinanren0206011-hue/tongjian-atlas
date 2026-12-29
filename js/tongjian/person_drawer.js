@@ -45,6 +45,7 @@
           'data/tongjian/persons_xihan.json',
           'data/tongjian/persons_donghan.json',
           'data/tongjian/persons_sanguo.json',
+          'data/tongjian/persons_jinchao.json',
         ]
   );
 
@@ -101,6 +102,8 @@
     wuhuan: '#7d6b52',
     nanzhong: '#5b7a5e',
     gaogouli: '#5b6e82',
+    xijin: '#a0683f',
+    murong_xianbei: '#6d7d5e',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -161,6 +164,8 @@
             'wuhuan',
             'nanzhong',
             'gaogouli',
+            'xijin',
+            'murong_xianbei',
           ]
     )
   );
@@ -206,6 +211,7 @@
     'liuyuan',
     'liuyao',
     'jinhuidi',
+    'simarui',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -1313,7 +1319,9 @@
       if (volumeNumber === 38 || volumeNumber === 39) return list[3] ? [list[2], list[3]] : list[2] ? [list[2]] : list.slice(-1);
       if (volumeNumber >= 40 && volumeNumber <= 58) return list[3] ? [list[3]] : list.slice(-1);
       if (volumeNumber >= 59 && volumeNumber <= 69) return list[4] ? [list[3], list[4]] : list[3] ? [list[3]] : list.slice(-1);
-      if (volumeNumber >= 70) return list[4] ? [list[4]] : list.slice(-1);
+      if (volumeNumber >= 70 && volumeNumber <= 76) return list[4] ? [list[4]] : list.slice(-1);
+      if (volumeNumber >= 77 && volumeNumber <= 80) return list[5] ? [list[4], list[5]] : list[4] ? [list[4]] : list.slice(-1);
+      if (volumeNumber >= 81) return list[5] ? [list[5]] : list.slice(-1);
     }
     return list.slice();
   }

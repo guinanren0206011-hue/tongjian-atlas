@@ -1,0 +1,1040 @@
+{
+  "volume": 82,
+  "title": "晋纪四",
+  "beatSplits": [
+    {
+      "id": "tj_v082_b01",
+      "year": 289,
+      "eraLabel": "晋武帝太康十年",
+      "paraRange": [0, 16],
+      "trRange": [0, 16]
+    },
+    {
+      "id": "tj_v082_b02",
+      "year": 290,
+      "eraLabel": "晋惠帝永熙元年",
+      "paraRange": [0, 10],
+      "trRange": [0, 10]
+    },
+    {
+      "id": "tj_v082_b03",
+      "year": 290,
+      "eraLabel": "晋惠帝永熙元年",
+      "paraRange": [10, 20],
+      "trRange": [10, 20]
+    },
+    {
+      "id": "tj_v082_b04",
+      "year": 291,
+      "eraLabel": "晋惠帝元康元年",
+      "paraRange": [0, 10],
+      "trRange": [0, 10]
+    },
+    {
+      "id": "tj_v082_b05",
+      "year": 291,
+      "eraLabel": "晋惠帝元康元年",
+      "paraRange": [10, 24],
+      "trRange": [10, 24]
+    },
+    {
+      "id": "tj_v082_b06",
+      "year": 292,
+      "eraLabel": "晋惠帝元康二年",
+      "paraRange": [0, 2],
+      "trRange": [0, 2]
+    },
+    {
+      "id": "tj_v082_b07",
+      "year": 293,
+      "eraLabel": "晋惠帝元康三年",
+      "paraRange": [0, 3],
+      "trRange": [0, 3]
+    },
+    {
+      "id": "tj_v082_b08",
+      "year": 294,
+      "eraLabel": "晋惠帝元康四年",
+      "paraRange": [0, 6],
+      "trRange": [0, 6]
+    },
+    {
+      "id": "tj_v082_b09",
+      "year": 295,
+      "eraLabel": "晋惠帝元康五年",
+      "paraRange": [0, 4],
+      "trRange": [0, 4]
+    },
+    {
+      "id": "tj_v082_b10",
+      "year": 296,
+      "eraLabel": "晋惠帝元康六年",
+      "paraRange": [0, 8],
+      "trRange": [0, 8]
+    },
+    {
+      "id": "tj_v082_b11",
+      "year": 297,
+      "eraLabel": "晋惠帝元康七年",
+      "paraRange": [0, 8],
+      "trRange": [0, 8]
+    },
+    {
+      "id": "tj_v082_b12",
+      "year": 298,
+      "eraLabel": "晋惠帝元康八年",
+      "paraRange": [0, 5],
+      "trRange": [0, 5]
+    }
+  ],
+  "annals": {
+    "tj_v082_b01": {
+      "eraLabel": "晋武帝太康十年",
+      "title": "慕容廆降晋徙青山、杨骏排挤汝南王亮与诸王分镇要害、刘颂上疏",
+      "shortTitle": "慕容内附·诸王出镇",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "扬州", "resolvedCoord": [117.28, 31.25], "status": "verified" },
+        { "name": "长沙", "resolvedCoord": [112.941, 28.231], "status": "verified" },
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "豫章", "resolvedCoord": [115.891, 28.681], "status": "verified" },
+        { "name": "辽西", "resolvedCoord": [119.55, 40.25], "status": "verified" },
+        { "name": "辽东", "resolvedCoord": [123.171, 41.271], "status": "verified" },
+        { "name": "离石", "resolvedCoord": [111.15, 37.52], "status": "verified" },
+        { "name": "太原", "resolvedCoord": [112.551, 37.871], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b01_luoyang",
+          "label": "武帝病重骏排亮",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "晋武帝耽声色成疾，外戚杨骏忌汝南王司马亮而排出之，复分遣秦王柬、楚王玮、淮南王允出镇要害。"
+        },
+        {
+          "id": "patch_v082_b01_liaoxi",
+          "label": "慕容降晋徙青山",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "辽西",
+          "radiusKm": 42,
+          "note": "五月慕容廆降晋拜鲜卑都督，与段氏联姻并自辽东徙居徒河之青山。"
+        },
+        {
+          "id": "patch_v082_b01_lishi",
+          "label": "刘渊领北部都尉",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "离石",
+          "radiusKm": 38,
+          "note": "晋廷以刘渊为匈奴北部都尉，五部豪杰及幽冀名儒多往归之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "辽东",
+          "toPlace": "辽西",
+          "label": "廆自辽东徙徒河"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "许昌",
+          "label": "骏排亮出镇许昌"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "秦王柬出督关中"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "荆州",
+          "label": "楚王玮出督荆州"
+        }
+      ],
+      "segmentReplacements": [
+        ["然后得济也。", "然后得济也。」"],
+        ["自泰始以来，将三十年，", "「自泰始以来，将三十年，"],
+        ["其忧责犹在陛下也。", "其忧责犹在陛下也。」"],
+        ["臣闻为社稷计，莫若封建亲贤。", "「臣闻为社稷计，莫若封建亲贤。"],
+        ["则下固而上安矣。", "则下固而上安矣。」"],
+        ["天下至大，万事至众，人君至少，", "「天下至大，万事至众，人君至少，"],
+        ["则群下无所逃其诛赏矣。", "则群下无所逃其诛赏矣。」"],
+        ["古者六卿分职，冢宰为师；", "「古者六卿分职，冢宰为师；"],
+        ["岁终事功不建，不知所责也。", "岁终事功不建，不知所责也。」"],
+        ["夫细过谬妄，人情之所必有，", "「夫细过谬妄，人情之所必有，"],
+        ["虽愚若智，乃足尚也。", "虽愚若智，乃足尚也。」"],
+        ["至夫脩饰官署，凡诸作役，恒伤太过，", "「至夫脩饰官署，凡诸作役，恒伤太过，"]
+      ],
+      "translationReplacements": [
+        ["[2]慕容派使者", "[2]慕容廆派使者"],
+        ["拜慕容为鲜卑都督。慕容晋见何龛", "拜慕容廆为鲜卑都督。慕容廆晋见何龛"],
+        ["慕容于是又改换军服", "慕容廆于是又改换军服"],
+        ["慕容说：“主人", "慕容廆说：“主人"],
+        ["多次侵犯掠夺慕容，慕容只好", "多次侵犯掠夺慕容廆，慕容廆只好"],
+        ["把女儿嫁给慕容，生下了慕容、慕容仁、慕容昭。慕容因辽东", "把女儿嫁给慕容廆，生下了慕容皝、慕容仁、慕容昭。慕容廆因辽东"],
+        ["立皇子司马为长沙王", "立皇子司马乂为长沙王"],
+        ["皇孙司马为广陵王。", "皇孙司马遹为广陵王。"],
+        ["司马觐是司马的儿子。", "司马觐是司马伷的儿子。"],
+        ["把才人谢玫赐给太子，生下了皇孙司马。有一天夜里，皇宫中失火了，晋武帝登上楼观望。司马当时只有五岁", "把才人谢玖赐给太子，生下了皇孙司马遹。有一天夜里，皇宫中失火了，晋武帝登上楼观望。司马遹当时只有五岁"],
+        ["晋武帝从此认为司马很不一般。晋武帝曾经当着群臣称赞司马像晋宣帝，所以天下的人都归心敬慕司马。晋武帝知道太子没有才能，但是凭借司马的聪明才智", "晋武帝从此认为司马遹很不一般。晋武帝曾经当着群臣称赞司马遹像晋宣帝，所以天下的人都归心敬慕司马遹。晋武帝知道太子没有才能，但是凭借司马遹的聪明才智"],
+        ["党管皇帝的亲兵。晋武帝为了皇孙司马，以很高的标准挑选他身边的僚属与辅佐。散骑常侍刘志向与操守高洁清廉，因此被任命为广陵王司马的老师。", "掌管皇帝的亲兵。晋武帝为了皇孙司马遹，以很高的标准挑选他身边的僚属与辅佐。散骑常侍刘寔志向与操守高洁清廉，因此被任命为广陵王司马遹的老师。"],
+        ["刘看到当时的风气是喜好趋附", "刘寔看到当时的风气是喜好趋附"],
+        ["然后就能渡过河去。", "然后就能渡过河去。”"],
+        ["那么忧虑与责任也还是在陛下。", "那么忧虑与责任也还是在陛下。”"],
+        ["那么下面巩固上面也就安定了。", "那么下面巩固上面也就安定了。”"],
+        ["就没有地方逃避奖赏与惩治的处理了。", "就没有地方逃避奖赏与惩治的处理了。”"],
+        ["也不知该由谁来承担责任。", "也不知该由谁来承担责任。”"],
+        ["使得后人足以得到帮助。", "使得后人足以得到帮助。”"]
+      ]
+    },
+    "tj_v082_b02": {
+      "eraLabel": "晋惠帝永熙元年",
+      "title": "晋武帝崩于含章殿、惠帝即位改元永熙与杨骏独揽顾命逼走汝南王亮",
+      "shortTitle": "武帝崩逝·杨骏专政",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "荥阳", "resolvedCoord": [113.38, 34.79], "status": "verified" },
+        { "name": "弘农", "resolvedCoord": [110.9, 34.58], "status": "verified" },
+        { "name": "河内", "resolvedCoord": [113.24, 35.22], "status": "verified" },
+        { "name": "平阳", "resolvedCoord": [111.521, 36.081], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b02_luoyang",
+          "label": "武帝崩骏篡顾命",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "杨骏独侍武帝疾而匿亮辅政诏，夏四月武帝崩于含章殿，惠帝立，骏居中专政。"
+        },
+        {
+          "id": "patch_v082_b02_xuchang",
+          "label": "亮避骏夜奔许昌",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "许昌",
+          "radiusKm": 40,
+          "note": "汝南王司马亮畏杨骏不敢临丧，石鉴拒发陵兵讨亮，亮夜驰赴许昌乃得免。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "许昌",
+          "label": "司马亮夜驰许昌"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "弘农",
+          "toPlace": "洛阳",
+          "label": "弘农杨氏入掌宫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["司空、侍中、尚书令卫的儿子卫宣", "司空、侍中、尚书令卫瓘的儿子卫宣"],
+        ["杨骏憎恨卫，就想", "杨骏憎恨卫瓘，就想"],
+        ["卫知道了这件事以后", "卫瓘知道了这件事以后"],
+        ["晋升卫为太保，以阳公的身份回到家里。", "晋升卫瓘为太保，以菑阳公的身份回到家里。"],
+        ["[5]三月，甲子（初五），任命右光禄大夫石鉴为司空。", "[5]三月甲子（初五），朝廷任命右光禄大夫石鉴担任司空一职。"],
+        ["中书监华非常害怕", "中书监华廙非常害怕"],
+        ["进入昏迷装态", "进入昏迷状态"],
+        ["皇后召来华以及中书令何劭", "皇后召来华廙以及中书令何劭"],
+        ["皇后当着华、何劭的面", "皇后当着华廙、何劭的面"],
+        ["华是华歆的孙子。", "华廙是华歆的孙子。"],
+        ["杨骏异学恐惧", "杨骏异常恐惧"]
+      ]
+    },
+    "tj_v082_b03": {
+      "eraLabel": "晋惠帝永熙元年",
+      "title": "葬晋武帝于峻阳陵、杨骏拜太傅滥赏失众与立太子遹、刘渊督五部",
+      "shortTitle": "立太子遹·刘渊督五部",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "冯翊", "resolvedCoord": [109.94, 34.8], "status": "verified" },
+        { "name": "太原", "resolvedCoord": [112.551, 37.871], "status": "verified" },
+        { "name": "离石", "resolvedCoord": [111.15, 37.52], "status": "verified" },
+        { "name": "陇西", "resolvedCoord": [103.861, 35.381], "status": "verified" },
+        { "name": "广陵", "resolvedCoord": [119.41, 32.41], "status": "verified" },
+        { "name": "襄阳", "resolvedCoord": [112.14, 32.01], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b03_luoyang",
+          "label": "骏拜太傅立太子",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "五月葬武帝于峻阳陵，杨骏拜太傅录朝政而滥赏失众；八月立广陵王遹为皇太子，置六傅。"
+        },
+        {
+          "id": "patch_v082_b03_lishi",
+          "label": "刘渊督匈奴五部",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "离石",
+          "radiusKm": 40,
+          "note": "晋廷拜刘渊为建威将军、匈奴五部大都督；王彰亦避杨骏司马之辟。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "离石",
+          "toPlace": "洛阳",
+          "label": "王彰避辟辞司马"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "冯翊",
+          "toPlace": "洛阳",
+          "label": "孙楚致书规杨骏"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["皇帝看过之后，吴送给太后", "皇帝看过之后，呈送给太后"],
+        ["立广陵王司马为皇太子", "立广陵王司马遹为皇太子"],
+        ["皇太子朴质而在古风", "皇太子淳朴而有古风"],
+        ["和峤跟随太子司马入朝", "和峤跟随太子司马遹入朝"],
+        ["[8]冬季，十月，辛酉（初六），任命石鉴为太尉，陇西王司马泰为司空。", "[8]冬季十月辛酉（初六），朝廷任命石鉴担任太尉，改任陇西王司马泰担任司空。"],
+        ["[9]任命刘渊为建威将军、匈奴五部大都督。", "[9]朝廷任命刘渊担任建威将军，兼任匈奴五部大都督。"]
+      ]
+    },
+    "tj_v082_b04": {
+      "eraLabel": "晋惠帝元康元年",
+      "title": "贾南风联楚王玮政变诛杨骏三族、废杨太后为庶人与亮瓘辅政改元元康",
+      "shortTitle": "贾后政变·诛灭杨骏",
+      "persons": [
+        {
+          "personId": "zhao_taihou",
+          "excludeForms": ["赵太后"],
+          "roleInBeat": "西汉成帝赵皇后（非战国赵威后）"
+        }
+      ],
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "扬州", "resolvedCoord": [117.28, 31.25], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "渤海", "resolvedCoord": [116.86, 38.3], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "东平", "resolvedCoord": [116.57, 35.93], "status": "verified" },
+        { "name": "下邳", "resolvedCoord": [117.95, 34.08], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b04_luoyang",
+          "label": "贾后政变诛杨骏",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "三月辛卯贾后联孟观、李肇、楚王玮与东安公繇政变，诛杨骏并夷三族，废杨太后于金墉城，改元元康。"
+        },
+        {
+          "id": "patch_v082_b04_xuchang",
+          "label": "亮归洛录尚书事",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "许昌",
+          "radiusKm": 38,
+          "note": "壬寅征汝南王司马亮为太宰，与太保卫瓘同录尚书事辅政。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "荆州",
+          "toPlace": "洛阳",
+          "label": "楚王玮率兵入朝"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "扬州",
+          "toPlace": "洛阳",
+          "label": "淮南王允入朝助"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "亮奉诏入朝辅政"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["荀勖、冯、杨珧以及嫔纪赵粲", "荀勖、冯紞、杨珧以及充华赵粲"],
+        ["驻兵守卫毅中", "驻兵守卫殿中"],
+        ["遇到右军将军裴，他问裴杨骏在哪里，裴欺骗他说", "遇到右军将军裴頠，他问裴頠杨骏在哪里，裴頠欺骗他说"],
+        ["裴说：“应该去廷尉。”刘豫听从裴的话，就把士兵托付给裴，他就走了。不久，命令裴代替刘豫兼任左军将军，驻守万春门。裴是裴秀的儿子。", "裴頠说：“应该去廷尉。”刘豫听从裴頠的话，就把士兵托付给裴頠，他就走了。不久，命令裴頠代替刘豫兼任左军将军，驻守万春门。裴頠是裴秀的儿子。"],
+        ["诏命怒免了他的妻子庞氏的性命，以安尉太后之心。", "诏命赦免了他的妻子庞氏的性命，以安慰太后之心。"],
+        ["庞氏监刑的时候", "庞氏临刑的时候"],
+        ["有半机构拘捕了杨骏的下属官吏", "有关机构拘捕了杨骏的下属官吏"],
+        ["与太保卫都任录尚书事", "与太保卫瓘都任录尚书事"],
+        ["东平五司马为抚军大将军", "东平王司马楙为抚军大将军"],
+        ["司马是司马望的儿子。", "司马楙是司马望的儿子。"]
+      ]
+    },
+    "tj_v082_b05": {
+      "eraLabel": "晋惠帝元康元年",
+      "title": "楚王玮奉密诏杀司马亮卫瓘旋被诛、贾后专朝任张华裴頠与分置江州",
+      "shortTitle": "玮杀亮瓘·贾后专朝",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "带方", "resolvedCoord": [125.75, 38.45], "status": "verified" },
+        { "name": "豫章", "resolvedCoord": [115.891, 28.681], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "武昌", "resolvedCoord": [114.891, 30.391], "status": "verified" },
+        { "name": "扬州", "resolvedCoord": [117.28, 31.25], "status": "verified" },
+        { "name": "东海", "resolvedCoord": [118.35, 34.62], "status": "verified" },
+        { "name": "陇西", "resolvedCoord": [103.861, 35.381], "status": "verified" },
+        { "name": "中山", "resolvedCoord": [114.197, 38.328], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b05_luoyang",
+          "label": "玮诛亮瓘旋伏诛",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "六月贾后使帝密诏楚王玮杀司马亮、卫瓘，张华随即遣王宫持驺虞幡解兵并斩玮，贾后专朝任张华、裴頠。"
+        },
+        {
+          "id": "patch_v082_b05_yuzhang",
+          "label": "分荆扬十郡置江",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "豫章",
+          "radiusKm": 42,
+          "note": "秋七月分荆州三郡、扬州七郡合十郡新置江州。"
+        },
+        {
+          "id": "patch_v082_b05_daifang",
+          "label": "东安王繇徙带方",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "带方",
+          "radiusKm": 36,
+          "note": "东安王司马繇谋废贾后，为兄司马澹所谮，废徙带方。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "带方",
+          "label": "司马繇废徙带方"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "荆州",
+          "toPlace": "豫章",
+          "label": "割荆郡并置江州"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "扬州",
+          "toPlace": "豫章",
+          "label": "割扬七郡隶江州"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["可卫将军郭彰", "右卫将军郭彰"],
+        ["被废黜迁徒到带方县", "被废黜迁徙到带方县"],
+        ["沛国人刘、周恢", "沛国人刘瓌、周恢"],
+        ["颖川人陈、高阳人许猛", "颍川人陈眕、高阳人许猛"],
+        ["号答二十四友", "号称二十四友"],
+        ["太宰司马亮、太保卫，由于楚王司马玮", "太宰司马亮、太保卫瓘，由于楚王司马玮"],
+        ["司马亮又和卫在一起密谋", "司马亮又和卫瓘在一起密谋"],
+        ["卫厌恶他变化无常", "卫瓘厌恶他变化无常"],
+        ["诬陷司马亮和卫，说他们", "诬陷司马亮和卫瓘，说他们"],
+        ["贾皇后平时就怨恨卫，而且担心司马亮与卫执掌朝政", "贾皇后平时就怨恨卫瓘，而且担心司马亮与卫瓘执掌朝政"],
+        ["赐予司马纬，诏书说", "赐予司马玮，诏书说"],
+        ["免去司马亮及卫的官职", "免去司马亮及卫瓘的官职"],
+        ["司马亮与卫，暗中图谋不轨之事", "司马亮与卫瓘，暗中图谋不轨之事"],
+        ["司马亮、卫的下属官吏", "司马亮、卫瓘的下属官吏"],
+        ["包围了司马亮的住宏，让侍中、清河王司马遐去逮捕卫。", "包围了司马亮的住处，让侍中、清河王司马遐去逮捕卫瓘。"],
+        ["和他的长子司矩一起被处死", "和他的世子司马矩一起被处死"],
+        ["卫的手下人也怀疑", "卫瓘的手下人也怀疑"],
+        ["请求卫抵抗", "请求卫瓘抵抗"],
+        ["但是卫不听从劝告。当初，卫任司空的时候", "但是卫瓘不听从劝告。当初，卫瓘任司空的时候"],
+        ["卫斥责并且赶走了他", "卫瓘斥责并且赶走了他"],
+        ["自作主张杀了卫及其子孙一共九人", "自作主张杀了卫瓘及其子孙一共九人"],
+        ["楚王已经杀了司马亮和卫，天子的威势权力", "楚王已经杀了司马亮和卫瓘，天子的威势权力"],
+        ["司马玮监死以前", "司马玮临死以前"],
+        ["卫的女儿写信给国中的大臣说", "卫瓘的女儿写信给国中的大臣说"],
+        ["卫立即奉送了印音绶带", "卫瓘立即奉送了印章绶带"],
+        ["只是免去卫的官职", "只是免去卫瓘的官职"],
+        ["擅自拘捕了卫父子及孙子", "擅自拘捕了卫瓘父子及孙子"],
+        ["封卫为兰陵群公", "封卫瓘为兰陵郡公"],
+        ["就去询问裴的意见，裴赞成这个决定。于是就任命张华为侍中、中书监，裴任侍中。", "就去询问裴頠的意见，裴頠赞成这个决定。于是就任命张华为侍中、中书监，裴頠任侍中。"],
+        ["弥祉缝合朝政中的过失", "弥补缝合朝政中的过失"],
+        ["贾模与张华、裴同心合力", "贾模与张华、裴頠同心合力"],
+        ["[7]辛丑（二十一日），征召征西大将军、梁王司马肜为卫将军、录尚书事。", "[7]辛丑（二十一日），朝廷征召征西大将军、梁王司马肜回京担任卫将军并兼任录尚书事。"]
+      ]
+    },
+    "tj_v082_b06": {
+      "eraLabel": "晋惠帝元康二年",
+      "title": "贾后绝膳害故杨太后于金墉城并覆殡厌劾与八月大赦",
+      "shortTitle": "杨太后绝膳崩",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "弘农", "resolvedCoord": [110.9, 34.58], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "襄阳", "resolvedCoord": [112.14, 32.01], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b06_luoyang",
+          "label": "金墉城害杨太后",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "二月己酉故杨太后绝膳八日卒于金墉城，贾后覆而殡之并施厌劾。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "弘农",
+          "label": "太后崩弘农族灭"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["在金墉去世", "在金墉城去世"]
+      ]
+    },
+    "tj_v082_b07": {
+      "eraLabel": "晋惠帝元康三年",
+      "title": "弘农夏雨雹、鲜卑宇文莫槐被杀弟普拨立与拓跋绰卒弗立",
+      "shortTitle": "宇文普拨·拓跋弗立",
+      "places": [
+        { "name": "弘农", "resolvedCoord": [110.9, 34.58], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "盛乐", "resolvedCoord": [111.77, 40.4], "status": "verified" },
+        { "name": "平城", "resolvedCoord": [113.301, 40.081], "status": "verified" },
+        { "name": "辽西", "resolvedCoord": [119.55, 40.25], "status": "verified" },
+        { "name": "辽东", "resolvedCoord": [123.171, 41.271], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b07_liaodong",
+          "label": "宇文莫槐死普拨",
+          "fromFaction": "宇文鲜卑",
+          "toFaction": "宇文鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 42,
+          "note": "鲜卑宇文莫槐为其下所杀，弟宇文普拨继立。"
+        },
+        {
+          "id": "patch_v082_b07_shengle",
+          "label": "拓跋绰卒弗继立",
+          "fromFaction": "拓跋鲜卑",
+          "toFaction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "盛乐",
+          "radiusKm": 42,
+          "note": "拓跋鲜卑首领绰卒，弗继立。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "宇文鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "辽东",
+          "toPlace": "辽西",
+          "label": "宇文部塞外易主"
+        },
+        {
+          "faction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "盛乐",
+          "toPlace": "平城",
+          "label": "拓跋部南牧代北"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": []
+    },
+    "tj_v082_b08": {
+      "eraLabel": "晋惠帝元康四年",
+      "title": "匈奴郝散攻上党降被杀、傅咸卒、慕容廆徙居大棘城与拓跋禄官立",
+      "shortTitle": "郝散反上党·廆徙棘城",
+      "places": [
+        { "name": "上党", "resolvedCoord": [113.111, 36.191], "status": "verified" },
+        { "name": "河东", "resolvedCoord": [110.88, 35.02], "status": "verified" },
+        { "name": "冯翊", "resolvedCoord": [109.94, 34.8], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "辽西", "resolvedCoord": [119.55, 40.25], "status": "verified" },
+        { "name": "棘城", "resolvedCoord": [121.241, 41.531], "status": "verified" },
+        { "name": "盛乐", "resolvedCoord": [111.77, 40.4], "status": "verified" },
+        { "name": "晋阳", "resolvedCoord": [112.551, 37.871], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b08_shangdang",
+          "label": "郝散反攻破上党",
+          "fromFaction": "西晋",
+          "toFaction": "匈奴",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "上党",
+          "radiusKm": 40,
+          "note": "夏五月匈奴郝散反攻上党杀长吏，八月率众经河东至冯翊降而被杀。"
+        },
+        {
+          "id": "patch_v082_b08_jicheng",
+          "label": "慕容廆定都棘城",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "棘城",
+          "radiusKm": 44,
+          "note": "慕容廆自徒河青山徙居大棘城，始立城郭重农桑。"
+        },
+        {
+          "id": "patch_v082_b08_shengle",
+          "label": "拓跋禄官继位立",
+          "fromFaction": "拓跋鲜卑",
+          "toFaction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "盛乐",
+          "radiusKm": 40,
+          "note": "拓跋弗卒，叔父禄官继立。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#8c6239",
+          "fromPlace": "上党",
+          "toPlace": "冯翊",
+          "label": "郝散西走冯翊死"
+        },
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "辽西",
+          "toPlace": "棘城",
+          "label": "廆自青山徙棘城"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "河东",
+          "toPlace": "冯翊",
+          "label": "渡河受降旋戮之"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["[1]春季，正月，丁酉（初一），安昌元公石鉴去世。", "[1]春季正月初一丁酉日，安昌元公石鉴去世。"],
+        ["[5]慕容迁移到大棘城居住。", "[5]慕容廆迁移到大棘城居住。"]
+      ]
+    },
+    "tj_v082_b09": {
+      "eraLabel": "晋惠帝元康五年",
+      "title": "六州大水、洛阳武库火焚二百万器械与拓跋禄官分国三部招纳晋人",
+      "shortTitle": "武库大火·拓跋三分部",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "东海", "resolvedCoord": [118.35, 34.62], "status": "verified" },
+        { "name": "上谷", "resolvedCoord": [115.65, 40.32], "status": "verified" },
+        { "name": "代郡", "resolvedCoord": [114.7, 39.88], "status": "verified" },
+        { "name": "平城", "resolvedCoord": [113.301, 40.081], "status": "verified" },
+        { "name": "盛乐", "resolvedCoord": [111.77, 40.4], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b09_luoyang",
+          "label": "武库火焚累代宝",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 42,
+          "note": "冬十月洛阳武库火，焚累代之宝及二百万人器械，十二月新作武库大调兵器。"
+        },
+        {
+          "id": "patch_v082_b09_shengle",
+          "label": "拓跋禄官分三部",
+          "fromFaction": "拓跋鲜卑",
+          "toFaction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "盛乐",
+          "radiusKm": 46,
+          "note": "拓跋禄官分国为三部：自统上谷北濡源西、猗㐌统代郡参合陂北、猗卢统盛乐故城，卫操等归附。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "平城",
+          "toPlace": "盛乐",
+          "label": "卫操北依拓跋部"
+        },
+        {
+          "faction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "盛乐",
+          "toPlace": "上谷",
+          "label": "三部联统拓塞北"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["[1]夏季，六月，东海下雹子，深五寸。", "[1]夏季六月，东海郡降下冰雹，地面厚达五寸。"],
+        ["[2]荆、扬、兖、豫、青、徐六州洪水泛滥。", "[2]荆州、扬州、兖州、豫州、青州与徐州六个州发生大水灾。"],
+        ["[3]冬季，十月，武器库发生了火灾。焚毁了历代的珍贵之物以及供二百万人使用的器具、兵器等。十二月，丙戌（初一），建造新的武器库，大量地调运兵器。", "[3]冬季十月，洛阳武器库突遭大火，历代珍藏的宝物以及足以装备二百万军队的兵甲器械均被焚毁。同年十二月丙戌（初一），朝廷重修武库并大规模征调军械。"],
+        ["儿子拓跋猗统领", "儿子拓跋猗㐌统领"],
+        ["派猗的弟弟拓跋猗卢统领", "派猗㐌的弟弟拓跋猗卢统领"],
+        ["劝说猗、猗卢招纳晋人。猗很喜欢他们", "劝说猗㐌、猗卢招纳晋人。猗㐌很喜欢他们"]
+      ]
+    },
+    "tj_v082_b10": {
+      "eraLabel": "晋惠帝元康六年",
+      "title": "郝度元联氐羌反、齐万年称帝围泾阳、周处出征与杨茂搜还保仇池",
+      "shortTitle": "齐万年反·茂搜保仇池",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "冯翊", "resolvedCoord": [109.94, 34.8], "status": "verified" },
+        { "name": "北地", "resolvedCoord": [107.64, 35.71], "status": "verified" },
+        { "name": "泾阳", "resolvedCoord": [106.58, 35.56], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "略阳", "resolvedCoord": [105.76, 34.95], "status": "verified" },
+        { "name": "仇池", "resolvedCoord": [105.6, 33.75], "status": "verified" },
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "汉中", "resolvedCoord": [107.021, 33.071], "status": "verified" },
+        { "name": "高密", "resolvedCoord": [119.53, 36.32], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b10_jingyang",
+          "label": "齐万年围攻泾阳",
+          "fromFaction": "西晋",
+          "toFaction": "氐羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "泾阳",
+          "radiusKm": 44,
+          "note": "秋八月解系为郝度元所败，秦雍氐羌悉反，立氐帅齐万年为帝而围泾阳，诏周处讨之。"
+        },
+        {
+          "id": "patch_v082_b10_chouchi",
+          "label": "茂搜率部保仇池",
+          "fromFaction": "氐羌",
+          "toFaction": "氐羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "仇池",
+          "radiusKm": 38,
+          "note": "十二月清水氐杨茂搜避齐万年之乱，自略阳帅部落四千家还保仇池，世据之。"
+        },
+        {
+          "id": "patch_v082_b10_luoyang",
+          "label": "伦秀交贾怨华頠",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 40,
+          "note": "赵王伦与孙秀自关中征还，深交贾郭而谋录尚书事，为张华、裴頠所拒，遂生怨隙。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "北地",
+          "toPlace": "泾阳",
+          "label": "度元万年攻泾阳"
+        },
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "略阳",
+          "toPlace": "仇池",
+          "label": "茂搜避乱保仇池"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "赵王伦征还入洛"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "成都",
+          "toPlace": "长安",
+          "label": "梁益调兵粮援雍"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["任命中书临张华为司空", "任命中书监张华为司空"],
+        ["[3]夏季，郝散的弟弟郝度元与冯翊、北地的马兰羌人、卢水胡人一起造反，杀了北地太守张损，打败了冯翊太守欧阳建。", "[3]这一年夏季，郝散的弟弟郝度元联合冯翊、北地的马兰羌人与卢水胡人共同起兵叛乱，杀死了北地太守张损，并击败了冯翊太守欧阳建。"],
+        ["解系他的弟弟、御史中丞解结", "解系和他的弟弟、御史中丞解结"],
+        ["张华、裴很坚决地不同意，司马伦、孙秀从此就憎恨张华和裴了。", "张华、裴頠很坚决地不同意，司马伦、孙秀从此就憎恨张华和裴頠了。"],
+        ["冬季，十一月，皇帝下诏任命周处为建威将军", "冬季，十月，皇帝下诏任命周处为建威将军"],
+        ["巴西人赵为益州刺史", "巴西人赵廞为益州刺史"]
+      ]
+    },
+    "tj_v082_b11": {
+      "eraLabel": "晋惠帝元康七年",
+      "title": "周处孤军战死六陌、雍秦旱疫、名士清谈与裴頠著《崇有论》、猗㐌巡漠",
+      "shortTitle": "周处殉国·裴頠崇有",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "好畤", "resolvedCoord": [108.28, 34.53], "status": "verified" },
+        { "name": "泾阳", "resolvedCoord": [106.58, 35.56], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "陈仓", "resolvedCoord": [107.3, 34.36], "status": "verified" },
+        { "name": "秦州", "resolvedCoord": [105.721, 34.581], "status": "verified" },
+        { "name": "南阳", "resolvedCoord": [112.531, 33.001], "status": "verified" },
+        { "name": "代郡", "resolvedCoord": [114.7, 39.88], "status": "verified" },
+        { "name": "云中", "resolvedCoord": [111.201, 40.251], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b11_haozhi",
+          "label": "周处孤军殉六陌",
+          "fromFaction": "西晋",
+          "toFaction": "氐羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "好畤",
+          "radiusKm": 42,
+          "note": "春正月癸丑梁王肜、夏侯骏逼周处以五千兵击齐万年于六陌，救兵不至，处力战而死。"
+        },
+        {
+          "id": "patch_v082_b11_luoyang",
+          "label": "清谈兴而崇有论",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "王戎为司徒，王衍、乐广尚清谈而士流放诞，裴頠著《崇有论》救弊而莫能挽。"
+        },
+        {
+          "id": "patch_v082_b11_yunzhong",
+          "label": "猗㐌西略降卅国",
+          "fromFaction": "拓跋鲜卑",
+          "toFaction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "云中",
+          "radiusKm": 44,
+          "note": "拓跋猗㐌度漠北巡，西略诸国，积五岁而降附者三十余国。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "泾阳",
+          "toPlace": "好畤",
+          "label": "万年屯梁山六陌"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "好畤",
+          "label": "肜逼周处独进击"
+        },
+        {
+          "faction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "代郡",
+          "toPlace": "云中",
+          "label": "猗㐌北出西略部"
+        }
+      ],
+      "segmentReplacements": [
+        ["士行又亏矣。", "士行又亏矣。」"],
+        ["夫万物之有形者，虽生于无，", "「夫万物之有形者，虽生于无，"]
+      ],
+      "translationReplacements": [
+        ["[3]丁丑（疑误），京陵元公王浑去世。九月，任命尚书右仆射王戎为司徒，太子太师何劭为尚书左仆射。", "[3]丁丑日（日期疑有误），京陵元公王浑病逝。同年九月，朝廷改任尚书右仆射王戎担任司徒，并任命太子太师何劭兼任尚书左仆射。"],
+        ["他生性贪婪、吝啬、园林、田地遍天下", "他生性贪婪、吝啬，园林、田地遍天下"],
+        ["阮咸的侄子阮、泰山人胡毋辅之、陈国人谢鲲、城阳人王、新蔡人毕卓", "阮咸的侄子阮脩、泰山人胡毋辅之、陈国人谢鲲、城阳人王𡰥、新蔡人毕卓"],
+        ["明了事物的真象", "明了事物的真相"],
+        ["把虚浮放诞作当美好的行为，对自己的职务松懈荒废。裴撰写《崇有论》", "把虚浮放诞当作美好的行为，对自己的职务松懈荒废。裴頠撰写《崇有论》"],
+        ["于是看不治理天下的事务", "于是看轻治理天下的事务"],
+        ["士大夫的操行又被毁坏。", "士大夫的操行又被毁坏。”"],
+        ["裴的议论也不能有所救助。", "裴頠的议论也不能有所救助。"],
+        ["[4]拓跋猗越过沙漠以北去巡视", "[4]拓跋猗㐌越过沙漠以北去巡视"]
+      ]
+    },
+    "tj_v082_b12": {
+      "eraLabel": "晋惠帝元康八年",
+      "title": "五州大水、略阳巴氐李特兄弟率流民入蜀与孟观西征大破齐万年",
+      "shortTitle": "李特入蜀·孟观破羌",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "略阳", "resolvedCoord": [105.76, 34.95], "status": "verified" },
+        { "name": "汉中", "resolvedCoord": [107.021, 33.071], "status": "verified" },
+        { "name": "剑阁", "resolvedCoord": [105.53, 32.21], "status": "verified" },
+        { "name": "巴西", "resolvedCoord": [105.96, 31.58], "status": "verified" },
+        { "name": "宕渠", "resolvedCoord": [106.95, 30.85], "status": "verified" },
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "泾阳", "resolvedCoord": [106.58, 35.56], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v082_b12_jiange",
+          "label": "巴氐流民入剑阁",
+          "fromFaction": "西晋",
+          "toFaction": "氐羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "剑阁",
+          "radiusKm": 42,
+          "note": "关中荐饥，巴氐李特兄弟随数万家流民至汉中，贿侍御史李苾越剑阁散入梁益。"
+        },
+        {
+          "id": "patch_v082_b12_jingyang",
+          "label": "孟观连战破氐羌",
+          "fromFaction": "氐羌",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "泾阳",
+          "radiusKm": 44,
+          "note": "张华、陈准荐孟观讨齐万年，观身当矢石，大战十数皆破之。"
+        },
+        {
+          "id": "patch_v082_b12_luoyang",
+          "label": "华准荐观定关中",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 40,
+          "note": "赵王伦、梁王肜师老无功，张华与陈准荐孟观代之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "略阳",
+          "toPlace": "汉中",
+          "label": "李特随流民就谷"
+        },
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "汉中",
+          "toPlace": "剑阁",
+          "label": "贿李苾度剑阁入"
+        },
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "剑阁",
+          "toPlace": "成都",
+          "label": "流民散入梁益州"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "泾阳",
+          "label": "孟观西征破万年"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["[2]秋季，九月，荆、豫、徐、扬、冀五州闹大水灾。", "[2]秋季九月，荆州、豫州、徐州、扬州与冀州五个州郡发生严重水患。"],
+        ["[3]当初，张鲁在汉中，人李氏从巴西宕渠去依附张鲁。", "[3]当初，张鲁在汉中，賨人李氏从巴西宕渠去依附张鲁。"],
+        ["派遗侍御史李持符节慰劳", "派遣侍御史李苾持符节慰劳"],
+        ["李到了汉中，接受了流民的贿赂", "李苾到了汉中，接受了流民的贿赂"],
+        ["听从了李的意见。", "听从了李苾的意见。"]
+      ]
+    }
+  }
+}

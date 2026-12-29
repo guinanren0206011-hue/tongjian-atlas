@@ -90,6 +90,12 @@
     [74, 238, 245],
     [75, 246, 252],
     [76, 253, 255],
+    [77, 256, 261],
+    [78, 262, 264],
+    [79, 265, 272],
+    [80, 273, 279],
+    [81, 280, 288],
+    [82, 289, 298],
   ];
 
   function resolveVolFromYear(y) {
@@ -211,11 +217,24 @@
       if (assetVersions['data/tongjian/persons_sanguo.json']) {
         appendJsonPreload('data/tongjian/persons_sanguo.json', assetVersions);
       }
-    } else if (initVol >= 70) {
+    } else if (initVol >= 70 && initVol <= 76) {
       if (assetVersions['data/tongjian/persons_sanguo.json']) {
         appendJsonPreload('data/tongjian/persons_sanguo.json', assetVersions);
       } else if (assetVersions['data/tongjian/persons_donghan.json']) {
         appendJsonPreload('data/tongjian/persons_donghan.json', assetVersions);
+      }
+    } else if (initVol >= 77 && initVol <= 80) {
+      if (assetVersions['data/tongjian/persons_sanguo.json']) {
+        appendJsonPreload('data/tongjian/persons_sanguo.json', assetVersions);
+      }
+      if (assetVersions['data/tongjian/persons_jinchao.json']) {
+        appendJsonPreload('data/tongjian/persons_jinchao.json', assetVersions);
+      }
+    } else if (initVol >= 81) {
+      if (assetVersions['data/tongjian/persons_jinchao.json']) {
+        appendJsonPreload('data/tongjian/persons_jinchao.json', assetVersions);
+      } else if (assetVersions['data/tongjian/persons_sanguo.json']) {
+        appendJsonPreload('data/tongjian/persons_sanguo.json', assetVersions);
       }
     }
   }

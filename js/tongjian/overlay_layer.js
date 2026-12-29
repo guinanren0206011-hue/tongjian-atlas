@@ -114,6 +114,8 @@
       wuhuan: '#7d6b52',
       nanzhong: '#5b7a5e',
       gaogouli: '#5b6e82',
+      xijin: '#a0683f',
+      murong_xianbei: '#6d7d5e',
     },
     CATALOG_TINTS
   );
@@ -170,6 +172,10 @@
       西域长史府: LOCAL_FACTION_TINTS.caowei,
       高句丽: LOCAL_FACTION_TINTS.gaogouli,
       高句骊: LOCAL_FACTION_TINTS.gaogouli,
+      西晋: LOCAL_FACTION_TINTS.xijin,
+      晋: LOCAL_FACTION_TINTS.xijin,
+      慕容鲜卑: LOCAL_FACTION_TINTS.murong_xianbei,
+      慕容廆: LOCAL_FACTION_TINTS.murong_xianbei,
       山越: '#5a7856',
       刘焉: LOCAL_FACTION_TINTS.liuzhang,
       刘璋: LOCAL_FACTION_TINTS.liuzhang,

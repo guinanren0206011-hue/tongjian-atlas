@@ -3122,10 +3122,35 @@ function main() {
       ['data/tongjian/persons_sanguo.json'],
       'Vol 70 must route to [sanguo]'
     );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(76),
+      ['data/tongjian/persons_sanguo.json'],
+      'Vol 76 must route to [sanguo]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(77),
+      ['data/tongjian/persons_sanguo.json', 'data/tongjian/persons_jinchao.json'],
+      'Vol 77 must route to [sanguo, jinchao]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(80),
+      ['data/tongjian/persons_sanguo.json', 'data/tongjian/persons_jinchao.json'],
+      'Vol 80 must route to [sanguo, jinchao]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(81),
+      ['data/tongjian/persons_jinchao.json'],
+      'Vol 81 must route to [jinchao]'
+    );
     assert.strictEqual(Faction.normalizeFactionId('魏', 220), 'caowei', 'AD 220 魏 must resolve to caowei');
     assert.strictEqual(Faction.normalizeFactionId('魏', -353), 'wei', '353 BC 魏 must stay Warring States wei');
     assert.strictEqual(Faction.normalizeFactionId('西域长史府', 222), 'caowei', 'AD 222 西域长史府 must resolve to caowei');
     assert.strictEqual(Faction.normalizeFactionId('西域长史府', 124), 'donghan', 'AD 124 西域长史府 must stay donghan');
+    assert.strictEqual(Faction.normalizeFactionId('西域长史府', 265), 'xijin', 'AD 265 西域长史府 must resolve to xijin');
+    assert.strictEqual(Faction.normalizeFactionId('晋', 265), 'xijin', 'AD 265 晋 must resolve to xijin');
+    assert.strictEqual(Faction.normalizeFactionId('西晋', 280), 'xijin', '西晋 must resolve to xijin');
+    assert.strictEqual(Faction.normalizeFactionId('慕容鲜卑', 285), 'murong_xianbei', '慕容鲜卑 must resolve to murong_xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('秃发鲜卑', 279), 'xianbei', '秃发鲜卑 must resolve to xianbei');
     assert.strictEqual(Faction.normalizeFactionId('马腾、韩遂', 208), 'mateng_hansui', '马腾、韩遂 must resolve to mateng_hansui');
     assert.strictEqual(Faction.normalizeFactionId('士燮', 208), 'shixie', '士燮 must resolve to shixie');
     assert.strictEqual(Faction.normalizeFactionId('吴', 229), 'sunwu', 'AD 229 吴 must resolve to sunwu');
@@ -3133,6 +3158,11 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('公孙渊', 238), 'gongsun_liaodong', '公孙渊 must resolve to gongsun_liaodong');
     assert.strictEqual(Faction.normalizeFactionId('燕', 237), 'gongsun_liaodong', 'AD 237 燕 must resolve to gongsun_liaodong');
     assert.strictEqual(Faction.normalizeFactionId('燕', -284), 'yan', '284 BC 燕 must stay Warring States yan');
+    const xijin280 = Faction.buildGenealogyTimeline({ genealogyKey: 'xijin', currentYear: 280 });
+    assert.strictEqual(xijin280.length, 4, 'xijin genealogy must include all 4 Western Jin emperors');
+    assert(xijin280.some((m) => m.isCurrent && m.name.includes('晋武帝')), 'xijin 280 must highlight 晋武帝');
+    const xijin291 = Faction.buildGenealogyTimeline({ genealogyKey: 'xijin', currentYear: 291 });
+    assert(xijin291.some((m) => m.isCurrent && m.name.includes('晋惠帝')), 'xijin 291 must highlight 晋惠帝');
 
     const xunKuangClan = Graph.buildLineageTreeLayout('xun_kuang', personById, 'clan');
     const xunYueNode = xunKuangClan.nodes.find((n) => n.personId === 'xun_yue');
@@ -3471,7 +3501,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 5-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 76-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 6-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 82-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

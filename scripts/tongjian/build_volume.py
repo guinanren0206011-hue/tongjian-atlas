@@ -1194,6 +1194,53 @@ def _parse_annalistic_year_heading(heading: str) -> Tuple[bool, Optional[int], s
     return True, yr, m.group(1)
 
 
+def _parse_zh_ordinal_year(year_text: str) -> Optional[int]:
+    """Parse Chinese reign-year ordinal suffix (e.g. '元年'->1, '八年'->8, '二十三年'->23)."""
+    m = re.search(r"([元一二三四五六七八九十廿卅]+)年$", (year_text or "").strip())
+    if not m:
+        return None
+    raw = m.group(1)
+    if raw == "元":
+        return 1
+    dmap = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    if raw in dmap:
+        return dmap[raw]
+    if raw == "十":
+        return 10
+    if raw.startswith("十") and len(raw) == 2 and raw[1] in dmap:
+        return 10 + dmap[raw[1]]
+    if raw.startswith("廿"):
+        return 20 + (dmap[raw[1]] if len(raw) == 2 and raw[1] in dmap else 0)
+    if raw.startswith("卅"):
+        return 30 + (dmap[raw[1]] if len(raw) == 2 and raw[1] in dmap else 0)
+    if "十" in raw:
+        parts = raw.split("十", 1)
+        tens = dmap.get(parts[0])
+        ones = 0 if not parts[1] else dmap.get(parts[1])
+        if tens is not None and ones is not None:
+            return tens * 10 + ones
+    return None
+
+
+def _is_bare_sequential_year_para(
+    para: Dict[str, Any], prev_year: Optional[int], prev_ordinal: Optional[int]
+) -> Tuple[bool, Optional[int], str]:
+    """Fallback when Wikisource omits the parenthetical date annotation on an ordinal year header like `八年`."""
+    if prev_year is None or prev_ordinal is None:
+        return False, None, ""
+    text_parts = [s["content"] for s in para["segments"] if s["type"] == "text"]
+    body = "".join(text_parts).strip()
+    if not body or len(body) > 10 or any(p in body for p in "。，；：？！「」『』①②③④⑤⑥⑦⑧⑨⑩"):
+        return False, None, ""
+    if not _YEAR_HEADER_TEXT_RE.match(body):
+        return False, None, ""
+    ordinal = _parse_zh_ordinal_year(body)
+    if ordinal is None or ordinal != prev_ordinal + 1:
+        return False, None, ""
+    inferred = 1 if prev_year == -1 else prev_year + 1
+    return True, inferred, body
+
+
 def group_passages_by_year(
     ws_paragraphs: List[Dict[str, Any]], volume_title: str = ""
 ) -> List[Dict[str, Any]]:
@@ -1246,6 +1293,7 @@ def group_passages_by_year(
     current_king = ""
     grouped: List[Dict[str, Any]] = []
     cur_bucket: Optional[Dict[str, Any]] = None
+    prev_ordinal: Optional[int] = None
 
     for para in ws_paragraphs:
         is_king, king_name = _is_king_reign_para(para)
@@ -1254,6 +1302,13 @@ def group_passages_by_year(
             continue
 
         is_yr, yr, yr_text, yr_note = _is_annalistic_year_para(para)
+        if not is_yr and cur_bucket is not None:
+            seq_ok, seq_yr, seq_text = _is_bare_sequential_year_para(
+                para, cur_bucket.get("year"), prev_ordinal
+            )
+            if seq_ok and seq_yr is not None:
+                is_yr, yr, yr_text, yr_note = True, seq_yr, seq_text, None
+
         if is_yr and yr is not None:
             era_label = _build_era_label(dynasty_prefix, current_king, yr_text)
             yr_disp = f"前{-yr}年" if yr < 0 else f"公元{yr}年"
@@ -1266,6 +1321,7 @@ def group_passages_by_year(
             if yr_note:
                 cur_bucket["segments"].append({"type": "hu_note", "content": yr_note})
             grouped.append(cur_bucket)
+            prev_ordinal = _parse_zh_ordinal_year(yr_text)
             continue
 
         if cur_bucket is not None:
@@ -1282,7 +1338,9 @@ _JY_EXPLICIT_MARKER_RE = re.compile(
     r"^(?:#{1,6}\s+|(?:\*\*|【)?(?:原文|古文|白话|译文|今译)(?:\*\*|】)?[:：]|>)",
     re.MULTILINE,
 )
-_JY_HEADER_PAREN_YEAR_RE = re.compile(r"[（(][^）)]*(?:前\s*\d+|公[元支年]\s*\d+)[^）)]*[）)]?(?:[/\\][A-Za-z0-9]+)?\s*$")
+_JY_HEADER_PAREN_YEAR_RE = re.compile(
+    r"(?:[（(][^）)]*(?:前\s*\d+|(?:公[元支年]|(?<=[子丑寅卯辰巳午未申酉戌亥、，,\s])元)\s*\d+)[^）)]*[）)]?|[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][、，,\s]+(?:前\s*\d+|公[元支年]\s*\d+)\s*年?[）)])(?:[/\\][A-Za-z0-9]+)?\s*$"
+)
 _JY_ERA_IN_HEADER_RE = re.compile(
     r"(?:[\u4e00-\u9fff]{1,2}纪[一二三四五六七八九十百]+\s+)?((?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,6})?[元一二三四五六七八九十廿卅]+年)"
 )

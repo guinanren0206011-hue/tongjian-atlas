@@ -88,6 +88,8 @@
     wuhuan: '#7d6b52',
     nanzhong: '#5b7a5e',
     gaogouli: '#5b6e82',
+    xijin: '#a0683f',
+    murong_xianbei: '#6d7d5e',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -137,6 +139,7 @@
     liuzhang: 'liuzhang',
     zhanglu: 'zhanglu',
     gongsun_liaodong: 'gongsun_liaodong',
+    xijin: 'xijin',
   });
 
   const CANONICAL_MAP_TITLES = Object.freeze({
@@ -190,6 +193,8 @@
     wuhuan: '乌桓',
     nanzhong: '南中',
     gaogouli: '高句丽',
+    xijin: '晋',
+    murong_xianbei: '慕容鲜卑',
   });
 
   const FACTION_ALIAS_TABLE = Object.freeze({
@@ -270,6 +275,8 @@
     '鲜卑（檀石槐）': 'xianbei',
     '鲜卑(檀石槐)': 'xianbei',
     檀石槐: 'xianbei',
+    秃发鲜卑: 'xianbei',
+    拓跋鲜卑: 'xianbei',
     xianbei: 'xianbei',
     黄巾: 'huangjin',
     黄巾军: 'huangjin',
@@ -359,6 +366,15 @@
     高句丽: 'gaogouli',
     高句骊: 'gaogouli',
     gaogouli: 'gaogouli',
+    西晋: 'xijin',
+    晋朝: 'xijin',
+    司马晋: 'xijin',
+    xijin: 'xijin',
+    xijin_rise: 'xijin',
+    慕容鲜卑: 'murong_xianbei',
+    慕容氏: 'murong_xianbei',
+    慕容廆: 'murong_xianbei',
+    murong_xianbei: 'murong_xianbei',
     三齐: 'qi',
     qin: 'qin',
     qin_state: 'qin',
@@ -666,6 +682,16 @@
         { key: '余善', name: '繇君丑 / 东越王余善', from: -135, to: -110, note: '汉初封繇君丑为越繇王、余善为东越王并治闽地；前111—前110年余善叛汉称帝被平，闽越内徙江淮' },
       ],
     },
+    xijin: {
+      prefix: '西晋',
+      label: '西晋帝系',
+      rulers: [
+        { key: '晋武帝', name: '晋武帝（司马炎）', from: 265, to: 290, note: '265年受魏禅建西晋，280年六路灭吴一统天下，史称太康之治' },
+        { key: '晋惠帝', name: '晋惠帝（司马衷）', from: 290, to: 306, note: '贾后乱政引发八王之乱，西晋由盛转衰' },
+        { key: '晋怀帝', name: '晋怀帝（司马炽）', from: 306, to: 313, note: '311年永嘉之乱洛阳陷落，为汉赵所掳遇害' },
+        { key: '晋愍帝', name: '晋愍帝（司马业）', from: 313, to: 316, note: '即位于长安，316年刘曜陷长安出降，西晋亡' },
+      ],
+    },
   });
 
   function getCatalogData() {
@@ -742,9 +768,11 @@
     const trimmed = rawTitle.trim();
     if (!trimmed) return null;
 
-    // Year-aware Three Kingdoms disambiguation before falling back to Warring States / Eastern Han static aliases
+    // Year-aware Three Kingdoms & Western Jin disambiguation before falling back to static aliases
     const bare = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim();
     if (Number.isInteger(year) && year !== 0) {
+      if (year >= 265 && (trimmed === '晋' || trimmed === '晋国' || bare === '晋')) return 'xijin';
+      if (year >= 265 && (trimmed === '西域长史府' || bare === '西域长史府')) return 'xijin';
       if (year >= 200 && (trimmed === '魏' || trimmed === '魏国' || bare === '魏')) return 'caowei';
       if (year >= 200 && (trimmed === '吴' || trimmed === '吴国' || bare === '吴')) return 'sunwu';
       if (year >= 200 && (trimmed === '蜀' || trimmed === '蜀国' || bare === '蜀')) return 'shuhan';

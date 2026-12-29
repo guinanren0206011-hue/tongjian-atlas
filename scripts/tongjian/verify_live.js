@@ -4197,6 +4197,10 @@ async function runSuite() {
       !v16BootBeforeReqs.some((u) => u.includes('persons_sanguo.json')),
       'Vol 16 Single-Shard Boot eagerly fetched persons_sanguo.json at boot'
     );
+    assert(
+      !v16BootBeforeReqs.some((u) => u.includes('persons_jinchao.json')),
+      'Vol 16 Single-Shard Boot eagerly fetched persons_jinchao.json at boot'
+    );
     assert.strictEqual(
       v16BootCheck.afterHydrate.loadedShardCount,
       expectedTotalShards,
@@ -4215,8 +4219,9 @@ async function runSuite() {
       v16BootAfterReqs.some((u) => u.includes('persons_zhanguo.json')) &&
         v16BootAfterReqs.some((u) => u.includes('persons_qinhan.json')) &&
         v16BootAfterReqs.some((u) => u.includes('persons_donghan.json')) &&
-        v16BootAfterReqs.some((u) => u.includes('persons_sanguo.json')),
-      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan + donghan + sanguo shards'
+        v16BootAfterReqs.some((u) => u.includes('persons_sanguo.json')) &&
+        v16BootAfterReqs.some((u) => u.includes('persons_jinchao.json')),
+      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan + donghan + sanguo + jinchao shards'
     );
     console.log(
       `[PASS] Vol 16 Pure Single-Shard Boot Check (/#beat=tj_v016_b01 boots 1/${expectedTotalShards} shard = ${expectedXihanCount} persons_xihan, 0 zhanguo/qinhan, then on-demand search hydrates to ${CatalogData.STATS.personCount})`

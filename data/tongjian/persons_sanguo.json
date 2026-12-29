@@ -8491,7 +8491,9 @@
         72,
         73,
         74,
-        75
+        75,
+        78,
+        79
       ],
       "autoMatchForms": [
         "刘禅",
@@ -8556,6 +8558,11 @@
           "targetId": "fei_yi_wenwei",
           "kind": "monarch_minister",
           "label": "辅政大将军：继蒋琬执政十余载"
+        },
+        {
+          "targetId": "xi_zheng",
+          "kind": "monarch_minister",
+          "label": "亡国相随：作降表并与同东迁洛阳受封安乐公"
         }
       ],
       "relatedBeatIds": [
@@ -8571,7 +8578,13 @@
         "tj_v072_b09",
         "tj_v074_b09",
         "tj_v074_b12",
-        "tj_v075_b01"
+        "tj_v075_b01",
+        "tj_v078_b01",
+        "tj_v078_b03",
+        "tj_v078_b04",
+        "tj_v078_b05",
+        "tj_v078_b06",
+        "tj_v079_b09"
       ]
     },
     {
@@ -11614,7 +11627,10 @@
       "activeVolumes": [
         69,
         70,
-        75
+        75,
+        77,
+        78,
+        79
       ],
       "autoMatchForms": [
         "丁奉",
@@ -11651,10 +11667,29 @@
           "targetId": "liu_zan",
           "kind": "colleague",
           "label": "东兴并功：252雪夜解甲短兵先登大破魏军"
+        },
+        {
+          "targetId": "sun_lin",
+          "kind": "rival",
+          "label": "诛灭权臣：258年助吴景帝孙休于腊会伏兵擒斩孙綝"
+        },
+        {
+          "targetId": "sun_xiu_jingdi",
+          "kind": "monarch_minister",
+          "label": "定策除凶：258年共谋诛孙綝以安吴室"
         }
       ],
       "relatedBeatIds": [
-        "tj_v075_b09"
+        "tj_v075_b09",
+        "tj_v077_b03",
+        "tj_v077_b05",
+        "tj_v078_b02",
+        "tj_v078_b04",
+        "tj_v079_b03",
+        "tj_v079_b05",
+        "tj_v079_b07",
+        "tj_v079_b09",
+        "tj_v079_b11"
       ]
     },
     {
@@ -11839,7 +11874,8 @@
         71,
         72,
         74,
-        75
+        75,
+        77
       ],
       "autoMatchForms": [
         "吕岱",
@@ -11882,7 +11918,8 @@
         "tj_v074_b05",
         "tj_v075_b01",
         "tj_v075_b08",
-        "tj_v075_b09"
+        "tj_v075_b09",
+        "tj_v077_b02"
       ]
     },
     {
@@ -13843,7 +13880,9 @@
         70,
         73,
         74,
-        75
+        75,
+        77,
+        78
       ],
       "autoMatchForms": [
         "高柔",
@@ -13886,7 +13925,9 @@
         "tj_v074_b01",
         "tj_v074_b12",
         "tj_v075_b03",
-        "tj_v075_b04"
+        "tj_v075_b04",
+        "tj_v077_b02",
+        "tj_v078_b02"
       ]
     },
     {
@@ -14346,7 +14387,9 @@
       "activeVolumes": [
         69,
         75,
-        76
+        76,
+        77,
+        79
       ],
       "autoMatchForms": [
         "司马孚",
@@ -14381,6 +14424,11 @@
           "targetId": "cao_pi",
           "kind": "monarch_minister",
           "label": "定丧助立：220曹操崩洛阳时助安群情奉曹丕即位"
+        },
+        {
+          "targetId": "sima_yan",
+          "kind": "kin",
+          "label": "宗室纯臣：武帝受禅封安平王，仍自称「纯臣」不失魏节"
         }
       ],
       "relatedBeatIds": [
@@ -14388,7 +14436,11 @@
         "tj_v075_b07",
         "tj_v075_b08",
         "tj_v076_b02",
-        "tj_v076_b04"
+        "tj_v076_b04",
+        "tj_v077_b02",
+        "tj_v077_b07",
+        "tj_v079_b01",
+        "tj_v079_b10"
       ]
     },
     {
@@ -15582,7 +15634,10 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77,
+        78,
+        79
       ],
       "autoMatchForms": [
         "司马昭",
@@ -15634,6 +15689,21 @@
           "targetId": "cao_mao",
           "kind": "rival",
           "label": "君臣猜忌：255年即位之初即严防曹髦收权"
+        },
+        {
+          "targetId": "sima_yan",
+          "kind": "kin",
+          "label": "父子禅代：265年卒前传晋王位于长子司马炎，炎遂受禅代魏"
+        },
+        {
+          "targetId": "cheng_ji_wei",
+          "kind": "monarch_minister",
+          "label": "甘露弑君：260年南阙变作后归罪夷成济三族"
+        },
+        {
+          "targetId": "jia_chong",
+          "kind": "ally",
+          "label": "腹心谋主：260年南阙使成济弑曹髦、参议伐蜀与建晋"
         }
       ],
       "relatedBeatIds": [
@@ -15643,7 +15713,18 @@
         "tj_v076_b03",
         "tj_v076_b04",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b02",
+        "tj_v077_b03",
+        "tj_v077_b04",
+        "tj_v077_b06",
+        "tj_v077_b07",
+        "tj_v077_b08",
+        "tj_v077_b09",
+        "tj_v078_b01",
+        "tj_v078_b02",
+        "tj_v078_b04",
+        "tj_v078_b05"
       ]
     },
     {
@@ -16148,7 +16229,8 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "文钦",
@@ -16198,7 +16280,11 @@
         "tj_v075_b06",
         "tj_v076_b04",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b02",
+        "tj_v077_b03",
+        "tj_v077_b04",
+        "tj_v077_b09"
       ]
     },
     {
@@ -16217,7 +16303,8 @@
       "activeVolumes": [
         71,
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "诸葛诞",
@@ -16259,6 +16346,11 @@
           "targetId": "xiahou_xuan",
           "kind": "ally",
           "label": "名士故旧：正始间交游甚密，玄死后深自危惧"
+        },
+        {
+          "targetId": "zhuge_jing",
+          "kind": "kin",
+          "label": "父子质吴：257年举兵寿春遣子诸葛靓入吴为质"
         }
       ],
       "relatedBeatIds": [
@@ -16268,7 +16360,10 @@
         "tj_v075_b09",
         "tj_v076_b01",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b03",
+        "tj_v077_b04",
+        "tj_v077_b09"
       ]
     },
     {
@@ -16288,7 +16383,8 @@
         73,
         74,
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "王昶",
@@ -16333,7 +16429,10 @@
         "tj_v075_b06",
         "tj_v075_b07",
         "tj_v075_b09",
-        "tj_v076_b01"
+        "tj_v076_b01",
+        "tj_v077_b02",
+        "tj_v077_b04",
+        "tj_v077_b06"
       ]
     },
     {
@@ -16352,7 +16451,8 @@
       "activeVolumes": [
         73,
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "王基",
@@ -16396,7 +16496,11 @@
         "tj_v075_b02",
         "tj_v075_b06",
         "tj_v075_b07",
-        "tj_v076_b05"
+        "tj_v076_b05",
+        "tj_v077_b03",
+        "tj_v077_b04",
+        "tj_v077_b06",
+        "tj_v077_b09"
       ]
     },
     {
@@ -16550,7 +16654,8 @@
       "activeVolumes": [
         73,
         74,
-        75
+        75,
+        77
       ],
       "autoMatchForms": [
         "卢毓",
@@ -16596,7 +16701,9 @@
         "tj_v073_b06",
         "tj_v074_b01",
         "tj_v074_b04",
-        "tj_v075_b05"
+        "tj_v075_b05",
+        "tj_v077_b02",
+        "tj_v077_b03"
       ]
     },
     {
@@ -16738,7 +16845,9 @@
       "activeVolumes": [
         74,
         75,
-        76
+        76,
+        77,
+        78
       ],
       "autoMatchForms": [
         "邓艾",
@@ -16785,6 +16894,16 @@
           "targetId": "zhong_hui",
           "kind": "rival",
           "label": "功成争隙：日后分路灭蜀而终生嫌隙"
+        },
+        {
+          "targetId": "zhuge_zhan",
+          "kind": "rival",
+          "label": "绵竹决胜：263年偷渡阴平后破斩诸葛瞻于绵竹，迫降成都"
+        },
+        {
+          "targetId": "wei_guan",
+          "kind": "rival",
+          "label": "绵竹冤杀：264年钟会构陷后，卫瓘遣护军田续杀艾父子"
         }
       ],
       "relatedBeatIds": [
@@ -16793,7 +16912,14 @@
         "tj_v075_b08",
         "tj_v076_b02",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b01",
+        "tj_v077_b03",
+        "tj_v078_b01",
+        "tj_v078_b02",
+        "tj_v078_b03",
+        "tj_v078_b04",
+        "tj_v078_b05"
       ]
     },
     {
@@ -16811,7 +16937,8 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "陈泰",
@@ -16861,7 +16988,8 @@
         "tj_v076_b01",
         "tj_v076_b02",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b07"
       ]
     },
     {
@@ -16949,7 +17077,8 @@
         "曹魏第四任皇帝（254年齐王曹芳被废后迎立于元城，年十四即显天子威仪，255年诏图收司马昭兵权未遂）"
       ],
       "activeVolumes": [
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "曹髦",
@@ -16992,12 +17121,23 @@
           "targetId": "wang_su",
           "kind": "monarch_minister",
           "label": "迎立礼臣：254年九月王肃迎立髦自元城入继大统"
+        },
+        {
+          "targetId": "cheng_ji_wei",
+          "kind": "rival",
+          "label": "南阙遇弑：260年率宿卫讨司马昭，于南阙被成济刺死"
+        },
+        {
+          "targetId": "wang_shen_jin",
+          "kind": "monarch_minister",
+          "label": "密谋泄祸：帝召王沈等谋讨司马昭，沈驰白昭致变作"
         }
       ],
       "relatedBeatIds": [
         "tj_v076_b04",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b07"
       ]
     },
     {
@@ -17194,7 +17334,12 @@
         "陈矫之子与魏晋宿将（232年陈矫面抗明帝后忧祸，年少之陈骞独断明帝必不加罪反益敬重，后封高平郡公）"
       ],
       "activeVolumes": [
-        72
+        72,
+        77,
+        78,
+        79,
+        80,
+        81
       ],
       "autoMatchForms": [
         "陈骞",
@@ -17221,11 +17366,29 @@
           "targetId": "chen_jiao",
           "kind": "kin",
           "label": "父子：232年少年识断宽慰其父陈矫"
+        },
+        {
+          "targetId": "sima_yan",
+          "kind": "monarch_minister",
+          "label": "开国佐命：历位车骑将军、太尉，建言勿使贾充久典兵权"
+        },
+        {
+          "targetId": "yang_hu",
+          "kind": "colleague",
+          "label": "荆襄同谋：共议平吴方略"
         }
       ],
       "relatedBeatIds": [
         "tj_v072_b03",
-        "tj_v072_b04"
+        "tj_v072_b04",
+        "tj_v077_b03",
+        "tj_v078_b06",
+        "tj_v079_b01",
+        "tj_v079_b08",
+        "tj_v080_b03",
+        "tj_v080_b05",
+        "tj_v080_b06",
+        "tj_v081_b04"
       ]
     },
     {
@@ -17710,7 +17873,9 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77,
+        78
       ],
       "autoMatchForms": [
         "钟会",
@@ -17752,12 +17917,26 @@
           "targetId": "deng_ai",
           "kind": "rival",
           "label": "日后同伐：与邓艾同为魏末统军主帅而终成死隙"
+        },
+        {
+          "targetId": "wei_guan",
+          "kind": "rival",
+          "label": "成都兵变：264年图叛作乱，卫瓘收捕诛会于成都"
         }
       ],
       "relatedBeatIds": [
         "tj_v075_b05",
         "tj_v076_b05",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b01",
+        "tj_v077_b03",
+        "tj_v077_b04",
+        "tj_v078_b01",
+        "tj_v078_b02",
+        "tj_v078_b03",
+        "tj_v078_b04",
+        "tj_v078_b05",
+        "tj_v078_b07"
       ]
     },
     {
@@ -18200,7 +18379,8 @@
         "曹魏雍州刺史（255年率军截姜维于故关遭洮西大败，仅万余人退保狄道城，赖陈泰邓艾驰援得解）"
       ],
       "activeVolumes": [
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "王经",
@@ -18235,7 +18415,9 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b01",
+        "tj_v077_b07"
       ]
     },
     {
@@ -18452,13 +18634,18 @@
       "courtesyName": "叔子",
       "posthumousTitle": "成侯",
       "factionId": "caowei",
-      "factionLabel": "曹魏 · 尚书郎 / 后西晋开国元勋（泰山南城人 · 249谢拒曹爽辟 · 日后镇襄阳谋灭吴）",
-      "activeSpan": "公元221—278（泰山南城人，249年拒绝曹爽辟命以远祸，后历仕魏晋任征南大将军镇襄阳平吴奠基）",
+      "factionLabel": "曹魏 · 尚书郎 → 西晋 · 尚书右仆射 / 征南大将军开府仪同三司（泰山南城人 · 镇襄阳平吴奠基）",
+      "activeSpan": "公元221—278（泰山南城人，249年谢拒曹爽辟，晋代魏后269年出镇襄阳屯田怀柔、与陆抗对峙并荐杜预平吴）",
       "roles": [
-        "魏晋名将兼高士（249年识见微萌，力辞曹爽府辟而避高平陵之祸，日后镇守襄阳、为晋灭吴奠基）"
+        "西晋平吴战略总擘画者（征南大将军、开府仪同三司，谥成侯）",
+        "269—278年镇守襄阳、兴屯田以蓄资粮、与陆抗推诚相待并临终举杜预自代"
       ],
       "activeVolumes": [
-        75
+        75,
+        78,
+        79,
+        80,
+        81
       ],
       "autoMatchForms": [
         "羊祜",
@@ -18471,7 +18658,7 @@
           "note": "字叔子，泰山南城人"
         }
       ],
-      "summary": "泰山南城人，字叔子，上党太守羊衜之子、蔡邕外孙，以清德宏远闻名。正始末大将军曹爽连辟羊祜与王沈，王沈劝就之，祜独知爽必败而拒不应命；及嘉平元年（249）高平陵变起，王沈坐免而祜独清全，由是益显重望，日后出镇襄阳为晋灭吴开基。",
+      "summary": "泰山南城人，字叔子，蔡邕外孙，少以清德远识见重，249年辞曹爽辟而全高平陵之祸。泰始五年（269）晋武帝任羊祜都督荆州诸军事镇襄阳，祜减戍卒以垦田八百余顷、广施恩信于吴境，与吴将陆抗书信相往、各保疆界；276年上疏请乘孙皓失德伐吴，虽受荀勖、冯紞掣肘未能即行，咸宁四年（278）疾卒前举杜预自代，280年平吴后武帝流涕策勋，南州民建「堕泪碑」怀之。",
       "clan": {
         "surname": "羊氏（泰山南城人）",
         "lineage": "泰山羊氏 · 羊衜之子 · 钜平侯",
@@ -18485,11 +18672,55 @@
           "targetId": "cao_shuang",
           "kind": "rival",
           "label": "辞辟避祸：249年前识爽必败而固辞辟命"
+        },
+        {
+          "targetId": "sima_yan",
+          "kind": "monarch_minister",
+          "label": "平吴知遇：受命镇襄阳谋划灭吴，280年灭吴后武帝流涕策勋"
+        },
+        {
+          "targetId": "lu_kang",
+          "kind": "rival",
+          "label": "荆襄推诚：与吴西陵督陆抗书信馈药相敬，各保其境而不相袭"
+        },
+        {
+          "targetId": "du_yu",
+          "kind": "ally",
+          "label": "举贤自代：278年病笃推荐杜预代镇襄阳，卒成灭吴之业"
+        },
+        {
+          "targetId": "wang_jun_jin",
+          "kind": "ally",
+          "label": "识拔水师：密表留王濬监益州军事并督造大舟楼船"
+        },
+        {
+          "targetId": "zhang_hua",
+          "kind": "ally",
+          "label": "朝中同心：力主伐吴大计，惟张华独深赞其谋"
+        },
+        {
+          "targetId": "xun_xu",
+          "kind": "rival",
+          "label": "朝议掣肘：平吴之议屡遭荀勖、冯紞与贾充阻挠"
         }
       ],
       "relatedBeatIds": [
-        "tj_v075_b04"
-      ]
+        "tj_v075_b04",
+        "tj_v078_b07",
+        "tj_v079_b02",
+        "tj_v079_b05",
+        "tj_v079_b06",
+        "tj_v079_b10",
+        "tj_v079_b11",
+        "tj_v080_b05",
+        "tj_v080_b06",
+        "tj_v080_b07",
+        "tj_v080_b08",
+        "tj_v080_b10",
+        "tj_v081_b02",
+        "tj_v081_b03"
+      ],
+      "upstreamPersonKey": "yanghu"
     },
     {
       "id": "wen_yang",
@@ -18505,7 +18736,10 @@
         "三国后期第一猛将（255年年十八随父文钦起兵，夜入乐嘉惊溃魏大营，撤退时单骑数返冲杀魏军追骑）"
       ],
       "activeVolumes": [
-        76
+        76,
+        77,
+        80,
+        82
       ],
       "autoMatchForms": [
         "文鸯",
@@ -18543,10 +18777,18 @@
           "targetId": "sima_shi",
           "kind": "rival",
           "label": "夜惊乐嘉：255年夜袭震撼魏中军大营"
+        },
+        {
+          "targetId": "tufa_shujineng",
+          "kind": "rival",
+          "label": "凉州大捷：277年率诸军破树机能降鲜卑二十万口"
         }
       ],
       "relatedBeatIds": [
-        "tj_v076_b05"
+        "tj_v076_b05",
+        "tj_v077_b04",
+        "tj_v080_b06",
+        "tj_v082_b04"
       ]
     },
     {
@@ -18563,7 +18805,8 @@
         "曹魏忠厚宗王（曹操之子，景初三年明帝初命为大将军辅少主，因谦恭辞退又遭刘放孙资排挤而罢归藩，曹奂即魏元帝生父）"
       ],
       "activeVolumes": [
-        74
+        74,
+        77
       ],
       "autoMatchForms": [
         "曹宇",
@@ -18608,10 +18851,16 @@
           "targetId": "liu_fang",
           "kind": "rival",
           "label": "托孤易局：239年被刘放孙资谋易而失大将军位"
+        },
+        {
+          "targetId": "cao_huan",
+          "kind": "kin",
+          "label": "父子继统：燕王曹宇之子曹奂260年迎立为魏元帝"
         }
       ],
       "relatedBeatIds": [
-        "tj_v074_b03"
+        "tj_v074_b03",
+        "tj_v077_b07"
       ]
     },
     {
@@ -18977,7 +19226,9 @@
         72,
         74,
         75,
-        76
+        76,
+        77,
+        78
       ],
       "autoMatchForms": [
         "姜维",
@@ -19029,6 +19280,16 @@
           "targetId": "deng_ai",
           "kind": "rival",
           "label": "后期敌手：屡在陇右与邓艾斗智争锋"
+        },
+        {
+          "targetId": "zhuge_zhan",
+          "kind": "colleague",
+          "label": "蜀汉末柱：各自统兵抗魏，剑阁相持与绵竹殉国"
+        },
+        {
+          "targetId": "fu_qian",
+          "kind": "ally",
+          "label": "关口忠烈：守阳安关口战死殉国"
         }
       ],
       "relatedBeatIds": [
@@ -19045,7 +19306,19 @@
         "tj_v076_b02",
         "tj_v076_b03",
         "tj_v076_b04",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b01",
+        "tj_v077_b03",
+        "tj_v077_b04",
+        "tj_v077_b05",
+        "tj_v077_b06",
+        "tj_v077_b09",
+        "tj_v078_b01",
+        "tj_v078_b02",
+        "tj_v078_b03",
+        "tj_v078_b04",
+        "tj_v078_b05",
+        "tj_v078_b06"
       ]
     },
     {
@@ -19265,7 +19538,8 @@
       ],
       "activeVolumes": [
         72,
-        76
+        76,
+        78
       ],
       "autoMatchForms": [
         "张翼",
@@ -19301,7 +19575,11 @@
       ],
       "relatedBeatIds": [
         "tj_v072_b06",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v078_b01",
+        "tj_v078_b02",
+        "tj_v078_b03",
+        "tj_v078_b06"
       ]
     },
     {
@@ -19383,7 +19661,8 @@
       ],
       "activeVolumes": [
         74,
-        75
+        75,
+        77
       ],
       "autoMatchForms": [
         "陈祗",
@@ -19432,7 +19711,8 @@
       ],
       "relatedBeatIds": [
         "tj_v074_b12",
-        "tj_v075_b08"
+        "tj_v075_b08",
+        "tj_v077_b06"
       ]
     },
     {
@@ -19449,7 +19729,9 @@
         "蜀汉末年弄权宦官（董允在日不敢为非，246年允卒后攀附陈祗升任中常侍，日后专权误国）"
       ],
       "activeVolumes": [
-        74
+        74,
+        77,
+        78
       ],
       "autoMatchForms": [
         "黄皓"
@@ -19482,7 +19764,10 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v074_b12"
+        "tj_v074_b12",
+        "tj_v077_b09",
+        "tj_v078_b01",
+        "tj_v078_b03"
       ]
     },
     {
@@ -19904,7 +20189,8 @@
         "蜀汉三朝宿将（关羽主簿出身，249年随姜维出陇西守白水拒郭淮，晚年尚以七十余岁督兵前线）"
       ],
       "activeVolumes": [
-        75
+        75,
+        78
       ],
       "autoMatchForms": [
         "廖化",
@@ -19939,7 +20225,11 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v075_b05"
+        "tj_v075_b05",
+        "tj_v078_b01",
+        "tj_v078_b02",
+        "tj_v078_b03",
+        "tj_v078_b06"
       ]
     },
     {
@@ -19956,7 +20246,9 @@
         "蜀汉经学名儒兼直臣（陈寿之师，246年以天灾上疏劝后主省宫女、减游宴，日后撰《仇国论》力劝休兵息民）"
       ],
       "activeVolumes": [
-        75
+        75,
+        77,
+        78
       ],
       "autoMatchForms": [
         "谯周",
@@ -19997,7 +20289,10 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v075_b01"
+        "tj_v075_b01",
+        "tj_v077_b03",
+        "tj_v078_b03",
+        "tj_v078_b06"
       ]
     },
     {
@@ -20486,7 +20781,8 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "滕胤",
@@ -20523,6 +20819,11 @@
           "targetId": "lv_ju",
           "kind": "colleague",
           "label": "共列托孤：同受孙权顾命而清谨相应"
+        },
+        {
+          "targetId": "sun_lin",
+          "kind": "rival",
+          "label": "建业血拼：256年谋诛孙綝兵败族灭"
         }
       ],
       "relatedBeatIds": [
@@ -20530,7 +20831,10 @@
         "tj_v075_b09",
         "tj_v076_b01",
         "tj_v076_b02",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b02",
+        "tj_v077_b03",
+        "tj_v077_b05"
       ]
     },
     {
@@ -20670,7 +20974,8 @@
       "activeVolumes": [
         74,
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "全公主",
@@ -20732,7 +21037,8 @@
         "tj_v075_b06",
         "tj_v075_b08",
         "tj_v076_b02",
-        "tj_v076_b06"
+        "tj_v076_b06",
+        "tj_v077_b05"
       ]
     },
     {
@@ -20889,7 +21195,8 @@
         "东吴第二任皇帝（250年二宫两废后孙权晚年立幼子亮为太子，252年即位年仅十岁，253合孙峻杀诸葛恪）"
       ],
       "activeVolumes": [
-        75
+        75,
+        77
       ],
       "autoMatchForms": [
         "孙亮",
@@ -20932,12 +21239,19 @@
           "targetId": "sun_jun",
           "kind": "monarch_minister",
           "label": "除恪失柄：253年藉孙峻手除诸葛恪后反受制于峻"
+        },
+        {
+          "targetId": "sun_lin",
+          "kind": "rival",
+          "label": "权臣废弑：258年密谋除孙綝不成反被废为会稽王，260年自杀"
         }
       ],
       "relatedBeatIds": [
         "tj_v075_b06",
         "tj_v075_b08",
-        "tj_v075_b09"
+        "tj_v075_b09",
+        "tj_v077_b05",
+        "tj_v077_b08"
       ]
     },
     {
@@ -20955,7 +21269,9 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77,
+        80
       ],
       "autoMatchForms": [
         "孙奋",
@@ -20997,7 +21313,9 @@
       ],
       "relatedBeatIds": [
         "tj_v075_b09",
-        "tj_v076_b02"
+        "tj_v076_b02",
+        "tj_v077_b04",
+        "tj_v080_b02"
       ]
     },
     {
@@ -21393,7 +21711,8 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "吕据",
@@ -21435,12 +21754,20 @@
           "targetId": "teng_yin",
           "kind": "ally",
           "label": "共受托孤：252同辅幼主，256合谋讨孙綝同殉"
+        },
+        {
+          "targetId": "sun_lin",
+          "kind": "rival",
+          "label": "新州死节：256年与滕胤共讨孙綝兵败自杀"
         }
       ],
       "relatedBeatIds": [
         "tj_v075_b06",
         "tj_v075_b09",
-        "tj_v076_b05"
+        "tj_v076_b05",
+        "tj_v077_b02",
+        "tj_v077_b03",
+        "tj_v077_b05"
       ]
     },
     {
@@ -21458,7 +21785,8 @@
       ],
       "activeVolumes": [
         75,
-        76
+        76,
+        77
       ],
       "autoMatchForms": [
         "朱异",
@@ -21495,11 +21823,19 @@
           "targetId": "zhuge_ke",
           "kind": "colleague",
           "label": "合肥谏战：253年随恪围合肥新城进言未被采纳"
+        },
+        {
+          "targetId": "sun_lin",
+          "kind": "rival",
+          "label": "援寿春见杀：257年救诸葛诞不利，被孙綝所杀"
         }
       ],
       "relatedBeatIds": [
         "tj_v075_b06",
-        "tj_v076_b02"
+        "tj_v076_b02",
+        "tj_v077_b02",
+        "tj_v077_b03",
+        "tj_v077_b05"
       ]
     },
     {
@@ -21517,7 +21853,10 @@
       ],
       "activeVolumes": [
         74,
-        75
+        75,
+        78,
+        79,
+        80
       ],
       "autoMatchForms": [
         "陆抗",
@@ -21560,11 +21899,32 @@
           "targetId": "sun_ce",
           "kind": "kin",
           "label": "外祖孙：孙策女儿之子（外孙）"
+        },
+        {
+          "targetId": "yang_hu",
+          "kind": "rival",
+          "label": "西陵襄阳推诚：与羊祜书信往还、饮药不疑，各守疆界"
+        },
+        {
+          "targetId": "bu_chan",
+          "kind": "rival",
+          "label": "西陵平叛：272年筑严围击退晋将杨肇，克西陵斩叛降之步阐"
+        },
+        {
+          "targetId": "sun_hao",
+          "kind": "monarch_minister",
+          "label": "忠谏东吴：屡上疏陈兵政得失，274年临终犹劝修德备晋"
         }
       ],
       "relatedBeatIds": [
         "tj_v074_b11",
-        "tj_v075_b08"
+        "tj_v075_b08",
+        "tj_v078_b06",
+        "tj_v079_b07",
+        "tj_v079_b11",
+        "tj_v080_b01",
+        "tj_v080_b03",
+        "tj_v080_b05"
       ]
     },
     {
@@ -21946,7 +22306,8 @@
       ],
       "activeVolumes": [
         74,
-        75
+        75,
+        77
       ],
       "autoMatchForms": [
         "全端"
@@ -21975,7 +22336,9 @@
       ],
       "relatedBeatIds": [
         "tj_v074_b11",
-        "tj_v075_b09"
+        "tj_v075_b09",
+        "tj_v077_b03",
+        "tj_v077_b04"
       ]
     },
     {

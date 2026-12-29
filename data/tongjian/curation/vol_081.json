@@ -1,0 +1,2191 @@
+{
+  "volume": 81,
+  "title": "晋纪三",
+  "beatSplits": [
+    {
+      "id": "tj_v081_b01",
+      "year": 280,
+      "baseMapYear": 279,
+      "eraLabel": "晋武帝太康元年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v081_b02",
+      "year": 280,
+      "baseMapYear": 279,
+      "eraLabel": "晋武帝太康元年",
+      "paraRange": [
+        11,
+        22
+      ],
+      "trRange": [
+        11,
+        22
+      ]
+    },
+    {
+      "id": "tj_v081_b03",
+      "year": 280,
+      "baseMapYear": 280,
+      "eraLabel": "晋武帝太康元年",
+      "paraRange": [
+        22,
+        36
+      ],
+      "trRange": [
+        22,
+        36
+      ]
+    },
+    {
+      "id": "tj_v081_b04",
+      "year": 281,
+      "eraLabel": "晋武帝太康二年",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v081_b05",
+      "year": 282,
+      "eraLabel": "晋武帝太康三年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v081_b06",
+      "year": 283,
+      "eraLabel": "晋武帝太康四年",
+      "paraRange": [
+        0,
+        15
+      ],
+      "trRange": [
+        0,
+        15
+      ]
+    },
+    {
+      "id": "tj_v081_b07",
+      "year": 284,
+      "eraLabel": "晋武帝太康五年",
+      "paraRange": [
+        0,
+        6
+      ],
+      "trRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v081_b08",
+      "year": 285,
+      "eraLabel": "晋武帝太康六年",
+      "paraRange": [
+        0,
+        6
+      ],
+      "trRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v081_b09",
+      "year": 286,
+      "eraLabel": "晋武帝太康七年",
+      "paraRange": [
+        0,
+        6
+      ],
+      "trRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v081_b10",
+      "year": 287,
+      "eraLabel": "晋武帝太康八年",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v081_b11",
+      "year": 288,
+      "eraLabel": "晋武帝太康九年",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v081_b01": {
+      "eraLabel": "晋武帝太康元年",
+      "baseMapYear": 279,
+      "title": "晋六路伐吴、王浚焚锁破西陵、杜预克江陵与张悌战死版桥",
+      "shortTitle": "六路伐吴·破竹南下",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建平",
+          "resolvedCoord": [
+            109.88,
+            31.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西陵",
+          "resolvedCoord": [
+            111.286,
+            30.692
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夷道",
+          "resolvedCoord": [
+            111.45,
+            30.39
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巴陵",
+          "resolvedCoord": [
+            113.129,
+            29.357
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夏口",
+          "resolvedCoord": [
+            114.27,
+            30.56
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "项",
+          "resolvedCoord": [
+            115.22,
+            33.36
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b01_jiangling",
+          "label": "杜预袭破江陵城",
+          "fromFaction": "孙吴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "江陵",
+          "radiusKm": 42,
+          "note": "二月杜预遣周旨夜渡袭乐乡虏孙歆，甲戌攻克江陵斩伍延，沅湘以南皆望风送印绶。"
+        },
+        {
+          "id": "patch_v081_b01_wuchang",
+          "label": "王浚戎军克武昌",
+          "fromFaction": "孙吴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 40,
+          "note": "王浚大筏火炬破西陵铁锁、杀陆晏陆景，与王戎参军罗尚、刘乔合攻武昌，刘朗、虞昺皆降。"
+        },
+        {
+          "id": "patch_v081_b01_jianye",
+          "label": "张悌死节吴军溃",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 42,
+          "note": "三月吴丞相张悌率沈莹、孙震、诸葛靓渡江战于版桥大败死难，晋舟师顺流逼建业，吴人杀岑昏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "成都",
+          "toPlace": "西陵",
+          "label": "王浚水师顺流下"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "西陵",
+          "toPlace": "武昌",
+          "label": "焚锁破寨取武昌"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "武昌",
+          "toPlace": "建业",
+          "label": "顺流直指建业城"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "江陵",
+          "label": "杜预南下克江陵"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "寿春",
+          "toPlace": "建业",
+          "label": "王浑南渡破张悌"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "吴江夏太守刘朗、督武昌诸军虞投降了。虞是虞翻的儿子。",
+          "吴江夏太守刘朗、督武昌诸军虞昺投降了。虞昺是虞翻的儿子。"
+        ],
+        [
+          "乐毅凭借济西一伏而一举吞并了强大的齐国",
+          "乐毅凭借济西一战而一举吞并了强大的齐国"
+        ],
+        [
+          "走时牛渚时",
+          "走到牛渚时"
+        ],
+        [
+          "素来没有戎备",
+          "素来没有戒备"
+        ],
+        [
+          "并不是真正的屈服了。如果放了他们，和我们一起往前走。张悌与扬州刺史",
+          "并不是真正的屈服了。如果放过他们继续前进，必定成为后患。”张悌不听，安抚了他们后继续前进。张悌与扬州刺史"
+        ],
+        [
+          "组成陈列相对",
+          "排开阵势相对峙"
+        ],
+        [
+          "诸葛靓又亲自拉他走，说：存亡自有气数",
+          "诸葛靓又亲自拉他走，说：“存亡自有气数"
+        ],
+        [
+          "王恽不听。",
+          "王浑不听。"
+        ],
+        [
+          "原定第二天了发",
+          "原定第二天出发"
+        ]
+      ]
+    },
+    "tj_v081_b02": {
+      "eraLabel": "晋武帝太康元年",
+      "baseMapYear": 279,
+      "title": "王浚入石头城受孙晧降、改元太康与诸降将归附洛阳",
+      "shortTitle": "王浚受降·孙晧入洛",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建平",
+          "resolvedCoord": [
+            109.88,
+            31.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巴陵",
+          "resolvedCoord": [
+            113.129,
+            29.357
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "番禺",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "苍梧",
+          "resolvedCoord": [
+            111.28,
+            23.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交趾",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b02_jianye",
+          "label": "孙晧舆榇降石头",
+          "fromFaction": "孙吴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 46,
+          "note": "三月壬寅王浚舟师过三山直入石头城，吴主孙晧面缚舆榇降，孙吴四州四十三郡归晋。"
+        },
+        {
+          "id": "patch_v081_b02_jiaozhi",
+          "label": "陶璜滕脩献印降",
+          "fromFaction": "孙吴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "交趾",
+          "radiusKm": 42,
+          "note": "吴亡后，交州牧陶璜、广州滕脩、闾丰、王毅及建平太守吾彦先后送印绶归降，皆复本职。"
+        },
+        {
+          "id": "patch_v081_b02_luoyang",
+          "label": "武帝改元赐归命",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "夏四月改元太康，赐孙晧爵归命侯；五月丁亥朔晧至洛阳诣东阳门，武帝临轩引见。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "武昌",
+          "toPlace": "建业",
+          "label": "龙骧舟师过三山"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建业",
+          "toPlace": "洛阳",
+          "label": "槛送孙晧赴东阳"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "番禺",
+          "toPlace": "巴陵",
+          "label": "滕脩北援闻亡还"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建平",
+          "toPlace": "洛阳",
+          "label": "吾彦守孤城后降"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "琅邪王司马都已逼近建业附近",
+          "琅邪王司马伷都已逼近建业附近"
+        ],
+        [
+          "向王浑、王浚、司马奉上书信",
+          "向王浑、王浚、司马伷奉上书信"
+        ],
+        [
+          "送到琅邪王司马那里",
+          "送到琅邪王司马伷那里"
+        ],
+        [
+          "吴主孙松了绑，焚烧了棺材，请他相见。",
+          "吴主孙晧反绑双手、车载棺材，到军门投降。王浚解开绳索、烧毁棺材，延请他相见。"
+        ],
+        [
+          "使者走到辕时吴已经投降了。",
+          "使者走到轘辕时吴已经投降了。"
+        ],
+        [
+          "赐予孙爵位归命侯",
+          "赐予孙晧归命侯的爵位"
+        ],
+        [
+          "腾讨伐郭马没有成功",
+          "滕脩讨伐郭马没有成功"
+        ],
+        [
+          "孙派陶璜的儿子陶融",
+          "孙晧派陶璜的儿子陶融"
+        ],
+        [
+          "琅邪王司马派使者送孙及他的宗族去洛阳。五月，丁亥朔（初一），孙到了洛阳。",
+          "琅邪王司马伷派使者送孙晧及他的宗族去洛阳。五月，丁亥朔（初一），孙晧到了洛阳。"
+        ],
+        [
+          "把归命侯孙以及投降的吴人带来相见。孙登上大殿向晋武帝叩头。晋武帝对孙说：“联设了这个座位以等待你已经有很久了。”孙说：",
+          "把归命侯孙晧以及投降的吴人带来相见。孙晧登上大殿向晋武帝叩头。晋武帝对孙晧说：“朕设了这个座位以等待你已经有很久了。”孙晧说："
+        ],
+        [
+          "贾充对孙说：",
+          "贾充对孙晧说："
+        ],
+        [
+          "刑法？”孙说：",
+          "刑法？”孙晧说："
+        ],
+        [
+          "，而孙却面无愧色。",
+          "，而孙晧却面无愧色。"
+        ],
+        [
+          "散骑常侍薛莹，孙为什么会亡国。薛莹回答说：“孙亲近小人，任意地施行刑罚，大臣和各位将领，人人都不能自保，这就是孙灭亡的原因。”",
+          "散骑常侍薛莹，孙晧为什么会亡国。薛莹回答说：“孙晧亲近小人，任意地施行刑罚，大臣和各位将领，人人都不能自保，这就是孙晧灭亡的原因。”"
+        ],
+        [
+          "孙皓",
+          "孙晧"
+        ]
+      ]
+    },
+    "tj_v081_b03": {
+      "eraLabel": "晋武帝太康元年",
+      "baseMapYear": 280,
+      "title": "王浑王浚争功封赏、罢州郡兵与郭钦疏论徙胡",
+      "shortTitle": "太康一统·去兵郭疏",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "零陵",
+          "resolvedCoord": [
+            111.613,
+            26.421
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阳",
+          "resolvedCoord": [
+            111.521,
+            36.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上党",
+          "resolvedCoord": [
+            113.111,
+            36.191
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交趾",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b03_luoyang",
+          "label": "分十九州去州兵",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "是岁置司州，凡州十九、郡国百七十三，诏悉去州郡兵，陶璜、山涛谏而不听。"
+        },
+        {
+          "id": "patch_v081_b03_xiangyang",
+          "label": "杜预镇襄阳修漕",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "襄阳",
+          "radiusKm": 40,
+          "note": "杜预还镇襄阳，勤于讲武，引滍、淯水浸田万余顷，开扬口通零、桂之漕。"
+        },
+        {
+          "id": "patch_v081_b03_pingyang",
+          "label": "郭钦疏警塞内胡",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "平阳",
+          "radiusKm": 40,
+          "note": "侍御史郭钦疏言胡骑自平阳、上党不三日可至孟津，请渐徙内郡杂胡于边地，帝不听。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建业",
+          "toPlace": "寿春",
+          "label": "王浑移镇守寿阳"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建业",
+          "toPlace": "襄阳",
+          "label": "杜预还镇兴水利"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "交趾",
+          "toPlace": "洛阳",
+          "label": "陶璜谏留交广兵"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "平阳",
+          "toPlace": "洛阳",
+          "label": "郭钦请徙杂胡疏"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "先接受孙投降",
+          "先接受孙晧投降"
+        ],
+        [
+          "把孙送给王浑",
+          "把孙晧送给王浑"
+        ],
+        [
+          "我认为孙已经来投降",
+          "我认为孙晧已经来投降"
+        ],
+        [
+          "孙众叛亲离",
+          "孙晧众叛亲离"
+        ],
+        [
+          "放火烧了孙的宫殿",
+          "放火烧了孙晧的宫殿"
+        ],
+        [
+          "孙巡行石头城回来",
+          "孙晧巡行石头城回来"
+        ],
+        [
+          "孙非常高兴",
+          "孙晧非常高兴"
+        ],
+        [
+          "孙非常恐惧",
+          "孙晧非常恐惧"
+        ],
+        [
+          "孙派出的使者",
+          "孙晧派出的使者"
+        ],
+        [
+          "掠夺孙的妻妾",
+          "掠夺孙晧的妻妾"
+        ],
+        [
+          "孙抱头鼠窜",
+          "孙晧抱头鼠窜"
+        ],
+        [
+          "进入孙的宫殿",
+          "进入孙晧的宫殿"
+        ],
+        [
+          "登上孙的船",
+          "登上孙晧的船"
+        ],
+        [
+          "孙的宫里",
+          "孙晧的宫里"
+        ],
+        [
+          "不准时把孙送去",
+          "不按时把孙晧送去"
+        ],
+        [
+          "交付延尉",
+          "交付廷尉"
+        ],
+        [
+          "琅邪王司马的两个儿子",
+          "琅邪王司马伷的两个儿子"
+        ],
+        [
+          "公卿大臣以下的官吏。受到的赏赐",
+          "公卿大臣以下的官吏，受到的赏赐"
+        ],
+        [
+          "到羊祜庙里用简书靠慰他",
+          "到羊祜庙里用策书告祭他"
+        ],
+        [
+          "益州护军通对王浚说",
+          "益州护军范通对王浚说"
+        ],
+        [
+          "他还引来水和水浇灌田地一万多顷",
+          "他还引来滍水、淯水浇灌田地一万多顷"
+        ],
+        [
+          "琅邪王司马的妻子",
+          "琅邪王司马伷的妻子"
+        ],
+        [
+          "重新封丹水侯司马睦为交阳王。",
+          "重新封丹水侯司马睦为高阳王。"
+        ],
+        [
+          "大乡居住在关塞之内",
+          "大多居住在关塞之内"
+        ],
+        [
+          "如果百后之后",
+          "如果百年之后"
+        ],
+        [
+          "逐渐迁徒内地各郡",
+          "逐渐迁徙内地各郡"
+        ],
+        [
+          "孙皓",
+          "孙晧"
+        ]
+      ]
+    },
+    "tj_v081_b04": {
+      "eraLabel": "晋武帝太康二年",
+      "title": "纳吴宫女三杨用事、鲜卑慕容涉归始寇昌黎与周浚移镇秣陵",
+      "shortTitle": "三杨用事·涉归寇边",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "秣陵",
+          "resolvedCoord": [
+            118.8,
+            31.86
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴郡",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "幽州",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "昌黎",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "棘城",
+          "resolvedCoord": [
+            121.241,
+            41.531
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b04_luoyang",
+          "label": "武帝怠政三杨专",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "春三月选孙晧宫人五千入宫，武帝颇事游宴，后父杨骏及弟珧、济“三杨”始用事。"
+        },
+        {
+          "id": "patch_v081_b04_changli",
+          "label": "慕容涉归始寇边",
+          "fromFaction": "西晋",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "昌黎",
+          "radiusKm": 40,
+          "note": "鲜卑莫护跋居棘城之北号慕容部，传至孙涉归拜大单于，是年冬十月始寇昌黎。"
+        },
+        {
+          "id": "patch_v081_b04_moling",
+          "label": "周浚移镇安江南",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "秣陵",
+          "radiusKm": 40,
+          "note": "扬州刺史周浚自寿春移镇秣陵，讨平吴地未服寇乱，宾礼故老，吴人悦服。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "棘城",
+          "toPlace": "昌黎",
+          "label": "涉归南下寇昌黎"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "寿春",
+          "toPlace": "秣陵",
+          "label": "扬州治所迁秣陵"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "吴郡",
+          "toPlace": "洛阳",
+          "label": "诏选吴宫女入洛"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "挑选孙的宫女五千人进宫",
+          "挑选孙晧的宫女五千人进宫"
+        ],
+        [
+          "经常搔扰抢掠",
+          "经常骚扰作乱"
+        ]
+      ]
+    },
+    "tj_v081_b05": {
+      "eraLabel": "晋武帝太康三年",
+      "title": "刘毅直谏与豪门斗富、张华出督幽州、严询破慕容涉归及议出齐王攸",
+      "shortTitle": "斗富出华·迫遣齐王",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "魏郡",
+          "resolvedCoord": [
+            114.48,
+            36.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴郡",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "幽州",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "昌黎",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b05_luoyang",
+          "label": "王石斗富斥齐王",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "刘毅比武帝于桓灵，王恺、石崇以珊瑚步障斗富；荀勗、冯紞谮出齐王攸为青州都督。"
+        },
+        {
+          "id": "patch_v081_b05_youzhou",
+          "label": "张华外督幽州军",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "幽州",
+          "radiusKm": 40,
+          "note": "张华对问触旨，荀勗乘机谮之，出督幽州诸军事，抚循夷夏而誉望益振。"
+        },
+        {
+          "id": "patch_v081_b05_changli",
+          "label": "严询大破涉归众",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "昌黎",
+          "radiusKm": 40,
+          "note": "春三月安北将军严询败慕容涉归于昌黎，斩获万计。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "幽州",
+          "label": "张华出督幽州军"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "幽州",
+          "toPlace": "昌黎",
+          "label": "严询昌黎破涉归"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "寿春",
+          "toPlace": "洛阳",
+          "label": "王浑上疏留齐王"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "于是抹风王骏",
+          "于是扶风王骏"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "散骑常侍羊，过去",
+          "散骑常侍羊琇，过去"
+        ],
+        [
+          "为羊求情",
+          "为羊琇求情"
+        ],
+        [
+          "检举羊的罪行",
+          "检举羊琇的罪行"
+        ],
+        [
+          "羊的手下官吏",
+          "羊琇的手下官吏"
+        ],
+        [
+          "羊所犯下的",
+          "羊琇所犯下的"
+        ],
+        [
+          "免了羊的官",
+          "免了羊琇的官"
+        ],
+        [
+          "羊是景献皇后的叔伯堂弟",
+          "羊琇是景献皇后的叔伯堂弟"
+        ],
+        [
+          "密蜡",
+          "蜜蜡"
+        ],
+        [
+          "赤石腊",
+          "赤石脂"
+        ],
+        [
+          "由于奢侈而造的浪费",
+          "由于奢侈而造成的浪费"
+        ],
+        [
+          "侍中冯，由于伐吴的谋略",
+          "侍中冯紞，由于伐吴的谋略"
+        ],
+        [
+          "冯正在晋武帝身旁侍候",
+          "冯紞正在晋武帝身旁侍候"
+        ],
+        [
+          "冯说：“钟会之所以谋反",
+          "冯紞说：“钟会之所以谋反"
+        ],
+        [
+          "冯脱帽谢罪说",
+          "冯紞脱帽谢罪说"
+        ],
+        [
+          "善于驾奴车马",
+          "善于驾驭车马"
+        ],
+        [
+          "用大的礼法主谥狡他",
+          "用大的礼法节制他"
+        ],
+        [
+          "冯跪拜，说",
+          "冯紞跪拜，说"
+        ],
+        [
+          "再导致颠复",
+          "再导致颠覆"
+        ],
+        [
+          "冯于是屏退身边的人",
+          "冯紞于是屏退身边的人"
+        ],
+        [
+          "从前，国养育外孙、莒公的儿子为后代，《春秋》中写道‘莒人灭’。",
+          "从前，鄫国养育外孙、莒公的儿子为后代，《春秋》中写道‘莒人灭鄫’。"
+        ],
+        [
+          "荀勖、冯、杨珧都憎恨他。冯对晋武帝说：",
+          "荀勖、冯紞、杨珧都憎恨他。冯紞对晋武帝说："
+        ],
+        [
+          "尚书令卫任司空。",
+          "尚书令卫瓘任司空。"
+        ],
+        [
+          "光禄大夫李，中护军羊，侍中王济",
+          "光禄大夫李憙，中护军羊琇，侍中王济"
+        ],
+        [
+          "羊和北军中候成粲密谋",
+          "羊琇和北军中候成粲密谋"
+        ],
+        [
+          "上奏羊，把他降职",
+          "上奏羊琇，把他降职"
+        ],
+        [
+          "羊又怒又恨",
+          "羊琇又怒又恨"
+        ],
+        [
+          "李也因上了年纪",
+          "李憙也因上了年纪"
+        ],
+        [
+          "李在朝廷任职时",
+          "李憙在朝廷任职时"
+        ],
+        [
+          "由于孙无道",
+          "由于孙晧无道"
+        ],
+        [
+          "直抒已见",
+          "直抒己见"
+        ]
+      ]
+    },
+    "tj_v081_b06": {
+      "eraLabel": "晋武帝太康四年",
+      "title": "山涛薨、群臣谏阻出齐王攸、攸愤怨而薨及慕容廆亡匿",
+      "shortTitle": "齐王攸薨·慕容廆匿",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "济南",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "昌黎",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b06_luoyang",
+          "label": "逼遣齐王攸呕血",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "博士庾旉等与曹志、向雄切谏留齐王攸，皆坐罪或恚卒；武帝仍催上道，攸辞出数日呕血薨。"
+        },
+        {
+          "id": "patch_v081_b06_qingzhou",
+          "label": "济南益齐重藩封",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "青州",
+          "radiusKm": 40,
+          "note": "二月诏以济南郡益齐国，立攸子寔为北海王，攸薨后以其子冏为嗣。"
+        },
+        {
+          "id": "patch_v081_b06_liaodong",
+          "label": "涉归卒而慕容乱",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 40,
+          "note": "鲜卑慕容涉归卒，弟删篡立，将杀涉归子廆，廆亡匿于辽东徐郁家。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "昌黎",
+          "toPlace": "辽东",
+          "label": "慕容廆亡匿辽东"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "青州",
+          "label": "诏催齐王赴青州"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "故其《诗》曰：『徐方不回，王曰旋归。」",
+          "故其《诗》曰：『徐方不回，王曰旋归。』"
+        ],
+        [
+          "事过太常郑默、傅士祭酒曹志",
+          "事过太常郑默、博士祭酒曹志"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "博士庾、太叔广",
+          "博士庾旉、太叔广"
+        ],
+        [
+          "周公、康叔、聃秀",
+          "周公、康叔、耼季"
+        ],
+        [
+          "庾是庾纯的儿子",
+          "庾旉是庾纯的儿子"
+        ],
+        [
+          "庾已经拟好了草稿",
+          "庾旉已经拟好了草稿"
+        ],
+        [
+          "把利益分能别人",
+          "把利益分给别人"
+        ],
+        [
+          "朱整、褚上奏说",
+          "朱整、褚䂮上奏说"
+        ],
+        [
+          "庾上表的草稿",
+          "庾旉上表的草稿"
+        ],
+        [
+          "认为庾等人",
+          "认为庾旉等人"
+        ],
+        [
+          "庾是提出议论的主要人物",
+          "庾旉是提出议论的主要人物"
+        ],
+        [
+          "所以庾应当与太叔广",
+          "所以庾旉应当与太叔广"
+        ],
+        [
+          "长乐亭侯司马为北海王",
+          "长乐亭侯司马寔为北海王"
+        ],
+        [
+          "守文明皇后的陵暮",
+          "守文明皇后的陵墓"
+        ],
+        [
+          "司马攸的儿子司马顿足号哭",
+          "司马攸的儿子司马冏顿足号哭"
+        ],
+        [
+          "司马接替了司马攸的地位",
+          "司马冏接替了司马攸的地位"
+        ],
+        [
+          "由于苟勖、冯等人的挑拨",
+          "由于荀勖、冯紞等人的挑拨"
+        ],
+        [
+          "这时，冯正在身旁侍候",
+          "这时，冯紞正在身旁侍候"
+        ],
+        [
+          "要仪照安平献王",
+          "要依照安平献王"
+        ],
+        [
+          "琅邪武王司马去世",
+          "琅邪武王司马伷去世"
+        ],
+        [
+          "[7]冬季，十一月，任命尚书左仆射魏舒为司徒。",
+          "[7]冬季，十一月，朝廷改任尚书左仆射魏舒担任司徒。"
+        ],
+        [
+          "归命侯孙去世",
+          "归命侯孙晧去世"
+        ],
+        [
+          "慕容涉归的儿子慕容，慕容逃跑了",
+          "慕容涉归的儿子慕容廆，慕容廆逃跑了"
+        ]
+      ]
+    },
+    "tj_v081_b07": {
+      "eraLabel": "晋武帝太康五年",
+      "title": "刘毅论九品中正八损、杜预卒、匈奴太阿厚降与罢宁州入益州",
+      "shortTitle": "论九品弊·罢宁并益",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江夏",
+          "resolvedCoord": [
+            114.27,
+            30.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "当阳",
+          "resolvedCoord": [
+            111.79,
+            30.82
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宁州",
+          "resolvedCoord": [
+            103.8,
+            25.5
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b07_luoyang",
+          "label": "刘毅疏陈九品弊",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "刘毅上疏指陈九品中正“上品无寒门，下品无势族”等八损，司马亮、卫瓘、李重议行土断，帝终不能改。"
+        },
+        {
+          "id": "patch_v081_b07_xihe",
+          "label": "匈奴太阿厚内附",
+          "fromFaction": "匈奴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "西河",
+          "radiusKm": 40,
+          "note": "塞外匈奴胡太阿厚率部落二万九千三百人来降，武帝处之塞内西河。"
+        },
+        {
+          "id": "patch_v081_b07_ningzhou",
+          "label": "罢宁州并入益州",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "宁州",
+          "radiusKm": 42,
+          "note": "罢宁州并入益州，改置南夷校尉以护诸夷。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#7c6345",
+          "fromPlace": "西河",
+          "toPlace": "洛阳",
+          "label": "太阿厚率部内附"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "宁州",
+          "toPlace": "成都",
+          "label": "罢宁州改隶益州"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "龙潜代不作施展",
+          "龙潜藏暂不施展"
+        ],
+        [
+          "司空卫也上疏说",
+          "司空卫瓘也上疏说"
+        ],
+        [
+          "[4]闰月，当阳成侯杜预去世。",
+          "[4]这年闰月，当阳成侯杜预与世长辞。"
+        ]
+      ]
+    },
+    "tj_v081_b08": {
+      "eraLabel": "晋武帝太康六年",
+      "title": "王浑王济父子政争、王浚卒与慕容廆立而寇辽西破扶余",
+      "shortTitle": "慕容廆立·东破扶余",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "冀州",
+          "resolvedCoord": [
+            115.05,
+            37.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "幽州",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "肥如",
+          "resolvedCoord": [
+            118.88,
+            39.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "棘城",
+          "resolvedCoord": [
+            121.241,
+            41.531
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "扶余",
+          "resolvedCoord": [
+            126.55,
+            43.83
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沃沮",
+          "resolvedCoord": [
+            129.5,
+            42.2
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b08_luoyang",
+          "label": "王济直讽尺布谣",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 42,
+          "note": "王浑为尚书左仆射，其子侍中王济明法绳其主者，坐疏免官后以“尺布斗粟”讽帝薄于齐王攸。"
+        },
+        {
+          "id": "patch_v081_b08_feiru",
+          "label": "幽州兵败廆肥如",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "肥如",
+          "radiusKm": 40,
+          "note": "慕容删为其下所杀，部众迎立慕容廆，廆请讨宇文部不许而寇辽西，幽州军战于肥如大败之。"
+        },
+        {
+          "id": "patch_v081_b08_fuyu",
+          "label": "慕容廆东破扶余",
+          "fromFaction": "扶余",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "扶余",
+          "radiusKm": 42,
+          "note": "慕容廆东击扶余，扶余王依虑自杀，子弟走保沃沮，廆夷其国城、驱万余人而归。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "棘城",
+          "toPlace": "辽西",
+          "label": "慕容廆怒寇辽西"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "幽州",
+          "toPlace": "肥如",
+          "label": "幽州军败廆肥如"
+        },
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "棘城",
+          "toPlace": "扶余",
+          "label": "廆东击破扶余国"
+        },
+        {
+          "faction": "扶余",
+          "tint": "#7c6345",
+          "fromPlace": "扶余",
+          "toPlace": "沃沮",
+          "label": "扶余余众走沃沮"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "[3]青、梁、幽、冀州闹旱灾。",
+          "[3]青、梁、幽、冀四州发生旱灾。"
+        ],
+        [
+          "迎接慕容涉归的儿子慕容继了位",
+          "迎接慕容涉归的儿子慕容廆继了位"
+        ],
+        [
+          "慕容请求去讨伐宇文部",
+          "慕容廆请求去讨伐宇文部"
+        ],
+        [
+          "慕容于是发怒",
+          "慕容廆于是发怒"
+        ],
+        [
+          "讨伐慕容，双方在肥如打了起来，慕容的部众被打得大败。从这时开始，慕容每年",
+          "讨伐慕容廆，双方在肥如打了起来，慕容廆的部众被打得大败。从这时开始，慕容廆每年"
+        ],
+        [
+          "慕容就把扶余国的城削平",
+          "慕容廆就把扶余国的城削平"
+        ]
+      ]
+    },
+    "tj_v081_b09": {
+      "eraLabel": "晋武帝太康七年",
+      "title": "魏舒逊位、何龛遣贾沈复立扶余、匈奴大博内降与司马泰督关中",
+      "shortTitle": "贾沈复扶余·匈奴降",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "棘城",
+          "resolvedCoord": [
+            121.241,
+            41.531
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "扶余",
+          "resolvedCoord": [
+            126.55,
+            43.83
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盛乐",
+          "resolvedCoord": [
+            111.77,
+            40.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阳",
+          "resolvedCoord": [
+            111.521,
+            36.081
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b09_fuyu",
+          "label": "贾沈斩丁复扶余",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "扶余",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "扶余",
+          "radiusKm": 42,
+          "note": "东夷校尉何龛遣督护贾沈送扶余王子依罗归国，力战斩慕容廆将孙丁，遂复扶余。"
+        },
+        {
+          "id": "patch_v081_b09_changan",
+          "label": "匈奴十万降雍州",
+          "fromFaction": "匈奴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 42,
+          "note": "秋匈奴胡都大博及萎莎胡各帅种落十万余口诣雍州降；冬以陇西王泰都督关中诸军事。"
+        },
+        {
+          "id": "patch_v081_b09_shengle",
+          "label": "拓跋悉鹿卒绰立",
+          "fromFaction": "拓跋鲜卑",
+          "toFaction": "拓跋鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "盛乐",
+          "radiusKm": 40,
+          "note": "鲜卑拓跋悉鹿卒，弟绰立；鲜卑慕容、拓跋二部日以强盛。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "辽东",
+          "toPlace": "扶余",
+          "label": "贾沈护依罗复国"
+        },
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "棘城",
+          "toPlace": "辽东",
+          "label": "慕容廆复寇辽东"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "陇西",
+          "toPlace": "长安",
+          "label": "司马泰出督关中"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "卫写信给魏舒说",
+          "卫瓘写信给魏舒说"
+        ],
+        [
+          "夏季，慕容侵犯辽东",
+          "夏季，慕容廆侵犯辽东"
+        ],
+        [
+          "慕容派遣他的部将孙丁",
+          "慕容廆派遣他的部将孙丁"
+        ],
+        [
+          "匈奴人都大博以及萎莎人",
+          "匈奴人胡都大博以及萎莎人"
+        ]
+      ]
+    },
+    "tj_v081_b10": {
+      "eraLabel": "晋武帝太康八年",
+      "title": "元旦日食、太庙殿陷改营与匈奴都督大豆得一育鞠率众来降",
+      "shortTitle": "改营太庙·匈奴内附",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "并州",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西河",
+          "resolvedCoord": [
+            111.18,
+            39.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平阳",
+          "resolvedCoord": [
+            111.521,
+            36.081
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b10_luoyang",
+          "label": "太庙殿陷征六万",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "太庙殿陷，九月征役六万人改营太庙；春正月戊申朔日有食之。"
+        },
+        {
+          "id": "patch_v081_b10_bingzhou",
+          "label": "匈奴育鞠万口降",
+          "fromFaction": "匈奴",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "并州",
+          "radiusKm": 42,
+          "note": "塞外匈奴都督大豆得一育鞠等帅种落万一千五百口来降。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "匈奴",
+          "tint": "#7c6345",
+          "fromPlace": "平城",
+          "toPlace": "西河",
+          "label": "育鞠率众入塞降"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "西河",
+          "toPlace": "平阳",
+          "label": "塞北降胡附五部"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": []
+    },
+    "tj_v081_b11": {
+      "eraLabel": "晋武帝太康九年",
+      "title": "正旦与六月日食、三十三郡国大旱、星陨如雨及地震示警",
+      "shortTitle": "日食星陨·太康灾异",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "魏郡",
+          "resolvedCoord": [
+            114.48,
+            36.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫州",
+          "resolvedCoord": [
+            114.63,
+            33.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "兖州",
+          "resolvedCoord": [
+            116.83,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v081_b11_luoyang",
+          "label": "日食星陨兼地震",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "比三年正旦日食，六月复日食，秋八月星陨如雨，又地震，胡注以为晋乱兆见。"
+        },
+        {
+          "id": "patch_v081_b11_yuzhou",
+          "label": "三十三郡国大旱",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "豫州",
+          "radiusKm": 46,
+          "note": "郡国三十三大旱，太康末年灾异频仍。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "关东灾异奏闻京"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建业",
+          "toPlace": "洛阳",
+          "label": "郡国旱情汇洛下"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "[5]发生了地震",
+          "[5]发生了地震。"
+        ]
+      ]
+    }
+  }
+}
