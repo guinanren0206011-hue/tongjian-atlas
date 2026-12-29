@@ -1,0 +1,1210 @@
+{
+  "volume": 73,
+  "title": "魏纪五",
+  "beatSplits": [
+    {
+      "id": "tj_v073_b01",
+      "year": 235,
+      "eraLabel": "魏明帝青龙三年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v073_b02",
+      "year": 235,
+      "eraLabel": "魏明帝青龙三年",
+      "paraRange": [
+        14,
+        28
+      ],
+      "trRange": [
+        14,
+        28
+      ]
+    },
+    {
+      "id": "tj_v073_b03",
+      "year": 236,
+      "eraLabel": "魏明帝青龙四年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v073_b04",
+      "year": 237,
+      "eraLabel": "魏明帝景初元年",
+      "paraRange": [
+        0,
+        13
+      ],
+      "trRange": [
+        0,
+        13
+      ]
+    },
+    {
+      "id": "tj_v073_b05",
+      "year": 237,
+      "eraLabel": "魏明帝景初元年",
+      "paraRange": [
+        13,
+        22
+      ],
+      "trRange": [
+        13,
+        22
+      ]
+    },
+    {
+      "id": "tj_v073_b06",
+      "year": 237,
+      "eraLabel": "魏明帝景初元年",
+      "paraRange": [
+        22,
+        33
+      ],
+      "trRange": [
+        22,
+        33
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v073_b01": {
+      "eraLabel": "魏明帝青龙三年",
+      "title": "司马懿为太尉、杨仪自杀、蒋琬秉政与陈群高柔杨阜谏魏大兴宫室",
+      "shortTitle": "蒋琬秉政·魏大兴宫室",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉嘉",
+          "resolvedCoord": [
+            103,
+            29.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v073_b01_luoyang",
+          "label": "魏治洛阳宫室",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "春正月戊子以司马懿为太尉；帝既作许昌宫，又治洛阳宫，起昭阳太极殿、总章观，陈群、高柔、辛毗、杨阜、蒋济力谏。"
+        },
+        {
+          "id": "patch_v073_b01_chengdu",
+          "label": "蒋琬费祎执蜀政",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 42,
+          "note": "夏四月汉以蒋琬为大将军、录尚书事，费祎代琬为尚书令。"
+        },
+        {
+          "id": "patch_v073_b01_hanjia",
+          "label": "杨仪徙汉嘉自杀",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉嘉",
+          "radiusKm": 38,
+          "note": "杨仪怨愤不逊，费祎密表其言，汉主废仪徙汉嘉郡，仪复上书诽谤遂自杀。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "魏迁役治洛阳宫"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "成都",
+          "label": "杨仪还朝拜中军师"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "汉嘉",
+          "label": "杨仪徙汉嘉郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "丁己（疑误）",
+          "丁巳（疑误）"
+        ],
+        [
+          "害怕他言炎话语没有约束",
+          "害怕他言谈话语没有约束"
+        ],
+        [
+          "只有后军师费前去安慰问候他，杨仪对费发泄心中的怨恨，把前后经过如此如此地说了一遍，又对费说：",
+          "只有后军师费祎前去安慰问候他，杨仪对费祎发泄心中的怨恨，把前后经过如此如此地说了一遍，又对费祎说："
+        ],
+        [
+          "费把他的话秘密上表",
+          "费祎把他的话秘密上表"
+        ],
+        [
+          "费接替蒋琬担任尚书令",
+          "费祎接替蒋琬担任尚书令"
+        ],
+        [
+          "臣下回心转意，也不是高瞻远瞩地所能比得上的",
+          "毅然改变主意，也不是臣下所能企及的"
+        ],
+        [
+          "担任宫廷洒扫的宫女有千人",
+          "担任宫廷洒扫的宫女有数千人"
+        ],
+        [
+          "圣下的子嗣未能昌盛",
+          "陛下的子嗣未能昌盛"
+        ],
+        [
+          "天地成自然",
+          "天地的本性"
+        ],
+        [
+          "不废驰汉高祖的法令制度",
+          "不废弛汉高祖的法令制度"
+        ],
+        [
+          "一定有朝廷颠复国家灭亡的灾祸",
+          "一定有朝廷颠覆、国家灭亡的灾祸"
+        ]
+      ]
+    },
+    "tj_v073_b02": {
+      "eraLabel": "魏明帝青龙三年",
+      "title": "崇华殿灾立九龙、齐王芳秦王询受封、韩龙刺轲比能与张掖石图",
+      "shortTitle": "立九龙殿·刺轲比能",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涿郡",
+          "resolvedCoord": [
+            115.98,
+            39.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "幽州",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲜卑",
+          "resolvedCoord": [
+            119.8,
+            42.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v073_b02_luoyang",
+          "label": "崇华灾复立九龙",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "秋七月洛阳崇华殿灾，寻诏复立更名九龙，马钧作司南车，高堂隆、王肃切谏。"
+        },
+        {
+          "id": "patch_v073_b02_xianbei",
+          "label": "韩龙刺杀轲比能",
+          "fromFaction": "鲜卑",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "鲜卑",
+          "radiusKm": 46,
+          "note": "幽州刺史王雄使勇士韩龙刺杀鲜卑轲比能，种落离散，边陲遂安。"
+        },
+        {
+          "id": "patch_v073_b02_zhangye",
+          "label": "张掖柳谷现石图",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "张掖",
+          "radiusKm": 42,
+          "note": "张掖柳谷口水溢现宝石负图，文曰「大讨曹」，张臶密谓为将来之符瑞。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "幽州",
+          "toPlace": "鲜卑",
+          "label": "韩龙北刺轲比能"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "许昌",
+          "label": "曹叡冬如许昌"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "张掖",
+          "toPlace": "洛阳",
+          "label": "张掖进呈石图"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "洛阳",
+          "label": "魏吴马易珠玑"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "‘水可以载舟，也可以复舟’。",
+          "‘水可以载舟，也可以覆舟。’"
+        ],
+        [
+          "以此事询问高常隆",
+          "以此事询问高堂隆"
+        ],
+        [
+          "所以圣对此都很重视",
+          "所以圣贤对此都很重视"
+        ],
+        [
+          "冬季，十月，已酉（初三），曹衮去世。",
+          "冬季，十月，己酉（初三），曹衮去世。"
+        ],
+        [
+          "牺牛、璜、八卦",
+          "牺牛、璜玦、八卦"
+        ],
+        [
+          "去问巨鹿人张。张秘密地对于绰说：",
+          "去问巨鹿人张臶。张臶秘密地对于绰说："
+        ]
+      ]
+    },
+    "tj_v073_b03": {
+      "eraLabel": "魏明帝青龙四年",
+      "title": "吴铸大钱张昭卒、高堂隆谏天彗、陈群董昭卒与司马懿荐王昶",
+      "shortTitle": "张昭陈群卒·懿荐王昶",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乐平",
+          "resolvedCoord": [
+            114.6,
+            35.1
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涿郡",
+          "resolvedCoord": [
+            115.98,
+            39.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武都",
+          "resolvedCoord": [
+            104.92,
+            33.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v073_b03_luoyang",
+          "label": "高堂隆谏天彗变",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "冬十月星孛大辰，高堂隆切谏营室过盛，侍中卢毓进解帝怒；十二月陈群卒。"
+        },
+        {
+          "id": "patch_v073_b03_jianye",
+          "label": "吴铸大钱张昭卒",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 42,
+          "note": "春吴人铸大钱，一当五百；三月吴张昭卒，年八十一，吴主以下举邦惮之。"
+        },
+        {
+          "id": "patch_v073_b03_wudu",
+          "label": "武都氐降汉降魏",
+          "fromFaction": "氐",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "武都",
+          "radiusKm": 40,
+          "note": "武都氐苻健请降于汉，其弟不从，将四百户归降曹魏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "十月帝还洛阳"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "太原",
+          "toPlace": "洛阳",
+          "label": "司马懿荐王昶"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "武都",
+          "toPlace": "成都",
+          "label": "苻健请降蜀汉"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "三月吴张昭去世",
+          "三月，吴张昭去世"
+        ],
+        [
+          "起名王默、王沉",
+          "起名王默、王沈"
+        ],
+        [
+          "孔子说：“我对别人，不毁谤，不赞誉。",
+          "孔子说：‘我对别人，不毁谤，不赞誉。’"
+        ],
+        [
+          "谚语说：‘救寒草如厚皮袄，止谤莫如自修身。’",
+          "谚语说：‘救寒莫如厚皮袄，止谤莫如自修身。’"
+        ]
+      ]
+    },
+    "tj_v073_b04": {
+      "eraLabel": "魏明帝景初元年",
+      "title": "魏改元景初定三祖庙、毌丘俭辽隧不利而公孙渊称燕王与洛阳营圜丘",
+      "shortTitle": "景初改元·公孙渊称燕",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荆州",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "幽州",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "右北平",
+          "resolvedCoord": [
+            119.05,
+            41.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "冀州",
+          "resolvedCoord": [
+            115.05,
+            37.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "徐州",
+          "resolvedCoord": [
+            117.24,
+            34.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫州",
+          "resolvedCoord": [
+            114.63,
+            33.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西平",
+          "resolvedCoord": [
+            101.78,
+            36.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v073_b04_liaodong",
+          "label": "公孙渊自立燕王",
+          "fromFaction": "曹魏",
+          "toFaction": "公孙渊",
+          "tint": "#7a528a",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 46,
+          "note": "公孙渊逆毌丘俭于辽隧，会大雨辽水涨，俭战不利还右北平；渊自立为燕王，改元绍汉。"
+        },
+        {
+          "id": "patch_v073_b04_luoyang",
+          "label": "景初改元营圜丘",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "三月改元景初从地正，六月定三祖庙号，十月营委粟山圜丘并定郊禘礼。"
+        },
+        {
+          "id": "patch_v073_b04_youbeiping",
+          "label": "毌丘俭退右北平",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "右北平",
+          "radiusKm": 40,
+          "note": "毌丘俭帅诸军及鲜卑、乌桓屯辽东南界，辽隧不利，引军还右北平。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "荆州",
+          "toPlace": "幽州",
+          "label": "毌丘俭迁镇幽州"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "幽州",
+          "toPlace": "辽东",
+          "label": "俭东征公孙渊"
+        },
+        {
+          "faction": "公孙渊",
+          "tint": "#7a528a",
+          "fromPlace": "辽东",
+          "toPlace": "右北平",
+          "label": "渊败魏军于辽隧"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "夏五月帝还洛阳"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "山荏县奏报说看见黄龙",
+          "山茌县奏报说看见黄龙"
+        ],
+        [
+          "三月，下诏改年吨",
+          "三月，下诏改年号"
+        ],
+        [
+          "明帝曹睿为魏烈祖",
+          "明帝曹叡为魏烈祖"
+        ],
+        [
+          "命荆州刺史丘俭担任幽州刺史。丘俭上书说",
+          "命荆州刺史毌丘俭担任幽州刺史。毌丘俭上书说"
+        ],
+        [
+          "光禄大夫卫臻说：“丘俭所述的",
+          "光禄大夫卫臻说：“毌丘俭所述的"
+        ],
+        [
+          "而丘俭打算以偏师长驱作战",
+          "而毌丘俭打算以偏师长驱作战"
+        ],
+        [
+          "命丘俭统率各军及鲜卑",
+          "命毌丘俭统率各军及鲜卑"
+        ],
+        [
+          "在辽隧迎战丘俭",
+          "在辽隧迎战毌丘俭"
+        ],
+        [
+          "丘俭出战不利，率军回到右北平",
+          "毌丘俭出战不利，率军回到右北平"
+        ],
+        [
+          "四百余年来，礼荒废失传。",
+          "四百余年来，禘礼荒废失传。"
+        ]
+      ]
+    },
+    "tj_v073_b05": {
+      "eraLabel": "魏明帝景初元年",
+      "title": "诸葛恪平丹阳山越、徙长安铜人承露盘与高堂隆卫觊等死谏遗疏",
+      "shortTitle": "恪平山越·高堂隆遗疏",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "庐江",
+          "resolvedCoord": [
+            117.28,
+            31.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "丹阳",
+          "resolvedCoord": [
+            118.69,
+            31.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴郡",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "番阳",
+          "resolvedCoord": [
+            116.68,
+            29.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沛国",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v073_b05_danyang",
+          "label": "诸葛恪平定山越",
+          "fromFaction": "山越",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "丹阳",
+          "radiusKm": 44,
+          "note": "诸葛恪罗兵幽阻，芟刈谷稼，斩违教胡伉，山民相携出降，拜威北将军。"
+        },
+        {
+          "id": "patch_v073_b05_luoyang",
+          "label": "徙铜人起芳林山",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "徙长安钟簴承露盘至洛阳，起芳林园土山，董寻、高堂隆、卫觊、张茂切谏。"
+        },
+        {
+          "id": "patch_v073_b05_lujiang",
+          "label": "吴全琮赴庐江还",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "庐江",
+          "radiusKm": 40,
+          "note": "庐江主簿吕习密请吴兵内应，全琮督朱桓赴之，事露无功还；后恪徙屯皖口。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "丹阳",
+          "label": "诸葛恪进平丹阳"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "庐江",
+          "label": "全琮督师赴庐江"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "魏徙长安铜人盘"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qin_zhuangxiangwang",
+          "excludeForms": [
+            "异人"
+          ],
+          "roleInBeat": "泛指奇人异士（非秦庄襄王嬴异人）"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "把原设在长安的钟、橐佗",
+          "把原设在长安的钟簴、橐佗"
+        ],
+        [
+          "假如果真是现在宫殿狭小",
+          "如果真是现在宫殿狭小"
+        ],
+        [
+          "侈奢糜费一天胜似一天",
+          "奢侈糜费一天胜似一天"
+        ],
+        [
+          "反而追求奢糜",
+          "反而追求奢靡"
+        ],
+        [
+          "四、五十年",
+          "四五十年"
+        ],
+        [
+          "纣被斩首县悬挂在白旗之上",
+          "纣被斩首悬挂在白旗之上"
+        ],
+        [
+          "象棋子一样",
+          "像棋子一样"
+        ]
+      ]
+    },
+    "tj_v073_b06": {
+      "eraLabel": "魏明帝景初元年",
+      "title": "曹叡疾浮华议《都官考课法》、司马光论知人用人与卫臻卢毓论选举",
+      "shortTitle": "都官考课议·司马论人",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "冯翊",
+          "resolvedCoord": [
+            109.94,
+            34.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涿郡",
+          "resolvedCoord": [
+            115.98,
+            39.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v073_b06_luoyang",
+          "label": "魏议都官考课法",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "诏刘卲作《都官考课法》七十二条，崔林、杜恕、傅嘏交议而竟不行；司马光深论之。"
+        },
+        {
+          "id": "patch_v073_b06_fengyi",
+          "label": "卢毓李丰论德才",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "冯翊",
+          "radiusKm": 38,
+          "note": "卫臻、蒋济议选才守文与拔奇，冯翊李丰问卢毓选举之道，毓主先性行而后言才。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "北地",
+          "toPlace": "洛阳",
+          "label": "傅嘏入朝议考课"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "冯翊",
+          "toPlace": "洛阳",
+          "label": "李丰问选举于毓"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "涿郡",
+          "toPlace": "洛阳",
+          "label": "卢毓典选举抑名"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "qin_zhuangxiangwang",
+          "excludeForms": [
+            "异人"
+          ],
+          "roleInBeat": "泛指奇人异士（非秦庄襄王嬴异人）"
+        },
+        {
+          "personId": "xu_huang_gongming",
+          "excludeForms": [
+            "公明"
+          ],
+          "roleInBeat": "司马光史论所谓「至公至明」（非曹魏右将军徐晃字公明）"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "如今考绩的办法已经废驰",
+          "如今考绩的办法已经废弛"
+        ],
+        [
+          "从周康王以后，就逐渐废驰",
+          "从周康王以后，就逐渐废弛"
+        ],
+        [
+          "减增无常",
+          "增减无常"
+        ],
+        [
+          "辍叙了汉代京房考功课吏的本义",
+          "缀叙了汉代京房考功课吏的本义"
+        ],
+        [
+          "任不地方官吏",
+          "任为地方官吏"
+        ],
+        [
+          "廊庙所以需的木材",
+          "廊庙所需的木材"
+        ],
+        [
+          "只要看他断案穷尽真相，不使人含冤受屈，那他就是善于理财了；",
+          "只要看他断案穷尽真相，不使人含冤受屈，那他就是善于执法了；想要了解谁是理财人才，只要看他仓库充实、百姓富足，那他就是善于理财了；"
+        ],
+        [
+          "不象京房、刘邵的办法",
+          "不像京房、刘邵的办法"
+        ],
+        [
+          "考核官吏琐刺碎碎的功绩",
+          "考核官吏琐琐碎碎的功绩"
+        ],
+        [
+          "将会使天下混乱起来。",
+          "将会使天下混乱起来。”"
+        ]
+      ]
+    }
+  }
+}

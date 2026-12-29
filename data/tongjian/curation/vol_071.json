@@ -1,0 +1,1647 @@
+{
+  "volume": 71,
+  "title": "魏纪三",
+  "beatSplits": [
+    {
+      "id": "tj_v071_b01",
+      "year": 228,
+      "eraLabel": "魏明帝太和二年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v071_b02",
+      "year": 228,
+      "eraLabel": "魏明帝太和二年",
+      "paraRange": [
+        11,
+        22
+      ],
+      "trRange": [
+        11,
+        22
+      ]
+    },
+    {
+      "id": "tj_v071_b03",
+      "year": 228,
+      "eraLabel": "魏明帝太和二年",
+      "paraRange": [
+        22,
+        27
+      ],
+      "trRange": [
+        22,
+        27
+      ]
+    },
+    {
+      "id": "tj_v071_b04",
+      "year": 229,
+      "eraLabel": "魏明帝太和三年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v071_b05",
+      "year": 229,
+      "eraLabel": "魏明帝太和三年",
+      "paraRange": [
+        9,
+        17
+      ],
+      "trRange": [
+        9,
+        17
+      ]
+    },
+    {
+      "id": "tj_v071_b06",
+      "year": 230,
+      "eraLabel": "魏明帝太和四年",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v071_b07",
+      "year": 230,
+      "eraLabel": "魏明帝太和四年",
+      "paraRange": [
+        12,
+        18
+      ],
+      "trRange": [
+        12,
+        18
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v071_b01": {
+      "eraLabel": "魏明帝太和二年",
+      "title": "司马懿克新城斩孟达与诸葛亮初出祁山失街亭",
+      "shortTitle": "初出祁山·失街亭",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（曹魏帝都，明帝闻祁山警，发步骑五万遣张郃西拒）"
+        },
+        {
+          "name": "新城",
+          "resolvedCoord": [
+            110.74,
+            32.06
+          ],
+          "status": "verified",
+          "modern": "今湖北竹山一带（正月司马懿旬有六日拔城斩孟达）"
+        },
+        {
+          "name": "魏兴",
+          "resolvedCoord": [
+            109.03,
+            32.68
+          ],
+          "status": "verified",
+          "modern": "今陕西安康（申仪久擅承制刻印，司马懿召执归洛阳）"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "modern": "今陕西西安（夏侯楙镇所；魏延请循子午谷奇袭之地，明帝亲幸长安督师）"
+        },
+        {
+          "name": "陈仓",
+          "resolvedCoord": [
+            107.3,
+            34.36
+          ],
+          "status": "verified",
+          "modern": "今陕西宝鸡东（邻近郿城与斜谷；曹真军郿拒赵云后，遣郝昭守治陈仓）"
+        },
+        {
+          "name": "街亭",
+          "resolvedCoord": [
+            105.98,
+            34.92
+          ],
+          "status": "verified",
+          "modern": "今甘肃秦安东北陇城（马谡舍水上山为张郃绝汲道大破，王平千人鸣鼓收兵）"
+        },
+        {
+          "name": "祁山",
+          "resolvedCoord": [
+            105.05,
+            34.15
+          ],
+          "status": "verified",
+          "modern": "今甘肃礼县东祁山堡（诸葛亮身率大军攻祁山，寻拔西县千余家还汉中）"
+        },
+        {
+          "name": "天水",
+          "resolvedCoord": [
+            105.72,
+            34.58
+          ],
+          "status": "verified",
+          "modern": "今甘肃甘谷一带（邻近南安郡；诸葛亮出师时叛魏应亮，天水参军姜维来降）"
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified",
+          "modern": "今甘肃镇原东南（与天水、南安叛应蜀汉，街亭后复为曹真所平）"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "modern": "今陕西汉中（邻近箕谷、褒中与赤岸库；亮退军还此斩马谡、自贬三等）"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "modern": "今四川成都（蜀汉国都，汉后主以诸葛亮为右将军行丞相事）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b01_xincheng",
+          "label": "司马懿克新城",
+          "fromFaction": "孟达",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "新城",
+          "radiusKm": 40,
+          "note": "正月司马懿攻新城旬有六日拔之斩孟达，并执魏兴太守申仪归洛阳。"
+        },
+        {
+          "id": "patch_v071_b01_jieting",
+          "label": "张郃绝汲破马谡",
+          "fromFaction": "蜀汉",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "街亭",
+          "radiusKm": 42,
+          "note": "马谡违亮节度舍水上山，张郃绝其汲道大破之，唯王平领千人鸣鼓自守而还。"
+        },
+        {
+          "id": "patch_v071_b01_qishan",
+          "label": "三郡应蜀暨亮退还",
+          "fromFaction": "曹魏",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "祁山",
+          "radiusKm": 42,
+          "note": "亮身率大军攻祁山，天水、南安、安定叛应亮，姜维诣降；街亭败后拔西县还。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "祁山",
+          "label": "亮出祁山震关中"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "陈仓",
+          "label": "赵云据箕谷疑魏"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "街亭",
+          "label": "张郃西进破街亭"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "祁山",
+          "toPlace": "汉中",
+          "label": "亮拔西县还汉中"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "儿子夏侯和太祖的女儿清河公主结了婚",
+          "儿子夏侯楙和太祖的女儿清河公主结了婚"
+        ],
+        [
+          "等到继子帝位",
+          "等到继承帝位"
+        ],
+        [
+          "诸葛亮将要攻打魏，税下人商量这次军事，行动。",
+          "诸葛亮将要攻打魏，与部下商量这次军事行动。"
+        ],
+        [
+          "听说夏侯是魏帝的女婿，此人胆却而没有智谋",
+          "听说夏侯楙是魏帝的女婿，此人胆怯而没有智谋"
+        ],
+        [
+          "夏侯听到我突然来到",
+          "夏侯楙听到我突然来到"
+        ],
+        [
+          "诸葛亮扬言从斜谷取城",
+          "诸葛亮扬言从斜谷取郿城"
+        ],
+        [
+          "各军驻扎在城。",
+          "各军驻扎在郿城。"
+        ],
+        [
+          "蜀汉昭烈亮刘备",
+          "蜀汉昭烈帝刘备"
+        ],
+        [
+          "朝廷大臣不知不什么对策",
+          "朝廷大臣不知有什么对策"
+        ],
+        [
+          "命右将军张监管军务",
+          "命右将军张郃监督军务"
+        ],
+        [
+          "起初，越太守马谡",
+          "起初，越巂太守马谡"
+        ],
+        [
+          "同张在街亭交战",
+          "同张郃在街亭交战"
+        ],
+        [
+          "张断绝马谡取水的道路",
+          "张郃断绝马谡取水的道路"
+        ],
+        [
+          "为他痕哭流涕",
+          "为他痛哭流涕"
+        ],
+        [
+          "张怀疑有伏兵",
+          "张郃怀疑有伏兵"
+        ],
+        [
+          "缓缓地收扰各部散余的士兵",
+          "缓缓地收拢各部散余的士兵"
+        ],
+        [
+          "统伶部兵马",
+          "统领五部兵马"
+        ],
+        [
+          "诸葛奶赞赏姜维的胆识",
+          "诸葛亮赞赏姜维的胆识"
+        ],
+        [
+          "以后一定从陈仓兵",
+          "以后一定从陈仓出兵"
+        ]
+      ]
+    },
+    "tj_v071_b02": {
+      "eraLabel": "魏明帝太和二年",
+      "title": "徐邈治凉州、石亭之战周鲂诱曹休与陆逊破魏军",
+      "shortTitle": "石亭破魏·徐邈治凉",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（四月明帝东还，五月大旱，九月立皇子穆，十一月王朗卒）"
+        },
+        {
+          "name": "凉州",
+          "resolvedCoord": [
+            102.641,
+            37.931
+          ],
+          "status": "verified",
+          "modern": "今甘肃武威（刺史徐邈务农立学、服羌胡以威信，州界肃清）"
+        },
+        {
+          "name": "鄱阳",
+          "resolvedCoord": [
+            116.67,
+            29.0
+          ],
+          "status": "verified",
+          "modern": "今江西波阳西北（吴太守周鲂诣郡门下发谢罪，赍笺诱降曹休）"
+        },
+        {
+          "name": "皖城",
+          "resolvedCoord": [
+            116.57,
+            30.63
+          ],
+          "status": "verified",
+          "modern": "今安徽潜山（含石亭、夹石与挂车岭；陆逊三道大破曹休于石亭，贾逵据夹石救休）"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified",
+          "modern": "今安徽寿县（魏扬州治所，曹休率步骑十万南向皖城，败还疽发于背卒）"
+        },
+        {
+          "name": "合肥",
+          "resolvedCoord": [
+            117.231,
+            31.821
+          ],
+          "status": "verified",
+          "modern": "今安徽合肥（满宠上表预警魏军深入絓地之险，曹休卒后代督扬州）"
+        },
+        {
+          "name": "濡须",
+          "resolvedCoord": [
+            117.88,
+            31.42
+          ],
+          "status": "verified",
+          "modern": "今安徽无为东南东关（魏命贾逵向东关进兵，寻兼道西援夹石救曹休）"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "modern": "今河南南阳（司马懿屯驻之所，受诏南向江陵以三道俱进）"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified",
+          "modern": "今湖北荆州（魏命司马懿向江陵，吴朱然等在上流乘曹休之后）"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified",
+          "modern": "今江苏南京（孙吴江东大本营，孙权自率大军亲至皖口督战）"
+        },
+        {
+          "name": "马城",
+          "resolvedCoord": [
+            114.65,
+            40.15
+          ],
+          "status": "verified",
+          "modern": "今河北怀安一带（轲比能以三万骑围田豫于此，上谷太守阎志解谕乃退）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b02_wancheng",
+          "label": "陆逊石亭大破曹休",
+          "fromFaction": "曹魏",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "皖城",
+          "radiusKm": 45,
+          "note": "周鲂谲曹休入皖，陆逊为大都督督朱桓、全琮三道破休于石亭，追至夹石。"
+        },
+        {
+          "id": "patch_v071_b02_liangzhou",
+          "label": "徐邈抚羌威信肃清",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "凉州",
+          "radiusKm": 42,
+          "note": "魏以徐邈为凉州刺史，务农立学，与羌胡从事必明大罪乃斩，州界肃清。"
+        },
+        {
+          "id": "patch_v071_b02_macheng",
+          "label": "轲比能围田豫解去",
+          "fromFaction": "鲜卑",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "马城",
+          "radiusKm": 40,
+          "note": "田豫击郁筑鞬，轲比能以三万骑围豫于马城，上谷太守阎志往解谕乃去。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "寿春",
+          "toPlace": "皖城",
+          "label": "曹休十万南向皖城"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "皖城",
+          "label": "陆逊西进破休石亭"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "宛",
+          "toPlace": "江陵",
+          "label": "司马懿南逼江陵"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "濡须",
+          "toPlace": "皖城",
+          "label": "贾逵驰援夹石救休"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "先报告仓们的首领",
+          "先报告他们的首领"
+        ],
+        [
+          "事情如有汇漏，不能使曹上钩",
+          "事情如有泄漏，不能使曹休上钩"
+        ],
+        [
+          "赐予黄，手执马鞭",
+          "赐予黄钺，手执马鞭"
+        ],
+        [
+          "割据准南，划分许昌、洛阳",
+          "割据淮南，图谋许昌、洛阳"
+        ],
+        [
+          "满宠有表章还未得到答复，曹休陆逊已在石亭开战",
+          "满宠的表章还未得到答复，曹休、陆逊已在石亭开战"
+        ],
+        [
+          "曹上书请求深入呈地以接应周鲂",
+          "曹休上书请求深入吴地以接应周鲂"
+        ],
+        [
+          "挫伤敌人的土气",
+          "挫伤敌人的士气"
+        ],
+        [
+          "没途设下许多旌旗战鼓",
+          "沿途设下许多旌旗战鼓"
+        ],
+        [
+          "鲜卑人郁筑，郁筑的岳父",
+          "鲜卑人郁筑鞬，郁筑鞬的岳父"
+        ],
+        [
+          "把田豫围困在马城上谷太守阎志",
+          "把田豫围困在马城。上谷太守阎志"
+        ]
+      ]
+    },
+    "tj_v071_b03": {
+      "eraLabel": "魏明帝太和二年",
+      "title": "诸葛亮上后出师表围陈仓与公孙渊袭夺辽东",
+      "shortTitle": "围陈仓·公孙夺辽东",
+      "places": [
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "modern": "今四川成都（诸葛亮上书汉后主陈六未解，申明北伐讨贼之义）"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "modern": "今陕西汉中（十二月诸葛亮引兵出散关北攻陈仓，粮尽还师击斩追将王双）"
+        },
+        {
+          "name": "陈仓",
+          "resolvedCoord": [
+            107.3,
+            34.36
+          ],
+          "status": "verified",
+          "modern": "今陕西宝鸡东（含散关；郝昭以千余人用火箭石磨死守二十余日，赐爵关内侯）"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（含西郊河南城；明帝置酒送张郃西救陈仓，刘晔谏伐辽东不从）"
+        },
+        {
+          "name": "叶县方城",
+          "resolvedCoord": [
+            113.0,
+            33.25
+          ],
+          "status": "verified",
+          "modern": "今河南叶县南长山方城（张郃原屯兵备吴之处，诏急调西击诸葛亮）"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified",
+          "modern": "今辽宁辽阳（襄平；公孙渊胁夺叔父公孙恭位，魏明帝拜为扬烈将军辽东太守）"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified",
+          "modern": "今江苏南京（孙吴中枢，吴王追念吕范忠诚而不用欺更簿书之周谷）"
+        },
+        {
+          "name": "扬州",
+          "resolvedCoord": [
+            117.28,
+            31.25
+          ],
+          "status": "verified",
+          "modern": "今安徽合肥南一带（吴遥领扬州牧吕范拜大司马，印绶未下而卒）"
+        },
+        {
+          "name": "阳羡",
+          "resolvedCoord": [
+            119.82,
+            31.36
+          ],
+          "status": "verified",
+          "modern": "今江苏宜兴南（孙权早年任阳羡长，功曹周谷伪造簿书以避孙策谴问）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b03_chencang",
+          "label": "郝昭孤城死守陈仓",
+          "fromFaction": "蜀汉",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "陈仓",
+          "radiusKm": 40,
+          "note": "十二月诸葛亮以数万众围陈仓，郝昭以千余人固守二十余日，亮粮尽引去。"
+        },
+        {
+          "id": "patch_v071_b03_liaodong",
+          "label": "公孙渊胁夺辽东位",
+          "fromFaction": "公孙恭",
+          "toFaction": "公孙渊",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 44,
+          "note": "公孙渊既长胁夺叔父恭位，刘晔劝趁新立讨之，帝不从，拜渊辽东太守。"
+        },
+        {
+          "id": "patch_v071_b03_hanzhong",
+          "label": "亮上表复出师北伐",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 42,
+          "note": "十一月亮闻曹休败关中虚弱，上言汉主陈讨贼大义，冬出散关围陈仓。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "陈仓",
+          "label": "亮出散关围陈仓"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "叶县方城",
+          "toPlace": "洛阳",
+          "label": "张郃北赴洛阳受命"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "陈仓",
+          "label": "张郃星夜西救陈仓"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "陈仓",
+          "toPlace": "汉中",
+          "label": "亮粮尽退军斩王双"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "能力不足而人强大",
+          "能力不足而敌人强大"
+        ],
+        [
+          "还不如去讲座攻敌人呢",
+          "还不如去讨伐进攻敌人呢"
+        ],
+        [
+          "渡过沪水",
+          "渡过泸水"
+        ],
+        [
+          "白寿、无前、叟、青羌",
+          "白寿、刘郃、邓铜等人以及曲长、屯将七十余人，突将、无前、賨叟、青羌"
+        ],
+        [
+          "乘关中宽虚的时机",
+          "乘关中空虚的时机"
+        ],
+        [
+          "和必白白自取毁灭",
+          "何必白白自取毁灭"
+        ],
+        [
+          "架起云梯，云梯燃烧起来",
+          "架起云梯、冲车逼近城墙，郝昭用火箭迎射云梯，云梯燃烧起来"
+        ],
+        [
+          "想置接攀登城墙；郝昭又在城内筑志一道城墙",
+          "想直接攀登城墙；郝昭又在城内筑起一道城墙"
+        ],
+        [
+          "方城的张，",
+          "方城的张郃，"
+        ],
+        [
+          "为张送行，问张：",
+          "为张郃送行，问张郃："
+        ],
+        [
+          "张了解",
+          "张郃了解"
+        ],
+        [
+          "张日夜兼程",
+          "张郃日夜兼程"
+        ],
+        [
+          "不能冶理所辖的地区",
+          "不能治理所辖的地区"
+        ],
+        [
+          "杨烈将军",
+          "扬烈将军"
+        ]
+      ]
+    },
+    "tj_v071_b04": {
+      "eraLabel": "魏明帝太和三年",
+      "title": "诸葛亮拔武都阴平、孙权称帝武昌与吴蜀中分天下之盟",
+      "shortTitle": "权称帝·吴蜀复盟",
+      "places": [
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "modern": "今陕西汉中（蜀汉北伐基地，陈戒发兵西击武都、阴平）"
+        },
+        {
+          "name": "武都",
+          "resolvedCoord": [
+            104.92,
+            33.4
+          ],
+          "status": "verified",
+          "modern": "今甘肃陇南西和一带（邻近建威；陈戒攻拔武都，郭淮引兵救之不及而退）"
+        },
+        {
+          "name": "阴平",
+          "resolvedCoord": [
+            104.68,
+            32.94
+          ],
+          "status": "verified",
+          "modern": "今甘肃文县西北（陈戒并克阴平郡，诸葛亮进抵建威以应之）"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "modern": "今四川成都（汉后主复策拜诸葛亮为丞相，遣卫尉陈震东使贺吴称帝）"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified",
+          "modern": "今湖北鄂州（四月丙申孙权即皇帝位改元黄龙，与陈震盟约中分天下）"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified",
+          "modern": "今江苏南京（孙吴东宫置宾友，诸葛恪、顾谭等佐太子孙登，羊衜私驳之）"
+        },
+        {
+          "name": "吴郡",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified",
+          "modern": "今江苏苏州（含东境娄县；辅吴将军张昭改封娄侯，直言逆旨复见礼重）"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（追尊高祖曹腾，七月诏书金策戒后嗣勿以诸侯私亲称皇称后）"
+        },
+        {
+          "name": "函谷关",
+          "resolvedCoord": [
+            110.92,
+            34.64
+          ],
+          "status": "verified",
+          "modern": "今河南灵宝东北（吴蜀盟约约定将来平分天下，司州之土以函谷关为界）"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified",
+          "modern": "今湖南长沙（孙权称帝追尊兄孙策为长沙桓王，封其子孙绍为吴侯）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b04_wudu",
+          "label": "陈戒攻克武都阴平",
+          "fromFaction": "曹魏",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "武都",
+          "radiusKm": 44,
+          "note": "春陈戒攻武都、阴平，郭淮引兵救之，诸葛亮自出至建威，淮退，蜀克二郡。"
+        },
+        {
+          "id": "patch_v071_b04_wuchang",
+          "label": "孙权称帝定吴蜀盟",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 46,
+          "note": "四月丙申吴王即皇帝位改元黄龙，诸葛亮遣陈震贺尊号，与吴盟中分天下。"
+        },
+        {
+          "id": "patch_v071_b04_luoyang",
+          "label": "明帝诏戒私尊考妣",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 40,
+          "note": "七月明帝诏引汉哀帝等为戒，书之金策禁由诸侯入奉大统者私尊考妣。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "武都",
+          "label": "陈戒西拔武都阴平"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "武昌",
+          "label": "陈震东使贺权称帝"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "武昌",
+          "toPlace": "函谷关",
+          "label": "吴蜀盟约分界函谷"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "阴平",
+          "label": "诸葛亮进抵建威"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "率领州刺史郭准领兵",
+          "雍州刺史郭淮领兵"
+        ],
+        [
+          "郭准退去",
+          "郭淮退去"
+        ],
+        [
+          "二郡回帅",
+          "二郡回师"
+        ],
+        [
+          "举起板想要歌黛颂德",
+          "举起笏板想要歌功颂德"
+        ],
+        [
+          "羊等都作为宾客",
+          "羊衜等都作为宾客"
+        ],
+        [
+          "羊私下反驳",
+          "羊衜私下反驳"
+        ],
+        [
+          "羊终于因此言",
+          "羊衜终于因此言"
+        ],
+        [
+          "正中羊所言",
+          "正中羊衜所言"
+        ],
+        [
+          "转移力加强东方防卫",
+          "转移兵力加强东方防卫"
+        ],
+        [
+          "要是兵防守",
+          "要是屯兵防守"
+        ],
+        [
+          "绝非如匹无一时忿恨",
+          "绝非如匹夫一时忿恨"
+        ],
+        [
+          "不策当是劫掠民众",
+          "下策当是劫掠民众"
+        ],
+        [
+          "我们从北伐",
+          "我们向北伐魏"
+        ],
+        [
+          "以函谷关界划分",
+          "以函谷关为界划分"
+        ],
+        [
+          "派遣使者部侯张昭",
+          "派遣使者慰问张昭"
+        ],
+        [
+          "怎么能再主个人亲情",
+          "怎么能再顾个人亲情"
+        ],
+        [
+          "违反傺祀礼议",
+          "违反祭祀礼仪"
+        ],
+        [
+          "诱惑庚媚当时君主，图为已死的父母",
+          "诱惑谄媚当时君主，企图为已死的父母"
+        ]
+      ]
+    },
+    "tj_v071_b05": {
+      "eraLabel": "魏明帝太和三年",
+      "title": "孙权迁都建业、魏修新律立洛阳庙与诸葛亮筑汉乐二城",
+      "shortTitle": "迁都建业·筑汉乐城",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified",
+          "modern": "今江苏南京（九月吴主自武昌迁都建业，皆因故府，不复增改）"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified",
+          "modern": "今湖北鄂州（吴太子孙登留镇武昌，上大将军陆逊辅之并掌荆州及豫章三郡）"
+        },
+        {
+          "name": "西陵",
+          "resolvedCoord": [
+            111.286,
+            30.692
+          ],
+          "status": "verified",
+          "modern": "今湖北宜昌西（吴国西门要地，都督步骘条陈荆州人才并上疏规劝太子）"
+        },
+        {
+          "name": "荆州",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified",
+          "modern": "今湖北荆州（陆逊兼掌荆州军国，步骘在西陵条报州界僚吏行能）"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified",
+          "modern": "今江西南昌（与鄱阳、庐陵合称豫章三郡，交接荆州而令陆逊兼统）"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（十月改平望观为听讼观、制《新律》十八篇，十一月洛阳宗庙成）"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified",
+          "modern": "今河北临漳西南（十一月魏自邺城迎高、太、武、文四神主归洛阳庙）"
+        },
+        {
+          "name": "东阿",
+          "resolvedCoord": [
+            115.92,
+            36.17
+          ],
+          "status": "verified",
+          "modern": "今山东东阿西南（十二月雍丘王曹植徙封东阿）"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "modern": "今陕西汉中（含沔阳汉城、成固乐城；亮徙营南山下原上，筑汉乐二城）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b05_jianye",
+          "label": "吴主迁都建业",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 44,
+          "note": "九月吴主迁都建业，留太子登于武昌，使上大将军陆逊辅之兼掌荆扬要郡。"
+        },
+        {
+          "id": "patch_v071_b05_luoyang",
+          "label": "魏制新律立洛阳庙",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 42,
+          "note": "十月改听讼观，置律博士，陈群、刘邵制《新律》十八篇；十一月迎四神主于邺。"
+        },
+        {
+          "id": "patch_v071_b05_hanzhong",
+          "label": "亮筑汉乐二城固防",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 42,
+          "note": "十二月诸葛亮徙府营于南山下原上，筑汉城于沔阳、筑乐城于成固以固汉中。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "武昌",
+          "toPlace": "建业",
+          "label": "孙权东迁建业定都"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "邺",
+          "toPlace": "洛阳",
+          "label": "洛阳迎奉四室神主"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "西陵",
+          "toPlace": "武昌",
+          "label": "步骘条陈启诲太子"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "南阳人刘曾经著",
+          "南阳人刘廙曾经著"
+        ],
+        [
+          "同郡人高等景向陆逊称赞",
+          "同郡人谢景向陆逊称赞"
+        ],
+        [
+          "刘用繁琐的辩解",
+          "刘廙用繁琐的辩解"
+        ],
+        [
+          "象刘那样的言论",
+          "像刘廙那样的言论"
+        ],
+        [
+          "西陵都步骘",
+          "西陵都督步骘"
+        ],
+        [
+          "天下便行到治理",
+          "天下便得到治理"
+        ],
+        [
+          "兴哀的关键",
+          "兴衰的关键"
+        ],
+        [
+          "张回吴郡迎接家眷",
+          "张纮回吴郡迎接家眷"
+        ],
+        [
+          "自到来主持国家的人",
+          "自古以来主持国家的人"
+        ],
+        [
+          "为善多么因难",
+          "为善多么困难"
+        ],
+        [
+          "无需听 取采纳别人意见",
+          "无需听取采纳别人意见"
+        ],
+        [
+          "出现袭痕",
+          "出现裂痕"
+        ],
+        [
+          "损减私俗",
+          "损减私欲"
+        ],
+        [
+          "偏颇错廖",
+          "偏颇错谬"
+        ],
+        [
+          "增加和减光",
+          "增加和减损"
+        ],
+        [
+          "明帝于是诏，只采用",
+          "明帝于是下诏，只采用"
+        ],
+        [
+          "明帝睬纳了他的意见",
+          "明帝采纳了他的意见"
+        ]
+      ]
+    },
+    "tj_v071_b06": {
+      "eraLabel": "魏明帝太和四年",
+      "title": "卫温诸葛直浮海求夷洲、魏黜浮华党与曹真司马懿伐蜀阻雨",
+      "shortTitle": "浮海夷洲·伐蜀阻雨",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified",
+          "modern": "今江苏南京（吴主不听陆逊、全琮谏，遣卫温、诸葛直将甲士万人浮海远航）"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30.0
+          ],
+          "status": "verified",
+          "modern": "今浙江绍兴（含东南临海沿海，吴船队浮海求夷洲、亶洲之启航东岸）"
+        },
+        {
+          "name": "夷洲",
+          "resolvedCoord": [
+            121.0,
+            23.8
+          ],
+          "status": "verified",
+          "modern": "今中国台湾省（沈莹《临海水土志》所载夷洲，卫温、诸葛直浮海所求之地）"
+        },
+        {
+          "name": "亶洲",
+          "resolvedCoord": [
+            129.0,
+            30.5
+          ],
+          "status": "verified",
+          "modern": "东海古洲名（史载绝远不可往来，相传徐福入海所止，卫温远航未能及）"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（董昭弹劾四聪八达，二月免诸葛诞、邓飏官；钟繇、卞太后卒）"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified",
+          "modern": "今河南许昌（八月明帝东巡至许昌，华歆、杨阜、王肃先后上疏谏罢子午之役）"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "modern": "今陕西西安（南接子午谷；曹真自子午道伐蜀，发已逾月而行裁半谷）"
+        },
+        {
+          "name": "魏兴",
+          "resolvedCoord": [
+            109.03,
+            32.68
+          ],
+          "status": "verified",
+          "modern": "今陕西安康（魏兴郡治西城；司马懿泝汉水由西城入，期与曹真会汉中）"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "modern": "今陕西汉中（含东邻成固赤坂；诸葛亮次赤坂待魏兵，大雨三十余日魏师班师）"
+        },
+        {
+          "name": "江州",
+          "resolvedCoord": [
+            106.551,
+            29.561
+          ],
+          "status": "verified",
+          "modern": "今重庆市区（李严率二万人赴汉中，表子李丰为江州都督典后事）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b06_yizhou",
+          "label": "卫温浮海远求夷洲",
+          "fromFaction": "夷洲",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "夷洲",
+          "radiusKm": 48,
+          "note": "春吴主遣卫温、诸葛直将甲士万人浮海求夷洲、亶洲，陆逊、全琮谏不听。"
+        },
+        {
+          "id": "patch_v071_b06_luoyang",
+          "label": "魏帝下诏罢黜浮华",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 40,
+          "note": "四聪八达三豫更相题表，董昭上疏切谏，二月壬午诏免诸葛诞、邓飏等官。"
+        },
+        {
+          "id": "patch_v071_b06_hanzhong",
+          "label": "亮屯赤坂阻雨退魏",
+          "fromFaction": "曹魏",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 44,
+          "note": "曹真、司马懿多道伐蜀，亮次成固赤坂，值大雨三十余日栈道绝，九月魏班师。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "会稽",
+          "toPlace": "夷洲",
+          "label": "卫温万人浮海夷洲"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "长安",
+          "toPlace": "汉中",
+          "label": "曹真涉子午谷阻雨"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "魏兴",
+          "toPlace": "汉中",
+          "label": "司马懿泝汉水西进"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "江州",
+          "toPlace": "汉中",
+          "label": "李严二万赴援汉中"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "寻求夷洲、洲",
+          "寻求夷洲、亶洲"
+        ],
+        [
+          "认为“桓王",
+          "认为：“桓王"
+        ],
+        [
+          "不足以事业有帮助",
+          "不足以对事业有帮助"
+        ],
+        [
+          "南阳人邓等互相结成朋党",
+          "南阳人邓飏等互相结成朋党"
+        ],
+        [
+          "中书伶孙资",
+          "中书令孙资"
+        ],
+        [
+          "行司秆事董昭",
+          "行司徒事董昭"
+        ],
+        [
+          "崇沿尊重",
+          "崇尚尊重"
+        ],
+        [
+          "打破拆散明党",
+          "打破拆散朋党"
+        ],
+        [
+          "赵来越严重",
+          "越来越严重"
+        ],
+        [
+          "郎记必须通晓一种经典",
+          "郎吏必须通晓一种经典"
+        ],
+        [
+          "免去诸葛诞、邓的官职",
+          "免去诸葛诞、邓飏的官职"
+        ],
+        [
+          "武宣皇 后卞氏",
+          "武宣皇后卞氏"
+        ],
+        [
+          "请下令由余谷出兵讨伐，各将领分 几路同时并进",
+          "请下令由斜谷出兵讨伐，各将领分几路同时并进"
+        ],
+        [
+          "斜谷地势险阴",
+          "斜谷地势险阻"
+        ],
+        [
+          "乙未（十九曰）",
+          "乙未（十九日）"
+        ],
+        [
+          "驻扎在成固、赤坂等魏军",
+          "驻扎在成固、赤坂等待魏军"
+        ],
+        [
+          "周武王纣",
+          "周武王伐纣"
+        ],
+        [
+          "少杨阜上书说",
+          "少府杨阜上书说"
+        ],
+        [
+          "君臣险色大变",
+          "君臣脸色大变"
+        ],
+        [
+          "士兵谅会面有饥色",
+          "士兵就会面有饥色"
+        ]
+      ]
+    },
+    "tj_v071_b07": {
+      "eraLabel": "魏明帝太和四年",
+      "title": "满宠戒备合肥、蒋琬任长史、隐蕃乱吴与武陵五溪蛮叛",
+      "shortTitle": "合肥戒备·隐蕃谋乱",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "modern": "今河南洛阳（十月明帝东还，信任左仆射徐宣总统留事）"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified",
+          "modern": "今河北临漳西南（十二月魏改葬文昭皇后于邺朝阳陵）"
+        },
+        {
+          "name": "合肥",
+          "resolvedCoord": [
+            117.231,
+            31.821
+          ],
+          "status": "verified",
+          "modern": "今安徽合肥（吴扬声欲至合肥，满宠识破伪退表不罢兵，吴果再至不克）"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified",
+          "modern": "今江苏南京（隐蕃入吴授廷尉监，寻谋乱伏诛，郝普自杀，潘浚严责子翥）"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified",
+          "modern": "今山东青州一带（隐蕃原籍青州，年二十二南奔入吴）"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified",
+          "modern": "今陕西汉中（诸葛亮以蒋琬为长史，数外出而琬常足食足兵供给）"
+        },
+        {
+          "name": "武陵",
+          "resolvedCoord": [
+            111.698,
+            29.032
+          ],
+          "status": "verified",
+          "modern": "今湖南常德（武陵五溪蛮夷叛吴，吴室乃召吕岱北还戒备）"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified",
+          "modern": "今湖南长沙（交州刺史吕岱以南土清定，诏还屯长沙沤口）"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified",
+          "modern": "今越南河内一带（吕岱镇抚南土清定后奉召北移长沙）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v071_b07_hefei",
+          "label": "满宠持重拒吴再袭",
+          "fromFaction": "孙吴",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "合肥",
+          "radiusKm": 42,
+          "note": "吴军佯退而满宠表不罢兵，十余日后吴果复至合肥城下，不克而还。"
+        },
+        {
+          "id": "patch_v071_b07_jianye",
+          "label": "隐蕃谋乱伏诛吴都",
+          "fromFaction": "隐蕃",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 40,
+          "note": "隐蕃投吴倾结朱据、郝普，惟羊衜、杨迪不与通；寻作乱伏诛，郝普自杀。"
+        },
+        {
+          "id": "patch_v071_b07_wuling",
+          "label": "五溪蛮叛吕岱北屯",
+          "fromFaction": "孙吴",
+          "toFaction": "五溪蛮",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "武陵",
+          "radiusKm": 42,
+          "note": "武陵五溪蛮夷叛吴，吴主以南土清定，召交州刺史吕岱还屯长沙沤口。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "合肥",
+          "label": "吴师佯退再攻合肥"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "青州",
+          "toPlace": "建业",
+          "label": "隐蕃南奔建业谋变"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "交州",
+          "toPlace": "长沙",
+          "label": "吕岱北还驻长沙"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "最顺于有道圣君",
+          "归顺于有道圣君"
+        ],
+        [
+          "呈递奏 章",
+          "呈递奏章"
+        ],
+        [
+          "乘巧敏捷",
+          "乖巧敏捷"
+        ],
+        [
+          "胡答：“不可",
+          "胡综答：“不可"
+        ],
+        [
+          "只有羊和宣诏郎",
+          "只有羊衜和宣诏郎"
+        ],
+        [
+          "武陵郡五蛮夷反叛吴国",
+          "武陵郡五溪蛮夷反叛吴国"
+        ]
+      ]
+    }
+  }
+}

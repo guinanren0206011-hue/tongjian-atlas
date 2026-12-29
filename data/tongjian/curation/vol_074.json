@@ -1,0 +1,2112 @@
+{
+  "volume": 74,
+  "title": "魏纪六",
+  "beatSplits": [
+    {
+      "id": "tj_v074_b01",
+      "year": 238,
+      "eraLabel": "魏明帝景初二年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v074_b02",
+      "year": 238,
+      "eraLabel": "魏明帝景初二年",
+      "paraRange": [
+        14,
+        24
+      ],
+      "trRange": [
+        14,
+        24
+      ]
+    },
+    {
+      "id": "tj_v074_b03",
+      "year": 238,
+      "eraLabel": "魏明帝景初二年",
+      "paraRange": [
+        24,
+        32
+      ],
+      "trRange": [
+        24,
+        32
+      ]
+    },
+    {
+      "id": "tj_v074_b04",
+      "year": 239,
+      "eraLabel": "魏明帝景初三年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v074_b05",
+      "year": 239,
+      "eraLabel": "魏明帝景初三年",
+      "paraRange": [
+        9,
+        17
+      ],
+      "trRange": [
+        9,
+        17
+      ]
+    },
+    {
+      "id": "tj_v074_b06",
+      "year": 240,
+      "eraLabel": "魏齐王正始元年",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v074_b07",
+      "year": 241,
+      "eraLabel": "魏齐王正始二年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v074_b08",
+      "year": 242,
+      "eraLabel": "魏齐王正始三年",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v074_b09",
+      "year": 243,
+      "eraLabel": "魏齐王正始四年",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v074_b10",
+      "year": 244,
+      "eraLabel": "魏齐王正始五年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v074_b11",
+      "year": 245,
+      "eraLabel": "魏齐王正始六年",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v074_b12",
+      "year": 245,
+      "eraLabel": "魏齐王正始六年",
+      "paraRange": [
+        10,
+        20
+      ],
+      "trRange": [
+        10,
+        20
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v074_b01": {
+      "eraLabel": "魏明帝景初二年",
+      "title": "司马懿远征辽东克襄平平定公孙渊",
+      "shortTitle": "司马懿平辽东",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽隧",
+          "resolvedCoord": [
+            122.75,
+            40.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "首山",
+          "resolvedCoord": [
+            123.08,
+            40.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄平",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乐浪",
+          "resolvedCoord": [
+            125.751,
+            39.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "带方",
+          "resolvedCoord": [
+            125.75,
+            38.45
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "玄菟",
+          "resolvedCoord": [
+            127.53,
+            39.92
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上庸",
+          "resolvedCoord": [
+            110.22,
+            32.22
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b01_xiangping",
+          "label": "司马懿克平襄平",
+          "fromFaction": "公孙氏（辽东）",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "襄平",
+          "radiusKm": 48,
+          "note": "八月壬午襄平溃，司马懿斩公孙渊父子于梁水，筑京观而平辽东。"
+        },
+        {
+          "id": "patch_v074_b01_lelang",
+          "label": "魏平辽东四郡",
+          "fromFaction": "公孙氏（辽东）",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "乐浪",
+          "radiusKm": 44,
+          "note": "襄平既克，辽东、带方、乐浪、玄菟四郡皆平，东北复归魏有。"
+        },
+        {
+          "id": "patch_v074_b01_chengdu",
+          "label": "蜀立刘璿为太子",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 40,
+          "note": "汉立张皇后并立刘璿为皇太子、刘瑶为安定王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "懿自长安受命征辽"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "辽隧",
+          "label": "四万大军东征辽东"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "辽隧",
+          "toPlace": "襄平",
+          "label": "潜渡辽水围襄平"
+        },
+        {
+          "faction": "公孙氏（辽东）",
+          "tint": "#7a528a",
+          "fromPlace": "襄平",
+          "toPlace": "建业",
+          "label": "渊遣使称臣求救吴"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "明帝对司马懿说：“公孙渊放弃守城先行逃走，是上策；据守辽东抗拒大军，是中策；如死守襄平，必被生擒。”",
+          "明帝问司马懿说：“公孙渊将用什么计策来对付您？”司马懿回答说：“公孙渊放弃守城预先逃走，是上策；据守辽水抗拒大军，是中策；如果死守襄平，必被生擒。”"
+        ],
+        [
+          "再次源遣使节称臣",
+          "再次派遣使节称臣"
+        ],
+        [
+          "羊说：“不可",
+          "羊衜说：“不可"
+        ],
+        [
+          "立王贵人的儿子刘为皇太子",
+          "立王贵人的儿子刘璿为皇太子"
+        ],
+        [
+          "向秘书郎王询问",
+          "向秘书郎郤正询问"
+        ],
+        [
+          "，正说：“侍奉双亲",
+          "，郤正说：“侍奉双亲"
+        ],
+        [
+          "”正说：“作为世子",
+          "”郤正说：“作为世子"
+        ],
+        [
+          "孟光知道正讲话",
+          "孟光知道郤正讲话"
+        ],
+        [
+          "象博士探策讲试一样",
+          "像博士探策讲试一样"
+        ],
+        [
+          "正深感孟光言之有理。正是俭的孙子。",
+          "郤正深感孟光言之有理。郤正是郤俭的孙子。"
+        ],
+        [
+          "司马陈说：“从前攻打上庸",
+          "司马陈珪说：“从前攻打上庸"
+        ],
+        [
+          "公孙渊和儿子公孙带领数百骑兵",
+          "公孙渊和儿子公孙脩带领数百骑兵"
+        ],
+        [
+          "释放了为朝廷所立而被公孙渊囚禁的叔父。",
+          "释放了为朝廷所立而被公孙渊囚禁的叔父公孙恭。"
+        ],
+        [
+          "应应当在街市上斩首示众",
+          "就应当在街市上斩首示众"
+        ]
+      ]
+    },
+    "tj_v074_b02": {
+      "eraLabel": "魏明帝景初二年",
+      "title": "吴赤乌改元、徐氏往事与中书校事吕壹伏诛",
+      "shortTitle": "吴赤乌·吕壹伏诛",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西陵",
+          "resolvedCoord": [
+            111.286,
+            30.692
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江夏",
+          "resolvedCoord": [
+            114.27,
+            30.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.581,
+            30.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临淮",
+          "resolvedCoord": [
+            118.42,
+            33.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b02_jianye",
+          "label": "吴改赤乌诛吕壹",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 44,
+          "note": "九月吴改元赤乌，刘助揭王遂冒领事，孙权穷治吕壹罪诛之。"
+        },
+        {
+          "id": "patch_v074_b02_wu",
+          "label": "徐氏留吴废卒",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "吴",
+          "radiusKm": 36,
+          "note": "步夫人卒追赠皇后，留处吴郡之徐夫人遂废卒。"
+        },
+        {
+          "id": "patch_v074_b02_xiling",
+          "label": "步骘镇西陵疏谏",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "西陵",
+          "radiusKm": 38,
+          "note": "西陵督步骘上疏力保顾雍、陆逊、潘浚，请勿令他官监课。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "武昌",
+          "toPlace": "建业",
+          "label": "潘浚赴建业欲诛壹"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "西陵",
+          "toPlace": "建业",
+          "label": "步骘上疏保顾陆潘"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "武昌",
+          "label": "权遣袁礼告谢诸将"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "黄门侍郎谢在闲谈时问吕壹",
+          "黄门侍郎谢厷在闲谈时问吕壹"
+        ],
+        [
+          "谢又问：“如果此公被免",
+          "谢厷又问：“如果此公被免"
+        ],
+        [
+          "谢说：“莫非是潘浚？”",
+          "谢厷说：“莫非是潘浚？”"
+        ],
+        [
+          "谢又说：“潘浚常常对你恨得咬牙切齿",
+          "谢厷又说：“潘浚常常对你恨得咬牙切齿"
+        ],
+        [
+          "吕壹万分恐惧，亲自去建业，打算尽辞极谏。",
+          "吕壹万分恐惧，于是把顾雍的事情放过作罢。潘浚请求朝见，亲自前往建业，打算尽辞极谏。"
+        ],
+        [
+          "赏赐刘助钱百万钱。",
+          "赏赐刘助百万钱。"
+        ],
+        [
+          "以阶下囚身分相见",
+          "以阶下囚身份相见"
+        ]
+      ]
+    },
+    "tj_v074_b03": {
+      "eraLabel": "魏明帝景初二年",
+      "title": "魏明帝寝疾托孤、刘放孙资易局召司马懿",
+      "shortTitle": "明帝托孤·急召司马",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汲",
+          "resolvedCoord": [
+            114.01,
+            35.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "轵",
+          "resolvedCoord": [
+            112.69,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b03_luoyang",
+          "label": "放资易局召司马",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "明帝寝疾，刘放、孙资说帝免燕王宇等，以曹爽、司马懿辅政。"
+        },
+        {
+          "id": "patch_v074_b03_hanzhong",
+          "label": "蒋琬出屯汉中",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 40,
+          "note": "十二月汉大司马蒋琬率师出屯汉中以备魏。"
+        },
+        {
+          "id": "patch_v074_b03_ji",
+          "label": "司马懿在汲奉诏",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "汲",
+          "radiusKm": 36,
+          "note": "司马懿在汲县接连得前后相违二诏，疑京师有变而疾驰入朝。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "汉中",
+          "label": "蒋琬出兵北屯汉中"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "汲",
+          "label": "明帝遣辟邪诏召懿"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "汲",
+          "toPlace": "洛阳",
+          "label": "懿疑京师有变疾驰"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "逢迎诌媚、阿谀奉承",
+          "逢迎谄媚、阿谀奉承"
+        ]
+      ]
+    },
+    "tj_v074_b04": {
+      "eraLabel": "魏明帝景初三年",
+      "title": "曹芳即位、曹爽专政引何晏邓飏与羊衜击辽东",
+      "shortTitle": "曹芳即位·羊衜袭辽",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "扬州",
+          "resolvedCoord": [
+            117.28,
+            31.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "并州",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b04_luoyang",
+          "label": "曹爽专政懿拜太傅",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "曹芳即位，丁谧等助曹爽转司马懿为太傅以夺尚书奏事之权。"
+        },
+        {
+          "id": "patch_v074_b04_liaodong",
+          "label": "羊衜航海袭辽东",
+          "fromFaction": "曹魏",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 40,
+          "note": "四月吴督军使者羊衜渡海击辽东守将，俘人民而去。"
+        },
+        {
+          "id": "patch_v074_b04_yangzhou",
+          "label": "孙礼亮直出刺扬州",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "扬州",
+          "radiusKm": 38,
+          "note": "曹爽心不便孙礼亮直不挠，乃出之为扬州刺史。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "辽东",
+          "label": "羊衜航海击辽东"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "扬州",
+          "label": "爽出孙礼刺扬州"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "并州",
+          "toPlace": "洛阳",
+          "label": "毕轨入朝任司隶"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "东平人毕轨及邓、李胜",
+          "东平人毕轨及邓飏、李胜"
+        ],
+        [
+          "任命邓、丁谧担任尚书",
+          "任命邓飏、丁谧担任尚书"
+        ],
+        [
+          "但毕轨又上奏诬诌",
+          "但毕轨又上奏诬陷"
+        ],
+        [
+          "吴国督军使者羊率军攻击辽东守将",
+          "吴国督军使者羊衜率军攻击辽东守将"
+        ]
+      ]
+    },
+    "tj_v074_b05": {
+      "eraLabel": "魏明帝景初三年",
+      "title": "吴潘浚卒吕岱共掌荆州、廖式之乱与复建寅正",
+      "shortTitle": "吕岱平廖式·复寅正",
+      "places": [
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "公安",
+          "resolvedCoord": [
+            112.23,
+            30.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "庐陵",
+          "resolvedCoord": [
+            114.99,
+            27.11
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "零陵",
+          "resolvedCoord": [
+            111.613,
+            26.421
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桂阳",
+          "resolvedCoord": [
+            112.38,
+            24.78
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临贺",
+          "resolvedCoord": [
+            111.55,
+            24.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b05_linhe",
+          "label": "廖式攻掠交荆诸郡",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#8a5a44",
+          "mode": "halo",
+          "centerPlace": "临贺",
+          "radiusKm": 42,
+          "note": "十二月吴将廖式杀临贺太守严纲，攻零陵、桂阳，摇动交州诸郡。"
+        },
+        {
+          "id": "patch_v074_b05_wuchang",
+          "label": "吕岱共领荆州文书",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 40,
+          "note": "潘浚卒后吴以吕岱与陆逊共领荆州文书，岱平廖式后复还武昌。"
+        },
+        {
+          "id": "patch_v074_b05_luoyang",
+          "label": "魏复建寅为正月",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 38,
+          "note": "十二月魏诏罢景初历建丑之制，复以建寅之月为正。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "武昌",
+          "toPlace": "临贺",
+          "label": "吕岱星夜南讨廖式"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "桂阳",
+          "label": "唐咨等率师南援"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "公安",
+          "toPlace": "庐陵",
+          "label": "周胤获罪徙庐陵"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "另外，督农场敏曾经毁谤蒋琬说",
+          "另外，督农杨敏曾经毁谤蒋琬说"
+        ]
+      ]
+    },
+    "tj_v074_b06": {
+      "eraLabel": "魏齐王正始元年",
+      "title": "张嶷任越巂太守绥服南中与吴饥",
+      "shortTitle": "张嶷复越巂·吴饥荒",
+      "places": [
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巴西",
+          "resolvedCoord": [
+            105.96,
+            31.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "犍为",
+          "resolvedCoord": [
+            104.64,
+            28.77
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b06_yuexi",
+          "label": "张嶷平定越巂旧治",
+          "fromFaction": "南中",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "越巂",
+          "radiusKm": 44,
+          "note": "张嶷招慰新附、诛讨强猾，越巂郡界悉平而复还旧治。"
+        },
+        {
+          "id": "patch_v074_b06_jianye",
+          "label": "正始元年吴地大饥",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 40,
+          "note": "正始元年春魏旱，冬吴国发生饥荒。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "越巂",
+          "label": "张嶷赴任越巂太守"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "益州",
+          "toPlace": "越巂",
+          "label": "蜀抚南中迁还旧治"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "蜀国越郡蛮夷常有叛乱",
+          "蜀国越巂郡蛮夷常有叛乱"
+        ],
+        [
+          "巴西人张嶷担任越太守",
+          "巴西人张嶷担任越巂太守"
+        ]
+      ]
+    },
+    "tj_v074_b07": {
+      "eraLabel": "魏齐王正始二年",
+      "title": "吴芍陂樊城之役、孙登诸葛瑾卒与邓艾议淮南屯田",
+      "shortTitle": "芍陂樊城·淮南屯田",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "芍陂",
+          "resolvedCoord": [
+            116.78,
+            32.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "六安",
+          "resolvedCoord": [
+            116.521,
+            31.741
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "樊城",
+          "resolvedCoord": [
+            112.14,
+            32.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "柤中",
+          "resolvedCoord": [
+            111.78,
+            31.68
+          ],
+          "status": "verified",
+          "coord": [
+            111.78,
+            31.68
+          ]
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "公安",
+          "resolvedCoord": [
+            112.23,
+            30.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b07_shaobei",
+          "label": "王凌芍陂败全琮",
+          "fromFaction": "孙吴",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "芍陂",
+          "radiusKm": 40,
+          "note": "四月全琮略淮南决芍陂，王凌、孙礼力战击退吴军。"
+        },
+        {
+          "id": "patch_v074_b07_fancheng",
+          "label": "司马懿救樊城退吴",
+          "fromFaction": "孙吴",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "樊城",
+          "radiusKm": 40,
+          "note": "六月司马懿督军救樊，吴军夜遁，懿追至三州口大获而还。"
+        },
+        {
+          "id": "patch_v074_b07_shouchun",
+          "label": "邓艾议淮南开渠",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 42,
+          "note": "邓艾行陈、项以东至寿春，始开广漕渠以兴淮南军屯。"
+        },
+        {
+          "id": "patch_v074_b07_fu",
+          "label": "蒋琬请徙汉兵屯涪",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "涪",
+          "radiusKm": 38,
+          "note": "蒋琬与费祎议以姜维领凉州，自请徙屯水陆四通之涪县。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "芍陂",
+          "label": "全琮略淮南决芍陂"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "江陵",
+          "toPlace": "樊城",
+          "label": "朱然诸葛瑾围樊城"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "樊城",
+          "label": "司马懿督军救樊城"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "寿春",
+          "label": "邓艾行淮南开漕渠"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "诸葛瑾攻打中。",
+          "诸葛瑾攻打柤中。"
+        ],
+        [
+          "中汉民和夷人有十万之多",
+          "柤中汉民和夷人有十万之多"
+        ],
+        [
+          "尚书令费、中监军姜维等",
+          "尚书令费祎、中监军姜维等"
+        ],
+        [
+          "蒂蔓延成长",
+          "根蒂蔓延滋长"
+        ],
+        [
+          "我与费等商议",
+          "我与费祎等商议"
+        ]
+      ]
+    },
+    "tj_v074_b08": {
+      "eraLabel": "魏齐王正始三年",
+      "title": "吴立孙和为太子封孙霸鲁王、征珠崖与满宠卒",
+      "shortTitle": "吴分立二宫·征珠崖",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "珠崖",
+          "resolvedCoord": [
+            110.35,
+            20.02
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "儋耳",
+          "resolvedCoord": [
+            109.577,
+            19.521
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "昌邑",
+          "resolvedCoord": [
+            116.16,
+            35.16
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b08_zhuya",
+          "label": "聂友陆凯征珠崖",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "珠崖",
+          "radiusKm": 44,
+          "note": "吴主遣将军聂友、校尉陆凯将兵三万击儋耳、珠崖。"
+        },
+        {
+          "id": "patch_v074_b08_jianye",
+          "label": "吴立孙和封孙霸",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 40,
+          "note": "正月立孙和为太子，八月封孙霸为鲁王而宠爱无殊，伏二宫之祸。"
+        },
+        {
+          "id": "patch_v074_b08_fu",
+          "label": "姜维还军屯驻涪县",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "涪",
+          "radiusKm": 38,
+          "note": "正月汉姜维率偏军自汉中还住涪县。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "珠崖",
+          "label": "吴师三万征儋耳"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "涪",
+          "label": "姜维自汉中还驻涪"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "昌邑",
+          "toPlace": "洛阳",
+          "label": "满宠卒蒋济任太尉"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": []
+    },
+    "tj_v074_b09": {
+      "eraLabel": "魏齐王正始四年",
+      "title": "顾雍卒、王平督汉中、费祎执政与曹冏《六代论》",
+      "shortTitle": "费祎执政·曹冏六代论",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "六安",
+          "resolvedCoord": [
+            116.521,
+            31.741
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "舒",
+          "resolvedCoord": [
+            116.95,
+            31.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "柴桑",
+          "resolvedCoord": [
+            115.991,
+            29.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宛",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "新野",
+          "resolvedCoord": [
+            112.36,
+            32.52
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.121,
+            32.011
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b09_luoyang",
+          "label": "曹冏上六代论陈弊",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 42,
+          "note": "曹冏献《六代论》讽宗室孤弱，冀感悟曹爽而不能用。"
+        },
+        {
+          "id": "patch_v074_b09_hanzhong",
+          "label": "王平督汉中费祎相",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 40,
+          "note": "冬十月王平督汉中，十一月费祎为大将军录尚书事。"
+        },
+        {
+          "id": "patch_v074_b09_shu",
+          "label": "懿入舒逼恪屯柴桑",
+          "fromFaction": "孙吴",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "舒",
+          "radiusKm": 40,
+          "note": "诸葛恪图寿春，司马懿将兵入舒攻之，吴徙恪屯柴桑。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "六安",
+          "label": "诸葛恪袭六安"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "舒",
+          "label": "司马懿入舒拒吴"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "六安",
+          "toPlace": "柴桑",
+          "label": "诸葛恪徙屯柴桑"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "宛",
+          "toPlace": "新野",
+          "label": "王昶徙屯新野"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "汉后主任命尚书令费担任大将军",
+          "汉后主任命尚书令费祎担任大将军"
+        ],
+        [
+          "[11]皇族曹上书说：",
+          "[11]皇族曹冏上书说："
+        ],
+        [
+          "任用异性大臣",
+          "任用异姓大臣"
+        ],
+        [
+          "夏商周三代的君王与各封国共同管理万民，所以出现危险而没人相救。",
+          "夏商周三代的君王与天下共治万民，故天下共忧其难；秦王独自统治百姓，所以倾危之时无人相救。"
+        ],
+        [
+          "便何况不是属于一体的尾巴",
+          "更何况不是属于一体的尾巴"
+        ],
+        [
+          "目睹前车之倾复",
+          "目睹前车之倾覆"
+        ],
+        [
+          "百足之虫，至死不本僵",
+          "百足之虫，至死不僵"
+        ],
+        [
+          "也不会有复灭的灾难了。”曹希望以这番议论",
+          "也不会有覆灭的灾难了。”曹冏希望以这番议论"
+        ]
+      ]
+    },
+    "tj_v074_b10": {
+      "eraLabel": "魏齐王正始五年",
+      "title": "兴势之战：王平费祎拒曹爽与陆逊拜吴丞相",
+      "shortTitle": "兴势之战·王平拒曹爽",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "骆口",
+          "resolvedCoord": [
+            107.68,
+            33.76
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "兴势",
+          "resolvedCoord": [
+            107.55,
+            33.28
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b10_xingshi",
+          "label": "王平据兴势挫曹爽",
+          "fromFaction": "曹魏",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "兴势",
+          "radiusKm": 44,
+          "note": "王平、刘敏先据兴势，费祎继至且据三岭截击，大挫曹爽军。"
+        },
+        {
+          "id": "patch_v074_b10_changan",
+          "label": "曹爽败退关中虚耗",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 40,
+          "note": "五月曹爽争险苦战仅得脱归，关中氐羌牛马死者众而虚耗。"
+        },
+        {
+          "id": "patch_v074_b10_wuchang",
+          "label": "陆逊拜丞相领武昌",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 38,
+          "note": "正月吴主以上大将军陆逊为丞相，州牧都护领武昌事如故。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "长安",
+          "toPlace": "骆口",
+          "label": "曹爽大军出骆口"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "兴势",
+          "label": "王平刘敏据兴势"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "兴势",
+          "label": "费祎率援军赴汉中"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "兴势",
+          "toPlace": "长安",
+          "label": "曹爽争险三岭败还"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "李胜与尚书邓打算让曹爽在天下树立威名",
+          "李胜与尚书邓飏打算让曹爽在天下树立威名"
+        ],
+        [
+          "汉后主派遣大将军费统领各军救赴汉中，将出发时，光禄大夫来敏来到费住所送别",
+          "汉后主派遣大将军费祎统领各军救援汉中，将出发时，光禄大夫来敏来到费祎住所送别"
+        ],
+        [
+          "可是费与来敏对奕",
+          "可是费祎与来敏对弈"
+        ],
+        [
+          "涪县大军及费部队相继到达",
+          "涪县大军及费祎部队相继到达"
+        ],
+        [
+          "邓、李胜与杨伟在曹爽面前争执起来，杨伟说：“邓、李胜将败坏国家大事",
+          "邓飏、李胜与杨伟在曹爽面前争执起来，杨伟说：“邓飏、李胜将败坏国家大事"
+        ],
+        [
+          "全军必然复灭",
+          "全军必然覆灭"
+        ],
+        [
+          "五月，率领大军退还，费进军占据三岭阻截曹爽",
+          "五月，率领大军退还，费祎进军占据三岭阻截曹爽"
+        ],
+        [
+          "辞让给大将军费，汉后主遂任命费担任益州刺史，侍中董允担任尚书令，作为费的副手。",
+          "辞让给大将军费祎，汉后主遂任命费祎担任益州刺史，侍中董允担任尚书令，作为费祎的副手。"
+        ],
+        [
+          "费担任尚书令",
+          "费祎担任尚书令"
+        ],
+        [
+          "还要作博奕之戏",
+          "还要作博弈之戏"
+        ],
+        [
+          "等到董允接替费，想要效法费行为",
+          "等到董允接替费祎，想要效法费祎的行为"
+        ]
+      ]
+    },
+    "tj_v074_b11": {
+      "eraLabel": "魏齐王正始六年",
+      "title": "吴二宫之争爆发、全琮杨竺构陷与陆逊顾谭吾粲遭黜",
+      "shortTitle": "吴二宫之争·陆逊卒",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夏口",
+          "resolvedCoord": [
+            114.27,
+            30.56
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "芍陂",
+          "resolvedCoord": [
+            116.78,
+            32.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b11_jianye",
+          "label": "二宫分僚全竺构陷",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 44,
+          "note": "孙和与孙霸分宫别僚，全公主与杨竺等构陷太子及吾粲。"
+        },
+        {
+          "id": "patch_v074_b11_wuchang",
+          "label": "陆逊累遭责问愤卒",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 40,
+          "note": "孙权屡遣中使责问陆逊，逊愤恚而卒，子陆抗条答二十事。"
+        },
+        {
+          "id": "patch_v074_b11_jiaozhou",
+          "label": "顾谭兄弟流徙交州",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "交州",
+          "radiusKm": 38,
+          "note": "全端、全绪以芍陂之役争功谮顾承、张休，吴主徙谭等交州。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "交州",
+          "label": "顾谭张休贬徙交州"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "武昌",
+          "label": "孙权遣使责问陆逊"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "武昌",
+          "toPlace": "吴",
+          "label": "陆抗送父丧东还吴"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "陆逊写信给全琮说：你不学汉朝金日严格对待儿子",
+          "陆逊写信给全琮说：“你不学汉朝金日磾严格对待儿子"
+        ],
+        [
+          "督军使者羊上书说：",
+          "督军使者羊衜上书说："
+        ],
+        [
+          "内肉的恩情才能保全",
+          "骨肉的恩情才能保全"
+        ],
+        [
+          "实在是打处稳定太子",
+          "实在是打算稳定太子"
+        ],
+        [
+          "向吴王诬诌顾承、张休",
+          "向吴王诬陷顾承、张休"
+        ]
+      ]
+    },
+    "tj_v074_b12": {
+      "eraLabel": "魏齐王正始六年",
+      "title": "马茂谋变伏诛、蒋琬董允卒与费祎用陈祗黄皓",
+      "shortTitle": "马茂伏诛·蒋琬董允卒",
+      "places": [
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "句容",
+          "resolvedCoord": [
+            119.17,
+            31.95
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "云阳西城",
+          "resolvedCoord": [
+            119.58,
+            31.99
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v074_b12_jurong",
+          "label": "陈勋开凿句容中道",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "句容",
+          "radiusKm": 40,
+          "note": "陈勋将三万人凿句容中道通小其至云阳西城，作会市邸阁。"
+        },
+        {
+          "id": "patch_v074_b12_chengdu",
+          "label": "蒋琬董允卒陈黄起",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 42,
+          "note": "冬蒋琬、董允相继卒，费祎越次用陈祗为侍中，黄皓始预政。"
+        },
+        {
+          "id": "patch_v074_b12_hanzhong",
+          "label": "费祎冬抵汉中巡守",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 38,
+          "note": "十二月汉大将军费祎至汉中行围守，督察北疆边备。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "句容",
+          "toPlace": "云阳西城",
+          "label": "陈勋凿通句容云阳"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "汉中",
+          "label": "费祎北赴汉中巡守"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "洛阳",
+          "label": "马茂谋杀吴主应魏"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "蜀费抵达汉中",
+          "蜀费祎抵达汉中"
+        ],
+        [
+          "任命尚书吕担任尚书令",
+          "任命尚书吕乂为尚书令"
+        ],
+        [
+          "宦官黄皓，关于花言巧语",
+          "宦官黄皓，善于花言巧语"
+        ],
+        [
+          "费任命选曹郎汝南人陈祗",
+          "费祎任命选曹郎汝南人陈祗"
+        ],
+        [
+          "所以费认为他是贤能",
+          "所以费祎认为他是贤能"
+        ]
+      ]
+    }
+  }
+}

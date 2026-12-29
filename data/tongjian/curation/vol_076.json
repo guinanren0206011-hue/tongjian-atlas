@@ -1,0 +1,1357 @@
+{
+  "volume": 76,
+  "title": "魏纪八",
+  "beatSplits": [
+    {
+      "id": "tj_v076_b01",
+      "year": 253,
+      "eraLabel": "魏齐王嘉平五年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v076_b02",
+      "year": 253,
+      "eraLabel": "魏齐王嘉平五年",
+      "paraRange": [
+        11,
+        24
+      ],
+      "trRange": [
+        11,
+        24
+      ]
+    },
+    {
+      "id": "tj_v076_b03",
+      "year": 254,
+      "eraLabel": "魏高贵乡公正元元年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v076_b04",
+      "year": 254,
+      "eraLabel": "魏高贵乡公正元元年",
+      "paraRange": [
+        8,
+        15
+      ],
+      "trRange": [
+        8,
+        15
+      ]
+    },
+    {
+      "id": "tj_v076_b05",
+      "year": 255,
+      "eraLabel": "魏高贵乡公正元二年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v076_b06",
+      "year": 255,
+      "eraLabel": "魏高贵乡公正元二年",
+      "paraRange": [
+        11,
+        22
+      ],
+      "trRange": [
+        11,
+        22
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v076_b01": {
+      "eraLabel": "魏齐王嘉平五年",
+      "title": "郭循刺杀费祎、司马师东兴败后引咎、诸葛恪再举伐魏与姜维围狄道",
+      "shortTitle": "费祎遇刺·诸葛恪再伐",
+      "places": [
+        {
+          "name": "汉寿",
+          "resolvedCoord": [
+            105.84,
+            32.44
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "雁门",
+          "resolvedCoord": [
+            112.45,
+            39.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "并州",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫州",
+          "resolvedCoord": [
+            114.63,
+            33.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "丹阳",
+          "resolvedCoord": [
+            118.69,
+            31.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东兴",
+          "resolvedCoord": [
+            117.9,
+            31.45
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v076_b01_hanshou",
+          "label": "郭循汉寿刺费祎",
+          "fromFaction": "蜀汉",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "汉寿",
+          "radiusKm": 40,
+          "note": "春正月朔，蜀大将军费祎大会诸将，降人郭循（脩）趁其醉刺杀之。"
+        },
+        {
+          "id": "patch_v076_b01_luoyang",
+          "label": "司马师引咎固权",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 42,
+          "note": "东兴兵败及新兴雁门胡反，司马师俱引咎归己以服朝众，改任诸葛诞督豫、毌丘俭督扬。"
+        },
+        {
+          "id": "patch_v076_b01_jianye",
+          "label": "诸葛恪专政再征",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 42,
+          "note": "二月东兴军还，诸葛恪轻敌著论，不听蒋延、聂友、滕胤之谏，发二十万众复伐魏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉寿",
+          "toPlace": "狄道",
+          "label": "姜维出师围狄道"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "东兴",
+          "toPlace": "建业",
+          "label": "吴军自东兴凯旋"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "寿春",
+          "label": "恪发二十万伐魏"
+        },
+        {
+          "faction": "鲜卑",
+          "tint": "#7c6345",
+          "fromPlace": "雁门",
+          "toPlace": "并州",
+          "label": "并州雁门胡起兵"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "蜀大将军费与诸位将领在汉寿大聚会",
+          "蜀大将军费祎与诸位将领在汉寿大聚会"
+        ],
+        [
+          "费欢饮以致沉醉，这时郭循突起刺杀了费。费性情宽厚广施仁爱",
+          "费祎欢饮以致沉醉，这时郭循突起刺杀了费祎。费祎性情宽厚广施仁爱"
+        ],
+        [
+          "越太守张嶷",
+          "越巂太守张嶷"
+        ],
+        [
+          "但费不听，所以祸殃及身。",
+          "但费祎不听，所以祸殃及身。"
+        ],
+        [
+          "王昶、丘俭听说东部魏军失败",
+          "王昶、毌丘俭听说东部魏军失败"
+        ],
+        [
+          "丘俭为镇东将军，都督扬州。",
+          "毌丘俭为镇东将军，都督扬州。"
+        ],
+        [
+          "因此人们都行惭愧而对司马师心悦诚服。",
+          "因此人们都深怀惭愧而对司马师心悦诚服。"
+        ],
+        [
+          "错误消弥而事业却兴隆了",
+          "错误消弭而事业却兴隆了"
+        ],
+        [
+          "如今以魏国与古代的秦国相比，土地却不到六国的一半。",
+          "如今以魏国与古代的秦国相比，土地有数倍之多；而拿吴国与蜀国同古代的六国相比，土地却不到六国的一半。"
+        ],
+        [
+          "再加上司马懿先诛杀了王，接着自己死去",
+          "再加上司马懿先诛杀了王凌，接着自己死去"
+        ],
+        [
+          "这是不知考虑其大的危害则只是怜惜其小的勤苦的想法",
+          "这是不知考虑其大的危害而只是怜惜其小的勤苦的想法"
+        ],
+        [
+          "您接受象伊尹、霍光那样的辅佐君王重托",
+          "您接受像伊尹、霍光那样的辅佐君王重托"
+        ],
+        [
+          "名声震摄海内",
+          "名声震慑海内"
+        ],
+        [
+          "费就常常加以阻止",
+          "费祎就常常加以阻止"
+        ],
+        [
+          "费说：“我们这些人",
+          "费祎说：“我们这些人"
+        ],
+        [
+          "等到费死后",
+          "等到费祎死后"
+        ],
+        [
+          "率兵将数万人越过石营",
+          "率兵数万人出石营"
+        ]
+      ]
+    },
+    "tj_v076_b02": {
+      "eraLabel": "魏齐王嘉平五年",
+      "title": "诸葛恪围合肥新城大败、孙峻置酒诛恪专吴政与孙奋孙和获罪",
+      "shortTitle": "新城大败·孙峻诛恪",
+      "places": [
+        {
+          "name": "合肥新城",
+          "resolvedCoord": [
+            117.16,
+            31.86
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "浔阳",
+          "resolvedCoord": [
+            115.6,
+            30.05
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "公安",
+          "resolvedCoord": [
+            112.23,
+            30.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夏口",
+          "resolvedCoord": [
+            114.27,
+            30.56
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "芜湖",
+          "resolvedCoord": [
+            118.381,
+            31.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "章安",
+          "resolvedCoord": [
+            121.45,
+            28.68
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "关中",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v076_b02_xincheng",
+          "label": "张特死守退吴师",
+          "fromFaction": "孙吴",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "合肥新城",
+          "radiusKm": 42,
+          "note": "五月诸葛恪围合肥新城，牙门将张特以诈降缓攻、毁屋补栅，坚守逾百日而吴军大疫败还。"
+        },
+        {
+          "id": "patch_v076_b02_jianye",
+          "label": "孙峻诛恪专吴政",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 44,
+          "note": "冬十月孙峻与吴主孙亮谋置酒伏兵殿上，手刃诸葛恪并夷其三族，拜丞相大将军专吴政。"
+        },
+        {
+          "id": "patch_v076_b02_didao",
+          "label": "陈泰西援解狄道",
+          "fromFaction": "蜀汉",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "狄道",
+          "radiusKm": 40,
+          "note": "司马师采虞松策，使郭淮、陈泰率关中诸军急赴，陈泰进至洛门迫姜维粮尽退还。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "合肥新城",
+          "label": "恪军还围合肥城"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "合肥新城",
+          "toPlace": "浔阳",
+          "label": "大疫吴师溃退还"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "关中",
+          "toPlace": "狄道",
+          "label": "郭陈倍道解狄道"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "公安",
+          "label": "施宽赴公安诛融"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "芜湖",
+          "toPlace": "章安",
+          "label": "孙奋获罪徙章安"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "命令丘俭按兵不动坚守营地",
+          "命令毌丘俭按兵不动坚守营地"
+        ],
+        [
+          "逐一辩别好坏",
+          "逐一辨别好坏"
+        ],
+        [
+          "精神燥动不安",
+          "精神躁动不安"
+        ],
+        [
+          "中间用竹蔑一捆",
+          "中间用竹篾一捆"
+        ],
+        [
+          "象祈求上天降下和风细雨一样",
+          "像祈求上天降下和风细雨一样"
+        ],
+        [
+          "从前项借曾受到殡葬的礼遇",
+          "从前项籍曾受到殡葬的礼遇"
+        ],
+        [
+          "越太守张嶷给诸葛瞻写信说",
+          "越巂太守张嶷给诸葛瞻写信说"
+        ],
+        [
+          "孙和之妾何氏生了儿子孙，其他姬妾生的儿子有孙德",
+          "孙和之妾何氏生了儿子孙晧，其他姬妾生的儿子有孙德"
+        ],
+        [
+          "于是就抚育孙和他的三个弟弟",
+          "于是就抚育孙晧和他的三个弟弟"
+        ]
+      ]
+    },
+    "tj_v076_b03": {
+      "eraLabel": "魏高贵乡公正元元年",
+      "title": "司马师诛杀李丰夏侯玄张缉三族、废张后立王后与姜维寇陇西",
+      "shortTitle": "诛李丰玄·姜维寇陇",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "兖州",
+          "resolvedCoord": [
+            116.83,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代郡",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "关中",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v076_b03_luoyang",
+          "label": "司马师剪除宗戚",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "二月司马师筑杀中书令李丰，收夏侯玄、张缉、李韬等夷三族，三月复废皇后张氏。"
+        },
+        {
+          "id": "patch_v076_b03_didao",
+          "label": "李简献狄道降蜀",
+          "fromFaction": "曹魏",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "狄道",
+          "radiusKm": 40,
+          "note": "狄道长李简密书请降于蜀汉，六月姜维复率军西寇陇西。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "成都",
+          "toPlace": "汉中",
+          "label": "姜维统兵北出征"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "汉中",
+          "toPlace": "狄道",
+          "label": "蜀军西进寇陇西"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "兖州",
+          "label": "司马师遣使收翼"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "接送又逮捕了李丰之子李韬",
+          "接着又逮捕了李丰之子李韬"
+        ],
+        [
+          "张缉为骠骑将军",
+          "张缉为车骑将军"
+        ],
+        [
+          "乐敦、李贤等人",
+          "乐敦、刘贤等人"
+        ],
+        [
+          "却不知有谁能与代同生共死",
+          "却不知有谁能与你同生共死"
+        ],
+        [
+          "夏侯玄、何晏、邓都很有名气",
+          "夏侯玄、何晏、邓飏都很有名气"
+        ],
+        [
+          "会颠复邦国的人。邓有所作为",
+          "会颠覆邦国的人。邓飏有所作为"
+        ]
+      ]
+    },
+    "tj_v076_b04": {
+      "eraLabel": "魏高贵乡公正元元年",
+      "title": "司马师废齐王曹芳迎立曹髦改元、徐质陇右斩张嶷与毌丘俭谋变",
+      "shortTitle": "废曹芳立髦·徐质斩嶷",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "元城",
+          "resolvedCoord": [
+            115.28,
+            36.26
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乐浪",
+          "resolvedCoord": [
+            125.751,
+            39.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临洮",
+          "resolvedCoord": [
+            104.04,
+            34.44
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河关",
+          "resolvedCoord": [
+            102.98,
+            35.85
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v076_b04_luoyang",
+          "label": "师废曹芳立曹髦",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "九月甲戌司马师胁太后废魏帝曹芳为齐王，十月迎立高贵乡公曹髦即位并改元正元。"
+        },
+        {
+          "id": "patch_v076_b04_lintao",
+          "label": "徐质破蜀斩张嶷",
+          "fromFaction": "蜀汉",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "临洮",
+          "radiusKm": 40,
+          "note": "姜维自狄道拔河关、临洮，魏将徐质与战，斩蜀荡寇将军张嶷，汉兵乃还。"
+        },
+        {
+          "id": "patch_v076_b04_shouchun",
+          "label": "俭钦淮南蓄谋反",
+          "fromFaction": "曹魏",
+          "toFaction": "毌丘俭",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 40,
+          "note": "文钦怨师抑功，毌丘俭因玄、丰死不自安，其子毌丘甸劝俭举义，遂结钦谋叛。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "司马昭引兵入洛"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "元城",
+          "toPlace": "洛阳",
+          "label": "迎立曹髦入洛阳"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "乐浪",
+          "label": "许允贬徙乐浪道"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "狄道",
+          "toPlace": "临洮",
+          "label": "维拔河关与临洮"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "骄横傲慢yínnn乱残暴",
+          "骄横傲慢淫乱残暴"
+        ],
+        [
+          "安东将军司马昭镇守武昌",
+          "安东将军司马昭镇守许昌"
+        ],
+        [
+          "“有什么可见的！”现在只应该快点取来御玺！”",
+          "“有什么可见的！现在只应该快点取来御玺！”"
+        ],
+        [
+          "把齐王之印绶给魏帝",
+          "把齐王之印绶授给魏帝"
+        ],
+        [
+          "群臣又请求让朝内用皇帝的车驾平迎接",
+          "群臣又请求让朝内用皇帝的法驾迎接"
+        ],
+        [
+          "又在河北郡为齐王建造了宫室。",
+          "又在河内郡为齐王建造了宫室。"
+        ],
+        [
+          "镇东将军丘俭平素与夏侯玄",
+          "镇东将军毌丘俭平素与夏侯玄"
+        ],
+        [
+          "丘俭内心也惴惴不安",
+          "毌丘俭内心也惴惴不安"
+        ],
+        [
+          "丘俭的儿子治书侍御史丘甸对他父亲说",
+          "毌丘俭的儿子治书侍御史毌丘甸对他父亲说"
+        ],
+        [
+          "如果国家复没灭亡",
+          "如果国家倾覆灭亡"
+        ],
+        [
+          "丘俭认为他说得很对。",
+          "毌丘俭认为他说得很对。"
+        ]
+      ]
+    },
+    "tj_v076_b05": {
+      "eraLabel": "魏高贵乡公正元二年",
+      "title": "毌丘俭文钦寿春起兵与司马师、王基、邓艾会兵乐嘉平定淮南",
+      "shortTitle": "淮南二叛·平毌丘俭",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南顿",
+          "resolvedCoord": [
+            114.88,
+            33.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "项",
+          "resolvedCoord": [
+            115.22,
+            33.36
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乐嘉",
+          "resolvedCoord": [
+            114.54,
+            33.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "谯",
+          "resolvedCoord": [
+            115.78,
+            33.86
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "睢阳",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安风",
+          "resolvedCoord": [
+            116.28,
+            32.34
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "慎县",
+          "resolvedCoord": [
+            116.12,
+            32.68
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东兴",
+          "resolvedCoord": [
+            117.9,
+            31.45
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v076_b05_shouchun",
+          "label": "毌丘俭寿春举兵",
+          "fromFaction": "曹魏",
+          "toFaction": "毌丘俭",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 44,
+          "note": "正月毌丘俭、文钦矫太后诏起兵寿春，将五六万众渡淮西至项，斩诸葛诞使未应。"
+        },
+        {
+          "id": "patch_v076_b05_lejia",
+          "label": "乐嘉破钦平淮南",
+          "fromFaction": "毌丘俭",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "乐嘉",
+          "radiusKm": 42,
+          "note": "司马师潜兵就邓艾于乐嘉，文鸯夜袭勇冠三军而钦失期，淮南兵败溃散。"
+        },
+        {
+          "id": "patch_v076_b05_anfeng",
+          "label": "张属斩俭于慎津",
+          "fromFaction": "毌丘俭",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "安风",
+          "radiusKm": 36,
+          "note": "毌丘俭走慎县藏草中，为安风津民张属所杀，文钦父子诣橐皋降吴。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "毌丘俭",
+          "tint": "#8c6239",
+          "fromPlace": "寿春",
+          "toPlace": "项",
+          "label": "俭钦渡淮西据项"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "洛阳",
+          "toPlace": "乐嘉",
+          "label": "师艾合军于乐嘉"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "南顿",
+          "label": "王基抢占南顿城"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "安风",
+          "toPlace": "寿春",
+          "label": "诸葛诞收复寿春"
+        },
+        {
+          "faction": "孙吴",
+          "tint": "#3f8f6a",
+          "fromPlace": "建业",
+          "toPlace": "东兴",
+          "label": "孙峻北上接应钦"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "师问计于光禄动郑袤",
+          "师问计于光禄勋郑袤"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "丘俭、文钦假称受太后诏书",
+          "毌丘俭、文钦假称受太后诏书"
+        ],
+        [
+          "丘俭、文钦率五六万大军渡过淮河，向西到达项县；丘俭坚守城池",
+          "毌丘俭、文钦率五六万大军渡过淮河，向西到达项县；毌丘俭坚守城池"
+        ],
+        [
+          "丘俭又派使者邀请镇南将军诸葛诞",
+          "毌丘俭又派使者邀请镇南将军诸葛诞"
+        ],
+        [
+          "抵御丘俭、文钦的军队",
+          "抵御毌丘俭、文钦的军队"
+        ],
+        [
+          "而且丘俭等自负力量强大",
+          "而且毌丘俭等自负力量强大"
+        ],
+        [
+          "去讨伐丘俭和文钦",
+          "去讨伐毌丘俭和文钦"
+        ],
+        [
+          "丘俭善于谋划",
+          "毌丘俭善于谋划"
+        ],
+        [
+          "而是丘俭等人诳骗引诱",
+          "而是毌丘俭等人诳骗引诱"
+        ],
+        [
+          "丘俭和文钦的首级",
+          "毌丘俭和文钦的首级"
+        ],
+        [
+          "丘俭等人发兵足以长驱直入",
+          "毌丘俭等人发兵足以长驱直入"
+        ],
+        [
+          "如果丘俭、文钦掠夺人民",
+          "如果毌丘俭、文钦掠夺人民"
+        ],
+        [
+          "那些被丘俭等所胁迫的人",
+          "那些被毌丘俭等所胁迫的人"
+        ],
+        [
+          "于是进军占据水地区。",
+          "于是进军占据㶏水地区。"
+        ],
+        [
+          "司马师驻军于桥，丘俭的将领史招",
+          "司马师驻军于㶏桥，毌丘俭的将领史招"
+        ],
+        [
+          "丘俭等人从项县出发",
+          "毌丘俭等人从项县出发"
+        ],
+        [
+          "丘俭、文钦说服劝诱他们",
+          "毌丘俭、文钦说服劝诱他们"
+        ],
+        [
+          "而且史据李续也都前后投降",
+          "而且史招、李续也都前后投降"
+        ],
+        [
+          "况且丘俭等人诳骗自己的将士",
+          "况且毌丘俭等人诳骗自己的将士"
+        ],
+        [
+          "丘俭、文钦进不能战",
+          "毌丘俭、文钦进不能战"
+        ],
+        [
+          "丘俭起兵之初",
+          "毌丘俭起兵之初"
+        ],
+        [
+          "丘俭让文钦领兵去袭击乐嘉城",
+          "毌丘俭让文钦领兵去袭击乐嘉城"
+        ],
+        [
+          "急得他那只病眼也向外空了出来",
+          "急得他那只病眼也向外突了出来"
+        ],
+        [
+          "这天，丘俭听说文钦败退",
+          "这天，毌丘俭听说文钦败退"
+        ],
+        [
+          "听说丘俭等人失败",
+          "听说毌丘俭等人失败"
+        ],
+        [
+          "丘俭逃走，向北到了慎县",
+          "毌丘俭逃走，向北到了慎县"
+        ],
+        [
+          "逐渐都弃他而去，丘俭就藏身于水边的草丛中",
+          "逐渐都弃他而去，毌丘俭就藏身于水边的草丛中"
+        ],
+        [
+          "杀掉了丘俭，丘俭的首级送到京师",
+          "杀掉了毌丘俭，毌丘俭的首级送到京师"
+        ],
+        [
+          "诛杀丘俭的三族。丘俭的同党七百余人",
+          "诛杀毌丘俭的三族。毌丘俭的同党七百余人"
+        ],
+        [
+          "丘俭的孙女嫁给了刘氏",
+          "毌丘俭的孙女嫁给了刘氏"
+        ]
+      ]
+    },
+    "tj_v076_b06": {
+      "eraLabel": "魏高贵乡公正元二年",
+      "title": "司马师卒于许昌而司马昭专政、姜维洮西大破王经与陈泰救狄道",
+      "shortTitle": "师卒昭继·洮西大破",
+      "places": [
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建业",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "临湘",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "枹罕",
+          "resolvedCoord": [
+            103.211,
+            35.601
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "狄道",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈仓",
+          "resolvedCoord": [
+            107.3,
+            34.36
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "钟提",
+          "resolvedCoord": [
+            104.25,
+            34.72
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v076_b06_luoyang",
+          "label": "司马昭继掌魏政",
+          "fromFaction": "曹魏",
+          "toFaction": "曹魏",
+          "tint": "#4a6fa5",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "正月辛亥司马师卒于许昌，钟会、傅嘏奉司马昭还洛，二月昭拜大将军录尚书事。"
+        },
+        {
+          "id": "patch_v076_b06_didao",
+          "label": "洮西之战维破经",
+          "fromFaction": "曹魏",
+          "toFaction": "蜀汉",
+          "tint": "#7c8f3f",
+          "mode": "halo",
+          "centerPlace": "狄道",
+          "radiusKm": 42,
+          "note": "八月姜维至枹罕趋狄道，大破雍州刺史王经于洮西而围狄道；九月陈泰夜度高城岭举烽解围。"
+        },
+        {
+          "id": "patch_v076_b06_jianye",
+          "label": "孙峻专吴立太庙",
+          "fromFaction": "孙吴",
+          "toFaction": "孙吴",
+          "tint": "#3f8f6a",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 40,
+          "note": "七月孙峻杀朱公主并筑广陵城不成；冬十月始作太庙于建业，尊吴大帝为太祖。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "司马昭率军还洛"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "枹罕",
+          "toPlace": "狄道",
+          "label": "维军东进围狄道"
+        },
+        {
+          "faction": "曹魏",
+          "tint": "#4a6fa5",
+          "fromPlace": "陈仓",
+          "toPlace": "狄道",
+          "label": "陈泰夜度高城岭"
+        },
+        {
+          "faction": "蜀汉",
+          "tint": "#7c8f3f",
+          "fromPlace": "狄道",
+          "toPlace": "钟提",
+          "label": "姜维解围退钟提"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "八月，姜维率领数万人到达罕县",
+          "八月，姜维率领数万人到达枹罕"
+        ],
+        [
+          "先占据险要之地以求自何",
+          "先占据险要之地以求自保"
+        ],
+        [
+          "截断姜维 退路",
+          "截断姜维退路"
+        ],
+        [
+          "然后率兵撤回，驻扎在上。",
+          "然后率兵撤回，驻扎在上邽。"
+        ],
+        [
+          "冬季，十二月，开始在建业建筑太庙",
+          "冬季，十月，开始在建业建筑太庙"
+        ]
+      ]
+    }
+  }
+}

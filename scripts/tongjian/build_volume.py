@@ -1282,7 +1282,7 @@ _JY_EXPLICIT_MARKER_RE = re.compile(
     r"^(?:#{1,6}\s+|(?:\*\*|【)?(?:原文|古文|白话|译文|今译)(?:\*\*|】)?[:：]|>)",
     re.MULTILINE,
 )
-_JY_HEADER_PAREN_YEAR_RE = re.compile(r"[（(][^）)]*(?:前\s*\d+|公[元支年]\s*\d+)[^）)]*[）)]?\s*$")
+_JY_HEADER_PAREN_YEAR_RE = re.compile(r"[（(][^）)]*(?:前\s*\d+|公[元支年]\s*\d+)[^）)]*[）)]?(?:[/\\][A-Za-z0-9]+)?\s*$")
 _JY_ERA_IN_HEADER_RE = re.compile(
     r"(?:[\u4e00-\u9fff]{1,2}纪[一二三四五六七八九十百]+\s+)?((?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐)?[\u4e00-\u9fff]{1,6})?[元一二三四五六七八九十廿卅]+年)"
 )

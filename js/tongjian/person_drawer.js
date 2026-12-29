@@ -100,6 +100,7 @@
     shixie: '#4d7c99',
     wuhuan: '#7d6b52',
     nanzhong: '#5b7a5e',
+    gaogouli: '#5b6e82',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -159,6 +160,7 @@
             'shixie',
             'wuhuan',
             'nanzhong',
+            'gaogouli',
           ]
     )
   );
@@ -201,6 +203,9 @@
     'zhonghui',
     'simayan',
     'wangjun',
+    'liuyuan',
+    'liuyao',
+    'jinhuidi',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({

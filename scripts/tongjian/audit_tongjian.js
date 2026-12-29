@@ -3129,6 +3129,10 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('马腾、韩遂', 208), 'mateng_hansui', '马腾、韩遂 must resolve to mateng_hansui');
     assert.strictEqual(Faction.normalizeFactionId('士燮', 208), 'shixie', '士燮 must resolve to shixie');
     assert.strictEqual(Faction.normalizeFactionId('吴', 229), 'sunwu', 'AD 229 吴 must resolve to sunwu');
+    assert.strictEqual(Faction.normalizeFactionId('高句丽', 246), 'gaogouli', '高句丽 must resolve to gaogouli');
+    assert.strictEqual(Faction.normalizeFactionId('公孙渊', 238), 'gongsun_liaodong', '公孙渊 must resolve to gongsun_liaodong');
+    assert.strictEqual(Faction.normalizeFactionId('燕', 237), 'gongsun_liaodong', 'AD 237 燕 must resolve to gongsun_liaodong');
+    assert.strictEqual(Faction.normalizeFactionId('燕', -284), 'yan', '284 BC 燕 must stay Warring States yan');
 
     const xunKuangClan = Graph.buildLineageTreeLayout('xun_kuang', personById, 'clan');
     const xunYueNode = xunKuangClan.nodes.find((n) => n.personId === 'xun_yue');
@@ -3467,7 +3471,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 5-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 70-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 5-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 76-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

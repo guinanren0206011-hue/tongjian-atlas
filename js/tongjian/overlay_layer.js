@@ -113,6 +113,7 @@
       shixie: '#4d7c99',
       wuhuan: '#7d6b52',
       nanzhong: '#5b7a5e',
+      gaogouli: '#5b6e82',
     },
     CATALOG_TINTS
   );
@@ -164,6 +165,12 @@
       蜀汉: LOCAL_FACTION_TINTS.shuhan,
       公孙瓒: LOCAL_FACTION_TINTS.gongsun_zan,
       辽东公孙氏: LOCAL_FACTION_TINTS.gongsun_liaodong,
+      '公孙氏（辽东）': LOCAL_FACTION_TINTS.gongsun_liaodong,
+      公孙渊: LOCAL_FACTION_TINTS.gongsun_liaodong,
+      西域长史府: LOCAL_FACTION_TINTS.caowei,
+      高句丽: LOCAL_FACTION_TINTS.gaogouli,
+      高句骊: LOCAL_FACTION_TINTS.gaogouli,
+      山越: '#5a7856',
       刘焉: LOCAL_FACTION_TINTS.liuzhang,
       刘璋: LOCAL_FACTION_TINTS.liuzhang,
       张鲁: LOCAL_FACTION_TINTS.zhanglu,

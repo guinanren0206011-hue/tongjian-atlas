@@ -87,6 +87,7 @@
     shixie: '#4d7c99',
     wuhuan: '#7d6b52',
     nanzhong: '#5b7a5e',
+    gaogouli: '#5b6e82',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -188,6 +189,7 @@
     shixie: '士燮',
     wuhuan: '乌桓',
     nanzhong: '南中',
+    gaogouli: '高句丽',
   });
 
   const FACTION_ALIAS_TABLE = Object.freeze({
@@ -314,6 +316,9 @@
     gongsun_zan: 'gongsun_zan',
     公孙度: 'gongsun_liaodong',
     公孙康: 'gongsun_liaodong',
+    公孙渊: 'gongsun_liaodong',
+    '公孙渊（燕）': 'gongsun_liaodong',
+    '燕（公孙渊）': 'gongsun_liaodong',
     '公孙氏（辽东）': 'gongsun_liaodong',
     '公孙氏(辽东)': 'gongsun_liaodong',
     辽东公孙氏: 'gongsun_liaodong',
@@ -351,6 +356,9 @@
     孟获: 'nanzhong',
     雍闿: 'nanzhong',
     nanzhong: 'nanzhong',
+    高句丽: 'gaogouli',
+    高句骊: 'gaogouli',
+    gaogouli: 'gaogouli',
     三齐: 'qi',
     qin: 'qin',
     qin_state: 'qin',
@@ -741,6 +749,7 @@
       if (year >= 200 && (trimmed === '吴' || trimmed === '吴国' || bare === '吴')) return 'sunwu';
       if (year >= 200 && (trimmed === '蜀' || trimmed === '蜀国' || bare === '蜀')) return 'shuhan';
       if (year >= 220 && (trimmed === '西域长史府' || bare === '西域长史府')) return 'caowei';
+      if (year >= 237 && year <= 238 && (trimmed === '燕' || trimmed === '燕国' || bare === '燕')) return 'gongsun_liaodong';
     }
 
     if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, trimmed)) {

@@ -88,6 +88,7 @@ const FACTION_TINTS = Object.freeze({
   shixie: '#4d7c99',
   wuhuan: '#7d6b52',
   nanzhong: '#5b7a5e',
+  gaogouli: '#5b6e82',
 });
 
 const CN_DIGITS = Object.freeze(['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']);
