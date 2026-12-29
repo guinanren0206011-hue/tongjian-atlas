@@ -1046,7 +1046,7 @@ _ZH_YEAR_CE_RE = re.compile(
     r"(?:公元|[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥][、，,\s]+)([〇○零一二三四五六七八九]{1,4})\s*年?"
 )
 _KING_HEADER_RE = re.compile(
-    r"^((?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主))(?:[上中下]|之上|之中|之下)?$"
+    r"^((?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,5}(?:王|皇帝|帝|公|后|主))(?:[上中下](?:之[上中下])?|之[上中下])?$"
 )
 _YEAR_HEADER_TEXT_RE = re.compile(
     r"^(?:(?:周|秦|汉|魏|晋|宋|齐|梁|陈|隋|唐|后梁|后唐|后晋|后汉|后周)?[\u4e00-\u9fff]{1,6})?([元一二三四五六七八九十廿卅]+年)$"
@@ -1141,7 +1141,7 @@ def _is_king_reign_para(para: Dict[str, Any]) -> Tuple[bool, str]:
     """Detect Wikisource king/emperor reign header paragraph like `<p><b>威烈王</b><small>...</small></p>`."""
     text_parts = [s["content"] for s in para["segments"] if s["type"] == "text"]
     body = "".join(text_parts).strip()
-    if not body or len(body) > 8 or any(p in body for p in "。，；：？！「」『』①②③④⑤⑥⑦⑧⑨⑩年"):
+    if not body or len(body) > 10 or any(p in body for p in "。，；：？！「」『』①②③④⑤⑥⑦⑧⑨⑩年"):
         return False, ""
     m = _KING_HEADER_RE.match(body)
     if m:

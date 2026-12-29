@@ -1,0 +1,1504 @@
+{
+  "volume": 56,
+  "title": "汉纪四十八",
+  "beatSplits": [
+    {
+      "id": "tj_v056_b02",
+      "year": 168,
+      "eraLabel": "汉灵帝建宁元年 · 灵帝即位·段颎破东羌",
+      "paraRange": [
+        0,
+        17
+      ],
+      "trRange": [
+        0,
+        17
+      ]
+    },
+    {
+      "id": "tj_v056_b03",
+      "year": 168,
+      "eraLabel": "汉灵帝建宁元年 · 谋诛宦官·九月政变",
+      "paraRange": [
+        17,
+        30
+      ],
+      "trRange": [
+        17,
+        30
+      ]
+    },
+    {
+      "id": "tj_v056_b04",
+      "year": 169,
+      "eraLabel": "汉灵帝建宁二年 · 青蛇之变·射虎屠羌",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v056_b05",
+      "year": 169,
+      "eraLabel": "汉灵帝建宁二年 · 第二次党锢之祸",
+      "paraRange": [
+        10,
+        26
+      ],
+      "trRange": [
+        10,
+        26
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v056_b01": {
+      "eraLabel": "汉桓帝永康元年",
+      "title": "段颎鸾鸟破西羌、夫余寇玄菟、贾彪说窦武解第一次党锢、张奂董卓破先零羌定三州与桓帝崩迎立汉灵帝",
+      "shortTitle": "党禁初解·桓崩立灵",
+      "places": [
+        {
+          "name": "鸾鸟",
+          "resolvedCoord": [
+            102.79,
+            37.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "云阳",
+          "resolvedCoord": [
+            108.53,
+            34.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "先零",
+          "resolvedCoord": [
+            101.05,
+            36.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "夫余",
+          "resolvedCoord": [
+            125.18,
+            44.43
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "玄菟（辽东）",
+          "resolvedCoord": [
+            124.22,
+            41.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河间",
+          "resolvedCoord": [
+            116.19,
+            38.13
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "弘农",
+          "resolvedCoord": [
+            110.9,
+            34.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "勃海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luanniao_167",
+          "label": "鸾鸟破当煎定西羌",
+          "fromFaction": "西羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "鸾鸟",
+          "radiusKm": 42,
+          "note": "永康元年正月，东羌先零围祋祤、掠云阳，当煎诸种复反；护羌校尉段颎击之于鸾鸟，大破之，西羌遂定。"
+        },
+        {
+          "id": "patch_xuantu_167",
+          "label": "公孙域击破夫余众",
+          "fromFaction": "夫余",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "玄菟（辽东）",
+          "radiusKm": 38,
+          "note": "夫余王夫台寇玄菟，玄菟太守公孙域击破之。"
+        },
+        {
+          "id": "patch_sanfu_167",
+          "label": "尹端董卓定三州羌",
+          "fromFaction": "东羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 44,
+          "note": "冬十月先零羌寇三辅，张奂遣司马尹端、董卓拒击大破之，斩酋豪首虏万余人，幽并凉三州清定。"
+        },
+        {
+          "id": "patch_luoyang_167",
+          "label": "赦党人而桓帝驾崩",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 40,
+          "note": "六月庚申大赦改元，李膺等二百余人归田里禁锢终身；十二月丁丑桓帝崩，窦武、刘鯈迎立解渎亭侯刘宏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西羌",
+          "tint": "#8c6239",
+          "fromPlace": "先零",
+          "toPlace": "云阳",
+          "label": "先零羌东掠云阳三辅"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "云阳",
+          "toPlace": "鸾鸟",
+          "label": "段颎西击破当煎于鸾鸟"
+        },
+        {
+          "faction": "夫余",
+          "tint": "#365880",
+          "fromPlace": "夫余",
+          "toPlace": "玄菟（辽东）",
+          "label": "夫余王夫台寇玄菟"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "长安",
+          "label": "张奂遣董卓破羌定三辅"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "颍川",
+          "toPlace": "雒阳",
+          "label": "贾彪西行入京营救党人"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "河间",
+          "toPlace": "雒阳",
+          "label": "窦武刘鯈迎立刘宏入嗣"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "稷、卨[呙内作人]、伊、吕之佐",
+          "稷、卨、伊、吕之佐"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "东羌先零部包围县，劫掠云阳县",
+          "东羌先零部包围祋祤县，劫掠云阳县"
+        ],
+        [
+          "护羌校尉段率军在鸾鸟县邀击",
+          "护羌校尉段颎率军在鸾鸟县邀击"
+        ],
+        [
+          "尚书魏郡人霍等人",
+          "尚书魏郡人霍谞等人"
+        ],
+        [
+          "如尚书朱、荀绲、刘、魏郎、刘矩、尹勋等人",
+          "如尚书朱㝢、荀绲、刘祐、魏朗、刘矩、尹勋等人"
+        ],
+        [
+          "霍也上书营救党人",
+          "霍谞也上书营救党人"
+        ],
+        [
+          "甫逐一诘问说",
+          "王甫逐一诘问说"
+        ],
+        [
+          "范滂前往拜访霍，却不肯道谢",
+          "范滂前往拜访霍谞，却不肯道谢"
+        ],
+        [
+          "掾史等属吏甚至受到刑和鞭刑",
+          "掾史等属吏甚至受到髡刑和鞭刑"
+        ],
+        [
+          "平原国何治理得独无党人",
+          "平原国为何治理得独无党人"
+        ],
+        [
+          "窦武所推荐的人有：朱，沛国人",
+          "窦武所推荐的人有：朱㝢，沛国人"
+        ],
+        [
+          "河间国人刘，向他询问刘姓皇族中的贤才，刘推荐解渎亭侯刘宏。刘闳是河间王刘开的曾孙",
+          "河间国人刘鯈，向他询问刘姓皇族中的贤才，刘鯈推荐解渎亭侯刘宏。刘宏是河间孝王刘开的曾孙"
+        ],
+        [
+          "于是窦武入宫秉报窦太后",
+          "于是窦武入宫禀报窦太后"
+        ],
+        [
+          "任命刘为守光禄大夫",
+          "任命刘鯈为守光禄大夫"
+        ],
+        [
+          "起初，窦妙被立为太后，但很少能见到桓帝",
+          "起初，窦妙被立为皇后，但很少能见到桓帝"
+        ]
+      ]
+    },
+    "tj_v056_b02": {
+      "eraLabel": "汉灵帝建宁元年 · 灵帝即位·段颎破东羌",
+      "title": "汉灵帝即位、窦武陈蕃执政、卢植谏辞定策赏、段颎张奂战和之争与段颎逢义山奢延泽灵武谷追破东羌至泾阳",
+      "shortTitle": "灵帝即位·追破东羌",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭阳",
+          "resolvedCoord": [
+            107.51,
+            35.67
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高平",
+          "resolvedCoord": [
+            106.24,
+            36.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "奢延泽",
+          "resolvedCoord": [
+            108.95,
+            37.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "灵武谷",
+          "resolvedCoord": [
+            106.62,
+            35.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泾阳",
+          "resolvedCoord": [
+            106.58,
+            35.56
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涿郡",
+          "resolvedCoord": [
+            115.98,
+            39.48
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_gaoping_168",
+          "label": "逢义山大破先零羌",
+          "fromFaction": "东羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "高平",
+          "radiusKm": 40,
+          "note": "段颎将兵万余人从彭阳直指高平，与先零诸种战于逢义山，斩首八千余级，拜破羌将军。"
+        },
+        {
+          "id": "patch_sheyan_168",
+          "label": "奢延泽连破东羌众",
+          "fromFaction": "东羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "奢延泽",
+          "radiusKm": 42,
+          "note": "段颎将轻兵追羌出桥门，晨夜兼行，连破东羌于奢延泽、落川、令鲜水上。"
+        },
+        {
+          "id": "patch_jingyang_168",
+          "label": "灵武谷泾阳平东羌",
+          "fromFaction": "东羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "泾阳",
+          "radiusKm": 38,
+          "note": "段颎复破羌于灵武谷，秋七月至泾阳，余寇四千落散入汉阳山谷间；颎复上疏驳张奂招降之议。"
+        },
+        {
+          "id": "patch_luoyang_168a",
+          "label": "灵帝即位陈窦秉政",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 40,
+          "note": "正月庚子灵帝即位，窦武为大将军、陈蕃为太傅参录尚书事；六月录定策功封侯，卢植谏武辞赏，陈蕃十疏辞封。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "彭阳",
+          "toPlace": "高平",
+          "label": "段颎赴高平破逢义山"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "高平",
+          "toPlace": "奢延泽",
+          "label": "出桥门追东羌至奢延泽"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "奢延泽",
+          "toPlace": "灵武谷",
+          "label": "连胜东返破羌于灵武谷"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "灵武谷",
+          "toPlace": "泾阳",
+          "label": "七月追击东羌抵泾阳"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "宁庄子曰：「昔周饥，克殷而年丰。今邢方无道，天其欲卫讨邢乎！」从之，师兴而雨。",
+          "宁庄子曰：『昔周饥，克殷而年丰。今邢方无道，天其欲卫讨邢乎！』从之，师兴而雨。」"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "[2]已亥（二十日）",
+          "[2]己亥（二十日）"
+        ],
+        [
+          "护羌校尉段既已平定西羌",
+          "护羌校尉段颎既已平定西羌"
+        ],
+        [
+          "桓帝下诏询问段说",
+          "桓帝下诏询问段颎说"
+        ],
+        [
+          "段上书说",
+          "段颎上书说"
+        ],
+        [
+          "大军一 动",
+          "大军一动"
+        ],
+        [
+          "段所提出的上述计划。于是，段率军一万余人",
+          "段颎所提出的上述计划。于是，段颎率军一万余人"
+        ],
+        [
+          "段部众都很恐惧。段便下令军中",
+          "段颎部众都很恐惧。段颎便下令军中"
+        ],
+        [
+          "段军队斩杀羌众八千余人",
+          "段颎军队斩杀羌众八千余人"
+        ],
+        [
+          "暂时赏赐段钱二十万，任命段家一人为郎中",
+          "暂时赏赐段颎钱二十万，任命段颎家一人为郎中"
+        ],
+        [
+          "擢升段为破羌将军",
+          "擢升段颎为破羌将军"
+        ],
+        [
+          "侄儿窦绍为侯",
+          "侄儿窦绍为鄠侯"
+        ],
+        [
+          "\n\n郡人卢植上书劝说窦武说：“你现在在汉王朝中所处的地位，犹如姬旦、姬在周王朝所处的地位一样",
+          "\n\n涿郡人卢植上书劝说窦武说：“你现在在汉王朝中所处的地位，犹如姬旦、姬奭在周王朝所处的地位一样"
+        ],
+        [
+          "破羌将军段，率领轻装部队",
+          "破羌将军段颎，率领轻装部队"
+        ],
+        [
+          "段率军追击到泾阳",
+          "段颎率军追击到泾阳"
+        ],
+        [
+          "段性情轻率而果敢，应考虑到东羌诸部 的失败",
+          "段颎性情轻率而果敢，应考虑到东羌诸部的失败"
+        ],
+        [
+          "将张奂的建议转告段，段再次向朝廷上书说",
+          "将张奂的建议转告段颎，段颎再次向朝廷上书说"
+        ],
+        [
+          "而今先零等诸部 羌人",
+          "而今先零等诸部羌人"
+        ],
+        [
+          "招降八凶悍的敌人，这纯粹是虚诞无用之说，安全不能得到验证",
+          "招降凶悍的敌人，这纯粹是虚诞无用之说，完全不能得到验证"
+        ]
+      ]
+    },
+    "tj_v056_b03": {
+      "eraLabel": "汉灵帝建宁元年 · 谋诛宦官·九月政变",
+      "title": "窦武陈蕃谋诛宦官、九月朱瑀曹节王甫政变杀陈蕃窦武尹勋刘瑜迁窦太后于南宫与乌桓丘力居等称王",
+      "shortTitle": "陈窦政变·乌桓称王",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "日南",
+          "resolvedCoord": [
+            107.18,
+            16.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "零陵",
+          "resolvedCoord": [
+            111.613,
+            26.421
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桂阳",
+          "resolvedCoord": [
+            112.38,
+            24.78
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈留",
+          "resolvedCoord": [
+            114.55,
+            34.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上谷",
+          "resolvedCoord": [
+            115.65,
+            40.32
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "右北平",
+          "resolvedCoord": [
+            119.05,
+            41.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "乌桓",
+          "resolvedCoord": [
+            119.8,
+            42.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "疏勒",
+          "resolvedCoord": [
+            75.991,
+            39.471
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "弹汗山",
+          "resolvedCoord": [
+            113.85,
+            41.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_168b",
+          "label": "曹节王甫政变诛陈窦",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 44,
+          "note": "九月辛亥朱瑀盗发奏章，曹节、王甫劫帝闭宫，杀尹勋、山冰、陈蕃，逼死窦武、窦绍并夷刘瑜、冯述族，迁窦太后于南宫。"
+        },
+        {
+          "id": "patch_wuhuan_168",
+          "label": "乌桓四部各自据塞称王",
+          "fromFaction": "东汉",
+          "toFaction": "乌桓",
+          "tint": "#5f7d8c",
+          "mode": "halo",
+          "centerPlace": "辽西",
+          "radiusKm": 42,
+          "note": "上谷难楼、辽西丘力居各拥众数千落自称王，辽东苏仆延称峭王，右北平乌延称汗鲁王。"
+        },
+        {
+          "id": "patch_shule_168",
+          "label": "疏勒和得弑其王自立",
+          "fromFaction": "西域长史府",
+          "toFaction": "疏勒",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "疏勒",
+          "radiusKm": 36,
+          "note": "建宁元年，疏勒王季父和得杀其王自立。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "日南",
+          "label": "徙窦武家属放逐日南"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "零陵",
+          "label": "胡腾张敞匿窦辅零陵"
+        },
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "弹汗山",
+          "toPlace": "太原",
+          "label": "鲜卑联濊貊寇幽并"
+        },
+        {
+          "faction": "乌桓",
+          "tint": "#5f7d8c",
+          "fromPlace": "乌桓",
+          "toPlace": "辽西",
+          "label": "乌桓丘力居据辽西称王"
+        },
+        {
+          "faction": "乌桓",
+          "tint": "#5f7d8c",
+          "fromPlace": "乌桓",
+          "toPlace": "上谷",
+          "label": "乌桓难楼聚众上谷称王"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "王甫、郑疯等，和赵妖、尚书们",
+          "王甫、郑飒等，和赵娆、女尚书们"
+        ],
+        [
+          "侍中刘瑜一 向精于天文",
+          "侍中刘瑜一向精于天文"
+        ],
+        [
+          "任命朱寓为司隶校尉，刘为河南尹",
+          "任命朱㝢为司隶校尉，刘祐为河南尹"
+        ],
+        [
+          "侍御史祝共同审问郑飒",
+          "侍御史祝瑨共同审问郑飒"
+        ],
+        [
+          "长乐五官史朱、朱秘密拆阅窦武的奏章",
+          "长乐五官史朱瑀，朱瑀秘密拆阅窦武的奏章"
+        ],
+        [
+          "兄弟父子三人同时赀财产累积上万",
+          "兄弟父子并封三侯！又设乐饮宴，多取掖庭宫人，旬日之间，资产巨万"
+        ],
+        [
+          "北军五营校尉府的官兵，一 向畏惧归服宦官",
+          "北军五营校尉府的官兵，一向畏惧归服宦官"
+        ],
+        [
+          "前尚书会稽郡人魏郎",
+          "前尚书会稽郡人魏朗"
+        ],
+        [
+          "朱、共普、张亮等六人",
+          "朱瑀、共普、张亮等六人"
+        ],
+        [
+          "鲜卑和貊侵犯幽、并二州",
+          "鲜卑和濊貊侵犯幽、并二州"
+        ],
+        [
+          "拥有部众一千余人帐落",
+          "拥有部众一千余个帐落"
+        ]
+      ]
+    },
+    "tj_v056_b04": {
+      "eraLabel": "汉灵帝建宁二年 · 青蛇之变·射虎屠羌",
+      "title": "尊孝仁董太后、青蛇御坐之变张奂谢弼杨赐陈弊与段颎凡亭山射虎谷屠灭东羌（司马光论良将）",
+      "shortTitle": "青蛇之变·射虎屠羌",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "河间",
+          "resolvedCoord": [
+            116.19,
+            38.13
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "凡亭山",
+          "resolvedCoord": [
+            106.1,
+            35.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "射虎谷",
+          "resolvedCoord": [
+            105.65,
+            35.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "安定",
+          "resolvedCoord": [
+            106.67,
+            35.54
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江夏",
+          "resolvedCoord": [
+            114.27,
+            30.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "丹阳（宣城）",
+          "resolvedCoord": [
+            118.8,
+            31.6
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_169a",
+          "label": "青蛇见御坐张奂等陈弊",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 40,
+          "note": "夏四月青蛇见御坐、大风雨雹，张奂、谢弼、杨赐先后上封事陈窦陈之冤与后宫宦官之弊，谢弼旋为曹绍拷死。"
+        },
+        {
+          "id": "patch_shehugu_169",
+          "label": "射虎谷屠灭东羌悉平",
+          "fromFaction": "东羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "射虎谷",
+          "radiusKm": 42,
+          "note": "段颎先破凡亭山，七月于西县结栅四十里遮之，与田晏、夏育、张恺挟东西山大破东羌于射虎谷，斩万九千级，东羌悉平。"
+        },
+        {
+          "id": "patch_jiangxia_169",
+          "label": "州郡讨平江夏叛蛮",
+          "fromFaction": "江夏蛮",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "江夏",
+          "radiusKm": 36,
+          "note": "九月江夏蛮反，州郡讨平之。"
+        },
+        {
+          "id": "patch_danyang_169",
+          "label": "陈夤击破丹杨山越",
+          "fromFaction": "山越",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "丹阳（宣城）",
+          "radiusKm": 36,
+          "note": "丹杨山越围太守陈夤，夤击破之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "河间",
+          "toPlace": "京师",
+          "label": "迎董贵人入京居永乐宫"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "安定",
+          "toPlace": "凡亭山",
+          "label": "段颎进兵凡亭山破东羌"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "凡亭山",
+          "toPlace": "射虎谷",
+          "label": "东羌溃奔射虎谷被围歼"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "《书》称『天地，万物父母。惟人万物之灵，亶聪明，作元后，元后作民父母。」",
+          "《书》称「天地，万物父母。惟人万物之灵，亶聪明，作元后，元后作民父母。」"
+        ]
+      ],
+      "translationReplacements": [
+        [
+          "过去的部署，都遭到贬谪放逐",
+          "过去的部属，都遭到贬谪放逐"
+        ],
+        [
+          "征召前司王畅",
+          "征召前司空王畅"
+        ],
+        [
+          "食物倾复的凶事",
+          "食物倾覆的凶事"
+        ],
+        [
+          "擢升太常汝南人训为司徒",
+          "擢升太常汝南郡人许训为司徒"
+        ],
+        [
+          "破羌将军段认为",
+          "破羌将军段颎认为"
+        ],
+        [
+          "于是段亲自率军出征",
+          "于是段颎亲自率军出征"
+        ],
+        [
+          "段计划一举将他们全部歼灭",
+          "段颎计划一举将他们全部歼灭"
+        ],
+        [
+          "段派遣一千余人在西县",
+          "段颎派遣一千余人在西县"
+        ],
+        [
+          "段因而和张恺",
+          "段颎因而和张恺"
+        ],
+        [
+          "斩杀叛羌酉长以下",
+          "斩杀叛羌酋长以下"
+        ],
+        [
+          "段先后共经历一百八十次战役",
+          "段颎先后共经历一百八十次战役"
+        ],
+        [
+          "东汉朝廷改封段为新丰县侯",
+          "东汉朝廷改封段颎为新丰县侯"
+        ],
+        [
+          "所以，段这个将领",
+          "所以，段颎这个将领"
+        ]
+      ]
+    },
+    "tj_v056_b05": {
+      "eraLabel": "汉灵帝建宁二年 · 第二次党锢之祸",
+      "title": "三君八俊标榜与第二次党锢之祸爆发（李膺范滂百余人死、张俭亡命出塞、何颙袁绍救党人）与耿临降高句丽",
+      "shortTitle": "二次党锢·张俭亡命",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "北海郡",
+          "resolvedCoord": [
+            119.08,
+            36.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "渔阳",
+          "resolvedCoord": [
+            116.84,
+            40.37
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "颍川",
+          "resolvedCoord": [
+            113.471,
+            34.211
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "梁",
+          "resolvedCoord": [
+            115.65,
+            34.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "砀",
+          "resolvedCoord": [
+            116.49,
+            34.19
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "弹汗山",
+          "resolvedCoord": [
+            113.85,
+            41.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "玄菟（辽东）",
+          "resolvedCoord": [
+            124.22,
+            41.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高句骊",
+          "resolvedCoord": [
+            126.19,
+            41.12
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_169b",
+          "label": "二次党锢李膺等百余死",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 44,
+          "note": "十月朱并告张俭、曹节奏捕钩党，李膺考死诏狱，凡党人死者百余人，死徙废禁者又六七百人；唯郭泰、申屠蟠超然免祸。"
+        },
+        {
+          "id": "patch_runan_169",
+          "label": "范滂诣狱从容就义",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "汝南",
+          "radiusKm": 36,
+          "note": "汝南督邮吴导至征羌伏床而泣，范滂自诣狱，辞郭揖解印与亡之请，与母诀别就死。"
+        },
+        {
+          "id": "patch_liaodong_169",
+          "label": "耿临讨降高句骊伯固",
+          "fromFaction": "高句丽",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "辽东",
+          "radiusKm": 38,
+          "note": "高句骊王伯固寇辽东，玄菟太守耿临讨降之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "党人",
+          "tint": "#2f6f8e",
+          "fromPlace": "山阳",
+          "toPlace": "东莱",
+          "label": "张俭亡命东奔投东莱"
+        },
+        {
+          "faction": "党人",
+          "tint": "#2f6f8e",
+          "fromPlace": "东莱",
+          "toPlace": "北海郡",
+          "label": "李笃导俭西经北海郡"
+        },
+        {
+          "faction": "党人",
+          "tint": "#2f6f8e",
+          "fromPlace": "北海郡",
+          "toPlace": "渔阳",
+          "label": "张俭北入渔阳出塞避祸"
+        },
+        {
+          "faction": "党人",
+          "tint": "#2f6f8e",
+          "fromPlace": "南阳",
+          "toPlace": "雒阳",
+          "label": "何颙潜入雒阳联袁绍救党"
+        },
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "弹汗山",
+          "toPlace": "太原",
+          "label": "鲜卑南寇并州边郡"
+        },
+        {
+          "faction": "高句丽",
+          "tint": "#365880",
+          "fromPlace": "高句骊",
+          "toPlace": "辽东",
+          "label": "高句骊王伯固寇辽东"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "玄菟（辽东）",
+          "toPlace": "高句骊",
+          "label": "玄菟太守耿临讨降伯固"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "称窦武、陈蕃、刘淑为三郡",
+          "称窦武、陈蕃、刘淑为三君"
+        ],
+        [
+          "李膺、荀翌、杜密、王畅、刘、魏郎、赵典、朱为八俊",
+          "李膺、荀翌、杜密、王畅、刘祐、魏朗、赵典、朱㝢为八俊"
+        ],
+        [
+          "张俭、翟超、岑、苑康",
+          "张俭、翟超、岑晊、苑康"
+        ],
+        [
+          "鲁国人蕃响",
+          "鲁国人蕃向"
+        ],
+        [
+          "李膺、杜密、朱、荀翌、翟超、刘儒、范滂等",
+          "李膺、杜密、朱㝢、荀翌、翟超、刘儒、范滂等"
+        ],
+        [
+          "当他去投奔褒时",
+          "当他去投奔孔褒时"
+        ],
+        [
+          "只有陈单独前来吊丧",
+          "只有陈寔单独前来吊丧"
+        ],
+        [
+          "张让因为陈的缘故",
+          "张让因为陈寔的缘故"
+        ],
+        [
+          "南阳郡人何一向和陈蕃、李膺友善",
+          "南阳郡人何颙一向和陈蕃、李膺友善"
+        ],
+        [
+          "王朝也跟着复亡",
+          "王朝也跟着覆亡"
+        ]
+      ]
+    },
+    "tj_v056_b06": {
+      "eraLabel": "汉灵帝建宁三年",
+      "title": "征段颎还京、董宠矫诏死、谷永恩信降郁林乌浒人与凉州孟佗遣任涉张宴合兵攻疏勒桢中城不克",
+      "shortTitle": "谷永降乌浒·攻疏勒",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "郁林",
+          "resolvedCoord": [
+            110.15,
+            22.63
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "凉州",
+          "resolvedCoord": [
+            102.641,
+            37.931
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "疏勒",
+          "resolvedCoord": [
+            75.991,
+            39.471
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桢中城",
+          "resolvedCoord": [
+            75.85,
+            39.55
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yulin_170",
+          "label": "谷永降郁林乌浒开七县",
+          "fromFaction": "乌浒",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "郁林",
+          "radiusKm": 44,
+          "note": "冬，郁林太守谷永以恩信招降乌浒人十余万，皆内属受冠带，开置七县。"
+        },
+        {
+          "id": "patch_shule_170",
+          "label": "任涉张宴攻桢中城不克",
+          "fromFaction": "疏勒",
+          "toFaction": "疏勒",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "桢中城",
+          "radiusKm": 36,
+          "note": "凉州刺史孟佗遣任涉与曹宽、张宴合西域诸国兵三万余讨疏勒，攻桢中城四十余日不下引去。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "凉州",
+          "toPlace": "京师",
+          "label": "征段颎还京拜侍中"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "凉州",
+          "toPlace": "敦煌",
+          "label": "孟佗遣任涉出敦煌西讨"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "敦煌",
+          "toPlace": "龟兹",
+          "label": "任涉张宴合西域诸国兵"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "龟兹",
+          "toPlace": "桢中城",
+          "label": "三万联军西攻疏勒桢中"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "征调段返回京都洛阳",
+          "征调段颎返回京都洛阳"
+        ],
+        [
+          "段在边疆十余年",
+          "段颎在边疆十余年"
+        ],
+        [
+          "会同戊已校尉曹宽",
+          "会同戊己校尉曹宽"
+        ],
+        [
+          "功打桢中城",
+          "攻打桢中城"
+        ]
+      ]
+    },
+    "tj_v056_b07": {
+      "eraLabel": "汉灵帝建宁四年",
+      "title": "灵帝加元服独不赦党人、立宋皇后、黄门令董萌为窦太后诉冤下狱死与鲜卑南寇并州",
+      "shortTitle": "不赦党人·鲜卑寇并",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "弹汗山",
+          "resolvedCoord": [
+            113.85,
+            41.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汝南",
+          "resolvedCoord": [
+            114.63,
+            32.96
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_171",
+          "label": "灵帝元服不赦党人杀董萌",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 42,
+          "note": "正月甲子灵帝加元服赦天下而唯党人不赦；十月朝窦太后于南宫，黄门令董萌为太后诉冤，为曹节、王甫诬杀。"
+        },
+        {
+          "id": "patch_bingzhou_171",
+          "label": "鲜卑再度南侵扰并州",
+          "fromFaction": "东汉",
+          "toFaction": "鲜卑",
+          "tint": "#5c6b73",
+          "mode": "halo",
+          "centerPlace": "太原",
+          "radiusKm": 40,
+          "note": "建宁四年，鲜卑南寇并州。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "弹汗山",
+          "toPlace": "太原",
+          "label": "鲜卑自弹汗山南寇并州"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": []
+    }
+  }
+}

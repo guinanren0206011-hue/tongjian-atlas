@@ -95,6 +95,8 @@
       minyue: '#3d7c82',
       sanqin: '#5d534a',
       dai: '#9c5244',
+      xianbei: '#7c6345',
+      huangjin: '#c49a2a',
     },
     CATALOG_TINTS
   );
@@ -127,6 +129,10 @@
       汉: LOCAL_FACTION_TINTS.han_empire,
       西汉: LOCAL_FACTION_TINTS.han_empire,
       东汉: '#9e352b',
+      鲜卑: LOCAL_FACTION_TINTS.xianbei,
+      '鲜卑（檀石槐）': LOCAL_FACTION_TINTS.xianbei,
+      黄巾: LOCAL_FACTION_TINTS.huangjin,
+      黄巾军: LOCAL_FACTION_TINTS.huangjin,
       匈奴: LOCAL_FACTION_TINTS.xiongnu,
       南越: LOCAL_FACTION_TINTS.nanyue,
       闽越: LOCAL_FACTION_TINTS.minyue,

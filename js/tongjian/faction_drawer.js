@@ -69,6 +69,8 @@
     donghan: '#a4432c',
     chengjia: '#b89830',
     weixiao: '#6b7d47',
+    xianbei: '#7c6345',
+    huangjin: '#c49a2a',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -144,6 +146,8 @@
     donghan: '东汉',
     chengjia: '成家',
     weixiao: '隗嚣',
+    xianbei: '鲜卑',
+    huangjin: '黄巾军',
   });
 
   const FACTION_ALIAS_TABLE = Object.freeze({
@@ -220,6 +224,17 @@
     隗嚣: 'weixiao',
     西州: 'weixiao',
     weixiao: 'weixiao',
+    鲜卑: 'xianbei',
+    '鲜卑（檀石槐）': 'xianbei',
+    '鲜卑(檀石槐)': 'xianbei',
+    檀石槐: 'xianbei',
+    xianbei: 'xianbei',
+    黄巾: 'huangjin',
+    黄巾军: 'huangjin',
+    '黄巾军（太平道）': 'huangjin',
+    '黄巾军(太平道)': 'huangjin',
+    太平道: 'huangjin',
+    huangjin: 'huangjin',
     三齐: 'qi',
     qin: 'qin',
     qin_state: 'qin',

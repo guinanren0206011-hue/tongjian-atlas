@@ -2834,6 +2834,11 @@
           "targetId": "ban_biao",
           "kind": "guest_advisor",
           "label": "幕府佐赞：29年纳班彪入幕府，依《王命论》与彪策归汉"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "kin",
+          "label": "先祖：窦武为窦融玄孙，168年以大将军谋诛宦官败死"
         }
       ],
       "relatedBeatIds": [
@@ -9873,6 +9878,11 @@
           "targetId": "he_chang",
           "kind": "ally",
           "label": "同忧外戚：87年太尉掾何敞向安等切论祥瑞虚饰之弊"
+        },
+        {
+          "targetId": "yuan_tang",
+          "kind": "kin",
+          "label": "祖孙：袁汤为袁安之孙、汝南袁氏承前启后三公"
         }
       ],
       "relatedBeatIds": [
@@ -10515,7 +10525,8 @@
         49,
         50,
         51,
-        52
+        52,
+        54
       ],
       "autoMatchForms": [
         "安帝",
@@ -10612,7 +10623,8 @@
         "tj_v051_b11",
         "tj_v051_b14",
         "tj_v051_b15",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v054_b03"
       ]
     },
     {
@@ -10871,7 +10883,8 @@
         "梁冀拒李固立清河王蒜之议、因贪幼弱而强立之少主"
       ],
       "activeVolumes": [
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "渤海孝王鸿之子缵",
@@ -10924,7 +10937,8 @@
       ],
       "relatedBeatIds": [
         "tj_v052_b14",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v053_b01"
       ]
     },
     {
@@ -10944,7 +10958,8 @@
       "activeVolumes": [
         48,
         49,
-        50
+        50,
+        54
       ],
       "autoMatchForms": [
         "邓绥",
@@ -11037,7 +11052,8 @@
         "tj_v049_b16",
         "tj_v050_b06",
         "tj_v050_b09",
-        "tj_v050_b10"
+        "tj_v050_b10",
+        "tj_v054_b03"
       ]
     },
     {
@@ -11191,7 +11207,8 @@
       ],
       "activeVolumes": [
         51,
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "梁妠",
@@ -11257,6 +11274,11 @@
           "targetId": "li_gu",
           "kind": "monarch_minister",
           "label": "委政拒诬：145年委政太尉李固，并拒下梁冀所纵诬固飞章"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "kin",
+          "label": "太后迎立：146年迎立桓帝并临朝至150年归政崩"
         }
       ],
       "relatedBeatIds": [
@@ -11264,7 +11286,10 @@
         "tj_v052_b10",
         "tj_v052_b12",
         "tj_v052_b14",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v053_b01",
+        "tj_v053_b02",
+        "tj_v053_b05"
       ]
     },
     {
@@ -11981,7 +12006,9 @@
       ],
       "activeVolumes": [
         51,
-        52
+        52,
+        53,
+        54
       ],
       "autoMatchForms": [
         "梁冀",
@@ -12046,6 +12073,26 @@
           "targetId": "zhong_hao",
           "kind": "rival",
           "label": "执法不阿：145年种暠劾冀所厚蜀郡太守刘君世铸金蛇献冀"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "monarch_minister",
+          "label": "立而终诛：146年鸩质帝立桓帝，159年桓帝联五侯诛冀宗族"
+        },
+        {
+          "targetId": "shan_chao",
+          "kind": "rival",
+          "label": "宫廷诛灭：159年单超等五侯受桓帝密命发兵围第逼冀自杀"
+        },
+        {
+          "targetId": "zhu_mu",
+          "kind": "rival",
+          "label": "严切直言：朱穆数奏记戒冀而不从"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "rival",
+          "label": "忤意左转：150年陈蕃笞杀冀遣托请者遭左迁"
         }
       ],
       "relatedBeatIds": [
@@ -12057,7 +12104,12 @@
         "tj_v052_b10",
         "tj_v052_b13",
         "tj_v052_b14",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v053_b01",
+        "tj_v053_b02",
+        "tj_v053_b05",
+        "tj_v053_b06",
+        "tj_v054_b03"
       ]
     },
     {
@@ -12528,7 +12580,9 @@
         "永和三年与大将军梁商同遭张逵、蘧政诬陷废立而获顺帝力保，后来养曹嵩成为曹魏皇室远祖者"
       ],
       "activeVolumes": [
-        52
+        52,
+        53,
+        58
       ],
       "autoMatchForms": [
         "曹腾",
@@ -12563,10 +12617,17 @@
           "targetId": "liang_shang",
           "kind": "ally",
           "label": "同遭构陷：138年同被张逵等诬图废立，梁商与腾皆赖顺帝信任免祸"
+        },
+        {
+          "targetId": "cao_cao",
+          "kind": "kin",
+          "label": "祖孙：曹嵩养父、曹操祖父，146年劝梁冀迎立桓帝"
         }
       ],
       "relatedBeatIds": [
-        "tj_v052_b05"
+        "tj_v052_b05",
+        "tj_v053_b01",
+        "tj_v058_b05"
       ]
     },
     {
@@ -13228,7 +13289,10 @@
         "永和五年未发而预言马贤必败、建康元年贤良对策直斥外戚近习者"
       ],
       "activeVolumes": [
-        52
+        52,
+        54,
+        55,
+        56
       ],
       "autoMatchForms": [
         "皇甫规",
@@ -13263,12 +13327,33 @@
           "targetId": "liang_ji",
           "kind": "rival",
           "label": "对策直指：144年对策直陈梁冀兄弟宜退居自抑，为冀所怒"
+        },
+        {
+          "targetId": "zhang_huan",
+          "kind": "recommended",
+          "label": "推贤让位：163年荐张奂代己为度辽将军，并称凉州三明"
+        },
+        {
+          "targetId": "duan_jiong",
+          "kind": "colleague",
+          "label": "凉州三明：与段颎同为凉州名将而治军刚柔异趣"
+        },
+        {
+          "targetId": "huangfu_song",
+          "kind": "kin",
+          "label": "叔侄：嵩为规兄子，共承凉州皇甫氏将门家学"
         }
       ],
       "relatedBeatIds": [
         "tj_v052_b07",
         "tj_v052_b08",
-        "tj_v052_b13"
+        "tj_v052_b13",
+        "tj_v054_b05",
+        "tj_v054_b06",
+        "tj_v054_b07",
+        "tj_v054_b08",
+        "tj_v055_b06",
+        "tj_v056_b03"
       ]
     },
     {
@@ -14098,6 +14183,11 @@
           "targetId": "chen_zhong_shangshu",
           "kind": "ally",
           "label": "同声切谏：与尚书陈忠并谏王圣伯荣乱政"
+        },
+        {
+          "targetId": "yang_bing",
+          "kind": "kin",
+          "label": "父子：中子杨秉承「四知」清白家风，官至太尉"
         }
       ],
       "relatedBeatIds": [
@@ -14127,7 +14217,8 @@
       ],
       "activeVolumes": [
         51,
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "李固",
@@ -14190,6 +14281,11 @@
           "targetId": "liang_na_empress",
           "kind": "monarch_minister",
           "label": "太后委政：145年梁太后委政李固，并拒下诬固飞章"
+        },
+        {
+          "targetId": "zhao_jie",
+          "kind": "colleague",
+          "label": "同朝三公：146年共致书梁冀请立长君"
         }
       ],
       "relatedBeatIds": [
@@ -14203,7 +14299,9 @@
         "tj_v052_b10",
         "tj_v052_b12",
         "tj_v052_b14",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v053_b01",
+        "tj_v053_b02"
       ]
     },
     {
@@ -14221,7 +14319,8 @@
         "李固并称「李杜」之清流名相（历大司农、太尉，永嘉元年独不往梁冀女丧忤冀）"
       ],
       "activeVolumes": [
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "杜乔",
@@ -14264,12 +14363,18 @@
           "targetId": "zhang_gang",
           "kind": "colleague",
           "label": "八使同行：142年同领八使之命"
+        },
+        {
+          "targetId": "wu_you",
+          "kind": "ally",
+          "label": "直言伸救：147年乔下狱，吴祐诣梁冀争之不获"
         }
       ],
       "relatedBeatIds": [
         "tj_v052_b10",
         "tj_v052_b12",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v053_b02"
       ]
     },
     {
@@ -14504,7 +14609,10 @@
       ],
       "activeVolumes": [
         51,
-        52
+        52,
+        53,
+        54,
+        55
       ],
       "autoMatchForms": [
         "黄琼",
@@ -14539,13 +14647,26 @@
           "targetId": "lang_yi",
           "kind": "ally",
           "label": "上书荐举：133年郎顗上便宜七事并力荐黄琼、李固"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "monarch_minister",
+          "label": "忠直太尉：154年拜太尉，159年诛冀后复任太尉"
+        },
+        {
+          "targetId": "xu_zhi",
+          "kind": "ally",
+          "label": "名士敬吊：164年琼卒，昔所辟徐穉炙鸡渍酒往吊不告而去"
         }
       ],
       "relatedBeatIds": [
         "tj_v051_b07",
         "tj_v051_b14",
         "tj_v051_b15",
-        "tj_v052_b11"
+        "tj_v052_b11",
+        "tj_v053_b09",
+        "tj_v054_b03",
+        "tj_v055_b01"
       ]
     },
     {
@@ -14564,7 +14685,12 @@
       ],
       "activeVolumes": [
         51,
-        52
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
       ],
       "autoMatchForms": [
         "胡广",
@@ -14599,12 +14725,27 @@
           "targetId": "liu_bao_shundi",
           "kind": "monarch_minister",
           "label": "台辅重臣：顺帝朝以试策第一拔擢，142年拜司徒"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "colleague",
+          "label": "同朝台辅：168年共辅灵帝，陈蕃死难而广独保位至太傅"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "colleague",
+          "label": "录尚书事：168年与窦武共主朝议"
         }
       ],
       "relatedBeatIds": [
         "tj_v051_b11",
         "tj_v051_b13",
-        "tj_v052_b10"
+        "tj_v052_b10",
+        "tj_v053_b01",
+        "tj_v054_b03",
+        "tj_v055_b04",
+        "tj_v056_b02",
+        "tj_v057_b01"
       ]
     },
     {
@@ -14691,7 +14832,11 @@
       ],
       "activeVolumes": [
         50,
-        51
+        51,
+        53,
+        54,
+        55,
+        56
       ],
       "autoMatchForms": [
         "陈蕃",
@@ -14726,11 +14871,38 @@
           "targetId": "zuo_xiong",
           "kind": "recommended",
           "label": "阳嘉入仕：132年左雄举陈蕃、李膺等拜郎中"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "ally",
+          "label": "共谋诛阉：168年陈蕃为太傅与大将军窦武共谋尽诛宦官败死"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "清流同志：推重李膺等，166年极谏党锢被免，168年复引膺共事"
+        },
+        {
+          "targetId": "xu_zhi",
+          "kind": "guest_advisor",
+          "label": "特设一榻：在豫章独为高士徐穉设一榻，去则悬之"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "政变遇害：168年曹节王甫发难，蕃率徒属入承明门遇害"
         }
       ],
       "relatedBeatIds": [
         "tj_v050_b13",
-        "tj_v051_b13"
+        "tj_v051_b13",
+        "tj_v053_b05",
+        "tj_v054_b04",
+        "tj_v054_b08",
+        "tj_v055_b04",
+        "tj_v055_b06",
+        "tj_v056_b02",
+        "tj_v056_b03"
       ]
     },
     {
@@ -14750,7 +14922,8 @@
       "activeVolumes": [
         49,
         51,
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "马融",
@@ -14799,12 +14972,23 @@
           "targetId": "li_gu",
           "kind": "colleague",
           "label": "同朝对策：133年宣德亭地坼同应诏对策"
+        },
+        {
+          "targetId": "zheng_xuan",
+          "kind": "teacher_student",
+          "label": "经学传授：郑玄入关师事马融，业成东归"
+        },
+        {
+          "targetId": "lu_zhi",
+          "kind": "teacher_student",
+          "label": "师门高足：卢植从马融受古今之学"
         }
       ],
       "relatedBeatIds": [
         "tj_v049_b17",
         "tj_v051_b15",
-        "tj_v052_b07"
+        "tj_v052_b07",
+        "tj_v053_b02"
       ]
     },
     {
@@ -14877,7 +15061,9 @@
         "144年手剑当承光宫拒中常侍高梵无诏迎太子、145年任益州刺史截获金蛇弹劾梁冀者"
       ],
       "activeVolumes": [
-        52
+        52,
+        53,
+        54
       ],
       "autoMatchForms": [
         "种暠",
@@ -14914,12 +15100,20 @@
           "targetId": "liang_ji",
           "kind": "rival",
           "label": "截劾金蛇：145年任益州刺史发刘君世铸金蛇献梁冀案，深忤冀"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "monarch_minister",
+          "label": "边疆台辅：镇益凉怀柔羌胡，161年拜司徒至163年薨"
         }
       ],
       "relatedBeatIds": [
         "tj_v052_b10",
         "tj_v052_b12",
-        "tj_v052_b15"
+        "tj_v052_b15",
+        "tj_v053_b08",
+        "tj_v054_b02",
+        "tj_v054_b08"
       ]
     },
     {
@@ -14937,7 +15131,8 @@
         "汉安元年与任峻、苏章并列《通鉴》二千石能政，以「父教不忍欺」赦孙性盗买衣罪者"
       ],
       "activeVolumes": [
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "吴祐",
@@ -14967,10 +15162,16 @@
           "targetId": "li_gu",
           "kind": "colleague",
           "label": "同列清流：顺冲之交同以直节良政见重朝野"
+        },
+        {
+          "targetId": "du_qiao",
+          "kind": "ally",
+          "label": "仗义争冤：147年诣梁冀为李固杜乔争理，忤冀出为河间相"
         }
       ],
       "relatedBeatIds": [
-        "tj_v052_b10"
+        "tj_v052_b10",
+        "tj_v053_b02"
       ]
     },
     {
@@ -15945,7 +16146,8 @@
         "因为人严重动止有法度、为大将军梁冀所忌而被舍弃改立质帝者"
       ],
       "activeVolumes": [
-        52
+        52,
+        53
       ],
       "autoMatchForms": [
         "清河王蒜",
@@ -15980,7 +16182,8 @@
         }
       ],
       "relatedBeatIds": [
-        "tj_v052_b14"
+        "tj_v052_b14",
+        "tj_v053_b02"
       ]
     },
     {
@@ -16038,6 +16241,11 @@
           "targetId": "liu_zhao_hedi",
           "kind": "kin",
           "label": "兄弟：90年五月和帝封皇弟开为河间王"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "kin",
+          "label": "祖孙：河间孝王刘开之孙刘志（桓帝），146年入继大统"
         }
       ],
       "relatedBeatIds": [
@@ -16588,6 +16796,6903 @@
         "tj_v052_b06",
         "tj_v052_b07",
         "tj_v052_b08"
+      ]
+    },
+    {
+      "id": "liu_zhi_huandi",
+      "canonicalName": "刘志",
+      "surname": "刘",
+      "givenName": "志",
+      "courtesyName": "",
+      "posthumousTitle": "孝桓皇帝（汉桓帝）",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 第十任皇帝（孝桓皇帝 · 146—167在位）",
+      "activeSpan": "公元132—167（蠡吾侯刘翼之子，146年即位，159年联五侯诛梁冀，166年酿成首次党锢）",
+      "roles": [
+        "东汉第十任皇帝（146—167年在位），初受制梁冀十三年",
+        "延熹二年密联单超等五侯诛灭梁冀，然此后宦官专政并引发第一次党锢之祸"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "汉桓帝",
+        "孝桓皇帝",
+        "刘志",
+        "蠡吾侯志"
+      ],
+      "aliases": [
+        {
+          "name": "孝桓皇帝",
+          "kind": "posthumous",
+          "note": "永康元年十二月崩，谥孝桓皇帝，庙号威宗"
+        },
+        {
+          "name": "蠡吾侯志",
+          "kind": "title_name",
+          "note": "河间孝王刘开之孙、蠡吾侯刘翼之子，146年入嗣大统"
+        }
+      ],
+      "summary": "河间孝王刘开之孙、蠡吾侯刘翼之子。本初元年（146）梁冀鸩杀质帝，迎立十五岁之刘志为帝。桓帝即位后隐忍十三年，至延熹二年（159）乘梁氏专暴密联单超、徐璜等五宦官诛灭梁冀宗族，大权始归。然此后宠任五侯及侯览等中官、广采后宫、南巡卖官，又信牢脩告变兴起第一次党锢之祸，东汉威信益衰。",
+      "scholarlyNotes": "《通鉴》书桓帝诛梁冀之果断与复任五侯、禁锢清流之失政，标示东汉外戚专权转向宦官浊政的转折点。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "汉章帝曾孙 · 河间孝王刘开之孙 · 蠡吾侯刘翼之子",
+        "father": "刘翼（蠡吾侯）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liang_ji",
+          "kind": "rival",
+          "label": "君臣反目：146年梁冀迎立，159年帝密联五侯诛灭冀族"
+        },
+        {
+          "targetId": "shan_chao",
+          "kind": "monarch_minister",
+          "label": "密诛梁冀：159年密联单超等五侯收除梁冀而同日封侯"
+        },
+        {
+          "targetId": "dou_miao",
+          "kind": "kin",
+          "label": "夫妇：165年废邓后立窦武女窦妙为皇后"
+        },
+        {
+          "targetId": "liu_kui_bohai",
+          "kind": "kin",
+          "label": "兄弟：亲弟勃海王刘悝，曾坐谋不轨贬复"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "monarch_minister",
+          "label": "党锢之狱：初重李膺，166年信牢脩告变下膺北寺狱"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "monarch_minister",
+          "label": "忤谏免相：陈蕃屡谏宫廷奢纵及党锢，166年免太尉"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b01",
+        "tj_v053_b05",
+        "tj_v053_b06",
+        "tj_v054_b03",
+        "tj_v055_b02",
+        "tj_v055_b03",
+        "tj_v055_b04",
+        "tj_v056_b01"
+      ]
+    },
+    {
+      "id": "liu_hong_lingdi",
+      "canonicalName": "刘宏",
+      "surname": "刘",
+      "givenName": "宏",
+      "courtesyName": "",
+      "posthumousTitle": "孝灵皇帝（汉灵帝）",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 第十一任皇帝（孝灵皇帝 · 168—189在位）",
+      "activeSpan": "公元156—189（解渎亭侯刘苌之子，168年十二岁即位，宠信十常侍并开西园卖官）",
+      "roles": [
+        "东汉第十一任皇帝（168—189年在位）",
+        "任曹节王甫杀窦武陈蕃、信张让赵忠开西园卖官致黄巾与凉州并乱之君主"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "汉灵帝",
+        "孝灵皇帝",
+        "刘宏",
+        "解渎亭侯宏"
+      ],
+      "aliases": [
+        {
+          "name": "孝灵皇帝",
+          "kind": "posthumous",
+          "note": "河间孝王刘开曾孙，解渎亭侯入嗣大统"
+        },
+        {
+          "name": "解渎亭侯宏",
+          "kind": "title_name",
+          "note": "永康元年十二月窦武、刘鯈迎立时爵号"
+        }
+      ],
+      "summary": "河间孝王刘开曾孙、解渎亭侯刘苌之子。永康元年（167）桓帝崩无子，窦太后、窦武与刘鯈迎立十二岁刘宏为帝。建宁元年（168）曹节、王甫挟帝发动政变杀窦武、陈蕃，翌年大兴第二次党锢。灵帝亲政后益加荒怠，称张让为「阿父」、赵忠为「阿母」，设鸿都门学、开西园西邸卖官聚敛，终致中平元年（184）黄巾起义与凉州大乱并作，汉祚倾颓。",
+      "scholarlyNotes": "灵帝一朝清流尽丧、公卿官爵明码标价于西园，实为东汉国家财政与政治合法性彻底崩解之关键时期。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "汉章帝玄孙 · 河间孝王刘开曾孙 · 解渎亭侯刘苌之子",
+        "father": "刘苌（解渎亭侯）",
+        "children": [
+          "刘辩",
+          "刘协"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "dong_taihou",
+          "kind": "kin",
+          "label": "母子：生母孝仁董太后，169年尊号迎居永乐宫"
+        },
+        {
+          "targetId": "he_huanghou_ling",
+          "kind": "kin",
+          "label": "夫妇：180年立何氏为皇后，生皇子辩"
+        },
+        {
+          "targetId": "song_huanghou_ling",
+          "kind": "kin",
+          "label": "夫妇：171年立宋皇后，178年听王甫诬奏废之"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "monarch_minister",
+          "label": "政变依仗：168年曹节挟帝诛窦武陈蕃，由是宠任中官"
+        },
+        {
+          "targetId": "zhang_rang",
+          "kind": "monarch_minister",
+          "label": "阿父专宠：尝言「张常侍是我公，赵常侍是我母」"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "monarch_minister",
+          "label": "迎立反诛：167年窦武迎立灵帝，翌年谋诛宦官败死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b03",
+        "tj_v056_b04",
+        "tj_v056_b07",
+        "tj_v057_b07",
+        "tj_v058_b01",
+        "tj_v058_b04",
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "dou_miao",
+      "canonicalName": "窦妙",
+      "surname": "窦",
+      "givenName": "妙",
+      "courtesyName": "",
+      "posthumousTitle": "桓思皇后",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 皇后 / 临朝皇太后（桓思皇后 · 窦武之女 · 165立后 · 168临朝）",
+      "activeSpan": "？—公元172（扶风平陵人，窦武长女，165年立为桓帝后，168年临朝迎立灵帝，172年崩）",
+      "roles": [
+        "汉桓帝第三任皇后（窦武长女）、灵帝初立时临朝皇太后",
+        "建宁元年谋诛宦官之际犹豫不决致政变败亡、迁居南宫云台至172年崩逝者"
+      ],
+      "activeVolumes": [
+        55,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "窦妙",
+        "桓思皇后"
+      ],
+      "aliases": [
+        {
+          "name": "桓思皇后",
+          "kind": "posthumous",
+          "note": "172年崩，曹节王甫欲贬葬，赖李咸陈球廷争配食桓帝"
+        }
+      ],
+      "summary": "扶风平陵人，窦武长女。延熹八年（165）立为桓帝皇后。永康元年（167）桓帝崩，太后临朝称制，听从窦武与刘鯈议迎立解渎亭侯刘宏为灵帝。建宁元年（168）窦武、陈蕃奏请尽诛曹节等中官，太后犹豫未即决，九月曹节、王甫反发政变杀窦武、陈蕃，迁太后于南宫云台。熹平元年（172）崩，陈球、李咸力争得以皇后礼合葬宣陵。",
+      "clan": {
+        "surname": "窦氏（扶风平陵人）",
+        "lineage": "平陵窦氏 · 窦融玄孙女 · 大将军窦武长女",
+        "father": "窦武",
+        "children": [
+          "刘宏（迎立）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "dou_wu",
+          "kind": "kin",
+          "label": "父女：大将军窦武之女，168年父女共图政局而败"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "kin",
+          "label": "夫妇：165年立为桓帝皇后"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "迁居南宫：168年曹节政变迁太后于南宫，172年崩复阻配食"
+        },
+        {
+          "targetId": "chen_qiu_taiwei",
+          "kind": "ally",
+          "label": "廷争礼葬：172年崩，廷尉陈球力争得以皇后礼配食宣陵"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b04",
+        "tj_v056_b01",
+        "tj_v056_b03",
+        "tj_v057_b01"
+      ]
+    },
+    {
+      "id": "he_huanghou_ling",
+      "canonicalName": "何皇后（汉灵帝）",
+      "surname": "何",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "灵思皇后",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 皇后（南阳宛人 · 何进之妹 · 生少帝刘辩 · 180立后）",
+      "activeSpan": "？—公元189（南阳宛人，何进异母妹，180年立为灵帝后，181年鸩杀王美人）",
+      "roles": [
+        "汉灵帝皇后（光和三年立后），大将军何进之妹、皇子刘辩生母",
+        "光和四年因妒鸩杀皇子协生母王美人者"
+      ],
+      "activeVolumes": [
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "何皇后",
+        "何氏"
+      ],
+      "aliases": [
+        {
+          "name": "灵思皇后",
+          "kind": "posthumous",
+          "note": "南阳宛人，以屠家女入掖庭，生皇子辩"
+        }
+      ],
+      "summary": "南阳宛人，大将军何进异母妹。选入掖庭，生皇子刘辩，深得灵帝宠幸。光和三年（180）十二月宋皇后废后立为皇后，征其兄何进为侍中。四年（181）王美人生皇子刘协，何皇后忌之，以毒鸩杀王美人；灵帝大怒欲废之，中常侍曹节等固请乃止。后兄何进总领外兵，何氏外戚遂成灵帝末年政局中心。",
+      "clan": {
+        "surname": "何氏（南阳宛人）",
+        "lineage": "南阳何氏 · 灵帝皇后",
+        "father": "何真",
+        "children": [
+          "刘辩"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "kin",
+          "label": "夫妇：180年立为灵帝皇后"
+        },
+        {
+          "targetId": "he_jin",
+          "kind": "kin",
+          "label": "兄妹：异母兄大将军何进，因妹立后而骤贵"
+        },
+        {
+          "targetId": "liu_bian_shaodi",
+          "kind": "kin",
+          "label": "母子：生皇子刘辩"
+        },
+        {
+          "targetId": "liu_xie_xiandi",
+          "kind": "rival",
+          "label": "杀母之怨：181年鸩杀刘协生母王美人"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b09",
+        "tj_v058_b01"
+      ]
+    },
+    {
+      "id": "dong_taihou",
+      "canonicalName": "董太后（孝仁皇后）",
+      "surname": "董",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "孝仁皇后",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 孝仁皇后 / 永乐太后（河间人 · 汉灵帝生母 · 养育皇子协）",
+      "activeSpan": "？—公元189（河间人，解渎亭侯刘苌夫人、灵帝生母，169年迎居永乐宫）",
+      "roles": [
+        "汉灵帝生母（尊号孝仁皇后，居永乐宫称永乐太后）",
+        "收养王美人所生皇子刘协并与何皇后外戚长期相忌者"
+      ],
+      "activeVolumes": [
+        56,
+        58
+      ],
+      "autoMatchForms": [
+        "孝仁皇后",
+        "永乐太后",
+        "董贵人"
+      ],
+      "aliases": [
+        {
+          "name": "永乐太后",
+          "kind": "title_name",
+          "note": "居长乐永乐宫，与大将军何进权争不协"
+        }
+      ],
+      "summary": "河间人，解渎亭侯刘苌夫人，生汉灵帝刘宏。建宁元年（168）灵帝既立，先封为慎园贵人；翌年尊为孝仁皇后，迎居南宫嘉德殿、称永乐太后。光和四年（181）王美人为皇后何氏鸩杀后，太后自养育皇子刘协。",
+      "clan": {
+        "surname": "董氏（河间人）",
+        "lineage": "河间董氏 · 解渎亭侯夫人 · 孝仁皇后",
+        "father": "",
+        "children": [
+          "刘宏"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "kin",
+          "label": "母子：灵帝生母，169年尊为孝仁皇后"
+        },
+        {
+          "targetId": "liu_xie_xiandi",
+          "kind": "kin",
+          "label": "祖孙：王美人遇害后亲养育皇子刘协"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b04",
+        "tj_v058_b01"
+      ]
+    },
+    {
+      "id": "yan_huanghou_xiaochong",
+      "canonicalName": "匽太后",
+      "surname": "匽",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "孝崇皇后",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 孝崇皇后（汉桓帝生母 · 150尊号 · 152崩葬博陵）",
+      "activeSpan": "？—公元152（蠡吾侯刘翼媵妾、汉桓帝生母，150年尊为孝崇皇后）",
+      "roles": [
+        "汉桓帝生母（尊号孝崇皇后，居永乐宫）"
+      ],
+      "activeVolumes": [
+        53
+      ],
+      "autoMatchForms": [
+        "孝崇皇后",
+        "博园匽贵人",
+        "匽贵人"
+      ],
+      "aliases": [
+        {
+          "name": "孝崇皇后",
+          "kind": "posthumous",
+          "note": "和平元年梁太后崩后尊上，元嘉二年崩葬博陵"
+        }
+      ],
+      "summary": "汉桓帝刘志生母，蠡吾侯刘翼媵妾。桓帝即位初因梁太后临朝，仅称博园贵人；和平元年（150）梁太后崩后，始尊为孝崇皇后，居永乐宫置太仆少府如长乐宫制。元嘉二年（152）五月崩，合葬博陵。",
+      "clan": {
+        "surname": "匽氏",
+        "lineage": "蠡吾侯刘翼媵妾 · 孝崇皇后",
+        "father": "",
+        "children": [
+          "刘志"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "kin",
+          "label": "母子：桓帝生母，150年尊为孝崇皇后"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b05",
+        "tj_v053_b07"
+      ]
+    },
+    {
+      "id": "song_huanghou_ling",
+      "canonicalName": "宋皇后（汉灵帝）",
+      "surname": "宋",
+      "givenName": "",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 皇后（扶风平陵人 · 171立后 · 178遭王甫诬废忧死）",
+      "activeSpan": "？—公元178（扶风平陵人，171年立为灵帝皇后，178年被废幽死）",
+      "roles": [
+        "汉灵帝首任皇后（建宁四年立，光和元年为王甫诬以挟左道废死）"
+      ],
+      "activeVolumes": [
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "宋皇后"
+      ],
+      "summary": "扶风平陵人，姑为勃海王刘悝妃。建宁四年（171）七月立为灵帝皇后，无宠而常居正殿，后宫幸姬共谮之。先是172年王甫诬杀勃海王悝及其妃，恐皇后怨己，乃于光和元年（178）与太中大夫程阿共诬皇后挟左道祝诅；十月遂收策玺绶，皇后退居暴室以忧死，父兄皆被诛。",
+      "clan": {
+        "surname": "宋氏（扶风平陵人）",
+        "lineage": "平陵宋氏 · 灵帝首任皇后",
+        "father": "宋酆",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "kin",
+          "label": "夫妇：171年立为灵帝皇后，178年被废"
+        },
+        {
+          "targetId": "wang_fu_eunuch",
+          "kind": "rival",
+          "label": "诬废幽死：178年王甫惧其怨己而诬以祝诅废杀之"
+        },
+        {
+          "targetId": "liu_kui_bohai",
+          "kind": "kin",
+          "label": "姻亲：姑为勃海王刘悝妃，因悝狱牵连招祸"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b07",
+        "tj_v057_b07"
+      ]
+    },
+    {
+      "id": "liu_kui_bohai",
+      "canonicalName": "刘悝",
+      "surname": "刘",
+      "givenName": "悝",
+      "courtesyName": "",
+      "posthumousTitle": "勃海王",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 勃海王（桓帝亲弟 · 史弼弹劾 · 172遭王甫段颎诬杀）",
+      "activeSpan": "？—公元172（蠡吾侯刘翼子、桓帝亲弟，147年封勃海王，172年被诬谋反自杀）",
+      "roles": [
+        "桓帝亲弟（封勃海王），素多过失遭史弼弹劾贬爵",
+        "熹平元年被王甫、段颎勾结郑飒诬以谋反下狱自杀、宗室百余人连坐者"
+      ],
+      "activeVolumes": [
+        53,
+        55,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "勃海王悝",
+        "蠡吾侯悝",
+        "瘿陶王悝"
+      ],
+      "summary": "蠡吾侯刘翼子，汉桓帝亲弟。建和元年（147）奉诏封勃海王。为人傲慢多非法，延熹八年（165）北军中候史弼劾之，贬为瘿陶王；永康元年（167）桓帝遗诏复封勃海王。许王甫金求复而不酬，甫深衔之；熹平元年（172）王甫与太尉段颎诬告郑飒谋立悝，悝自杀，妃妾及属吏百余人皆诛，为东汉末宦官残戮宗室大狱。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "河间孝王刘开之孙 · 蠡吾侯刘翼之子 · 桓帝之弟",
+        "father": "刘翼（蠡吾侯）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "kin",
+          "label": "兄弟：桓帝亲弟，147年封勃海王"
+        },
+        {
+          "targetId": "shi_bi",
+          "kind": "rival",
+          "label": "执法弹劾：165年史弼劾奏其不道，贬为瘿陶王"
+        },
+        {
+          "targetId": "wang_fu_eunuch",
+          "kind": "rival",
+          "label": "索贿诬杀：172年王甫索谢不成，勾结段颎诬悝谋反致死"
+        },
+        {
+          "targetId": "duan_jiong",
+          "kind": "rival",
+          "label": "构陷定狱：172年段颎承王甫意案悝下狱死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b02",
+        "tj_v055_b03",
+        "tj_v056_b01",
+        "tj_v057_b01"
+      ]
+    },
+    {
+      "id": "liu_xie_xiandi",
+      "canonicalName": "刘协",
+      "surname": "刘",
+      "givenName": "协",
+      "courtesyName": "伯和",
+      "posthumousTitle": "孝献皇帝（汉献帝）",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 皇子 / 末代皇帝（孝献皇帝 · 181年生 · 董太后抚育）",
+      "upstreamPersonKey": "hanxiandi",
+      "activeSpan": "公元181—234（灵帝次子、王美人生，181年生而母被何后鸩杀，日后汉献帝）",
+      "roles": [
+        "汉灵帝次子（王美人所生，董太后亲抚育），后由董卓拥立为汉献帝"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "皇子协",
+        "刘协"
+      ],
+      "aliases": [
+        {
+          "name": "汉献帝",
+          "kind": "posthumous",
+          "note": "后为董卓拥立，迁都许昌，220年禅位曹丕"
+        }
+      ],
+      "summary": "汉灵帝次子，王美人所生。光和四年（181）生于皇宫，母王美人旋为皇后何氏所鸩杀，乃由祖母永乐董太后亲自抚养。少即聪颖早慧，深为灵帝爱异，日后于东汉崩解之际登基为末代献帝。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "汉灵帝次子 · 孝献皇帝",
+        "father": "刘宏",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "kin",
+          "label": "父子：灵帝次子，少有慧名受帝钟爱"
+        },
+        {
+          "targetId": "dong_taihou",
+          "kind": "kin",
+          "label": "祖孙：生母遇害后由永乐董太后抚养"
+        },
+        {
+          "targetId": "he_huanghou_ling",
+          "kind": "rival",
+          "label": "杀母之仇：181年何皇后鸩杀生母王美人"
+        },
+        {
+          "targetId": "liu_bian_shaodi",
+          "kind": "kin",
+          "label": "兄弟：异母兄皇子刘辩"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b01"
+      ]
+    },
+    {
+      "id": "liu_bian_shaodi",
+      "canonicalName": "刘辩",
+      "surname": "刘",
+      "givenName": "辩",
+      "courtesyName": "",
+      "posthumousTitle": "弘农怀王（少帝）",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 皇长子（何皇后生 · 养于史道人家号史侯 · 后少帝）",
+      "activeSpan": "公元176—190（灵帝长子、何皇后生，养于史道人家称史侯）",
+      "roles": [
+        "汉灵帝长子（何皇后生，后即位为少帝，旋被董卓废杀）"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "皇子辨",
+        "皇子辩",
+        "刘辩"
+      ],
+      "aliases": [
+        {
+          "name": "史侯",
+          "kind": "title_name",
+          "note": "因灵帝数失皇子，寄养道人史子眇家号史侯"
+        }
+      ],
+      "summary": "汉灵帝长子，皇后何氏所生。因灵帝此前数失皇子，乃寄养于道人史子眇家，号曰「史侯」。光和三年（180）生母何氏立为皇后，外家何进由此握兵柄，后灵帝崩遂继位为少帝。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "汉灵帝长子 · 弘农怀王",
+        "father": "刘宏",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "kin",
+          "label": "父子：灵帝长子，寄养史氏号史侯"
+        },
+        {
+          "targetId": "he_huanghou_ling",
+          "kind": "kin",
+          "label": "母子：何皇后所生嫡长子"
+        },
+        {
+          "targetId": "liu_xie_xiandi",
+          "kind": "kin",
+          "label": "兄弟：异母弟皇子刘协"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b09"
+      ]
+    },
+    {
+      "id": "zhao_jie",
+      "canonicalName": "赵戒",
+      "surname": "赵",
+      "givenName": "戒",
+      "courtesyName": "意伯",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空 / 太尉（蜀郡成都人 · 146顺从梁冀立桓帝）",
+      "activeSpan": "？—公元154（蜀郡成都人，141—146任司空，147任太尉，尝与李固胡广致书梁冀）",
+      "roles": [
+        "顺桓之交三公重臣（司空、太尉），初从李固请立清河王，旋屈于梁冀改立桓帝"
+      ],
+      "activeVolumes": [
+        53
+      ],
+      "autoMatchForms": [
+        "赵戒",
+        "赵意伯"
+      ],
+      "aliases": [
+        {
+          "name": "赵意伯",
+          "kind": "courtesy",
+          "note": "字意伯，蜀郡成都人"
+        }
+      ],
+      "summary": "蜀郡成都人，字意伯。顺帝末拜司空。本初元年（146）质帝被鸩崩后，初与太尉李固、司徒胡广致书梁冀请立清河王刘蒜，及梁冀厉声相迫，乃与胡广慑服改从立桓帝。建和元年（147）代杜乔为太尉，后封厨亭侯。",
+      "clan": {
+        "surname": "赵氏（蜀郡成都人）",
+        "lineage": "成都赵氏 · 司空太尉",
+        "father": "",
+        "children": [
+          "赵典"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_gu",
+          "kind": "colleague",
+          "label": "同朝怯退：146年与李固共请立长君，旋畏梁冀改议"
+        },
+        {
+          "targetId": "liang_ji",
+          "kind": "rival",
+          "label": "屈从权奸：慑于梁冀声色改从迎立蠡吾侯志"
+        },
+        {
+          "targetId": "zhao_dian",
+          "kind": "kin",
+          "label": "父子：赵典为赵戒之子，名列八俊"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b01",
+        "tj_v053_b02",
+        "tj_v053_b04",
+        "tj_v053_b07",
+        "tj_v053_b08"
+      ]
+    },
+    {
+      "id": "yuan_tang",
+      "canonicalName": "袁汤",
+      "surname": "袁",
+      "givenName": "汤",
+      "courtesyName": "仲河",
+      "posthumousTitle": "安国康侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空 / 司徒 / 太尉（汝南汝阳人 · 袁安之孙 · 袁逢袁隗之父）",
+      "activeSpan": "？—公元150年代（汝南汝阳人，袁安之孙，147—153历任司空司徒太尉，袁绍袁术祖父）",
+      "roles": [
+        "汝南「四世三公」袁氏关键承继者（袁安之孙，袁逢、袁隗之父，袁绍、袁术祖父）"
+      ],
+      "activeVolumes": [
+        53,
+        56
+      ],
+      "autoMatchForms": [
+        "袁汤",
+        "袁仲河"
+      ],
+      "aliases": [
+        {
+          "name": "袁仲河",
+          "kind": "courtesy",
+          "note": "字仲河，汝南汝阳人，袁安之孙，安国康侯"
+        }
+      ],
+      "summary": "汝南汝阳人，字仲河，司徒袁安之孙、袁京之子。少传家学《孟氏易》，历陈留太守。建和元年（147）拜司空，三年（149）迁司徒，永兴元年（153）进太尉，旋封安国亭侯。子袁逢、袁隗皆位至三公，孙袁绍、袁术遂称雄汉末，奠定汝南袁氏「四世三公」之势。",
+      "clan": {
+        "surname": "袁氏（汝南汝阳人）",
+        "lineage": "汝阳袁氏 · 袁安之孙 · 司空司徒太尉",
+        "father": "袁安（祖父）",
+        "children": [
+          "袁逢",
+          "袁隗"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yuan_an",
+          "kind": "kin",
+          "label": "祖孙：袁安之孙，继登三公巩固汝南袁氏门望"
+        },
+        {
+          "targetId": "yuan_feng",
+          "kind": "kin",
+          "label": "父子：子袁逢官至司空"
+        },
+        {
+          "targetId": "yuan_wei",
+          "kind": "kin",
+          "label": "父子：子袁隗官至司徒太傅"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b01",
+        "tj_v053_b02",
+        "tj_v053_b04",
+        "tj_v053_b08",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "zhu_mu",
+      "canonicalName": "朱穆",
+      "surname": "朱",
+      "givenName": "穆",
+      "courtesyName": "公叔",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 冀州刺史 / 尚书（南阳宛人 · 朱晖之孙 · 剖赵忠父棺 · 著《崇厚论》）",
+      "activeSpan": "公元100—163（南阳宛人，朱晖之孙，153任冀州刺史，163痛陈宦官专政）",
+      "roles": [
+        "尚书令朱晖之孙，刚正嫉恶之冀州刺史（令贪官自杀、剖中常侍赵忠父棺）",
+        "屡奏记戒梁冀，延熹六年面责桓帝纵宦官、气愤发疽而卒者"
+      ],
+      "activeVolumes": [
+        53,
+        54
+      ],
+      "autoMatchForms": [
+        "朱穆",
+        "朱公叔"
+      ],
+      "aliases": [
+        {
+          "name": "朱公叔",
+          "kind": "courtesy",
+          "note": "字公叔，南阳宛人，尚书令朱晖之孙"
+        }
+      ],
+      "summary": "南阳宛人，字公叔，明章名臣朱晖之孙。少耽学，大将军梁冀辟为掾，屡奏记深戒其敛抑而不受听。永兴元年（153）出任冀州刺史，案察贪墨致令长解印绶四十余人，又收捕中常侍赵忠丧父违制用玉匣者并剖棺陈尸，坐征下狱，太学生刘陶等数千人诣阙讼之乃得输作左校。延熹六年（163）复为尚书，疏请罢黜宦官，激言感怒致疽发背卒。",
+      "clan": {
+        "surname": "朱氏（南阳宛人）",
+        "lineage": "宛县朱氏 · 朱晖之孙 · 冀州刺史尚书",
+        "father": "朱晖（祖父）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liang_ji",
+          "kind": "rival",
+          "label": "忠告不听：尝为冀掾屡奏记劝戒其敛奢避祸"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "rival",
+          "label": "剖棺严惩：153年案赵忠父违制玉匣葬礼，下狱遭太学生力救"
+        },
+        {
+          "targetId": "liu_tao_jianyi",
+          "kind": "ally",
+          "label": "太学讼救：153年穆下狱，刘陶率数千太学生诣阙上书讼免"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b01",
+        "tj_v053_b02",
+        "tj_v053_b05",
+        "tj_v053_b08",
+        "tj_v053_b10",
+        "tj_v054_b07",
+        "tj_v054_b08"
+      ]
+    },
+    {
+      "id": "yang_bing",
+      "canonicalName": "杨秉",
+      "surname": "杨",
+      "givenName": "秉",
+      "courtesyName": "叔节",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太常 / 司空 / 太尉（弘农华阴人 · 杨震中子 · 三不惑 · 奏诛侯参）",
+      "activeSpan": "公元92—165（弘农华阴人，杨震中子，162—165任太尉，弹劾侯参）",
+      "roles": [
+        "弘农杨氏「四世三公」第二世（杨震之子，杨赐之父），自言「我有三不惑：酒、色、财也」",
+        "延熹五至八年任太尉整肃吏治五十余人、奏诛益州刺史侯参（侯览弟）者"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "杨秉",
+        "杨叔节"
+      ],
+      "aliases": [
+        {
+          "name": "杨叔节",
+          "kind": "courtesy",
+          "note": "字叔节，弘农华阴人，太尉杨震中子"
+        }
+      ],
+      "summary": "弘农华阴人，字叔节，太尉杨震中子。少传父学《欧阳尚书》，居常素以清白自守，尝言「我有三不惑：酒、色、财也」。元嘉元年（151）桓帝微行幸梁胤第，秉上疏直谏；延熹五年（162）拜太尉，与司空周景共奏免中官子弟为刺史二千石者五十余人。八年（165）劾奏侯览弟益州刺史侯参赃车三百余两致参自杀，旋并劾免侯览；同年五月薨于位。",
+      "clan": {
+        "surname": "杨氏（弘农华阴人）",
+        "lineage": "华阴杨氏 · 杨震中子 · 太尉",
+        "father": "杨震",
+        "children": [
+          "杨赐"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yang_zhen",
+          "kind": "kin",
+          "label": "父子：继承杨震「清白吏」家风，位列太尉"
+        },
+        {
+          "targetId": "yang_ci",
+          "kind": "kin",
+          "label": "父子：子杨赐继传家学，位至司空司徒太尉"
+        },
+        {
+          "targetId": "zhou_jing",
+          "kind": "colleague",
+          "label": "整肃吏治：163年与太尉/司空周景合奏罢免贪污五十余人"
+        },
+        {
+          "targetId": "hou_lan",
+          "kind": "rival",
+          "label": "劾免权阉：165年奏诛侯览弟侯参并劾免览官"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b06",
+        "tj_v054_b04",
+        "tj_v054_b07",
+        "tj_v054_b08",
+        "tj_v055_b02",
+        "tj_v055_b03",
+        "tj_v055_b04"
+      ]
+    },
+    {
+      "id": "yang_ci",
+      "canonicalName": "杨赐",
+      "surname": "杨",
+      "givenName": "赐",
+      "courtesyName": "伯献",
+      "posthumousTitle": "文烈侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空 / 司徒 / 太尉（弘农华阴人 · 杨秉之子 · 侍讲灵帝 · 谏苑囿论黄巾）",
+      "activeSpan": "？—公元185（弘农华阴人，杨秉之子，灵帝朝历司空司徒太尉，临晋文烈侯）",
+      "roles": [
+        "弘农杨氏「四世三公」第三世（杨秉之子，杨彪之父），曾侍讲灵帝于华光殿",
+        "青蛇青虹之变切谏女宠宦官，180年谏作毕圭灵昆苑，183年密奏张角之变者"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "杨赐",
+        "杨伯献"
+      ],
+      "aliases": [
+        {
+          "name": "杨伯献",
+          "kind": "courtesy",
+          "note": "字伯献，弘农华阴人，杨秉之子，临晋文烈侯"
+        }
+      ],
+      "summary": "弘农华阴人，字伯献，太尉杨秉之子。少传家学，以《尚书》侍讲桓、灵之间。建宁二年（169）青蛇见御坐、光和元年（178）青虹见玉堂殿，赐屡对策直斥后宫阉竖；三年（180）切谏勿作毕圭灵昆苑，六年（183）上言早图张角勿令延蔓。中平元年（184）黄巾果起，灵帝检阅旧奏始悟其忠，封临晋侯，二年（185）为司空薨。",
+      "clan": {
+        "surname": "杨氏（弘农华阴人）",
+        "lineage": "华阴杨氏 · 杨秉之子 · 司空司徒太尉",
+        "father": "杨秉",
+        "children": [
+          "杨彪"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yang_bing",
+          "kind": "kin",
+          "label": "父子：杨秉之子，继登三公之位"
+        },
+        {
+          "targetId": "yang_biao",
+          "kind": "kin",
+          "label": "父子：子杨彪历京兆尹至太尉，成杨氏四世三公"
+        },
+        {
+          "targetId": "cai_yong",
+          "kind": "ally",
+          "label": "金商对策：178年青虹见玉堂殿，与蔡邕同条陈女宠阉竖之弊"
+        },
+        {
+          "targetId": "liu_tao_jianyi",
+          "kind": "ally",
+          "label": "同谏张角：183年先后上疏请早简流民防张角起事"
+        },
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "monarch_minister",
+          "label": "忠谏旧臣：侍讲灵帝，184年帝见旧奏封临晋侯"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b04",
+        "tj_v057_b02",
+        "tj_v057_b05",
+        "tj_v057_b07",
+        "tj_v057_b09",
+        "tj_v058_b02",
+        "tj_v058_b03",
+        "tj_v058_b04",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "yang_biao",
+      "canonicalName": "杨彪",
+      "surname": "杨",
+      "givenName": "彪",
+      "courtesyName": "文先",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 京兆尹 / 侍中（弘农华阴人 · 杨赐之子 · 四世三公末代 · 发王甫奸赃）",
+      "activeSpan": "公元142—225（弘农华阴人，杨赐之子，179年任京兆尹发王甫奸赃）",
+      "roles": [
+        "弘农杨氏「四世三公」第四世（杨赐之子，杨修之父），东汉末正色直臣",
+        "光和二年任京兆尹尽发王甫奸赃与阳球合诛甫及段颎者"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "杨彪",
+        "杨文先"
+      ],
+      "aliases": [
+        {
+          "name": "杨文先",
+          "kind": "courtesy",
+          "note": "字文先，弘农华阴人，杨赐之子"
+        }
+      ],
+      "summary": "弘农华阴人，字文先，太尉杨赐之子。少传家学，初举孝廉、拜议郎。光和二年（179）迁京兆尹，案发中常侍王甫使门生于京兆界受贿七千余万，奏闻天子，遂与司隶校尉阳球合力收诛王甫、段颎，威震京师，后累官至太尉、录尚书事。",
+      "clan": {
+        "surname": "杨氏（弘农华阴人）",
+        "lineage": "华阴杨氏 · 杨赐之子 · 京兆尹",
+        "father": "杨赐",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yang_ci",
+          "kind": "kin",
+          "label": "父子：杨赐之子，完成杨氏四世三公"
+        },
+        {
+          "targetId": "yang_qiu_sili",
+          "kind": "ally",
+          "label": "合诛王甫：179年以京兆尹发王甫奸赃，助阳球诛甫与段颎"
+        },
+        {
+          "targetId": "wang_fu_eunuch",
+          "kind": "rival",
+          "label": "发奸诛甫：发觉王甫门生受贿七千余万致甫伏诛"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "liu_ju_taiwei",
+      "canonicalName": "刘矩",
+      "surname": "刘",
+      "givenName": "矩",
+      "courtesyName": "叔方",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 雍丘令 / 太尉（沛国萧人 · 礼让化民 · 与窦武周景并立朝堂）",
+      "activeSpan": "？—公元168后（沛国萧人，161年任太尉，168年再拜太尉）",
+      "roles": [
+        "循吏名相（为雍丘令以礼让化民不施笞杖，桓灵两朝任太尉）"
+      ],
+      "activeVolumes": [
+        54,
+        56
+      ],
+      "autoMatchForms": [
+        "刘矩",
+        "刘叔方"
+      ],
+      "aliases": [
+        {
+          "name": "刘叔方",
+          "kind": "courtesy",
+          "note": "字叔方，沛国萧人，以礼让化民著称"
+        }
+      ],
+      "summary": "沛国萧人，字叔方，少有高节，为雍丘令以礼让导民、民有争讼每亲谕之，四年迁太常。延熹四年（161）拜太尉，五年坐蛮夷反免。建宁元年（168）灵帝即位复拜太尉，十一月因日食引咎免。",
+      "clan": {
+        "surname": "刘氏（沛国萧人）",
+        "lineage": "萧县刘氏 · 太尉",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_chong_taiwei",
+          "kind": "colleague",
+          "label": "延熹台辅：161年同居三公，以清德循吏见重"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b06",
+        "tj_v054_b07",
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b03"
+      ]
+    },
+    {
+      "id": "liu_chong_taiwei",
+      "canonicalName": "刘宠",
+      "surname": "刘",
+      "givenName": "宠",
+      "courtesyName": "祖荣",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 会稽太守 / 司空 / 司徒 / 太尉（东莱牟平人 · 一钱太守）",
+      "activeSpan": "？—公元170年代（东莱牟平人，齐悼惠王后裔，161年任司空，168—169任司空太尉）",
+      "roles": [
+        "「一钱太守」清廉循吏典范（离会稽任受父老一大钱），桓灵之际累任司空、司徒、太尉"
+      ],
+      "activeVolumes": [
+        54,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "刘宠",
+        "刘祖荣"
+      ],
+      "aliases": [
+        {
+          "name": "刘祖荣",
+          "kind": "courtesy",
+          "note": "字祖荣，东莱牟平人，齐悼惠王后裔，号一钱太守"
+        }
+      ],
+      "summary": "东莱牟平人，字祖荣，汉齐悼惠王之后。任会稽太守简除烦苛、犬不夜吠，及征为将作大匠，山阴五六老叟各持百钱送行，宠辞不受而为人选一大钱，世称「一钱太守」。延熹四年（161）拜司空，建宁元年（168）再任司空、太尉，建宁二年免，以清廉终老。",
+      "clan": {
+        "surname": "刘氏（东莱牟平宗室）",
+        "lineage": "牟平刘氏 · 齐悼惠王后裔 · 三公",
+        "father": "刘丕",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_ju_taiwei",
+          "kind": "colleague",
+          "label": "清流三公：桓灵之际同以循吏清名登三公位"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b06",
+        "tj_v054_b08",
+        "tj_v056_b02",
+        "tj_v056_b03",
+        "tj_v056_b04",
+        "tj_v057_b07"
+      ]
+    },
+    {
+      "id": "zhou_jing",
+      "canonicalName": "周景",
+      "surname": "周",
+      "givenName": "景",
+      "courtesyName": "仲飨",
+      "posthumousTitle": "安阳宣侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空 / 太尉（庐江舒人 · 周荣之孙 · 与杨秉整肃吏治）",
+      "activeSpan": "？—公元168（庐江舒人，周荣之孙，163—168任司空太尉）",
+      "roles": [
+        "庐江周氏名相（163年与杨秉协奏罢免中官子弟贪官五十余人，168年与窦武共赞定策后薨）"
+      ],
+      "activeVolumes": [
+        54,
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "周景",
+        "周仲飨"
+      ],
+      "aliases": [
+        {
+          "name": "周仲飨",
+          "kind": "courtesy",
+          "note": "字仲飨，庐江舒人，安阳宣侯"
+        }
+      ],
+      "summary": "庐江舒人，字仲飨，尚书令周荣之孙。初为豫州刺史辟陈蕃、李膺等，延熹六年（163）拜司空，与太尉杨秉共奏罢中官子弟为地方官贪暴者五十余人，朝野称肃。建宁元年（168）复任太尉，参与迎立灵帝封安阳乡侯，同年九月政变前夕薨。",
+      "clan": {
+        "surname": "周氏（庐江舒人）",
+        "lineage": "舒县周氏 · 周荣之孙 · 司空太尉",
+        "father": "周兴",
+        "children": [
+          "周忠"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yang_bing",
+          "kind": "colleague",
+          "label": "共肃朝纲：163年与杨秉合奏澄汰贪吏五十余人"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "ally",
+          "label": "定策同朝：168年拜太尉协赞迎立灵帝，未及政变而薨"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b08",
+        "tj_v055_b03",
+        "tj_v055_b05",
+        "tj_v056_b02",
+        "tj_v056_b03"
+      ]
+    },
+    {
+      "id": "liu_kuan",
+      "canonicalName": "刘宽",
+      "surname": "刘",
+      "givenName": "宽",
+      "courtesyName": "伯桓",
+      "posthumousTitle": "逯乡昭烈侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 南阳太守 / 尚书令 / 太尉（弘农华阴人 · 蒲鞭示辱 · 灵帝师）",
+      "activeSpan": "公元120—185（弘农华阴人，刘崎之子，176—181两任太尉）",
+      "roles": [
+        "宽仁长者典型（「蒲鞭示辱」治南阳），侍讲灵帝历光禄勋、两任太尉封逯乡侯"
+      ],
+      "activeVolumes": [
+        55,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "刘宽",
+        "刘伯桓"
+      ],
+      "aliases": [
+        {
+          "name": "刘伯桓",
+          "kind": "courtesy",
+          "note": "字伯桓，弘农华阴人，号蒲鞭太守"
+        }
+      ],
+      "summary": "弘农华阴人，字伯桓，司徒刘崎之子。历三郡太守皆以温仁化下，吏民有过但以蒲鞭示辱而不苦之。灵帝朝侍讲华光殿，熹平五年（176）至光和四年（181）两度出任太尉，尝谏勿信佞臣、虽宽厚亦无力挽朝政之颓，封逯乡侯。",
+      "clan": {
+        "surname": "刘氏（弘农华阴人）",
+        "lineage": "华阴刘氏 · 刘崎之子 · 太尉",
+        "father": "刘崎（司徒）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "monarch_minister",
+          "label": "帝师台辅：侍讲灵帝讲经，两度出任太尉"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b03",
+        "tj_v057_b05",
+        "tj_v057_b06",
+        "tj_v057_b08",
+        "tj_v058_b01"
+      ]
+    },
+    {
+      "id": "qiao_xuan",
+      "canonicalName": "桥玄",
+      "surname": "桥",
+      "givenName": "玄",
+      "courtesyName": "公祖",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 度辽将军 / 司空 / 司徒 / 太尉（梁国睢阳人 · 拒赎劫质 · 赏识曹操）",
+      "activeSpan": "公元109—184（梁国睢阳人，170—178历司空司徒太尉，184卒）",
+      "roles": [
+        "正色刚直名相（为太中大夫时拒以财赎劫质幼子而下诏天下凡劫质者皆并杀之）",
+        "早慧识才，谓青年曹操「天下将乱，能安之者其在君乎」者"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "桥玄",
+        "桥公祖"
+      ],
+      "aliases": [
+        {
+          "name": "桥公祖",
+          "kind": "courtesy",
+          "note": "字公祖，梁国睢阳人，曹操生平知己"
+        }
+      ],
+      "summary": "梁国睢阳人，字公祖。少为县功曹，后任齐相、度辽将军有威名，建宁三年至光和元年（170—178）历官司空、司徒、太尉。光和二年（179）幼子为盗所劫登楼求货，玄叱司隶河南勿顾其子令急攻之，子死而上书请天下劫质者并杀勿赎，盗劫遂绝。尝特异曹操，谓「天下将乱，非命世之才不能济也，能安之者其在君乎」。",
+      "clan": {
+        "surname": "桥氏（梁国睢阳人）",
+        "lineage": "睢阳桥氏 · 太尉",
+        "father": "桥肃",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cao_cao",
+          "kind": "recommended",
+          "label": "知遇拔擢：早识曹操为命世之才，荐令交名士许劭"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b06",
+        "tj_v056_b07",
+        "tj_v057_b07",
+        "tj_v057_b08",
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "yuan_wei",
+      "canonicalName": "袁隗",
+      "surname": "袁",
+      "givenName": "隗",
+      "courtesyName": "次阳",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司徒 / 太傅（汝南汝阳人 · 袁汤少子 · 袁绍袁术叔父）",
+      "activeSpan": "？—公元190（汝南汝阳人，袁汤之子，172—185两任司徒，后任太傅）",
+      "roles": [
+        "汝南袁氏朝堂中枢（袁汤少子，袁绍、袁术叔父，灵帝朝两任司徒）"
+      ],
+      "activeVolumes": [
+        55,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "袁隗",
+        "袁次阳"
+      ],
+      "aliases": [
+        {
+          "name": "袁次阳",
+          "kind": "courtesy",
+          "note": "字次阳，汝南汝阳人，袁汤少子"
+        }
+      ],
+      "summary": "汝南汝阳人，字次阳，太尉袁汤少子、马融女婿。灵帝朝熹平元年（172）至中平二年（185）两度拜司徒，门生故吏遍天下，于陈耽、王允及黄巾平叛朝议皆居中枢纽，与侄袁绍、袁术内外呼应。",
+      "clan": {
+        "surname": "袁氏（汝南汝阳人）",
+        "lineage": "汝阳袁氏 · 袁汤少子 · 司徒",
+        "father": "袁汤",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yuan_tang",
+          "kind": "kin",
+          "label": "父子：太尉袁汤少子"
+        },
+        {
+          "targetId": "yuan_feng",
+          "kind": "kin",
+          "label": "兄弟：兄袁逢官至司空"
+        },
+        {
+          "targetId": "yuan_shao",
+          "kind": "kin",
+          "label": "叔侄：侄袁绍早年避党锢外游，隗居中照应"
+        },
+        {
+          "targetId": "ma_rong",
+          "kind": "kin",
+          "label": "翁婿：妻为大儒马融之女马伦"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b01",
+        "tj_v057_b01",
+        "tj_v057_b05",
+        "tj_v058_b02",
+        "tj_v058_b04",
+        "tj_v058_b06"
+      ]
+    },
+    {
+      "id": "yuan_feng",
+      "canonicalName": "袁逢",
+      "surname": "袁",
+      "givenName": "逢",
+      "courtesyName": "周阳",
+      "posthumousTitle": "安国宣文侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空（汝南汝阳人 · 袁汤之子 · 袁术之父 · 袁绍嗣父/叔父）",
+      "activeSpan": "？—公元179后（汝南汝阳人，袁汤之子，178—179任司空）",
+      "roles": [
+        "汝南袁氏台辅（司徒袁汤之子，袁术之父，178—179任司空）"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "袁逢",
+        "袁周阳"
+      ],
+      "aliases": [
+        {
+          "name": "袁周阳",
+          "kind": "courtesy",
+          "note": "字周阳，汝南汝阳人，袁汤之子"
+        }
+      ],
+      "summary": "汝南汝阳人，字周阳，太尉袁汤之子，袭安国亭侯。灵帝朝历屯骑校尉，光和元年（178）拜司空，翌年罢，后为执金吾。子袁术，庶子袁绍出嗣其兄袁成，皆为汉末割据群雄。",
+      "clan": {
+        "surname": "袁氏（汝南汝阳人）",
+        "lineage": "汝阳袁氏 · 袁汤之子 · 司空",
+        "father": "袁汤",
+        "children": [
+          "袁绍（本生子）",
+          "袁术"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yuan_tang",
+          "kind": "kin",
+          "label": "父子：袁汤之子，袭安国亭侯"
+        },
+        {
+          "targetId": "yuan_wei",
+          "kind": "kin",
+          "label": "兄弟：弟袁隗为司徒"
+        },
+        {
+          "targetId": "yuan_shao",
+          "kind": "kin",
+          "label": "父子：袁绍本生父"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b07",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "chen_dan",
+      "canonicalName": "陈耽",
+      "surname": "陈",
+      "givenName": "耽",
+      "courtesyName": "汉公",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太尉 / 司空 / 司徒（东海人 · 直谏被宦官下狱死）",
+      "activeSpan": "？—公元185（东海人，174—182历任太尉司空司徒，185年被宦官下狱杀）",
+      "roles": [
+        "清忠直臣，灵帝朝历太尉、司空、司徒，屡直谏宦官贪贿，中平二年下狱遇害"
+      ],
+      "activeVolumes": [
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "陈耽",
+        "陈汉公"
+      ],
+      "aliases": [
+        {
+          "name": "陈汉公",
+          "kind": "courtesy",
+          "note": "字汉公，东海人，清忠刚正"
+        }
+      ],
+      "summary": "东海人，字汉公。以清忠名，熹平三年（174）拜太尉，后历司空、司徒。光和五年（182）许𢒰、张济因贿赂虚纠清吏，耽面折鸣冤，帝乃以所征清吏悉拜议郎。中平二年（185）以直谏宦官聚敛，竟与刘陶同被中官诬陷下狱惨死。",
+      "clan": {
+        "surname": "陈氏（东海人）",
+        "lineage": "东海陈氏 · 三公",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_tao_jianyi",
+          "kind": "ally",
+          "label": "直谏同难：185年与刘陶同以直谏忤宦官下狱死"
+        },
+        {
+          "targetId": "zhang_rang",
+          "kind": "rival",
+          "label": "忠直遇害：屡斥中常侍贪赃专政，终遭张让赵忠等害死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b03",
+        "tj_v057_b05",
+        "tj_v057_b06",
+        "tj_v057_b07",
+        "tj_v058_b01",
+        "tj_v058_b02",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "cui_lie",
+      "canonicalName": "崔烈",
+      "surname": "崔",
+      "givenName": "烈",
+      "courtesyName": "威考",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司徒 / 太尉（涿郡安平人 · 崔寔从兄 · 五百万买司徒 · 议弃凉州）",
+      "activeSpan": "？—公元192（涿郡安平人，崔寔从兄，185年五百万买司徒，187年任太尉）",
+      "roles": [
+        "「五百万买司徒」西园卖官典型（因有铜臭声名大减），185年议弃凉州遭傅燮怒斥者"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "崔烈",
+        "崔威考"
+      ],
+      "aliases": [
+        {
+          "name": "崔威考",
+          "kind": "courtesy",
+          "note": "字威考，涿郡安平人，崔寔从兄，人嫌其有铜臭"
+        }
+      ],
+      "summary": "涿郡安平人，字威考，崔寔从兄，少有重名。中平二年（185）通过傅母程夫人纳钱五百万买得司徒，灵帝悔曰「惜不至千万」，烈子崔钧告以「论者嫌其铜臭」，大怒欲杖之。是年冬因边章、韩遂叛乱议欲弃凉州，议郎傅燮怒叱「斩司徒，天下乃安」。四年（187）进拜太尉。",
+      "clan": {
+        "surname": "崔氏（涿郡安平人）",
+        "lineage": "安平崔氏 · 崔驷族孙 · 司徒太尉",
+        "father": "崔盘",
+        "children": [
+          "崔钧"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cui_shi",
+          "kind": "kin",
+          "label": "从兄弟：崔寔从兄，家学同源而仕途异趣"
+        },
+        {
+          "targetId": "fu_xie",
+          "kind": "rival",
+          "label": "廷议斥骂：185年烈议弃凉州，傅燮当朝请斩之"
+        },
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "monarch_minister",
+          "label": "西园买官：以五百万自灵帝西园市得司徒"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b07",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "zhang_wen_sikong",
+      "canonicalName": "张温",
+      "surname": "张",
+      "givenName": "温",
+      "courtesyName": "伯慎",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空 / 车骑将军 / 太尉（南阳穰人 · 督师讨凉州 · 三公在外始）",
+      "activeSpan": "？—公元191（南阳穰人，184任司空，185—186督十余万军讨凉州，拜太尉）",
+      "roles": [
+        "东汉首位在外拜授三公者（中平三年在长安行营拜太尉）",
+        "中平二年以车骑将军督董卓、周慎、孙坚十余万征凉州边章韩遂，未从孙坚斩卓之策者"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "张温",
+        "张伯慎"
+      ],
+      "aliases": [
+        {
+          "name": "张伯慎",
+          "kind": "courtesy",
+          "note": "字伯慎，南阳穰人，首位在京外行营拜太尉者"
+        }
+      ],
+      "summary": "南阳穰人，字伯慎。少有美名，中平元年（184）拜司空。二年（185）凉州边章、韩遂大乱，拜车骑将军督破虏将军董卓、荡寇将军周慎、参军孙坚等十余万屯美阳讨贼；因董卓违命逗留，孙坚劝即军法斩之而温不从。三年（186）于长安行营拜太尉，开创三公在外之先例；四年复征乌桓突骑致渔阳张纯反。",
+      "clan": {
+        "surname": "张氏（南阳穰人）",
+        "lineage": "南阳张氏 · 司空太尉车骑将军",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "dong_zhuo",
+          "kind": "monarch_minister",
+          "label": "统帅纵桀：185年督讨凉州，卓骄蹇违令，温未纳孙坚言诛之"
+        },
+        {
+          "targetId": "sun_jian",
+          "kind": "colleague",
+          "label": "参军佐幕：185年以孙坚为参军，坚劝斩卓未果"
+        },
+        {
+          "targetId": "bian_zhang",
+          "kind": "rival",
+          "label": "美阳对峙：185年率十余万讨边章韩遂于美阳榆中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b04",
+        "tj_v058_b07",
+        "tj_v058_b08",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "chen_qiu_taiwei",
+      "canonicalName": "陈球",
+      "surname": "陈",
+      "givenName": "球",
+      "courtesyName": "伯真",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 零陵太守 / 廷尉 / 太尉（下邳淮浦人 · 守零陵 · 谋诛曹节死）",
+      "activeSpan": "公元118—179（下邳淮浦人，165破胡兰，172廷争窦太后葬礼，179谋诛曹节死）",
+      "roles": [
+        "文武兼资名臣（165年任零陵太守以大木撞弦弩破叛贼胡兰）",
+        "172年为廷尉力争窦太后配食桓帝，179年与刘郃阳球密谋诛曹节事泄下狱死者"
+      ],
+      "activeVolumes": [
+        55,
+        57
+      ],
+      "autoMatchForms": [
+        "陈球",
+        "陈伯真"
+      ],
+      "aliases": [
+        {
+          "name": "陈伯真",
+          "kind": "courtesy",
+          "note": "字伯真，下邳淮浦人，文武俱著"
+        }
+      ],
+      "summary": "下邳淮浦人，字伯真。阳嘉初与陈蕃等俱拜郎中。延熹八年（165）任零陵太守，胡兰、朱盖数万攻城，球编木为城、引大木发弩连破之，与度尚合灭贼众。熹平元年（172）任廷尉，力折曹节等欲以贵人礼葬窦太后之谋。光和元年（178）拜太尉，二年（179）与司徒刘郃、司隶阳球共谋诛曹节，因泄谋下狱死。",
+      "clan": {
+        "surname": "陈氏（下邳淮浦人）",
+        "lineage": "淮浦陈氏 · 陈亹之子 · 太尉",
+        "father": "陈亹（广汉太守）",
+        "children": [
+          "陈瑀",
+          "陈琮"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "du_shang",
+          "kind": "ally",
+          "label": "并破荆贼：165年守零陵与中郎将度尚内外夹击灭胡兰"
+        },
+        {
+          "targetId": "dou_miao",
+          "kind": "ally",
+          "label": "力争配食：172年任廷尉固争窦太后合葬桓帝宣陵"
+        },
+        {
+          "targetId": "liu_he_situ",
+          "kind": "ally",
+          "label": "同谋诛阉：179年与刘郃、阳球密谋诛曹节事泄同死"
+        },
+        {
+          "targetId": "yang_qiu_sili",
+          "kind": "ally",
+          "label": "合谋未果：179年与司隶阳球图诛曹节败亡"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "死敌相抗：172年折节葬仪，179年谋诛节败露遇害"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b04",
+        "tj_v057_b01",
+        "tj_v057_b06",
+        "tj_v057_b07",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "liu_he_situ",
+      "canonicalName": "刘郃",
+      "surname": "刘",
+      "givenName": "郃",
+      "courtesyName": "季承",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司徒（河间人 · 刘鯈之弟 · 179年与陈球阳球谋诛曹节遇害）",
+      "activeSpan": "？—公元179（河间宗室，刘鯈之弟，179年任司徒与陈球阳球谋诛曹节死）",
+      "roles": [
+        "刘鯈之弟，灵帝朝司徒（光和二年欲复仇诛曹节，与陈球、阳球事泄下狱死）"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "刘郃",
+        "刘季承"
+      ],
+      "aliases": [
+        {
+          "name": "刘季承",
+          "kind": "courtesy",
+          "note": "字季承，汉宗室，侍中刘鯈之弟"
+        }
+      ],
+      "summary": "汉宗室，建宁元年与窦武谋诛宦官遇害之侍中刘鯈之弟，字季承。光和二年（179）三月拜司徒。与太尉陈球、司隶阳球及中常侍程璜女夫密议诛杀曹节等以报兄仇，因书事漏泄反为曹节等诬奏，十月与陈球、阳球同下狱死。",
+      "clan": {
+        "surname": "刘氏（丰沛汉宗室）",
+        "lineage": "河间宗室 · 刘鯈之弟 · 司徒",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chen_qiu_taiwei",
+          "kind": "ally",
+          "label": "同谋诛阉：179年共谋诛曹节，事泄同死狱中"
+        },
+        {
+          "targetId": "yang_qiu_sili",
+          "kind": "ally",
+          "label": "合谋未遂：欲以司徒中枢配合阳球击杀曹节"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "兄仇反噬：谋诛曹节泄密反被节陷死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b07",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "yang_qiu_sili",
+      "canonicalName": "阳球",
+      "surname": "阳",
+      "givenName": "球",
+      "courtesyName": "方正",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 尚书令 / 司隶校尉（渔阳泉州人 · 179诛王甫段颎 · 谋诛曹节死）",
+      "activeSpan": "？—公元179（渔阳泉州人，179年任司隶校尉诛王甫段颎，同年谋诛曹节死）",
+      "roles": [
+        "东汉末酷烈能吏（尚书令、司隶校尉），光和二年五月一日收诛王甫父子及段颎",
+        "立意「使曹节等皆伏诛」，旋被曹节挤为卫尉而与刘郃陈球再谋败死者"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "阳球",
+        "阳方正"
+      ],
+      "aliases": [
+        {
+          "name": "阳方正",
+          "kind": "courtesy",
+          "note": "字方正，渔阳泉州人，刚厉疾恶"
+        }
+      ],
+      "summary": "渔阳泉州人，字方正，家世大姓。初为九江太守以严酷破贼、坐劾免，后起为尚书令，每欲尽诛中常侍。光和二年（179）四月贿程璜女婿求为司隶校尉，既拜，即日收王甫、段颎及王萌、王吉拷掠磔杀王甫父子于夏城门，段颎饮鸩死。旋被曹节等奏徙卫尉，秋十月复与刘郃、陈球谋诛节，事泄遇害。",
+      "clan": {
+        "surname": "阳氏（渔阳泉州人）",
+        "lineage": "泉州阳氏 · 司隶校尉卫尉",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_fu_eunuch",
+          "kind": "rival",
+          "label": "磔杀权阉：179年一举收拷王甫父子磔尸夏城门"
+        },
+        {
+          "targetId": "duan_jiong",
+          "kind": "rival",
+          "label": "收案逼死：179年收段颎下洛阳狱逼令饮鸩"
+        },
+        {
+          "targetId": "yang_biao",
+          "kind": "ally",
+          "label": "京兆协同：179年得京兆尹杨彪奏发王甫赃罪乃行收捕"
+        },
+        {
+          "targetId": "chen_qiu_taiwei",
+          "kind": "ally",
+          "label": "再谋遇害：179年与陈球刘郃密谋诛曹节败死"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "宿敌决裂：球欲继诛曹节，反遭节夺司隶并陷死狱中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b06",
+        "tj_v057_b07",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "cai_yong",
+      "canonicalName": "蔡邕",
+      "surname": "蔡",
+      "givenName": "邕",
+      "courtesyName": "伯喈",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 议郎（陈留圉人 · 熹平石经主笔 · 178金商门对策徙朔方）",
+      "activeSpan": "公元133—192（陈留圉人，175年刻《熹平石经》，178年对策斥中官徙朔方）",
+      "roles": [
+        "东汉文学与经学宗师（议郎），熹平四年奏正六经文字亲书丹立《熹平石经》于太学",
+        "切谏三互法、三路伐鲜卑与鸿都门学，光和元年金商门对策直指赵娆霍玉程璜险遭死刑"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "蔡邕",
+        "蔡伯喈"
+      ],
+      "aliases": [
+        {
+          "name": "蔡伯喈",
+          "kind": "courtesy",
+          "note": "字伯喈，陈留圉人，博学善书鼓琴"
+        }
+      ],
+      "summary": "陈留圉人，字伯喈，名士蔡棱之子，少师胡广而专精辞章经术。熹平四年（175）奏请校定六经文字，亲以三体书丹于碑刻立太学门外，号《熹平石经》，观摹车日千余辆。又屡疏请罢「三互法」、止夏育三路伐鲜卑、谏置鸿都门学；光和元年（178）青虹见玉堂殿，于金商门密奏切指程璜、赵娆等，泄于曹节险被杀，赖中常侍吕强力救减死徙朔方。",
+      "clan": {
+        "surname": "蔡氏（陈留圉人）",
+        "lineage": "陈留蔡氏 · 蔡棱之子 · 议郎",
+        "father": "蔡棱",
+        "children": [],
+        "teachers": [
+          "胡广（师事）"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "hu_guang_situ",
+          "kind": "teacher_student",
+          "label": "师承：少师事太傅胡广，通朝廷典故"
+        },
+        {
+          "targetId": "yang_ci",
+          "kind": "ally",
+          "label": "同心直谏：178年同应诏对策指斥后宫宦官专权"
+        },
+        {
+          "targetId": "lv_qiang",
+          "kind": "ally",
+          "label": "仗义救免：178年下狱将死，赖中常侍吕强力救减死徙朔方"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "密奏结怨：178年密奏为曹节所窥，被陷下狱徙边"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b01",
+        "tj_v057_b04",
+        "tj_v057_b06",
+        "tj_v057_b07",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "lu_zhi",
+      "canonicalName": "卢植",
+      "surname": "卢",
+      "givenName": "植",
+      "courtesyName": "子干",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 尚书 / 北中郎将（涿郡涿人 · 马融门人 · 184围张角于广宗）",
+      "activeSpan": "？—公元192（涿郡涿人，马融高足，168劝窦武，178陈五事，184讨黄巾围广宗）",
+      "roles": [
+        "经学名儒兼将略大臣（与郑玄同出马融门下，刚毅有大节，168年劝窦武辞封赏）",
+        "中平元年拜北中郎将讨张角，连破敌围广宗将克，因不贿小黄门左丰被槛车征下狱"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "卢植",
+        "卢子干"
+      ],
+      "aliases": [
+        {
+          "name": "卢子干",
+          "kind": "courtesy",
+          "note": "字子干，涿郡涿人，国之桢干"
+        }
+      ],
+      "summary": "涿郡涿人，字子干，身长八尺二寸、音如钟，与郑玄同师事马融，能通古今学。建宁元年（168）劝窦武陈蕃辞封赏以示公忠，光和元年（178）因日食陈八事以谏。中平元年（184）黄巾起，拜北中郎将率精兵破张角十五万众围广宗，掘堑作云梯将拔城，小黄门左丰求贿不得反诬其固垒不战，遂槛车征减死一等。",
+      "clan": {
+        "surname": "卢氏（涿郡涿人）",
+        "lineage": "范阳卢氏 · 北中郎将尚书",
+        "father": "",
+        "children": [],
+        "teachers": [
+          "马融"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "ma_rong",
+          "kind": "teacher_student",
+          "label": "高足：少受业于大儒马融，与郑玄同门"
+        },
+        {
+          "targetId": "zheng_xuan",
+          "kind": "teacher_student",
+          "label": "同门：同出马融门下，并重当时"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "guest_advisor",
+          "label": "忠谏辞赏：168年劝窦武拒受封侯以免招忌"
+        },
+        {
+          "targetId": "zhang_jue",
+          "kind": "rival",
+          "label": "广宗围剿：184年连破张角军，掘堑围广宗将克而被征"
+        },
+        {
+          "targetId": "dong_zhuo",
+          "kind": "successor",
+          "label": "军代无功：184年植下狱后董卓代领军攻广宗反败"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b02",
+        "tj_v057_b07",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "dou_wu",
+      "canonicalName": "窦武",
+      "surname": "窦",
+      "givenName": "武",
+      "courtesyName": "游平",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 城门校尉 / 大将军 / 闻喜侯（扶风平陵人 · 窦融玄孙 · 168诛宦官败死）",
+      "activeSpan": "？—公元168（扶风平陵人，窦融玄孙，165以外戚贵，168为大将军谋诛宦官败死）",
+      "roles": [
+        "东汉清流外戚领袖（窦融玄孙，165年女立为后，167年护免第一次党锢诸人）",
+        "建宁元年任大将军与陈蕃谋尽诛曹节王甫等中官，事泄败死而致东汉皇权外戚两空者"
+      ],
+      "activeVolumes": [
+        55,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "窦武",
+        "窦游平"
+      ],
+      "aliases": [
+        {
+          "name": "窦游平",
+          "kind": "courtesy",
+          "note": "字游平，扶风平陵人，窦融玄孙，闻喜侯"
+        }
+      ],
+      "summary": "扶风平陵人，字游平，大司空窦融玄孙，少以经行著。延熹八年（165）长女窦妙立为桓帝后，拜城门校尉，常上书谏救党人。永康元年（167）桓帝崩，与太后、刘鯈迎立灵帝，拜大将军封闻喜侯。建宁元年（168）与太傅陈蕃引李膺、尹勋、刘瑜共谋尽诛中官，诛苏康、管霸后太后迟疑未决；九月朱瑀盗发奏章，曹节、王甫矫诏率五营兵攻武，张奂误从节命战于都亭，武兵散自杀，枭首洛阳都亭。",
+      "clan": {
+        "surname": "窦氏（扶风平陵人）",
+        "lineage": "平陵窦氏 · 窦融玄孙 · 大将军",
+        "father": "窦奉",
+        "children": [
+          "窦妙",
+          "窦机"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "dou_rong",
+          "kind": "kin",
+          "label": "远祖：窦融玄孙，续振平陵窦氏门风"
+        },
+        {
+          "targetId": "dou_miao",
+          "kind": "kin",
+          "label": "父女：长女窦妙为桓帝后及灵帝临朝太后"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "ally",
+          "label": "共图大计：168年陈窦同心共谋尽诛宦官，同日殉难"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "政变死敌：168年九月曹节王甫先发矫诏率五营攻杀窦武"
+        },
+        {
+          "targetId": "zhang_huan",
+          "kind": "rival",
+          "label": "误信对阵：168年政变夜张奂被曹节骗统五营兵逼死窦武"
+        },
+        {
+          "targetId": "huo_xu",
+          "kind": "ally",
+          "label": "共救党人：167年同为党人陈情得免死归田里"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b04",
+        "tj_v055_b06",
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b03",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "yin_xun",
+      "canonicalName": "尹勋",
+      "surname": "尹",
+      "givenName": "勋",
+      "courtesyName": "伯元",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 尚书令（河南巩人 · 八顾 · 159佐诛梁冀 · 168从窦武殉难）",
+      "activeSpan": "？—公元168（河南巩人，159年持节诛梁冀，168年从窦武谋诛宦官死，名列八顾）",
+      "roles": [
+        "尚书令（名列八顾），延熹二年持节赞诛梁冀封都乡侯，建宁元年与窦武陈蕃同谋诛宦官死难者"
+      ],
+      "activeVolumes": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "尹勋",
+        "尹伯元"
+      ],
+      "aliases": [
+        {
+          "name": "尹伯元",
+          "kind": "courtesy",
+          "note": "字伯元，河南巩人，党锢八顾之一"
+        }
+      ],
+      "summary": "河南巩人，字伯元，伯父尹睦曾任太尉。延熹二年（159）任尚书令，因密助桓帝指挥五侯诛梁冀功封都乡侯，旋为单超等忌而外徙、后入为将作大匠、大司农。建宁元年（168）与窦武、陈蕃共谋诛宦官，及曹节矫诏发难，勋受捕杀于内廷，死节极烈，天下称其为「八顾」之一。",
+      "clan": {
+        "surname": "尹氏（河南巩人）",
+        "lineage": "巩县尹氏 · 尚书令",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "dou_wu",
+          "kind": "ally",
+          "label": "同谋殉国：168年佐窦武谋诛宦官，政变夜被捕死"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "ally",
+          "label": "清流同志：168年同陈蕃谋除宦官，同日殉节"
+        },
+        {
+          "targetId": "cao_jie",
+          "kind": "rival",
+          "label": "政变遇害：168年曹节王甫发动政变杀勋"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b03",
+        "tj_v055_b04",
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b03",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "liu_yu_shizhong",
+      "canonicalName": "刘瑜",
+      "surname": "刘",
+      "givenName": "瑜",
+      "courtesyName": "季节",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 侍中（广陵人 · 善天文历算 · 168从窦武陈蕃遇害）",
+      "activeSpan": "？—公元168（广陵人，165上书陈弊，168为侍中助窦武谋诛宦官死）",
+      "roles": [
+        "善天官图纬之侍中，165年上书切陈外戚宦官奢僭，168年从窦武陈蕃殉难者"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "刘瑜",
+        "刘季节"
+      ],
+      "aliases": [
+        {
+          "name": "刘季节",
+          "kind": "courtesy",
+          "note": "字季节，广陵人，广陵靖王后裔"
+        }
+      ],
+      "summary": "广陵人，字季节，汉宗室。少好经学，尤精天文图纬。延熹八年（165）应诏上书八千余言，极陈中官奢僭与后宫女宠过盛，遭宦官积怨出为外吏。建宁元年（168）窦武、陈蕃复引为侍中，与共谋除宦官；九月政变夜瑜同遇害，宗族被诛。",
+      "clan": {
+        "surname": "刘氏（广陵宗室）",
+        "lineage": "广陵宗室 · 侍中",
+        "father": "刘辨",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "dou_wu",
+          "kind": "ally",
+          "label": "共事殉难：168年任侍中参赞窦武诛宦官之谋，同日遇害"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "ally",
+          "label": "清流引重：陈蕃引瑜为侍中，政变夜同死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b04",
+        "tj_v055_b06",
+        "tj_v056_b03"
+      ]
+    },
+    {
+      "id": "huo_xu",
+      "canonicalName": "霍谞",
+      "surname": "霍",
+      "givenName": "谞",
+      "courtesyName": "叔智",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 尚书（魏郡邺人 · 167助窦武解第一次党锢）",
+      "activeSpan": "？—公元168后（魏郡邺人，永康元年任尚书与窦武共表免党人）",
+      "roles": [
+        "尚书，永康元年因贾彪西行说服而与窦武并上表赦解第一次党锢诸名士者"
+      ],
+      "activeVolumes": [
+        56
+      ],
+      "autoMatchForms": [
+        "霍谞",
+        "霍叔智"
+      ],
+      "aliases": [
+        {
+          "name": "霍叔智",
+          "kind": "courtesy",
+          "note": "字叔智，魏郡邺人，少为舅父宋光雪冤成名"
+        }
+      ],
+      "summary": "魏郡邺人，字叔智。少时为舅父宋光奏记大将军梁商雪冤，遂显名朝野，历尚书、河南尹、大鸿胪。永康元年（167）党人狱急，贾彪西入洛阳说霍谞与窦武为李膺等申理，谞与武并切表桓帝，乃得颁赦归田里。",
+      "clan": {
+        "surname": "霍氏（魏郡邺人）",
+        "lineage": "魏郡霍氏 · 尚书",
+        "father": "霍融",
+        "children": [
+          "霍隽"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "jia_biao",
+          "kind": "ally",
+          "label": "受说救党：167年贾彪说霍谞与窦武共解党人之狱"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "ally",
+          "label": "同表赦党：167年与窦武上表劝桓帝赦免第一次党锢诸人"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b01"
+      ]
+    },
+    {
+      "id": "zhu_yu_sili",
+      "canonicalName": "朱㝢",
+      "surname": "朱",
+      "givenName": "㝢",
+      "courtesyName": "季陵",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 尚书 / 司隶校尉（沛人 · 八俊 · 169党锢遇害）",
+      "activeSpan": "？—公元169（沛人，尚书、司隶校尉，名列八俊，169年党锢死）",
+      "roles": [
+        "名列「八俊」，建宁初任司隶校尉与窦武、李膺并列清流，第二次党锢死难者"
+      ],
+      "activeVolumes": [
+        56
+      ],
+      "autoMatchForms": [
+        "朱㝢",
+        "朱季陵"
+      ],
+      "aliases": [
+        {
+          "name": "朱季陵",
+          "kind": "courtesy",
+          "note": "字季陵，沛人，党锢八俊之一"
+        }
+      ],
+      "summary": "沛人，字季陵，与杜密、李膺齐名，并列「八俊」。建宁元年（168）灵帝初立拜尚书，后任司隶校尉，清节震朝。建宁二年（169）第二次党锢兴，曹节等诬以党事收捕，朱㝢惨死狱中。",
+      "clan": {
+        "surname": "朱氏（沛人）",
+        "lineage": "沛国朱氏 · 司隶校尉",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "八俊同难：同列八俊，169年同殉第二次党锢之祸"
+        },
+        {
+          "targetId": "du_mi",
+          "kind": "ally",
+          "label": "八俊同志：同列八俊，清声相映"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b01",
+        "tj_v056_b03",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "liu_tao_jianyi",
+      "canonicalName": "刘陶",
+      "surname": "刘",
+      "givenName": "陶",
+      "courtesyName": "子奇",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太学生 / 谏议大夫（颍川颍阴人 · 讼朱穆 · 驳大钱 · 疏张角）",
+      "activeSpan": "？—公元185（颍川颍阴人，济北贞王后，153讼朱穆，157驳大钱，183疏张角，185死）",
+      "roles": [
+        "太学清议先锋（153年率数千人诣阙讼朱穆，155年陈饥荒阉竖，157年驳铸大钱议）",
+        "183年与杨赐先后请图张角、185年陈八事忤十常侍下狱绝气而死者"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        58
+      ],
+      "autoMatchForms": [
+        "刘陶",
+        "刘子奇"
+      ],
+      "aliases": [
+        {
+          "name": "刘子奇",
+          "kind": "courtesy",
+          "note": "字子奇，颍川颍阴人，济北贞王后裔"
+        }
+      ],
+      "summary": "颍川颍阴人，字子奇，济北贞王刘勃之后。游学京师，永兴元年（153）朱穆剖赵忠父棺下狱，陶率太学生数千人上书救之；永寿年间疏论饥荒与宦官，延熹初复折「改铸大钱」之议。光和六年（183）上疏请重募张角以消患未萌；中平二年（185）迁谏议大夫，陈当世八事直斥十常侍，为赵忠等诬下黄门北寺狱，闭气而死。",
+      "clan": {
+        "surname": "刘氏（颍川颍阴宗室）",
+        "lineage": "颍阴宗室 · 济北贞王后裔 · 谏议大夫",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhu_mu",
+          "kind": "ally",
+          "label": "太学救穆：153年率数千太学生上书讼救朱穆"
+        },
+        {
+          "targetId": "yang_ci",
+          "kind": "ally",
+          "label": "先觉请讨：183年继杨赐后上疏请求速防张角"
+        },
+        {
+          "targetId": "chen_dan",
+          "kind": "ally",
+          "label": "直谏同难：185年与陈耽俱忤宦官下狱死"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "rival",
+          "label": "闭气死狱：185年因陈八事切斥中官，遭赵忠等诬捕死狱中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b08",
+        "tj_v053_b10",
+        "tj_v054_b01",
+        "tj_v058_b03",
+        "tj_v058_b05",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "cui_shi",
+      "canonicalName": "崔寔",
+      "surname": "崔",
+      "givenName": "寔",
+      "courtesyName": "子真",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 五原太守 / 尚书（涿郡安平人 · 《政论》《四民月令》作者）",
+      "activeSpan": "？—公元170（涿郡安平人，崔瑗之子，151年上《政论》言严刑救弊）",
+      "roles": [
+        "东汉政论与农政名家（《政论》《四民月令》作者，151年论衰世当「参以霸政、严以济宽」）"
+      ],
+      "activeVolumes": [
+        53
+      ],
+      "autoMatchForms": [
+        "崔寔",
+        "崔子真"
+      ],
+      "aliases": [
+        {
+          "name": "崔子真",
+          "kind": "courtesy",
+          "note": "字子真，涿郡安平人，尚书崔寔，著《政论》"
+        }
+      ],
+      "summary": "涿郡安平人，字子真，大儒崔骃之孙、崔瑗之子。桓帝朝初拜郎，元嘉元年（151）目睹汉室法网弛废、豪强兼并，上《政论》力陈「为国之法有似理身，平则致养，疾则攻焉」，主以严刑重赏救东汉末世之弊；后历五原、辽东太守及尚书，居官清俭。",
+      "scholarlyNotes": "《通鉴》卷五十三特载崔寔《政论》并附司马光按语，辨析儒家德教与法家严刑的治世权重，为汉代政论史上著名一议。",
+      "clan": {
+        "surname": "崔氏（涿郡安平人）",
+        "lineage": "安平崔氏 · 崔瑗之子 · 五原太守尚书",
+        "father": "崔瑗",
+        "children": [
+          "崔皓"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cui_lie",
+          "kind": "kin",
+          "label": "从兄弟：司徒崔烈从弟"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b06"
+      ]
+    },
+    {
+      "id": "li_yun_baima",
+      "canonicalName": "李云",
+      "surname": "李",
+      "givenName": "云",
+      "courtesyName": "行祖",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 白马令（甘陵人 · 159露布上书谏五侯封爵遇害）",
+      "activeSpan": "？—公元159（甘陵人，白马令，延熹二年上书「帝欲不谛」触桓帝怒死狱中）",
+      "roles": [
+        "清流死谏典范（延熹二年任白马令上书直言五侯滥封，「帝欲不谛」一句直触桓帝怒死狱中）"
+      ],
+      "activeVolumes": [
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "李云",
+        "李行祖"
+      ],
+      "aliases": [
+        {
+          "name": "李行祖",
+          "kind": "courtesy",
+          "note": "字行祖，甘陵人，白马令"
+        }
+      ],
+      "summary": "甘陵人，字行祖，通阴阳。延熹二年（159）桓帝诛梁冀而同日封单超等五侯，云任白马令乃露布上书极言「孔子曰帝者谛也，今官位错乱，小人谄进，财货公行，是帝欲不谛乎」，言辞峻急。桓帝大怒收下黄门北寺狱，大鸿胪陈蕃等极谏不听，遂与同死相从之杜众俱死狱中。",
+      "clan": {
+        "surname": "李氏（甘陵人）",
+        "lineage": "甘陵李氏 · 白马令",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "du_zhong",
+          "kind": "ally",
+          "label": "同死直谏：159年杜众上书愿与李云同死，果俱死狱中"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "ally",
+          "label": "死救不得：159年陈蕃极力救云免死不获而坐免归"
+        },
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "monarch_minister",
+          "label": "犯颜遇害：以「帝欲不谛」句大触桓帝逆鳞遇害"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b04",
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "du_zhong",
+      "canonicalName": "杜众",
+      "surname": "杜",
+      "givenName": "众",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 弘农五官掾（159愿与李云同日而死）",
+      "activeSpan": "？—公元159（弘农五官掾，延熹二年上书请与李云同死，竟俱死狱中）",
+      "roles": [
+        "东汉气节义士（弘农五官掾，痛李云以忠获罪，上书「愿与李云同日死」并从死狱中）"
+      ],
+      "activeVolumes": [
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "杜众"
+      ],
+      "summary": "弘农人，郡五官掾。延熹二年（159）白马令李云以直谏五侯下狱将死，杜众痛其忠谏获罪，上书请与李云同日而死；桓帝怒并收下狱，遂与李云同日遇害，天下悲而重之。",
+      "clan": {
+        "surname": "杜氏（弘农人）",
+        "lineage": "弘农杜氏 · 郡五官掾",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_yun_baima",
+          "kind": "ally",
+          "label": "同日赴死：159年上书愿与李云同日而死，果俱逝"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b04",
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "ying_feng",
+      "canonicalName": "应奉",
+      "surname": "应",
+      "givenName": "奉",
+      "courtesyName": "世叔",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 武陵太守 / 司隶校尉（汝南南顿人 · 153降武陵蛮 · 162平荆州）",
+      "activeSpan": "公元110年代—160年代（汝南南顿人，应劭之父，153降武陵蛮，162佐冯绲平荆州，165谏立窦后）",
+      "roles": [
+        "博闻能断文武名臣（读书五行俱下，历武陵太守、司隶校尉，平荆湘蛮寇并曾谏立邓后与免李膺输左校）"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "应奉",
+        "应世叔"
+      ],
+      "aliases": [
+        {
+          "name": "应世叔",
+          "kind": "courtesy",
+          "note": "字世叔，汝南南顿人，应劭之父"
+        }
+      ],
+      "summary": "汝南南顿人，字世叔，著《风俗通义》之应劭父。永兴元年（153）为武陵太守，兴学校举贤才，招降武陵蛮詹山等。延熹五年（162）荆州大乱，冯绲请为从事中郎，恩威并施平定南蛮；八年（165）任司隶校尉，上疏请复田猎之备并力救李膺等清流。",
+      "clan": {
+        "surname": "应氏（汝南南顿人）",
+        "lineage": "南顿应氏 · 司隶校尉",
+        "father": "应叠",
+        "children": [
+          "应劭"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "feng_gun",
+          "kind": "colleague",
+          "label": "协同平荆：162年应冯绲辟为从事中郎平定武陵蛮"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "廷争救护：165年任司隶上疏救李膺、冯绲、刘祐"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b08",
+        "tj_v054_b07",
+        "tj_v055_b03",
+        "tj_v055_b04"
+      ]
+    },
+    {
+      "id": "feng_gun",
+      "canonicalName": "冯绲",
+      "surname": "冯",
+      "givenName": "绲",
+      "courtesyName": "鸿卿",
+      "posthumousTitle": "桓侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 车骑将军 / 廷尉（巴郡宕渠人 · 162平荆州武陵蛮 · 165与李膺输左校）",
+      "activeSpan": "？—公元167（巴郡宕渠人，冯焕之子，162车骑将军平荆州，165任廷尉输左校）",
+      "roles": [
+        "清正刚直名将（延熹五年率十余万大军合应奉平定荆州长沙武陵蛮寇，不受中常侍请托而自请以中官监督军行）"
+      ],
+      "activeVolumes": [
+        54,
+        55,
+        58
+      ],
+      "autoMatchForms": [
+        "冯绲",
+        "冯鸿卿"
+      ],
+      "aliases": [
+        {
+          "name": "冯鸿卿",
+          "kind": "courtesy",
+          "note": "字鸿卿，巴郡宕渠人，车骑将军"
+        }
+      ],
+      "summary": "巴郡宕渠人，字鸿卿，幽州刺史冯焕之子。延熹五年（162）荆州长沙蛮及武陵蛮大乱，拜车骑将军将十余万众南征；绲预先请许带中常侍门下监军以避谗毁，遂与应奉大破贼众，降十余万人、诛杀蛮魁。然因拒中常侍请托竟被诬罢；八年（165）任廷尉，与李膺、刘祐俱坐严惩宦党输左校。",
+      "clan": {
+        "surname": "冯氏（巴郡宕渠人）",
+        "lineage": "宕渠冯氏 · 冯焕之子 · 车骑将军廷尉",
+        "father": "冯焕",
+        "children": [
+          "冯允"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "ying_feng",
+          "kind": "colleague",
+          "label": "共平荆蛮：162年举荐应奉参军平定武陵长沙蛮乱"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "同输左校：165年与李膺、刘祐同被宦官构陷输作左校"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b07",
+        "tj_v054_b08",
+        "tj_v055_b03",
+        "tj_v058_b02"
+      ]
+    },
+    {
+      "id": "du_shang",
+      "canonicalName": "度尚",
+      "surname": "度",
+      "givenName": "尚",
+      "courtesyName": "博平",
+      "posthumousTitle": "右乡侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 荆州刺史 / 中郎将（山阳湖陆人 · 164焚营激士破卜阳 · 165救零陵）",
+      "activeSpan": "公元117—166（山阳湖陆人，162破长沙贼，164焚营激士破卜阳潘鸿，165救陈球）",
+      "roles": [
+        "奇谋名将（延熹七年先以珍宝赏军后焚其营舍，激士死战大破桂阳贼卜阳潘鸿；八年驰援零陵合陈球灭胡兰）"
+      ],
+      "activeVolumes": [
+        54,
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "度尚",
+        "度博平"
+      ],
+      "aliases": [
+        {
+          "name": "度博平",
+          "kind": "courtesy",
+          "note": "字博平，山阳湖陆人，封右乡侯"
+        }
+      ],
+      "summary": "山阳湖陆人，字博平。少有才略，延熹五年（162）以右校令破长沙贼，七年（164）任荆州刺史讨桂阳贼卜阳、潘鸿，见士卒骄富不肯战，乃诱使出猎而暗焚其营室尽毁珍宝，兵士遂誓死奋战大破之。八年（165）驰援零陵，与太守陈球合兵大破胡兰、朱盖，封右乡侯，翌年卒。",
+      "clan": {
+        "surname": "度氏（山阳湖陆人）",
+        "lineage": "湖陆度氏 · 荆州刺史中郎将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chen_qiu_taiwei",
+          "kind": "ally",
+          "label": "驰援破贼：165年合零陵太守陈球大破桂阳零陵叛军胡兰"
+        },
+        {
+          "targetId": "zhang_jian_baying",
+          "kind": "colleague",
+          "label": "同郡名贤：同出山阳郡，在朝野互有声气"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b07",
+        "tj_v055_b01",
+        "tj_v055_b04",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "huangfu_song",
+      "canonicalName": "皇甫嵩",
+      "surname": "皇甫",
+      "givenName": "嵩",
+      "courtesyName": "义真",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 左中郎将 / 左车骑将军 / 槐里侯（安定朝那人 · 皇甫规侄 · 平黄巾主力）",
+      "activeSpan": "？—公元195（安定朝那人，皇甫规兄子，184连破波才张梁张宝平黄巾，185因奏赵忠免）",
+      "roles": [
+        "平定黄巾主力首功统帅（中平元年长社火攻破波才，再克广宗斩张梁、下曲阳斩张宝）",
+        "185年因请以冀州一年田租赈灾并奏没赵忠违规第宅遭罢免者"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "皇甫嵩",
+        "皇甫义真"
+      ],
+      "aliases": [
+        {
+          "name": "皇甫义真",
+          "kind": "courtesy",
+          "note": "字义真，安定朝那人，皇甫规兄子，槐里侯"
+        }
+      ],
+      "summary": "安定朝那人，字义真，凉州名将皇甫规兄子，少好《诗》《书》习弓马。中平元年（184）黄巾起，嵩独建言解党锢、出中藏钱赐战士，拜左中郎将与朱儁、曹操于长社以火攻大破波才；旋北上接替董卓连破广宗斩张梁、破下曲阳斩张宝并戮张角尸，封槐里侯领冀州牧，奏免冀州一年田租。二年（185）因奏没中常侍赵忠第宅遭忠与张让反诬免官。",
+      "clan": {
+        "surname": "皇甫氏（安定朝那人）",
+        "lineage": "朝那皇甫氏 · 皇甫规兄子 · 槐里侯",
+        "father": "皇甫节",
+        "children": [
+          "皇甫坚寿"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huangfu_gui",
+          "kind": "kin",
+          "label": "叔侄：皇甫规兄子，少承将门学略"
+        },
+        {
+          "targetId": "zhu_jun",
+          "kind": "ally",
+          "label": "并讨黄巾：184年齐名共平颍川黄巾，大破波才"
+        },
+        {
+          "targetId": "cao_cao",
+          "kind": "ally",
+          "label": "长社破敌：184年火攻长社遇骑都尉曹操引兵合击大破波才"
+        },
+        {
+          "targetId": "zhang_jue",
+          "kind": "rival",
+          "label": "平定黄巾：184年破广宗下曲阳斩张梁张宝并戮张角尸"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "rival",
+          "label": "奏宅遭免：185年奏没赵忠逾制宅第反遭忠谮罢"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b04",
+        "tj_v058_b05",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "zhu_jun",
+      "canonicalName": "朱儁",
+      "surname": "朱",
+      "givenName": "儁",
+      "courtesyName": "公伟",
+      "posthumousTitle": "钱塘侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 交趾刺史 / 右中郎将 / 右车骑将军（会稽上虞人 · 平交趾 · 克宛城）",
+      "activeSpan": "？—公元195（会稽上虞人，181平交趾梁龙，184合皇甫嵩破波才并拔宛城）",
+      "roles": [
+        "平定黄巾两大主将之一（先以交趾刺史破斩梁龙，184年先挫后与皇甫嵩曹操破波才，复与秦颉孙坚拔宛城）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "朱儁",
+        "朱公伟"
+      ],
+      "aliases": [
+        {
+          "name": "朱公伟",
+          "kind": "courtesy",
+          "note": "字公伟，会稽上虞人，封钱塘侯"
+        }
+      ],
+      "summary": "会稽上虞人，字公伟。以孝养闻，光和四年（181）任交趾刺史招抚郡兵斩叛酋梁龙，封都亭侯。中平元年（184）与皇甫嵩分兵讨黄巾，初战波才失利而退保长社，旋合皇甫嵩、曹操破波才；继进击南阳宛城，采「围城必阙」之兵法连破韩忠、孙夏，克宛城平定南阳黄巾，进右车骑将军。",
+      "clan": {
+        "surname": "朱氏（会稽上虞人）",
+        "lineage": "上虞朱氏 · 右车骑将军钱塘侯",
+        "father": "",
+        "children": [
+          "朱皓"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huangfu_song",
+          "kind": "ally",
+          "label": "齐名并征：184年共讨黄巾，长社大破波才"
+        },
+        {
+          "targetId": "sun_jian",
+          "kind": "colleague",
+          "label": "佐军拔宛：184年辟孙坚为佐军司马，登宛城破南阳黄巾"
+        },
+        {
+          "targetId": "qin_jie",
+          "kind": "colleague",
+          "label": "南阳协同：184年合南阳太守秦颉围攻宛城灭韩忠孙夏"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b01",
+        "tj_v058_b04",
+        "tj_v058_b05",
+        "tj_v058_b06"
+      ]
+    },
+    {
+      "id": "cao_cao",
+      "canonicalName": "曹操",
+      "surname": "曹",
+      "givenName": "操",
+      "courtesyName": "孟德",
+      "posthumousTitle": "魏武帝",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 顿丘令 / 议郎 / 骑都尉（沛国谯人 · 曹腾养孙 · 184长社破波才）",
+      "upstreamPersonKey": "caocao",
+      "activeSpan": "公元155—220（沛国谯人，曹腾养孙、曹嵩之子，184年以骑都尉破波才于长社）",
+      "roles": [
+        "骑都尉（中平元年驰赴长社合皇甫嵩朱儁大破黄巾波才，迁济南相）",
+        "幼时即受太尉桥玄、南阳何颙特赏，许劭评以「治世之能臣，乱世之奸雄」者"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "曹操",
+        "曹孟德"
+      ],
+      "aliases": [
+        {
+          "name": "曹孟德",
+          "kind": "courtesy",
+          "note": "字孟德，小字阿瞒，沛国谯人，曹腾养孙"
+        }
+      ],
+      "summary": "沛国谯人，字孟德，中常侍曹腾养孙、太尉曹嵩之子。少机警有权数，桥玄、何颙皆叹其为天下命世之才，许劭品评「君清平之奸贼，乱世之英雄」。举孝廉为郎，洛阳北部尉悬五色棒震京师，任议郎曾为陈蕃窦武鸣冤。中平元年（184）拜骑都尉讨颍川黄巾，适会皇甫嵩、朱儁于长社大破波才，迁济南相禁断淫祀。",
+      "clan": {
+        "surname": "曹氏（沛国谯人）",
+        "lineage": "谯县曹氏 · 曹腾养孙 · 曹嵩之子",
+        "father": "曹嵩（太尉）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cao_teng",
+          "kind": "kin",
+          "label": "祖孙：中常侍曹腾养孙"
+        },
+        {
+          "targetId": "qiao_xuan",
+          "kind": "recommended",
+          "label": "忘年知己：桥玄盛赞「能安天下者其在君乎」"
+        },
+        {
+          "targetId": "he_yong",
+          "kind": "ally",
+          "label": "名士识才：何颙谓「汉家将亡，安天下者必此人也」"
+        },
+        {
+          "targetId": "huangfu_song",
+          "kind": "colleague",
+          "label": "长社破贼：184年合击波才于长社大捷"
+        },
+        {
+          "targetId": "bo_cai",
+          "kind": "rival",
+          "label": "长社交锋：184年击溃波才数万众"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "sun_jian",
+      "canonicalName": "孙坚",
+      "surname": "孙",
+      "givenName": "坚",
+      "courtesyName": "文台",
+      "posthumousTitle": "武烈皇帝（吴追尊）",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 吴郡司马 / 佐军司马 / 长沙太守（吴郡富春人 · 破许生 · 拔宛城 · 平区星）",
+      "activeSpan": "公元155—191（吴郡富春人，174破许生，184登宛城，185佐张温劝斩董卓，187封乌程侯）",
+      "roles": [
+        "东汉末骁勇名将（174年助臧旻破会稽许生，184年佐朱儁先登宛城，187年破长沙区星封乌程侯）",
+        "中平二年随张温讨凉州，见董卓骄恣违令而密劝温即军法斩之者"
+      ],
+      "activeVolumes": [
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "孙坚",
+        "孙文台"
+      ],
+      "aliases": [
+        {
+          "name": "孙文台",
+          "kind": "courtesy",
+          "note": "字文台，吴郡富春人，封乌程侯，孙策孙权之父"
+        }
+      ],
+      "summary": "吴郡富春人，字文台，少以勇略闻于江东。熹平三年（174）任吴郡司马募精勇助扬州刺史臧旻破斩会稽许生。中平元年（184）随右中郎将朱儁征南阳，当先登破宛城；二年（185）参张温军事讨边章、韩遂，察董卓欺慢违军法而密劝温斩之。四年（187）拜长沙太守月余平定区星及周朝、郭石，封乌程侯。",
+      "clan": {
+        "surname": "孙氏（吴郡富春人）",
+        "lineage": "富春孙氏 · 长沙太守乌程侯",
+        "father": "孙钟",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zang_min",
+          "kind": "colleague",
+          "label": "初露锋芒：174年助扬州刺史臧旻破斩会稽贼许生"
+        },
+        {
+          "targetId": "zhu_jun",
+          "kind": "colleague",
+          "label": "先登宛城：184年为朱儁佐军司马先登破宛城"
+        },
+        {
+          "targetId": "zhang_wen_sikong",
+          "kind": "colleague",
+          "label": "参军进言：185年佐张温西讨凉州，劝温斩董卓未果"
+        },
+        {
+          "targetId": "dong_zhuo",
+          "kind": "rival",
+          "label": "慧眼识奸：185年美阳军中已察董卓不臣之心"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b03",
+        "tj_v058_b06",
+        "tj_v058_b07",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "dong_zhuo",
+      "canonicalName": "董卓",
+      "surname": "董",
+      "givenName": "卓",
+      "courtesyName": "仲颖",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 东中郎将 / 破虏将军（陇西临洮人 · 167击羌 · 184代卢植败 · 185屯凉州）",
+      "activeSpan": "？—公元192（陇西临洮人，167为张奂司马击羌，184代卢植无功，185堰水脱望垣）",
+      "roles": [
+        "凉州悍将（初为张奂司马立功，184年接替卢植讨张角败绩，185年佐张温讨边章韩遂堰水全军而归）"
+      ],
+      "activeVolumes": [
+        56,
+        58
+      ],
+      "autoMatchForms": [
+        "董卓",
+        "董仲颖"
+      ],
+      "aliases": [
+        {
+          "name": "董仲颖",
+          "kind": "courtesy",
+          "note": "字仲颖，陇西临洮人，破虏将军、斄乡侯"
+        }
+      ],
+      "summary": "陇西临洮人，字仲颖，少与羌豪游而健勇有谋。永康元年（167）为张奂军司马破先零羌于三辅，得赐缣九千匹尽分将士。中平元年（184）代卢植为东中郎将攻张角反败抵罪；二年（185）拜破虏将军随张温讨凉州，于望垣水筑堰捕鱼而潜渡脱困，遂全军不败且拥兵自重，孙坚劝温斩之未果。",
+      "clan": {
+        "surname": "董氏（陇西临洮人）",
+        "lineage": "临洮董氏 · 破虏将军并州牧",
+        "father": "董君雅",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_huan",
+          "kind": "colleague",
+          "label": "边军旧部：167年任张奂军司马破先零羌"
+        },
+        {
+          "targetId": "lu_zhi",
+          "kind": "successor",
+          "label": "代征失利：184年植下狱后代将讨张角无功"
+        },
+        {
+          "targetId": "zhang_wen_sikong",
+          "kind": "monarch_minister",
+          "label": "违令自重：185年随温讨凉州而骄蹇不遵节度"
+        },
+        {
+          "targetId": "sun_jian",
+          "kind": "rival",
+          "label": "军中嫌隙：185年孙坚劝张温以军法斩卓"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b01",
+        "tj_v058_b04",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "he_jin",
+      "canonicalName": "何进",
+      "surname": "何",
+      "givenName": "进",
+      "courtesyName": "遂高",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 河南尹 / 大将军 / 慎侯（南阳宛人 · 何皇后之兄 · 184总兵镇京师）",
+      "activeSpan": "？—公元189（南阳宛人，何皇后兄，180征为侍中，184拜大将军率五营镇八关）",
+      "roles": [
+        "东汉末外戚统帅（何皇后异母兄），184年黄巾起拜大将军、率五营兵屯都亭镇洛阳八关"
+      ],
+      "activeVolumes": [
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "何进",
+        "何遂高"
+      ],
+      "aliases": [
+        {
+          "name": "何遂高",
+          "kind": "courtesy",
+          "note": "字遂高，南阳宛人，慎侯，大将军"
+        }
+      ],
+      "summary": "南阳宛人，字遂高，家本屠业。光和三年（180）因妹立为灵帝皇后征为侍中，迁河南尹。中平元年（184）张角起事，以慎侯拜大将军总镇京师、设函谷等八关都尉，发兵平定马元义内应之乱，然外宽内怯，终为十常侍隐患。",
+      "clan": {
+        "surname": "何氏（南阳宛人）",
+        "lineage": "南阳何氏 · 大将军慎侯",
+        "father": "何真",
+        "children": [
+          "何咸"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "he_huanghou_ling",
+          "kind": "kin",
+          "label": "兄妹：异母妹何皇后立后而贵"
+        },
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "monarch_minister",
+          "label": "外戚重臣：184年灵帝授以大将军总京师兵"
+        },
+        {
+          "targetId": "zhang_rang",
+          "kind": "rival",
+          "label": "朝野对立：虽外统大军而对内廷十常侍隐怀忌惮"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b09",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "fu_xie",
+      "canonicalName": "傅燮",
+      "surname": "傅",
+      "givenName": "燮",
+      "courtesyName": "南容",
+      "posthumousTitle": "壮节侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 护军司马 / 议郎 / 汉阳太守（北地灵州人 · 斥崔烈 · 187殉国）",
+      "activeSpan": "？—公元187（北地灵州人，184谏诛阉竖，185骂崔烈，187守汉阳力战殉国）",
+      "roles": [
+        "刚正忠烈文武大臣（184年直言「黄巾起于阉竖」，185年怒斥崔烈弃凉州之议）",
+        "中平四年任汉阳太守被韩遂、王国重围而不走，胡骑哭别后力战死节者"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "傅燮",
+        "傅南容"
+      ],
+      "aliases": [
+        {
+          "name": "傅南容",
+          "kind": "courtesy",
+          "note": "字南容，北地灵州人，壮节侯"
+        }
+      ],
+      "summary": "北地灵州人，字南容。中平元年（184）从皇甫嵩讨黄巾，上疏指陈乱源在宦官，为赵忠所恶而灵帝惜其才免罪。二年（185）司徒崔烈议欲弃凉州，燮厉声请斩司徒以安天下，复斥赵忠索贿，出为汉阳太守。四年（187）凉州贼王国、韩遂围汉阳，燮拒城外胡骑降送而与子干诀曰「吾必死于此」，遂临阵力战殉国。",
+      "clan": {
+        "surname": "傅氏（北地灵州人）",
+        "lineage": "灵州傅氏 · 汉阳太守壮节侯",
+        "father": "",
+        "children": [
+          "傅干"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cui_lie",
+          "kind": "rival",
+          "label": "当廷怒斥：185年烈议弃凉州，燮面斥请斩司徒"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "rival",
+          "label": "刚正拒贿：屡斥阉竖乱政并拒赵忠索贿，遂被挤出为汉阳太守"
+        },
+        {
+          "targetId": "han_sui",
+          "kind": "rival",
+          "label": "血战殉国：187年守汉阳抗韩遂、王国大军力战而殁"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b06",
+        "tj_v058_b07",
+        "tj_v058_b08",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "gai_xun",
+      "canonicalName": "盖勋",
+      "surname": "盖",
+      "givenName": "勋",
+      "courtesyName": "元固",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 汉阳长史 / 汉阳太守（敦煌广至人 · 184狐槃义勇震羌胡）",
+      "activeSpan": "公元140—190（敦煌广至人，184年任汉阳长史于狐槃死战救夏育震慑羌叛）",
+      "roles": [
+        "河西义勇名臣（184年凉州刺史左昌盗军粮不恤下，勋冒围驰救阿阳，复于狐槃死战令叛羌滇吾感其义勇而不杀）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "盖勋",
+        "盖元固"
+      ],
+      "aliases": [
+        {
+          "name": "盖元固",
+          "kind": "courtesy",
+          "note": "字元固，敦煌广至人，汉阳太守"
+        }
+      ],
+      "summary": "敦煌广至人，字元固，河西大族。中平元年（184）凉州边章、北宫伯玉反，勋任汉阳长史，劝阻刺史左昌盗粮反被遣屯阿阳拒贼；既而左昌被围于冀，勋驰往救之并呵斥昌悔罪。旋驰救校尉夏育于狐槃，兵败被围身中三创，叛羌感其昔日恩义而止兵护送还汉阳。",
+      "clan": {
+        "surname": "盖氏（敦煌广至人）",
+        "lineage": "敦煌盖氏 · 盖彪之子 · 汉阳太守",
+        "father": "盖彪",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xia_yu",
+          "kind": "ally",
+          "label": "死战驰救：184年冒死往狐槃救护乌桓校尉夏育"
+        },
+        {
+          "targetId": "beigong_boyu",
+          "kind": "rival",
+          "label": "抗击凉叛：184年率郡兵竭力抵御北宫伯玉边章叛军"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b06"
+      ]
+    },
+    {
+      "id": "gongsun_zan",
+      "canonicalName": "公孙瓒",
+      "surname": "公孙",
+      "givenName": "瓒",
+      "courtesyName": "伯圭",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 涿令 / 骑都尉（辽西令支人 · 187将乌桓突骑征辽西）",
+      "activeSpan": "？—公元199（辽西令支人，涿令，187年将乌桓突骑助张温破张纯丘力居）",
+      "roles": [
+        "东汉末幽州名将（涿令，与刘备同师卢植，187年统乌桓突骑讨张纯叛军而崭露锋芒）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "公孙瓒",
+        "公孙伯圭"
+      ],
+      "aliases": [
+        {
+          "name": "公孙伯圭",
+          "kind": "courtesy",
+          "note": "字伯圭，辽西令支人，白马义从统帅"
+        }
+      ],
+      "summary": "辽西令支人，字伯圭，少师事卢植。中平四年（187）张温发幽州乌桓突骑三千讨凉州，乌桓叛归与张纯、张举、丘力居合掠蓟中；公孙瓒以涿令受命统精骑追击，屡以寡胜众，从此名震北边。",
+      "clan": {
+        "surname": "公孙氏（辽西令支人）",
+        "lineage": "令支公孙氏 · 骑都尉",
+        "father": "",
+        "children": [],
+        "teachers": [
+          "卢植"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_zhi",
+          "kind": "teacher_student",
+          "label": "师承：早岁与刘备同就涿郡卢植受学"
+        },
+        {
+          "targetId": "zhang_chun_yuyang",
+          "kind": "rival",
+          "label": "幽州征讨：187年将兵追击张纯、张举与丘力居叛军"
+        },
+        {
+          "targetId": "qiuliju",
+          "kind": "rival",
+          "label": "北塞交锋：187年击抗辽西乌桓丘力居"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "qin_jie",
+      "canonicalName": "秦颉",
+      "surname": "秦",
+      "givenName": "颉",
+      "courtesyName": "初起",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 南阳太守（南郡鄀人 · 184斩张曼成拔宛城 · 186被赵慈杀）",
+      "activeSpan": "？—公元186（南郡鄀人，184年南阳太守斩张曼成并合朱儁拔宛城，186年遇害）",
+      "roles": [
+        "南阳太守，184年奋起击斩黄巾张曼成并合朱儁、孙坚拔宛城，186年为江夏兵赵慈所杀"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "秦颉"
+      ],
+      "summary": "南郡鄀人，字初起。中平元年（184）南阳黄巾张曼成杀前太守褚贡，秦颉临危受命为南阳太守，发郡兵击斩张曼成，复配合右中郎将朱儁、孙坚合围宛城，斩韩忠、孙夏平定南阳。三年（186）江夏兵赵慈反，颉遇害。",
+      "clan": {
+        "surname": "秦氏（南郡鄀人）",
+        "lineage": "南郡秦氏 · 南阳太守",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhu_jun",
+          "kind": "colleague",
+          "label": "协同拔宛：184年与朱儁合兵破宛城平南阳黄巾"
+        },
+        {
+          "targetId": "zhang_mancheng",
+          "kind": "rival",
+          "label": "斩贼平乱：184年出兵击斩南阳黄巾渠帅张曼成"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b06",
+        "tj_v058_b08"
+      ]
+    },
+    {
+      "id": "wang_yun",
+      "canonicalName": "王允",
+      "surname": "王",
+      "givenName": "允",
+      "courtesyName": "子师",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太原郡吏 / 豫州刺史（太原祁人 · 166捕赵津 · 184破黄巾揭张让）",
+      "activeSpan": "公元137—192（太原祁人，166年太原小吏捕杀赵津，184年任豫州刺史破黄巾揭张让宾客）",
+      "roles": [
+        "世家清流干臣（166年佐太原太守刘瓆诛小黄门赵津，184年以豫州刺史破黄巾并奏发张让宾客通贼）"
+      ],
+      "activeVolumes": [
+        55,
+        58
+      ],
+      "autoMatchForms": [
+        "王允",
+        "王子师"
+      ],
+      "aliases": [
+        {
+          "name": "王子师",
+          "kind": "courtesy",
+          "note": "字子师，太原祁人，太原王氏代表"
+        }
+      ],
+      "summary": "太原祁人，字子师，世仕州郡。延熹九年（166）十九岁任太原郡吏，为太守刘瓆捕杀横行小黄门赵津，因是知名并曾代刘瓆入狱申雪。中平元年（184）拜豫州刺史，击破豫州黄巾而搜获中常侍张让宾客通张角书信奏闻灵帝，反被让等构陷下狱，赖袁隗、杨赐申救获免。",
+      "clan": {
+        "surname": "王氏（太原祁人）",
+        "lineage": "太原王氏 · 豫州刺史",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_zhi_taiyuan",
+          "kind": "monarch_minister",
+          "label": "诛阉旧吏：166年奉太守刘瓆命捕杀赵津，刘瓆死后送丧归里"
+        },
+        {
+          "targetId": "zhang_rang",
+          "kind": "rival",
+          "label": "发书结怨：184年搜获张让宾客通黄巾密书奏帝，反被让陷下狱"
+        },
+        {
+          "targetId": "yuan_wei",
+          "kind": "ally",
+          "label": "廷救脱狱：184年下狱将死，赖袁隗杨赐力救免死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v058_b06"
+      ]
+    },
+    {
+      "id": "zhu_yu_eunuch",
+      "canonicalName": "朱瑀",
+      "surname": "朱",
+      "givenName": "瑀",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 长乐五官史 / 华容侯（168盗发窦武奏章发动政变）",
+      "activeSpan": "？—公元179后（长乐五官史，168年盗发窦武陈蕃密奏助曹节政变）",
+      "roles": [
+        "建宁元年政变引爆者（长乐五官史，九月盗发窦武诛宦官奏章，逼曹节王甫作矫诏抢先杀窦武陈蕃）"
+      ],
+      "activeVolumes": [
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "朱瑀"
+      ],
+      "summary": "长乐宫五官史。建宁元年（168）九月，窦武、陈蕃等奏请诛杀曹节、王甫等，朱瑀于长乐官署盗拆封奏，大惊呼曰「我曹何罪而当尽见族灭」，遂连合十七阉竖与曹节、王甫抢先发动政变，矫诏杀窦武、陈蕃，以功封华容侯。",
+      "clan": {
+        "surname": "朱氏",
+        "lineage": "长乐五官史华容侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cao_jie",
+          "kind": "ally",
+          "label": "政变首谋：168年盗发奏章唤动曹节抢先政变"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "rival",
+          "label": "发奸死敌：盗折窦武密奏致武全盘皆败"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b03",
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "li_ying",
+      "canonicalName": "李膺",
+      "surname": "李",
+      "givenName": "膺",
+      "courtesyName": "元礼",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 度辽将军 / 河南尹 / 司隶校尉（颍川襄城人 · 天下模楷 · 169党锢死）",
+      "activeSpan": "公元110—169（颍川襄城人，156任度辽将军，165—166任河南尹司隶校尉，169死难）",
+      "roles": [
+        "东汉党锢清流最高精神领袖（「天下模楷李元礼」，登门者称「登龙门」，名列八俊）",
+        "156年任度辽将军震慑鲜卑，166年司隶校尉破柱诛张朔，169年第二次党锢从容就死狱中"
+      ],
+      "activeVolumes": [
+        53,
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "李膺",
+        "李元礼"
+      ],
+      "aliases": [
+        {
+          "name": "李元礼",
+          "kind": "courtesy",
+          "note": "字元礼，颍川襄城人，天下模楷，八俊之首"
+        }
+      ],
+      "summary": "颍川襄城人，字元礼。少以高节名闻，师荀淑而友陈寔，士人见其容接者皆称「登龙门」。永寿二年（156）为度辽将军震慑羌胡与檀石槐；延熹八至九年（165—166）任河南尹、司隶校尉，虽输左校犹复任而破柱捕杀张让弟野王令张朔，群阉皆屏息。第一次党锢下狱得赦，建宁元年（168）陈蕃窦武复引为长乐少府；翌年政变后第二次党锢再起，或劝亡命，膺曰「事不辞难，罪不逃刑」，遂自诣诏狱拷死。",
+      "clan": {
+        "surname": "李氏（颍川襄城人）",
+        "lineage": "襄城李氏 · 司隶校尉长乐少府",
+        "father": "李益",
+        "children": [
+          "李瓒"
+        ],
+        "teachers": [
+          "荀淑"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_shu",
+          "kind": "teacher_student",
+          "label": "师友渊源：以荀淑为师、令荀爽御车"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "ally",
+          "label": "清流支柱：与太傅陈蕃互相推重，168年同起谋除宦官"
+        },
+        {
+          "targetId": "guo_tai",
+          "kind": "ally",
+          "label": "神仙同舟：与郭泰洛阳同舟渡河，望之如神仙"
+        },
+        {
+          "targetId": "fan_pang",
+          "kind": "ally",
+          "label": "同难死义：第一次、第二次党锢俱在，169年同殉节"
+        },
+        {
+          "targetId": "zhang_rang",
+          "kind": "rival",
+          "label": "破柱诛弟：166年破柱捕杀张让弟张朔，由此成生死大敌"
+        },
+        {
+          "targetId": "du_mi",
+          "kind": "ally",
+          "label": "李杜齐名：世称「天下好交李杜」，169年同死党锢"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b04",
+        "tj_v053_b11",
+        "tj_v055_b01",
+        "tj_v055_b03",
+        "tj_v055_b05",
+        "tj_v055_b06",
+        "tj_v056_b03",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "du_mi",
+      "canonicalName": "杜密",
+      "surname": "杜",
+      "givenName": "密",
+      "courtesyName": "周甫",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 北海相 / 太仆（颍川阳城人 · 八俊 · 识郑玄 · 169党锢死）",
+      "activeSpan": "？—公元169（颍川阳城人，尝赏拔郑玄，166下狱，169年第二次党锢自杀）",
+      "roles": [
+        "与李膺齐名之「李杜」（名列八俊，官至太仆），任北海相赏识寒门经师郑玄、嫉刘胜「知善不荐」者"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "杜密",
+        "杜周甫"
+      ],
+      "aliases": [
+        {
+          "name": "杜周甫",
+          "kind": "courtesy",
+          "note": "字周甫，颍川阳城人，党锢八俊"
+        }
+      ],
+      "summary": "颍川阳城人，字周甫。初为代郡、太山太守与北海相，在北海拔高密啬夫郑玄为太学生，遂成东汉大儒；归乡亦常举贤弹恶，与「寒蝉」自保之刘胜立异。入朝至尚书令、太仆，与李膺齐名同列「八俊」。两次党锢皆连坐，建宁二年（169）自杀。",
+      "clan": {
+        "surname": "杜氏（颍川阳城人）",
+        "lineage": "阳城杜氏 · 太仆",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "李杜同心：与李膺并称当时楷模，同列八俊同死党锢"
+        },
+        {
+          "targetId": "zheng_xuan",
+          "kind": "recommended",
+          "label": "知遇拔擢：任北海相见郡吏郑玄奇之，遣诣太学成大儒"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v055_b06",
+        "tj_v056_b03",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "guo_tai",
+      "canonicalName": "郭泰",
+      "surname": "郭",
+      "givenName": "泰",
+      "courtesyName": "林宗",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太学名士（太原界休人 · 八顾 · 品鉴人物 · 独免党锢）",
+      "activeSpan": "公元128—169（太原界休人，太学名士宗主，名列八顾，明哲免祸，169卒）",
+      "roles": [
+        "太学三万士子精神宗主（号郭林宗，善知人奖掖茅容、孟敏、仇香、申屠蟠等）",
+        "建宁二年陈蕃窦武既败痛叹「人之云亡，邦国殄瘁」，因不危言激论而独免党锢者"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "郭泰",
+        "郭林宗"
+      ],
+      "aliases": [
+        {
+          "name": "郭林宗",
+          "kind": "courtesy",
+          "note": "字林宗，太原界休人，蔡邕为书碑铭而自言无愧色"
+        }
+      ],
+      "summary": "太原界休人，字林宗，早孤贫而游学洛阳，与河南尹李膺一见成莫逆，同舟济河望之如神仙。博通典籍、善品鉴拔擢寒俊，太学三万生咸宗师之，然虽好人伦而不为危言激论，故宦官无由加害，于第一次、第二次党锢皆得保全，且曾切戒范滂「言之则难」惜未见听。建宁二年（169）春卒于乡，四方赴吊千余人。",
+      "clan": {
+        "surname": "郭氏（太原界休人）",
+        "lineage": "界休郭氏 · 太学名士宗主",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "同舟神仙：初入洛阳唯李膺引为上宾，同舟共济望若神仙"
+        },
+        {
+          "targetId": "fan_pang",
+          "kind": "ally",
+          "label": "惜才切戒：赞范滂清节而戒其好名激论，惜未能从"
+        },
+        {
+          "targetId": "shentu_pan",
+          "kind": "ally",
+          "label": "同免清流：与申屠蟠俱具先见而独免党锢之祸"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b01",
+        "tj_v055_b05",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "xu_zhi",
+      "canonicalName": "徐穉",
+      "surname": "徐",
+      "givenName": "穉",
+      "courtesyName": "孺子",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 隐士 / 五处士之首（豫章南昌人 · 南州高士 · 陈蕃特设一榻）",
+      "activeSpan": "公元97—168（豫章南昌人，159年陈蕃所荐五处士之首，164年炙鸡往吊黄琼）",
+      "roles": [
+        "东汉「南州高士」（陈蕃守豫章不接宾客唯为穉特设一榻，去则悬之；159年居五处士之首）",
+        "164年徒步至江夏以炙鸡渍酒祭哭恩主黄琼后不告名而去，远祸避乱者"
+      ],
+      "activeVolumes": [
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "徐穉",
+        "徐孺子"
+      ],
+      "aliases": [
+        {
+          "name": "徐孺子",
+          "kind": "courtesy",
+          "note": "字孺子，豫章南昌人，南州高士"
+        }
+      ],
+      "summary": "豫章南昌人，字孺子，家贫躬耕而学通礼易。陈蕃守豫章时唯特设一榻待之，延熹二年（159）陈蕃复奏荐穉与姜肱等五处士，皆辞公车征召不就。七年（164）太尉黄琼卒，穉乃负粮徒步奔丧，以一鸡一斗酒渍绵炙熟祭哭墓前，不告姓名而去，惟茅容追知之，后卒于乡年七十二。",
+      "clan": {
+        "surname": "徐氏（豫章南昌人）",
+        "lineage": "南昌徐氏 · 南州高士",
+        "father": "",
+        "children": [
+          "徐胤"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "chen_fan",
+          "kind": "guest_advisor",
+          "label": "下榻礼贤：陈蕃特设一榻待之，并荐为五处士之首"
+        },
+        {
+          "targetId": "huang_qiong",
+          "kind": "recommended",
+          "label": "炙鸡恩报：曾受黄琼征辟不就，164年琼葬以炙鸡往吊"
+        },
+        {
+          "targetId": "guo_tai",
+          "kind": "ally",
+          "label": "隐士清契：与郭泰以「大木将颠非一绳所维」相戒"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b04",
+        "tj_v055_b01"
+      ]
+    },
+    {
+      "id": "fan_pang",
+      "canonicalName": "范滂",
+      "surname": "范",
+      "givenName": "滂",
+      "courtesyName": "孟博",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 清诏使 / 汝南功曹（汝南征羌人 · 揽辔澄清 · 八顾 · 169就死）",
+      "activeSpan": "公元137—169（汝南征羌人，159揽辔澄清冀州，166—169两次党锢就死）",
+      "roles": [
+        "东汉清议骨鲠之士（「登车揽辔，慨然有澄清天下之志」，名列八顾）",
+        "169年第二次党锢不肯亡命，慰母诀别自诣狱从容就义，年仅三十三者"
+      ],
+      "activeVolumes": [
+        54,
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "范滂",
+        "范孟博"
+      ],
+      "aliases": [
+        {
+          "name": "范孟博",
+          "kind": "courtesy",
+          "note": "字孟博，汝南征羌人，党锢八顾"
+        }
+      ],
+      "summary": "汝南征羌人，字孟博，少厉清节。延熹二年（159）奉命为清诏使案察冀州，登车揽辔慨然有澄清天下之志，州郡守令望风解印绶者甚众。后为汝南太守宗资功曹，举贤纠恶。两次党锢俱下狱，建宁二年（169）督邮吴导奉诏至县不敢入，滂自诣狱而归别慈母，对母言「惟愿大人割不可忍之恩，勿增感戚」，与李膺等百余人同殉，行路莫不流涕。",
+      "clan": {
+        "surname": "范氏（汝南征羌人）",
+        "lineage": "征羌范氏 · 清诏使汝南功曹",
+        "father": "范显",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "同心殉道：166、169年与李膺同囚同殉党锢之祸"
+        },
+        {
+          "targetId": "guo_tai",
+          "kind": "ally",
+          "label": "箴言知音：郭泰素重其才而忧其「不胜名」"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b04",
+        "tj_v055_b01",
+        "tj_v055_b05",
+        "tj_v055_b06",
+        "tj_v056_b01",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "zhang_jian_baying",
+      "canonicalName": "张俭",
+      "surname": "张",
+      "givenName": "俭",
+      "courtesyName": "元节",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 山阳督邮（山阳高平人 · 八及 · 劾侯览 · 169亡命望门投止）",
+      "activeSpan": "公元115—198（山阳高平人，166奏劾侯览，169遭朱并告发亡命，名列八及）",
+      "roles": [
+        "「八及」名士（山阳东部督邮，166年奏劾侯览强夺民田宅，与太守翟超共没入其财）",
+        "169年遭同乡朱并诬奏结党而亡命天下、「望门投止」连累数十家破宗者"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "张俭",
+        "张元节"
+      ],
+      "aliases": [
+        {
+          "name": "张元节",
+          "kind": "courtesy",
+          "note": "字元节，山阳高平人，党锢八及"
+        }
+      ],
+      "summary": "山阳高平人，字元节，赵王张耳之后。延熹九年（166）任山阳东部督邮，奏劾中常侍侯览贪暴不法并请诛之，然奏为览所截，太守翟超仍令俭没收览私产、毁其母冢。建宁二年（169）览使同郡朱并告俭结党二十四人，俭乃亡命走东莱、渔阳，所至皆破产相匿（孔融兄孔褒亦坐死），辗转出塞得免。",
+      "clan": {
+        "surname": "张氏（山阳高平人）",
+        "lineage": "高平张氏 · 卫尉",
+        "father": "张成（江夏太守）",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "hou_lan",
+          "kind": "rival",
+          "label": "劾阉亡命：166年劾破侯览宅产，169年遭览反扑告党通缉"
+        },
+        {
+          "targetId": "zhai_chao",
+          "kind": "monarch_minister",
+          "label": "太守委任：166年山阳太守翟超委任俭严惩侯览宗族"
+        },
+        {
+          "targetId": "kong_rong",
+          "kind": "ally",
+          "label": "破产相匿：169年亡命至鲁国，十六岁孔融兄妹争相藏匿"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "jia_biao",
+      "canonicalName": "贾彪",
+      "surname": "贾",
+      "givenName": "彪",
+      "courtesyName": "伟节",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 新息长（颍川定陵人 · 贾父 · 167西行救第一次党锢）",
+      "activeSpan": "？—公元170年代（颍川定陵人，新息长，167年西入洛阳说窦武霍谞解党锢）",
+      "roles": [
+        "循吏救党义士（为新息长严禁溺子活数千人号「贾父」，167年独谓「我不西行大祸不解」救出李膺等）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "贾彪",
+        "贾伟节"
+      ],
+      "aliases": [
+        {
+          "name": "贾伟节",
+          "kind": "courtesy",
+          "note": "字伟节，颍川定陵人，伟节最怒号贾氏三虎"
+        }
+      ],
+      "summary": "颍川定陵人，字伟节，兄弟三人并有名号「贾氏三虎」。任新息长以严禁贫家杀子，数千小儿赖以全活，百姓呼为「贾父」。延熹九年（166）党锢狱起，名士多不敢往洛阳，彪独西行诣窦武、霍谞陈说利害，遂使李膺、杜密等二百余人获赦归田里。",
+      "clan": {
+        "surname": "贾氏（颍川定陵人）",
+        "lineage": "定陵贾氏 · 新息长",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huo_xu",
+          "kind": "ally",
+          "label": "西行说解：167年入京说动尚书霍谞与窦武上表赦免党人"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "ally",
+          "label": "请赦党狱：说窦武极言救党人之必要"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "解狱救贤：167年奔走洛阳救出李膺杜密等二百余名士"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v056_b01"
+      ]
+    },
+    {
+      "id": "cen_zhi",
+      "canonicalName": "岑晊",
+      "surname": "岑",
+      "givenName": "晊",
+      "courtesyName": "公孝",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 南阳功曹（南阳棘阳人 · 八及 · 166收张汎逃亡）",
+      "activeSpan": "？—公元190年代（南阳棘阳人，166年助太守成瑨诛张汎，名列八及）",
+      "roles": [
+        "南阳名士（名列八及），为太守成瑨功曹时谣曰「南阳太守岑公孝，弘农成瑨但坐啸」"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "岑晊",
+        "岑公孝"
+      ],
+      "aliases": [
+        {
+          "name": "岑公孝",
+          "kind": "courtesy",
+          "note": "字公孝，南阳棘阳人，党锢八及"
+        }
+      ],
+      "summary": "南阳棘阳人，字公孝，少即显名太学。延熹九年（166）任南阳太守成瑨功曹，尽委郡政，因宛县大贾张汎恃中官势贪横，晊劝成瑨竟收捕并灭其宗族；后宦官反诉下狱，晊乃亡命江夏逃脱，世号「八及」之一。",
+      "clan": {
+        "surname": "岑氏（南阳棘阳人）",
+        "lineage": "棘阳岑氏 · 南阳功曹",
+        "father": "岑豫",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cheng_jin",
+          "kind": "monarch_minister",
+          "label": "功曹委政：成瑨信任晊诛张汎，世称「南阳太守岑公孝」"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "cheng_jin",
+      "canonicalName": "成瑨",
+      "surname": "成",
+      "givenName": "瑨",
+      "courtesyName": "幼平",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 南阳太守（弘农人 · 166诛张汎坐死狱中）",
+      "activeSpan": "？—公元166（弘农人，延熹九年任南阳太守诛中官亲党张汎而死狱中）",
+      "roles": [
+        "延熹九年九郡清流执法代表（南阳太守，任岑晊诛张汎，坐弃市或死狱中）"
+      ],
+      "activeVolumes": [
+        55
+      ],
+      "autoMatchForms": [
+        "成瑨",
+        "成幼平"
+      ],
+      "aliases": [
+        {
+          "name": "成幼平",
+          "kind": "courtesy",
+          "note": "字幼平，弘农人，南阳太守"
+        }
+      ],
+      "summary": "弘农人，字幼平。延熹九年（166）任南阳太守，委任名士岑晊为功曹，逢赦犹收杀仗中常侍势横行之富贾张汎及其宾客二百余人；中官怒诉桓帝，竟下狱，虽陈蕃等及山阳刘瓆案并奏救而不得免，与太原刘瓆同死狱中。",
+      "clan": {
+        "surname": "成氏（弘农人）",
+        "lineage": "弘农成氏 · 南阳太守",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cen_zhi",
+          "kind": "monarch_minister",
+          "label": "委任功曹：委政功曹岑晊执法惩贪"
+        },
+        {
+          "targetId": "liu_zhi_taiyuan",
+          "kind": "colleague",
+          "label": "同年殉法：166年与太原太守刘瓆同因逢赦诛阉党死狱中"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "ally",
+          "label": "廷救不得：陈蕃极力谏救而不获免"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v055_b06"
+      ]
+    },
+    {
+      "id": "liu_zhi_taiyuan",
+      "canonicalName": "刘瓆",
+      "surname": "刘",
+      "givenName": "瓆",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太原太守（平原人 · 166诛赵津死狱中）",
+      "activeSpan": "？—公元166（平原人，166年任太原太守捕杀小黄门赵津而死狱中）",
+      "roles": [
+        "延熹九年清流太守（任用王允捕杀中官赵津，虽逢大赦仍诛之而死于狱）"
+      ],
+      "activeVolumes": [
+        55
+      ],
+      "autoMatchForms": [
+        "刘瓆"
+      ],
+      "summary": "平原人，初为太原太守，清介不挠。延熹九年（166）中官赵津在太原横行贪虐，瓆令郡吏王允收捕，虽逢大赦仍竟案杀之；遂为中常侍诉坐，与南阳太守成瑨同日下狱死，太学生与陈蕃痛惜之。",
+      "clan": {
+        "surname": "刘氏（平原人）",
+        "lineage": "平原刘氏 · 太原太守",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_yun",
+          "kind": "monarch_minister",
+          "label": "用吏除恶：166年遣郡吏王允捕杀赵津，死后允送丧归里"
+        },
+        {
+          "targetId": "cheng_jin",
+          "kind": "colleague",
+          "label": "同年殉法：与成瑨同因严诛中官党羽死狱中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v055_b06"
+      ]
+    },
+    {
+      "id": "zhai_chao",
+      "canonicalName": "翟超",
+      "surname": "翟",
+      "givenName": "超",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 山阳太守（166助张俭破侯览宅 · 八及）",
+      "activeSpan": "？—公元169后（166年任山阳太守重用张俭破侯览私产，名列八及）",
+      "roles": [
+        "山阳太守（延熹九年委张俭没入侯览宗党田宅，坐输左校后被党锢，名列八及）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "翟超"
+      ],
+      "summary": "东汉山阳太守。延熹九年（166）重用东部督邮张俭，并委以纠察中常侍侯览在山阳非法夺占之田宅三百余顷、破其私第，后因此被宦官构陷输作左校及禁锢，名列「八及」。",
+      "clan": {
+        "surname": "翟氏",
+        "lineage": "山阳太守",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_jian_baying",
+          "kind": "monarch_minister",
+          "label": "委任劾阉：166年委督邮张俭没入侯览私产"
+        },
+        {
+          "targetId": "hou_lan",
+          "kind": "rival",
+          "label": "没宅结仇：没收侯览山阳宅第致遭报复"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "liu_you_sinong",
+      "canonicalName": "刘祐",
+      "surname": "刘",
+      "givenName": "祐",
+      "courtesyName": "伯祖",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 河南尹 / 大司农（中山安国人 · 八俊 · 没苏康管霸田业）",
+      "activeSpan": "？—公元169后（中山安国人，165任大司农输左校，名列八俊）",
+      "roles": [
+        "清正大司农（延熹八年没入中常侍苏康管霸私占良田而与李膺、冯绲同输左校，名列八俊）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "刘祐",
+        "刘伯祖"
+      ],
+      "aliases": [
+        {
+          "name": "刘伯祖",
+          "kind": "courtesy",
+          "note": "字伯祖，中山安国人，宗室，党锢八俊"
+        }
+      ],
+      "summary": "中山安国人，字伯祖，宗室出身，少有名节，历河东太守、三府椽。延熹八年（165）任大司农时，中常侍苏康、管霸霸占良田美业，祐抗奏尽没入官，遂与李膺、冯绲同坐输作左校；永康初复为河南尹，名列「八俊」。",
+      "clan": {
+        "surname": "刘氏（中山安国宗室）",
+        "lineage": "安国刘氏 · 大司农河南尹",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "八俊同难：165年与李膺、冯绲同输左校"
+        },
+        {
+          "targetId": "su_kang",
+          "kind": "rival",
+          "label": "没入田业：165年没收苏康管霸非法霸占田产"
+        },
+        {
+          "targetId": "guan_ba",
+          "kind": "rival",
+          "label": "抗阉遭罪：没收管霸私田致遭宦官报复"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b03",
+        "tj_v056_b01",
+        "tj_v056_b03",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "wang_chang_nanyang",
+      "canonicalName": "王畅",
+      "surname": "王",
+      "givenName": "畅",
+      "courtesyName": "叔茂",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 南阳太守 / 司空（山阳高平人 · 八俊 · 165纳张敞言崇宽政）",
+      "activeSpan": "？—公元169（山阳高平人，王龚之子，165任南阳太守，168任司空，名列八俊）",
+      "roles": [
+        "清流重臣（名列八俊，太尉王龚之子，165年守南阳初严旋从张敞议崇俭化俗，168年拜司空）"
+      ],
+      "activeVolumes": [
+        55,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "王畅",
+        "王叔茂"
+      ],
+      "aliases": [
+        {
+          "name": "王叔茂",
+          "kind": "courtesy",
+          "note": "字叔茂，山阳高平人，王龚之子，党锢八俊"
+        }
+      ],
+      "summary": "山阳高平人，字叔茂，太尉王龚之子。延熹八年（165）任南阳太守，初欲严刑整顿南阳豪族，功曹张敞进言「化人在德不在猛」，畅深纳之而改尚清俭礼让。建宁元年（168）拜司空，翌年卒于党锢余波之中，名列「八俊」。",
+      "clan": {
+        "surname": "王氏（山阳高平人）",
+        "lineage": "高平王氏 · 王龚之子 · 司空",
+        "father": "王龚",
+        "children": [
+          "王谦"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_gong_taiwei",
+          "kind": "kin",
+          "label": "父子：太尉王龚之子，承高平王氏清流名望"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "八俊名流：与李膺等齐名，同列八俊"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b04",
+        "tj_v055_b05",
+        "tj_v056_b03",
+        "tj_v056_b05",
+        "tj_v057_b03"
+      ]
+    },
+    {
+      "id": "wei_lang",
+      "canonicalName": "魏朗",
+      "surname": "魏",
+      "givenName": "朗",
+      "courtesyName": "少英",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 九真都尉 / 尚书（会稽上虞人 · 八俊 · 157破九真贼 · 169自杀）",
+      "activeSpan": "？—公元169（会稽上虞人，157破九真朱达，入为尚书，名列八俊，169党锢自杀）",
+      "roles": [
+        "文武兼备清流名臣（157年任九真都尉破朱达二万余众，入为尚书，169年第二次党锢仰药自杀）"
+      ],
+      "activeVolumes": [
+        54,
+        56
+      ],
+      "autoMatchForms": [
+        "魏朗",
+        "魏少英"
+      ],
+      "aliases": [
+        {
+          "name": "魏少英",
+          "kind": "courtesy",
+          "note": "字少英，会稽上虞人，党锢八俊"
+        }
+      ],
+      "summary": "会稽上虞人，字少英，少为县吏，折节从学。永寿三年（157）九真蛮朱达反，以九真都尉讨斩之，升河内太守、尚书。名列「八俊」，建宁二年（169）第二次党锢祸作，郎在被捕途中于牛渚从容服药自尽。",
+      "clan": {
+        "surname": "魏氏（会稽上虞人）",
+        "lineage": "上虞魏氏 · 尚书",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "八俊同殉：与李膺、朱㝢等俱列八俊，169年自杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b01",
+        "tj_v056_b01",
+        "tj_v056_b03",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "zhao_dian",
+      "canonicalName": "赵典",
+      "surname": "赵",
+      "givenName": "典",
+      "courtesyName": "仲经",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 太常 / 卫尉（蜀郡成都人 · 赵戒之子 · 八俊）",
+      "activeSpan": "？—公元169后（蜀郡成都人，太尉赵戒之子，少笃行义，历太常卫尉，名列八俊）",
+      "roles": [
+        "「八俊」之一（太尉赵戒之子，唯独不阿梁冀与中官而尽心党人）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "赵典",
+        "赵仲经"
+      ],
+      "aliases": [
+        {
+          "name": "赵仲经",
+          "kind": "courtesy",
+          "note": "字仲经，蜀郡成都人，赵戒之子，党锢八俊"
+        }
+      ],
+      "summary": "蜀郡成都人，字仲经，太尉赵戒之子，博学经书、性笃义行。虽出身公卿之家而屡忤权贵，历弘农太守、大鸿胪、太常、卫尉，屡劝朝廷重用贤俊并救护党人，名列「八俊」。",
+      "clan": {
+        "surname": "赵氏（蜀郡成都人）",
+        "lineage": "成都赵氏 · 赵戒之子 · 太常卫尉",
+        "father": "赵戒",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhao_jie",
+          "kind": "kin",
+          "label": "父子：太尉赵戒之子，而风骨胜父"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "八俊同志：同列八俊，推重清议"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "shi_bi",
+      "canonicalName": "史弼",
+      "surname": "史",
+      "givenName": "弼",
+      "courtesyName": "公谦",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 北军中候 / 平原相（陈留考城人 · 165弹刘悝 · 169独不上党人）",
+      "activeSpan": "？—公元170年代（陈留考城人，165弹劾勃海王刘悝，169任平原相独不上报党人）",
+      "roles": [
+        "秉正循吏（165年严劾勃海王刘悝，169年州郡大捕党人独言「平原无党」甘坐下狱者）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "史弼",
+        "史公谦"
+      ],
+      "aliases": [
+        {
+          "name": "史公谦",
+          "kind": "courtesy",
+          "note": "字公谦，陈留考城人，平原相"
+        }
+      ],
+      "summary": "陈留考城人，字公谦。延熹八年（165）任北军中候，上封事劾勃海王刘悝不道，致悝贬封。出为平原相，建宁初诏令州郡钩举党人，诸郡多罗织至数百人，独史弼拒不报上，言「五教在宽，平原实无党人」，坐弃市减死输左校。",
+      "clan": {
+        "surname": "史氏（陈留考城人）",
+        "lineage": "考城史氏 · 平原相",
+        "father": "史敞",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_kui_bohai",
+          "kind": "rival",
+          "label": "执法弹王：165年劾奏勃海王悝非法致其贬爵"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b03",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "he_yong",
+      "canonicalName": "何颙",
+      "surname": "何",
+      "givenName": "颙",
+      "courtesyName": "伯求",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 洛阳名士 / 司空掾（南阳襄乡人 · 169与袁绍救党人 · 识曹操）",
+      "activeSpan": "？—公元190年代（南阳襄乡人，169与袁绍奔走救党人，游学洛阳赏识曹操）",
+      "roles": [
+        "党人幕后营救核心（169年与袁绍奔走洛阳周旋解救党锢名士，多所全活）",
+        "极早识曹操为「安天下者必此人也」的南阳知人名士"
+      ],
+      "activeVolumes": [
+        56,
+        58
+      ],
+      "autoMatchForms": [
+        "何颙",
+        "何伯求"
+      ],
+      "aliases": [
+        {
+          "name": "何伯求",
+          "kind": "courtesy",
+          "note": "字伯求，南阳襄乡人，长于鉴人谋略"
+        }
+      ],
+      "summary": "南阳襄乡人，字伯求，少游洛阳太学，与郭泰、陈蕃、李膺等友善。建宁二年（169）第二次党锢祸作，颙乃与袁绍秘密往来洛阳，多方设策营救逃亡党人，变姓名匿于汝南、虞氏间亦安然无恙。见青年曹操而深异之，谓汉家将亡，安天下者必操。",
+      "clan": {
+        "surname": "何氏（南阳襄乡人）",
+        "lineage": "襄乡何氏 · 太学名士",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yuan_shao",
+          "kind": "ally",
+          "label": "并救党人：169年与袁绍协同暗中奔走营救逃亡党人"
+        },
+        {
+          "targetId": "cao_cao",
+          "kind": "ally",
+          "label": "识鉴知己：早见曹操断其必能平定乱世"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b05",
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "shentu_pan",
+      "canonicalName": "申屠蟠",
+      "surname": "申屠",
+      "givenName": "蟠",
+      "courtesyName": "子龙",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 陈留高士（陈留外黄人 · 漆工出身 · 因树为屋免党锢）",
+      "activeSpan": "公元120年代—190年代（陈留外黄人，隐居砀山因树为屋，独全于两次党锢及董卓之乱）",
+      "roles": [
+        "东汉末先见高士（出身漆工，先蔡邕而知太学生「处士横议」必招大祸，绝迹梁砀因树为屋独免党锢）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "申屠蟠",
+        "申屠子龙"
+      ],
+      "aliases": [
+        {
+          "name": "申屠子龙",
+          "kind": "courtesy",
+          "note": "字子龙，陈留外黄人，隐居因树为屋"
+        }
+      ],
+      "summary": "陈留外黄人，字子龙，早孤家贫为漆工，博通《五经》兼明图纬。延熹末见太学生甘陵南北部激争朝政，叹曰「昔战国之世，处士横议，遂有坑儒烧书之祸」，乃绝迹隐居于梁、砀之间，因树为屋与佣人同居。建宁二年（169）果兴大狱，惟申屠蟠与郭泰超然独免。",
+      "clan": {
+        "surname": "申屠氏（陈留外黄人）",
+        "lineage": "外黄申屠氏 · 陈留高士",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "guo_tai",
+          "kind": "ally",
+          "label": "高士知音：与郭泰俱以超然先识独免党锢"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b01",
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "xiang_kai",
+      "canonicalName": "襄楷",
+      "surname": "襄",
+      "givenName": "楷",
+      "courtesyName": "公矩",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 平原方术儒生（平原隰阴人 · 166上疏谏宫中立黄老浮屠祠）",
+      "activeSpan": "？—公元190（平原隰阴人，166年诣阙上疏极陈灾异、党人与宫中浮屠黄老）",
+      "roles": [
+        "延熹九年极谏义士（上疏请赦李膺、陈蕃与刘瓆成瑨，并指宫中立黄老浮屠祠违其清虚之道，下狱不屈）"
+      ],
+      "activeVolumes": [
+        55
+      ],
+      "autoMatchForms": [
+        "襄楷",
+        "襄公矩"
+      ],
+      "aliases": [
+        {
+          "name": "襄公矩",
+          "kind": "courtesy",
+          "note": "字公矩，平原隰阴人，好学天文阴阳"
+        }
+      ],
+      "summary": "平原隰阴人，字公矩，好学博古，善天文阴阳。延熹九年（166）因桓帝于宫中立黄老、浮屠祠并兴党锢大狱，诣阙上疏陈灾异与刑赏失平，请赦李膺等清流，又指斥「浮屠不三宿桑下，今陛下淫女艳妇而欲为之，岂合其道」；桓帝怒下洛阳狱而卒不能杀。",
+      "clan": {
+        "surname": "襄氏（平原隰阴人）",
+        "lineage": "平原襄氏 · 方术名士",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "上疏声援：166年极疏请赦李膺陈蕃等党人"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "zheng_xuan",
+      "canonicalName": "郑玄",
+      "surname": "郑",
+      "givenName": "玄",
+      "courtesyName": "康成",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 经学宗师（北海高密人 · 杜密所拔 · 马融弟子 · 兼通今古文经学）",
+      "activeSpan": "公元127—200（北海高密人，杜密所拔，入关师事马融，业成东归为一代经学宗师）",
+      "roles": [
+        "汉代经学集大成者（字康成，受杜密拔擢、师事马融，东归教授弟子千余人，曾坐党锢闭门注经十四年）"
+      ],
+      "activeVolumes": [
+        55
+      ],
+      "autoMatchForms": [
+        "郑玄",
+        "郑康成"
+      ],
+      "aliases": [
+        {
+          "name": "郑康成",
+          "kind": "courtesy",
+          "note": "字康成，北海高密人，东汉经学集大成者"
+        }
+      ],
+      "summary": "北海高密人，字康成，少为乡啬夫而好学。北海相杜密奇其才而遣入太学，旋入关师事扶风马融，三年不得见而融高足卢植为其通引，及辞归时马融叹「吾道东矣」。党锢禁中隐居修业十四载，遍注《诗》《书》《易》《三礼》《论语》，世号「郑学」。",
+      "clan": {
+        "surname": "郑氏（北海高密人）",
+        "lineage": "高密郑氏 · 经学宗师",
+        "father": "",
+        "children": [
+          "郑益恩"
+        ],
+        "teachers": [
+          "马融"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "du_mi",
+          "kind": "recommended",
+          "label": "知遇之恩：少时受北海相杜密拔擢入太学"
+        },
+        {
+          "targetId": "ma_rong",
+          "kind": "teacher_student",
+          "label": "师门传道：入关师事马融，业成辞归而融叹「吾道东矣」"
+        },
+        {
+          "targetId": "lu_zhi",
+          "kind": "teacher_student",
+          "label": "同门切磋：同受业于马融门下"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "chen_shi_taiqiu",
+      "canonicalName": "陈寔",
+      "surname": "陈",
+      "givenName": "寔",
+      "courtesyName": "仲弓",
+      "posthumousTitle": "文范先生",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 颍川功曹 / 太丘长（颍川许人 · 颍川四长 · 吊张让父以全党人）",
+      "activeSpan": "公元104—187（颍川许人，156称颍川四长，166自请入狱，吊张让父全活党人，187卒）",
+      "roles": [
+        "「颍川四长」及「梁上君子」典故主人（太丘长陈仲弓，以平心待物闻，166年不逃党锢而自请诣狱）",
+        "169年独往吊中常侍张让父丧，令让感愧而多全活党人，187年卒时海内赴吊三万余人者"
+      ],
+      "activeVolumes": [
+        53,
+        55,
+        56,
+        58
+      ],
+      "autoMatchForms": [
+        "陈寔",
+        "陈仲弓"
+      ],
+      "aliases": [
+        {
+          "name": "陈仲弓",
+          "kind": "courtesy",
+          "note": "字仲弓，颍川许人，太丘长，世称文范先生"
+        },
+        {
+          "name": "文范先生",
+          "kind": "posthumous",
+          "note": "187年卒，海内赴吊者三万余人，谥文范先生"
+        }
+      ],
+      "summary": "颍川许人，字仲弓，少为亭长受钟皓引荐，举任太丘长，政尚宽恕，尝以「梁上君子」感化盗贼。与荀淑、韩韶、钟皓并称「颍川四长」。延熹九年（166）党锢起，寔曰「吾不就狱，众无所恃」，自请入狱终获免；及中常侍张让父葬颍川，名士莫肯往而寔独往吊，让大感愧，后诛杀党人时多所全宥。中平四年（187）卒，赴吊者三万余人。",
+      "clan": {
+        "surname": "陈氏（颍川许人）",
+        "lineage": "许县陈氏 · 太丘长文范先生",
+        "father": "",
+        "children": [
+          "陈纪",
+          "陈谌"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "ally",
+          "label": "清流之友：与李膺互敬重，李膺视之为师友"
+        },
+        {
+          "targetId": "zhang_rang",
+          "kind": "ally",
+          "label": "吊丧全党：独吊张让父丧，使让愧感而少全党人"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b04",
+        "tj_v053_b11",
+        "tj_v055_b05",
+        "tj_v056_b05",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "xun_shu",
+      "canonicalName": "荀淑",
+      "surname": "荀",
+      "givenName": "淑",
+      "courtesyName": "季和",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 朗陵侯相（颍川颍阴人 · 荀氏八龙之父 · 颍川四长 · 149卒）",
+      "activeSpan": "公元83—149（颍川颍阴人，荀卿十一世孙，朗陵侯相，荀爽之父，149卒）",
+      "roles": [
+        "「颍川四长」及「荀氏八龙」之父，安顺之间清流师表（李膺尊为师，149年卒而李膺为之服丧）"
+      ],
+      "activeVolumes": [
+        53
+      ],
+      "autoMatchForms": [
+        "荀淑",
+        "荀季和"
+      ],
+      "aliases": [
+        {
+          "name": "荀季和",
+          "kind": "courtesy",
+          "note": "字季和，颍川颍阴人，朗陵侯相"
+        }
+      ],
+      "summary": "颍川颍阴人，字季和，荀卿十一世孙。少博学有高行，尝在京师以贤良方正对策直忤梁冀，出补朗陵侯相，政称神明。有子八人（鲲、靖、焘、汪、爽、肃、专、旉）并有名，世号「荀氏八龙」，孙荀彧更助曹操兴魏。建和三年（149）卒，李膺深恸如师礼。",
+      "clan": {
+        "surname": "荀氏（颍川颍阴人）",
+        "lineage": "颍阴荀氏 · 朗陵侯相",
+        "father": "",
+        "children": [
+          "荀爽"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_shuang",
+          "kind": "kin",
+          "label": "父子：第六子荀爽最为名盛，人称「荀氏八龙，慈明无双」"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "teacher_student",
+          "label": "师长礼遇：李膺常以师事荀淑"
+        },
+        {
+          "targetId": "chen_shi_taiqiu",
+          "kind": "colleague",
+          "label": "颍川四长：与陈寔并称颍川师表"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b04",
+        "tj_v053_b11"
+      ]
+    },
+    {
+      "id": "xun_shuang",
+      "canonicalName": "荀爽",
+      "surname": "荀",
+      "givenName": "爽",
+      "courtesyName": "慈明",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 司空 / 经学名士（颍川颍阴人 · 荀淑子 · 为李膺御 · 166对策谏后宫）",
+      "activeSpan": "公元128—190（颍川颍阴人，荀淑第六子，149为李膺御车，166对策谏后宫弃官）",
+      "roles": [
+        "「荀氏八龙，慈明无双」（荀淑第六子，少诣李膺亲为御车，喜言「今日乃得御李君矣」）",
+        "延熹九年延对极陈后宫冗费与天子骄奢之弊，拜郎中即弃官遁隐汉滨著书者"
+      ],
+      "activeVolumes": [
+        53,
+        55
+      ],
+      "autoMatchForms": [
+        "荀爽",
+        "荀慈明"
+      ],
+      "aliases": [
+        {
+          "name": "荀慈明",
+          "kind": "courtesy",
+          "note": "字慈明，颍川颍阴人，荀淑第六子"
+        }
+      ],
+      "summary": "颍川颍阴人，字慈明，朗陵侯相荀淑第六子，世称「荀氏八龙，慈明无双」。建和三年（149）初谒李膺，甘为御车喜曰「今日乃得御李君矣」。延熹九年（166）太常赵典举至孝，爽上对策直陈皇宫采女逾制、国用匮乏及夫妇之礼，拜郎中即弃官逃难注经。",
+      "clan": {
+        "surname": "荀氏（颍川颍阴人）",
+        "lineage": "颍阴荀氏 · 荀淑第六子 · 司空",
+        "father": "荀淑",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xun_shu",
+          "kind": "kin",
+          "label": "父子：荀淑第六子，最负文名"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "guest_advisor",
+          "label": "御车景仰：少谒李膺亲为御车，成东汉名士佳话"
+        },
+        {
+          "targetId": "zhao_dian",
+          "kind": "recommended",
+          "label": "举孝入仕：166年赵典举爽至孝应诏对策"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b04",
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "yuan_shao",
+      "canonicalName": "袁绍",
+      "surname": "袁",
+      "givenName": "绍",
+      "courtesyName": "本初",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 洛阳名士 / 侍御史（汝南汝阳人 · 袁逢子 · 169与何颙救党人）",
+      "activeSpan": "？—公元202（汝南汝阳人，袁逢子、袁隗侄，169年与何颙奔走救党人）",
+      "roles": [
+        "汝南袁氏青年领袖（少折节下士，169年第二次党锢与何颙奔走洛阳救济逃亡党人，后为十八路诸侯盟主）"
+      ],
+      "activeVolumes": [
+        56
+      ],
+      "autoMatchForms": [
+        "袁绍",
+        "袁本初"
+      ],
+      "aliases": [
+        {
+          "name": "袁本初",
+          "kind": "courtesy",
+          "note": "字本初，汝南汝阳人，袁汤之孙"
+        }
+      ],
+      "summary": "汝南汝阳人，字本初，司空袁逢庶子，出嗣伯父袁成。早岁姿貌威容、折节礼士，与张邈、曹操、何颙交游。建宁二年（169）第二次党锢起，绍乃与何颙密往来洛阳周旋营救逃亡党人，由是海内豪俊多归心，为日后汉末拥兵河北之张本。",
+      "clan": {
+        "surname": "袁氏（汝南汝阳人）",
+        "lineage": "汝阳袁氏 · 袁逢之子 · 袁隗之侄",
+        "father": "袁逢",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yuan_feng",
+          "kind": "kin",
+          "label": "父子：司空袁逢之子（出嗣伯父袁成）"
+        },
+        {
+          "targetId": "yuan_wei",
+          "kind": "kin",
+          "label": "叔侄：司徒袁隗之侄，叔侄内外相呼应"
+        },
+        {
+          "targetId": "he_yong",
+          "kind": "ally",
+          "label": "并救党人：169年与何颙协同在洛阳暗中全活诸多党人"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "liu_biao",
+      "canonicalName": "刘表",
+      "surname": "刘",
+      "givenName": "表",
+      "courtesyName": "景升",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 八及名士（山阳高平人 · 鲁恭王后裔 · 与张俭齐名）",
+      "activeSpan": "公元142—208（山阳高平人，鲁恭王后裔，建宁二年名列党锢八及）",
+      "roles": [
+        "汉室宗亲名士（「八及」之一，身长八尺余、与同郡张俭等并受禁锢，日后镇守荆州）"
+      ],
+      "activeVolumes": [
+        56
+      ],
+      "autoMatchForms": [
+        "刘表",
+        "刘景升"
+      ],
+      "aliases": [
+        {
+          "name": "刘景升",
+          "kind": "courtesy",
+          "note": "字景升，山阳高平人，党锢八及"
+        }
+      ],
+      "summary": "山阳高平人，字景升，汉景帝子鲁恭王之后。少知名太学，受学于同郡王畅，与张俭、岑晊、陈翔等齐名号为「八及」。建宁二年（169）坐党锢避匿，党解后历北军中候，日后出任荆州刺史跨有荆襄。",
+      "clan": {
+        "surname": "刘氏（山阳高平宗室）",
+        "lineage": "高平刘氏 · 鲁恭王后裔",
+        "father": "",
+        "children": [],
+        "teachers": [
+          "王畅"
+        ],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_chang_nanyang",
+          "kind": "teacher_student",
+          "label": "受学渊源：少受业于同郡王畅"
+        },
+        {
+          "targetId": "zhang_jian_baying",
+          "kind": "ally",
+          "label": "八及同郡：同出山阳高平，并列党锢八及"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "zhao_qi_jingzhao",
+      "canonicalName": "赵岐",
+      "surname": "赵",
+      "givenName": "岐",
+      "courtesyName": "邠卿",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 皮氏长 / 议郎（京兆长陵人 · 唐玹灭其家 · 卖饼北海匿复壁）",
+      "activeSpan": "？—公元201（京兆长陵人，160遭唐玹灭族，卖饼北海匿孙嵩复壁著《孟子章句》）",
+      "roles": [
+        "东汉清流宿儒（因从兄为唐衡兄唐玹所忌，160年唐玹灭其家属，岐避难卖饼北海匿于孙嵩复壁数载）"
+      ],
+      "activeVolumes": [
+        54
+      ],
+      "autoMatchForms": [
+        "赵岐",
+        "赵邠卿"
+      ],
+      "aliases": [
+        {
+          "name": "赵邠卿",
+          "kind": "courtesy",
+          "note": "字邠卿，京兆长陵人，初名嘉，字台卿"
+        }
+      ],
+      "summary": "京兆长陵人，字邠卿，马融外甥。少与唐衡兄唐玹有隙；延熹二年（159）衡封汝阳侯，翌年玹拜京兆尹，遂收捕赵岐亲属尽杀之。岐变姓名逃遁四方，卖饼于北海市中为豪侠孙嵩识破，藏匿于复壁数年而作《孟子章句》及《戹屯歌》，唐氏败后始出仕。",
+      "clan": {
+        "surname": "赵氏（京兆长陵人）",
+        "lineage": "长陵赵氏 · 太常",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tang_heng",
+          "kind": "rival",
+          "label": "家族灭门：160年唐衡兄唐玹任京兆尹灭岐家族"
+        },
+        {
+          "targetId": "ma_rong",
+          "kind": "kin",
+          "label": "舅甥：大儒马融外甥"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b05"
+      ]
+    },
+    {
+      "id": "kong_rong",
+      "canonicalName": "孔融",
+      "surname": "孔",
+      "givenName": "融",
+      "courtesyName": "文举",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 名士（鲁国鲁人 · 孔子二十世孙 · 169十六岁匿张俭）",
+      "activeSpan": "公元153—208（鲁国鲁人，孔子二十世孙，169年以十六岁义匿亡命党人张俭）",
+      "roles": [
+        "孔子二十世孙（年十六与兄孔褒义匿亡命之张俭，事发一门争死，由是名震海内）"
+      ],
+      "activeVolumes": [
+        56
+      ],
+      "autoMatchForms": [
+        "孔融",
+        "孔文举"
+      ],
+      "aliases": [
+        {
+          "name": "孔文举",
+          "kind": "courtesy",
+          "note": "字文举，鲁国鲁人，孔子二十世孙，建安七子之首"
+        }
+      ],
+      "summary": "鲁国鲁人，字文举，孔子二十世孙，泰山都尉孔宙之子。建宁二年（169）张俭遭通缉亡命，因与融兄孔褒有旧而奔鲁，时褒不在，十六岁之孔融毅然纳藏之；事觉后融与褒及母争相引死，朝廷竟坐褒而融得免，一门义烈传为天下美谈。",
+      "clan": {
+        "surname": "孔氏（鲁国鲁人）",
+        "lineage": "鲁国孔氏 · 孔子二十世孙 · 孔宙之子",
+        "father": "孔宙",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_jian_baying",
+          "kind": "ally",
+          "label": "舍身匿救：169年十六岁纳匿张俭，一门争死传名海内"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b05"
+      ]
+    },
+    {
+      "id": "shan_chao",
+      "canonicalName": "单超",
+      "surname": "单",
+      "givenName": "超",
+      "courtesyName": "",
+      "posthumousTitle": "新丰侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 车骑将军 / 新丰侯（河南人 · 五侯之首 · 159诛梁冀）",
+      "activeSpan": "？—公元160（河南人，159年佐桓帝诛梁冀拜新丰侯，160年卒）",
+      "roles": [
+        "延熹「五侯」之首（159年于厕中受桓帝密命啮臂出血誓约诛灭梁冀宗族，封新丰侯，翌年卒）"
+      ],
+      "activeVolumes": [
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "单超"
+      ],
+      "summary": "河南人，桓帝朝中常侍。延熹二年（159）梁冀刺杀邴尊，桓帝如厕呼超问计，超首定大计并邀徐璜、具瑗、左悺、唐衡歃血盟誓，共发虎贲羽林兵围收梁冀，一举灭梁氏；超封新丰侯食邑二万户，拜车骑将军，然纵兄单匡等贪暴，三年（160）病卒。",
+      "clan": {
+        "surname": "单氏",
+        "lineage": "中常侍车骑将军新丰侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_zhi_huandi",
+          "kind": "monarch_minister",
+          "label": "诛冀首功：159年受桓帝密命联五侯灭梁冀"
+        },
+        {
+          "targetId": "liang_ji",
+          "kind": "rival",
+          "label": "灭族之主：发兵围收梁冀逼其自尽"
+        },
+        {
+          "targetId": "xu_huang",
+          "kind": "ally",
+          "label": "延熹五侯：同日歃血诛梁冀封列侯"
+        },
+        {
+          "targetId": "ju_yuan",
+          "kind": "ally",
+          "label": "延熹五侯：协力围梁冀封列侯"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b03",
+        "tj_v054_b04",
+        "tj_v054_b05",
+        "tj_v055_b03"
+      ]
+    },
+    {
+      "id": "xu_huang",
+      "canonicalName": "徐璜",
+      "surname": "徐",
+      "givenName": "璜",
+      "courtesyName": "",
+      "posthumousTitle": "武原侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 武原侯（下邳良城人 · 五侯之一 · 159诛梁冀）",
+      "activeSpan": "？—公元164（下邳良城人，159年与单超等诛梁冀封武原侯）",
+      "roles": [
+        "延熹「五侯」之一（小黄门升中常侍，封武原侯，纵弟侄在州郡贪残）"
+      ],
+      "activeVolumes": [
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "徐璜"
+      ],
+      "summary": "下邳良城人，桓帝朝小黄门。延熹二年（159）参预单超、具瑗等密谋诛灭大将军梁冀，迁中常侍、封武原侯，与单超等「四侯转横」，纵容侄儿徐宣等贪虐，至延熹七年（164）卒。",
+      "clan": {
+        "surname": "徐氏（下邳良城人）",
+        "lineage": "中常侍武原侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shan_chao",
+          "kind": "ally",
+          "label": "延熹五侯：同谋诛梁冀同日封侯"
+        },
+        {
+          "targetId": "ju_yuan",
+          "kind": "ally",
+          "label": "延熹五侯：并称五侯擅政"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b02",
+        "tj_v054_b03",
+        "tj_v054_b07",
+        "tj_v055_b01",
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "ju_yuan",
+      "canonicalName": "具瑗",
+      "surname": "具",
+      "givenName": "瑗",
+      "courtesyName": "",
+      "posthumousTitle": "东武阳侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 东武阳侯（魏郡元城人 · 五侯之一 · 159率兵围梁冀第）",
+      "activeSpan": "？—公元165后（魏郡元城人，159率兵千余围梁冀第封东武阳侯，165被贬为都乡侯）",
+      "roles": [
+        "延熹「五侯」之一（159年亲将虎贲羽林千余人与司隶张彪围梁冀宅收印绶，封东武阳侯，165年免）"
+      ],
+      "activeVolumes": [
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "具瑗"
+      ],
+      "summary": "魏郡元城人，桓帝朝中常侍。延熹二年（159）与单超等密谋诛梁冀，瑗亲将廐驺、虎贲、羽林千余人合司隶校尉张彪围冀第收印绶，封东武阳侯，号「五侯」。八年（165）因纵从人横暴及党羽贪赃遭弹劾贬爵。",
+      "clan": {
+        "surname": "具氏（魏郡元城人）",
+        "lineage": "中常侍东武阳侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shan_chao",
+          "kind": "ally",
+          "label": "延熹五侯：共盟诛梁冀，瑗亲率禁军围冀第"
+        },
+        {
+          "targetId": "tang_heng",
+          "kind": "ally",
+          "label": "延熹五侯：同日封侯擅权"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b03",
+        "tj_v055_b03"
+      ]
+    },
+    {
+      "id": "zuo_guan",
+      "canonicalName": "左悺",
+      "surname": "左",
+      "givenName": "悺",
+      "courtesyName": "",
+      "posthumousTitle": "上蔡侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 上蔡侯（河南平阴人 · 五侯之一 · 165祠老子后自杀）",
+      "activeSpan": "？—公元165（河南平阴人，159诛梁冀封上蔡侯，165祠老子苦县后畏罪自杀）",
+      "roles": [
+        "延熹「五侯」之一（159年诛梁冀封上蔡侯，165年奉命至陈国苦县祠老子，遭劾罪与兄左称俱自杀）"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "左悺"
+      ],
+      "summary": "河南平阴人，小黄门史。延熹二年（159）参预五侯诛梁冀，迁中常侍、封上蔡侯。八年（165）正月奉桓帝命往苦县祠老子，旋因弟兄聚敛贪暴为人弹劾，畏罪自杀。",
+      "clan": {
+        "surname": "左氏（河南平阴人）",
+        "lineage": "中常侍上蔡侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shan_chao",
+          "kind": "ally",
+          "label": "延熹五侯：同谋诛梁冀封列侯"
+        },
+        {
+          "targetId": "tang_heng",
+          "kind": "ally",
+          "label": "延熹五侯：159年同日封侯"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b02",
+        "tj_v054_b03",
+        "tj_v054_b05",
+        "tj_v054_b07",
+        "tj_v055_b03"
+      ]
+    },
+    {
+      "id": "tang_heng",
+      "canonicalName": "唐衡",
+      "surname": "唐",
+      "givenName": "衡",
+      "courtesyName": "",
+      "posthumousTitle": "汝阳侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 汝阳侯（颍川郾人 · 五侯之一 · 164卒）",
+      "activeSpan": "？—公元164（颍川郾人，159诛梁冀封汝阳侯，兄唐玹灭赵岐家，164卒）",
+      "roles": [
+        "延熹「五侯」之一（封汝阳侯，纵兄唐玹任京兆尹灭赵岐宗族）"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55
+      ],
+      "autoMatchForms": [
+        "唐衡"
+      ],
+      "summary": "颍川郾人，小黄门史。延熹二年（159）佐单超等诛梁冀，迁中常侍、封汝阳侯。三年（160）其兄唐玹任京兆尹尽杀夙仇赵岐家族，衡又强求荀淑女嫁己，七年（164）病卒。",
+      "clan": {
+        "surname": "唐氏（颍川郾人）",
+        "lineage": "中常侍汝阳侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zuo_guan",
+          "kind": "ally",
+          "label": "延熹五侯：同由小黄门史参与诛冀封侯"
+        },
+        {
+          "targetId": "zhao_qi_jingzhao",
+          "kind": "rival",
+          "label": "灭族宿仇：兄唐玹依仗衡势于160年灭赵岐家"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b02",
+        "tj_v054_b03",
+        "tj_v054_b05",
+        "tj_v055_b01",
+        "tj_v055_b05"
+      ]
+    },
+    {
+      "id": "hou_lan",
+      "canonicalName": "侯览",
+      "surname": "侯",
+      "givenName": "览",
+      "courtesyName": "",
+      "posthumousTitle": "高乡侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 高乡侯 / 长乐太仆（山阳防东人 · 172自杀）",
+      "activeSpan": "？—公元172（山阳防东人，159封高乡侯，165被杨秉劾免复起，169陷张俭，172自杀）",
+      "roles": [
+        "桓灵之际最贪横宦官（夺民田百余顷、宅第数百，165年被杨秉劾免而复起）",
+        "169年唆朱并告张俭发起第二次党锢，172年因专权骄横为有司奏劾夺印自杀者"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "侯览"
+      ],
+      "summary": "山阳防东人，桓帝初为小黄门，以助诛梁冀封高乡侯，后迁中常侍、长乐太仆。前后夺占民田一百一十八顷、起第宅十六区，虽延熹八年（165）因弟侯参赃败一度免官，旋复见用；九年（166）山阳督邮张俭劾破其家，览乃于建宁二年（169）使朱并反告俭党酿成第二次党锢。熹平元年（172）坐专权骄横下狱自杀，阿党免者百余人。",
+      "clan": {
+        "surname": "侯氏（山阳防东人）",
+        "lineage": "中常侍长乐太仆高乡侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yang_bing",
+          "kind": "rival",
+          "label": "劾免宿敌：165年杨秉奏诛其弟侯参并免览官"
+        },
+        {
+          "targetId": "zhang_jian_baying",
+          "kind": "rival",
+          "label": "山阳死仇：166年张俭破览产，169年览借朱并反扑张俭"
+        },
+        {
+          "targetId": "zhai_chao",
+          "kind": "rival",
+          "label": "没宅结仇：山阳太守翟超没收其违法田宅"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b04",
+        "tj_v054_b04",
+        "tj_v054_b05",
+        "tj_v055_b03",
+        "tj_v055_b05",
+        "tj_v056_b03",
+        "tj_v056_b05",
+        "tj_v057_b01",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "cao_jie",
+      "canonicalName": "曹节",
+      "surname": "曹",
+      "givenName": "节",
+      "courtesyName": "汉丰",
+      "posthumousTitle": "长安乡侯 / 育阳侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 大长秋 / 育阳侯（南阳新野人 · 168政变首魁 · 181卒）",
+      "activeSpan": "？—公元181（南阳新野人，168政变杀窦武陈蕃，169大兴第二次党锢，181卒）",
+      "roles": [
+        "灵帝朝最大权阉（建宁元年联合王甫抢先发难杀窦武、陈蕃、尹勋、刘瑜）",
+        "主掌大长秋、尚书事十余年，169年兴第二次党锢、179年复陷杀刘郃陈球阳球者"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "曹节",
+        "曹汉丰"
+      ],
+      "aliases": [
+        {
+          "name": "曹汉丰",
+          "kind": "courtesy",
+          "note": "字汉丰，南阳新野人，育阳侯"
+        }
+      ],
+      "summary": "南阳新野人，字汉丰，历顺、桓、灵三帝。建宁元年（168）长乐五官史朱瑀盗发窦武诛宦官奏章，曹节立即率王甫等十七人挟幼主灵帝矫诏拜王甫为黄门令，发兵围杀窦武、陈蕃、尹勋、刘瑜等，迁窦太后于南宫。翌年（169）尽杀党人李膺、范滂等百余人。灵帝朝领尚书事、大长秋，179年再陷杀刘郃、陈球、阳球，光和四年（181）病卒。",
+      "clan": {
+        "surname": "曹氏（南阳新野人）",
+        "lineage": "新野曹氏 · 大长秋育阳侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_fu_eunuch",
+          "kind": "ally",
+          "label": "政变盟友：168年合谋矫诏杀窦武陈蕃，179年甫诛而节犹存"
+        },
+        {
+          "targetId": "zhu_yu_eunuch",
+          "kind": "ally",
+          "label": "密奏发难：朱瑀盗发奏章后由曹节主导政变"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "rival",
+          "label": "政变诛武：168年九月发难逼杀大将军窦武"
+        },
+        {
+          "targetId": "chen_fan",
+          "kind": "rival",
+          "label": "政变杀蕃：168年九月矫诏杀太傅陈蕃"
+        },
+        {
+          "targetId": "yang_qiu_sili",
+          "kind": "rival",
+          "label": "剪除劲敌：179年夺阳球司隶并杀球与刘郃陈球"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b03",
+        "tj_v056_b07",
+        "tj_v057_b01",
+        "tj_v057_b07",
+        "tj_v057_b08",
+        "tj_v058_b01",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "wang_fu_eunuch",
+      "canonicalName": "王甫",
+      "surname": "王",
+      "givenName": "甫",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 黄门令 / 中常侍（168杀窦武 · 172诬杀刘悝 · 178废宋后 · 179被磔杀）",
+      "activeSpan": "？—公元179（黄门令、中常侍，168助曹节政变，172诬杀刘悝，179为阳球磔杀）",
+      "roles": [
+        "建宁元年政变主凶之一（受曹节矫诏为黄门令，捕杀尹勋、围逼窦武自杀）",
+        "先后诬杀勃海王刘悝、废杀宋皇后并勾结段颎，光和二年五月被司隶阳球磔杀于夏城门者"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "王甫"
+      ],
+      "summary": "东汉中常侍。建宁元年（168）九月助曹节矫诏政变，任黄门令先收杀尚书令尹勋，复以北军围逼窦武自杀。熹平元年（172）以索贿不成勾结段颎诬杀勃海王刘悝，光和元年（178）再诬废宋皇后。二年（179）五月京兆尹杨彪发其受贿赃罪，遂与段颎俱被司隶校尉阳球拷杀磔尸夏城门，路人称快。",
+      "clan": {
+        "surname": "王氏",
+        "lineage": "中常侍黄门令",
+        "father": "",
+        "children": [
+          "王萌（永乐少府）"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cao_jie",
+          "kind": "ally",
+          "label": "政变同伙：168年与曹节联合发动宫廷政变诛窦武陈蕃"
+        },
+        {
+          "targetId": "duan_jiong",
+          "kind": "ally",
+          "label": "外结名将：与太尉段颎勾结诬杀刘悝，179年同日被阳球收捕"
+        },
+        {
+          "targetId": "yang_qiu_sili",
+          "kind": "rival",
+          "label": "磔尸伏诛：179年被阳球拷掠磔杀于夏城门"
+        },
+        {
+          "targetId": "liu_kui_bohai",
+          "kind": "rival",
+          "label": "诬杀宗室：172年诬陷勃海王刘悝谋反致其自杀"
+        },
+        {
+          "targetId": "song_huanghou_ling",
+          "kind": "rival",
+          "label": "诬废皇后：178年诬废灵帝宋皇后致死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b01",
+        "tj_v056_b03",
+        "tj_v056_b07",
+        "tj_v057_b01",
+        "tj_v057_b07",
+        "tj_v057_b08",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "zhang_rang",
+      "canonicalName": "张让",
+      "surname": "张",
+      "givenName": "让",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 列侯（颍川人 · 十常侍之首 · 灵帝呼为阿父）",
+      "activeSpan": "？—公元189（颍川人，166弟张朔被李膺诛，灵帝朝十常侍之首，184倡亩敛十钱）",
+      "roles": [
+        "灵帝末「十常侍」之首（灵帝呼「张常侍是我公」，修第宅高过皇宫，西园卖官聚敛中枢）"
+      ],
+      "activeVolumes": [
+        56,
+        58
+      ],
+      "autoMatchForms": [
+        "张让"
+      ],
+      "summary": "颍川人，中常侍、十常侍之首。延熹末其弟野王令张朔惨杀孕妇逃匿让宅，被司隶校尉李膺破柱收杀，让诉于桓帝而益深恨党人。灵帝亲政后大受宠信，称「张常侍是我公」；曹节卒后专握政柄，中平二年（185）倡令天下田亩敛十钱以修南宫并私筑第宅，又以宾客通黄巾反诬陷王允下狱。",
+      "clan": {
+        "surname": "张氏（颍川人）",
+        "lineage": "颍川张氏 · 中常侍列侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_hong_lingdi",
+          "kind": "monarch_minister",
+          "label": "阿父专宠：灵帝极宠信之，称「张常侍是我公」"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "ally",
+          "label": "并居宠极：与赵忠并称灵帝「阿父阿母」，同倡亩敛十钱"
+        },
+        {
+          "targetId": "li_ying",
+          "kind": "rival",
+          "label": "破柱结仇：166年李膺破柱捕杀其弟张朔"
+        },
+        {
+          "targetId": "chen_shi_taiqiu",
+          "kind": "ally",
+          "label": "吊丧感愧：陈寔独吊让父丧，让后少全活党人"
+        },
+        {
+          "targetId": "wang_yun",
+          "kind": "rival",
+          "label": "反诬报复：184年王允奏发让宾客通黄巾，让反诬允下狱"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b05",
+        "tj_v056_b06",
+        "tj_v058_b06",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "zhao_zhong",
+      "canonicalName": "赵忠",
+      "surname": "赵",
+      "givenName": "忠",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍 / 大长秋 / 车骑将军（安平人 · 灵帝呼为阿母 · 184谮杀吕强）",
+      "activeSpan": "？—公元189（安平人，153父墓被朱穆剖棺，灵帝称阿母，184谮杀吕强，186拜车骑将军）",
+      "roles": [
+        "「十常侍」核心（灵帝称「赵常侍是我母」，184年谮杀忠直宦官吕强，185年反诬皇甫嵩免官，186年拜车骑将军）"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "赵忠"
+      ],
+      "summary": "安平人，桓帝初以参诛梁冀封都乡侯。永兴元年（153）忠父丧违制用玉匣葬，被冀州刺史朱穆剖棺陈尸，忠深恨而下穆狱。灵帝末曹节既卒，赵忠代领大长秋，灵帝呼为「阿母」。中平元年（184）联合夏恽谮死清忠宦官吕强；二年（185）因皇甫嵩奏没其逾制第宅而反诬嵩罢免；三年（186）拜车骑将军。",
+      "clan": {
+        "surname": "赵氏（安平人）",
+        "lineage": "安平赵氏 · 大长秋车骑将军",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_rang",
+          "kind": "ally",
+          "label": "并擅皇宠：与张让同倡敛十钱，分称灵帝阿母阿父"
+        },
+        {
+          "targetId": "zhu_mu",
+          "kind": "rival",
+          "label": "剖棺宿怨：153年朱穆剖忠父棺致遭忠诉下狱"
+        },
+        {
+          "targetId": "lv_qiang",
+          "kind": "rival",
+          "label": "谮杀清官：184年与夏恽诬构吕强图谋不轨逼其自杀"
+        },
+        {
+          "targetId": "huangfu_song",
+          "kind": "rival",
+          "label": "奏宅报复：185年遭嵩奏没私第即诬罢嵩官"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b08",
+        "tj_v054_b03",
+        "tj_v057_b01",
+        "tj_v058_b01",
+        "tj_v058_b04",
+        "tj_v058_b06",
+        "tj_v058_b07",
+        "tj_v058_b08"
+      ]
+    },
+    {
+      "id": "lv_qiang",
+      "canonicalName": "吕强",
+      "surname": "吕",
+      "givenName": "强",
+      "courtesyName": "汉盛",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍（河南成皋人 · 清忠良阉 · 救蔡邕 · 184请解党锢遇害）",
+      "activeSpan": "？—公元184（河南成皋人，中常侍，178救蔡邕，184请解党锢被赵忠夏恽谮死）",
+      "roles": [
+        "东汉少见清忠直谏宦官（固辞封侯、178年救蔡邕减死、181年谏灵帝后宫聚敛）",
+        "184年黄巾既起切请大赦党人免其合贼，旋遭赵忠夏恽诬陷自杀者"
+      ],
+      "activeVolumes": [
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "吕强",
+        "吕汉盛"
+      ],
+      "aliases": [
+        {
+          "name": "吕汉盛",
+          "kind": "courtesy",
+          "note": "字汉盛，河南成皋人，清忠宦官典范"
+        }
+      ],
+      "summary": "河南成皋人，字汉盛，中常侍。为人清忠奉公，灵帝尝欲封为都乡侯而固辞不受。光和元年（178）蔡邕对策下狱将死，强力救减死徙朔方；二年上疏极谏私藏导行费；四年再谏后宫列肆荒戏。中平元年（184）黄巾起，强痛言「党锢久积，若不赦宥恐合张角为变」，灵帝从之而解党锢；旋为赵忠、夏恽诬读《霍光传》图废立，强遂自杀以明忠。",
+      "clan": {
+        "surname": "吕氏（河南成皋人）",
+        "lineage": "成皋吕氏 · 中常侍",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cai_yong",
+          "kind": "ally",
+          "label": "救免死罪：178年力救蔡邕免死徙朔方"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "rival",
+          "label": "忠奸殊途：184年请解党锢为赵忠等妒忌谮死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b07",
+        "tj_v057_b08",
+        "tj_v058_b01",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "duan_gui_eunuch",
+      "canonicalName": "段珪",
+      "surname": "段",
+      "givenName": "珪",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 小黄门 / 中常侍（济阴人 · 十常侍之一）",
+      "activeSpan": "？—公元189（济阴人，160已见小黄门，灵帝朝中常侍、十常侍之一）",
+      "roles": [
+        "「十常侍」之一（济阴人，历小黄门至中常侍封列侯，擅政聚敛）"
+      ],
+      "activeVolumes": [
+        54,
+        58
+      ],
+      "autoMatchForms": [
+        "段珪"
+      ],
+      "summary": "济阴人，东汉末著名宦官、「十常侍」之一。桓帝延熹三年（160）已任小黄门参预中官用事，灵帝朝迁中常侍并封侯，与张让、赵忠等并擅朝柄、多蓄私第。",
+      "clan": {
+        "surname": "段氏（济阴人）",
+        "lineage": "济阴段氏 · 中常侍",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_rang",
+          "kind": "ally",
+          "label": "十常侍同党：同列灵帝亲信中常侍封侯擅权"
+        },
+        {
+          "targetId": "zhao_zhong",
+          "kind": "ally",
+          "label": "十常侍同党：中平年间共掌禁中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v054_b05",
+        "tj_v058_b04"
+      ]
+    },
+    {
+      "id": "guan_ba",
+      "canonicalName": "管霸",
+      "surname": "管",
+      "givenName": "霸",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍（165被刘祐没收田产 · 168被窦武收诛）",
+      "activeSpan": "？—公元168（中常侍，165年因占田被刘祐没官，168年被窦武陈蕃收诛）",
+      "roles": [
+        "桓灵之际权阉（与苏康并占民田为刘祐没收，168年最先为窦武陈蕃收杀）"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "管霸"
+      ],
+      "summary": "桓帝朝中常侍，与苏康并受宠用、纵暴抢占百姓良田美业。延熹八年（165）大司农刘祐抗奏尽没入官，霸等反诬陷祐输左校。建宁元年（168）大将军窦武、太傅陈蕃奏收霸及苏康下狱诛之，反激起曹节等惊恐发动政变。",
+      "clan": {
+        "surname": "管氏",
+        "lineage": "中常侍",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "su_kang",
+          "kind": "ally",
+          "label": "同党聚敛：与苏康共霸占良田，168年同被窦武收诛"
+        },
+        {
+          "targetId": "liu_you_sinong",
+          "kind": "rival",
+          "label": "没田结怨：165年刘祐奏没其违法田产"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "rival",
+          "label": "先遭收诛：168年窦武率先收诛管霸苏康"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b03",
+        "tj_v056_b03"
+      ]
+    },
+    {
+      "id": "su_kang",
+      "canonicalName": "苏康",
+      "surname": "苏",
+      "givenName": "康",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍（165被刘祐没收田产 · 168被窦武收诛）",
+      "activeSpan": "？—公元168（中常侍，165年因占田被刘祐没官，168年被窦武收诛）",
+      "roles": [
+        "桓灵之际中常侍，与管霸并抢民田遭刘祐没官，168年率先被窦武陈蕃收杀者"
+      ],
+      "activeVolumes": [
+        55,
+        56
+      ],
+      "autoMatchForms": [
+        "苏康"
+      ],
+      "summary": "桓帝朝中常侍。延熹八年（165）与管霸非法霸占州郡良田，为大司农刘祐没收归官，遂与群阉陷祐输左校。建宁元年（168）九月窦武、陈蕃初行诛阉之谋，先收管霸及苏康考杀之。",
+      "clan": {
+        "surname": "苏氏",
+        "lineage": "中常侍",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "guan_ba",
+          "kind": "ally",
+          "label": "贪暴同党：与管霸同占田产并同日伏诛"
+        },
+        {
+          "targetId": "liu_you_sinong",
+          "kind": "rival",
+          "label": "没田宿敌：165年被刘祐没入田业"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "rival",
+          "label": "政变前夕诛灭：168年九月被窦武收考致死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v055_b03",
+        "tj_v056_b03"
+      ]
+    },
+    {
+      "id": "yuan_she",
+      "canonicalName": "袁赦",
+      "surname": "袁",
+      "givenName": "赦",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 中常侍（179被审忠弹劾）",
+      "activeSpan": "？—公元180年代（中常侍，光和二年为中郎将审忠上书弹劾）",
+      "roles": [
+        "灵帝朝中常侍（光和二年为审忠上书切劾「聚敛贪残，交结外吏」者）"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "袁赦"
+      ],
+      "summary": "灵帝朝中常侍。光和二年（179）王甫既诛后，郎中审忠上书切陈阉竖乱政之祸，明指中常侍袁赦、淳于登、封𦐇等罪恶，灵帝置而不省；其后赦仍居宫中用事。",
+      "clan": {
+        "surname": "袁氏",
+        "lineage": "中常侍",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cao_jie",
+          "kind": "ally",
+          "label": "宫廷同列：灵帝朝与曹节等共擅禁中权柄"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b08"
+      ]
+    },
+    {
+      "id": "zhang_huan",
+      "canonicalName": "张奂",
+      "surname": "张",
+      "givenName": "奂",
+      "courtesyName": "然明",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 护匈奴中郎将 / 度辽将军 / 大司农（敦煌渊泉人 · 凉州三明之一）",
+      "activeSpan": "公元104—181（敦煌渊泉人，155辞马还金破南匈奴，166督三州抚降二十万，168误助曹节）",
+      "roles": [
+        "「凉州三明」之一兼儒将（155年任安定属国都尉以二百兵招东羌破南匈奴、「辞马还金」）",
+        "166年督幽并凉三州抚降南匈奴乌桓二十万，168年误受曹节矫诏征五营攻窦武，旋悔泣争赦党人者"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "张奂",
+        "张然明"
+      ],
+      "aliases": [
+        {
+          "name": "张然明",
+          "kind": "courtesy",
+          "note": "字然明，敦煌渊泉人，凉州三明之一"
+        }
+      ],
+      "summary": "敦煌渊泉人，字然明，师从朱宠通《欧阳尚书》。永寿元年（155）任安定属国都尉，以二百兵屯长城招东羌破南匈奴，羌豪献马金皆却还，曰「使马如羊，不以入厩；使金如粟，不以入怀」。延熹元年至九年历度辽将军、护匈奴中郎将，抚降匈奴乌桓二十万口，与段颎主剿、奂主抚相异。建宁元年（168）初入京不知情而受曹节矫诏引兵逼窦武，既悟卖己遂痛悔辞爵，上疏救窦武家与党人，拜太常坐党争归。",
+      "clan": {
+        "surname": "张氏（敦煌渊泉人）",
+        "lineage": "渊泉张氏 · 张惇之子 · 大司农太常",
+        "father": "张惇",
+        "children": [
+          "张芝",
+          "张昶"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huangfu_gui",
+          "kind": "recommended",
+          "label": "凉州三明：163年皇甫规荐奂代己为度辽将军"
+        },
+        {
+          "targetId": "duan_jiong",
+          "kind": "rival",
+          "label": "战和异策：168年与段颎议东羌战和针锋相对"
+        },
+        {
+          "targetId": "dou_wu",
+          "kind": "rival",
+          "label": "误信自悔：168年受曹节骗领兵逼武，后痛悔上书鸣冤"
+        },
+        {
+          "targetId": "dong_zhuo",
+          "kind": "colleague",
+          "label": "边军统属：167年遣军司马董卓击破先零羌"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b10",
+        "tj_v054_b02",
+        "tj_v054_b08",
+        "tj_v055_b06",
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b03",
+        "tj_v056_b04",
+        "tj_v057_b01"
+      ]
+    },
+    {
+      "id": "duan_jiong",
+      "canonicalName": "段颎",
+      "surname": "段",
+      "givenName": "颎",
+      "courtesyName": "纪明",
+      "posthumousTitle": "新丰侯",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 护羌校尉 / 破羌将军 / 司隶校尉 / 太尉（武威姑臧人 · 凉州三明之一 · 179死）",
+      "activeSpan": "？—公元179（武威姑臧人，156破辽东鲜卑及公孙举，169灭东羌，179坐王甫党饮鸩死）",
+      "roles": [
+        "「凉州三明」最嗜杀伐悍将（159—169十年鏖战积石山、泾阳、凡亭山射虎谷彻底屠灭东羌）",
+        "虽立盖世边功而内结中常侍王甫诬杀勃海王悝、捕太学生千余人，179年为阳球收捕饮鸩死者"
+      ],
+      "activeVolumes": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "段颎",
+        "段纪明"
+      ],
+      "aliases": [
+        {
+          "name": "段纪明",
+          "kind": "courtesy",
+          "note": "字纪明，武威姑臧人，凉州三明之一，新丰县侯"
+        }
+      ],
+      "summary": "武威姑臧人，字纪明，西域都护段会宗从曾孙。永寿二年（156）诈玺书伏击辽东鲜卑，旋破斩泰山公孙举、东郭窦。自延熹二年至建宁二年（159—169）任护羌校尉、破羌将军，出塞二千里至积石山，力主剿绝而反张奂招抚之策，终在凡亭山、射虎谷前后斩三万八千余级彻底平灭东羌，封新丰县侯。然入朝交结王甫，捕太学生千余人、诬杀刘悝，光和二年（179）五月同被阳球收捕饮鸩死。",
+      "scholarlyNotes": "《通鉴》卷五十六录司马光论良将，以段颎功名大而竟结宦官惨死为戒，指出「将兵之外又须知君子小人之辨」。",
+      "clan": {
+        "surname": "段氏（武威姑臧人）",
+        "lineage": "姑臧段氏 · 段会宗从曾孙 · 太尉新丰侯",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_huan",
+          "kind": "rival",
+          "label": "战和之争：168年主剿绝东羌与张奂主抚相左"
+        },
+        {
+          "targetId": "huangfu_gui",
+          "kind": "colleague",
+          "label": "凉州三明：与皇甫规、张奂并称凉州三明"
+        },
+        {
+          "targetId": "wang_fu_eunuch",
+          "kind": "ally",
+          "label": "外将结阉：附结王甫同陷勃海王刘悝"
+        },
+        {
+          "targetId": "yang_qiu_sili",
+          "kind": "rival",
+          "label": "收案饮鸩：179年被阳球收下狱饮鸩自尽"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b11",
+        "tj_v054_b04",
+        "tj_v054_b05",
+        "tj_v054_b06",
+        "tj_v054_b08",
+        "tj_v055_b02",
+        "tj_v055_b03",
+        "tj_v056_b01",
+        "tj_v056_b02",
+        "tj_v056_b04",
+        "tj_v056_b06",
+        "tj_v057_b01",
+        "tj_v057_b02",
+        "tj_v057_b08",
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "tanshihuai",
+      "canonicalName": "檀石槐",
+      "surname": "",
+      "givenName": "檀石槐",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "xianbei",
+      "factionLabel": "鲜卑 · 统一大人（156立庭弹汗山 · 控地万四千里 · 177破汉三将 · 181卒）",
+      "activeSpan": "公元137—181（鲜卑投鹿侯之子，156立庭弹汗山统三部称雄漠北，177破汉三万骑）",
+      "roles": [
+        "鲜卑部落联盟初代共主（156年立庭弹汗山尽据匈奴故地，分东中西三部）",
+        "屡拒桓帝封王和亲，177年大破夏育田晏臧旻三路汉军，181年卒后鲜卑复分崩者"
+      ],
+      "activeVolumes": [
+        53,
+        55,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "檀石槐"
+      ],
+      "summary": "鲜卑部落大人。年十四五即勇健有智略，永寿二年（156）立庭于高柳北弹汗山歠仇水上，东西万四千里，尽据北匈奴故地而分东、中、西三部各置大人统领。延熹九年（166）拒桓帝印绶封王，联南匈奴、乌桓频寇缘边九郡；熹平六年（177）大破汉将夏育、田晏、臧旻三万骑。光和四年（181）病死年四十五，子和连立而部落渐衰。",
+      "clan": {
+        "surname": "鲜卑宇文/投鹿侯部",
+        "lineage": "鲜卑共主 · 弹汗山王庭",
+        "father": "投鹿侯",
+        "children": [
+          "和连"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_ying",
+          "kind": "rival",
+          "label": "北疆初抗：156年刚立庭寇云中，遭度辽将军李膺震慑"
+        },
+        {
+          "targetId": "zhang_huan",
+          "kind": "rival",
+          "label": "九郡对峙：166年寇边遭张奂抚降南匈奴乌桓二十万隔离之"
+        },
+        {
+          "targetId": "xia_yu",
+          "kind": "rival",
+          "label": "代北破汉：177年遣三部大人大破夏育田晏臧旻三万汉军"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v053_b11",
+        "tj_v055_b06",
+        "tj_v057_b06",
+        "tj_v058_b01"
+      ]
+    },
+    {
+      "id": "qiuliju",
+      "canonicalName": "丘力居",
+      "surname": "",
+      "givenName": "丘力居",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉塞北 · 辽西乌桓大人（168称王 · 187联张纯张举叛掠幽冀）",
+      "activeSpan": "？—公元190年代（辽西乌桓大人，168自称王五千余落，187联张纯叛乱）",
+      "roles": [
+        "辽西乌桓首领（建宁元年称王拥众五千余落，187年联渔阳张纯、张举攻掠幽冀青徐四州）"
+      ],
+      "activeVolumes": [
+        56,
+        58
+      ],
+      "autoMatchForms": [
+        "丘力居"
+      ],
+      "summary": "辽西乌桓部落大人。建宁元年（168）与上谷难楼等并称王，丘力居拥众五千余落雄踞辽西。中平四年（187）与故中山相张纯、故泰山太守张举合兵反叛，杀护乌桓校尉公綦稠、右北平太守刘政等，攻掠蓟中屯肥如，对抗公孙瓒至汉末。",
+      "clan": {
+        "surname": "乌桓部",
+        "lineage": "辽西乌桓大人",
+        "father": "",
+        "children": [
+          "楼班"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_chun_yuyang",
+          "kind": "ally",
+          "label": "联兵叛汉：187年合张纯张举杀辽东属国校尉掠四州"
+        },
+        {
+          "targetId": "zhang_ju_yuyang",
+          "kind": "ally",
+          "label": "共推称帝：187年拥张举称天子，连破蓟中"
+        },
+        {
+          "targetId": "gongsun_zan",
+          "kind": "rival",
+          "label": "辽西交锋：187年与公孙瓒乌桓突骑转战幽州"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b03",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "xia_yu",
+      "canonicalName": "夏育",
+      "surname": "夏",
+      "givenName": "育",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 北地太守 / 护乌桓校尉（169破羌 · 177伐鲜卑惨败 · 184被围狐槃）",
+      "activeSpan": "？—公元184后（169破东羌，174破鲜卑拜护乌桓校尉，177伐鲜卑大败，184被围狐槃）",
+      "roles": [
+        "边塞将领（174年以北地太守破鲜卑，177年主议三路伐鲜卑于代北惨败，184年屯凉州狐槃被盖勋救出）"
+      ],
+      "activeVolumes": [
+        56,
+        57,
+        58
+      ],
+      "autoMatchForms": [
+        "夏育"
+      ],
+      "summary": "东汉边将。建宁二年（169）从段颎破东羌有功，熹平三年（174）以北地太守破鲜卑迁护乌桓校尉；六年（177）上疏力请大征鲜卑，遂与田晏、臧旻各将万骑出塞，遭檀石槐大破几尽没，下狱赎庶人。中平元年（184）复起屯畜官被叛羌围于狐槃，赖盖勋力战救出。",
+      "clan": {
+        "surname": "夏氏",
+        "lineage": "护乌桓校尉",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tian_yan",
+          "kind": "colleague",
+          "label": "三路惨败：177年与田晏、臧旻分三道伐鲜卑同遭大败"
+        },
+        {
+          "targetId": "zang_min",
+          "kind": "colleague",
+          "label": "同军出塞：177年合兵三万出高柳塞大败而还"
+        },
+        {
+          "targetId": "tanshihuai",
+          "kind": "rival",
+          "label": "塞外大败：177年为檀石槐三部鲜卑大破，十丧七八"
+        },
+        {
+          "targetId": "gai_xun",
+          "kind": "ally",
+          "label": "狐槃得救：184年被叛羌围于狐槃，赖盖勋死战驰救"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b04",
+        "tj_v057_b03",
+        "tj_v057_b06",
+        "tj_v058_b06"
+      ]
+    },
+    {
+      "id": "tian_yan",
+      "canonicalName": "田晏",
+      "surname": "田",
+      "givenName": "晏",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 护羌校尉 / 破鲜卑中郎将（169破羌 · 177伐鲜卑大败）",
+      "activeSpan": "？—公元177后（169从段颎灭东羌，177任破鲜卑中郎将出云中大败）",
+      "roles": [
+        "边将（169年与夏育并佐段颎破灭东羌，177年为破鲜卑中郎将出云中大败下狱）"
+      ],
+      "activeVolumes": [
+        56,
+        57
+      ],
+      "autoMatchForms": [
+        "田晏"
+      ],
+      "summary": "东汉边将。建宁二年（169）与夏育同在段颎麾下破灭东羌；熹平六年（177）虽坐罪被论，王甫为求将功仍令任破鲜卑中郎将与夏育、臧旻三路出塞伐鲜卑，于代北惨败狼狈逃还，槛车征下狱。",
+      "clan": {
+        "surname": "田氏",
+        "lineage": "破鲜卑中郎将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "duan_jiong",
+          "kind": "colleague",
+          "label": "西羌旧将：169年从段颎于凡亭山射虎谷灭东羌"
+        },
+        {
+          "targetId": "xia_yu",
+          "kind": "colleague",
+          "label": "三路出塞：177年同夏育臧旻伐鲜卑大败"
+        },
+        {
+          "targetId": "zang_min",
+          "kind": "colleague",
+          "label": "同军失利：177年出云中败还下狱"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v056_b04",
+        "tj_v057_b06"
+      ]
+    },
+    {
+      "id": "zang_min",
+      "canonicalName": "臧旻",
+      "surname": "臧",
+      "givenName": "旻",
+      "courtesyName": "仲山",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉 · 扬州刺史 / 使匈奴中郎将（广陵射阳人 · 174平许生 · 177伐鲜卑败）",
+      "activeSpan": "？—公元177后（广陵射阳人，臧洪之父，174合孙坚斩许生，177出雁门伐鲜卑大败）",
+      "roles": [
+        "扬州刺史兼使匈奴中郎将（172—174年统军合孙坚平会稽许生，177年出雁门伐鲜卑败还，亦东汉末义士臧洪之父）"
+      ],
+      "activeVolumes": [
+        57
+      ],
+      "autoMatchForms": [
+        "臧旻"
+      ],
+      "summary": "广陵射阳人，字仲山，义士臧洪之父。熹平元年（172）会稽妖贼许生称阳明皇帝反，旻以扬州刺史与吴郡司马孙坚等合击，三年（174）十一月斩许生平定江东。六年（177）迁使匈奴中郎将，将南单于兵出雁门同夏育、田晏伐鲜卑大败下狱赎罪。",
+      "clan": {
+        "surname": "臧氏（广陵射阳人）",
+        "lineage": "射阳臧氏 · 使匈奴中郎将",
+        "father": "",
+        "children": [
+          "臧洪"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "sun_jian",
+          "kind": "colleague",
+          "label": "合斩许生：174年共破斩会稽许生"
+        },
+        {
+          "targetId": "xia_yu",
+          "kind": "colleague",
+          "label": "三路同败：177年出雁门配合夏育田晏讨鲜卑大败"
+        },
+        {
+          "targetId": "tian_yan",
+          "kind": "colleague",
+          "label": "同军下狱：177年塞外惨败后同槛车征下狱"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v057_b01",
+        "tj_v057_b03",
+        "tj_v057_b06"
+      ]
+    },
+    {
+      "id": "zhang_jue",
+      "canonicalName": "张角",
+      "surname": "张",
+      "givenName": "角",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huangjin",
+      "factionLabel": "黄巾军 · 太平道大贤良师 / 天公将军（巨鹿人 · 184黄巾起义领袖）",
+      "activeSpan": "？—公元184（巨鹿人，创太平道，184年发动黄巾起义，同年病死广宗）",
+      "roles": [
+        "太平道创始人兼黄巾起义最高领袖（号大贤良师、天公将军，以「苍天已死，黄天当立」遍传八州三十六方）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "张角"
+      ],
+      "aliases": [
+        {
+          "name": "天公将军",
+          "kind": "title_name",
+          "note": "中平元年二月起义自称天公将军，弟张宝、张梁称地公、人公将军"
+        }
+      ],
+      "summary": "巨鹿人，奉黄老道自称「大贤良师」，托《太平清领书》以符水咒说治病，十余年间徒众数十万遍布八州，置三十六方，以「苍天已死，黄天当立，岁在甲子，天下大吉」约于184年三月内外俱起。因弟子唐周告变、马元义车裂，乃于二月提前全面举事，自称天公将军。败卢植之围、却董卓，然秋病卒于广宗，十月皇甫嵩破广宗剖棺戮其尸。",
+      "clan": {
+        "surname": "张氏（巨鹿人）",
+        "lineage": "巨鹿张氏 · 太平道大贤良师",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_bao_huangjin",
+          "kind": "kin",
+          "label": "兄弟：二弟张宝称地公将军"
+        },
+        {
+          "targetId": "zhang_liang_huangjin",
+          "kind": "kin",
+          "label": "兄弟：三弟张梁称人公将军"
+        },
+        {
+          "targetId": "huangfu_song",
+          "kind": "rival",
+          "label": "广宗覆灭：184年冬皇甫嵩克广宗斩张梁并剖棺戮角尸"
+        },
+        {
+          "targetId": "lu_zhi",
+          "kind": "rival",
+          "label": "广宗围战：184年被卢植击退围困于广宗"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b03",
+        "tj_v058_b04",
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "zhang_bao_huangjin",
+      "canonicalName": "张宝（黄巾）",
+      "surname": "张",
+      "givenName": "宝",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huangjin",
+      "factionLabel": "黄巾军 · 地公将军（巨鹿人 · 张角弟 · 184下曲阳败死）",
+      "activeSpan": "？—公元184（巨鹿人，张角二弟，184年称地公将军，十一月于下曲阳败死）",
+      "roles": [
+        "黄巾起义核心统帅之一（张角二弟，自称地公将军，184年十一月于下曲阳为皇甫嵩破斩）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "地公将军"
+      ],
+      "summary": "巨鹿人，张角之弟。中平元年（184）二月随兄发动黄巾起义，自称「地公将军」。十月兄张角死、弟张梁于广宗战没后，十一月皇甫嵩合巨鹿太守郭典进围张宝于下曲阳，斩宝及俘斩十余万人，筑京观于城南，河北黄巾主力遂尽。",
+      "clan": {
+        "surname": "张氏（巨鹿人）",
+        "lineage": "巨鹿张氏 · 地公将军",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_jue",
+          "kind": "kin",
+          "label": "兄弟：长兄张角（天公将军）"
+        },
+        {
+          "targetId": "zhang_liang_huangjin",
+          "kind": "kin",
+          "label": "兄弟：弟张梁（人公将军）"
+        },
+        {
+          "targetId": "huangfu_song",
+          "kind": "rival",
+          "label": "下曲阳败死：184年十一月于下曲阳被皇甫嵩击斩"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b04",
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "zhang_liang_huangjin",
+      "canonicalName": "张梁（黄巾）",
+      "surname": "张",
+      "givenName": "梁",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huangjin",
+      "factionLabel": "黄巾军 · 人公将军（巨鹿人 · 张角弟 · 184广宗战死）",
+      "activeSpan": "？—公元184（巨鹿人，张角三弟，184年称人公将军，十月于广宗战死）",
+      "roles": [
+        "黄巾起义核心统帅之一（张角三弟，自称人公将军，184年十月于广宗与皇甫嵩激战死）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "人公将军"
+      ],
+      "summary": "巨鹿人，张角幼弟。中平元年（184）二月起义自称「人公将军」，与兄角共据冀州广宗，曾击却董卓。十月皇甫嵩接管军权与梁相持，乘黄巾懈怠夜勒兵鸡鸣驰袭其阵，战至晡时大破斩梁，士卒赴河死者五万余人。",
+      "clan": {
+        "surname": "张氏（巨鹿人）",
+        "lineage": "巨鹿张氏 · 人公将军",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_jue",
+          "kind": "kin",
+          "label": "兄弟：长兄张角（天公将军）"
+        },
+        {
+          "targetId": "zhang_bao_huangjin",
+          "kind": "kin",
+          "label": "兄弟：兄张宝（地公将军）"
+        },
+        {
+          "targetId": "huangfu_song",
+          "kind": "rival",
+          "label": "广宗阵殁：184年十月在广宗为皇甫嵩夜袭破斩"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b04",
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "bo_cai",
+      "canonicalName": "波才",
+      "surname": "波",
+      "givenName": "才",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huangjin",
+      "factionLabel": "黄巾军 · 颍川渠帅（184初败朱儁 · 长社败于皇甫嵩曹操）",
+      "activeSpan": "？—公元184（颍川黄巾渠帅，184年春大败朱儁，五月于长社阳翟为皇甫嵩曹操破）",
+      "roles": [
+        "颍川黄巾主帅（中平元年四月大破朱儁并围皇甫嵩于长社，五月因依草结营被嵩火攻合曹操军破灭）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "波才"
+      ],
+      "summary": "颍川黄巾渠帅。中平元年（184）四月率众大败右中郎将朱儁，乘胜围困皇甫嵩于长社。波才军依草结营，五月遇大风，皇甫嵩乃令军士束炬登城纵火呼噪，适骑都尉曹操率援兵至，遂与嵩、儁内外夹击大破才，复追破于阳翟，才败走寻灭。",
+      "clan": {
+        "surname": "波氏",
+        "lineage": "颍川黄巾渠帅",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huangfu_song",
+          "kind": "rival",
+          "label": "长社火攻：184年五月被皇甫嵩火攻破营大溃"
+        },
+        {
+          "targetId": "cao_cao",
+          "kind": "rival",
+          "label": "长社夹击：遭曹操援军与嵩儁合击惨败"
+        },
+        {
+          "targetId": "zhu_jun",
+          "kind": "rival",
+          "label": "先胜后败：初破朱儁，终为儁嵩操联合击溃"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b05"
+      ]
+    },
+    {
+      "id": "zhang_mancheng",
+      "canonicalName": "张曼成",
+      "surname": "张",
+      "givenName": "曼成",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huangjin",
+      "factionLabel": "黄巾军 · 南阳渠帅 / 神上使（184杀褚贡 · 为秦颉斩）",
+      "activeSpan": "？—公元184（南阳黄巾渠帅，号神上使，184年杀南阳太守褚贡，六月为秦颉斩）",
+      "roles": [
+        "南阳黄巾首任统帅（自号「神上使」，三月杀南阳太守褚贡屯宛下百余日，六月为新太守秦颉击斩）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "张曼成"
+      ],
+      "summary": "南阳黄巾起义军首领，号「神上使」。中平元年（184）三月聚众数万攻杀南阳太守褚贡，进屯宛城下百余日。六月新任南阳太守秦颉发兵击斩之；其余部复推赵弘、韩忠、孙夏相继据宛城抗汉。",
+      "clan": {
+        "surname": "张氏",
+        "lineage": "南阳黄巾渠帅",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qin_jie",
+          "kind": "rival",
+          "label": "宛下败斩：184年六月为南阳太守秦颉击斩"
+        },
+        {
+          "targetId": "zhang_jue",
+          "kind": "ally",
+          "label": "南北呼应：响应太平道在南阳起义"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b04",
+        "tj_v058_b06"
+      ]
+    },
+    {
+      "id": "zhang_yan_heishan",
+      "canonicalName": "张燕（褚飞燕）",
+      "surname": "张",
+      "givenName": "燕",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉太行 · 黑山贼帅 / 平难中郎将（常山真定人 · 185聚众百万降拜中郎将）",
+      "activeSpan": "？—公元205后（常山真定人，本姓褚名燕号飞燕，185继张牛角统黑山众百万拜中郎将）",
+      "roles": [
+        "太行山「黑山军」共主（本名褚燕号飞燕，185年受张牛角遗命统合河北山贼百万众，受朝廷拜平难中郎将）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "褚飞燕",
+        "张牛角",
+        "张燕"
+      ],
+      "aliases": [
+        {
+          "name": "褚飞燕",
+          "kind": "alternate_record",
+          "note": "本姓褚名燕，以剽轻矫捷号飞燕，嗣张牛角遂改姓张"
+        }
+      ],
+      "summary": "常山真定人，本姓褚名燕，骠悍捷疾，军中号「飞燕」。黄巾败后与博陵张牛角聚众起兵太行山间，牛角中箭临终命诸将共奉燕，遂改姓张；联合诸山贼众号百万，称「黑山贼」，东汉不能制。中平二年（185）燕遣使归款，诏拜平难中郎将领河北诸山谷事，遂为汉末河北重要武装。",
+      "clan": {
+        "surname": "褚氏 / 张氏（常山真定人）",
+        "lineage": "黑山军帅 · 平难中郎将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_jue",
+          "kind": "ally",
+          "label": "余部合流：黄巾主力败后吸收散亡聚为黑山百万众"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b07"
+      ]
+    },
+    {
+      "id": "beigong_boyu",
+      "canonicalName": "北宫伯玉",
+      "surname": "北宫",
+      "givenName": "伯玉",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉凉州 · 湟中义从胡首领（184起兵凉州 · 187被韩遂杀）",
+      "activeSpan": "？—公元187（湟中义从胡，184年与李文侯起兵凉州推边章韩遂，187年被韩遂杀）",
+      "roles": [
+        "凉州大乱发难首领（184年率湟中义从胡杀护羌校尉泠征及金城太守陈懿，拥边章韩遂寇三辅）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "北宫伯玉"
+      ],
+      "summary": "湟中义从胡人。中平元年（184）冬因凉州征役酷急，与李文侯聚义从胡起兵，推为主将，杀护羌校尉泠征及金城太守陈懿，复胁劫金城名士边章、韩遂共掌军事，率数万骑直逼三辅。四年（187）内讧，为韩遂所杀。",
+      "clan": {
+        "surname": "北宫氏（湟中义从胡）",
+        "lineage": "湟中义从胡统帅",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_sui",
+          "kind": "rival",
+          "label": "由合转杀：184年劫推韩遂为主，187年竟被韩遂所杀"
+        },
+        {
+          "targetId": "bian_zhang",
+          "kind": "ally",
+          "label": "凉州起兵：184年劫拥边章共同攻掠关陇"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b06",
+        "tj_v058_b07",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "bian_zhang",
+      "canonicalName": "边章",
+      "surname": "边",
+      "givenName": "章",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉凉州 · 叛军首领（金城人 · 184—187合韩遂北宫伯玉寇三辅）",
+      "activeSpan": "？—公元187（金城人，本名允，184年被北宫伯玉劫推为主，187年被韩遂杀或病死）",
+      "roles": [
+        "凉州叛军统帅（金城名士，184—187年与韩遂北宫伯玉连兵十余万攻三辅、拒张温董卓）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "边章"
+      ],
+      "summary": "金城人，本名允，为凉州督军从事而素负名望。中平元年（184）冬北宫伯玉叛乱，劫边章与韩遂共领军政，遂联羌胡十余万寇三辅、逼园陵；二年（185）于美阳、榆中与张温、董卓、周慎激战。四年（187）为韩遂所杀。",
+      "clan": {
+        "surname": "边氏（金城人）",
+        "lineage": "金城边氏 · 凉州叛军帅",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_sui",
+          "kind": "rival",
+          "label": "并帅终害：与韩遂共统凉州叛军，187年被遂所杀"
+        },
+        {
+          "targetId": "beigong_boyu",
+          "kind": "ally",
+          "label": "起事同盟：184年受北宫伯玉推拥共抗东汉"
+        },
+        {
+          "targetId": "zhang_wen_sikong",
+          "kind": "rival",
+          "label": "美阳交锋：185年与张温董卓对阵于美阳"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b06",
+        "tj_v058_b07",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "han_sui",
+      "canonicalName": "韩遂",
+      "surname": "韩",
+      "givenName": "遂",
+      "courtesyName": "文约",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉凉州 · 叛军首领（金城人 · 184起兵 · 187杀边章北宫伯玉推王国）",
+      "activeSpan": "？—公元215（金城人，本名约，184起兵凉州，187杀边章等推王国为主，纵横关陇三十余年）",
+      "roles": [
+        "凉州长期割据枭雄（184年被劫为主帅，187年杀边章、北宫伯玉兼并其众，合马腾推王国围陈仓）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "韩遂",
+        "韩文约"
+      ],
+      "aliases": [
+        {
+          "name": "韩文约",
+          "kind": "courtesy",
+          "note": "字文约，金城人，本名约"
+        }
+      ],
+      "summary": "金城人，本名约，字文约，少著名西州。中平元年（184）冬为北宫伯玉劫与边章共举兵反，二年（185）于榆中败退荡寇将军周慎。四年（187）杀边章及北宫伯玉、李文侯兼统全军，进围陇西破杀凉州刺史耿鄙、汉阳太守傅燮，复与马腾共推王国为主寇三辅，割据凉州三十余载。",
+      "clan": {
+        "surname": "韩氏（金城人）",
+        "lineage": "金城韩氏 · 凉州首领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "bian_zhang",
+          "kind": "rival",
+          "label": "并帅吞并：187年杀边章并其部众"
+        },
+        {
+          "targetId": "beigong_boyu",
+          "kind": "rival",
+          "label": "除盟独专：187年杀北宫伯玉兼领义从胡"
+        },
+        {
+          "targetId": "ma_teng",
+          "kind": "ally",
+          "label": "凉州合兵：187年与马腾合推王国围攻汉阳三辅"
+        },
+        {
+          "targetId": "wang_guo_liangzhou",
+          "kind": "ally",
+          "label": "共推为主：187年推狄道王国为主寇掠关中"
+        },
+        {
+          "targetId": "fu_xie",
+          "kind": "rival",
+          "label": "围斩忠守：187年率众围汉阳致傅燮力战殉国"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b06",
+        "tj_v058_b07",
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "wang_guo_liangzhou",
+      "canonicalName": "王国（东汉）",
+      "surname": "王",
+      "givenName": "国",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉凉州 · 叛军主帅（陇西狄道人 · 187被韩遂马腾推为主寇三辅）",
+      "activeSpan": "？—公元189（陇西狄道人，187年为韩遂马腾推为主，率十余万围陈仓）",
+      "roles": [
+        "凉州叛军共主（中平四年耿鄙既死，狄道人王国被韩遂、马腾共推为主号「合众将军」寇掠三辅）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "狄道人王国"
+      ],
+      "summary": "陇西狄道人。中平四年（187）凉州刺史耿鄙遇害后，王国聚集羌胡兵众与韩遂、马腾合流，被共推为主，自称「合众将军」，寇掠三辅、进围陈仓，震动关中。",
+      "clan": {
+        "surname": "王氏（陇西狄道人）",
+        "lineage": "狄道王氏 · 合众将军",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "han_sui",
+          "kind": "ally",
+          "label": "推拥为主：187年受韩遂共推统领凉州联军"
+        },
+        {
+          "targetId": "ma_teng",
+          "kind": "ally",
+          "label": "凉州同盟：187年与马腾合军寇三辅"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "ma_teng",
+      "canonicalName": "马腾",
+      "surname": "马",
+      "givenName": "腾",
+      "courtesyName": "寿成",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉凉州 · 司马 / 叛军首领（扶风茂陵人 · 马援后裔 · 187起兵合韩遂）",
+      "activeSpan": "？—公元212（扶风茂陵人，马援后裔，187为耿鄙司马反与韩遂合）",
+      "roles": [
+        "马援后裔、马超之父（本任凉州刺史耿鄙司马，187年耿鄙兵变死后合韩遂推王国叛乱）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "马腾",
+        "马寿成"
+      ],
+      "aliases": [
+        {
+          "name": "马寿成",
+          "kind": "courtesy",
+          "note": "字寿成，扶风茂陵人，马援之后、马超之父"
+        }
+      ],
+      "summary": "扶风茂陵人，字寿成，伏波将军马援之后，少贫贩薪而身长八尺余、有羌血统。中平四年（187）从凉州刺史耿鄙为军司马讨韩遂，鄙于狄道遇害后，腾遂率部众起兵与韩遂合流，共推王国为主寇掠三辅，此后雄踞关陇。",
+      "clan": {
+        "surname": "马氏（扶风茂陵人）",
+        "lineage": "茂陵马氏 · 马援后裔",
+        "father": "马平",
+        "children": [
+          "马超"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "ma_yuan",
+          "kind": "kin",
+          "label": "远祖：东汉伏波将军马援后裔"
+        },
+        {
+          "targetId": "han_sui",
+          "kind": "ally",
+          "label": "关陇同盟：187年合流并长期与韩遂结盟兼并"
+        },
+        {
+          "targetId": "wang_guo_liangzhou",
+          "kind": "ally",
+          "label": "共推为主：187年与韩遂推王国为合众将军"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "zhang_chun_yuyang",
+      "canonicalName": "张纯（渔阳）",
+      "surname": "张",
+      "givenName": "纯",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉幽州 · 故中山相 / 弥天将军安定王（渔阳人 · 187联丘力居叛）",
+      "activeSpan": "？—公元189（渔阳人，故中山相，187年因不被张温辟用而联张举丘力居反）",
+      "roles": [
+        "幽州叛军首领（故中山相，怨张温不用而用公孙瓒，187年联张举、丘力居叛，自号弥天将军安定王）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "安定王张纯"
+      ],
+      "aliases": [
+        {
+          "name": "弥天将军",
+          "kind": "title_name",
+          "note": "187年幽州叛乱自号弥天将军安定王，与东汉初礼制大司空张纯同名异人"
+        }
+      ],
+      "summary": "渔阳人，故中山相。中平四年（187）张温征乌桓突骑而不辟纯，反辟同郡涿令公孙瓒，纯大怒；遂与故泰山太守张举说辽西乌桓大人丘力居等齐反，劫略蓟中，杀护乌桓校尉公綦稠、右北平太守刘政，拥张举为天子而自号「弥天将军、安定王」，掠幽冀青徐四州。",
+      "clan": {
+        "surname": "张氏（渔阳人）",
+        "lineage": "渔阳张氏 · 弥天将军安定王",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_ju_yuyang",
+          "kind": "ally",
+          "label": "共举叛旗：187年拥张举称天子而自号弥天将军安定王"
+        },
+        {
+          "targetId": "qiuliju",
+          "kind": "ally",
+          "label": "乌桓助兵：结辽西乌桓丘力居大掠幽冀青徐"
+        },
+        {
+          "targetId": "gongsun_zan",
+          "kind": "rival",
+          "label": "怨妒交兵：怨张温用瓒不用己而起兵，旋与瓒交战"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b09"
+      ]
+    },
+    {
+      "id": "zhang_ju_yuyang",
+      "canonicalName": "张举",
+      "surname": "张",
+      "givenName": "举",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "donghan",
+      "factionLabel": "东汉幽州 · 故泰山太守 / 僭称天子（渔阳人 · 187与张纯丘力居反）",
+      "activeSpan": "？—公元189（渔阳人，故泰山太守，187年与张纯、丘力居反屯肥如称天子）",
+      "roles": [
+        "幽州叛乱僭号天子者（故泰山太守，187年与张纯、丘力居攻掠幽冀，屯肥如称天子并传书州郡告灵帝当避位）"
+      ],
+      "activeVolumes": [
+        58
+      ],
+      "autoMatchForms": [
+        "张举"
+      ],
+      "summary": "渔阳人，故泰山太守。中平四年（187）与同乡张纯及辽西乌桓丘力居合众十余万起兵幽州，连杀汉郡守校尉，进屯肥如而自称天子，传书州郡斥汉运已尽，促灵帝避位，遂使东汉北疆大乱数岁。",
+      "clan": {
+        "surname": "张氏（渔阳人）",
+        "lineage": "渔阳张氏 · 故泰山太守",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhang_chun_yuyang",
+          "kind": "ally",
+          "label": "渔阳同叛：187年与张纯共反，受推称天子"
+        },
+        {
+          "targetId": "qiuliju",
+          "kind": "ally",
+          "label": "胡汉联合：借乌桓丘力居骑兵横行蓟中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v058_b09"
       ]
     }
   ]

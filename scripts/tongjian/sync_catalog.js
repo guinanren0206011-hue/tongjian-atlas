@@ -69,6 +69,8 @@ const FACTION_TINTS = Object.freeze({
   donghan: '#a4432c',
   chengjia: '#b89830',
   weixiao: '#6b7d47',
+  xianbei: '#7c6345',
+  huangjin: '#c49a2a',
 });
 
 const CN_DIGITS = Object.freeze(['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']);

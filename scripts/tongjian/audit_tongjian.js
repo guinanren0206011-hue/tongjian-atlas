@@ -2681,7 +2681,7 @@ function main() {
       0,
       'Vol 19 -119 (tj_v019_b08 Mobei campaign) must not draw permanent north-of-Great-Wall annexation polygons'
     );
-    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]) {
+    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]) {
       const vb = liveVolumes.find((v) => v.spec.volume === volNum).data.beats;
       for (const beat of vb) {
         assert.strictEqual(
@@ -2922,6 +2922,23 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('公孙述（蜀）'), 'chengjia');
     assert.strictEqual(Faction.normalizeFactionId('成家'), 'chengjia');
     assert.strictEqual(Faction.normalizeFactionId('隗嚣'), 'weixiao');
+    assert.strictEqual(Faction.normalizeFactionId('鲜卑'), 'xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('鲜卑（檀石槐）'), 'xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('黄巾军'), 'huangjin');
+    assert.strictEqual(Faction.normalizeFactionId('太平道'), 'huangjin');
+    const v58b09 = renderBeatTags(beatById.get('tj_v058_b09'), personById);
+    assert(
+      v58b09.tags.some((t) => t.id === 'zhang_chun_yuyang' && t.surface === '张纯'),
+      'tj_v058_b09 张纯 must map to zhang_chun_yuyang (not early Eastern Han zhang_chun)'
+    );
+    assert(
+      !v58b09.tags.some((t) => t.id === 'zhang_chun'),
+      'tj_v058_b09 must NOT mislink 张纯 to early Eastern Han zhang_chun'
+    );
+    assert(
+      !v58b09.tags.some((t) => t.id === 'ren_shang'),
+      'tj_v058_b09 任尚书 must NOT mislink to ren_shang'
+    );
     const qin220 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -220 });
     assert(qin220.some((m) => m.isCurrent && m.name.includes('始皇帝')), 'Qin -220 must highlight 秦始皇帝');
     const qin208 = Faction.buildGenealogyTimeline({ genealogyKey: 'qin_state', currentYear: -208 });
@@ -3404,7 +3421,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 4-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 52-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 4-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 58-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {
