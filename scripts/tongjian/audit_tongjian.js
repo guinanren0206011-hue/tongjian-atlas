@@ -2681,7 +2681,7 @@ function main() {
       0,
       'Vol 19 -119 (tj_v019_b08 Mobei campaign) must not draw permanent north-of-Great-Wall annexation polygons'
     );
-    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]) {
+    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]) {
       const vb = liveVolumes.find((v) => v.spec.volume === volNum).data.beats;
       for (const beat of vb) {
         assert.strictEqual(
@@ -3178,7 +3178,233 @@ function main() {
       'stamp_asset_versions.js source must not reference catalog_en_meta.json'
     );
 
-    return 'XSS + Pure-Chinese About + Chinese Search bridge + Zero-Config Stamping + 3-Shard Routing + Xiongnu/Minyue Genealogy + Unit 0 & 16-Vol regressions';
+    // Scheme A: Off-Map Border Portal geometry, great-circle distance, camera clamping & full-corpus invariant
+    assert(
+      Overlay.MAP_SAFE_BOUNDS &&
+        Overlay.MAP_TERRAIN_BOUNDS &&
+        Overlay.MAP_SAFE_BOUNDS.minX > Overlay.MAP_TERRAIN_BOUNDS.minX &&
+        Overlay.MAP_SAFE_BOUNDS.maxX < Overlay.MAP_TERRAIN_BOUNDS.maxX &&
+        Overlay.MAP_SAFE_BOUNDS.minY > Overlay.MAP_TERRAIN_BOUNDS.minY &&
+        Overlay.MAP_SAFE_BOUNDS.maxY < Overlay.MAP_TERRAIN_BOUNDS.maxY,
+      'MAP_SAFE_BOUNDS must sit strictly inside MAP_TERRAIN_BOUNDS'
+    );
+    assert.strictEqual(Overlay.isPointInMapSafeBounds([500, 350]), true);
+    assert.strictEqual(Overlay.isPointInMapSafeBounds([-48, 350]), true);
+    assert.strictEqual(Overlay.isPointInMapSafeBounds([-48.1, 350]), false);
+    assert.strictEqual(Overlay.isPointInMapSafeBounds([1048.1, 350]), false);
+    assert.strictEqual(Overlay.isPointInMapSafeBounds([500, -12.1]), false);
+    assert.strictEqual(Overlay.isPointInMapSafeBounds([500, 712.1]), false);
+
+    assert.deepStrictEqual(Overlay.clampPointToMapSafeBounds([-120, 300]), {
+      x: Overlay.MAP_SAFE_BOUNDS.minX,
+      y: 300,
+      clamped: true,
+      side: 'west',
+    });
+    assert.deepStrictEqual(Overlay.clampPointToMapSafeBounds([1120, 300]), {
+      x: Overlay.MAP_SAFE_BOUNDS.maxX,
+      y: 300,
+      clamped: true,
+      side: 'east',
+    });
+    assert.deepStrictEqual(Overlay.clampPointToMapSafeBounds([500, -60]), {
+      x: 500,
+      y: Overlay.MAP_SAFE_BOUNDS.minY,
+      clamped: true,
+      side: 'north',
+    });
+    assert.deepStrictEqual(Overlay.clampPointToMapSafeBounds([500, 760]), {
+      x: 500,
+      y: Overlay.MAP_SAFE_BOUNDS.maxY,
+      clamped: true,
+      side: 'south',
+    });
+    assert.strictEqual(Overlay.clampPointToMapSafeBounds([500, 350]).clamped, false);
+
+    const clipIn = Overlay.clipSegmentToMapSafeBounds([200, 300], [400, 350]);
+    assert.strictEqual(clipIn.clipped, false);
+    assert.strictEqual(clipIn.bothOutside, false);
+
+    const clipWest = Overlay.clipSegmentToMapSafeBounds([200, 300], [-200, 300]);
+    assert.strictEqual(clipWest.clipped, true);
+    assert.strictEqual(clipWest.toOutside, true);
+    assert.strictEqual(clipWest.fromOutside, false);
+    assert.strictEqual(clipWest.side, 'west');
+    assert(Math.abs(clipWest.x - Overlay.MAP_SAFE_BOUNDS.minX) < 1e-6);
+    assert(Math.abs(clipWest.y - 300) < 1e-6);
+
+    const clipOutIn = Overlay.clipSegmentToMapSafeBounds([1150, 300], [800, 300]);
+    assert.strictEqual(clipOutIn.clipped, true);
+    assert.strictEqual(clipOutIn.fromOutside, true);
+    assert.strictEqual(clipOutIn.toOutside, false);
+    assert.strictEqual(clipOutIn.side, 'east');
+    assert(Math.abs(clipOutIn.x - Overlay.MAP_SAFE_BOUNDS.maxX) < 1e-6);
+
+    const clipBothOut = Overlay.clipSegmentToMapSafeBounds([-100, 300], [-280, 400]);
+    assert.strictEqual(clipBothOut.bothOutside, true);
+    assert.strictEqual(clipBothOut.side, 'west');
+
+    const kmQiuciToGulf = Overlay.haversineKm([82.96, 41.72], [47.82, 30.5]);
+    assert(kmQiuciToGulf > 3000 && kmQiuciToGulf < 3800, `Unexpected haversineKm: ${kmQiuciToGulf}`);
+
+    const exitGeom = Overlay.buildClippedExitArrowGeometry([220, 290], [-48, 350], { bendSign: -1 });
+    assert(
+      exitGeom &&
+        exitGeom.isBorderClipped === true &&
+        exitGeom.solidPathD.startsWith('M') &&
+        exitGeom.dashPathD.startsWith('M') &&
+        Number.isFinite(exitGeom.tipAngleDeg),
+      'buildClippedExitArrowGeometry must return solid + dashed border exit path'
+    );
+
+    const clampedWestCam = Reader.clampCameraToMapTerrain({ x: -240, y: 120, w: 400, h: 250 });
+    assert.strictEqual(clampedWestCam.x, Overlay.MAP_TERRAIN_BOUNDS.minX, 'clampCameraToMapTerrain must clamp west edge');
+    const clampedEastCam = Reader.clampCameraToMapTerrain({ x: 900, y: 120, w: 400, h: 250 });
+    assert.strictEqual(
+      clampedEastCam.x,
+      Overlay.MAP_TERRAIN_BOUNDS.maxX - 400,
+      'clampCameraToMapTerrain must clamp east edge'
+    );
+    const clampedNorthCam = Reader.clampCameraToMapTerrain({ x: 200, y: -120, w: 400, h: 250 });
+    assert.strictEqual(clampedNorthCam.y, Overlay.MAP_TERRAIN_BOUNDS.minY, 'clampCameraToMapTerrain must clamp north edge');
+    const clampedWideCam = Reader.clampCameraToMapTerrain({ x: -500, y: -200, w: 1400, h: 900 });
+    assert(
+      Math.abs(clampedWideCam.x - -200) < 1e-6 && Math.abs(clampedWideCam.y - -100) < 1e-6,
+      'clampCameraToMapTerrain must center overwide/overtall cameras'
+    );
+
+    // Mock SVG DOM integration test on real tj_v048_b10 (AD 97 Gan Ying) + all off-map beats across Vols 1-52
+    const makeMockSvgDoc = () => {
+      const makeNode = (tag) => {
+        const attrs = new Map();
+        const node = {
+          tagName: tag,
+          children: [],
+          textContent: '',
+          get firstChild() {
+            return this.children[0] || null;
+          },
+          setAttribute(k, v) {
+            attrs.set(k, String(v));
+          },
+          getAttribute(k) {
+            return attrs.has(k) ? attrs.get(k) : null;
+          },
+          removeAttribute(k) {
+            attrs.delete(k);
+          },
+          appendChild(child) {
+            this.children.push(child);
+            return child;
+          },
+          removeChild(child) {
+            const idx = this.children.indexOf(child);
+            if (idx >= 0) this.children.splice(idx, 1);
+            return child;
+          },
+          querySelectorAll(sel) {
+            const cls = sel.startsWith('.') ? sel.slice(1) : null;
+            const out = [];
+            const walk = (el) => {
+              for (const ch of el.children) {
+                const cAttr = ch.getAttribute('class') || '';
+                if (cls ? cAttr.split(/\s+/).includes(cls) : ch.tagName === sel) {
+                  out.push(ch);
+                }
+                walk(ch);
+              }
+            };
+            walk(this);
+            return out;
+          },
+        };
+        return node;
+      };
+      return {
+        createElementNS(_ns, tag) {
+          return makeNode(tag);
+        },
+        createElement(tag) {
+          return makeNode(tag);
+        },
+        getElementById() {
+          return null;
+        },
+      };
+    };
+
+    const renderBeatMock = (beatObj, volBeats) => {
+      const doc = makeMockSvgDoc();
+      const overlayRoot = doc.createElement('g');
+      const baseTerritoryGroup = doc.createElement('g');
+      const defsGroup = doc.createElement('defs');
+      const patchesGroup = doc.createElement('g');
+      const arrowsGroup = doc.createElement('g');
+      const placesGroup = doc.createElement('g');
+      const summary = Overlay.renderBeatIntoGroups(beatObj, {
+        doc,
+        overlayRoot,
+        baseTerritoryGroup,
+        defsGroup,
+        patchesGroup,
+        arrowsGroup,
+        placesGroup,
+        projector: atlasProj,
+        volumeBeats: volBeats,
+        camera: { w: 720 },
+        viewportWidth: 1440,
+        baseMapObstacles: [],
+      });
+      return { summary, overlayRoot, patchesGroup, arrowsGroup, placesGroup };
+    };
+
+    const v48Beats = liveVolumes.find((v) => v.spec.volume === 48).data.beats;
+    const v48b10 = v48Beats.find((b) => b.id === 'tj_v048_b10');
+    const ganyingRender = renderBeatMock(v48b10, v48Beats);
+    assert.strictEqual(ganyingRender.summary.portalCount, 1, 'tj_v048_b10 must emit exactly 1 West Border Portal');
+    assert.strictEqual(ganyingRender.summary.arrowCount, 1, 'tj_v048_b10 must emit 1 clipped exit arrow');
+    const gyPortals = ganyingRender.placesGroup.querySelectorAll('.tj-ov-portal');
+    assert.strictEqual(gyPortals.length, 1);
+    assert.strictEqual(gyPortals[0].getAttribute('data-side'), 'west');
+    const gyKm = Number(gyPortals[0].getAttribute('data-rem-km'));
+    assert(gyKm >= 1100 && gyKm <= 1900, `tj_v048_b10 portal remaining distance expected ~1400km, got ${gyKm}`);
+    for (const offName of ['安息', '安息西界', '条支', '西海（波斯湾）', '大秦']) {
+      assert.strictEqual(
+        ganyingRender.summary.placeNodesByName.get(offName),
+        gyPortals[0],
+        `tj_v048_b10 placeNodesByName["${offName}"] must map to West Border Portal`
+      );
+    }
+    const gyClippedArrows = ganyingRender.arrowsGroup.querySelectorAll('.tj-ov-arrow-clipped');
+    assert.strictEqual(gyClippedArrows.length, 1, 'tj_v048_b10 must render 1 .tj-ov-arrow-clipped');
+    assert.strictEqual(gyClippedArrows[0].getAttribute('data-clipped-side'), 'west');
+
+    let offMapBeatsVerified = 0;
+    for (const { data: volObj } of liveVolumes) {
+      for (const b of volObj.beats || []) {
+        const hasOff = (b.places || []).some((p) => {
+          const c = p && p.resolvedCoord;
+          if (!Array.isArray(c) || c.length !== 2) return false;
+          const pt = atlasProj.toScreen(c[0], c[1]);
+          return !Overlay.isPointInMapSafeBounds(pt);
+        });
+        if (!hasOff) continue;
+        offMapBeatsVerified++;
+        const r = renderBeatMock(b, volObj.beats);
+        assert(r.summary.portalCount >= 1, `${b.id} has off-map place(s) but emitted portalCount=0`);
+        for (const placeEl of r.placesGroup.querySelectorAll('.tj-ov-place')) {
+          const sx = Number(placeEl.getAttribute('data-sx'));
+          const sy = Number(placeEl.getAttribute('data-sy'));
+          assert(
+            Overlay.isPointInMapSafeBounds([sx, sy]),
+            `${b.id} rendered floating .tj-ov-place "${placeEl.getAttribute('data-place')}" outside MAP_SAFE_BOUNDS at (${sx}, ${sy})`
+          );
+        }
+      }
+    }
+    assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
+
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 4-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 52-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

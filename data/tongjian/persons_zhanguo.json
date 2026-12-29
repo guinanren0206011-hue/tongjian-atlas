@@ -212,6 +212,21 @@
           "targetId": "liu_xiu",
           "kind": "commentary",
           "label": "卷四十臣光论：赞光武推诚待物、崇礼循吏并谨守安民平定之本，非诸雄所能及"
+        },
+        {
+          "targetId": "liu_bao_shundi",
+          "kind": "commentary",
+          "label": "史论痛惜：卷五十二臣光曰，评顺帝授大柄于顽嚚之梁冀，闇于汉成帝"
+        },
+        {
+          "targetId": "liang_ji",
+          "kind": "commentary",
+          "label": "史论贬斥：卷五十二臣光曰，指梁冀「顽嚚凶暴著于平昔，终于悖逆荡复汉室」"
+        },
+        {
+          "targetId": "huang_qiong",
+          "kind": "commentary",
+          "label": "史论出处：卷五十一臣光因樊英黄琼等论君子邦有道则仕、务实不务名"
         }
       ],
       "relatedBeatIds": [
@@ -254,7 +269,11 @@
         "tj_v040_b03",
         "tj_v040_b08"
       ],
-      "upstreamPersonKey": "simaguang"
+      "upstreamPersonKey": "simaguang",
+      "activeVolumes": [
+        51,
+        52
+      ]
     },
     {
       "id": "wei_si",

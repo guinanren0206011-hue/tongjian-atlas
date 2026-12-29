@@ -1387,6 +1387,66 @@
     });
   }
 
+  const MAP_SAFE_FALLBACK = Object.freeze({ minX: -48, maxX: 1048, minY: -12, maxY: 712 });
+  const MAP_TERRAIN_FALLBACK = Object.freeze({ minX: -80, maxX: 1080, minY: -40, maxY: 740 });
+
+  function getMapSafeBounds() {
+    if (
+      typeof window !== 'undefined' &&
+      window.TongjianOverlay &&
+      window.TongjianOverlay.MAP_SAFE_BOUNDS
+    ) {
+      return window.TongjianOverlay.MAP_SAFE_BOUNDS;
+    }
+    return MAP_SAFE_FALLBACK;
+  }
+
+  function getMapTerrainBounds() {
+    if (
+      typeof window !== 'undefined' &&
+      window.TongjianOverlay &&
+      window.TongjianOverlay.MAP_TERRAIN_BOUNDS
+    ) {
+      return window.TongjianOverlay.MAP_TERRAIN_BOUNDS;
+    }
+    return MAP_TERRAIN_FALLBACK;
+  }
+
+  function clampCameraToMapTerrain(cam, bounds) {
+    if (!cam || !Number.isFinite(cam.x) || !Number.isFinite(cam.y) || !Number.isFinite(cam.w) || !Number.isFinite(cam.h)) {
+      return cam;
+    }
+    const b = bounds || getMapTerrainBounds();
+    const maxSpanW = b.maxX - b.minX;
+    const maxSpanH = b.maxY - b.minY;
+    const x =
+      cam.w >= maxSpanW
+        ? (b.minX + b.maxX - cam.w) * 0.5
+        : Math.max(b.minX, Math.min(b.maxX - cam.w, cam.x));
+    const y =
+      cam.h >= maxSpanH
+        ? (b.minY + b.maxY - cam.h) * 0.5
+        : Math.max(b.minY, Math.min(b.maxY - cam.h, cam.y));
+    return { x, y, w: cam.w, h: cam.h };
+  }
+
+  function focusScreenPointOnMap(sx, sy, targetWidth = 260) {
+    const app = getAtlasApp();
+    if (!app || typeof app._animateCameraTo !== 'function' || !Number.isFinite(sx) || !Number.isFinite(sy)) {
+      return false;
+    }
+    const safe = getMapSafeBounds();
+    const tx = Math.max(safe.minX, Math.min(safe.maxX, sx));
+    const ty = Math.max(safe.minY, Math.min(safe.maxY, sy));
+    const aspect = typeof app._getViewportAspect === 'function' ? app._getViewportAspect() : 0.68;
+    const w = Math.max(160, Math.min(540, targetWidth));
+    const h = w * aspect;
+    const { xFrac, yFrac } = getOpenMapFocusFracs();
+    const clampedCam = clampCameraToMapTerrain({ x: tx - w * xFrac, y: ty - h * yFrac, w, h });
+    app._animateCameraTo(clampedCam, { duration: 480 });
+    return true;
+  }
+
   function focusCoordOnMap(coord, targetWidth = 260) {
     const app = getAtlasApp();
     if (
@@ -1399,18 +1459,24 @@
     ) {
       return false;
     }
-    const [tx, ty] = app.projector.toScreen(coord[0], coord[1]);
-    if (!Number.isFinite(tx) || !Number.isFinite(ty)) return false;
-    const aspect = typeof app._getViewportAspect === 'function' ? app._getViewportAspect() : 0.68;
-    const w = Math.max(160, Math.min(540, targetWidth));
-    const h = w * aspect;
-    const { xFrac, yFrac } = getOpenMapFocusFracs();
-    app._animateCameraTo({ x: tx - w * xFrac, y: ty - h * yFrac, w, h }, { duration: 480 });
-    return true;
+    const raw = app.projector.toScreen(coord[0], coord[1]);
+    if (!Array.isArray(raw) || !Number.isFinite(raw[0]) || !Number.isFinite(raw[1])) return false;
+    return focusScreenPointOnMap(raw[0], raw[1], targetWidth);
   }
 
   function focusPlaceOnMap(placeObj) {
     if (!placeObj) return false;
+    if (
+      placeObj.name &&
+      typeof window !== 'undefined' &&
+      window.TongjianOverlay &&
+      typeof window.TongjianOverlay.getPlaceFocusTarget === 'function'
+    ) {
+      const portalTarget = window.TongjianOverlay.getPlaceFocusTarget(placeObj.name);
+      if (portalTarget && portalTarget.isPortal) {
+        return focusScreenPointOnMap(portalTarget.x, portalTarget.y, 360);
+      }
+    }
     if (Array.isArray(placeObj.resolvedCoord) && placeObj.resolvedCoord.length === 2) {
       return focusCoordOnMap(placeObj.resolvedCoord, 250);
     }
@@ -1437,12 +1503,20 @@
   function focusBeatOnMap(beat) {
     const app = getAtlasApp();
     if (!beat || !app || !app.projector || typeof app.projector.toScreen !== 'function') return false;
+    const safe = getMapSafeBounds();
     const pts = [];
+    let hasOffMap = false;
     if (Array.isArray(beat.places)) {
       for (let i = 0; i < beat.places.length; i++) {
         const c = beat.places[i] && beat.places[i].resolvedCoord;
         if (Array.isArray(c) && c.length === 2) {
-          pts.push(app.projector.toScreen(c[0], c[1]));
+          const raw = app.projector.toScreen(c[0], c[1]);
+          if (Array.isArray(raw) && Number.isFinite(raw[0]) && Number.isFinite(raw[1])) {
+            const cxSafe = Math.max(safe.minX, Math.min(safe.maxX, raw[0]));
+            const cySafe = Math.max(safe.minY, Math.min(safe.maxY, raw[1]));
+            if (cxSafe !== raw[0] || cySafe !== raw[1]) hasOffMap = true;
+            pts.push([cxSafe, cySafe]);
+          }
         }
       }
     }
@@ -1469,16 +1543,29 @@
     const { xFrac, yFrac, visibleHFrac } = getOpenMapFocusFracs();
     let w;
     if (mobile) {
+      const maxW = hasOffMap ? 560 : 430;
       const neededW = Math.max(spanX * 1.7, (spanY * 2.3) / Math.max(0.5, aspect * visibleHFrac));
-      w = Math.max(225, Math.min(430, neededW));
+      w = Math.max(225, Math.min(maxW, neededW));
     } else {
+      const maxW = hasOffMap ? 760 : 440;
       const neededW = Math.max(spanX * 2.5, (spanY * 2.3) / Math.max(0.5, aspect));
-      w = Math.max(250, Math.min(440, neededW));
+      w = Math.max(250, Math.min(maxW, neededW));
     }
     const h = w * aspect;
 
+    // When a beat has an off-map border portal alongside far-eastern places, keep the border portal inside view
+    let targetCam = { x: cx - w * xFrac, y: cy - h * yFrac, w, h };
+    if (hasOffMap) {
+      if (minX <= safe.minX + 1 && targetCam.x > safe.minX - 28) {
+        targetCam.x = safe.minX - 28;
+      } else if (maxX >= safe.maxX - 1 && targetCam.x + w * 0.68 < safe.maxX + 24) {
+        targetCam.x = safe.maxX + 24 - w * 0.68;
+      }
+    }
+    targetCam = clampCameraToMapTerrain(targetCam);
+
     if (typeof app._animateCameraTo === 'function') {
-      app._animateCameraTo({ x: cx - w * xFrac, y: cy - h * yFrac, w, h }, { duration: 480 });
+      app._animateCameraTo(targetCam, { duration: 480 });
       return true;
     }
     return false;
@@ -3699,6 +3786,7 @@
     focusPlaceOnMap,
     focusBeatOnMap,
     focusPatchOnMap,
+    clampCameraToMapTerrain,
     setYear,
     setCollapsed,
     setMobileSheet,

@@ -1,0 +1,4265 @@
+{
+  "volume": 50,
+  "title": "汉纪四十二",
+  "extraGazetteer": {
+    "京师": [
+      112.451,
+      34.621
+    ],
+    "灵州": [
+      106.341,
+      38.101
+    ],
+    "北地": [
+      107.64,
+      35.71
+    ],
+    "苍梧": [
+      111.28,
+      23.48
+    ],
+    "郁林": [
+      110.15,
+      22.63
+    ],
+    "合浦": [
+      109.2,
+      21.66
+    ],
+    "武陵": [
+      111.698,
+      29.032
+    ],
+    "越巂": [
+      102.26,
+      27.89
+    ],
+    "辽西": [
+      119.55,
+      40.25
+    ],
+    "乌桓": [
+      119.8,
+      42.8
+    ],
+    "益州": [
+      102.751,
+      24.671
+    ],
+    "遂久": [
+      101,
+      27.1
+    ],
+    "富平河": [
+      106.28,
+      38.05
+    ],
+    "彭城": [
+      117.181,
+      34.261
+    ],
+    "玄菟（东汉）": [
+      123.6,
+      41.8
+    ],
+    "永昌": [
+      99.16,
+      25.11
+    ],
+    "蜀郡": [
+      104.071,
+      30.571
+    ],
+    "代郡": [
+      114.7,
+      39.88
+    ],
+    "上谷": [
+      115.65,
+      40.32
+    ],
+    "黎阳": [
+      114.55,
+      35.68
+    ],
+    "叶": [
+      113.34,
+      33.49
+    ],
+    "马城": [
+      114.65,
+      40.15
+    ],
+    "勃海": [
+      116.86,
+      38.3
+    ],
+    "沛国": [
+      116.93,
+      34.73
+    ],
+    "平原": [
+      116.43,
+      37.15
+    ],
+    "陈": [
+      114.881,
+      33.781
+    ],
+    "豫章": [
+      115.891,
+      28.681
+    ],
+    "楪榆": [
+      100.18,
+      25.78
+    ],
+    "敦煌": [
+      94.66,
+      40.14
+    ],
+    "伊吾": [
+      93.51,
+      42.82
+    ],
+    "交河城": [
+      89.06,
+      42.95
+    ],
+    "楼兰": [
+      89.84,
+      40.52
+    ],
+    "疏勒": [
+      75.991,
+      39.471
+    ],
+    "莎车": [
+      77.25,
+      38.42
+    ],
+    "于窴": [
+      79.92,
+      37.11
+    ],
+    "龟兹": [
+      82.96,
+      41.72
+    ],
+    "大月氏（贵霜）": [
+      67,
+      36.8
+    ],
+    "张掖": [
+      100.45,
+      38.93
+    ],
+    "玉门关": [
+      93.86,
+      40.35
+    ],
+    "疏勒城（车师后部）": [
+      89.45,
+      43.95
+    ],
+    "焉耆": [
+      86.57,
+      42.06
+    ],
+    "蒲类海": [
+      92.8,
+      43.7
+    ],
+    "金城": [
+      103.821,
+      36.061
+    ],
+    "允街": [
+      103.22,
+      36.52
+    ],
+    "乐成": [
+      116.1,
+      38.4
+    ],
+    "济北": [
+      116.38,
+      36.42
+    ],
+    "辽东": [
+      123.171,
+      41.271
+    ],
+    "新昌": [
+      122.75,
+      40.95
+    ],
+    "甘陵": [
+      115.67,
+      37.07
+    ],
+    "芜湖": [
+      118.381,
+      31.331
+    ],
+    "西平（汝南）": [
+      114.01,
+      33.38
+    ],
+    "朝阳（南阳）": [
+      112.15,
+      32.55
+    ],
+    "河间": [
+      116.19,
+      38.13
+    ],
+    "湟中": [
+      101.78,
+      36.62
+    ],
+    "令居": [
+      103.32,
+      36.73
+    ],
+    "武威": [
+      102.64,
+      37.93
+    ],
+    "居庸关": [
+      116.07,
+      40.29
+    ],
+    "广阳": [
+      116.32,
+      39.88
+    ],
+    "渔阳": [
+      116.84,
+      40.37
+    ],
+    "雁门": [
+      112.45,
+      39.85
+    ],
+    "定襄": [
+      111.82,
+      40.38
+    ],
+    "太原": [
+      112.551,
+      37.871
+    ],
+    "上郡": [
+      109.781,
+      38.051
+    ],
+    "安平": [
+      115.52,
+      38.23
+    ],
+    "慎阳": [
+      114.43,
+      32.85
+    ],
+    "山阳": [
+      116.1,
+      35.38
+    ],
+    "柳中": [
+      89.68,
+      42.73
+    ],
+    "丹阳（宣城）": [
+      118.8,
+      31.6
+    ],
+    "曼柏": [
+      109.7,
+      40.5
+    ],
+    "伊和谷": [
+      89.3,
+      43.6
+    ],
+    "姑墨": [
+      80.26,
+      41.16
+    ],
+    "泰山": [
+      117.101,
+      36.256
+    ],
+    "鲁": [
+      116.99,
+      35.6
+    ],
+    "东平": [
+      116.57,
+      35.93
+    ],
+    "东郡": [
+      114.82,
+      35.42
+    ],
+    "河内": [
+      113.24,
+      35.22
+    ],
+    "陕": [
+      111.15,
+      34.77
+    ],
+    "阆中": [
+      105.97,
+      31.56
+    ],
+    "日南": [
+      107.18,
+      16.75
+    ],
+    "长安": [
+      108.941,
+      34.341
+    ],
+    "陇西": [
+      103.861,
+      35.381
+    ],
+    "比景": [
+      107.4,
+      16.5
+    ],
+    "九江": [
+      116.51,
+      31.78
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v050_b01",
+      "year": 116,
+      "eraLabel": "汉安帝元初三年 · 邓遵破零昌·任尚破丁奚城·听大臣三年丧",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        14
+      ],
+      "trMergeGroups": [
+        [
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "tj_v050_b02",
+      "year": 117,
+      "eraLabel": "汉安帝元初四年 · 刺杜季贡·司空袁敞自杀",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v050_b03",
+      "year": 117,
+      "eraLabel": "汉安帝元初四年 · 刺零昌·任尚马贤破狼莫平陇右",
+      "paraRange": [
+        7,
+        14
+      ],
+      "trRange": [
+        7,
+        14
+      ]
+    },
+    {
+      "id": "tj_v050_b04",
+      "year": 118,
+      "eraLabel": "汉安帝元初五年 · 任尚弃市·鲜卑寇上谷",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v050_b05",
+      "year": 119,
+      "eraLabel": "汉安帝元初六年 · 四十二郡震·马续破鲜卑",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v050_b06",
+      "year": 119,
+      "eraLabel": "汉安帝元初六年 · 杨竦破封离·索班屯伊吾",
+      "paraRange": [
+        8,
+        13
+      ],
+      "trRange": [
+        8,
+        13
+      ]
+    },
+    {
+      "id": "tj_v050_b07",
+      "year": 120,
+      "eraLabel": "汉安帝永宁元年 · 索班败没·班勇议复西域",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v050_b08",
+      "year": 120,
+      "eraLabel": "汉安帝永宁元年 · 立皇子保·马贤破沈氐·邓康辞权",
+      "paraRange": [
+        7,
+        20
+      ],
+      "trRange": [
+        7,
+        20
+      ]
+    },
+    {
+      "id": "tj_v050_b09",
+      "year": 121,
+      "eraLabel": "汉安帝建光元年 · 邓太后崩·安帝亲政·蔡伦死",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v050_b10",
+      "year": 121,
+      "eraLabel": "汉安帝建光元年 · 诛贬邓氏·王圣江京用事",
+      "paraRange": [
+        11,
+        18
+      ],
+      "trRange": [
+        11,
+        18
+      ]
+    },
+    {
+      "id": "tj_v050_b11",
+      "year": 121,
+      "eraLabel": "汉安帝建光元年 · 麻奴反·鲜卑围马城·高句丽围玄菟",
+      "paraRange": [
+        18,
+        30
+      ],
+      "trRange": [
+        18,
+        30
+      ]
+    },
+    {
+      "id": "tj_v050_b12",
+      "year": 122,
+      "eraLabel": "汉安帝延光元年 · 冯焕姚光冤·鲜卑寇太原",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v050_b13",
+      "year": 122,
+      "eraLabel": "汉安帝延光元年 · 陈忠切谏·黄宪名重汝南",
+      "paraRange": [
+        14,
+        20
+      ],
+      "trRange": [
+        14,
+        20
+      ]
+    },
+    {
+      "id": "tj_v050_b14",
+      "year": 123,
+      "eraLabel": "汉安帝延光二年 · 张珰西域三策·班勇屯柳中",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v050_b15",
+      "year": 124,
+      "eraLabel": "汉安帝延光三年 · 班勇定车师·杨震饮鸩卒",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v050_b16",
+      "year": 124,
+      "eraLabel": "汉安帝延光三年 · 耿宝为大将军·废太子保为济阴王",
+      "paraRange": [
+        10,
+        17
+      ],
+      "trRange": [
+        10,
+        17
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v050_b01": {
+      "eraLabel": "汉安帝元初三年 · 邓遵破零昌·任尚破丁奚城·听大臣三年丧",
+      "title": "任逴平交州蛮夷、邓遵击破零昌于灵州、任尚再破先零于丁奚城与北地、司徒刘恺请初听大臣行三年丧",
+      "shortTitle": "灵州破羌·听三年丧",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东汉京师，司徒刘恺请听大臣行三年丧）"
+        },
+        {
+          "name": "灵州",
+          "resolvedCoord": [
+            106.341,
+            38.101
+          ],
+          "status": "verified",
+          "coord": [
+            106.341,
+            38.101
+          ],
+          "modern": "今宁夏吴忠灵武西南（邓遵率南单于击零昌；六月任尚亦破先零于旁近丁奚城）"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ],
+          "modern": "今甘肃宁县一带（十二月任尚遣兵击零昌于北地；九月筑冯翊北界候坞）"
+        },
+        {
+          "name": "苍梧",
+          "resolvedCoord": [
+            111.28,
+            23.48
+          ],
+          "status": "verified",
+          "coord": [
+            111.28,
+            23.48
+          ],
+          "modern": "今广西梧州（正月蛮夷反，十一月降）"
+        },
+        {
+          "name": "郁林",
+          "resolvedCoord": [
+            110.15,
+            22.63
+          ],
+          "status": "verified",
+          "coord": [
+            110.15,
+            22.63
+          ],
+          "modern": "今广西桂平西（交州蛮夷反，侍御史任逴督兵讨降）"
+        },
+        {
+          "name": "合浦",
+          "resolvedCoord": [
+            109.2,
+            21.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.2,
+            21.66
+          ],
+          "modern": "今广西合浦东北（合浦蛮夷先叛后降）"
+        },
+        {
+          "name": "武陵",
+          "resolvedCoord": [
+            111.698,
+            29.032
+          ],
+          "status": "verified",
+          "coord": [
+            111.698,
+            29.032
+          ],
+          "modern": "今湖南常德（七月武陵蛮复反，州郡讨平）"
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified",
+          "coord": [
+            102.26,
+            27.89
+          ],
+          "modern": "今四川西昌（越巂徼外夷举种内属）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_lingzhou_116",
+          "label": "邓遵灵州破零昌",
+          "fromFaction": "先零羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "灵州",
+          "radiusKm": 45,
+          "note": "元初三年六月度辽将军邓遵率南单于击零昌于灵州，斩首八百余级；同月任尚亦破先零羌于丁奚城。"
+        },
+        {
+          "id": "patch_beidi_116",
+          "label": "任尚破北地先零",
+          "fromFaction": "先零羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "北地",
+          "radiusKm": 42,
+          "note": "十二月任尚遣兵击零昌于北地，杀其妻子，烧其庐舍，羌势自此衰。"
+        },
+        {
+          "id": "patch_cangwu_116",
+          "label": "任逴平定交州蛮",
+          "fromFaction": "交州蛮",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "苍梧",
+          "radiusKm": 45,
+          "note": "侍御史任逴督州郡兵讨苍梧、郁林、合浦蛮夷，十一月皆降。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "京师",
+          "toPlace": "北地",
+          "label": "任尚出击北地羌"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [],
+          "roleInBeat": "汉安帝元初三年初听大臣行三年丧"
+        },
+        {
+          "personId": "ren_shang",
+          "surfaceForms": [
+            "任尚"
+          ],
+          "roleInBeat": "中郎将，先后破先零羌于丁奚城及北地"
+        },
+        {
+          "personId": "lingchang_qiang",
+          "surfaceForms": [
+            "零昌"
+          ],
+          "roleInBeat": "先零羌首领，屡为邓遵、任尚所破"
+        },
+        {
+          "personId": "tan_nanxiongnu",
+          "surfaceForms": [
+            "南单于"
+          ],
+          "roleInBeat": "从度辽将军邓遵击破零昌于灵州"
+        },
+        {
+          "personId": "liu_kai_situ",
+          "surfaceForms": [
+            "刘恺"
+          ],
+          "roleInBeat": "司徒，请复听大臣行三年丧以宣美风俗"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉邓遵，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b02": {
+      "eraLabel": "汉安帝元初四年 · 刺杜季贡·司空袁敞自杀",
+      "title": "任尚遣羌刺杀杜季贡、司空袁敞不阿邓氏策免自杀与辽西郡兵合乌桓大破鲜卑连休",
+      "shortTitle": "刺杜季贡·袁敞自杀",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（司空袁敞策免自杀；太后诏张俊减死论）"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified",
+          "coord": [
+            119.55,
+            40.25
+          ],
+          "modern": "今河北迁安/卢龙一带（四月鲜卑连休入寇，郡兵与乌桓共破之）"
+        },
+        {
+          "name": "乌桓",
+          "resolvedCoord": [
+            119.8,
+            42.8
+          ],
+          "status": "verified",
+          "coord": [
+            119.8,
+            42.8
+          ],
+          "modern": "今内蒙古赤峰一带（乌桓大人于秩居助汉兵大破鲜卑连休）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_liaoxi_117",
+          "label": "辽西乌桓破鲜卑",
+          "fromFaction": "鲜卑",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "辽西",
+          "radiusKm": 45,
+          "note": "元初四年四月己巳辽西鲜卑连休等入寇，郡兵与乌桓大人于秩居等共击大破之，斩首千三百级。"
+        },
+        {
+          "id": "patch_luoyang_117",
+          "label": "袁敞不阿邓氏死",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 40,
+          "note": "司空袁敞廉劲不阿权贵，坐子私书策免自杀。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "乌桓",
+          "toPlace": "辽西",
+          "label": "鲜卑连休寇辽西"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [],
+          "roleInBeat": "汉安帝元初四年二月赦天下"
+        },
+        {
+          "personId": "ren_shang",
+          "surfaceForms": [
+            "任尚"
+          ],
+          "roleInBeat": "遣当阗种羌榆鬼刺杀杜季贡"
+        },
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "和熹邓太后，临刑诏减张俊死"
+        }
+      ]
+    },
+    "tj_v050_b03": {
+      "eraLabel": "汉安帝元初四年 · 刺零昌·任尚马贤破狼莫平陇右",
+      "title": "张乔招降益州叛羌、任尚募号封刺杀零昌、任尚马贤大破狼莫于富平河平陇右与越巂封离反",
+      "shortTitle": "富平破狼莫·封离反",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东汉京师，尹就坐不能定益州征抵罪）"
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南晋宁（益州刺史张乔领军招诱叛羌，稍稍降散）"
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified",
+          "coord": [
+            102.26,
+            27.89
+          ],
+          "modern": "今四川西昌（越巂夷以赋敛烦数起兵反）"
+        },
+        {
+          "name": "遂久",
+          "resolvedCoord": [
+            101,
+            27.1
+          ],
+          "status": "verified",
+          "coord": [
+            101,
+            27.1
+          ],
+          "modern": "今云南丽江宁蒗一带（十二月大牛种封离等反，杀遂久令）"
+        },
+        {
+          "name": "北地",
+          "resolvedCoord": [
+            107.64,
+            35.71
+          ],
+          "status": "verified",
+          "coord": [
+            107.64,
+            35.71
+          ],
+          "modern": "今甘肃宁县一带（任尚马贤追击狼莫至北地，相持六十余日）"
+        },
+        {
+          "name": "富平河",
+          "resolvedCoord": [
+            106.28,
+            38.05
+          ],
+          "status": "verified",
+          "coord": [
+            106.28,
+            38.05
+          ],
+          "modern": "今宁夏灵武/青铜峡一带黄河（十二月甲子任尚马贤大破狼莫，斩首五千级，陇右平）"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ],
+          "modern": "今江苏徐州（十一月彭城靖王刘恭薨）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_fuping_117",
+          "label": "富平破狼莫平羌",
+          "fromFaction": "先零羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "富平河",
+          "radiusKm": 48,
+          "note": "任尚募号封刺杀零昌，十二月又与马贤战狼莫于富平河上大破之，虔人羌降，陇右平。"
+        },
+        {
+          "id": "patch_suijiu_117",
+          "label": "越巂封离杀县令",
+          "fromFaction": "东汉",
+          "toFaction": "越巂夷",
+          "tint": "#8a5a36",
+          "mode": "halo",
+          "centerPlace": "遂久",
+          "radiusKm": 42,
+          "note": "越巂大牛种封离等因郡县赋敛烦数反叛，杀遂久令。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "北地",
+          "toPlace": "富平河",
+          "label": "任尚马贤追狼莫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [],
+          "roleInBeat": "汉安帝元初四年九月封号封为羌王"
+        },
+        {
+          "personId": "ren_shang",
+          "surfaceForms": [
+            "任尚"
+          ],
+          "roleInBeat": "护羌校尉，募刺零昌并与马贤破狼莫于富平河"
+        },
+        {
+          "personId": "lingchang_qiang",
+          "surfaceForms": [
+            "零昌"
+          ],
+          "roleInBeat": "九月为效功种羌号封刺杀"
+        },
+        {
+          "personId": "ma_xian",
+          "surfaceForms": [
+            "马贤"
+          ],
+          "roleInBeat": "骑都尉，从任尚于富平河大破狼莫"
+        },
+        {
+          "personId": "langmo_qiang",
+          "surfaceForms": [
+            "狼莫"
+          ],
+          "roleInBeat": "先零羌首领，富平河败逃"
+        }
+      ]
+    },
+    "tj_v050_b04": {
+      "eraLabel": "汉安帝元初五年 · 任尚弃市·鲜卑寇上谷",
+      "title": "高句丽寇玄菟、封离党羽十余万叛乱、鲜卑攻居庸关与邓遵刺杀狼莫、任尚争功弃市",
+      "shortTitle": "任尚弃市·鲜卑寇塞",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（十二月槛车征任尚弃市；邓太后弟悝、阊卒）"
+        },
+        {
+          "name": "玄菟（东汉）",
+          "resolvedCoord": [
+            123.6,
+            41.8
+          ],
+          "status": "verified",
+          "coord": [
+            123.6,
+            41.8
+          ],
+          "modern": "今辽宁沈阳东/新宾西（六月高句骊与濊貊寇玄菟）"
+        },
+        {
+          "name": "永昌",
+          "resolvedCoord": [
+            99.16,
+            25.11
+          ],
+          "status": "verified",
+          "coord": [
+            99.16,
+            25.11
+          ],
+          "modern": "今云南保山（永昌夷叛应封离）"
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南晋宁（益州夷叛应封离，破坏二十余县）"
+        },
+        {
+          "name": "蜀郡",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ],
+          "modern": "今四川成都（蜀郡夷并应封离反，众十余万）"
+        },
+        {
+          "name": "代郡",
+          "resolvedCoord": [
+            114.7,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            114.7,
+            39.88
+          ],
+          "modern": "今河北蔚县东北（代郡鲜卑入寇杀长吏）"
+        },
+        {
+          "name": "上谷",
+          "resolvedCoord": [
+            115.65,
+            40.32
+          ],
+          "status": "verified",
+          "coord": [
+            115.65,
+            40.32
+          ],
+          "modern": "今河北怀来东南（十月鲜卑寇上谷攻居庸关，发兵二万屯列冲要）"
+        },
+        {
+          "name": "黎阳",
+          "resolvedCoord": [
+            114.55,
+            35.68
+          ],
+          "status": "verified",
+          "coord": [
+            114.55,
+            35.68
+          ],
+          "modern": "今河南浚县东（发黎阳营兵北屯上谷备鲜卑）"
+        },
+        {
+          "name": "叶",
+          "resolvedCoord": [
+            113.34,
+            33.49
+          ],
+          "status": "verified",
+          "coord": [
+            113.34,
+            33.49
+          ],
+          "modern": "今河南叶县南（封邓悝子广宗为叶侯）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shanggu_118",
+          "label": "鲜卑入寇上谷塞",
+          "fromFaction": "东汉",
+          "toFaction": "鲜卑",
+          "tint": "#5c6b73",
+          "mode": "halo",
+          "centerPlace": "上谷",
+          "radiusKm": 45,
+          "note": "代郡鲜卑入寇杀长吏，冬十月复寇上谷攻居庸关，朝廷发兵二万屯冲要。"
+        },
+        {
+          "id": "patch_xuantu_118",
+          "label": "高句丽犯玄菟郡",
+          "fromFaction": "东汉",
+          "toFaction": "高句丽",
+          "tint": "#365880",
+          "mode": "halo",
+          "centerPlace": "玄菟（东汉）",
+          "radiusKm": 42,
+          "note": "元初五年夏六月高句骊与濊貊寇玄菟。"
+        },
+        {
+          "id": "patch_shujun_118",
+          "label": "三郡蛮夷应封离",
+          "fromFaction": "东汉",
+          "toFaction": "越巂夷",
+          "tint": "#8a5a36",
+          "mode": "halo",
+          "centerPlace": "蜀郡",
+          "radiusKm": 48,
+          "note": "永昌、益州、蜀郡夷众至十余万叛应封离，破坏二十余县。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "代郡",
+          "toPlace": "上谷",
+          "label": "鲜卑东进攻居庸"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "黎阳",
+          "toPlace": "上谷",
+          "label": "黎阳营北屯上谷"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [],
+          "roleInBeat": "汉安帝元初五年封邓遵武阳侯、征任尚弃市"
+        },
+        {
+          "personId": "langmo_qiang",
+          "surfaceForms": [
+            "狼莫"
+          ],
+          "roleInBeat": "为上郡全无种羌雕何所刺杀"
+        },
+        {
+          "personId": "lingchang_qiang",
+          "surfaceForms": [
+            "零昌"
+          ],
+          "roleInBeat": "追叙零昌、狼莫死后诸羌瓦解"
+        },
+        {
+          "personId": "ren_shang",
+          "surfaceForms": [
+            "任尚"
+          ],
+          "roleInBeat": "与邓遵争功，又坐诈增首级受赇弃市"
+        },
+        {
+          "personId": "deng_zhi",
+          "surfaceForms": [
+            "邓骘"
+          ],
+          "roleInBeat": "子凤尝受任尚马，髡妻及凤以谢罪"
+        },
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "邓太后从弟邓遵封侯、弟悝阊卒"
+        }
+      ]
+    },
+    "tj_v050_b05": {
+      "eraLabel": "汉安帝元初六年 · 四十二郡震·马续破鲜卑",
+      "title": "京师及郡国四十二地震、邓遵马续追破鲜卑于马城塞、平原哀王得与陈怀王竦薨",
+      "shortTitle": "四十二郡震·破鲜卑",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（二月乙巳地震、五月旱）"
+        },
+        {
+          "name": "马城",
+          "resolvedCoord": [
+            114.65,
+            40.15
+          ],
+          "status": "verified",
+          "coord": [
+            114.65,
+            40.15
+          ],
+          "modern": "今河北张家口怀安/阳原东（七月鲜卑寇马城塞，邓遵马续率南单于大破之）"
+        },
+        {
+          "name": "勃海",
+          "resolvedCoord": [
+            116.86,
+            38.3
+          ],
+          "status": "verified",
+          "coord": [
+            116.86,
+            38.3
+          ],
+          "modern": "今河北南皮东北（四月大风雨雹）"
+        },
+        {
+          "name": "沛国",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified",
+          "coord": [
+            116.93,
+            34.73
+          ],
+          "modern": "今江苏徐州沛县（四月大风雨雹）"
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified",
+          "coord": [
+            116.43,
+            37.15
+          ],
+          "modern": "今山东平原南（六月平原哀王刘得薨，无子）"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified",
+          "coord": [
+            114.881,
+            33.781
+          ],
+          "modern": "今河南淮阳（九月陈怀王刘竦薨，无子国除）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_macheng_119",
+          "label": "邓遵马续破鲜卑",
+          "fromFaction": "鲜卑",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "马城",
+          "radiusKm": 45,
+          "note": "元初六年七月鲜卑寇马城塞杀长吏，度辽将军邓遵及中郎将马续率南单于追击大破之。"
+        },
+        {
+          "id": "patch_luoyang_119",
+          "label": "四十二郡国地震",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 45,
+          "note": "二月乙巳京师及郡国四十二地震，十二月朔日全食。"
+        }
+      ],
+      "arrows": [],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [],
+          "roleInBeat": "汉安帝元初六年灾异频仍"
+        },
+        {
+          "personId": "ma_xu",
+          "surfaceForms": [
+            "马续"
+          ],
+          "roleInBeat": "中郎将，协同邓遵大破鲜卑"
+        },
+        {
+          "personId": "tan_nanxiongnu",
+          "surfaceForms": [
+            "南单于"
+          ],
+          "roleInBeat": "随汉军追破马城鲜卑"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉邓遵，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b06": {
+      "eraLabel": "汉安帝元初六年 · 杨竦破封离·索班屯伊吾",
+      "title": "邓太后开邸第教宗室经书、杨竦大破封离于楪榆、索班屯伊吾招降车师鄯善与臣磐立疏勒",
+      "shortTitle": "杨竦平夷·索班屯伊吾",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（邓太后开邸第教宗室及邓氏子弟经书）"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified",
+          "coord": [
+            115.891,
+            28.681
+          ],
+          "modern": "今江西南昌（太守刘祗欲上芝草，唐檀谏止）"
+        },
+        {
+          "name": "楪榆",
+          "resolvedCoord": [
+            100.18,
+            25.78
+          ],
+          "status": "verified",
+          "coord": [
+            100.18,
+            25.78
+          ],
+          "modern": "今云南大理喜洲/太和（杨竦破封离，斩首三万余级，降三十六种）"
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南晋宁（益州刺史张乔遣从事杨竦西讨封离）"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ],
+          "modern": "今甘肃敦煌（敦煌太守曹宗遣行长史索班屯伊吾）"
+        },
+        {
+          "name": "伊吾",
+          "resolvedCoord": [
+            93.51,
+            42.82
+          ],
+          "status": "verified",
+          "coord": [
+            93.51,
+            42.82
+          ],
+          "modern": "今新疆哈密（索班将千余人屯伊吾招抚西域）"
+        },
+        {
+          "name": "交河城",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ],
+          "modern": "今新疆吐鲁番交河故城（车师前王庭，复来降汉）"
+        },
+        {
+          "name": "楼兰",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ],
+          "modern": "今新疆若羌罗布泊西北（鄯善王复来降汉）"
+        },
+        {
+          "name": "疏勒",
+          "resolvedCoord": [
+            75.991,
+            39.471
+          ],
+          "status": "verified",
+          "coord": [
+            75.991,
+            39.471
+          ],
+          "modern": "今新疆喀什（月氏立臣磐为疏勒王，莎车属之遂强）"
+        },
+        {
+          "name": "莎车",
+          "resolvedCoord": [
+            77.25,
+            38.42
+          ],
+          "status": "verified",
+          "coord": [
+            77.25,
+            38.42
+          ],
+          "modern": "今新疆莎车（莎车畔于窴而属疏勒）"
+        },
+        {
+          "name": "于窴",
+          "resolvedCoord": [
+            79.92,
+            37.11
+          ],
+          "status": "verified",
+          "coord": [
+            79.92,
+            37.11
+          ],
+          "modern": "今新疆和田（与龟兹同为疏勒敌国）"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ],
+          "modern": "今新疆库车（与疏勒、于窴相抗衡）"
+        },
+        {
+          "name": "大月氏（贵霜）",
+          "resolvedCoord": [
+            67,
+            36.8
+          ],
+          "status": "verified",
+          "coord": [
+            67,
+            36.8
+          ],
+          "modern": "今阿富汗北部巴克特里亚一带（月氏纳立疏勒王臣磐）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yeyu_119",
+          "label": "杨竦楪榆破封离",
+          "fromFaction": "越巂夷",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "楪榆",
+          "radiusKm": 48,
+          "note": "益州刺史张乔遣从事杨竦至楪榆大破封离，斩首三万余级，封离斩同谋乞降，三十六种皆附。"
+        },
+        {
+          "id": "patch_yiwu_119",
+          "label": "索班屯伊吾招抚",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "伊吾",
+          "radiusKm": 45,
+          "note": "敦煌太守曹宗遣行长史索班将千余人屯伊吾招抚西域，车师前王、鄯善复降。"
+        },
+        {
+          "id": "patch_shule_119",
+          "label": "月氏纳立疏勒王",
+          "fromFaction": "疏勒",
+          "toFaction": "疏勒",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "疏勒",
+          "radiusKm": 42,
+          "note": "疏勒王安国死，月氏遣兵纳立臣磐为王，莎车叛于窴属疏勒，疏勒遂强。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "益州",
+          "toPlace": "楪榆",
+          "label": "杨竦西进击封离"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "敦煌",
+          "toPlace": "伊吾",
+          "label": "索班出屯伊吾卢"
+        },
+        {
+          "faction": "大月氏",
+          "tint": "#7a6354",
+          "fromPlace": "大月氏（贵霜）",
+          "toPlace": "疏勒",
+          "label": "月氏送臣磐入疏勒"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "征宗室及邓氏子弟开邸第教学经书，躬自监试"
+        },
+        {
+          "personId": "liu_zhao_hedi",
+          "surfaceForms": [
+            "和帝"
+          ],
+          "roleInBeat": "追叙邓太后征和帝弟诸王子女教学"
+        },
+        {
+          "personId": "liu_kai_hejian",
+          "surfaceForms": [
+            "河间王开"
+          ],
+          "roleInBeat": "和帝弟，子女入京邸第受学"
+        }
+      ]
+    },
+    "tj_v050_b07": {
+      "eraLabel": "汉安帝永宁元年 · 索班败没·班勇议复西域",
+      "title": "北匈奴合车师后王军就杀索班、敦煌太守曹宗请击匈奴与军司马班勇朝堂上议复通西域",
+      "shortTitle": "索班没·班勇议西域",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（邓太后召班勇诣朝堂议西域利害）"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ],
+          "modern": "今甘肃张掖（沈氐羌寇张掖）"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ],
+          "modern": "今甘肃敦煌（从班勇议复营兵三百，置西域副校尉居敦煌）"
+        },
+        {
+          "name": "玉门关",
+          "resolvedCoord": [
+            93.86,
+            40.35
+          ],
+          "status": "verified",
+          "coord": [
+            93.86,
+            40.35
+          ],
+          "modern": "今甘肃敦煌西北小方盘城（公卿多议闭玉门关绝西域）"
+        },
+        {
+          "name": "伊吾",
+          "resolvedCoord": [
+            93.51,
+            42.82
+          ],
+          "status": "verified",
+          "coord": [
+            93.51,
+            42.82
+          ],
+          "modern": "今新疆哈密（北匈奴与车师后王军就共杀索班）"
+        },
+        {
+          "name": "楼兰",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ],
+          "modern": "今新疆若羌罗布泊西北（班勇议遣西域长史屯楼兰，西当焉耆龟兹、南强鄯善于窴）"
+        },
+        {
+          "name": "交河城",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ],
+          "modern": "今新疆吐鲁番交河故城（车师前王为军就所击走）"
+        },
+        {
+          "name": "疏勒城（车师后部）",
+          "resolvedCoord": [
+            89.45,
+            43.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.45,
+            43.95
+          ],
+          "modern": "今新疆昌吉吉木萨尔一带（车师后王军就叛杀后部司马）"
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ],
+          "modern": "今新疆焉耆西南（班勇论屯楼兰可当焉耆龟兹径路）"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ],
+          "modern": "今新疆库车（西域北道大国）"
+        },
+        {
+          "name": "于窴",
+          "resolvedCoord": [
+            79.92,
+            37.11
+          ],
+          "status": "verified",
+          "coord": [
+            79.92,
+            37.11
+          ],
+          "modern": "今新疆和田（西域南道大国）"
+        },
+        {
+          "name": "蒲类海",
+          "resolvedCoord": [
+            92.8,
+            43.7
+          ],
+          "status": "verified",
+          "coord": [
+            92.8,
+            43.7
+          ],
+          "modern": "今新疆哈密巴里坤湖（胡注指北匈奴游魂蒲类）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jushi_120",
+          "label": "匈奴军就杀索班",
+          "fromFaction": "东汉",
+          "toFaction": "北匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "疏勒城（车师后部）",
+          "radiusKm": 45,
+          "note": "永宁元年北匈奴率车师后王军就杀后部司马及索班，击走车师前王，略有北道。"
+        },
+        {
+          "id": "patch_zhangye_120",
+          "label": "沈氐羌寇张掖郡",
+          "fromFaction": "东汉",
+          "toFaction": "烧当羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "张掖",
+          "radiusKm": 42,
+          "note": "沈氐羌入寇张掖，引发河西震动。"
+        },
+        {
+          "id": "patch_dunhuang_120",
+          "label": "复置西域副校尉",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "敦煌",
+          "radiusKm": 45,
+          "note": "朝廷从班勇议，复敦煌郡营兵三百人，置西域副校尉居敦煌以羁縻西域。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "疏勒城（车师后部）",
+          "toPlace": "伊吾",
+          "label": "北匈奴军就破伊吾"
+        },
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "疏勒城（车师后部）",
+          "toPlace": "交河城",
+          "label": "军就击走车师前王"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "闻班勇有父风，召诣朝堂问西域之策"
+        },
+        {
+          "personId": "ban_yong",
+          "surfaceForms": [
+            "班勇"
+          ],
+          "roleInBeat": "军司马，上议条陈通西域利害，请置副校尉居敦煌、长史屯楼兰"
+        },
+        {
+          "personId": "liu_che_wu",
+          "surfaceForms": [
+            "孝武皇帝"
+          ],
+          "roleInBeat": "班勇疏追述武帝开通西域断匈奴右臂"
+        },
+        {
+          "personId": "liu_xiu",
+          "surfaceForms": [
+            "光武"
+          ],
+          "roleInBeat": "班勇疏追述光武中兴未遑外事"
+        },
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [
+            "孝明皇帝"
+          ],
+          "roleInBeat": "班勇疏追述明帝庙策出征西域"
+        },
+        {
+          "personId": "ban_chao",
+          "surfaceForms": [
+            "虎臣"
+          ],
+          "roleInBeat": "班勇称其父班超永平永元平定西域"
+        },
+        {
+          "personId": "zheng_ji",
+          "surfaceForms": [],
+          "excludeForms": [
+            "西域都护"
+          ],
+          "roleInBeat": "消歧屏蔽：防「西域都护」误连西汉郑吉"
+        }
+      ]
+    },
+    "tj_v050_b08": {
+      "eraLabel": "汉安帝永宁元年 · 立皇子保·马贤破沈氐·邓康辞权",
+      "title": "立皇子刘保为太子改元永宁、马贤张掖金城破沈氐与当煎羌、杨震为司徒与越骑校尉邓康切谏削籍",
+      "shortTitle": "立太子保·马贤破羌",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（立刘保为太子，杨震为司徒，邓康上书切谏削籍）"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ],
+          "modern": "今甘肃张掖（六月马贤破沈氐，烧当烧何种复寇张掖）"
+        },
+        {
+          "name": "金城",
+          "resolvedCoord": [
+            103.821,
+            36.061
+          ],
+          "status": "verified",
+          "coord": [
+            103.821,
+            36.061
+          ],
+          "modern": "今甘肃兰州（当煎饥五乘虚寇金城，马贤还军出塞破之）"
+        },
+        {
+          "name": "允街",
+          "resolvedCoord": [
+            103.22,
+            36.52
+          ],
+          "status": "verified",
+          "coord": [
+            103.22,
+            36.52
+          ],
+          "modern": "今甘肃兰州红古/永登南（当煎卢怱、忍良千余户别留允街）"
+        },
+        {
+          "name": "永昌",
+          "resolvedCoord": [
+            99.16,
+            25.11
+          ],
+          "status": "verified",
+          "coord": [
+            99.16,
+            25.11
+          ],
+          "modern": "今云南保山（十二月永昌徼外掸国王雍曲调献乐及幻人）"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified",
+          "coord": [
+            119.55,
+            40.25
+          ],
+          "modern": "今河北迁安/卢龙一带（鲜卑乌伦、其至鞬诣邓遵降）"
+        },
+        {
+          "name": "陈",
+          "resolvedCoord": [
+            114.881,
+            33.781
+          ],
+          "status": "verified",
+          "coord": [
+            114.881,
+            33.781
+          ],
+          "modern": "今河南淮阳（绍封陈敬王子崇为陈王）"
+        },
+        {
+          "name": "乐成",
+          "resolvedCoord": [
+            116.1,
+            38.4
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            38.4
+          ],
+          "modern": "今河北沧州献县东南（封济北惠王子苌为乐成王）"
+        },
+        {
+          "name": "平原",
+          "resolvedCoord": [
+            116.43,
+            37.15
+          ],
+          "status": "verified",
+          "coord": [
+            116.43,
+            37.15
+          ],
+          "modern": "今山东平原南（封河间孝王子翼为平原王）"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified",
+          "coord": [
+            116.38,
+            36.42
+          ],
+          "modern": "今山东长清南（济北惠王子苌绍封乐成王）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_zhangye_xian_120",
+          "label": "马贤张掖破沈氐",
+          "fromFaction": "烧当羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "张掖",
+          "radiusKm": 45,
+          "note": "六月护羌校尉马贤将万人讨沈氐于张掖，破之，斩首千八百级。"
+        },
+        {
+          "id": "patch_jincheng_120",
+          "label": "马贤出塞破饥五",
+          "fromFaction": "烧当羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "金城",
+          "radiusKm": 42,
+          "note": "当煎饥五乘虚寇金城，马贤还军出塞斩首数千级。"
+        },
+        {
+          "id": "patch_liaoxi_120",
+          "label": "鲜卑乌伦等归降",
+          "fromFaction": "鲜卑",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "辽西",
+          "radiusKm": 42,
+          "note": "辽西鲜卑大人乌伦、其至鞬各以其众诣度辽将军邓遵降。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "张掖",
+          "toPlace": "金城",
+          "label": "马贤回师救金城"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "闻贤闻贤军还",
+          "闻贤军还"
+        ]
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [],
+          "roleInBeat": "汉安帝四月立皇子保为太子，改元永宁"
+        },
+        {
+          "personId": "liu_bao_shundi",
+          "surfaceForms": [
+            "皇子保"
+          ],
+          "roleInBeat": "永宁元年四月立为皇太子"
+        },
+        {
+          "personId": "liu_kai_hejian",
+          "surfaceForms": [
+            "河间孝王"
+          ],
+          "roleInBeat": "子翼封为平原王"
+        },
+        {
+          "personId": "ma_xian",
+          "surfaceForms": [
+            "马贤"
+          ],
+          "roleInBeat": "护羌校尉，破沈氐于张掖并追破饥五于金城塞外"
+        },
+        {
+          "personId": "li_he",
+          "surfaceForms": [
+            "李郃"
+          ],
+          "roleInBeat": "十月罢司空"
+        },
+        {
+          "personId": "liu_kai_situ",
+          "surfaceForms": [
+            "刘恺"
+          ],
+          "roleInBeat": "司徒致仕，以千石禄归养"
+        },
+        {
+          "personId": "qizhijian_xianbei",
+          "surfaceForms": [
+            "其至鞬"
+          ],
+          "roleInBeat": "辽西鲜卑大人，诣邓遵降"
+        },
+        {
+          "personId": "yang_zhen",
+          "surfaceForms": [
+            "杨震"
+          ],
+          "roleInBeat": "十二月由太常拜司徒"
+        },
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "太后"
+          ],
+          "roleInBeat": "拒邓康辞权之谏，大怒免康官绝属籍"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉邓遵，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b09": {
+      "eraLabel": "汉安帝建光元年 · 邓太后崩·安帝亲政·蔡伦死",
+      "title": "马贤斩卢怱、高句丽袭玄菟辽东并杀蔡讽、和熹邓太后崩、安帝亲政征杜根成翊世与蔡伦饮药死",
+      "shortTitle": "邓太后崩·安帝亲政",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（邓太后崩葬，安帝亲政，蔡伦饮药死，施延薛包征拜侍中）"
+        },
+        {
+          "name": "玄菟（东汉）",
+          "resolvedCoord": [
+            123.6,
+            41.8
+          ],
+          "status": "verified",
+          "coord": [
+            123.6,
+            41.8
+          ],
+          "modern": "今辽宁沈阳东/新宾西（二月高句丽诈降袭玄菟，杀伤二千余人）"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified",
+          "coord": [
+            123.171,
+            41.271
+          ],
+          "modern": "今辽宁辽阳（高句丽并袭辽东）"
+        },
+        {
+          "name": "新昌",
+          "resolvedCoord": [
+            122.75,
+            40.95
+          ],
+          "status": "verified",
+          "coord": [
+            122.75,
+            40.95
+          ],
+          "modern": "今辽宁鞍山海城东北（四月蔡讽追击高句丽战殁新昌）"
+        },
+        {
+          "name": "甘陵",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ],
+          "modern": "今山东聊城临清东（追尊孝德皇，尊嫡母耿姬为甘陵大贵人）"
+        },
+        {
+          "name": "芜湖",
+          "resolvedCoord": [
+            118.381,
+            31.331
+          ],
+          "status": "verified",
+          "coord": [
+            118.381,
+            31.331
+          ],
+          "modern": "今安徽芜湖（乐成王刘苌坐骄淫贬为芜湖侯）"
+        },
+        {
+          "name": "沛国",
+          "resolvedCoord": [
+            116.93,
+            34.73
+          ],
+          "status": "verified",
+          "coord": [
+            116.93,
+            34.73
+          ],
+          "modern": "今江苏徐州沛县（有道高第士施延沛国人）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xuantu_121",
+          "label": "高句丽袭玄菟郡",
+          "fromFaction": "东汉",
+          "toFaction": "高句丽",
+          "tint": "#365880",
+          "mode": "halo",
+          "centerPlace": "玄菟（东汉）",
+          "radiusKm": 42,
+          "note": "高句丽王宫遣子遂成诈降而袭玄菟、辽东，杀伤二千余人。"
+        },
+        {
+          "id": "patch_xinchang_121",
+          "label": "蔡讽追敌没新昌",
+          "fromFaction": "东汉",
+          "toFaction": "高句丽",
+          "tint": "#365880",
+          "mode": "halo",
+          "centerPlace": "新昌",
+          "radiusKm": 40,
+          "note": "夏四月高句丽复与鲜卑入寇辽东，太守蔡讽追击于新昌战殁。"
+        },
+        {
+          "id": "patch_luoyang_121a",
+          "label": "邓太后崩安帝亲",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 45,
+          "note": "三月癸巳和熹邓太后崩，安帝始亲政事，征杜根、成翊世，敕蔡伦饮药死。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "高句丽",
+          "tint": "#365880",
+          "fromPlace": "玄菟（东汉）",
+          "toPlace": "新昌",
+          "label": "高句丽鲜卑袭新昌"
+        }
+      ],
+      "segmentReplacements": [
+        [
+          "虑怱",
+          "卢怱"
+        ]
+      ],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "三月邓太后崩后始亲政事，追尊父母，征用杜根、薛包"
+        },
+        {
+          "personId": "ma_xian",
+          "surfaceForms": [
+            "马贤"
+          ],
+          "roleInBeat": "春召斩当煎种卢怱，击走忍良"
+        },
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "皇太后",
+            "邓太后",
+            "太后",
+            "和熹皇后"
+          ],
+          "roleInBeat": "建光元年三月癸巳崩，葬和熹皇后"
+        },
+        {
+          "personId": "deng_zhi",
+          "surfaceForms": [
+            "邓骘"
+          ],
+          "roleInBeat": "封上蔡侯，位特进"
+        },
+        {
+          "personId": "chen_zhong_shangshu",
+          "surfaceForms": [
+            "陈忠"
+          ],
+          "roleInBeat": "尚书，荐杜根、成翊世并上疏广帝纳谏之意"
+        },
+        {
+          "personId": "chen_chong",
+          "surfaceForms": [
+            "宠"
+          ],
+          "roleInBeat": "陈忠之父"
+        },
+        {
+          "personId": "liu_qing_qinghe",
+          "surfaceForms": [
+            "清河孝王"
+          ],
+          "roleInBeat": "安帝生父，追尊曰孝德皇"
+        },
+        {
+          "personId": "song_guiren",
+          "surfaceForms": [
+            "宋贵人"
+          ],
+          "roleInBeat": "安帝祖母，追尊曰敬隐后"
+        },
+        {
+          "personId": "cai_lun",
+          "surfaceForms": [
+            "蔡伦"
+          ],
+          "roleInBeat": "昔诬陷宋贵人，安帝亲政敕自致廷尉，饮药死"
+        },
+        {
+          "personId": "dou_huanghou_zhangde",
+          "surfaceForms": [
+            "窦后"
+          ],
+          "roleInBeat": "和帝尊窦后曾讽蔡伦诬宋贵人"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖"
+          ],
+          "roleInBeat": "陈忠疏引汉高祖舍周昌桀纣之譬"
+        },
+        {
+          "personId": "zhou_chang",
+          "surfaceForms": [
+            "周昌"
+          ],
+          "roleInBeat": "陈忠疏引周昌直谏高祖"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "surfaceForms": [
+            "孝文"
+          ],
+          "roleInBeat": "陈忠疏引文帝喜袁盎人豕之讥"
+        },
+        {
+          "personId": "yuan_ang",
+          "surfaceForms": [
+            "袁盎"
+          ],
+          "roleInBeat": "陈忠疏引袁盎直谏文帝"
+        },
+        {
+          "personId": "liu_che_wu",
+          "surfaceForms": [
+            "武帝"
+          ],
+          "roleInBeat": "陈忠疏引武帝纳东方朔宣室之正"
+        },
+        {
+          "personId": "dongfang_shuo",
+          "surfaceForms": [
+            "东方朔"
+          ],
+          "roleInBeat": "陈忠疏引东方朔直谏武帝"
+        },
+        {
+          "personId": "liu_shi_yuan",
+          "surfaceForms": [
+            "元帝"
+          ],
+          "roleInBeat": "陈忠疏引元帝容薛广德自刎之切"
+        },
+        {
+          "personId": "dou_huanghou",
+          "surfaceForms": [],
+          "roleInBeat": "消歧屏蔽：本节「窦后」指章德窦皇后，非西汉文帝窦后"
+        }
+      ]
+    },
+    "tj_v050_b10": {
+      "eraLabel": "汉安帝建光元年 · 诛贬邓氏·王圣江京用事",
+      "title": "王圣江京构诬邓氏逼死邓骘七人、朱宠舆榇讼冤还葬北芒、耿宋阎外戚及樊丰伯荣用事与杨震翟酺切谏",
+      "shortTitle": "邓骘遇祸·内宠专权",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（王圣江京构诬邓氏，邓骘不食死；朱宠讼冤后还葬北芒）"
+        },
+        {
+          "name": "叶",
+          "resolvedCoord": [
+            113.34,
+            33.49
+          ],
+          "status": "verified",
+          "coord": [
+            113.34,
+            33.49
+          ],
+          "modern": "今河南叶县南（废叶侯邓广德为庶人）"
+        },
+        {
+          "name": "西平（汝南）",
+          "resolvedCoord": [
+            114.01,
+            33.38
+          ],
+          "status": "verified",
+          "coord": [
+            114.01,
+            33.38
+          ],
+          "modern": "今河南驻马店西平（废西平侯邓广宗为庶人，广宗自杀）"
+        },
+        {
+          "name": "朝阳（南阳）",
+          "resolvedCoord": [
+            112.15,
+            32.55
+          ],
+          "status": "verified",
+          "coord": [
+            112.15,
+            32.55
+          ],
+          "modern": "今河南南阳邓州东南（故朝阳侯刘护从兄瓌以娶伯荣袭爵）"
+        },
+        {
+          "name": "河间",
+          "resolvedCoord": [
+            116.19,
+            38.13
+          ],
+          "status": "verified",
+          "coord": [
+            116.19,
+            38.13
+          ],
+          "modern": "今河北献县东南（五月丙申贬平原王翼为都乡侯遣归河间）"
+        },
+        {
+          "name": "济北",
+          "resolvedCoord": [
+            116.38,
+            36.42
+          ],
+          "status": "verified",
+          "coord": [
+            116.38,
+            36.42
+          ],
+          "modern": "今山东长清南（追叙邓太后尝征济北、河间王子诣京师）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_121b",
+          "label": "安帝倾邓氏一门",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 48,
+          "note": "王圣江京及怨宫人诬邓氏谋立平原王，五月邓骘与子凤及豹遵畅广宗忠一门七人死。"
+        },
+        {
+          "id": "patch_hejian_121",
+          "label": "贬平原王翼归国",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "河间",
+          "radiusKm": 40,
+          "note": "五月丙申贬平原王刘翼为都乡侯遣归河间，翼闭门自守得免。"
+        }
+      ],
+      "arrows": [],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "追怒邓氏废贬宗族，宠任耿宋阎三族及江京樊丰王圣"
+        },
+        {
+          "personId": "deng_sui",
+          "surfaceForms": [
+            "邓太后",
+            "太后",
+            "和熹皇后"
+          ],
+          "roleInBeat": "身后被诬，宗族遇祸"
+        },
+        {
+          "personId": "wang_sheng_nurse",
+          "surfaceForms": [
+            "王圣",
+            "阿母王圣",
+            "阿母"
+          ],
+          "roleInBeat": "安帝乳母，与江京李闰共毁短邓太后，并与女伯荣专权"
+        },
+        {
+          "personId": "jiang_jing",
+          "surfaceForms": [
+            "江京"
+          ],
+          "roleInBeat": "大长秋兼中常侍，封都乡侯，与王圣樊丰扇动内外"
+        },
+        {
+          "personId": "deng_zhi",
+          "surfaceForms": [
+            "邓骘"
+          ],
+          "roleInBeat": "免特进遣就国，徙封罗侯，五月与子凤绝食死"
+        },
+        {
+          "personId": "deng_hong",
+          "surfaceForms": [
+            "弘"
+          ],
+          "roleInBeat": "追诬邓悝、弘、阊先索废帝故事"
+        },
+        {
+          "personId": "geng_kui",
+          "surfaceForms": [
+            "耿夔"
+          ],
+          "roleInBeat": "复为度辽将军"
+        },
+        {
+          "personId": "zhang_yu_taifu",
+          "surfaceForms": [
+            "张禹"
+          ],
+          "roleInBeat": "追叙邓后初立时张禹徐防欲追封邓训"
+        },
+        {
+          "personId": "chen_chong",
+          "surfaceForms": [
+            "陈宠"
+          ],
+          "roleInBeat": "追叙陈宠争追封邓训不阿邓氏"
+        },
+        {
+          "personId": "chen_zhong_shangshu",
+          "surfaceForms": [
+            "陈忠"
+          ],
+          "roleInBeat": "尚书，上疏陷成邓氏之恶并劾朱宠"
+        },
+        {
+          "personId": "yan_ji_empress",
+          "surfaceForms": [
+            "阎皇后",
+            "阎后"
+          ],
+          "roleInBeat": "兄弟显景耀并为卿校典禁兵"
+        },
+        {
+          "personId": "yan_xian",
+          "surfaceForms": [
+            "显"
+          ],
+          "roleInBeat": "阎皇后兄，典禁兵"
+        },
+        {
+          "personId": "fan_feng",
+          "surfaceForms": [
+            "樊丰"
+          ],
+          "roleInBeat": "中常侍，与江京王圣伯荣竞为侈虐"
+        },
+        {
+          "personId": "yang_zhen",
+          "surfaceForms": [
+            "杨震"
+          ],
+          "roleInBeat": "司徒，连上疏切谏王圣、伯荣及刘瓌袭爵不合经义"
+        },
+        {
+          "personId": "liu_zhao_hedi",
+          "surfaceForms": [
+            "和帝"
+          ],
+          "roleInBeat": "追叙太后征和帝弟诸子"
+        },
+        {
+          "personId": "liu_heng_wen",
+          "surfaceForms": [
+            "文帝"
+          ],
+          "roleInBeat": "翟酺疏引汉文帝露台惜百金"
+        },
+        {
+          "personId": "dou_xian",
+          "surfaceForms": [
+            "窦"
+          ],
+          "roleInBeat": "翟酺疏引窦邓之宠倾动四方"
+        },
+        {
+          "personId": "geng_shu",
+          "surfaceForms": [],
+          "excludeForms": [
+            "牟平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「牟平侯」指安帝舅耿宝，非东汉初耿舒"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉邓遵/耿夔，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b11": {
+      "eraLabel": "汉安帝建光元年 · 麻奴反·鲜卑围马城·高句丽围玄菟",
+      "title": "烧当羌忍良麻奴寇湟中金城、鲜卑其至鞬围马城耿夔庞参解围、复断三年丧与夫余救玄菟大破高句丽",
+      "shortTitle": "马城解围·复断三年丧",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（七月改元建光，刘恺论恶恶止其身，十一月复断三年丧）"
+        },
+        {
+          "name": "湟中",
+          "resolvedCoord": [
+            101.78,
+            36.62
+          ],
+          "status": "verified",
+          "coord": [
+            101.78,
+            36.62
+          ],
+          "modern": "今青海西宁一带（烧当羌忍良等寇湟中，败走后麻奴南还湟中）"
+        },
+        {
+          "name": "金城",
+          "resolvedCoord": [
+            103.821,
+            36.061
+          ],
+          "status": "verified",
+          "coord": [
+            103.821,
+            36.061
+          ],
+          "modern": "今甘肃兰州（八月麻奴攻金城诸县，马贤战于牧苑不利）"
+        },
+        {
+          "name": "令居",
+          "resolvedCoord": [
+            103.32,
+            36.73
+          ],
+          "status": "verified",
+          "coord": [
+            103.32,
+            36.73
+          ],
+          "modern": "今甘肃兰州永登西北（麻奴败武威张掖郡兵于令居）"
+        },
+        {
+          "name": "武威",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified",
+          "coord": [
+            102.64,
+            37.93
+          ],
+          "modern": "今甘肃武威（麻奴胁先零沈氐西走寇武威，马贤追至鸾鸟招降数千）"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ],
+          "modern": "今甘肃张掖（张掖郡兵败于令居）"
+        },
+        {
+          "name": "马城",
+          "resolvedCoord": [
+            114.65,
+            40.15
+          ],
+          "status": "verified",
+          "coord": [
+            114.65,
+            40.15
+          ],
+          "modern": "今河北张家口怀安/阳原东（鲜卑围徐常于马城，耿夔庞参救解之）"
+        },
+        {
+          "name": "居庸关",
+          "resolvedCoord": [
+            116.07,
+            40.29
+          ],
+          "status": "verified",
+          "coord": [
+            116.07,
+            40.29
+          ],
+          "modern": "今北京昌平西北（鲜卑其至鞬入寇居庸关）"
+        },
+        {
+          "name": "广阳",
+          "resolvedCoord": [
+            116.32,
+            39.88
+          ],
+          "status": "verified",
+          "coord": [
+            116.32,
+            39.88
+          ],
+          "modern": "今北京大兴/房山一带（耿夔庞参发广阳渔阳涿郡甲卒救马城）"
+        },
+        {
+          "name": "渔阳",
+          "resolvedCoord": [
+            116.84,
+            40.37
+          ],
+          "status": "verified",
+          "coord": [
+            116.84,
+            40.37
+          ],
+          "modern": "今北京密云西南（出兵共救马城）"
+        },
+        {
+          "name": "玄菟（东汉）",
+          "resolvedCoord": [
+            123.6,
+            41.8
+          ],
+          "status": "verified",
+          "coord": [
+            123.6,
+            41.8
+          ],
+          "modern": "今辽宁沈阳东/新宾西（十二月高句丽王宫围玄菟，夫余王遣子尉仇台破之）"
+        },
+        {
+          "name": "甘陵",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ],
+          "modern": "今山东聊城临清东（陈忠疏请以甘陵之思推及臣子终丧）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_lingju_121",
+          "label": "麻奴破郡兵令居",
+          "fromFaction": "东汉",
+          "toFaction": "烧当羌",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "令居",
+          "radiusKm": 45,
+          "note": "建光元年八月麻奴败武威、张掖郡兵于令居，胁先零、沈氐四千余户西走寇武威。"
+        },
+        {
+          "id": "patch_macheng_121",
+          "label": "耿夔庞参解马城",
+          "fromFaction": "鲜卑",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "马城",
+          "radiusKm": 45,
+          "note": "鲜卑其至鞬围乌桓校尉徐常于马城，耿夔与庞参发三郡甲卒救之，鲜卑解去。"
+        },
+        {
+          "id": "patch_xuantu_121b",
+          "label": "夫余助汉破高句",
+          "fromFaction": "高句丽",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "玄菟（东汉）",
+          "radiusKm": 45,
+          "note": "十二月高句丽王宫围玄菟，夫余王遣子尉仇台将二万余人与州郡并力讨破之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "烧当羌",
+          "tint": "#8c6239",
+          "fromPlace": "湟中",
+          "toPlace": "武威",
+          "label": "麻奴西走寇武威"
+        },
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "居庸关",
+          "toPlace": "马城",
+          "label": "其至鞬南围马城"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "广阳",
+          "toPlace": "马城",
+          "label": "耿夔庞参救马城"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "七月改元建光，幸冯石府，十一月复断三年丧"
+        },
+        {
+          "personId": "ma_xian",
+          "surfaceForms": [
+            "马贤"
+          ],
+          "roleInBeat": "护羌校尉，战麻奴于牧苑不利，追至鸾鸟招降数千"
+        },
+        {
+          "personId": "liu_kai_situ",
+          "surfaceForms": [
+            "刘恺"
+          ],
+          "roleInBeat": "复拜太尉，议赃吏禁锢不延及子孙"
+        },
+        {
+          "personId": "chen_zhong_shangshu",
+          "surfaceForms": [
+            "陈忠"
+          ],
+          "roleInBeat": "尚书，赞刘恺议又上疏争大臣三年丧为宦官所寝"
+        },
+        {
+          "personId": "qizhijian_xianbei",
+          "surfaceForms": [
+            "其至鞬"
+          ],
+          "roleInBeat": "鲜卑首领，寇居庸关并围马城"
+        },
+        {
+          "personId": "geng_kui",
+          "surfaceForms": [
+            "耿夔"
+          ],
+          "roleInBeat": "度辽将军，与庞参发幽州兵解马城之围"
+        },
+        {
+          "personId": "pang_can",
+          "surfaceForms": [
+            "庞参"
+          ],
+          "roleInBeat": "幽州刺史，会耿夔发兵救马城"
+        },
+        {
+          "personId": "meng_ke",
+          "surfaceForms": [
+            "孟子"
+          ],
+          "roleInBeat": "陈忠疏引《孟子》老吾老以及人之老"
+        },
+        {
+          "personId": "liu_bang",
+          "surfaceForms": [
+            "高祖"
+          ],
+          "roleInBeat": "陈忠疏引高祖萧何创宁告之科"
+        },
+        {
+          "personId": "xiao_he",
+          "surfaceForms": [
+            "萧何"
+          ],
+          "roleInBeat": "陈忠疏引萧何创制"
+        },
+        {
+          "personId": "liu_xiu",
+          "surfaceForms": [
+            "光武皇帝"
+          ],
+          "roleInBeat": "祋讽疏引光武绝告宁之典"
+        },
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [
+            "显宗"
+          ],
+          "roleInBeat": "冯石父柱尚显宗女获嘉公主"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉耿夔，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b12": {
+      "eraLabel": "汉安帝延光元年 · 冯焕姚光冤·鲜卑寇太原",
+      "title": "马贤破麻奴于湟中、仇人诈玺书杀姚光而冯绲救父冯焕、高句丽降、鲜卑控弦数万寇雁门定襄太原与麻奴降",
+      "shortTitle": "姚光冤死·鲜卑寇晋",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（三月改元延光，刘授为司空，征庞奋抵罪）"
+        },
+        {
+          "name": "湟中",
+          "resolvedCoord": [
+            101.78,
+            36.62
+          ],
+          "status": "verified",
+          "coord": [
+            101.78,
+            36.62
+          ],
+          "modern": "今青海西宁一带（马贤追击麻奴破之）"
+        },
+        {
+          "name": "玄菟（东汉）",
+          "resolvedCoord": [
+            123.6,
+            41.8
+          ],
+          "status": "verified",
+          "coord": [
+            123.6,
+            41.8
+          ],
+          "modern": "今辽宁沈阳东/新宾西（姚光遭诈诏被杀；高句丽王遂成还生口诣玄菟降）"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified",
+          "coord": [
+            123.171,
+            41.271
+          ],
+          "modern": "今辽宁辽阳（辽东都尉庞奋承伪诏行刑）"
+        },
+        {
+          "name": "雁门",
+          "resolvedCoord": [
+            112.45,
+            39.85
+          ],
+          "status": "verified",
+          "coord": [
+            112.45,
+            39.85
+          ],
+          "modern": "今山西代县（十月鲜卑寇雁门）"
+        },
+        {
+          "name": "定襄",
+          "resolvedCoord": [
+            111.82,
+            40.38
+          ],
+          "status": "verified",
+          "coord": [
+            111.82,
+            40.38
+          ],
+          "modern": "今内蒙古和林格尔西北（十月鲜卑寇定襄）"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified",
+          "coord": [
+            112.551,
+            37.871
+          ],
+          "modern": "今山西太原（十一月鲜卑数万骑南寇太原）"
+        },
+        {
+          "name": "上郡",
+          "resolvedCoord": [
+            109.781,
+            38.051
+          ],
+          "status": "verified",
+          "coord": [
+            109.781,
+            38.051
+          ],
+          "modern": "今陕西榆林东南（虔人羌与上郡胡反，耿夔击破之）"
+        },
+        {
+          "name": "安平",
+          "resolvedCoord": [
+            115.52,
+            38.23
+          ],
+          "status": "verified",
+          "coord": [
+            115.52,
+            38.23
+          ],
+          "modern": "今河北衡水安平（五月封河间孝王子德为安平王）"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ],
+          "modern": "今江苏徐州（宗正彭城刘授为司空）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_huangzhong_122",
+          "label": "马贤破散烧当羌",
+          "fromFaction": "烧当羌",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "湟中",
+          "radiusKm": 45,
+          "note": "延光元年春马贤追击麻奴到湟中破之，冬麻奴饥困诣汉阳太守耿种降。"
+        },
+        {
+          "id": "patch_taiyuan_122",
+          "label": "鲜卑大掠并州北",
+          "fromFaction": "东汉",
+          "toFaction": "鲜卑",
+          "tint": "#5c6b73",
+          "mode": "halo",
+          "centerPlace": "太原",
+          "radiusKm": 48,
+          "note": "鲜卑控弦数万骑，冬十月寇雁门定襄，十一月寇太原。"
+        },
+        {
+          "id": "patch_xuantu_122",
+          "label": "高句丽遂成归降",
+          "fromFaction": "高句丽",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "玄菟（东汉）",
+          "radiusKm": 42,
+          "note": "高句丽王遂成还汉生口诣玄菟降，濊貊率服，东垂少事。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "鲜卑",
+          "tint": "#5c6b73",
+          "fromPlace": "定襄",
+          "toPlace": "太原",
+          "label": "鲜卑南寇并州北"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "延光元年三月改元赦天下"
+        },
+        {
+          "personId": "ma_xian",
+          "surfaceForms": [
+            "马贤"
+          ],
+          "roleInBeat": "护羌校尉，追击麻奴到湟中破之"
+        },
+        {
+          "personId": "liu_kai_hejian",
+          "surfaceForms": [
+            "河间孝王"
+          ],
+          "roleInBeat": "子德封安平王，嗣乐成靖王后"
+        },
+        {
+          "personId": "geng_kui",
+          "surfaceForms": [
+            "耿夔"
+          ],
+          "roleInBeat": "度辽将军，击破虔人羌与上郡胡"
+        },
+        {
+          "personId": "qizhijian_xianbei",
+          "surfaceForms": [
+            "鲜卑"
+          ],
+          "roleInBeat": "控弦数万骑南寇雁门、定襄、太原"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉耿夔，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b13": {
+      "eraLabel": "汉安帝延光元年 · 陈忠切谏·黄宪名重汝南",
+      "title": "陈忠痛陈中使伯荣威重于天子及尚书侵三公权、汝南太守王龚礼贤士与荀淑郭泰重黄宪陈蕃",
+      "shortTitle": "陈忠切谏·黄宪高风",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（陈忠两上重疏切谏伯荣专权与尚书陵夺三府）"
+        },
+        {
+          "name": "甘陵",
+          "resolvedCoord": [
+            115.67,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.67,
+            37.07
+          ],
+          "modern": "今山东聊城临清东（中使伯荣往来甘陵，王侯二千石独拜车下）"
+        },
+        {
+          "name": "慎阳",
+          "resolvedCoord": [
+            114.43,
+            32.85
+          ],
+          "status": "verified",
+          "coord": [
+            114.43,
+            32.85
+          ],
+          "modern": "今河南驻马店正阳（荀淑遇十四岁黄宪于逆旅，叹为师表颜子）"
+        },
+        {
+          "name": "山阳",
+          "resolvedCoord": [
+            116.1,
+            35.38
+          ],
+          "status": "verified",
+          "coord": [
+            116.1,
+            35.38
+          ],
+          "modern": "今山东金乡西北（汝南太守王龚山阳人）"
+        },
+        {
+          "name": "太原",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified",
+          "coord": [
+            112.551,
+            37.871
+          ],
+          "modern": "今山西太原（郭泰太原人，少游汝南重黄宪）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_122",
+          "label": "陈忠疏谏内宠专",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 45,
+          "note": "陈忠切谏女使伯荣威重于帝及尚书决事侵夺三府，书奏不省。"
+        },
+        {
+          "id": "patch_shenyang_122",
+          "label": "荀淑郭泰访黄宪",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "慎阳",
+          "radiusKm": 40,
+          "note": "汝南太守王龚礼贤士，荀淑、郭泰皆深服黄宪汪汪若千顷陂。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "京师",
+          "toPlace": "甘陵",
+          "label": "使者络绎往甘陵"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "陛下"
+          ],
+          "roleInBeat": "频遣伯荣等中使往来甘陵，不省陈忠谏疏"
+        },
+        {
+          "personId": "chen_zhong_shangshu",
+          "surfaceForms": [
+            "陈忠"
+          ],
+          "roleInBeat": "尚书仆射，切谏女使干政并陈三府任轻尚书权过"
+        },
+        {
+          "personId": "wang_gong_taiwei",
+          "surfaceForms": [
+            "王龚"
+          ],
+          "roleInBeat": "汝南太守，政崇宽和，礼待袁阆、黄宪、陈蕃"
+        },
+        {
+          "personId": "chen_fan",
+          "surfaceForms": [
+            "陈蕃"
+          ],
+          "roleInBeat": "王龚所辟汝南名士，与周举深慕黄宪"
+        },
+        {
+          "personId": "zhou_ju",
+          "surfaceForms": [
+            "周举"
+          ],
+          "roleInBeat": "叹时月不见黄生则鄙吝萌生"
+        },
+        {
+          "personId": "shi_xian",
+          "surfaceForms": [
+            "石显"
+          ],
+          "roleInBeat": "陈忠疏引西汉石显漏泄之奸"
+        },
+        {
+          "personId": "zhu_bo",
+          "surfaceForms": [
+            "朱博"
+          ],
+          "roleInBeat": "陈忠疏引西汉朱博阿傅"
+        },
+        {
+          "personId": "wang_feng",
+          "surfaceForms": [
+            "王凤"
+          ],
+          "roleInBeat": "陈忠疏引西汉王凤害王商之谋"
+        },
+        {
+          "personId": "liu_ao_cheng",
+          "surfaceForms": [
+            "孝成皇帝"
+          ],
+          "roleInBeat": "陈忠疏引成帝移灾异咎丞相"
+        }
+      ]
+    },
+    "tj_v050_b14": {
+      "eraLabel": "汉安帝延光二年 · 张珰西域三策·班勇屯柳中",
+      "title": "张乔破旄牛夷、王圣封野王君、张珰陈忠议复西域以班勇屯柳中、杨震切谏与鲜卑攻南匈奴于曼柏",
+      "shortTitle": "西域三策·班勇屯柳中",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（爵王圣为野王君，杨震为太尉切谏兴第及周广谢恽）"
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南晋宁（正月旄牛夷反，益州刺史张乔击破之）"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ],
+          "modern": "今甘肃敦煌（敦煌太守张珰上西域三策，陈忠请增屯兵）"
+        },
+        {
+          "name": "玉门关",
+          "resolvedCoord": [
+            93.86,
+            40.35
+          ],
+          "status": "verified",
+          "coord": [
+            93.86,
+            40.35
+          ],
+          "modern": "今甘肃敦煌西北小方盘城（议者复欲闭玉门阳关绝西域）"
+        },
+        {
+          "name": "柳中",
+          "resolvedCoord": [
+            89.68,
+            42.73
+          ],
+          "status": "verified",
+          "coord": [
+            89.68,
+            42.73
+          ],
+          "modern": "今新疆吐鲁番鄯善鲁克沁（班勇拜西域长史，将兵五百出屯柳中）"
+        },
+        {
+          "name": "交河城",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ],
+          "modern": "今新疆吐鲁番交河故城（张珰下计所指交河城）"
+        },
+        {
+          "name": "蒲类海",
+          "resolvedCoord": [
+            92.8,
+            43.7
+          ],
+          "status": "verified",
+          "coord": [
+            92.8,
+            43.7
+          ],
+          "modern": "今新疆哈密巴里坤湖（北虏呼衍王常展转蒲类之间制西域）"
+        },
+        {
+          "name": "楼兰",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ],
+          "modern": "今新疆若羌罗布泊西北（鄯善国，张珰上计拟发鄯善兵五千胁车师后部）"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ],
+          "modern": "今甘肃酒泉（张珰请发酒泉属国二千余人出击呼衍王）"
+        },
+        {
+          "name": "丹阳（宣城）",
+          "resolvedCoord": [
+            118.8,
+            31.6
+          ],
+          "status": "verified",
+          "coord": [
+            118.8,
+            31.6
+          ],
+          "modern": "今安徽宣城/南京一带（七月丹阳山崩）"
+        },
+        {
+          "name": "曼柏",
+          "resolvedCoord": [
+            109.7,
+            40.5
+          ],
+          "status": "verified",
+          "coord": [
+            109.7,
+            40.5
+          ],
+          "modern": "今内蒙古鄂尔多斯准格尔旗东（鲜卑其至鞬万余骑攻南匈奴于曼柏）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_liuzhong_123",
+          "label": "班勇出塞屯柳中",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "柳中",
+          "radiusKm": 45,
+          "note": "从张珰、陈忠之议，复以班勇为西域长史，将兵五百人出屯柳中。"
+        },
+        {
+          "id": "patch_manbo_123",
+          "label": "鲜卑攻南庭曼柏",
+          "fromFaction": "南匈奴",
+          "toFaction": "鲜卑",
+          "tint": "#5c6b73",
+          "mode": "halo",
+          "centerPlace": "曼柏",
+          "radiusKm": 45,
+          "note": "鲜卑其至鞬自将万余骑攻南匈奴于曼柏，日逐王战死，杀千余人。"
+        },
+        {
+          "id": "patch_yizhou_123",
+          "label": "张乔击破旄牛夷",
+          "fromFaction": "越巂夷",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "益州",
+          "radiusKm": 42,
+          "note": "延光二年春正月旄牛夷反，益州刺史张乔击破之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "敦煌",
+          "toPlace": "柳中",
+          "label": "班勇率兵出屯柳中"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "爵王圣为野王君，纳陈忠议遣班勇屯柳中，不听杨震谏"
+        },
+        {
+          "personId": "wang_sheng_nurse",
+          "surfaceForms": [
+            "王圣",
+            "阿母"
+          ],
+          "roleInBeat": "四月戊子封野王君，大修第舍"
+        },
+        {
+          "personId": "chen_zhong_shangshu",
+          "surfaceForms": [
+            "陈忠"
+          ],
+          "roleInBeat": "上疏力主救西域以固河西，又荐隐士周燮冯良"
+        },
+        {
+          "personId": "ban_yong",
+          "surfaceForms": [
+            "班勇"
+          ],
+          "roleInBeat": "复拜西域长史，将兵五百出屯柳中"
+        },
+        {
+          "personId": "liu_kai_situ",
+          "surfaceForms": [
+            "刘恺"
+          ],
+          "roleInBeat": "十月辛未罢太尉"
+        },
+        {
+          "personId": "yang_zhen",
+          "surfaceForms": [
+            "杨震"
+          ],
+          "roleInBeat": "拜太尉，拒耿宝阎显请托，疏谏王圣兴第与樊丰专横"
+        },
+        {
+          "personId": "yan_xian",
+          "surfaceForms": [
+            "阎显"
+          ],
+          "roleInBeat": "执金吾，荐所亲于杨震被拒"
+        },
+        {
+          "personId": "fan_feng",
+          "surfaceForms": [
+            "樊丰"
+          ],
+          "roleInBeat": "中常侍，与周广谢恽扇动倾摇朝廷"
+        },
+        {
+          "personId": "qizhijian_xianbei",
+          "surfaceForms": [
+            "其至鞬"
+          ],
+          "roleInBeat": "将万余骑攻南匈奴于曼柏，斩日逐王"
+        },
+        {
+          "personId": "liu_che_wu",
+          "surfaceForms": [
+            "孝武"
+          ],
+          "roleInBeat": "陈忠疏引武帝开通西域苦心"
+        },
+        {
+          "personId": "wang_chang_lulin",
+          "surfaceForms": [],
+          "excludeForms": [
+            "呼衍王常"
+          ],
+          "roleInBeat": "消歧屏蔽：防「呼衍王常展转」中「王常」误连绿林王常"
+        }
+      ]
+    },
+    "tj_v050_b15": {
+      "eraLabel": "汉安帝延光三年 · 班勇定车师·杨震饮鸩卒",
+      "title": "班勇至楼兰定龟兹击走匈奴复通车师前部、帝东巡泰山鲁国、樊丰诈诏反诬杨震饮鸩卒于夕阳亭与耿夔平鲜卑降者叛",
+      "shortTitle": "班勇通西域·杨震死",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（三月壬戌还京，策收杨震印绶；震行至城西夕阳亭饮鸩卒）"
+        },
+        {
+          "name": "楼兰",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ],
+          "modern": "今新疆若羌罗布泊西北（正月班勇至楼兰，特加鄯善三绶）"
+        },
+        {
+          "name": "柳中",
+          "resolvedCoord": [
+            89.68,
+            42.73
+          ],
+          "status": "verified",
+          "coord": [
+            89.68,
+            42.73
+          ],
+          "modern": "今新疆吐鲁番鄯善鲁克沁（班勇破匈奴后还屯田柳中）"
+        },
+        {
+          "name": "交河城",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ],
+          "modern": "今新疆吐鲁番交河故城（车师前王庭，收得前部五千余人始复开通）"
+        },
+        {
+          "name": "伊和谷",
+          "resolvedCoord": [
+            89.3,
+            43.6
+          ],
+          "status": "verified",
+          "coord": [
+            89.3,
+            43.6
+          ],
+          "modern": "今新疆吐鲁番与天山北麓之间（班勇发龟兹等万余人击走匈奴伊蠡王）"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ],
+          "modern": "今新疆库车（龟兹王白英率姑墨温宿自缚诣勇降）"
+        },
+        {
+          "name": "姑墨",
+          "resolvedCoord": [
+            80.26,
+            41.16
+          ],
+          "status": "verified",
+          "coord": [
+            80.26,
+            41.16
+          ],
+          "modern": "今新疆阿克苏一带（随龟兹王白英自缚归附班勇）"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified",
+          "coord": [
+            117.101,
+            36.256
+          ],
+          "modern": "今山东泰安泰山（二月辛卯安帝东巡幸泰山）"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified",
+          "coord": [
+            116.99,
+            35.6
+          ],
+          "modern": "今山东曲阜（三月戊戌安帝幸鲁）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东东平（东巡还幸东平）"
+        },
+        {
+          "name": "东郡",
+          "resolvedCoord": [
+            114.82,
+            35.42
+          ],
+          "status": "verified",
+          "coord": [
+            114.82,
+            35.42
+          ],
+          "modern": "今河南濮阳西南（东巡经东郡）"
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified",
+          "coord": [
+            113.24,
+            35.22
+          ],
+          "modern": "今河南武陟沁阳一带（东巡经河内还京）"
+        },
+        {
+          "name": "陕",
+          "resolvedCoord": [
+            111.15,
+            34.77
+          ],
+          "status": "verified",
+          "coord": [
+            111.15,
+            34.77
+          ],
+          "modern": "今河南三门峡陕州（移良留停杨震丧车于陕县，露棺道侧）"
+        },
+        {
+          "name": "玄菟（东汉）",
+          "resolvedCoord": [
+            123.6,
+            41.8
+          ],
+          "status": "verified",
+          "coord": [
+            123.6,
+            41.8
+          ],
+          "modern": "今辽宁沈阳东/新宾西（六月鲜卑寇玄菟）"
+        },
+        {
+          "name": "阆中",
+          "resolvedCoord": [
+            105.97,
+            31.56
+          ],
+          "status": "verified",
+          "coord": [
+            105.97,
+            31.56
+          ],
+          "modern": "今四川阆中（六月庚午阆中山崩）"
+        },
+        {
+          "name": "日南",
+          "resolvedCoord": [
+            107.18,
+            16.75
+          ],
+          "status": "verified",
+          "coord": [
+            107.18,
+            16.75
+          ],
+          "modern": "今越南广治一带（日南徼外蛮夷内属）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yihegu_124",
+          "label": "班勇伊和谷破虏",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "伊和谷",
+          "radiusKm": 45,
+          "note": "班勇发龟兹、姑墨、温宿及鄯善步骑万余人，击走匈奴伊蠡王于伊和谷。"
+        },
+        {
+          "id": "patch_jiaohe_124",
+          "label": "车师前部复通汉",
+          "fromFaction": "车师",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "交河城",
+          "radiusKm": 42,
+          "note": "班勇收得车师前部五千余人，前部始复开通，还屯田柳中。"
+        },
+        {
+          "id": "patch_shan_124",
+          "label": "杨震夕阳亭饮鸩",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 45,
+          "note": "樊丰诈作诏书事露，反借星变诬杨震，三月壬戌策收印绶，震遣归行至夕阳亭饮鸩卒。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "楼兰",
+          "toPlace": "柳中",
+          "label": "班勇自楼兰赴柳中"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "柳中",
+          "toPlace": "伊和谷",
+          "label": "班勇破匈奴伊和谷"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "京师",
+          "toPlace": "泰山",
+          "label": "安帝车驾东巡泰山"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "二月东巡泰山鲁国，三月还京策罢杨震"
+        },
+        {
+          "personId": "ban_yong",
+          "surfaceForms": [
+            "班勇"
+          ],
+          "roleInBeat": "正月至楼兰降龟兹，击走匈奴伊蠡王于伊和谷，通车师前部还屯柳中"
+        },
+        {
+          "personId": "fan_feng",
+          "surfaceForms": [
+            "樊丰"
+          ],
+          "roleInBeat": "趁帝东巡诈诏兴筑，太尉掾高舒查实后反诬害杨震"
+        },
+        {
+          "personId": "yang_zhen",
+          "surfaceForms": [
+            "杨震"
+          ],
+          "roleInBeat": "太尉，救赵腾并奏樊丰诈诏，遭策免遣归，饮鸩卒于夕阳亭"
+        },
+        {
+          "personId": "lai_li",
+          "surfaceForms": [
+            "来历"
+          ],
+          "roleInBeat": "太仆征羌侯，叹耿宝倾侧奸臣伤害忠良"
+        },
+        {
+          "personId": "lai_xi",
+          "surfaceForms": [
+            "歙"
+          ],
+          "roleInBeat": "来历曾祖，以平羌陇封征羌"
+        },
+        {
+          "personId": "tan_nanxiongnu",
+          "surfaceForms": [
+            "单于檀"
+          ],
+          "roleInBeat": "延光三年死，弟拔立为乌稽侯尸逐鞮单于"
+        },
+        {
+          "personId": "geng_kui",
+          "surfaceForms": [
+            "耿夔"
+          ],
+          "roleInBeat": "度辽将军，征发烦剧致新降大人阿族等反"
+        },
+        {
+          "personId": "deng_zhi",
+          "surfaceForms": [
+            "邓氏"
+          ],
+          "roleInBeat": "樊丰诬杨震为邓氏故吏怀恚恨"
+        },
+        {
+          "personId": "geng_shu",
+          "surfaceForms": [],
+          "excludeForms": [
+            "牟平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：防误连西汉初耿舒"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指东汉耿夔，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v050_b16": {
+      "eraLabel": "汉安帝延光三年 · 耿宝为大将军·废太子保为济阴王",
+      "title": "耿宝为大将军、王圣江京樊丰阎后构废皇太子刘保为济阴王、来历桓焉张皓鸿都门力争无过",
+      "shortTitle": "废太子保·鸿都门争",
+      "places": [
+        {
+          "name": "京师",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（九月废太子保为济阴王居德阳殿西钟下，来历等诣鸿都门力争）"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified",
+          "coord": [
+            108.941,
+            34.341
+          ],
+          "modern": "今陕西西安西北（十月安帝西幸长安，十一月乙丑还雒阳）"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified",
+          "coord": [
+            103.861,
+            35.381
+          ],
+          "modern": "今甘肃临洮（陇西郡治始自襄武还狄道）"
+        },
+        {
+          "name": "比景",
+          "resolvedCoord": [
+            107.4,
+            16.5
+          ],
+          "status": "verified",
+          "coord": [
+            107.4,
+            16.5
+          ],
+          "modern": "今越南广平省东河一带（王男、邴吉家属徙比景）"
+        },
+        {
+          "name": "九江",
+          "resolvedCoord": [
+            116.51,
+            31.78
+          ],
+          "status": "verified",
+          "coord": [
+            116.51,
+            31.78
+          ],
+          "modern": "今安徽寿县（太中大夫九江朱伥从来历力争）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_124b",
+          "label": "构废皇太子为济阴",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "京师",
+          "radiusKm": 48,
+          "note": "王圣江京樊丰杀王男邴吉，九月丁酉构废十岁皇太子刘保为济阴王，来历独守阙力争被黜。"
+        },
+        {
+          "id": "patch_longxi_124",
+          "label": "陇西郡府还治狄道",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "陇西",
+          "radiusKm": 42,
+          "note": "延光三年陇西郡府自襄武始还治狄道；同年烧当羌麻奴死，弟犀苦立。"
+        }
+      ],
+      "arrows": [],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_hu_andi",
+          "surfaceForms": [
+            "帝"
+          ],
+          "roleInBeat": "七月以耿宝为大将军，九月废皇太子保为济阴王，十月幸长安"
+        },
+        {
+          "personId": "wang_sheng_nurse",
+          "surfaceForms": [
+            "王圣"
+          ],
+          "roleInBeat": "与江京樊丰谮杀太子乳母王男、厨监邴吉"
+        },
+        {
+          "personId": "jiang_jing",
+          "surfaceForms": [
+            "江京"
+          ],
+          "roleInBeat": "与樊丰、阎后构谗皇太子及东宫官属"
+        },
+        {
+          "personId": "fan_feng",
+          "surfaceForms": [
+            "樊丰"
+          ],
+          "roleInBeat": "与江京构陷太子刘保"
+        },
+        {
+          "personId": "yan_ji_empress",
+          "surfaceForms": [
+            "阎后"
+          ],
+          "roleInBeat": "与江京樊丰妄造虚无构废皇太子保"
+        },
+        {
+          "personId": "liu_bao_shundi",
+          "surfaceForms": [
+            "皇太子保",
+            "济阴王"
+          ],
+          "roleInBeat": "延光三年九月丁酉被构废为济阴王，居德阳殿西钟下"
+        },
+        {
+          "personId": "lai_li",
+          "surfaceForms": [
+            "来历"
+          ],
+          "roleInBeat": "太仆，率群臣诣鸿都门证太子无过，独守阙不肯去，免官削租"
+        },
+        {
+          "personId": "zhang_hao_sikong",
+          "surfaceForms": [
+            "张皓"
+          ],
+          "roleInBeat": "廷尉，引江充巫蛊祸上书谏废太子"
+        },
+        {
+          "personId": "jiang_chong",
+          "surfaceForms": [
+            "江充"
+          ],
+          "roleInBeat": "张皓疏引武帝时江充构陷戾太子"
+        },
+        {
+          "personId": "liu_che_wu",
+          "surfaceForms": [
+            "孝武"
+          ],
+          "roleInBeat": "张皓疏引汉武帝久乃觉悟戾园之冤"
+        },
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [
+            "显宗"
+          ],
+          "roleInBeat": "来历母武安公主乃明帝女"
+        },
+        {
+          "personId": "chen_zhong_shangshu",
+          "surfaceForms": [
+            "陈忠"
+          ],
+          "roleInBeat": "尚书令，与诸尚书奉帝旨劾奏来历等"
+        },
+        {
+          "personId": "kong_ji",
+          "surfaceForms": [],
+          "excludeForms": [
+            "太子思"
+          ],
+          "roleInBeat": "消歧屏蔽：防「太子思男、吉」中「子思」误连孔伋"
+        },
+        {
+          "personId": "geng_shu",
+          "surfaceForms": [],
+          "excludeForms": [
+            "牟平侯"
+          ],
+          "roleInBeat": "消歧屏蔽：防误连西汉初耿舒"
+        },
+        {
+          "personId": "han_xin",
+          "surfaceForms": [],
+          "excludeForms": [
+            "大将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「大将军」指东汉耿宝，非西汉韩信"
+        }
+      ]
+    }
+  }
+}

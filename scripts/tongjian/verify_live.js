@@ -4344,6 +4344,176 @@ async function runSuite() {
     await sleep(160);
     console.log('[PASS] Shift+ArrowLeft/Right (±10 years: -403 <-> -393, non-beat -363, cross-volume -> Vol 2 -353)');
 
+    // ---------------- SCHEME A: OFF-MAP BORDER PORTAL & CAMERA CLAMPING REGRESSION ----------------
+    const schemeACheck = await cdp.evalExpr(`(async () => {
+      const waitFlight = async (maxWaitMs = 2000) => {
+        const app = window.atlasApp;
+        const start = performance.now();
+        let idle = 0;
+        while (performance.now() - start < maxWaitMs) {
+          const busy = Boolean(app && (app.flyRaf || app._camRaf !== null || app._cameraSettleTimer));
+          if (!busy) {
+            idle++;
+            if (idle >= 3) {
+              await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+              break;
+            }
+          } else {
+            idle = 0;
+          }
+          await new Promise((r) => setTimeout(r, 45));
+        }
+      };
+
+      const measureOverlaps = () => {
+        const items = Array.from(document.querySelectorAll('#tongjian-overlay rect.tj-ov-chip-bg'))
+          .filter((el) => {
+            const g = el.closest('g');
+            return !(g && g.classList.contains('is-lod-hidden'));
+          })
+          .map((el) => ({ rect: el.getBoundingClientRect(), txt: (el.closest('g')?.textContent || '').trim() }))
+          .filter((it) => it.rect.width > 1 && it.rect.height > 1);
+        const overlaps = [];
+        for (let a = 0; a < items.length; a++) {
+          for (let b = a + 1; b < items.length; b++) {
+            const ox = Math.min(items[a].rect.right, items[b].rect.right) - Math.max(items[a].rect.left, items[b].rect.left);
+            const oy = Math.min(items[a].rect.bottom, items[b].rect.bottom) - Math.max(items[a].rect.top, items[b].rect.top);
+            if (ox > 1.5 && oy > 1.5) overlaps.push({ a: items[a].txt, b: items[b].txt, ox, oy });
+          }
+        }
+        return { chipCount: items.length, overlaps };
+      };
+
+      // 1. Vol 48 Beat 10 (AD 97 Gan Ying to Daqin / Persian Gulf)
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_048.json', { targetBeatId: 'tj_v048_b10', syncMap: true });
+      await waitFlight();
+      const gyCam = Object.assign({}, window.atlasApp.camera);
+      const gyOvState = window.TongjianOverlay.getState();
+      const gyPortal = document.querySelector('#tongjian-overlay .tj-ov-portal[data-side="west"]');
+      const gyPortalRect = gyPortal && gyPortal.querySelector('rect.tj-ov-chip-bg')
+        ? gyPortal.querySelector('rect.tj-ov-chip-bg').getBoundingClientRect().toJSON()
+        : null;
+      const gyClippedArrows = document.querySelectorAll('#tongjian-overlay .tj-ov-arrow-clipped[data-clipped-side="west"]').length;
+      const gyOutOfSafePlaces = Array.from(document.querySelectorAll('#tongjian-overlay .tj-ov-place')).filter((el) => {
+        const sx = Number(el.getAttribute('data-sx'));
+        const sy = Number(el.getAttribute('data-sy'));
+        return !window.TongjianOverlay.isPointInMapSafeBounds([sx, sy]);
+      }).length;
+      const gyDiag = measureOverlaps();
+
+      // Click first off-map place chip (安息) AND last off-map place chip (大秦): both must select portal & clamp camera
+      const anxiBtn = document.querySelector('#tj-reader-scroll .tj-place-tag[data-place="安息"]');
+      if (anxiBtn) anxiBtn.click();
+      await waitFlight();
+      const anxiPortal = document.querySelector('#tongjian-overlay .tj-ov-portal[data-side="west"]');
+      const anxiPortalSelected = Boolean(anxiPortal && anxiPortal.classList.contains('is-selected'));
+      const anxiCam = Object.assign({}, window.atlasApp.camera);
+
+      const daqinBtn = document.querySelector('#tj-reader-scroll .tj-place-tag[data-place="大秦"]');
+      if (daqinBtn) daqinBtn.click();
+      await waitFlight();
+      const daqinPortal = document.querySelector('#tongjian-overlay .tj-ov-portal[data-side="west"]');
+      const daqinPortalSelected = Boolean(daqinPortal && daqinPortal.classList.contains('is-selected'));
+      const daqinPortalRect = daqinPortal && daqinPortal.querySelector('rect.tj-ov-chip-bg')
+        ? daqinPortal.querySelector('rect.tj-ov-chip-bg').getBoundingClientRect().toJSON()
+        : null;
+      const daqinCam = Object.assign({}, window.atlasApp.camera);
+
+      // 2. Vol 19 Beat 4 (Zhang Qian western regions — standalone off-map 安息 without clipped arrow)
+      await window.TongjianReader.loadVolumeByUrl('data/tongjian/vol_019.json', { targetBeatId: 'tj_v019_b04', syncMap: true });
+      await waitFlight();
+      const v19Cam = Object.assign({}, window.atlasApp.camera);
+      const v19PortalCount = document.querySelectorAll('#tongjian-overlay .tj-ov-portal[data-side="west"]').length;
+      const v19OutOfSafePlaces = Array.from(document.querySelectorAll('#tongjian-overlay .tj-ov-place')).filter((el) => {
+        const sx = Number(el.getAttribute('data-sx'));
+        const sy = Number(el.getAttribute('data-sy'));
+        return !window.TongjianOverlay.isPointInMapSafeBounds([sx, sy]);
+      }).length;
+      const v19Diag = measureOverlaps();
+
+      // Restore Vol 1 beat 0 cleanly
+      await window.TongjianReader.loadVolumeByUrl(${JSON.stringify(vol1Meta.url)}, { initialIndex: 0, syncMap: true });
+      localStorage.removeItem('tongjian_reader_state_v1');
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      return {
+        gyCam,
+        gyOvState,
+        gyPortalText: gyPortal ? (gyPortal.textContent || '').trim() : '',
+        gyPortalRect,
+        gyClippedArrows,
+        gyOutOfSafePlaces,
+        gyDiag,
+        anxiPortalSelected,
+        anxiCam,
+        daqinPortalSelected,
+        daqinPortalRect,
+        daqinCam,
+        v19Cam,
+        v19PortalCount,
+        v19OutOfSafePlaces,
+        v19Diag,
+      };
+    })()`);
+
+    assert.strictEqual(schemeACheck.gyOvState.portalCount, 1, 'tj_v048_b10 live portalCount must be 1');
+    assert.strictEqual(schemeACheck.gyClippedArrows, 1, 'tj_v048_b10 must render 1 west-clipped arrow');
+    assert.strictEqual(schemeACheck.gyOutOfSafePlaces, 0, 'tj_v048_b10 must render 0 floating off-map place markers');
+    assert(
+      schemeACheck.gyPortalRect && schemeACheck.gyPortalRect.left >= -2 && schemeACheck.gyPortalRect.width >= 100,
+      `tj_v048_b10 West Border Portal cartouche must be visible on screen: ${JSON.stringify(schemeACheck.gyPortalRect)}`
+    );
+    assert.strictEqual(
+      schemeACheck.gyDiag.overlaps.length,
+      0,
+      `tj_v048_b10 live overlaps detected: ${JSON.stringify(schemeACheck.gyDiag.overlaps)}`
+    );
+    assert(
+      schemeACheck.gyCam.x >= -80.5 && schemeACheck.gyCam.x + schemeACheck.gyCam.w <= 1080.5,
+      `tj_v048_b10 camera leaked outside terrain bounds: ${JSON.stringify(schemeACheck.gyCam)}`
+    );
+    assert.strictEqual(
+      schemeACheck.anxiPortalSelected,
+      true,
+      'Clicking 安息 in tj_v048_b10 must select shared West Border Portal'
+    );
+    assert(
+      schemeACheck.anxiCam.x >= -80.5,
+      `Clicking 安息 dragged camera past terrain west edge: ${JSON.stringify(schemeACheck.anxiCam)}`
+    );
+    assert.strictEqual(
+      schemeACheck.daqinPortalSelected,
+      true,
+      'Clicking 大秦 in tj_v048_b10 must select shared West Border Portal'
+    );
+    assert(
+      schemeACheck.daqinCam.x >= -80.5,
+      `Clicking 大秦 dragged camera past terrain west edge: ${JSON.stringify(schemeACheck.daqinCam)}`
+    );
+    assert(
+      schemeACheck.daqinPortalRect &&
+        schemeACheck.daqinPortalRect.top >= 40 &&
+        schemeACheck.daqinPortalRect.bottom <= 860 &&
+        schemeACheck.daqinPortalRect.left >= 0 &&
+        schemeACheck.daqinPortalRect.right <= 960,
+      `Clicking 大秦 did not keep highlighted West Border Portal card visible on screen: ${JSON.stringify(schemeACheck.daqinPortalRect)}`
+    );
+    assert.strictEqual(schemeACheck.v19PortalCount, 1, 'tj_v019_b04 must render 1 standalone West Border Portal for 安息');
+    assert.strictEqual(schemeACheck.v19OutOfSafePlaces, 0, 'tj_v019_b04 must render 0 floating off-map place markers');
+    assert(
+      schemeACheck.v19Cam.x >= -80.5,
+      `tj_v019_b04 camera leaked past terrain west edge: ${JSON.stringify(schemeACheck.v19Cam)}`
+    );
+    assert.strictEqual(
+      schemeACheck.v19Diag.overlaps.length,
+      0,
+      `tj_v019_b04 live overlaps detected: ${JSON.stringify(schemeACheck.v19Diag.overlaps)}`
+    );
+    console.log(
+      `[PASS] Scheme A Off-Map Border Portals & Camera Clamping (tj_v048_b10 cam.x=${schemeACheck.gyCam.x.toFixed(1)}, 1 west portal "${schemeACheck.gyPortalText}", 安息/大秦 click clamp=${schemeACheck.daqinCam.x.toFixed(1)}; tj_v019_b04 1 standalone portal, 0 overlaps)`
+    );
+
     // ---------------- DESKTOP NARROW-VIEWPORT TEXT-FIT REGRESSION ----------------
     for (const vp of [
       { width: 1280, height: 720 },

@@ -7958,7 +7958,9 @@
         37,
         39,
         43,
-        46
+        46,
+        47,
+        48
       ],
       "autoMatchForms": [
         "班固"
@@ -8059,6 +8061,11 @@
           "targetId": "ban_chao",
           "kind": "kin",
           "label": "兄弟：弟班超投笔从戎平定西域三十余年"
+        },
+        {
+          "targetId": "ban_zhao",
+          "kind": "kin",
+          "label": "兄妹：92年班固卒于狱后，妹班昭奉诏续成《汉书》八表及天文志"
         }
       ],
       "relatedBeatIds": [

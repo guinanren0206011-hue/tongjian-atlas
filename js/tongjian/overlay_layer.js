@@ -49,6 +49,19 @@
   const SPOILER_WINDOW_YEARS = 20;
   const SETTLED_WINDOW_YEARS = 40;
   const CUTOUT_WORLD_RECT = 'M-2000 -2000 H4000 V4000 H-2000 Z';
+  // Safe inner canvas inside upstream terrain_relief.webp (x in [-80, 1080], y in [-40, 740], 4.5% edge fade).
+  const MAP_SAFE_BOUNDS = Object.freeze({
+    minX: -48,
+    maxX: 1048,
+    minY: -12,
+    maxY: 712,
+  });
+  const MAP_TERRAIN_BOUNDS = Object.freeze({
+    minX: -80,
+    maxX: 1080,
+    minY: -40,
+    maxY: 740,
+  });
 
   const CATALOG_TINTS =
     CATALOG_DATA && CATALOG_DATA.FACTION_TINTS && typeof CATALOG_DATA.FACTION_TINTS === 'object'
@@ -645,6 +658,349 @@
       labelPos: midPt,
       length: dist,
     };
+  }
+
+  function isPointInMapSafeBounds(pt, bounds = MAP_SAFE_BOUNDS) {
+    if (!isValidCoordTuple(pt) || !bounds) return false;
+    return pt[0] >= bounds.minX && pt[0] <= bounds.maxX && pt[1] >= bounds.minY && pt[1] <= bounds.maxY;
+  }
+
+  function clampPointToMapSafeBounds(pt, bounds = MAP_SAFE_BOUNDS) {
+    if (!isValidCoordTuple(pt)) return null;
+    const b = bounds || MAP_SAFE_BOUNDS;
+    const x = Math.max(b.minX, Math.min(b.maxX, pt[0]));
+    const y = Math.max(b.minY, Math.min(b.maxY, pt[1]));
+    const clamped = x !== pt[0] || y !== pt[1];
+    let side = null;
+    if (clamped) {
+      const dxW = pt[0] < b.minX ? b.minX - pt[0] : 0;
+      const dxE = pt[0] > b.maxX ? pt[0] - b.maxX : 0;
+      const dyN = pt[1] < b.minY ? b.minY - pt[1] : 0;
+      const dyS = pt[1] > b.maxY ? pt[1] - b.maxY : 0;
+      const maxD = Math.max(dxW, dxE, dyN, dyS);
+      if (maxD === dxW) side = 'west';
+      else if (maxD === dxE) side = 'east';
+      else if (maxD === dyN) side = 'north';
+      else side = 'south';
+    }
+    return { x, y, side, clamped };
+  }
+
+  function clipSegmentToMapSafeBounds(fromPt, toPt, bounds = MAP_SAFE_BOUNDS) {
+    if (!isValidCoordTuple(fromPt) || !isValidCoordTuple(toPt)) return null;
+    const b = bounds || MAP_SAFE_BOUNDS;
+    const fromIn = isPointInMapSafeBounds(fromPt, b);
+    const toIn = isPointInMapSafeBounds(toPt, b);
+    if (fromIn && toIn) {
+      return {
+        clipped: false,
+        bothOutside: false,
+        fromOutside: false,
+        toOutside: false,
+        x: toPt[0],
+        y: toPt[1],
+        side: null,
+        t: 1,
+      };
+    }
+    if (!fromIn && !toIn) {
+      const cl = clampPointToMapSafeBounds(toPt, b);
+      return {
+        clipped: true,
+        bothOutside: true,
+        fromOutside: true,
+        toOutside: true,
+        x: cl.x,
+        y: cl.y,
+        side: cl.side || 'west',
+        t: 0,
+      };
+    }
+    const pIn = fromIn ? fromPt : toPt;
+    const pOut = fromIn ? toPt : fromPt;
+    const dx = pOut[0] - pIn[0];
+    const dy = pOut[1] - pIn[1];
+    let tMin = 1;
+    let side = 'west';
+    if (dx < -1e-6) {
+      const t = (b.minX - pIn[0]) / dx;
+      if (t >= 0 && t < tMin) { tMin = t; side = 'west'; }
+    } else if (dx > 1e-6) {
+      const t = (b.maxX - pIn[0]) / dx;
+      if (t >= 0 && t < tMin) { tMin = t; side = 'east'; }
+    }
+    if (dy < -1e-6) {
+      const t = (b.minY - pIn[1]) / dy;
+      if (t >= 0 && t < tMin) { tMin = t; side = 'north'; }
+    } else if (dy > 1e-6) {
+      const t = (b.maxY - pIn[1]) / dy;
+      if (t >= 0 && t < tMin) { tMin = t; side = 'south'; }
+    }
+    return {
+      clipped: true,
+      bothOutside: false,
+      fromOutside: !fromIn,
+      toOutside: !toIn,
+      x: pIn[0] + dx * tMin,
+      y: pIn[1] + dy * tMin,
+      side,
+      t: tMin,
+    };
+  }
+
+  function haversineKm(coordA, coordB) {
+    if (!isValidCoordTuple(coordA) || !isValidCoordTuple(coordB)) return 0;
+    const toRad = Math.PI / 180;
+    const dLat = (coordB[1] - coordA[1]) * toRad;
+    const dLng = (coordB[0] - coordA[0]) * toRad;
+    const a =
+      Math.sin(dLat * 0.5) * Math.sin(dLat * 0.5) +
+      Math.cos(coordA[1] * toRad) *
+        Math.cos(coordB[1] * toRad) *
+        Math.sin(dLng * 0.5) *
+        Math.sin(dLng * 0.5);
+    return 12742 * Math.asin(Math.min(1, Math.sqrt(Math.max(0, a))));
+  }
+
+  function computeOffMapGreatCircleKm(projector, borderPt, targetCoord) {
+    if (!projector || !isValidCoordTuple(borderPt) || !isValidCoordTuple(targetCoord)) return 0;
+    let borderGeo = null;
+    if (typeof projector.toGeo === 'function') {
+      borderGeo = projector.toGeo(borderPt[0], borderPt[1]);
+    }
+    if (!isValidCoordTuple(borderGeo)) return 0;
+    const rawKm =
+      typeof projector.greatCircleKm === 'function'
+        ? projector.greatCircleKm(borderGeo, targetCoord)
+        : haversineKm(borderGeo, targetCoord);
+    if (!Number.isFinite(rawKm) || rawKm <= 0) return 0;
+    if (rawKm >= 200) return Math.round(rawKm / 100) * 100;
+    return Math.max(50, Math.round(rawKm / 10) * 10);
+  }
+
+  function buildClippedExitArrowGeometry(fromPt, exitPt, options = {}) {
+    if (!isValidCoordTuple(fromPt) || !isValidCoordTuple(exitPt)) return null;
+    const [x1, y1] = fromPt;
+    const [x2, y2] = exitPt;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 1e-3) return null;
+
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const startTrim = Math.min(dist * 0.14, options.startTrim !== undefined ? options.startTrim : 4.2);
+    const sx = x1 + ux * startTrim;
+    const sy = y1 + uy * startTrim;
+    const ex = x2;
+    const ey = y2;
+
+    const bendSign = options.bendSign !== undefined ? options.bendSign : -1;
+    const nx = -uy * bendSign;
+    const ny = ux * bendSign;
+    const offset = Math.min(28, Math.max(6, dist * 0.10));
+    const cx = (sx + ex) * 0.5 + nx * offset;
+    const cy = (sy + ey) * 0.5 + ny * offset;
+
+    const start = [sx, sy];
+    const ctrl = [cx, cy];
+    const end = [ex, ey];
+
+    function samplePoint(t) {
+      const u = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0.5));
+      const inv = 1 - u;
+      return [
+        inv * inv * start[0] + 2 * inv * u * ctrl[0] + u * u * end[0],
+        inv * inv * start[1] + 2 * inv * u * ctrl[1] + u * u * end[1],
+      ];
+    }
+
+    function sampleNormal(t) {
+      const u = Math.max(0, Math.min(1, Number.isFinite(t) ? t : 0.5));
+      const dtx = 2 * (1 - u) * (ctrl[0] - start[0]) + 2 * u * (end[0] - ctrl[0]);
+      const dty = 2 * (1 - u) * (ctrl[1] - start[1]) + 2 * u * (end[1] - ctrl[1]);
+      const len = Math.hypot(dtx, dty);
+      if (len < 1e-6) return [nx, ny];
+      let onx = (-dty / len) * bendSign;
+      let ony = (dtx / len) * bendSign;
+      if (onx * nx + ony * ny < 0) {
+        onx = -onx;
+        ony = -ony;
+      }
+      return [onx, ony];
+    }
+
+    const splitT = 0.78;
+    let solidPathD = '';
+    for (let k = 0; k <= 20; k++) {
+      const p = samplePoint((k / 20) * splitT);
+      solidPathD += (k === 0 ? 'M' : 'L') + p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+    }
+    let dashPathD = '';
+    for (let k = 0; k <= 10; k++) {
+      const p = samplePoint(splitT + (k / 10) * (0.985 - splitT));
+      dashPathD += (k === 0 ? 'M' : 'L') + p[0].toFixed(2) + ' ' + p[1].toFixed(2);
+    }
+
+    const pTail = samplePoint(0.95);
+    const pTip = samplePoint(0.995);
+    const tipAngleDeg = (Math.atan2(pTip[1] - pTail[1], pTip[0] - pTail[0]) * 180) / Math.PI;
+
+    return {
+      isBorderClipped: true,
+      solidPathD,
+      dashPathD,
+      tip: pTip,
+      tipAngleDeg,
+      start,
+      ctrl,
+      end,
+      normal: [nx, ny],
+      samplePoint,
+      sampleNormal,
+      labelPos: samplePoint(0.46),
+      length: dist,
+    };
+  }
+
+  function formatOffMapPortalCopy(side, offMapEntries, headlineKm) {
+    const metaBySide = {
+      west: { glyph: '←', dir: '西出图廓', verb: '续西行约' },
+      east: { glyph: '→', dir: '东出图廓', verb: '续东行约' },
+      north: { glyph: '↑', dir: '北出图廓', verb: '续北行约' },
+      south: { glyph: '↓', dir: '南出图廓', verb: '续南行约' },
+    };
+    const m = metaBySide[side] || metaBySide.west;
+    const sorted = (Array.isArray(offMapEntries) ? offMapEntries.slice() : []).sort(
+      (a, b) => (a.remKm || 0) - (b.remKm || 0)
+    );
+    const uniqueNames = [];
+    for (let i = 0; i < sorted.length; i++) {
+      const nm = sorted[i] && sorted[i].name ? String(sorted[i].name).trim() : '';
+      if (nm && !uniqueNames.includes(nm)) uniqueNames.push(nm);
+    }
+    // If both a polity name and its specific frontier appear (e.g. 安息 & 安息西界) in a 4+ chain, drop redundant shorter prefix
+    const displayNames =
+      uniqueNames.length >= 4
+        ? uniqueNames.filter(
+            (nm) => !uniqueNames.some((other) => other !== nm && other.startsWith(nm))
+          )
+        : uniqueNames;
+    const capped = displayNames.slice(0, 4);
+
+    const kmVal = Number.isFinite(headlineKm) && headlineKm > 0
+      ? headlineKm
+      : sorted.length > 0 && Number.isFinite(sorted[sorted.length - 1].remKm)
+        ? sorted[sorted.length - 1].remKm
+        : 0;
+    const kmStr = kmVal > 0 ? kmVal.toLocaleString('en-US') + ' km' : '';
+    const line1 =
+      side === 'east'
+        ? `${m.dir}${kmStr ? ` · ${m.verb} ${kmStr}` : ''} ${m.glyph}`
+        : `${m.glyph} ${m.dir}${kmStr ? ` · ${m.verb} ${kmStr}` : ''}`;
+
+    let line2 = '';
+    if (capped.length === 1) {
+      line2 = capped[0];
+    } else if (capped.length === 2) {
+      line2 = `${capped[0]} → ${capped[1]}`;
+    } else if (capped.length >= 3) {
+      line2 = `${capped.slice(0, -1).join(' · ')} → ${capped[capped.length - 1]}`;
+    }
+    return { line1, line2, km: kmVal, names: uniqueNames };
+  }
+
+  function computePortalCardMetricsPx(line1, line2) {
+    const measurePortalLine = (str, fontPx) => {
+      let w = 0;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const code = str.charCodeAt(i);
+        const isFull =
+          code > 127 &&
+          !(code >= 0x00b7 && code <= 0x00b7) // middle dot is medium width
+            ? true
+            : false;
+        if (ch === '·') {
+          w += fontPx * 0.65;
+        } else if (isFull) {
+          w += fontPx * 1.04;
+        } else {
+          w += fontPx * 0.60;
+        }
+      }
+      return w;
+    };
+    const w1 = measurePortalLine(String(line1 || ''), 10.8);
+    const w2 = line2 ? measurePortalLine(String(line2 || ''), 10.4) : 0;
+    const width = Math.max(144, Math.min(310, Math.ceil(Math.max(w1, w2) + 34)));
+    const height = line2 ? 44 : 26;
+    return { width, height, rx: 6 };
+  }
+
+  function appendPortalCartouche(doc, parent, x, y, portalMeta, svgPerPx) {
+    const s = Number.isFinite(svgPerPx) && svgPerPx > 0 ? svgPerPx : 0.26;
+    const m = portalMeta.metricsPx || computePortalCardMetricsPx(portalMeta.line1, portalMeta.line2);
+    const hw = m.width * 0.5;
+    const hh = m.height * 0.5;
+    const tint = portalMeta.strokeColor || '#a4432c';
+
+    const g = createSvgEl(doc, 'g', {
+      class: 'tj-ov-portal-label',
+      transform: `translate(${x.toFixed(2)}, ${y.toFixed(2)}) scale(${s.toFixed(4)})`,
+      'data-base-x': x.toFixed(2),
+      'data-base-y': y.toFixed(2),
+      'data-w-px': m.width.toFixed(2),
+      'data-h-px': m.height.toFixed(2),
+    }, parent);
+
+    // Outer card rect carries .tj-ov-chip-bg so live overlap verification audits Border Portals identically to chips
+    createSvgEl(doc, 'rect', {
+      class: 'tj-ov-chip-bg',
+      x: (-hw).toFixed(2),
+      y: (-hh).toFixed(2),
+      width: m.width.toFixed(2),
+      height: m.height.toFixed(2),
+      rx: m.rx.toFixed(2),
+      fill: 'rgba(255, 251, 242, 0.96)',
+      stroke: tint,
+      'stroke-width': '1.35',
+      'vector-effect': 'non-scaling-stroke',
+    }, g);
+
+    createSvgEl(doc, 'rect', {
+      class: 'tj-ov-chip-accent',
+      x: (-hw).toFixed(2),
+      y: (-hh).toFixed(2),
+      width: '5',
+      height: m.height.toFixed(2),
+      rx: '2',
+      fill: tint,
+    }, g);
+
+    const t1 = createSvgEl(doc, 'text', {
+      x: (-hw + 12).toFixed(2),
+      y: (portalMeta.line2 ? -hh + 15.5 : 3.8).toFixed(2),
+      'text-anchor': 'start',
+      'font-size': '10.8',
+      'font-weight': '700',
+      fill: tint,
+    }, g);
+    t1.textContent = portalMeta.line1;
+
+    if (portalMeta.line2) {
+      const t2 = createSvgEl(doc, 'text', {
+        x: (-hw + 12).toFixed(2),
+        y: (-hh + 33).toFixed(2),
+        'text-anchor': 'start',
+        'font-size': '10.4',
+        'font-weight': '600',
+        fill: '#2b2622',
+      }, g);
+      t2.textContent = portalMeta.line2;
+    }
+
+    return g;
   }
 
   function resolvePlaceCoordSync(placeName, beatPlaces, year, resolverFn) {
@@ -2401,6 +2757,7 @@
       preSpoilerCount: 0,
       arrowCount: 0,
       placeCount: 0,
+      portalCount: 0,
       cutoutPaths: [],
       warnings: [],
       placeNodesByName: new Map(),
@@ -2420,6 +2777,7 @@
         overlayRoot.setAttribute('data-prespoiler-count', '0');
         overlayRoot.setAttribute('data-arrow-count', '0');
         overlayRoot.setAttribute('data-place-count', '0');
+        overlayRoot.setAttribute('data-portal-count', '0');
       }
       return summary;
     }
@@ -2430,7 +2788,24 @@
     const baseHost = baseTerritoryGroup || patchesGroup;
 
     const validPlaces = [];
+    const inBoundsPlaces = [];
     const validPlaceByIndex = new Map();
+    const offMapPortalsBySide = new Map();
+
+    function ensureOffMapPortal(side) {
+      const key = side || 'west';
+      if (!offMapPortalsBySide.has(key)) {
+        offMapPortalsBySide.set(key, {
+          side: key,
+          entries: [],
+          exitPts: [],
+          headlineKm: 0,
+          tint: '#a4432c',
+        });
+      }
+      return offMapPortalsBySide.get(key);
+    }
+
     for (let i = 0; i < beatPlaces.length; i++) {
       const p = beatPlaces[i];
       if (!p || !p.name) continue;
@@ -2438,10 +2813,26 @@
       if (r.coord) {
         const pt = projectCoordSafe(projector, r.coord);
         if (pt) {
-          const entry = { index: i, id: `place_${i}`, place: p, coord: r.coord, pt };
+          const inBounds = isPointInMapSafeBounds(pt, MAP_SAFE_BOUNDS);
+          const entry = { index: i, id: `place_${i}`, place: p, coord: r.coord, pt, inBounds };
           validPlaces.push(entry);
           validPlaceByIndex.set(i, entry);
-          summary.activePlaces.push({ name: p.name, pt });
+          if (inBounds) {
+            inBoundsPlaces.push(entry);
+            summary.activePlaces.push({ name: p.name, pt });
+          } else {
+            const cl = clampPointToMapSafeBounds(pt, MAP_SAFE_BOUNDS);
+            const portal = ensureOffMapPortal(cl.side);
+            const remKm = computeOffMapGreatCircleKm(projector, [cl.x, cl.y], r.coord);
+            portal.entries.push({
+              name: p.name,
+              coord: r.coord,
+              pt,
+              borderPt: [cl.x, cl.y],
+              remKm,
+              modern: p.modern || '',
+            });
+          }
         }
       }
     }
@@ -2606,6 +2997,21 @@
           summary.warnings.push(`Projection failed for halo center "${patch.centerPlace}"`);
           continue;
         }
+        if (!isPointInMapSafeBounds(pt, MAP_SAFE_BOUNDS)) {
+          const cl = clampPointToMapSafeBounds(pt, MAP_SAFE_BOUNDS);
+          const portal = ensureOffMapPortal(cl.side);
+          const remKm = computeOffMapGreatCircleKm(projector, [cl.x, cl.y], resolved.coord);
+          if (!portal.entries.some((e) => e.name === patch.centerPlace)) {
+            portal.entries.push({
+              name: patch.centerPlace,
+              coord: resolved.coord,
+              pt,
+              borderPt: [cl.x, cl.y],
+              remKm,
+            });
+          }
+          continue;
+        }
         const radius = kmToSvgRadius(projector, resolved.coord[0], resolved.coord[1], patch.radiusKm || 65);
         const g = createSvgEl(doc, 'g', {
           class: `tj-ov-patch tj-ov-patch-halo is-phase-${initialPhase}`,
@@ -2711,12 +3117,171 @@
         continue;
       }
 
+      const clipInfo = clipSegmentToMapSafeBounds(fromPt, toPt, MAP_SAFE_BOUNDS);
+      if (clipInfo && clipInfo.bothOutside) {
+        const portal = ensureOffMapPortal(clipInfo.side);
+        const targetCoord = toRes.coord;
+        const remKm = computeOffMapGreatCircleKm(projector, [clipInfo.x, clipInfo.y], targetCoord);
+        if (!portal.entries.some((e) => e.name === arrow.toPlace)) {
+          portal.entries.push({
+            name: arrow.toPlace,
+            coord: targetCoord,
+            pt: toPt,
+            borderPt: [clipInfo.x, clipInfo.y],
+            remKm,
+          });
+        }
+        continue;
+      }
+
+      const tint = arrow.tint || '#b5452f';
       const bendSign = i % 2 === 0 ? -1 : 1;
+
+      if (clipInfo && clipInfo.clipped) {
+        const clippedFrom = clipInfo.fromOutside ? [clipInfo.x, clipInfo.y] : fromPt;
+        const clippedTo = clipInfo.toOutside ? [clipInfo.x, clipInfo.y] : toPt;
+        const geom = buildClippedExitArrowGeometry(clippedFrom, clippedTo, { bendSign });
+        if (!geom) continue;
+        arrowGeoms.push(geom);
+
+        const portal = ensureOffMapPortal(clipInfo.side);
+        portal.tint = tint;
+        portal.exitPts.push([clipInfo.x, clipInfo.y]);
+        const offCoord = clipInfo.toOutside ? toRes.coord : fromRes.coord;
+        const offName = clipInfo.toOutside ? arrow.toPlace : arrow.fromPlace;
+        const offRemKm = computeOffMapGreatCircleKm(projector, [clipInfo.x, clipInfo.y], offCoord);
+        if (offRemKm > portal.headlineKm) portal.headlineKm = offRemKm;
+        if (!portal.entries.some((e) => e.name === offName)) {
+          portal.entries.push({
+            name: offName,
+            coord: offCoord,
+            pt: clipInfo.toOutside ? toPt : fromPt,
+            borderPt: [clipInfo.x, clipInfo.y],
+            remKm: offRemKm,
+          });
+        } else {
+          for (let k = 0; k < portal.entries.length; k++) {
+            if (portal.entries[k].name === offName) {
+              portal.entries[k].remKm = offRemKm;
+              portal.entries[k].borderPt = [clipInfo.x, clipInfo.y];
+            }
+          }
+        }
+
+        const g = createSvgEl(doc, 'g', {
+          class: `tj-ov-arrow tj-ov-arrow-clipped is-phase-${initialPhase}`,
+          'data-from': arrow.fromPlace,
+          'data-to': arrow.toPlace,
+          'data-faction': arrow.faction || '',
+          'data-clipped-side': clipInfo.side,
+          'data-from-sx': clippedFrom[0].toFixed(2),
+          'data-from-sy': clippedFrom[1].toFixed(2),
+          'data-to-sx': clippedTo[0].toFixed(2),
+          'data-to-sy': clippedTo[1].toFixed(2),
+        }, arrowsGroup);
+
+        const tickSpan = 42 * svgPerPx;
+        const isVertEdge = clipInfo.side === 'west' || clipInfo.side === 'east';
+        createSvgEl(doc, 'line', {
+          class: 'tj-ov-portal-tick',
+          x1: (isVertEdge ? clipInfo.x : clipInfo.x - tickSpan).toFixed(2),
+          y1: (isVertEdge ? clipInfo.y - tickSpan : clipInfo.y).toFixed(2),
+          x2: (isVertEdge ? clipInfo.x : clipInfo.x + tickSpan).toFixed(2),
+          y2: (isVertEdge ? clipInfo.y + tickSpan : clipInfo.y).toFixed(2),
+          stroke: tint,
+          'stroke-opacity': '0.46',
+          'stroke-width': '1.35',
+          'stroke-dasharray': '4 3',
+          'vector-effect': 'non-scaling-stroke',
+        }, g);
+
+        const segPairs = [
+          [geom.solidPathD, false],
+          [geom.dashPathD, true],
+        ];
+        for (let si = 0; si < segPairs.length; si++) {
+          const [dPath, isDash] = segPairs[si];
+          const casingAttrs = {
+            d: dPath,
+            class: 'tj-ov-arrow-casing',
+            fill: 'none',
+            stroke: 'rgba(255, 250, 240, 0.92)',
+            'stroke-width': '4.8',
+            'stroke-linecap': 'round',
+            'vector-effect': 'non-scaling-stroke',
+          };
+          const shaftAttrs = {
+            d: dPath,
+            class: 'tj-ov-arrow-shaft',
+            fill: 'none',
+            stroke: tint,
+            'stroke-width': '2.4',
+            'stroke-linecap': 'round',
+            'vector-effect': 'non-scaling-stroke',
+          };
+          if (isDash) {
+            casingAttrs['stroke-dasharray'] = '7 5';
+            shaftAttrs['stroke-dasharray'] = '7 5';
+          }
+          createSvgEl(doc, 'path', casingAttrs, g);
+          createSvgEl(doc, 'path', shaftAttrs, g);
+        }
+
+        const headG = createSvgEl(doc, 'g', {
+          class: 'tj-ov-portal-head',
+          transform: `translate(${geom.tip[0].toFixed(2)}, ${geom.tip[1].toFixed(2)}) rotate(${geom.tipAngleDeg.toFixed(2)}) scale(${svgPerPx.toFixed(4)})`,
+          'data-base-x': geom.tip[0].toFixed(2),
+          'data-base-y': geom.tip[1].toFixed(2),
+          'data-rot-deg': geom.tipAngleDeg.toFixed(2),
+        }, g);
+
+        createSvgEl(doc, 'polygon', {
+          points: '2,0 -9,-5.2 -6.5,0 -9,5.2',
+          class: 'tj-ov-arrow-head',
+          fill: tint,
+          stroke: '#fffaf0',
+          'stroke-width': '1',
+          'stroke-linejoin': 'round',
+        }, headG);
+
+        createSvgEl(doc, 'polyline', {
+          points: '-11.5,-4.8 -6.5,0 -11.5,4.8',
+          fill: 'none',
+          stroke: tint,
+          'stroke-width': '1.8',
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+        }, headG);
+
+        if (arrow.label) {
+          const metricsPx = computeChipMetricsPx(arrow.label, 'arrow');
+          const mid = geom.samplePoint(0.46);
+          pendingLabels.push({
+            id: `arrow_${i}`,
+            kind: 'arrow',
+            isEndpoint: true,
+            label: arrow.label,
+            metricsPx,
+            boxW: metricsPx.width * svgPerPx,
+            boxH: metricsPx.height * svgPerPx,
+            primaryX: mid[0],
+            primaryY: mid[1],
+            groupEl: g,
+            className: 'tj-ov-arrow-label',
+            strokeColor: tint,
+            textColor: '#2b2622',
+            bgColor: 'rgba(255, 252, 245, 0.90)',
+            geom,
+          });
+        }
+        summary.arrowCount++;
+        continue;
+      }
+
       const geom = buildCurvedArrowGeometry(fromPt, toPt, { bendSign });
       if (!geom) continue;
       arrowGeoms.push(geom);
 
-      const tint = arrow.tint || '#b5452f';
       const g = createSvgEl(doc, 'g', {
         class: `tj-ov-arrow is-phase-${initialPhase}`,
         'data-from': arrow.fromPlace,
@@ -2797,6 +3362,9 @@
         }
         continue;
       }
+      if (!vp.inBounds) {
+        continue;
+      }
 
       const pt = vp.pt;
       const status = place.status || 'auto';
@@ -2873,6 +3441,129 @@
       summary.placeCount++;
     }
 
+    // Render Off-Map Border Portals inside safe terrain margins
+    for (const [side, portal] of offMapPortalsBySide.entries()) {
+      if (!portal.entries.length) continue;
+      let anchorX = 0;
+      let anchorY = 0;
+      if (portal.exitPts.length > 0) {
+        for (let k = 0; k < portal.exitPts.length; k++) {
+          anchorX += portal.exitPts[k][0];
+          anchorY += portal.exitPts[k][1];
+        }
+        anchorX /= portal.exitPts.length;
+        anchorY /= portal.exitPts.length;
+      } else {
+        for (let k = 0; k < portal.entries.length; k++) {
+          anchorX += portal.entries[k].borderPt[0];
+          anchorY += portal.entries[k].borderPt[1];
+        }
+        anchorX /= portal.entries.length;
+        anchorY /= portal.entries.length;
+      }
+      const copy = formatOffMapPortalCopy(side, portal.entries, portal.headlineKm);
+      const metricsPx = computePortalCardMetricsPx(copy.line1, copy.line2);
+      const boxW = metricsPx.width * svgPerPx;
+      const boxH = metricsPx.height * svgPerPx;
+      const padIn = 10 * svgPerPx;
+
+      let cardCenterX = anchorX;
+      let cardCenterY = anchorY;
+      const portalAnchors = [];
+      if (side === 'west') {
+        const inX = MAP_SAFE_BOUNDS.minX + boxW * 0.5 + padIn;
+        const clampedY = Math.max(MAP_SAFE_BOUNDS.minY + boxH * 0.6, Math.min(MAP_SAFE_BOUNDS.maxY - boxH * 0.6, anchorY));
+        cardCenterX = inX;
+        cardCenterY = clampedY + boxH * 0.5 + 14 * svgPerPx;
+        portalAnchors.push(
+          { anchorX: inX, anchorY: clampedY + boxH * 0.5 + 14 * svgPerPx, nx: 0, ny: 1 },
+          { anchorX: inX, anchorY: clampedY - boxH * 0.5 - 14 * svgPerPx, nx: 0, ny: -1 },
+          { anchorX: inX + 22 * svgPerPx, anchorY: clampedY + boxH * 0.5 + 14 * svgPerPx, nx: 1, ny: 0 },
+          { anchorX: inX + 22 * svgPerPx, anchorY: clampedY - boxH * 0.5 - 14 * svgPerPx, nx: 1, ny: 0 }
+        );
+      } else if (side === 'east') {
+        const inX = MAP_SAFE_BOUNDS.maxX - boxW * 0.5 - padIn;
+        const clampedY = Math.max(MAP_SAFE_BOUNDS.minY + boxH * 0.6, Math.min(MAP_SAFE_BOUNDS.maxY - boxH * 0.6, anchorY));
+        cardCenterX = inX;
+        cardCenterY = clampedY + boxH * 0.5 + 14 * svgPerPx;
+        portalAnchors.push(
+          { anchorX: inX, anchorY: clampedY + boxH * 0.5 + 14 * svgPerPx, nx: 0, ny: 1 },
+          { anchorX: inX, anchorY: clampedY - boxH * 0.5 - 14 * svgPerPx, nx: 0, ny: -1 },
+          { anchorX: inX - 22 * svgPerPx, anchorY: clampedY + boxH * 0.5 + 14 * svgPerPx, nx: -1, ny: 0 }
+        );
+      } else if (side === 'north') {
+        const clampedX = Math.max(MAP_SAFE_BOUNDS.minX + boxW * 0.6, Math.min(MAP_SAFE_BOUNDS.maxX - boxW * 0.6, anchorX));
+        const inY = MAP_SAFE_BOUNDS.minY + boxH * 0.5 + padIn;
+        cardCenterX = clampedX;
+        cardCenterY = inY;
+        portalAnchors.push(
+          { anchorX: clampedX, anchorY: inY, nx: 0, ny: 1 },
+          { anchorX: clampedX + 28 * svgPerPx, anchorY: inY, nx: 1, ny: 0 },
+          { anchorX: clampedX - 28 * svgPerPx, anchorY: inY, nx: -1, ny: 0 }
+        );
+      } else {
+        const clampedX = Math.max(MAP_SAFE_BOUNDS.minX + boxW * 0.6, Math.min(MAP_SAFE_BOUNDS.maxX - boxW * 0.6, anchorX));
+        const inY = MAP_SAFE_BOUNDS.maxY - boxH * 0.5 - padIn;
+        cardCenterX = clampedX;
+        cardCenterY = inY;
+        portalAnchors.push(
+          { anchorX: clampedX, anchorY: inY, nx: 0, ny: -1 },
+          { anchorX: clampedX + 28 * svgPerPx, anchorY: inY, nx: 1, ny: 0 },
+          { anchorX: clampedX - 28 * svgPerPx, anchorY: inY, nx: -1, ny: 0 }
+        );
+      }
+
+      const portalG = createSvgEl(doc, 'g', {
+        class: `tj-ov-portal tj-ov-portal-${side}`,
+        'data-side': side,
+        'data-places': copy.names.join(','),
+        'data-rem-km': String(copy.km),
+        'data-sx': anchorX.toFixed(2),
+        'data-sy': anchorY.toFixed(2),
+      }, placesGroup);
+
+      if (portal.exitPts.length === 0) {
+        const tickSpan = 28 * svgPerPx;
+        const isVertEdge = side === 'west' || side === 'east';
+        createSvgEl(doc, 'line', {
+          class: 'tj-ov-portal-tick',
+          x1: (isVertEdge ? anchorX : anchorX - tickSpan).toFixed(2),
+          y1: (isVertEdge ? anchorY - tickSpan : anchorY).toFixed(2),
+          x2: (isVertEdge ? anchorX : anchorX + tickSpan).toFixed(2),
+          y2: (isVertEdge ? anchorY + tickSpan : anchorY).toFixed(2),
+          stroke: portal.tint,
+          'stroke-opacity': '0.46',
+          'stroke-width': '1.35',
+          'stroke-dasharray': '4 3',
+          'vector-effect': 'non-scaling-stroke',
+        }, portalG);
+      }
+
+      pendingLabels.push({
+        id: `portal_${side}`,
+        kind: 'portal',
+        isEndpoint: true,
+        label: copy.line1,
+        line1: copy.line1,
+        line2: copy.line2,
+        metricsPx,
+        boxW,
+        boxH,
+        primaryX: cardCenterX,
+        primaryY: cardCenterY,
+        groupEl: portalG,
+        className: 'tj-ov-portal-label',
+        strokeColor: portal.tint,
+        patchAnchors: portalAnchors,
+        includeZeroCenter: true,
+      });
+
+      for (let k = 0; k < copy.names.length; k++) {
+        summary.placeNodesByName.set(copy.names[k], portalG);
+      }
+      summary.portalCount++;
+    }
+
     if (pendingLabels.length > 0) {
       const baseObs = Array.isArray(baseMapObstacles)
         ? baseMapObstacles
@@ -2881,8 +3572,8 @@
       const ringObs = [];
       const ownRingR = 6.5 * svgPerPx;
       const clearRingHalf = Math.max(4.5, 9.0 * svgPerPx);
-      for (let i = 0; i < validPlaces.length; i++) {
-        const vp = validPlaces[i];
+      for (let i = 0; i < inBoundsPlaces.length; i++) {
+        const vp = inBoundsPlaces[i];
         ringObs.push({
           kind: 'ring',
           minX: vp.pt[0] - ownRingR,
@@ -2966,6 +3657,8 @@
             bg: meta.bgColor,
             strokeWidth: 1,
           });
+        } else if (meta.kind === 'portal') {
+          appendPortalCartouche(doc, meta.groupEl, p.x, p.y, meta, svgPerPx);
         } else {
           if (p.distPx > 22) {
             appendLabelLeader(
@@ -3008,6 +3701,7 @@
       overlayRoot.setAttribute('data-patch-count', String(summary.patchCount));
       overlayRoot.setAttribute('data-arrow-count', String(summary.arrowCount));
       overlayRoot.setAttribute('data-place-count', String(summary.placeCount));
+      overlayRoot.setAttribute('data-portal-count', String(summary.portalCount));
       overlayRoot.setAttribute('data-warning-count', String(summary.warnings.length));
       overlayRoot.setAttribute('data-flip-phase', initialPhase);
       if (summary.warnings.length > 0) {
@@ -3112,6 +3806,12 @@
       '}',
       '#tongjian-overlay { pointer-events: none; }',
       '#tongjian-overlay .tj-ov-place { pointer-events: auto; cursor: pointer; }',
+      '#tongjian-overlay .tj-ov-portal { pointer-events: auto; cursor: pointer; }',
+      '#tongjian-overlay .tj-ov-portal.is-hovered .tj-ov-portal-label .tj-ov-chip-bg,',
+      '#tongjian-overlay .tj-ov-portal.is-selected .tj-ov-portal-label .tj-ov-chip-bg {',
+      '  stroke-width: 2.1;',
+      '  fill: #fff8eb;',
+      '}',
       '#tongjian-overlay .tj-ov-place .tj-ov-place-label.is-lod-hidden,',
       '#tongjian-overlay .tj-ov-place .tj-ov-label-leader.is-lod-hidden {',
       '  opacity: 0;',
@@ -3861,15 +4561,34 @@
 
     state.placesGroup.addEventListener('click', (e) => {
       const placeEl = e.target && e.target.closest && e.target.closest('.tj-ov-place');
-      if (!placeEl) return;
+      if (placeEl) {
+        e.stopPropagation();
+        const pName = placeEl.getAttribute('data-place');
+        if (!pName) return;
+        setSelectedPlace(pName);
+        if (typeof CustomEvent === 'function') {
+          window.dispatchEvent(
+            new CustomEvent('tongjian:map-place-click', {
+              detail: { placeName: pName, beatId: state.currentBeat ? state.currentBeat.id : null },
+            })
+          );
+        }
+        return;
+      }
+      const portalEl = e.target && e.target.closest && e.target.closest('.tj-ov-portal');
+      if (!portalEl) return;
       e.stopPropagation();
-      const pName = placeEl.getAttribute('data-place');
-      if (!pName) return;
-      setSelectedPlace(pName);
+      const rawPlaces = (portalEl.getAttribute('data-places') || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const primaryName = rawPlaces.length > 0 ? rawPlaces[rawPlaces.length - 1] : '';
+      if (!primaryName) return;
+      setSelectedPlace(primaryName);
       if (typeof CustomEvent === 'function') {
         window.dispatchEvent(
           new CustomEvent('tongjian:map-place-click', {
-            detail: { placeName: pName, beatId: state.currentBeat ? state.currentBeat.id : null },
+            detail: { placeName: primaryName, beatId: state.currentBeat ? state.currentBeat.id : null },
           })
         );
       }
@@ -3884,7 +4603,7 @@
     if (!state.overlayRoot) return;
     const scaleStr = svgPerPx.toFixed(4);
     const badges = state.overlayRoot.querySelectorAll(
-      '.tj-ov-arrow-label, .tj-ov-patch-label, .tj-ov-halo-label, .tj-ov-place-label'
+      '.tj-ov-arrow-label, .tj-ov-patch-label, .tj-ov-halo-label, .tj-ov-place-label, .tj-ov-portal-label'
     );
     for (let i = 0; i < badges.length; i++) {
       const el = badges[i];
@@ -3892,6 +4611,16 @@
       const by = el.getAttribute('data-base-y');
       if (bx !== null && by !== null) {
         el.setAttribute('transform', `translate(${bx}, ${by}) scale(${scaleStr})`);
+      }
+    }
+    const portalHeads = state.overlayRoot.querySelectorAll('.tj-ov-portal-head');
+    for (let i = 0; i < portalHeads.length; i++) {
+      const el = portalHeads[i];
+      const bx = el.getAttribute('data-base-x');
+      const by = el.getAttribute('data-base-y');
+      const rot = el.getAttribute('data-rot-deg') || '0';
+      if (bx !== null && by !== null) {
+        el.setAttribute('transform', `translate(${bx}, ${by}) rotate(${rot}) scale(${scaleStr})`);
       }
     }
     const markers = state.overlayRoot.querySelectorAll('.tj-ov-place-marker');
@@ -3937,6 +4666,7 @@
             patchCount: summary.patchCount,
             arrowCount: summary.arrowCount,
             placeCount: summary.placeCount,
+            portalCount: summary.portalCount,
             warnings: summary.warnings,
             placeNodesByName: summary.placeNodesByName,
             activePlaces: summary.activePlaces,
@@ -4235,9 +4965,14 @@
   }
 
   function syncPlaceHighlightClasses() {
-    for (const [name, node] of state.placeNodesByName.entries()) {
-      node.classList.toggle('is-hovered', Boolean(state.hoveredPlace && name === state.hoveredPlace));
-      node.classList.toggle('is-selected', Boolean(state.selectedPlace && name === state.selectedPlace));
+    const hoveredNode = state.hoveredPlace ? state.placeNodesByName.get(state.hoveredPlace) || null : null;
+    const selectedNode = state.selectedPlace ? state.placeNodesByName.get(state.selectedPlace) || null : null;
+    const seen = new Set();
+    for (const node of state.placeNodesByName.values()) {
+      if (!node || seen.has(node)) continue;
+      seen.add(node);
+      node.classList.toggle('is-hovered', node === hoveredNode);
+      node.classList.toggle('is-selected', node === selectedNode);
     }
     if (state.overlayRoot) {
       state.overlayRoot.setAttribute('data-hovered-place', state.hoveredPlace || '');
@@ -4366,8 +5101,24 @@
       state.overlayRoot.setAttribute('data-prespoiler-count', String(preCount));
       state.overlayRoot.setAttribute('data-arrow-count', '0');
       state.overlayRoot.setAttribute('data-place-count', '0');
+      state.overlayRoot.setAttribute('data-portal-count', '0');
     }
     return { year, settledCount, preSpoilerCount: preCount };
+  }
+
+  function getPlaceFocusTarget(placeName) {
+    if (!placeName) return null;
+    const node = state.placeNodesByName.get(String(placeName));
+    if (!node || !hasElClass(node, 'tj-ov-portal')) return null;
+    const sx = parseFloat(node.getAttribute('data-sx'));
+    const sy = parseFloat(node.getAttribute('data-sy'));
+    if (!Number.isFinite(sx) || !Number.isFinite(sy)) return null;
+    return {
+      isPortal: true,
+      x: sx,
+      y: sy,
+      side: node.getAttribute('data-side') || 'west',
+    };
   }
 
   function setHoveredPlace(placeName, active) {
@@ -4551,6 +5302,7 @@
       state.overlayRoot.setAttribute('data-prespoiler-count', '0');
       state.overlayRoot.setAttribute('data-arrow-count', '0');
       state.overlayRoot.setAttribute('data-place-count', '0');
+      state.overlayRoot.setAttribute('data-portal-count', '0');
     }
   }
 
@@ -4651,10 +5403,20 @@
   return {
     // Pure helpers (unit-testable in Node)
     FACTION_TINTS,
+    MAP_SAFE_BOUNDS,
+    MAP_TERRAIN_BOUNDS,
     NORMAL_ROLE_MASK_SHADE,
     getFactionTint,
     collectLiveSnapshotPolityInfo,
     projectCoordSafe,
+    isPointInMapSafeBounds,
+    clampPointToMapSafeBounds,
+    clipSegmentToMapSafeBounds,
+    haversineKm,
+    computeOffMapGreatCircleKm,
+    buildClippedExitArrowGeometry,
+    formatOffMapPortalCopy,
+    computePortalCardMetricsPx,
     pointInGeoShape,
     splitParentheticalCaption,
     findContainedPolityLabelPos,
@@ -4695,6 +5457,7 @@
     constrainDomesticPolityCaptions,
     setHoveredPlace,
     setSelectedPlace,
+    getPlaceFocusTarget,
     getState: () => ({
       mounted: state.mounted,
       beatId: state.currentBeat ? state.currentBeat.id : null,
@@ -4704,6 +5467,7 @@
       preSpoilerCount: state.lastSummary ? state.lastSummary.preSpoilerCount : 0,
       arrowCount: state.lastSummary ? state.lastSummary.arrowCount : 0,
       placeCount: state.lastSummary ? state.lastSummary.placeCount : 0,
+      portalCount: state.lastSummary ? state.lastSummary.portalCount : 0,
       flashingPatchId: state.flashingPatchId,
       hoveredPlace: state.hoveredPlace,
       selectedPlace: state.selectedPlace,

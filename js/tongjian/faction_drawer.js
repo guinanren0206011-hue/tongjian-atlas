@@ -210,6 +210,7 @@
     窦融: 'donghan',
     '西域都护（伊吾、南道）': 'donghan',
     '西域都护(伊吾、南道)': 'donghan',
+    西域长史府: 'donghan',
     donghan: 'donghan',
     成家: 'chengjia',
     公孙述: 'chengjia',
