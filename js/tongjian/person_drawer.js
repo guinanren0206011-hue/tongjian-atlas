@@ -44,6 +44,7 @@
           'data/tongjian/persons_qinhan.json',
           'data/tongjian/persons_xihan.json',
           'data/tongjian/persons_donghan.json',
+          'data/tongjian/persons_sanguo.json',
         ]
   );
 
@@ -81,6 +82,20 @@
     donghan: '#a4432c',
     chengjia: '#b89830',
     weixiao: '#6b7d47',
+    xianbei: '#7c6345',
+    huangjin: '#c49a2a',
+    dongzhuo: '#a63a50',
+    caowei: '#4a6fa5',
+    yuanshao: '#b58938',
+    yuanshu: '#c06c84',
+    liubiao: '#765898',
+    sunwu: '#3f8f6a',
+    shuhan: '#7c8f3f',
+    gongsun_zan: '#2f7d8c',
+    gongsun_liaodong: '#7a528a',
+    liuzhang: '#9c5d42',
+    zhanglu: '#a63a50',
+    lvbu: '#8a5a44',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -122,6 +137,20 @@
             'donghan',
             'chengjia',
             'weixiao',
+            'xianbei',
+            'huangjin',
+            'dongzhuo',
+            'caowei',
+            'yuanshao',
+            'yuanshu',
+            'liubiao',
+            'sunwu',
+            'shuhan',
+            'gongsun_zan',
+            'gongsun_liaodong',
+            'liuzhang',
+            'zhanglu',
+            'lvbu',
           ]
     )
   );
@@ -151,6 +180,12 @@
     'hanxuandi',
     'gongsunshu',
     'hanmingdi',
+    'dongzhuo',
+    'yuanshao',
+    'lvbu',
+    'sunce',
+    'caopi',
+    'zhaoyun',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -1256,7 +1291,9 @@
       if (volumeNumber >= 11 && volumeNumber <= 15) return list[2] ? [list[1], list[2]] : [list[1]];
       if (volumeNumber >= 16 && volumeNumber <= 37) return list[2] ? [list[2]] : list.slice(-1);
       if (volumeNumber === 38 || volumeNumber === 39) return list[3] ? [list[2], list[3]] : list[2] ? [list[2]] : list.slice(-1);
-      if (volumeNumber >= 40) return list[3] ? [list[3]] : list.slice(-1);
+      if (volumeNumber >= 40 && volumeNumber <= 58) return list[3] ? [list[3]] : list.slice(-1);
+      if (volumeNumber >= 59 && volumeNumber <= 68) return list[4] ? [list[3], list[4]] : list[3] ? [list[3]] : list.slice(-1);
+      if (volumeNumber >= 69) return list[4] ? [list[4]] : list.slice(-1);
     }
     return list.slice();
   }

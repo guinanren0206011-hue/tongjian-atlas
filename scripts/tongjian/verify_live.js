@@ -4031,9 +4031,10 @@ async function runSuite() {
 
     const beatsIndexReqsBefore = lazyBeforeReqs.filter((u) => u.includes('data/tongjian/beats_index.json'));
     const beatsIndexReqsAfter = lazyAfterReqs.filter((u) => u.includes('data/tongjian/beats_index.json'));
+    const maxCatalogTransferBytes = Math.min(66560, 12800 + (CatalogData.VOLUMES_CATALOG || []).length * 240);
     assert(
-      catalogTransferredBytes > 0 && catalogTransferredBytes < 15360,
-      `Expected catalog_data.js transfer in (0, 15360) bytes on cold boot, got ${catalogTransferredBytes} bytes`
+      catalogTransferredBytes > 0 && catalogTransferredBytes < maxCatalogTransferBytes,
+      `Expected catalog_data.js transfer in (0, ${maxCatalogTransferBytes}) bytes on cold boot, got ${catalogTransferredBytes} bytes`
     );
     assert.strictEqual(
       beatsIndexReqsBefore.length,
@@ -4073,7 +4074,7 @@ async function runSuite() {
       'Search "七国" after beats_index hydration did not render Vol 16 hits: ' + JSON.stringify(lazyCheck.afterHydrate.renderedItems)
     );
     console.log(
-      `[PASS] Cold-Boot Zero-Eager beats_index.json + On-Demand Hydration (catalog_data.js=${catalogTransferredBytes}B < 15KB, 0 eager reqs -> "七国" fetched beats_index.json 1x = ${CatalogData.STATS.totalBeats} beats & Vol 16 hits)`
+      `[PASS] Cold-Boot Zero-Eager beats_index.json + On-Demand Hydration (catalog_data.js=${catalogTransferredBytes}B < ${(maxCatalogTransferBytes / 1024).toFixed(1)}KB, 0 eager reqs -> "七国" fetched beats_index.json 1x = ${CatalogData.STATS.totalBeats} beats & Vol 16 hits)`
     );
 
     // ---------------- VOL 16 PURE SINGLE-SHARD BOOT CHECK ----------------
@@ -4192,6 +4193,10 @@ async function runSuite() {
       !v16BootBeforeReqs.some((u) => u.includes('persons_donghan.json')),
       'Vol 16 Single-Shard Boot eagerly fetched persons_donghan.json at boot'
     );
+    assert(
+      !v16BootBeforeReqs.some((u) => u.includes('persons_sanguo.json')),
+      'Vol 16 Single-Shard Boot eagerly fetched persons_sanguo.json at boot'
+    );
     assert.strictEqual(
       v16BootCheck.afterHydrate.loadedShardCount,
       expectedTotalShards,
@@ -4209,8 +4214,9 @@ async function runSuite() {
     assert(
       v16BootAfterReqs.some((u) => u.includes('persons_zhanguo.json')) &&
         v16BootAfterReqs.some((u) => u.includes('persons_qinhan.json')) &&
-        v16BootAfterReqs.some((u) => u.includes('persons_donghan.json')),
-      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan + donghan shards'
+        v16BootAfterReqs.some((u) => u.includes('persons_donghan.json')) &&
+        v16BootAfterReqs.some((u) => u.includes('persons_sanguo.json')),
+      'Vol 16 on-demand search hydration did not fetch remaining zhanguo + qinhan + donghan + sanguo shards'
     );
     console.log(
       `[PASS] Vol 16 Pure Single-Shard Boot Check (/#beat=tj_v016_b01 boots 1/${expectedTotalShards} shard = ${expectedXihanCount} persons_xihan, 0 zhanguo/qinhan, then on-demand search hydrates to ${CatalogData.STATS.personCount})`

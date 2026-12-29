@@ -260,6 +260,7 @@ const HOMONYMOUS_PLACE_ALLOWLIST = Object.freeze({
   安阳: '魏/赵相州安阳/今河南安阳 (tj_v006_b20) vs 宋州己氏楚丘安阳故城/今山东曹县东南 (tj_v008_b06/b07)',
   城阳: '济阴郡城阳/今山东菏泽东北 (tj_v009_b06) vs 城阳国·春秋莒故墟/今山东莒县 (tj_v009_b08)',
   棘门: '楚寿春棘门 (tj_v006_b18) vs 汉长安北棘门 (tj_v015_b13)',
+  襄阳: '战国魏地襄阳/今河南睢县一带 (tj_v001_b12) vs 汉荆州襄阳/今湖北襄阳 (tj_v060_b03等)',
 });
 
 function readJson(relPath) {
@@ -2681,7 +2682,7 @@ function main() {
       0,
       'Vol 19 -119 (tj_v019_b08 Mobei campaign) must not draw permanent north-of-Great-Wall annexation polygons'
     );
-    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]) {
+    for (const volNum of [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64]) {
       const vb = liveVolumes.find((v) => v.spec.volume === volNum).data.beats;
       for (const beat of vb) {
         assert.strictEqual(
@@ -2926,6 +2927,19 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('鲜卑（檀石槐）'), 'xianbei');
     assert.strictEqual(Faction.normalizeFactionId('黄巾军'), 'huangjin');
     assert.strictEqual(Faction.normalizeFactionId('太平道'), 'huangjin');
+    assert.strictEqual(Faction.normalizeFactionId('董卓'), 'dongzhuo');
+    assert.strictEqual(Faction.normalizeFactionId('曹操'), 'caowei');
+    assert.strictEqual(Faction.normalizeFactionId('袁绍'), 'yuanshao');
+    assert.strictEqual(Faction.normalizeFactionId('袁术'), 'yuanshu');
+    assert.strictEqual(Faction.normalizeFactionId('刘表'), 'liubiao');
+    assert.strictEqual(Faction.normalizeFactionId('孙策'), 'sunwu');
+    assert.strictEqual(Faction.normalizeFactionId('刘繇 · 孙氏'), 'sunwu');
+    assert.strictEqual(Faction.normalizeFactionId('陶谦 · 刘备'), 'shuhan');
+    assert.strictEqual(Faction.normalizeFactionId('公孙瓒'), 'gongsun_zan');
+    assert.strictEqual(Faction.normalizeFactionId('公孙氏（辽东）'), 'gongsun_liaodong');
+    assert.strictEqual(Faction.normalizeFactionId('刘璋'), 'liuzhang');
+    assert.strictEqual(Faction.normalizeFactionId('张鲁'), 'zhanglu');
+    assert.strictEqual(Faction.normalizeFactionId('吕布'), 'lvbu');
     const v58b09 = renderBeatTags(beatById.get('tj_v058_b09'), personById);
     assert(
       v58b09.tags.some((t) => t.id === 'zhang_chun_yuyang' && t.surface === '张纯'),
@@ -3082,6 +3096,26 @@ function main() {
       Person.selectPersonShardsForVolume(40),
       ['data/tongjian/persons_donghan.json'],
       'Vol 40 must route to [donghan]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(58),
+      ['data/tongjian/persons_donghan.json'],
+      'Vol 58 must route to [donghan]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(59),
+      ['data/tongjian/persons_donghan.json', 'data/tongjian/persons_sanguo.json'],
+      'Vol 59 must route to [donghan, sanguo]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(64),
+      ['data/tongjian/persons_donghan.json', 'data/tongjian/persons_sanguo.json'],
+      'Vol 64 must route to [donghan, sanguo]'
+    );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(69),
+      ['data/tongjian/persons_sanguo.json'],
+      'Vol 69 must route to [sanguo]'
     );
 
     const xunKuangClan = Graph.buildLineageTreeLayout('xun_kuang', personById, 'clan');
@@ -3421,7 +3455,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 4-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 58-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 5-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 64-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {
