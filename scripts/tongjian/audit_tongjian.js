@@ -3114,9 +3114,21 @@ function main() {
     );
     assert.deepStrictEqual(
       Person.selectPersonShardsForVolume(69),
-      ['data/tongjian/persons_sanguo.json'],
-      'Vol 69 must route to [sanguo]'
+      ['data/tongjian/persons_donghan.json', 'data/tongjian/persons_sanguo.json'],
+      'Vol 69 must route to [donghan, sanguo]'
     );
+    assert.deepStrictEqual(
+      Person.selectPersonShardsForVolume(70),
+      ['data/tongjian/persons_sanguo.json'],
+      'Vol 70 must route to [sanguo]'
+    );
+    assert.strictEqual(Faction.normalizeFactionId('魏', 220), 'caowei', 'AD 220 魏 must resolve to caowei');
+    assert.strictEqual(Faction.normalizeFactionId('魏', -353), 'wei', '353 BC 魏 must stay Warring States wei');
+    assert.strictEqual(Faction.normalizeFactionId('西域长史府', 222), 'caowei', 'AD 222 西域长史府 must resolve to caowei');
+    assert.strictEqual(Faction.normalizeFactionId('西域长史府', 124), 'donghan', 'AD 124 西域长史府 must stay donghan');
+    assert.strictEqual(Faction.normalizeFactionId('马腾、韩遂', 208), 'mateng_hansui', '马腾、韩遂 must resolve to mateng_hansui');
+    assert.strictEqual(Faction.normalizeFactionId('士燮', 208), 'shixie', '士燮 must resolve to shixie');
+    assert.strictEqual(Faction.normalizeFactionId('吴', 229), 'sunwu', 'AD 229 吴 must resolve to sunwu');
 
     const xunKuangClan = Graph.buildLineageTreeLayout('xun_kuang', personById, 'clan');
     const xunYueNode = xunKuangClan.nodes.find((n) => n.personId === 'xun_yue');
@@ -3455,7 +3467,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 5-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 64-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 5-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 70-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

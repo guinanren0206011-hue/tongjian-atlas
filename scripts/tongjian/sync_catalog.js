@@ -84,6 +84,10 @@ const FACTION_TINTS = Object.freeze({
   liuzhang: '#9c5d42',
   zhanglu: '#a63a50',
   lvbu: '#8a5a44',
+  mateng_hansui: '#6b7d47',
+  shixie: '#4d7c99',
+  wuhuan: '#7d6b52',
+  nanzhong: '#5b7a5e',
 });
 
 const CN_DIGITS = Object.freeze(['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']);

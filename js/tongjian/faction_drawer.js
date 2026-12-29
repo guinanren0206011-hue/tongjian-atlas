@@ -83,6 +83,10 @@
     liuzhang: '#9c5d42',
     zhanglu: '#a63a50',
     lvbu: '#8a5a44',
+    mateng_hansui: '#6b7d47',
+    shixie: '#4d7c99',
+    wuhuan: '#7d6b52',
+    nanzhong: '#5b7a5e',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -180,6 +184,10 @@
     liuzhang: '刘璋',
     zhanglu: '张鲁',
     lvbu: '吕布',
+    mateng_hansui: '马腾、韩遂',
+    shixie: '士燮',
+    wuhuan: '乌桓',
+    nanzhong: '南中',
   });
 
   const FACTION_ALIAS_TABLE = Object.freeze({
@@ -273,6 +281,7 @@
     曹操: 'caowei',
     曹魏: 'caowei',
     '曹操（兖豫·许昌政权）': 'caowei',
+    '曹魏（曹操·曹丕·曹叡）': 'caowei',
     caowei: 'caowei',
     袁绍: 'yuanshao',
     '河北袁氏（袁绍）': 'yuanshao',
@@ -288,13 +297,17 @@
     孙权: 'sunwu',
     孙吴: 'sunwu',
     东吴: 'sunwu',
+    吴: 'sunwu',
+    吴国: 'sunwu',
     '刘繇 · 孙氏': 'sunwu',
     '江东孙氏（孙策·孙权）': 'sunwu',
+    '东吴（孙策·孙权）': 'sunwu',
     sunwu: 'sunwu',
     刘备: 'shuhan',
     蜀汉: 'shuhan',
     '陶谦 · 刘备': 'shuhan',
     '刘备（徐州·客荆）': 'shuhan',
+    '蜀汉（刘备·刘禅）': 'shuhan',
     shuhan: 'shuhan',
     公孙瓒: 'gongsun_zan',
     幽州公孙瓒: 'gongsun_zan',
@@ -316,6 +329,28 @@
     吕布: 'lvbu',
     徐州吕布: 'lvbu',
     lvbu: 'lvbu',
+    '马腾、韩遂': 'mateng_hansui',
+    '马腾·韩遂': 'mateng_hansui',
+    '马腾·韩遂（凉州）': 'mateng_hansui',
+    马腾: 'mateng_hansui',
+    韩遂: 'mateng_hansui',
+    马超: 'mateng_hansui',
+    mateng_hansui: 'mateng_hansui',
+    士燮: 'shixie',
+    '士燮（交州）': 'shixie',
+    交州士氏: 'shixie',
+    shixie: 'shixie',
+    乌桓: 'wuhuan',
+    '乌桓（蹋顿）': 'wuhuan',
+    辽西乌桓: 'wuhuan',
+    蹋顿: 'wuhuan',
+    wuhuan: 'wuhuan',
+    南中: 'nanzhong',
+    南中豪帅: 'nanzhong',
+    '南中豪帅（雍闿·孟获）': 'nanzhong',
+    孟获: 'nanzhong',
+    雍闿: 'nanzhong',
+    nanzhong: 'nanzhong',
     三齐: 'qi',
     qin: 'qin',
     qin_state: 'qin',
@@ -699,6 +734,15 @@
     const trimmed = rawTitle.trim();
     if (!trimmed) return null;
 
+    // Year-aware Three Kingdoms disambiguation before falling back to Warring States / Eastern Han static aliases
+    const bare = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim();
+    if (Number.isInteger(year) && year !== 0) {
+      if (year >= 200 && (trimmed === '魏' || trimmed === '魏国' || bare === '魏')) return 'caowei';
+      if (year >= 200 && (trimmed === '吴' || trimmed === '吴国' || bare === '吴')) return 'sunwu';
+      if (year >= 200 && (trimmed === '蜀' || trimmed === '蜀国' || bare === '蜀')) return 'shuhan';
+      if (year >= 220 && (trimmed === '西域长史府' || bare === '西域长史府')) return 'caowei';
+    }
+
     if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, trimmed)) {
       return FACTION_ALIAS_TABLE[trimmed];
     }
@@ -712,7 +756,6 @@
     if (/^楚[（(][^）)]*(?:项羽|西楚)/.test(trimmed)) return 'chu_xichu';
 
     // Strip parenthetical annotations, e.g. "秦（战国）" or "齐国(田齐)"
-    const bare = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim();
     if (bare && bare !== trimmed) {
       if (Object.prototype.hasOwnProperty.call(FACTION_ALIAS_TABLE, bare)) {
         return FACTION_ALIAS_TABLE[bare];
@@ -1661,7 +1704,7 @@
       const t = (shapes[i].getAttribute('data-polity-title') || '').trim();
       if (!t) continue;
       if (t === mapTitle) return t;
-      if (!fidMatch && targetFid && normalizeFactionId(t) === targetFid) {
+      if (!fidMatch && targetFid && normalizeFactionId(t, state.currentYear) === targetFid) {
         fidMatch = t;
       }
     }
@@ -1669,7 +1712,7 @@
   }
 
   function syncMapPolityFocus(mapTitle) {
-    const targetFid = mapTitle ? normalizeFactionId(mapTitle) || '' : '';
+    const targetFid = mapTitle ? normalizeFactionId(mapTitle, state.currentYear) || '' : '';
     const upstreamTitle = mapTitle ? resolveLiveUpstreamPolityTitle(mapTitle, targetFid) : null;
     const app = getAtlasApp();
     if (app && typeof app._setPolityFocus === 'function') {
@@ -1702,7 +1745,7 @@
         el.getAttribute('data-to') ||
         ''
       ).trim();
-      const ownerFid = normalizeFactionId(owner) || '';
+      const ownerFid = normalizeFactionId(owner, state.currentYear) || '';
       const matched = Boolean((targetFid && ownerFid && ownerFid === targetFid) || owner === mapTitle);
       el.classList.toggle('is-focused', matched);
     });

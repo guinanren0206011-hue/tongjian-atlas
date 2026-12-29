@@ -96,6 +96,10 @@
     liuzhang: '#9c5d42',
     zhanglu: '#a63a50',
     lvbu: '#8a5a44',
+    mateng_hansui: '#6b7d47',
+    shixie: '#4d7c99',
+    wuhuan: '#7d6b52',
+    nanzhong: '#5b7a5e',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -151,6 +155,10 @@
             'liuzhang',
             'zhanglu',
             'lvbu',
+            'mateng_hansui',
+            'shixie',
+            'wuhuan',
+            'nanzhong',
           ]
     )
   );
@@ -186,6 +194,13 @@
     'sunce',
     'caopi',
     'zhaoyun',
+    'luxun',
+    'liushan',
+    'jiangwei',
+    'dengai',
+    'zhonghui',
+    'simayan',
+    'wangjun',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({
@@ -1292,8 +1307,8 @@
       if (volumeNumber >= 16 && volumeNumber <= 37) return list[2] ? [list[2]] : list.slice(-1);
       if (volumeNumber === 38 || volumeNumber === 39) return list[3] ? [list[2], list[3]] : list[2] ? [list[2]] : list.slice(-1);
       if (volumeNumber >= 40 && volumeNumber <= 58) return list[3] ? [list[3]] : list.slice(-1);
-      if (volumeNumber >= 59 && volumeNumber <= 68) return list[4] ? [list[3], list[4]] : list[3] ? [list[3]] : list.slice(-1);
-      if (volumeNumber >= 69) return list[4] ? [list[4]] : list.slice(-1);
+      if (volumeNumber >= 59 && volumeNumber <= 69) return list[4] ? [list[3], list[4]] : list[3] ? [list[3]] : list.slice(-1);
+      if (volumeNumber >= 70) return list[4] ? [list[4]] : list.slice(-1);
     }
     return list.slice();
   }
