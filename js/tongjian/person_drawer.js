@@ -150,6 +150,7 @@
     'suwu',
     'hanxuandi',
     'gongsunshu',
+    'hanmingdi',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({

@@ -7956,7 +7956,9 @@
         35,
         36,
         37,
-        39
+        39,
+        43,
+        46
       ],
       "autoMatchForms": [
         "班固"
@@ -8047,6 +8049,16 @@
           "targetId": "wang_mang",
           "kind": "commentary",
           "label": "卷三十九传赞：班固论王莽窃取名器、肆行诡诈终自取败亡之鉴"
+        },
+        {
+          "targetId": "ban_biao",
+          "kind": "kin",
+          "label": "父子：父班彪（叔皮）撰《史记后传》，固承其遗业纂成《汉书》"
+        },
+        {
+          "targetId": "ban_chao",
+          "kind": "kin",
+          "label": "兄弟：弟班超投笔从戎平定西域三十余年"
         }
       ],
       "relatedBeatIds": [
@@ -23524,7 +23536,10 @@
         "father": "呼韩邪单于（稽侯狦）",
         "children": [
           "右股奴王乌鞮牙斯（误：其子入侍者多为兄子及己子左日逐王都等）",
-          "须卜当妻云（姊妹）"
+          "须卜当妻云（姊妹）",
+          "南单于比（呼韩邪南单于）",
+          "南单于莫（丘浮尤鞮单于）",
+          "南单于汗（伊伐于虑鞮单于）"
         ],
         "teachers": [],
         "disciples": []
@@ -23579,6 +23594,21 @@
           "targetId": "wang_mang",
           "kind": "rival",
           "label": "改玺绝和：怒莽降单于玺为章并诱封诸弟，公元10年起复侵北边"
+        },
+        {
+          "targetId": "bi_nanxiongnu",
+          "kind": "kin",
+          "label": "父子：长子日逐王比，48年自立为呼韩邪南单于内附汉室"
+        },
+        {
+          "targetId": "mo_nanxiongnu",
+          "kind": "kin",
+          "label": "父子：子左贤王莫，56年嗣兄比立为丘浮尤鞮单于"
+        },
+        {
+          "targetId": "han_nanxiongnu",
+          "kind": "kin",
+          "label": "父子：子汗，57年嗣兄莫立为伊伐于虑鞮单于"
         }
       ],
       "relatedBeatIds": [
@@ -27664,7 +27694,11 @@
       "activeVolumes": [
         37,
         38,
-        39
+        39,
+        41,
+        42,
+        43,
+        44
       ],
       "autoMatchForms": [
         "呼都而尸道皋若鞮单于",
@@ -27724,6 +27758,11 @@
           "targetId": "lu_fang",
           "kind": "ally",
           "label": "迎立汉帝：公元25年迎卢芳入匈奴立为汉帝，使将胡骑还扰安定"
+        },
+        {
+          "targetId": "punu_beixiongnu",
+          "kind": "kin",
+          "label": "父子：46年单于舆卒，子蒲奴继立引发匈奴南北分裂"
         }
       ],
       "relatedBeatIds": [

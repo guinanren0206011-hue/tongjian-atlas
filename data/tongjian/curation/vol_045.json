@@ -1,0 +1,3373 @@
+{
+  "volume": 45,
+  "title": "汉纪三十七",
+  "extraGazetteer": {
+    "雒阳": [
+      112.451,
+      34.621
+    ],
+    "洛阳": [
+      112.451,
+      34.621
+    ],
+    "河内": [
+      113.24,
+      35.22
+    ],
+    "千乘": [
+      117.85,
+      37.18
+    ],
+    "东平": [
+      116.57,
+      35.93
+    ],
+    "于窴": [
+      79.92,
+      37.11
+    ],
+    "莎车": [
+      77.25,
+      38.42
+    ],
+    "漠北单于庭": [
+      104.8,
+      46.8
+    ],
+    "邺": [
+      114.351,
+      36.321
+    ],
+    "内黄": [
+      114.9,
+      35.95
+    ],
+    "五原": [
+      109.84,
+      40.66
+    ],
+    "云中": [
+      111.201,
+      40.251
+    ],
+    "美稷": [
+      110.9,
+      39.8
+    ],
+    "六安": [
+      116.521,
+      31.741
+    ],
+    "鲁": [
+      116.99,
+      35.6
+    ],
+    "阳城": [
+      113.14,
+      34.4
+    ],
+    "东海": [
+      118.35,
+      34.62
+    ],
+    "九江": [
+      116.51,
+      31.78
+    ],
+    "黎阳": [
+      114.55,
+      35.68
+    ],
+    "楚": [
+      117.181,
+      34.261
+    ],
+    "广陵": [
+      119.41,
+      32.41
+    ],
+    "南阳": [
+      112.531,
+      33.001
+    ],
+    "南顿": [
+      114.88,
+      33.42
+    ],
+    "哀牢": [
+      99.16,
+      25.11
+    ],
+    "博南": [
+      99.53,
+      25.46
+    ],
+    "荥阳": [
+      113.38,
+      34.79
+    ],
+    "汴渠": [
+      114.31,
+      34.8
+    ],
+    "上党": [
+      113.111,
+      36.191
+    ],
+    "丹阳": [
+      118.69,
+      31.5
+    ],
+    "渔阳": [
+      116.84,
+      40.37
+    ],
+    "吴郡": [
+      120.621,
+      31.301
+    ],
+    "任城": [
+      116.59,
+      35.41
+    ],
+    "巨鹿": [
+      115.03,
+      37.07
+    ],
+    "下邳": [
+      117.95,
+      34.08
+    ],
+    "大梁": [
+      114.351,
+      34.791
+    ],
+    "凉州": [
+      102.641,
+      37.931
+    ],
+    "白山（天山）": [
+      93.1,
+      43.4
+    ],
+    "车师": [
+      89.06,
+      42.95
+    ],
+    "高阙塞": [
+      107.3,
+      41.2
+    ],
+    "酒泉": [
+      98.51,
+      39.74
+    ],
+    "居延": [
+      101.06,
+      41.95
+    ],
+    "平城": [
+      113.301,
+      40.081
+    ],
+    "伊吾卢": [
+      93.51,
+      42.82
+    ],
+    "鄯善": [
+      89.84,
+      40.52
+    ],
+    "阜陵": [
+      118.23,
+      31.95
+    ],
+    "益州": [
+      102.751,
+      24.671
+    ],
+    "犍为": [
+      104.64,
+      28.77
+    ],
+    "疏勒": [
+      75.991,
+      39.471
+    ],
+    "龟兹": [
+      82.96,
+      41.72
+    ],
+    "敦煌": [
+      94.66,
+      40.14
+    ],
+    "金蒲城": [
+      89.18,
+      44
+    ],
+    "柳中": [
+      89.68,
+      42.73
+    ],
+    "疏勒城（车师后部）": [
+      89.45,
+      43.95
+    ],
+    "蜀郡": [
+      104.071,
+      30.571
+    ],
+    "焉耆": [
+      86.57,
+      42.06
+    ],
+    "张掖": [
+      100.45,
+      38.93
+    ]
+  },
+  "beatSplits": [
+    {
+      "id": "tj_v045_b01",
+      "year": 61,
+      "eraLabel": "汉明帝永平四年 · 于窴并莎车·东平辞政",
+      "paraRange": [
+        0,
+        7
+      ],
+      "trRange": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": "tj_v045_b02",
+      "year": 62,
+      "eraLabel": "汉明帝永平五年 · 窦穆免官·南庭却虏",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v045_b03",
+      "year": 63,
+      "eraLabel": "汉明帝永平六年 · 出鼎戒浮词·长立",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v045_b04",
+      "year": 64,
+      "eraLabel": "汉明帝永平七年 · 阴后崩·许匈奴合市",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v045_b05",
+      "year": 65,
+      "eraLabel": "汉明帝永平八年 · 郑众抗虏·求佛天竺",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v045_b06",
+      "year": 66,
+      "eraLabel": "汉明帝永平九年 · 四姓小侯·广陵伏罪",
+      "paraRange": [
+        0,
+        5
+      ],
+      "trRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tj_v045_b07",
+      "year": 67,
+      "eraLabel": "汉明帝永平十年 · 广陵国除·丁鸿让国",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v045_b08",
+      "year": 68,
+      "eraLabel": "汉明帝永平十一年 · 东平入朝·为善最乐",
+      "paraRange": [
+        0,
+        1
+      ],
+      "trRange": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "tj_v045_b09",
+      "year": 69,
+      "eraLabel": "汉明帝永平十二年 · 哀牢内附·王景治汴",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v045_b10",
+      "year": 70,
+      "eraLabel": "汉明帝永平十三年 · 汴渠功成·楚王废徙",
+      "paraRange": [
+        0,
+        3
+      ],
+      "trRange": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "tj_v045_b11",
+      "year": 71,
+      "eraLabel": "汉明帝永平十四年 · 楚狱株连·寋袁平反",
+      "paraRange": [
+        0,
+        10
+      ],
+      "trRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "tj_v045_b12",
+      "year": 72,
+      "eraLabel": "汉明帝永平十五年 · 东巡幸鲁·议伐北虏",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v045_b13",
+      "year": 73,
+      "eraLabel": "汉明帝永平十六年 · 北伐伊吾·班超定南道",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v045_b14",
+      "year": 74,
+      "eraLabel": "汉明帝永平十七年 · 班超定疏勒·复设都护",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v045_b15",
+      "year": 75,
+      "eraLabel": "汉明帝永平十八年 · 耿恭守疏勒·凿井退虏",
+      "paraRange": [
+        0,
+        4
+      ],
+      "trRange": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": "tj_v045_b16",
+      "year": 75,
+      "eraLabel": "汉明帝永平十八年 · 明帝崩·西域复叛",
+      "paraRange": [
+        4,
+        17
+      ],
+      "trRange": [
+        4,
+        17
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v045_b01": {
+      "eraLabel": "汉明帝永平四年 · 于窴并莎车·东平辞政",
+      "title": "东平王苍谏猎辞辅政、梁松飞书下狱死与于窴王广德攻并莎车",
+      "shortTitle": "于窴并莎车·东平辞政",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东汉京师，帝近出观览城第，梁松飞书诽谤下狱死）"
+        },
+        {
+          "name": "河内",
+          "resolvedCoord": [
+            113.24,
+            35.22
+          ],
+          "status": "verified",
+          "coord": [
+            113.24,
+            35.22
+          ],
+          "modern": "今河南武陟沁阳一带（帝欲校猎河内，东平王苍上书谏止）"
+        },
+        {
+          "name": "千乘",
+          "resolvedCoord": [
+            117.85,
+            37.18
+          ],
+          "status": "verified",
+          "coord": [
+            117.85,
+            37.18
+          ],
+          "modern": "今山东高青东南（千乘哀王刘建薨，无子国除）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东东平（东平王刘苍乞辞骠骑将军印绶还藩）"
+        },
+        {
+          "name": "于窴",
+          "resolvedCoord": [
+            79.92,
+            37.11
+          ],
+          "status": "verified",
+          "coord": [
+            79.92,
+            37.11
+          ],
+          "modern": "今新疆和田（于窴王广德攻并莎车，旋遭匈奴围困请降）"
+        },
+        {
+          "name": "莎车",
+          "resolvedCoord": [
+            77.25,
+            38.42
+          ],
+          "status": "verified",
+          "coord": [
+            77.25,
+            38.42
+          ],
+          "modern": "今新疆莎车（莎车王贤被诱杀，广德复杀不居征立齐黎）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（北匈奴发诸国兵围于窴）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yutian_shache_61",
+          "label": "广德攻并莎车国",
+          "fromFaction": "莎车",
+          "toFaction": "于窴",
+          "tint": "#2f6f8e",
+          "mode": "halo",
+          "centerPlace": "莎车",
+          "radiusKm": 42,
+          "note": "永平四年于窴王广德将兵三万攻莎车，诱杀莎车王贤并其国，后复杀匈奴所立不居征而立齐黎。"
+        },
+        {
+          "id": "patch_qiancheng_61",
+          "label": "千乘王薨国除归汉",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "千乘",
+          "radiusKm": 35,
+          "note": "永平四年九月戊寅，千乘哀王刘建薨，无子，国除。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "于窴",
+          "tint": "#2f6f8e",
+          "fromPlace": "于窴",
+          "toPlace": "莎车",
+          "label": "广德诱杀莎车王贤"
+        },
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "于窴",
+          "label": "匈奴发兵围于窴"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "汉明帝永平四年听东平王苍谏还宫，又许苍还藩而不听上印绶"
+        },
+        {
+          "personId": "liu_cang_dongping",
+          "surfaceForms": [
+            "东平王苍",
+            "东平王"
+          ],
+          "roleInBeat": "上书谏校猎河内，又累疏乞上骠骑将军印绶退就藩国"
+        },
+        {
+          "personId": "liang_song",
+          "surfaceForms": [
+            "梁松"
+          ],
+          "roleInBeat": "陵乡侯梁松坐怨望、悬飞书诽谤下狱死"
+        },
+        {
+          "personId": "zheng_xing",
+          "surfaceForms": [
+            "郑兴"
+          ],
+          "roleInBeat": "太中大夫，郑众之父"
+        },
+        {
+          "personId": "zheng_zhong_zhongshi",
+          "surfaceForms": [
+            "郑众"
+          ],
+          "roleInBeat": "昔拒太子及山阳王荆缣帛聘请，梁松败唯众不染于辞"
+        },
+        {
+          "personId": "liu_jing_guangling",
+          "surfaceForms": [
+            "山阳王荆"
+          ],
+          "roleInBeat": "昔因梁松以缣帛请郑众遭拒"
+        },
+        {
+          "personId": "guangde_yutian",
+          "surfaceForms": [
+            "于窴王广德",
+            "广德"
+          ],
+          "roleInBeat": "攻杀莎车王贤并其国，降匈奴后复杀不居征而立齐黎"
+        },
+        {
+          "personId": "shache_xian",
+          "surfaceForms": [
+            "莎车王贤"
+          ],
+          "roleInBeat": "为于窴王广德诱杀"
+        },
+        {
+          "personId": "huo_qubing",
+          "surfaceForms": [],
+          "excludeForms": [
+            "骠骑将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「骠骑将军」指东平王刘苍，非西汉霍去病"
+        }
+      ]
+    },
+    "tj_v045_b02": {
+      "eraLabel": "汉明帝永平五年 · 窦穆免官·南庭却虏",
+      "title": "东平王苍归藩、南单于击却北匈奴与窦穆矫诏免官",
+      "shortTitle": "窦穆免官·南庭却虏",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东汉京师，窦融独留京师寻薨）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东东平（二月东平王苍罢归藩国）"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified",
+          "coord": [
+            114.351,
+            36.321
+          ],
+          "modern": "今河北临漳西南（冬十月明帝行幸邺）"
+        },
+        {
+          "name": "内黄",
+          "resolvedCoord": [
+            114.9,
+            35.95
+          ],
+          "status": "verified",
+          "coord": [
+            114.9,
+            35.95
+          ],
+          "modern": "今河南内黄西北（窦融长子窦穆尚内黄公主）"
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ],
+          "modern": "今内蒙古包头西北（十一月北匈奴寇五原）"
+        },
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified",
+          "coord": [
+            111.201,
+            40.251
+          ],
+          "modern": "今内蒙古呼和浩特托克托东北（十二月北匈奴寇云中，南单于击却之）"
+        },
+        {
+          "name": "美稷",
+          "resolvedCoord": [
+            110.9,
+            39.8
+          ],
+          "status": "verified",
+          "coord": [
+            110.9,
+            39.8
+          ],
+          "modern": "今内蒙古鄂尔多斯准格尔旗西北（南匈奴单于庭所在，击却北虏）"
+        },
+        {
+          "name": "六安",
+          "resolvedCoord": [
+            116.521,
+            31.741
+          ],
+          "status": "verified",
+          "coord": [
+            116.521,
+            31.741
+          ],
+          "modern": "今安徽六安北（六安侯刘盱为窦穆矫诏所逼去妇）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（北匈奴发兵南寇五原云中）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wuyuan_yunzhong_62",
+          "label": "北匈奴寇五原云中",
+          "fromFaction": "东汉",
+          "toFaction": "北匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "五原",
+          "radiusKm": 45,
+          "note": "永平五年冬十一月北匈奴寇五原，十二月寇云中，为南单于击却。"
+        },
+        {
+          "id": "patch_dongping_62",
+          "label": "东平王苍罢归封国",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "东平",
+          "radiusKm": 40,
+          "note": "二月东平王苍罢归藩，帝特置太傅、中大夫、王家郎并加赐钱布。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "五原",
+          "label": "北虏南下寇五原"
+        },
+        {
+          "faction": "南匈奴",
+          "tint": "#8f6b32",
+          "fromPlace": "美稷",
+          "toPlace": "云中",
+          "label": "南单于击却北虏"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "东平",
+          "label": "东平王苍辞朝归藩"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "赐东平王苍钱布归藩，怒免窦穆等官"
+        },
+        {
+          "personId": "liu_cang_dongping",
+          "surfaceForms": [
+            "东平"
+          ],
+          "roleInBeat": "二月罢归藩国"
+        },
+        {
+          "personId": "dou_rong",
+          "surfaceForms": [
+            "窦融"
+          ],
+          "roleInBeat": "安丰戴侯年老独留京师，寻薨"
+        },
+        {
+          "personId": "yin_lihua",
+          "surfaceForms": [
+            "阴太后"
+          ],
+          "roleInBeat": "窦穆矫称其诏令六安侯刘盱去妇"
+        },
+        {
+          "personId": "shi_nanxiongnu",
+          "surfaceForms": [
+            "南单于"
+          ],
+          "roleInBeat": "䤈僮尸逐侯鞮单于适于十二月击却入寇云中之北匈奴"
+        },
+        {
+          "personId": "punu_beixiongnu",
+          "surfaceForms": [],
+          "roleInBeat": "永平五年冬遣兵寇五原、云中"
+        },
+        {
+          "personId": "zhao_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "太后"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「阴太后」为光烈皇后阴丽华，非战国赵威后"
+        }
+      ]
+    },
+    "tj_v045_b03": {
+      "eraLabel": "汉明帝永平六年 · 出鼎戒浮词·长立",
+      "title": "王雒山出宝鼎明帝诏戒浮词、幸鲁及南单于长嗣立",
+      "shortTitle": "出鼎戒浮词·长立",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（王雒山献宝鼎，帝诏尚书抑浮词虚誉）"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified",
+          "coord": [
+            116.99,
+            35.6
+          ],
+          "modern": "今山东曲阜（冬十月明帝行幸鲁）"
+        },
+        {
+          "name": "阳城",
+          "resolvedCoord": [
+            113.14,
+            34.4
+          ],
+          "status": "verified",
+          "coord": [
+            113.14,
+            34.4
+          ],
+          "modern": "今河南登封告成（十二月明帝自鲁还幸阳城）"
+        },
+        {
+          "name": "美稷",
+          "resolvedCoord": [
+            110.9,
+            39.8
+          ],
+          "status": "verified",
+          "coord": [
+            110.9,
+            39.8
+          ],
+          "modern": "今内蒙古鄂尔多斯准格尔旗西北（南单于适卒，苏立旋卒，弟长嗣立）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_meiji_63",
+          "label": "南单于长嗣立庭",
+          "fromFaction": "南匈奴",
+          "toFaction": "南匈奴",
+          "tint": "#8f6b32",
+          "mode": "halo",
+          "centerPlace": "美稷",
+          "radiusKm": 45,
+          "note": "永平六年南单于适死，莫子苏立数月复死，适弟长立为湖邪尸逐侯鞮单于。"
+        },
+        {
+          "id": "patch_luoyang_63",
+          "label": "宝鼎现而明帝戒谄",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 38,
+          "note": "王雒山出宝鼎，明帝四月下诏深自谦抑，令尚书抑章奏浮词虚誉。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "鲁",
+          "label": "明帝东巡幸鲁还宫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "下诏戒浮词虚誉，冬东巡幸鲁、阳城"
+        },
+        {
+          "personId": "shi_nanxiongnu",
+          "surfaceForms": [
+            "南单于适",
+            "单于适"
+          ],
+          "roleInBeat": "本年去世，弟长继立"
+        },
+        {
+          "personId": "chang_nanxiongnu",
+          "surfaceForms": [
+            "湖邪尸逐侯鞮单于"
+          ],
+          "roleInBeat": "南单于适之弟长嗣立"
+        }
+      ]
+    },
+    "tj_v045_b04": {
+      "eraLabel": "汉明帝永平七年 · 阴后崩·许匈奴合市",
+      "title": "光烈阴太后崩、许北匈奴合市与宗均迁尚书令",
+      "shortTitle": "阴后崩·许匈奴合市",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（正月皇太后阴氏崩，二月葬原陵）"
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ],
+          "modern": "今山东郯城北（宗均由东海相征为尚书令）"
+        },
+        {
+          "name": "九江",
+          "resolvedCoord": [
+            116.51,
+            31.78
+          ],
+          "status": "verified",
+          "coord": [
+            116.51,
+            31.78
+          ],
+          "modern": "今安徽寿县（宗均前为九江太守，去槛阱除虎患）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（北匈奴遣使求合市）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_jiujiang_64",
+          "label": "宗均守九江息虎患",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "九江",
+          "radiusKm": 42,
+          "note": "宗均前守九江省掾史、闭督邮、去槛阱除削课制，九江无复虎患。"
+        },
+        {
+          "id": "patch_luoyang_64",
+          "label": "阴太后崩葬光烈陵",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 40,
+          "note": "永平七年正月癸卯皇太后阴氏崩，二月庚申葬光烈皇后。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "雒阳",
+          "label": "北匈奴遣使求合市"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "葬母光烈阴皇后，许北匈奴合市，任宗均为尚书令"
+        },
+        {
+          "personId": "yin_lihua",
+          "surfaceForms": [
+            "皇太后阴氏",
+            "光烈皇后"
+          ],
+          "roleInBeat": "正月癸卯崩，二月庚申葬"
+        },
+        {
+          "personId": "punu_beixiongnu",
+          "surfaceForms": [],
+          "roleInBeat": "遣使向东汉请求合市"
+        },
+        {
+          "personId": "zhao_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "太后"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「皇太后阴氏」为光烈皇后阴丽华，非战国赵威后"
+        }
+      ]
+    },
+    "tj_v045_b05": {
+      "eraLabel": "汉明帝永平八年 · 郑众抗虏·求佛天竺",
+      "title": "郑众拔刀抗北虏、始置度辽营与明帝遣使求佛法",
+      "shortTitle": "郑众抗虏·求佛天竺",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（北宫成，遣使天竺求佛法，郑众使北匈奴还京）"
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified",
+          "coord": [
+            109.84,
+            40.66
+          ],
+          "modern": "今内蒙古包头西北（始置度辽营，吴棠行度辽将军事屯五原曼柏）"
+        },
+        {
+          "name": "黎阳",
+          "resolvedCoord": [
+            114.55,
+            35.68
+          ],
+          "status": "verified",
+          "coord": [
+            114.55,
+            35.68
+          ],
+          "modern": "今河南浚县东北（调黎阳虎牙营士北屯五原曼柏）"
+        },
+        {
+          "name": "楚",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ],
+          "modern": "今江苏徐州（楚王刘英奉缣帛赎罪，尤好浮屠）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（越骑司马郑众使北匈奴不屈拔刀自誓）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_wuyuan_duliao_65",
+          "label": "置度辽营屯五原",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "五原",
+          "radiusKm": 48,
+          "note": "郑众截获南匈奴须卜骨都侯使人，朝廷始置度辽营，吴棠将黎阳虎牙营士屯五原曼柏以防南北交通。"
+        },
+        {
+          "id": "patch_chu_buddha_65",
+          "label": "楚王英崇尚浮屠法",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "楚",
+          "radiusKm": 40,
+          "note": "明帝遣使天竺得佛经沙门，中国始传其术，王公贵人独楚王英最先好之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "漠北单于庭",
+          "label": "郑众出使拔刀自誓"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "黎阳",
+          "toPlace": "五原",
+          "label": "黎阳营士北屯曼柏"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "遣使天竺求佛法，因日食诏群司极言无讳并引咎自责"
+        },
+        {
+          "personId": "zheng_zhong_zhongshi",
+          "surfaceForms": [
+            "郑众"
+          ],
+          "roleInBeat": "使北匈奴不屈拔刀自誓，截获须卜使者促置度辽营，复谏再使系廷尉"
+        },
+        {
+          "personId": "geng_guo",
+          "surfaceForms": [
+            "耿国"
+          ],
+          "roleInBeat": "大司农，初议置度辽将军屯五原"
+        },
+        {
+          "personId": "zhao_xi_taiwei",
+          "surfaceForms": [
+            "赵熹"
+          ],
+          "roleInBeat": "卫尉行太尉事"
+        },
+        {
+          "personId": "liu_ying_chu",
+          "surfaceForms": [
+            "楚王英"
+          ],
+          "roleInBeat": "奉黄缣白纨赎愆，诏还助伊蒲塞桑门盛馔"
+        },
+        {
+          "personId": "punu_beixiongnu",
+          "surfaceForms": [],
+          "roleInBeat": "围逼郑众欲令拜而不屈，寇钞不息"
+        },
+        {
+          "personId": "chang_nanxiongnu",
+          "surfaceForms": [],
+          "roleInBeat": "部下须卜骨都侯密通北匈奴，汉置度辽营防其交通"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军」指耿国议置及吴棠所行度辽营，非西汉范明友"
+        }
+      ]
+    },
+    "tj_v045_b06": {
+      "eraLabel": "汉明帝永平九年 · 四姓小侯·广陵伏罪",
+      "title": "南宫立四姓小侯学与广陵王荆祝诅伏罪",
+      "shortTitle": "四姓小侯·广陵伏罪",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（立四姓小侯学于南宫，匈奴遣子入学）"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified",
+          "coord": [
+            119.41,
+            32.41
+          ],
+          "modern": "今江苏扬州（广陵王刘荆谋起兵复使巫祝诅，樊鯈等请诛）"
+        },
+        {
+          "name": "美稷",
+          "resolvedCoord": [
+            110.9,
+            39.8
+          ],
+          "status": "verified",
+          "coord": [
+            110.9,
+            39.8
+          ],
+          "modern": "今内蒙古鄂尔多斯准格尔旗西北（南匈奴亦遣子入京师受学）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_school_66",
+          "label": "南宫立四姓小侯学",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 42,
+          "note": "永平九年明帝崇尚儒学，为外戚樊、郭、阴、马诸子立学于南宫，号「四姓小侯」，匈奴亦遣子入学。"
+        },
+        {
+          "id": "patch_guangling_66",
+          "label": "广陵王荆谋逆被监",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "广陵",
+          "radiusKm": 42,
+          "note": "广陵王荆呼相工谋起兵，诏不得臣属吏民，复使巫祝诅，长水校尉樊鯈等杂治请诛。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "南匈奴",
+          "tint": "#8f6b32",
+          "fromPlace": "美稷",
+          "toPlace": "雒阳",
+          "label": "匈奴遣子入洛受经"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "樊等人上书",
+          "樊鯈等人上书"
+        ],
+        [
+          "樊回答道",
+          "樊鯈回答道"
+        ],
+        [
+          "樊是樊宏之子",
+          "樊鯈是樊宏之子"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "南宫立四姓小侯学，推恩不忍诛广陵王荆复叹樊鯈之对"
+        },
+        {
+          "personId": "liu_jing_guangling",
+          "surfaceForms": [
+            "广陵王荆"
+          ],
+          "roleInBeat": "谋起兵并使巫祭祀祝诅，为有司杂治请诛"
+        }
+      ]
+    },
+    "tj_v045_b07": {
+      "eraLabel": "汉明帝永平十年 · 广陵国除·丁鸿让国",
+      "title": "广陵王荆自杀国除、明帝幸南阳及丁鸿让国",
+      "shortTitle": "广陵国除·丁鸿让国",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（明帝冬十二月还宫，征丁鸿为侍中）"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified",
+          "coord": [
+            119.41,
+            32.41
+          ],
+          "modern": "今江苏扬州（二月广陵思王刘荆自杀，国除）"
+        },
+        {
+          "name": "南阳",
+          "resolvedCoord": [
+            112.531,
+            33.001
+          ],
+          "status": "verified",
+          "coord": [
+            112.531,
+            33.001
+          ],
+          "modern": "今河南南阳（闰月明帝幸南阳，召校官弟子作雅乐）"
+        },
+        {
+          "name": "南顿",
+          "resolvedCoord": [
+            114.88,
+            33.42
+          ],
+          "status": "verified",
+          "coord": [
+            114.88,
+            33.42
+          ],
+          "modern": "今河南周口项城西南（明帝自南阳还幸南顿）"
+        },
+        {
+          "name": "东海",
+          "resolvedCoord": [
+            118.35,
+            34.62
+          ],
+          "status": "verified",
+          "coord": [
+            118.35,
+            34.62
+          ],
+          "modern": "今山东郯城北（鲍骏遇丁鸿于东海，责之乃还就国）"
+        },
+        {
+          "name": "九江",
+          "resolvedCoord": [
+            116.51,
+            31.78
+          ],
+          "status": "verified",
+          "coord": [
+            116.51,
+            31.78
+          ],
+          "modern": "今安徽寿县（鲍骏故里）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_guangling_67",
+          "label": "广陵思王自杀国除",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "广陵",
+          "radiusKm": 42,
+          "note": "永平十年二月广陵思王刘荆自杀，封国撤除。"
+        },
+        {
+          "id": "patch_donghai_67",
+          "label": "鲍骏东海劝归丁鸿",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "东海",
+          "radiusKm": 36,
+          "note": "丁鸿挂衰绖让国逃去，友人九江鲍骏遇于东海以王事大义劝归，旋征为侍中。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "南阳",
+          "label": "明帝南巡幸南阳"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "南阳",
+          "toPlace": "南顿",
+          "label": "回銮南顿还京师"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "幸南阳奏埙篪和《鹿鸣》，征丁鸿为侍中"
+        },
+        {
+          "personId": "liu_jing_guangling",
+          "surfaceForms": [
+            "广陵思王荆"
+          ],
+          "roleInBeat": "二月自杀，国除"
+        }
+      ]
+    },
+    "tj_v045_b08": {
+      "eraLabel": "汉明帝永平十一年 · 东平入朝·为善最乐",
+      "title": "东平王苍入朝还国与明帝手诏怀思问善",
+      "shortTitle": "东平入朝·为善最乐",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东平王苍入朝，帝临送归宫凄然手诏怀思）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东东平（遣使手诏赐东平国中傅，并赐诸王子列侯印）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_dongping_68",
+          "label": "明帝手诏慰东平王",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "东平",
+          "radiusKm": 42,
+          "note": "永平十一年正月东平王苍朝毕还国，明帝送别凄然手诏追念「为善最乐」之对，赐列侯印十九枚。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "东平",
+          "label": "东平王苍入朝还藩"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "送东平王苍还国后手诏赐东平国中傅"
+        },
+        {
+          "personId": "liu_cang_dongping",
+          "surfaceForms": [
+            "东平王苍",
+            "东平王"
+          ],
+          "roleInBeat": "入朝月余还国，对明帝以「为善最乐」"
+        }
+      ]
+    },
+    "tj_v045_b09": {
+      "eraLabel": "汉明帝永平十二年 · 哀牢内附·王景治汴",
+      "title": "哀牢王柳貌内附与王景发卒治汴渠",
+      "shortTitle": "哀牢内附·王景治汴",
+      "places": [
+        {
+          "name": "哀牢",
+          "resolvedCoord": [
+            99.16,
+            25.11
+          ],
+          "status": "verified",
+          "coord": [
+            99.16,
+            25.11
+          ],
+          "modern": "今云南保山一带（哀牢王柳貌率五万余户内附，置哀牢县）"
+        },
+        {
+          "name": "博南",
+          "resolvedCoord": [
+            99.53,
+            25.46
+          ],
+          "status": "verified",
+          "coord": [
+            99.53,
+            25.46
+          ],
+          "modern": "今云南大理永平西南（置博南县，通博南山度兰仓水）"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified",
+          "coord": [
+            113.38,
+            34.79
+          ],
+          "modern": "今河南荥阳东北（王景、王吴修汴渠堤之西端起点）"
+        },
+        {
+          "name": "汴渠",
+          "resolvedCoord": [
+            114.31,
+            34.8
+          ],
+          "status": "verified",
+          "coord": [
+            114.31,
+            34.8
+          ],
+          "modern": "今河南开封至安徽宿州汴河故道（十里立一水门令更相洄注）"
+        },
+        {
+          "name": "千乘",
+          "resolvedCoord": [
+            117.85,
+            37.18
+          ],
+          "status": "verified",
+          "coord": [
+            117.85,
+            37.18
+          ],
+          "modern": "今山东高青东南（汴渠堤东至千乘海口千余里）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_ailao_69",
+          "label": "哀牢内附置二县",
+          "fromFaction": "哀牢",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "哀牢",
+          "radiusKm": 48,
+          "note": "永平十二年春哀牢王柳貌率其民五万余户内附，置哀牢、博南二县，通博南山度兰仓水。"
+        },
+        {
+          "id": "patch_bianqu_69",
+          "label": "王景发卒修治汴渠",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "汴渠",
+          "radiusKm": 45,
+          "note": "夏四月诏发卒数十万，遣王景、王吴修汴渠堤，十里立一水门，自荥阳东至千乘海口。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "荥阳",
+          "toPlace": "千乘",
+          "label": "筑汴渠堤至千乘海口"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "博南",
+          "toPlace": "哀牢",
+          "label": "通博南山开西南道"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "诏发卒数十万遣王景修汴渠"
+        }
+      ]
+    },
+    "tj_v045_b10": {
+      "eraLabel": "汉明帝永平十三年 · 汴渠功成·楚王废徙",
+      "title": "汴渠成、明帝幸荥阳上党与楚王英废徙丹阳",
+      "shortTitle": "汴渠功成·楚王废徙",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东巡还宫，十一月下诏废楚王英）"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified",
+          "coord": [
+            113.38,
+            34.79
+          ],
+          "modern": "今河南荥阳东北（四月汴渠成，明帝幸荥阳巡行河渠）"
+        },
+        {
+          "name": "上党",
+          "resolvedCoord": [
+            113.111,
+            36.191
+          ],
+          "status": "verified",
+          "coord": [
+            113.111,
+            36.191
+          ],
+          "modern": "今山西长治（帝渡河登太行幸上党）"
+        },
+        {
+          "name": "楚",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ],
+          "modern": "今江苏徐州（楚王英谋反事发被废，许太后留住楚宫）"
+        },
+        {
+          "name": "丹阳",
+          "resolvedCoord": [
+            118.69,
+            31.5
+          ],
+          "status": "verified",
+          "coord": [
+            118.69,
+            31.5
+          ],
+          "modern": "今安徽当涂泾县一带（十一月废楚王英徙丹阳泾县）"
+        },
+        {
+          "name": "渔阳",
+          "resolvedCoord": [
+            116.84,
+            40.37
+          ],
+          "status": "verified",
+          "coord": [
+            116.84,
+            40.37
+          ],
+          "modern": "今北京密云西南（燕广告楚王英与渔阳王平等造图书逆谋）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_xingyang_70",
+          "label": "汴渠告成河汴分流",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "荥阳",
+          "radiusKm": 42,
+          "note": "永平十三年四月汴渠成，河汴分流复旧迹，明帝幸荥阳巡行河渠。"
+        },
+        {
+          "id": "patch_danyang_70",
+          "label": "楚王英废徙丹阳泾县",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "丹阳",
+          "radiusKm": 42,
+          "note": "楚王英作符瑞逆谋事觉，十一月废英徙丹阳泾县。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "荥阳",
+          "toPlace": "上党",
+          "label": "帝巡河渠幸上党"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "楚",
+          "toPlace": "丹阳",
+          "label": "废楚王英徙丹阳"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "幸荥阳巡河渠登太行，以亲亲不忍诛英而废徙丹阳"
+        },
+        {
+          "personId": "liu_ying_chu",
+          "surfaceForms": [
+            "楚王英"
+          ],
+          "roleInBeat": "作金龟玉鹤符瑞被燕广告发逆谋，废徙丹阳泾县"
+        },
+        {
+          "personId": "zhao_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "太后"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「许太后」为楚王刘英生母，非战国赵威后"
+        }
+      ]
+    },
+    "tj_v045_b11": {
+      "eraLabel": "汉明帝永平十四年 · 楚狱株连·寋袁平反",
+      "title": "楚王英自杀、楚狱大兴与寋朗袁安理冤平反",
+      "shortTitle": "楚狱株连·寋袁平反",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（帝自幸洛阳狱录囚徒理出千余人，又初作寿陵）"
+        },
+        {
+          "name": "丹阳",
+          "resolvedCoord": [
+            118.69,
+            31.5
+          ],
+          "status": "verified",
+          "coord": [
+            118.69,
+            31.5
+          ],
+          "modern": "今安徽当涂泾县一带（楚王英至丹阳自杀，葬于泾）"
+        },
+        {
+          "name": "吴郡",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified",
+          "coord": [
+            120.621,
+            31.301
+          ],
+          "modern": "今江苏苏州（吴郡太守尹兴及陆续等五百余人诣廷尉就考）"
+        },
+        {
+          "name": "楚",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified",
+          "coord": [
+            117.181,
+            34.261
+          ],
+          "modern": "今江苏徐州（袁安迁楚郡太守，按楚狱理出四百余家）"
+        },
+        {
+          "name": "任城",
+          "resolvedCoord": [
+            116.59,
+            35.41
+          ],
+          "status": "verified",
+          "coord": [
+            116.59,
+            35.41
+          ],
+          "modern": "今山东济宁（袁安由任城令迁楚郡太守）"
+        },
+        {
+          "name": "巨鹿",
+          "resolvedCoord": [
+            115.03,
+            37.07
+          ],
+          "status": "verified",
+          "coord": [
+            115.03,
+            37.07
+          ],
+          "modern": "今河北宁晋西南（邢穆原任巨鹿太守，四月为司徒）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_luoyang_71",
+          "label": "洛阳狱录囚出千人",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 42,
+          "note": "侍御史寋朗力陈楚狱冤滥，明帝意解，亲幸洛阳狱录囚理出千余人，马后亦乘间言之。"
+        },
+        {
+          "id": "patch_chu_71",
+          "label": "袁安按楚狱出四百家",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "楚",
+          "radiusKm": 42,
+          "note": "任城令袁安迁楚郡太守，到郡先按楚王英狱事，条上出其无明验者四百余家。"
+        },
+        {
+          "id": "patch_danyang_71",
+          "label": "楚王英至丹阳自杀",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "丹阳",
+          "radiusKm": 36,
+          "note": "楚王英至丹阳自杀，诏以诸侯礼葬于泾。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "吴郡",
+          "toPlace": "洛阳",
+          "label": "征吴郡尹兴诣廷尉"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "任城",
+          "toPlace": "楚",
+          "label": "袁安迁楚郡理冤狱"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "樊听到消息后",
+          "樊鯈听到消息后"
+        ],
+        [
+          "樊已经去世",
+          "樊鯈已经去世"
+        ],
+        [
+          "明帝追念樊为人",
+          "明帝追念樊鯈为人"
+        ],
+        [
+          "朗知道其中有诈",
+          "寋朗知道其中有诈"
+        ],
+        [
+          "为什么要牵连他们？”朗回答道",
+          "为什么要牵连他们？”寋朗回答道"
+        ],
+        [
+          "为什么不早报告？”朗回答说",
+          "为什么不早报告？”寋朗回答说"
+        ],
+        [
+          "便催人把朗拉下去",
+          "便催人把寋朗拉下去"
+        ],
+        [
+          "刚要拉走朗，朗说",
+          "刚要拉走寋朗，寋朗说"
+        ],
+        [
+          "便下令将郎放走",
+          "便下令将寋朗放走"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "听寋朗言幸洛阳狱录囚理出千余人，又制寿陵薄葬"
+        },
+        {
+          "personId": "ma_huanghou_mingde",
+          "surfaceForms": [
+            "马后"
+          ],
+          "roleInBeat": "以楚狱多滥乘间为帝言之"
+        },
+        {
+          "personId": "liu_ying_chu",
+          "surfaceForms": [
+            "楚王英"
+          ],
+          "roleInBeat": "至丹阳自杀，葬于泾"
+        },
+        {
+          "personId": "yuan_an",
+          "surfaceForms": [
+            "袁安"
+          ],
+          "roleInBeat": "任城令迁楚郡太守，按楚狱理出四百余家"
+        },
+        {
+          "personId": "dou_rong",
+          "surfaceForms": [
+            "窦融"
+          ],
+          "roleInBeat": "封窦融孙窦嘉为安丰侯"
+        }
+      ]
+    },
+    "tj_v045_b12": {
+      "eraLabel": "汉明帝永平十五年 · 东巡幸鲁·议伐北虏",
+      "title": "明帝东巡幸孔子宅、封六皇子与耿秉窦固议北伐",
+      "shortTitle": "东巡幸鲁·议伐北虏",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（东巡还宫，议北伐遣耿秉窦固屯凉州）"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified",
+          "coord": [
+            117.95,
+            34.08
+          ],
+          "modern": "今江苏睢宁北古邳（二月东巡耕籍于下邳）"
+        },
+        {
+          "name": "鲁",
+          "resolvedCoord": [
+            116.99,
+            35.6
+          ],
+          "status": "verified",
+          "coord": [
+            116.99,
+            35.6
+          ],
+          "modern": "今山东曲阜（三月至鲁幸孔子宅，命皇太子诸王说经）"
+        },
+        {
+          "name": "东平",
+          "resolvedCoord": [
+            116.57,
+            35.93
+          ],
+          "status": "verified",
+          "coord": [
+            116.57,
+            35.93
+          ],
+          "modern": "今山东东平（自鲁还幸东平）"
+        },
+        {
+          "name": "大梁",
+          "resolvedCoord": [
+            114.351,
+            34.791
+          ],
+          "status": "verified",
+          "coord": [
+            114.351,
+            34.791
+          ],
+          "modern": "今河南开封（幸东平、大梁而还宫）"
+        },
+        {
+          "name": "凉州",
+          "resolvedCoord": [
+            102.641,
+            37.931
+          ],
+          "status": "verified",
+          "coord": [
+            102.641,
+            37.931
+          ],
+          "modern": "今甘肃武威一带（十二月耿秉、窦固等出屯凉州）"
+        },
+        {
+          "name": "白山（天山）",
+          "resolvedCoord": [
+            93.1,
+            43.4
+          ],
+          "status": "verified",
+          "coord": [
+            93.1,
+            43.4
+          ],
+          "modern": "今新疆哈密东部天山（耿秉定策先击白山、得伊吾、破车师，非吉林长白山）"
+        },
+        {
+          "name": "车师",
+          "resolvedCoord": [
+            89.06,
+            42.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.06,
+            42.95
+          ],
+          "modern": "今新疆吐鲁番交河故城（耿秉议破车师以断匈奴右臂）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_liangzhou_72",
+          "label": "耿秉窦固出屯凉州",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "凉州",
+          "radiusKm": 45,
+          "note": "永平十五年十二月以耿秉为驸马都尉、窦固为奉车都尉，秦彭、耿忠为副，出屯凉州。"
+        },
+        {
+          "id": "patch_lu_72",
+          "label": "幸孔子宅皇子说经",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "鲁",
+          "radiusKm": 36,
+          "note": "三月明帝幸鲁孔子宅，亲御讲堂，命皇太子、诸王说经。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "下邳",
+          "label": "东巡耕籍于下邳"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "下邳",
+          "toPlace": "鲁",
+          "label": "北上鲁城幸孔子宅"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "雒阳",
+          "toPlace": "凉州",
+          "label": "拜将发兵出屯凉州"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "东巡幸孔子宅，封六皇子减封域，从耿秉窦固议北伐"
+        },
+        {
+          "personId": "ma_huanghou_mingde",
+          "surfaceForms": [
+            "马后"
+          ],
+          "roleInBeat": "问皇子数县于制太俭"
+        },
+        {
+          "personId": "geng_bing",
+          "surfaceForms": [
+            "耿秉"
+          ],
+          "roleInBeat": "数上言请击匈奴，定先击白山伊吾车师之策，拜驸马都尉屯凉州"
+        },
+        {
+          "personId": "dou_gu",
+          "surfaceForms": [
+            "窦固"
+          ],
+          "roleInBeat": "显亲侯明习边事，拜奉车都尉屯凉州"
+        },
+        {
+          "personId": "zhai_tong",
+          "surfaceForms": [
+            "祭肜"
+          ],
+          "roleInBeat": "太仆，共议北伐"
+        },
+        {
+          "personId": "ma_liao",
+          "surfaceForms": [
+            "马廖"
+          ],
+          "roleInBeat": "虎贲中郎将，共议北伐"
+        },
+        {
+          "personId": "geng_zhong",
+          "surfaceForms": [
+            "耿忠"
+          ],
+          "roleInBeat": "好畤侯，为窦固副屯凉州"
+        },
+        {
+          "personId": "geng_guo",
+          "surfaceForms": [
+            "耿国"
+          ],
+          "roleInBeat": "耿秉之父"
+        },
+        {
+          "personId": "ma_yuan",
+          "surfaceForms": [],
+          "roleInBeat": "马廖之父"
+        },
+        {
+          "personId": "dou_rong",
+          "surfaceForms": [],
+          "roleInBeat": "窦固之世父"
+        },
+        {
+          "personId": "liu_chang_huainan",
+          "surfaceForms": [],
+          "excludeForms": [
+            "长为",
+            "刘长"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「长为济阴王」为明帝皇子刘长，非西汉淮南厉王刘长"
+        },
+        {
+          "personId": "huhanye_chanyu",
+          "surfaceForms": [],
+          "excludeForms": [
+            "呼韩邪单于"
+          ],
+          "roleInBeat": "消歧屏蔽：本节耿秉引西汉呼韩邪单于故事，非东汉在位人物"
+        }
+      ]
+    },
+    "tj_v045_b13": {
+      "eraLabel": "汉明帝永平十六年 · 北伐伊吾·班超定南道",
+      "title": "窦固北伐置宜禾都尉、班超火攻鄯善定于窴与廉范退北虏",
+      "shortTitle": "北伐伊吾·班超定南道",
+      "places": [
+        {
+          "name": "高阙塞",
+          "resolvedCoord": [
+            107.3,
+            41.2
+          ],
+          "status": "verified",
+          "coord": [
+            107.3,
+            41.2
+          ],
+          "modern": "今内蒙古巴彦淖尔杭锦后旗北阴山（祭肜、吴棠出高阙塞）"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ],
+          "modern": "今甘肃酒泉（窦固、耿忠出酒泉塞）"
+        },
+        {
+          "name": "居延",
+          "resolvedCoord": [
+            101.06,
+            41.95
+          ],
+          "status": "verified",
+          "coord": [
+            101.06,
+            41.95
+          ],
+          "modern": "今内蒙古额济纳旗一带（耿秉、秦彭出张掖居延塞）"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified",
+          "coord": [
+            113.301,
+            40.081
+          ],
+          "modern": "今山西大同（来苗、文穆出平城塞）"
+        },
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified",
+          "coord": [
+            111.201,
+            40.251
+          ],
+          "modern": "今内蒙古呼和浩特托克托东北（太守廉范交缚两炬击退北匈奴）"
+        },
+        {
+          "name": "伊吾卢",
+          "resolvedCoord": [
+            93.51,
+            42.82
+          ],
+          "status": "verified",
+          "coord": [
+            93.51,
+            42.82
+          ],
+          "modern": "今新疆哈密（窦固破呼衍王取伊吾卢，置宜禾都尉屯田）"
+        },
+        {
+          "name": "鄯善",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ],
+          "modern": "今新疆若羌（班超三十六人夜火攻杀北虏使服鄯善）"
+        },
+        {
+          "name": "于窴",
+          "resolvedCoord": [
+            79.92,
+            37.11
+          ],
+          "status": "verified",
+          "coord": [
+            79.92,
+            37.11
+          ],
+          "modern": "今新疆和田（班超斩妖巫、降于窴王广德，西域复通）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（耿秉绝幕击匈林王，北匈奴又南入云中）"
+        },
+        {
+          "name": "阜陵",
+          "resolvedCoord": [
+            118.23,
+            31.95
+          ],
+          "status": "verified",
+          "coord": [
+            118.23,
+            31.95
+          ],
+          "modern": "今安徽滁州全椒东南（七月徙淮阳王刘延为阜陵王）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_yiwulu_73",
+          "label": "取伊吾置宜禾都尉",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "伊吾卢",
+          "radiusKm": 52,
+          "note": "永平十六年二月窦固、耿忠至天山击破呼衍王，追至蒲类海取伊吾卢地，置宜禾都尉屯田。"
+        },
+        {
+          "id": "patch_shanshan_73",
+          "label": "班超火攻服鄯善",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "鄯善",
+          "radiusKm": 42,
+          "note": "窦固使班超使西域，超以三十六人夜火攻殄灭匈奴使者，鄯善王广震怖纳子为质。"
+        },
+        {
+          "id": "patch_yutian_73",
+          "label": "于窴斩虏使归汉",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "于窴",
+          "radiusKm": 45,
+          "note": "班超使于窴斩巫鞭私来比，于窴王广德杀匈奴使者降，西域绝六十五载至是复通。"
+        },
+        {
+          "id": "patch_yunzhong_73",
+          "label": "廉范星炬却北虏",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "云中",
+          "radiusKm": 40,
+          "note": "北匈奴大入云中，太守廉范令军士交缚两炬三头爇火如星，晨赴破虏，死者千余人。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "酒泉",
+          "toPlace": "伊吾卢",
+          "label": "窦固耿忠破呼衍王"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "居延",
+          "toPlace": "漠北单于庭",
+          "label": "耿秉绝幕击匈林王"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "伊吾卢",
+          "toPlace": "鄯善",
+          "label": "班超使鄯善夜火攻"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "鄯善",
+          "toPlace": "于窴",
+          "label": "班超三十六人定于窴"
+        },
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "云中",
+          "label": "北匈奴大入云中郡"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "北匈始使者",
+          "北匈奴使者"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "遣四道伐北匈奴，拜班超为军司马，徙淮阳王延为阜陵王"
+        },
+        {
+          "personId": "dou_gu",
+          "surfaceForms": [
+            "窦固"
+          ],
+          "roleInBeat": "破呼衍王取伊吾卢置宜禾都尉，遣班超通西域，独有功加特进"
+        },
+        {
+          "personId": "geng_zhong",
+          "surfaceForms": [
+            "耿忠"
+          ],
+          "roleInBeat": "随窦固出酒泉塞破呼衍王"
+        },
+        {
+          "personId": "geng_bing",
+          "surfaceForms": [
+            "耿秉"
+          ],
+          "roleInBeat": "与秦彭出居延塞击匈林王，绝幕六百余里至三木楼山"
+        },
+        {
+          "personId": "zhai_tong",
+          "surfaceForms": [
+            "祭肜"
+          ],
+          "roleInBeat": "出高阙塞不见虏而还，坐逗留下狱免，出狱欧血死"
+        },
+        {
+          "personId": "ban_chao",
+          "surfaceForms": [
+            "班超"
+          ],
+          "roleInBeat": "以三十六人火攻服鄯善、复定于窴，重通西域"
+        },
+        {
+          "personId": "guangde_yutian",
+          "surfaceForms": [
+            "于窴王广德",
+            "广德"
+          ],
+          "roleInBeat": "杀匈奴使者降汉"
+        },
+        {
+          "personId": "liu_yan_fuling",
+          "surfaceForms": [
+            "淮阳王延"
+          ],
+          "roleInBeat": "坐图谶祝诅案，徙为阜陵王食二县"
+        },
+        {
+          "personId": "lian_fan",
+          "surfaceForms": [
+            "廉范"
+          ],
+          "roleInBeat": "云中太守交缚两炬破北匈奴，虏不敢复向云中"
+        },
+        {
+          "personId": "punu_beixiongnu",
+          "surfaceForms": [],
+          "roleInBeat": "北匈奴为汉四道所伐，又大入云中败还"
+        },
+        {
+          "personId": "chang_nanxiongnu",
+          "surfaceForms": [
+            "南单于"
+          ],
+          "roleInBeat": "遣兵随祭肜出高阙塞"
+        },
+        {
+          "personId": "fan_mingyou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "度辽将军"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「度辽将军吴棠」为东汉度辽营主将，非西汉范明友"
+        },
+        {
+          "personId": "liu_xuan_gengshi",
+          "surfaceForms": [],
+          "excludeForms": [
+            "淮阳王"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「淮阳王延」为光武子刘延，非更始帝刘玄"
+        },
+        {
+          "personId": "zhang_ang",
+          "surfaceForms": [],
+          "excludeForms": [
+            "淮阳王"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「淮阳王延」为光武子刘延，非绿林将领张卬"
+        },
+        {
+          "personId": "liu_you_zhao",
+          "surfaceForms": [],
+          "excludeForms": [
+            "淮阳王"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「淮阳王延」为光武子刘延，非西汉高帝子刘友"
+        }
+      ]
+    },
+    "tj_v045_b14": {
+      "eraLabel": "汉明帝永平十七年 · 班超定疏勒·复设都护",
+      "title": "白狼王内附、班超擒兜题定疏勒与窦固平车师复都护",
+      "shortTitle": "班超定疏勒·复设都护",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（明帝谒原陵，百官上寿，复置西域都护及戊己校尉）"
+        },
+        {
+          "name": "益州",
+          "resolvedCoord": [
+            102.751,
+            24.671
+          ],
+          "status": "verified",
+          "coord": [
+            102.751,
+            24.671
+          ],
+          "modern": "今云南晋宁一带（益州刺史朱辅宣德，白狼、槃木等百余国称臣奉贡）"
+        },
+        {
+          "name": "犍为",
+          "resolvedCoord": [
+            104.64,
+            28.77
+          ],
+          "status": "verified",
+          "coord": [
+            104.64,
+            28.77
+          ],
+          "modern": "今四川宜宾一带（犍为郡掾田恭译献《白狼歌》）"
+        },
+        {
+          "name": "疏勒",
+          "resolvedCoord": [
+            75.991,
+            39.471
+          ],
+          "status": "verified",
+          "coord": [
+            75.991,
+            39.471
+          ],
+          "modern": "今新疆喀什（班超遣田虑擒兜题，立故王兄子忠为疏勒王）"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ],
+          "modern": "今新疆库车（龟兹王建攻杀疏勒王并立兜题）"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ],
+          "modern": "今甘肃敦煌（十一月窦固、耿秉、刘张出敦煌昆仑塞击西域）"
+        },
+        {
+          "name": "白山（天山）",
+          "resolvedCoord": [
+            93.1,
+            43.4
+          ],
+          "status": "verified",
+          "coord": [
+            93.1,
+            43.4
+          ],
+          "modern": "今新疆哈密东部天山（合兵万四千骑击破白山虏于蒲类海上，非吉林长白山）"
+        },
+        {
+          "name": "金蒲城",
+          "resolvedCoord": [
+            89.18,
+            44
+          ],
+          "status": "verified",
+          "coord": [
+            89.18,
+            44
+          ],
+          "modern": "今新疆吉木萨尔北庭故城一带（耿秉破降车师后王安得，耿恭为戊校尉屯金蒲城）"
+        },
+        {
+          "name": "柳中",
+          "resolvedCoord": [
+            89.68,
+            42.73
+          ],
+          "status": "verified",
+          "coord": [
+            89.68,
+            42.73
+          ],
+          "modern": "今新疆吐鲁番鄯善鲁克沁（车师前王归命，关宠为己校尉屯柳中城）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shule_74",
+          "label": "班超擒兜题立忠",
+          "fromFaction": "龟兹",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "疏勒",
+          "radiusKm": 45,
+          "note": "班超自间道至疏勒槃橐城，遣田虑劫缚龟兹所立兜题，改立故疏勒王兄子忠为王。"
+        },
+        {
+          "id": "patch_jushi_hou_74",
+          "label": "耿恭戊校尉屯金蒲",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "金蒲城",
+          "radiusKm": 40,
+          "note": "窦固、耿秉降服车师后王安得，复置西域都护以陈睦任之，以耿恭为戊校尉屯金蒲城。"
+        },
+        {
+          "id": "patch_liuzhong_74",
+          "label": "关宠己校尉屯柳中",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "柳中",
+          "radiusKm": 40,
+          "note": "车师前王亦归命，以谒者关宠为己校尉屯前王部柳中城。"
+        },
+        {
+          "id": "patch_yizhou_74",
+          "label": "白狼槃木百国归附",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "益州",
+          "radiusKm": 45,
+          "note": "益州刺史朱辅宣示汉德，白狼、槃木等百余国称臣奉贡。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "龟兹",
+          "tint": "#8c6239",
+          "fromPlace": "龟兹",
+          "toPlace": "疏勒",
+          "label": "龟兹杀疏勒王立兜题"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "敦煌",
+          "toPlace": "白山（天山）",
+          "label": "窦固出昆仑破白山"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "白山（天山）",
+          "toPlace": "金蒲城",
+          "label": "耿秉急进降车师后王"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "金蒲城",
+          "toPlace": "柳中",
+          "label": "定车师复置戊己校尉"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "白狼、木等",
+          "白狼、槃木等"
+        ],
+        [
+          "到达城以后",
+          "到达槃橐城以后"
+        ],
+        [
+          "赶赴城，",
+          "赶赴槃橐城，"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [],
+          "roleInBeat": "谒原陵降甘露，以远夷慕化策告宗庙，复置西域都护及戊己校尉"
+        },
+        {
+          "personId": "bao_yu",
+          "surfaceForms": [
+            "鲍昱"
+          ],
+          "roleInBeat": "汝南太守代王敏为司徒"
+        },
+        {
+          "personId": "ban_chao",
+          "surfaceForms": [
+            "班超"
+          ],
+          "roleInBeat": "遣田虑执兜题，立忠为疏勒王，解遣兜题示威德"
+        },
+        {
+          "personId": "zhong_shule",
+          "surfaceForms": [],
+          "roleInBeat": "故疏勒王兄子忠，班超立为疏勒王"
+        },
+        {
+          "personId": "dou_gu",
+          "surfaceForms": [
+            "窦固"
+          ],
+          "roleInBeat": "合兵出昆仑塞破白山虏定车师，奏复置西域都护与戊己校尉"
+        },
+        {
+          "personId": "geng_bing",
+          "surfaceForms": [
+            "耿秉"
+          ],
+          "roleInBeat": "请行前北入降车师后王安得"
+        },
+        {
+          "personId": "geng_gong",
+          "surfaceForms": [
+            "耿恭"
+          ],
+          "roleInBeat": "司马，为戊校尉屯车师后王部金蒲城"
+        },
+        {
+          "personId": "guan_chong",
+          "surfaceForms": [
+            "关宠"
+          ],
+          "roleInBeat": "谒者，为己校尉屯车师前王部柳中城"
+        },
+        {
+          "personId": "zheng_ji",
+          "surfaceForms": [],
+          "excludeForms": [
+            "西域都护"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「西域都护」为永平十七年复置以陈睦任之，非西汉郑吉"
+        },
+        {
+          "personId": "zhao_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "太后"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「太后」指明帝追怀之光烈阴太后，非战国赵威后"
+        }
+      ]
+    },
+    "tj_v045_b15": {
+      "eraLabel": "汉明帝永平十八年 · 耿恭守疏勒·凿井退虏",
+      "title": "北匈奴破车师后王，耿恭毒箭却敌与疏勒城凿井出水",
+      "shortTitle": "耿恭守疏勒·凿井退虏",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（春二月诏窦固等罢兵还京师）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（北单于遣左鹿蠡王二万骑击车师）"
+        },
+        {
+          "name": "金蒲城",
+          "resolvedCoord": [
+            89.18,
+            44
+          ],
+          "status": "verified",
+          "coord": [
+            89.18,
+            44
+          ],
+          "modern": "今新疆昌吉吉木萨尔北庭故城一带（匈奴破杀安得攻金蒲城，耿恭傅毒矢乘雨击退之）"
+        },
+        {
+          "name": "疏勒城（车师后部）",
+          "resolvedCoord": [
+            89.45,
+            43.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.45,
+            43.95
+          ],
+          "modern": "今新疆昌吉吉木萨尔/奇台一带（车师后部疏勒城，耿恭引兵据之，穿井十五丈出水退虏，非喀什疏勒国）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shulecheng_75a",
+          "label": "耿恭疏勒城凿井退虏",
+          "fromFaction": "北匈奴",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "疏勒城（车师后部）",
+          "radiusKm": 42,
+          "note": "耿恭以车师后部疏勒城傍有涧水引兵据之，匈奴拥绝涧水，恭穿井十五丈水泉奔出，扬水示虏引去。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "金蒲城",
+          "label": "左鹿蠡王南下攻金蒲"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "全军复没",
+          "全军覆没"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "dou_gu",
+          "surfaceForms": [
+            "窦固"
+          ],
+          "roleInBeat": "春二月奉诏罢兵还京师"
+        },
+        {
+          "personId": "geng_gong",
+          "surfaceForms": [
+            "耿恭"
+          ],
+          "roleInBeat": "金蒲城以毒箭暴风雨却敌，旋据车师后部疏勒城凿井十五丈出水退匈奴"
+        },
+        {
+          "personId": "punu_beixiongnu",
+          "surfaceForms": [],
+          "roleInBeat": "遣左鹿蠡王二万骑击破车师、围攻金蒲与疏勒城"
+        }
+      ]
+    },
+    "tj_v045_b16": {
+      "eraLabel": "汉明帝永平十八年 · 明帝崩·西域复叛",
+      "title": "明帝崩章帝立、焉耆龟兹没陈睦与段彭发兵救西域",
+      "shortTitle": "明帝崩·西域复叛",
+      "places": [
+        {
+          "name": "雒阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified",
+          "coord": [
+            112.451,
+            34.621
+          ],
+          "modern": "今河南洛阳（八月明帝崩、章帝即位，公卿会商乃发兵救西域）"
+        },
+        {
+          "name": "蜀郡",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified",
+          "coord": [
+            104.071,
+            30.571
+          ],
+          "modern": "今四川成都（十一月以蜀郡太守第五伦为司空）"
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified",
+          "coord": [
+            86.57,
+            42.06
+          ],
+          "modern": "今新疆焉耆（焉耆与龟兹攻没西域都护陈睦）"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified",
+          "coord": [
+            82.96,
+            41.72
+          ],
+          "modern": "今新疆库车（龟兹联焉耆攻没都护陈睦）"
+        },
+        {
+          "name": "柳中",
+          "resolvedCoord": [
+            89.68,
+            42.73
+          ],
+          "status": "verified",
+          "coord": [
+            89.68,
+            42.73
+          ],
+          "modern": "今新疆吐鲁番鄯善鲁克沁（北匈奴围己校尉关宠于柳中城）"
+        },
+        {
+          "name": "疏勒城（车师后部）",
+          "resolvedCoord": [
+            89.45,
+            43.95
+          ],
+          "status": "verified",
+          "coord": [
+            89.45,
+            43.95
+          ],
+          "modern": "今新疆昌吉吉木萨尔/奇台一带（车师复叛与匈奴共攻耿恭，恭煮铠弩死守不屈）"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified",
+          "coord": [
+            98.51,
+            39.74
+          ],
+          "modern": "今甘肃酒泉（耿秉屯酒泉行太守事，酒泉太守段彭发兵赴救）"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified",
+          "coord": [
+            94.66,
+            40.14
+          ],
+          "modern": "今甘肃敦煌（段彭发张掖、酒泉、敦煌及鄯善兵出敦煌赴救）"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified",
+          "coord": [
+            100.45,
+            38.93
+          ],
+          "modern": "今甘肃张掖（征发三郡甲卒七千余人）"
+        },
+        {
+          "name": "鄯善",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified",
+          "coord": [
+            89.84,
+            40.52
+          ],
+          "modern": "今新疆若羌（出鄯善兵随段彭西救柳中）"
+        },
+        {
+          "name": "漠北单于庭",
+          "resolvedCoord": [
+            104.8,
+            46.8
+          ],
+          "status": "verified",
+          "coord": [
+            104.8,
+            46.8
+          ],
+          "modern": "今蒙古国鄂尔浑河流域（北匈奴围关宠并助车师攻耿恭）"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_shulecheng_75b",
+          "label": "耿恭煮弩死守孤城",
+          "fromFaction": "东汉",
+          "toFaction": "北匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "疏勒城（车师后部）",
+          "radiusKm": 42,
+          "note": "车师复叛与北匈奴共攻耿恭，食尽煮铠弩筋革，恭诱杀炙单于招降使者，余数十人死守不下。"
+        },
+        {
+          "id": "patch_liuzhong_75b",
+          "label": "北虏围关宠于柳中",
+          "fromFaction": "东汉",
+          "toFaction": "北匈奴",
+          "tint": "#6e5238",
+          "mode": "halo",
+          "centerPlace": "柳中",
+          "radiusKm": 38,
+          "note": "北匈奴围己校尉关宠于柳中城，宠上书求救。"
+        },
+        {
+          "id": "patch_yanqi_75b",
+          "label": "焉耆龟兹攻没陈睦",
+          "fromFaction": "东汉",
+          "toFaction": "焉耆",
+          "tint": "#7a6354",
+          "mode": "halo",
+          "centerPlace": "焉耆",
+          "radiusKm": 42,
+          "note": "乘中国有大丧救兵未至，焉耆、龟兹攻没西域都护陈睦。"
+        },
+        {
+          "id": "patch_luoyang_75b",
+          "label": "明帝崩而章帝即位",
+          "fromFaction": "东汉",
+          "toFaction": "东汉",
+          "tint": "#a4432c",
+          "mode": "halo",
+          "centerPlace": "雒阳",
+          "radiusKm": 42,
+          "note": "八月壬子明帝崩，太子炟即位为章帝，尊马皇后曰皇太后，任赵熹、牟融、第五伦执政。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "龟兹",
+          "tint": "#8c6239",
+          "fromPlace": "龟兹",
+          "toPlace": "焉耆",
+          "label": "龟兹连焉耆攻没都护"
+        },
+        {
+          "faction": "北匈奴",
+          "tint": "#6e5238",
+          "fromPlace": "漠北单于庭",
+          "toPlace": "柳中",
+          "label": "北匈奴南下围柳中"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "酒泉",
+          "toPlace": "敦煌",
+          "label": "耿秉屯酒泉督诸军"
+        },
+        {
+          "faction": "东汉",
+          "tint": "#a4432c",
+          "fromPlace": "敦煌",
+          "toPlace": "柳中",
+          "label": "段彭合鄯善兵救西域"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "全军复没",
+          "全军覆没"
+        ],
+        [
+          "衡量 时势",
+          "衡量时势"
+        ]
+      ],
+      "persons": [
+        {
+          "personId": "liu_zhuang_mingdi",
+          "surfaceForms": [
+            "明帝",
+            "孝明皇帝"
+          ],
+          "roleInBeat": "八月壬子崩于东宫前殿，葬显节陵"
+        },
+        {
+          "personId": "liu_da_zhangdi",
+          "surfaceForms": [
+            "章帝"
+          ],
+          "roleInBeat": "太子即位年十八，善杨仁忠直，用第五伦并纳鲍昱议救西域"
+        },
+        {
+          "personId": "ma_huanghou_mingde",
+          "surfaceForms": [
+            "马氏"
+          ],
+          "roleInBeat": "尊为皇太后"
+        },
+        {
+          "personId": "zhao_xi_taiwei",
+          "surfaceForms": [],
+          "roleInBeat": "由行太尉事拜太傅录尚书事"
+        },
+        {
+          "personId": "diwu_lun",
+          "surfaceForms": [
+            "第五伦"
+          ],
+          "roleInBeat": "自蜀郡太守入为司空，初议不宜救西域，又上疏劝抑马氏外戚"
+        },
+        {
+          "personId": "guan_chong",
+          "surfaceForms": [
+            "关宠"
+          ],
+          "roleInBeat": "己校尉被围柳中城，上书求救"
+        },
+        {
+          "personId": "geng_gong",
+          "surfaceForms": [
+            "耿恭"
+          ],
+          "roleInBeat": "煮铠弩筋革、手杀炙匈奴招降使者，余数十人死守孤城"
+        },
+        {
+          "personId": "bao_yu",
+          "surfaceForms": [
+            "鲍昱"
+          ],
+          "roleInBeat": "司徒力主速发敦煌酒泉兵救关宠耿恭"
+        },
+        {
+          "personId": "geng_bing",
+          "surfaceForms": [
+            "耿秉"
+          ],
+          "roleInBeat": "拜征西将军屯酒泉行太守事"
+        },
+        {
+          "personId": "duan_peng",
+          "surfaceForms": [
+            "段彭"
+          ],
+          "roleInBeat": "酒泉太守，合张掖、酒泉、敦煌及鄯善兵七千余人救西域"
+        },
+        {
+          "personId": "ma_liao",
+          "surfaceForms": [],
+          "roleInBeat": "拜卫尉，交结士人受第五伦疏劾"
+        },
+        {
+          "personId": "ma_guang",
+          "surfaceForms": [],
+          "roleInBeat": "拜越骑校尉，受第五伦疏劾"
+        },
+        {
+          "personId": "zhao_taihou",
+          "surfaceForms": [],
+          "excludeForms": [
+            "太后"
+          ],
+          "roleInBeat": "消歧屏蔽：本节「皇太后」「太后兄弟」指明德马皇后，非战国赵威后"
+        }
+      ]
+    }
+  }
+}
