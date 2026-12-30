@@ -1,0 +1,1926 @@
+{
+  "volume": 92,
+  "title": "晋纪十四",
+  "beatSplits": [
+    {
+      "id": "tj_v092_b01",
+      "year": 322,
+      "eraLabel": "晋元帝永昌元年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v092_b02",
+      "year": 322,
+      "eraLabel": "晋元帝永昌元年",
+      "paraRange": [
+        11,
+        16
+      ],
+      "trRange": [
+        11,
+        16
+      ]
+    },
+    {
+      "id": "tj_v092_b03",
+      "year": 322,
+      "eraLabel": "晋元帝永昌元年",
+      "paraRange": [
+        16,
+        26
+      ],
+      "trRange": [
+        16,
+        26
+      ]
+    },
+    {
+      "id": "tj_v092_b04",
+      "year": 322,
+      "eraLabel": "晋元帝永昌元年",
+      "paraRange": [
+        26,
+        35
+      ],
+      "trRange": [
+        26,
+        35
+      ]
+    },
+    {
+      "id": "tj_v092_b05",
+      "year": 322,
+      "eraLabel": "晋元帝永昌元年",
+      "paraRange": [
+        35,
+        43
+      ],
+      "trRange": [
+        35,
+        43
+      ]
+    },
+    {
+      "id": "tj_v092_b06",
+      "year": 322,
+      "eraLabel": "晋元帝永昌元年",
+      "paraRange": [
+        43,
+        56
+      ],
+      "trRange": [
+        43,
+        56
+      ]
+    },
+    {
+      "id": "tj_v092_b07",
+      "year": 323,
+      "eraLabel": "晋明帝太宁元年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v092_b08",
+      "year": 323,
+      "eraLabel": "晋明帝太宁元年",
+      "paraRange": [
+        11,
+        17
+      ],
+      "trRange": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "tj_v092_b09",
+      "year": 323,
+      "eraLabel": "晋明帝太宁元年",
+      "paraRange": [
+        17,
+        23
+      ],
+      "trRange": [
+        17,
+        23
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v092_b01": {
+      "eraLabel": "晋元帝永昌元年",
+      "title": "王敦武昌举兵反、沈充起吴兴、谯王承守长沙与甘卓檄讨王敦",
+      "shortTitle": "王敦举兵·承卓讨逆",
+      "persons": [
+        {
+          "personId": "yu_jin",
+          "excludeForms": [
+            "文则"
+          ],
+          "roleInBeat": "散文句「桓、文则非吾所能」断词误匹配（非曹魏于禁）"
+        }
+      ],
+      "places": [
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴兴",
+          "resolvedCoord": [
+            120.087,
+            30.894
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "芜湖",
+          "resolvedCoord": [
+            118.381,
+            31.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "顺阳",
+          "resolvedCoord": [
+            111.65,
+            32.83
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广州",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "零陵",
+          "resolvedCoord": [
+            111.613,
+            26.421
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "衡阳",
+          "resolvedCoord": [
+            112.572,
+            26.894
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b01_wuchang",
+          "label": "王敦武昌举兵反",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 46,
+          "note": "永昌元年正月戊辰，大将军王敦以清君侧诛刘隗为名起兵武昌，沈充起吴兴相应。"
+        },
+        {
+          "id": "patch_v092_b01_wuxing",
+          "label": "沈充起兵应王敦",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "吴兴",
+          "radiusKm": 40,
+          "note": "沈充起兵吴兴响应王敦，敦以充为大都督、督护东吴诸军事。"
+        },
+        {
+          "id": "patch_v092_b01_changsha",
+          "label": "谯王承固守长沙",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "长沙",
+          "radiusKm": 44,
+          "note": "湘州刺史谯王司马承囚敦使桓罴，任虞悝、虞望与易雄等传檄讨敦，固守长沙抗魏乂。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "武昌",
+          "toPlace": "芜湖",
+          "label": "王敦顺流逼芜湖"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "吴兴",
+          "toPlace": "建康",
+          "label": "沈充自吴兴响应"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "武昌",
+          "toPlace": "长沙",
+          "label": "魏乂李恒攻长沙"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "襄阳",
+          "toPlace": "武昌",
+          "label": "甘卓露檄讨王敦"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "广州",
+          "toPlace": "长沙",
+          "label": "陶侃遣兵北援湘"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "竞敢肆行狂妄、叛逆之事",
+          "竟敢肆行狂妄、叛逆之事"
+        ],
+        [
+          "对仆射周说：",
+          "对仆射周顗说："
+        ],
+        [
+          "周说：“不对",
+          "周顗说：“不对"
+        ],
+        [
+          "派遣参军桓向谯王司马游说，请司马出任军司。司马叹息说",
+          "派遣参军桓罴向谯王司马承游说，请司马承出任军司。司马承叹息说"
+        ],
+        [
+          "司马以文书征召",
+          "司马承以文书征召"
+        ],
+        [
+          "司马前往吊唁",
+          "司马承前往吊唁"
+        ],
+        [
+          "司马于是囚禁桓，任虞悝",
+          "司马承于是囚禁桓罴，任虞悝"
+        ],
+        [
+          "全都响应司马。只有湘东太守郑澹不从命，司马让虞望讨伐",
+          "全都响应司马承。只有湘东太守郑澹不从命，司马承让虞望讨伐"
+        ],
+        [
+          "司马派遣主簿邓骞到襄阳游说甘卓，说；",
+          "司马承派遣主簿邓骞到襄阳游说甘卓，说："
+        ],
+        [
+          "自己任用谯王司马治理湘州",
+          "自己任用谯王司马承治理湘州"
+        ],
+        [
+          "派遣参军司马、孙双持奉上表送到朝廷",
+          "派遣参军司马赞、孙双持奉上表送到朝廷"
+        ],
+        [
+          "南蛮校尉魏和将军李恒",
+          "南蛮校尉魏乂和将军李恒"
+        ],
+        [
+          "有人劝说谯王司马向南投靠陶侃",
+          "有人劝说谯王司马承向南投靠陶侃"
+        ],
+        [
+          "司马说：“我之所以起兵",
+          "司马承说：“我之所以起兵"
+        ],
+        [
+          "并致信谯王司马，劝他固守长沙",
+          "并致信谯王司马承，劝他固守长沙"
+        ],
+        [
+          "外缓已经断绝",
+          "外援已经断绝"
+        ],
+        [
+          "司马信说：“江东国朝中兴",
+          "司马承回信说：“江东国朝中兴"
+        ]
+      ]
+    },
+    "tj_v092_b02": {
+      "eraLabel": "晋元帝永昌元年",
+      "title": "石勒遣石虎围徐龛、刘曜击仇池杨难敌称藩与陈安据上邽叛赵",
+      "shortTitle": "虎围徐龛·陈安叛赵",
+      "persons": [],
+      "places": [
+        {
+          "name": "襄国",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b02_taishan",
+          "label": "石虎筑长围徐龛",
+          "fromFaction": "东晋",
+          "toFaction": "后赵",
+          "tint": "#8c4743",
+          "mode": "halo",
+          "centerPlace": "泰山",
+          "radiusKm": 42,
+          "note": "二月后赵王石勒立子石弘为世子，遣中山公石虎将精卒四万筑长围攻徐龛于泰山。"
+        },
+        {
+          "id": "patch_v092_b02_qiuchi",
+          "label": "杨难敌保仇池藩",
+          "fromFaction": "仇池",
+          "toFaction": "汉赵",
+          "tint": "#806a52",
+          "mode": "halo",
+          "centerPlace": "仇池",
+          "radiusKm": 42,
+          "note": "赵主刘曜亲征仇池，值军疫且自身染疾，遂遣王犷谕降杨难敌，授武都王。"
+        },
+        {
+          "id": "patch_v092_b02_shanggui",
+          "label": "陈安据上邽自王",
+          "fromFaction": "汉赵",
+          "toFaction": "陇右",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "上邽",
+          "radiusKm": 44,
+          "note": "秦州刺史陈安疑刘曜已死，袭杀呼延寔、鲁凭，拥氐羌十余万自称凉王于上邽。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "后赵",
+          "tint": "#8c4743",
+          "fromPlace": "襄国",
+          "toPlace": "泰山",
+          "label": "石虎四万击徐龛"
+        },
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "长安",
+          "toPlace": "仇池",
+          "label": "刘曜西击杨难敌"
+        },
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "陇西",
+          "toPlace": "长安",
+          "label": "徙陇西万余户归"
+        },
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "仇池",
+          "toPlace": "上邽",
+          "label": "陈安邀击杀呼延"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "派部将呼延随后监护辎重",
+          "派部将呼延寔随后监护辎重"
+        ],
+        [
+          "抓获了呼延，对他说",
+          "抓获了呼延寔，对他说"
+        ],
+        [
+          "呼延叱骂说",
+          "呼延寔叱骂说"
+        ],
+        [
+          "悬挂在上街市示众",
+          "悬挂在上邽街市示众"
+        ],
+        [
+          "杀死呼延，让呼延的长史鲁凭",
+          "杀死呼延寔，让呼延寔的长史鲁凭"
+        ],
+        [
+          "陈安于是回到上，派部将攻克了城",
+          "陈安于是回到上邽，派部将攻克了汧城"
+        ],
+        [
+          "鲁凭对着陈安大哭说；",
+          "鲁凭对着陈安大哭说："
+        ],
+        [
+          "把我的头悬挂在上街市",
+          "把我的头悬挂在上邽街市"
+        ]
+      ]
+    },
+    "tj_v092_b03": {
+      "eraLabel": "晋元帝永昌元年",
+      "title": "周顗救王导而不言、王敦入据石头城、刁协遇害与刘隗奔后赵",
+      "shortTitle": "王敦入建康·协死隗奔",
+      "persons": [
+        {
+          "personId": "huo_qubing",
+          "excludeForms": [
+            "骠骑将军"
+          ],
+          "roleInBeat": "官名「加戴渊骠骑将军」（非西汉霍去病）"
+        }
+      ],
+      "places": [
+        {
+          "name": "芜湖",
+          "resolvedCoord": [
+            118.381,
+            31.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄国",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "琅邪",
+          "resolvedCoord": [
+            119.92,
+            35.65
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b03_jiankang",
+          "label": "周札开门纳敦军",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 48,
+          "note": "三月王敦以杜弘为前锋攻石头，守将周札开门纳贼，官军三道出战皆败，刁协遇害。"
+        },
+        {
+          "id": "patch_v092_b03_xiangguo",
+          "label": "刘隗败走奔后赵",
+          "fromFaction": "东晋",
+          "toFaction": "后赵",
+          "tint": "#8c4743",
+          "mode": "halo",
+          "centerPlace": "襄国",
+          "radiusKm": 38,
+          "note": "王敦陷建康后，元帝劝刘隗、刁协避祸出逃，刘隗北奔后赵，官至太子太傅。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "芜湖",
+          "toPlace": "建康",
+          "label": "王敦杜弘克石头"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "建康",
+          "toPlace": "襄国",
+          "label": "刘隗兵败奔后赵"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "襄阳",
+          "toPlace": "武昌",
+          "label": "诏甘卓蹑王敦后"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "豫章",
+          "toPlace": "武昌",
+          "label": "陶侃出江州逼敦"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "左卫将军王、侍中王侃",
+          "左卫将军王廙、侍中王侃"
+        ],
+        [
+          "周将要入朝",
+          "周顗将要入朝"
+        ],
+        [
+          "王导呼唤他说：“周，我把王氏宗族",
+          "王导呼唤他说：“周伯仁，我把王氏宗族"
+        ],
+        [
+          "周连头也不回",
+          "周顗连头也不回"
+        ],
+        [
+          "等到见了元帝，周阐说王导",
+          "等到见了元帝，周顗阐说王导"
+        ],
+        [
+          "周心中欢喜",
+          "周顗心中欢喜"
+        ],
+        [
+          "周走出宫门",
+          "周顗走出宫门"
+        ],
+        [
+          "又呼唤周，周不与他交谈",
+          "又呼唤周顗，周顗不与他交谈"
+        ],
+        [
+          "对周深为怨恨",
+          "对周顗深为怨恨"
+        ],
+        [
+          "想不到现在我出在臣下宗族之中",
+          "想不到现在叛臣竟出在臣的宗族之中"
+        ],
+        [
+          "又任命周为尚书左仆射",
+          "又任命周顗为尚书左仆射"
+        ],
+        [
+          "元帝派王去告诉王敦",
+          "元帝派王廙去告诉王敦"
+        ],
+        [
+          "扣留了王，王又为王敦效力",
+          "扣留了王廙，王廙又为王敦效力"
+        ],
+        [
+          "王导和周、郭逸",
+          "王导和周顗、郭逸"
+        ],
+        [
+          "王敦又对周说：“周伯仁，您辜负了我！”周说：“",
+          "王敦又对周顗说：“周伯仁，您辜负了我！”周顗说：“"
+        ]
+      ]
+    },
+    "tj_v092_b04": {
+      "eraLabel": "晋元帝永昌元年",
+      "title": "王敦谋废太子为温峤所沮、杀周顗戴渊、沈充克吴与甘卓旋师襄阳",
+      "shortTitle": "敦杀周戴·甘卓旋师",
+      "persons": [
+        {
+          "personId": "zhang_shizhi",
+          "excludeForms": [
+            "释之"
+          ],
+          "roleInBeat": "动词「敦乃释之」（非西汉张释之）"
+        }
+      ],
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "吴",
+          "resolvedCoord": [
+            120.621,
+            31.301
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭泽",
+          "resolvedCoord": [
+            116.55,
+            29.9
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "猪口",
+          "resolvedCoord": [
+            113.45,
+            30.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荆州",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b04_jiankang",
+          "label": "敦杀周顗戴渊专政",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "王敦欲废太子未果，乃听吕猗谗言于丙子收杀周顗、戴渊，大易百官，四月还武昌。"
+        },
+        {
+          "id": "patch_v092_b04_wu",
+          "label": "沈充破吴杀张茂",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "吴",
+          "radiusKm": 40,
+          "note": "沈充东击吴国，克城并杀吴国内史张茂。"
+        },
+        {
+          "id": "patch_v092_b04_xiangyang",
+          "label": "甘卓犹豫旋军归",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "襄阳",
+          "radiusKm": 42,
+          "note": "甘卓屯兵猪口旬月不前，闻周、戴被害而废乐道融断彭泽之策，自旋军还襄阳。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "建康",
+          "toPlace": "武昌",
+          "label": "王敦不朝还武昌"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "建康",
+          "toPlace": "吴",
+          "label": "沈充攻拔吴郡城"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "猪口",
+          "toPlace": "襄阳",
+          "label": "甘卓滞留旋襄阳"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "建康",
+          "toPlace": "荆州",
+          "label": "王廙出镇荆州地"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "西晋都城复没",
+          "西晋都城覆没"
+        ],
+        [
+          "几乎全族复灭",
+          "几乎全族覆灭"
+        ],
+        [
+          "元帝在广室召见周，对他说",
+          "元帝在广室召见周顗，对他说"
+        ],
+        [
+          "周说：“二宫的情况",
+          "周顗说：“二宫的情况"
+        ],
+        [
+          "劝周避让王敦，周说",
+          "劝周顗避让王敦，周顗说"
+        ],
+        [
+          "吕猗劝说王敦道：“周、戴渊都有很高的名望，足以盅惑士众，近来的言谈又豪无惭愧的意思",
+          "吕猗劝说王敦道：“周顗、戴渊都有很高的名望，足以蛊惑士众，近来的言谈又毫无惭愧的意思"
+        ],
+        [
+          "询问王导说：“周、戴渊，分别著称",
+          "询问王导说：“周顗、戴渊，分别著称"
+        ],
+        [
+          "陈郡人邓岳拘捕周和戴渊",
+          "陈郡人邓岳拘捕周顗和戴渊"
+        ],
+        [
+          "此前，王敦对谢鲲说：我将任用周为尚书令",
+          "此前，王敦对谢鲲说：“我将任用周顗为尚书令"
+        ],
+        [
+          "参军王峤说：‘济济一堂人才多",
+          "参军王峤说：“‘济济一堂人才多"
+        ],
+        [
+          "周被捕，路经太庙",
+          "周顗被捕，路经太庙"
+        ],
+        [
+          "神祗如呆显灵",
+          "神祇如果显灵"
+        ],
+        [
+          "捕卒用戟刺伤周的嘴",
+          "捕卒用戟刺伤周顗的嘴"
+        ],
+        [
+          "周和戴渊都在石头城南门外被杀",
+          "周顗和戴渊都在石头城南门外被杀"
+        ],
+        [
+          "王彬素来与周交好，先去哭吊周",
+          "王彬素来与周顗交好，先去哭吊周顗"
+        ],
+        [
+          "才见到周救护自己的上表",
+          "才见到周顗救护自己的上表"
+        ],
+        [
+          "甘卓兄长之子甘是王敦的参军，王敦派甘回去游说甘卓说",
+          "甘卓兄长之子甘卬是王敦的参军，王敦派甘卬回去游说甘卓说"
+        ],
+        [
+          "听说周、戴渊的死讯，流着眼泪对甘说",
+          "听说周顗、戴渊的死讯，流着眼泪对甘卬说"
+        ],
+        [
+          "王敦让西阳王司马为太宰，授予王导尚书令，王为荆州刺史",
+          "王敦让西阳王司马羕为太宰，授予王导尚书令，王廙为荆州刺史"
+        ]
+      ]
+    },
+    "tj_v092_b05": {
+      "eraLabel": "晋元帝永昌元年",
+      "title": "魏乂破长沙杀谯王承与易雄、周虑袭杀甘卓与王敦擅命暴横",
+      "shortTitle": "长沙陷落·甘卓遇害",
+      "persons": [
+        {
+          "personId": "zhang_shizhi",
+          "excludeForms": [
+            "释之"
+          ],
+          "roleInBeat": "动词「释之」（非西汉张释之）"
+        }
+      ],
+      "places": [
+        {
+          "name": "长沙",
+          "resolvedCoord": [
+            112.941,
+            28.231
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宜都",
+          "resolvedCoord": [
+            111.286,
+            30.692
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荆州",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广州",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "零陵",
+          "resolvedCoord": [
+            111.613,
+            26.421
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b05_changsha",
+          "label": "魏乂克长沙执承",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "长沙",
+          "radiusKm": 46,
+          "note": "相持百日外援断绝，癸巳魏乂攻拔长沙，杀虞悝、桓雄，谯王承及易雄皆遇害。"
+        },
+        {
+          "id": "patch_v092_b05_xiangyang",
+          "label": "周虑袭杀甘卓族",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "襄阳",
+          "radiusKm": 44,
+          "note": "五月乙亥，襄阳太守周虑密承敦意袭杀甘卓于寝室，王敦以周抚代镇沔中。"
+        },
+        {
+          "id": "patch_v092_b05_wuchang",
+          "label": "王敦得志益骄恣",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "武昌",
+          "radiusKm": 46,
+          "note": "王敦以沈充、钱凤为谋主，将相岳牧皆出其门，凶险骄恣而众知其将败。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "长沙",
+          "toPlace": "武昌",
+          "label": "槛车送承及易雄"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "武昌",
+          "toPlace": "广州",
+          "label": "敦抑陶侃还广州"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "襄阳",
+          "toPlace": "武昌",
+          "label": "周虑杀卓传首敦"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "荆州",
+          "toPlace": "建康",
+          "label": "王廙道杀承归葬"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "听说谯王司马起兵，让自己兄长的儿子周该潜入长沙，向司马效忠。魏等人急攻湘州，司马派周该",
+          "听说谯王司马承起兵，让自己兄长的儿子周该潜入长沙，向司马承效忠。魏乂等人急攻湘州，司马承派周该"
+        ],
+        [
+          "魏让周崎向城中喊话",
+          "魏乂让周崎向城中喊话"
+        ],
+        [
+          "外缓已经断绝",
+          "外援已经断绝"
+        ],
+        [
+          "魏杀了他。魏拷问周该",
+          "魏乂杀了他。魏乂拷问周该"
+        ],
+        [
+          "周该因此免遭祸殃",
+          "周级因此免遭祸殃"
+        ],
+        [
+          "魏等人攻战日紧",
+          "魏乂等人攻战日紧"
+        ],
+        [
+          "令魏用箭射入城中晓示司马",
+          "令魏乂用箭射入城中晓示司马承"
+        ],
+        [
+          "纵横枕借",
+          "纵横枕藉"
+        ],
+        [
+          "魏拔取长沙城，司马等人都被俘获。魏将要杀死虞悝",
+          "魏乂拔取长沙城，司马承等人都被俘获。魏乂将要杀死虞悝"
+        ],
+        [
+          "号陶大哭",
+          "号啕大哭"
+        ],
+        [
+          "魏用槛车载着司马和易雄押送去武昌，司马手下的佐吏",
+          "魏乂用槛车载着司马承和易雄押送去武昌，司马承手下的佐吏"
+        ],
+        [
+          "充当僮仆追随司马，不离左右。魏见桓雄",
+          "充当僮仆追随司马承，不离左右。魏乂见桓雄"
+        ],
+        [
+          "荆州刺史王接到王敦的旨意，在半道杀掉了司马，韩阶、武延为司马送丧至京都",
+          "荆州刺史王廙接到王敦的旨意，在半道杀掉了司马承，韩阶、武延为司马承送丧至京都"
+        ],
+        [
+          "魏寻找邓骞十分急迫",
+          "魏乂寻找邓骞十分急迫"
+        ],
+        [
+          "魏刚刚统治本州",
+          "魏乂刚刚统治本州"
+        ],
+        [
+          "于是前往拜见魏。魏欢喜地说",
+          "于是前往拜见魏乂。魏乂欢喜地说"
+        ]
+      ]
+    },
+    "tj_v092_b06": {
+      "eraLabel": "晋元帝永昌元年",
+      "title": "石虎平泰山、后赵取陈留逼合肥、晋元帝崩明帝立与张宾卒、前凉取陇西",
+      "shortTitle": "元帝崩逝·后赵取陈留",
+      "persons": [
+        {
+          "personId": "xu_you",
+          "excludeForms": [
+            "子远"
+          ],
+          "roleInBeat": "前赵臣游子远（非东汉末谋士许攸/字子远）"
+        }
+      ],
+      "places": [
+        {
+          "name": "襄国",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "泰山",
+          "resolvedCoord": [
+            117.101,
+            36.256
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陈留",
+          "resolvedCoord": [
+            114.55,
+            34.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄城",
+          "resolvedCoord": [
+            113.48,
+            33.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "合肥",
+          "resolvedCoord": [
+            117.231,
+            31.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阴",
+          "resolvedCoord": [
+            119.14,
+            33.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "陇西",
+          "resolvedCoord": [
+            103.861,
+            35.381
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "令支",
+          "resolvedCoord": [
+            118.7,
+            39.99
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b06_taishan",
+          "label": "石虎破泰山斩龛",
+          "fromFaction": "东晋",
+          "toFaction": "后赵",
+          "tint": "#8c4743",
+          "mode": "halo",
+          "centerPlace": "泰山",
+          "radiusKm": 44,
+          "note": "秋七月石虎拔泰山执徐龛送襄国扑杀，坑降卒三千；徐兖诸坞多降后赵。"
+        },
+        {
+          "id": "patch_v092_b06_chenliu",
+          "label": "后赵取陈留扰豫",
+          "fromFaction": "东晋",
+          "toFaction": "后赵",
+          "tint": "#8c4743",
+          "mode": "halo",
+          "centerPlace": "陈留",
+          "radiusKm": 46,
+          "note": "祖逖既卒，后赵连拔襄城、城父并取陈留，豫州刺史祖约不能御，退屯寿春。"
+        },
+        {
+          "id": "patch_v092_b06_jiankang",
+          "label": "元帝崩逝明帝立",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "闰十一月己丑晋元帝忧愤崩，王导受遗诏辅政，庚寅太子司马绍即位为明帝。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "后赵",
+          "tint": "#8c4743",
+          "fromPlace": "泰山",
+          "toPlace": "襄国",
+          "label": "执送徐龛扑杀之"
+        },
+        {
+          "faction": "后赵",
+          "tint": "#8c4743",
+          "fromPlace": "襄国",
+          "toPlace": "陈留",
+          "label": "后赵南略拔襄城"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "泰山",
+          "toPlace": "合肥",
+          "label": "郗鉴避敌退合肥"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "武昌",
+          "toPlace": "交州",
+          "label": "王敦遣王谅督交"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "陈留",
+          "toPlace": "寿春",
+          "label": "祖约不敌退寿春"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "后越王石勒把徐龛塞进袋中",
+          "后赵王石勒把徐龛塞进袋中"
+        ],
+        [
+          "荆州刺 史、武陵康侯王死。",
+          "荆州刺史、武陵康侯王廙死。"
+        ],
+        [
+          "又让王谅拘捕原交州刺史湛、新昌太守梁硕并处死。王谅诱捕湛",
+          "又让王谅拘捕原交州刺史脩湛、新昌太守梁硕并处死。王谅诱捕脩湛"
+        ],
+        [
+          "慕容派世子慕容袭击段末，攻入令支",
+          "慕容廆派世子慕容皝袭击段末柸，攻入令支"
+        ]
+      ]
+    },
+    "tj_v092_b07": {
+      "eraLabel": "晋明帝太宁元年",
+      "title": "王敦移镇姑孰谋篡、王逊破成兵于宁州、陶侃平梁硕复交州与后赵逼淮泗",
+      "shortTitle": "敦移姑孰·侃平交州",
+      "persons": [],
+      "places": [
+        {
+          "name": "武昌",
+          "resolvedCoord": [
+            114.891,
+            30.391
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盱眙",
+          "resolvedCoord": [
+            118.5,
+            33.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "宁州",
+          "resolvedCoord": [
+            103.79,
+            25.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广州",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东光",
+          "resolvedCoord": [
+            116.54,
+            37.89
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b07_gushu",
+          "label": "王敦移镇屯姑孰",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "姑孰",
+          "radiusKm": 42,
+          "note": "夏四月王敦受加黄钺班剑、剑履上殿，遂自武昌移镇姑孰、屯于湖，以逼京师。"
+        },
+        {
+          "id": "patch_v092_b07_ningzhou",
+          "label": "王逊破成保宁州",
+          "fromFaction": "成汉",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "宁州",
+          "radiusKm": 46,
+          "note": "成李骧进逼宁州，王逊遣姚岳大破成兵于螗蜋，追至泸水；逊怒岳不穷追而卒。"
+        },
+        {
+          "id": "patch_v092_b07_jiaozhou",
+          "label": "高宝斩硕平交州",
+          "fromFaction": "交州叛军",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "交州",
+          "radiusKm": 46,
+          "note": "梁硕拔龙编杀王谅，陶侃遣高宝攻斩梁硕，东晋复定交州。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "武昌",
+          "toPlace": "姑孰",
+          "label": "王敦东移屯于湖"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "彭城",
+          "toPlace": "盱眙",
+          "label": "卞敦王邃保盱眙"
+        },
+        {
+          "faction": "成汉",
+          "tint": "#4d7a64",
+          "fromPlace": "越巂",
+          "toPlace": "宁州",
+          "label": "李骧南寇败泸水"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "广州",
+          "toPlace": "交州",
+          "label": "陶侃遣高宝平硕"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "姑孰",
+          "toPlace": "豫章",
+          "label": "敦徙王彬刺豫章"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "赵太守李钊、汉嘉太守王载",
+          "越巂太守李钊、汉嘉太守王载"
+        ],
+        [
+          "卞敦是卞壶的堂兄。",
+          "卞敦是卞壸的堂兄。"
+        ],
+        [
+          "授予王敦黄和班剑",
+          "授予王敦黄钺和班剑"
+        ],
+        [
+          "用目光示意右右侍从",
+          "用目光示意左右侍从"
+        ],
+        [
+          "后赵王石勒派遣使者与慕容通好，慕容将来使拘捕",
+          "后赵王石勒派遣使者与慕容廆通好，慕容廆将来使拘捕"
+        ],
+        [
+          "双方在螗交战，成汉的军队大败。姚岳追袭到沪水",
+          "双方在螗蜋交战，成汉的军队大败。姚岳追袭到泸水"
+        ]
+      ]
+    },
+    "tj_v092_b08": {
+      "eraLabel": "晋明帝太宁元年",
+      "title": "刘曜灭陈安、石虎破广固灭曹嶷、前凉张茂称藩与杨难敌斩成将李琀",
+      "shortTitle": "曜灭陈安·虎破曹嶷",
+      "persons": [
+        {
+          "personId": "han_guang",
+          "excludeForms": [
+            "韩广"
+          ],
+          "roleInBeat": "前赵太子太保韩广（非秦汉之际燕王韩广）"
+        },
+        {
+          "personId": "cao_ren",
+          "excludeForms": [
+            "子孝"
+          ],
+          "roleInBeat": "句「然太子孝友仁慈」断词误匹配（非曹魏曹仁）"
+        }
+      ],
+      "places": [
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平襄",
+          "resolvedCoord": [
+            105.24,
+            35.21
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "凉州",
+          "resolvedCoord": [
+            102.641,
+            37.931
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄国",
+          "resolvedCoord": [
+            114.501,
+            37.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青州",
+          "resolvedCoord": [
+            118.471,
+            36.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "合肥",
+          "resolvedCoord": [
+            117.231,
+            31.821
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b08_shanggui",
+          "label": "曜斩陈安平秦陇",
+          "fromFaction": "陇右",
+          "toFaction": "汉赵",
+          "tint": "#9a3b3b",
+          "mode": "halo",
+          "centerPlace": "上邽",
+          "radiusKm": 46,
+          "note": "七月刘曜围陇城、上邽，擒斩陈安于陕中涧曲，氐羌送任降，以姚弋仲为平西将军。"
+        },
+        {
+          "id": "patch_v092_b08_qingzhou",
+          "label": "石虎克广固灭嶷",
+          "fromFaction": "曹嶷",
+          "toFaction": "后赵",
+          "tint": "#8c4743",
+          "mode": "halo",
+          "centerPlace": "青州",
+          "radiusKm": 46,
+          "note": "石虎步骑四万攻青州，围广固降曹嶷，送襄国杀之并坑其众三万，留刘征镇守。"
+        },
+        {
+          "id": "patch_v092_b08_liangzhou",
+          "label": "张茂称藩于前赵",
+          "fromFaction": "前凉",
+          "toFaction": "汉赵",
+          "tint": "#8a6f42",
+          "mode": "halo",
+          "centerPlace": "凉州",
+          "radiusKm": 48,
+          "note": "刘曜率二十八万军屯河上威震凉州，前凉张茂遣使称藩，受封凉王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "长安",
+          "toPlace": "上邽",
+          "label": "刘曜亲征平陈安"
+        },
+        {
+          "faction": "后赵",
+          "tint": "#8c4743",
+          "fromPlace": "襄国",
+          "toPlace": "青州",
+          "label": "石虎四万拔广固"
+        },
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "上邽",
+          "toPlace": "凉州",
+          "label": "曜屯河上震凉州"
+        },
+        {
+          "faction": "成汉",
+          "tint": "#4d7a64",
+          "fromPlace": "成都",
+          "toPlace": "仇池",
+          "label": "李琀李稚深入败"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "合肥",
+          "toPlace": "建康",
+          "label": "郗鉴入台谋讨敦"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "从桑城率领军队通由上赶来救援",
+          "从桑城率领军队通由上邽赶来救援"
+        ],
+        [
+          "另遣军队围困上。陈安频频出战",
+          "另遣军队围困上邽。陈安频频出战"
+        ],
+        [
+          "前赵右军将军刘攻克了平襄",
+          "前赵右军将军刘干攻克了平襄"
+        ],
+        [
+          "献纳上出降",
+          "献纳上邽出降"
+        ],
+        [
+          "都督杨州及长江以西的军务",
+          "都督扬州及长江以西的军务"
+        ],
+        [
+          "长史发怒，请求将马岌斩首。马岌说：“只是个无用的书生",
+          "长史泛祎发怒，请求将马岌斩首。马岌说：“泛公只是个无用的书生"
+        ],
+        [
+          "我 请求分派给我数千战斗力不强的士兵",
+          "我请求分派给我数千战斗力不强的士兵"
+        ],
+        [
+          "派遣李稚的兄长、侍中、中领军李和李稚由白水出兵、征东将军李寿以及李的兄弟李由阴平出兵",
+          "派遣李稚的兄长、侍中、中领军李琀和李稚由白水出兵，征东将军李寿以及李琀的兄弟李玝由阴平出兵"
+        ],
+        [
+          "李寿、李所部无法前进，而李、李稚率领的军队则长驱直入",
+          "李寿、李玝所部无法前进，而李琀、李稚率领的军队则长驱直入"
+        ],
+        [
+          "李、李稚因过于深入，后援断绝，都被杨难敌所杀，死者数千。李即李荡的长子",
+          "李琀、李稚因过于深入，后援断绝，都被杨难敌所杀，死者数千。李琀即李荡的长子"
+        ]
+      ]
+    },
+    "tj_v092_b09": {
+      "eraLabel": "晋明帝太宁元年",
+      "title": "张茂城姑臧修灵钧台、王允之泄王敦逆谋、敦布宗党控江荆与周氏被忌",
+      "shortTitle": "王敦布宗党·允之泄谋",
+      "persons": [],
+      "places": [
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "扬州",
+          "resolvedCoord": [
+            117.28,
+            31.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荆州",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "章武",
+          "resolvedCoord": [
+            117.16,
+            38.3
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "越巂",
+          "resolvedCoord": [
+            102.26,
+            27.89
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v092_b09_guzang",
+          "label": "张茂筑城姑臧备",
+          "fromFaction": "前凉",
+          "toFaction": "前凉",
+          "tint": "#8a6f42",
+          "mode": "halo",
+          "centerPlace": "姑臧",
+          "radiusKm": 44,
+          "note": "前凉张茂惩刘曜西逼之患，不听吴绍谏，大城姑臧并修灵钧台以固边防。"
+        },
+        {
+          "id": "patch_v092_b09_yangzhou",
+          "label": "敦布宗族陵帝室",
+          "fromFaction": "东晋",
+          "toFaction": "王敦",
+          "tint": "#7a4938",
+          "mode": "halo",
+          "centerPlace": "扬州",
+          "radiusKm": 46,
+          "note": "冬十一月王敦徙王含都督扬州江西、王舒刺荆州、王彬刺江州；王允之窥知逆谋白舒启帝。"
+        },
+        {
+          "id": "patch_v092_b09_kuaiji",
+          "label": "周札宗盛为敦忌",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "会稽",
+          "radiusKm": 42,
+          "note": "会稽内史周札一门五侯，宗族强盛而周嵩复言王应不宜统兵，王敦与钱凤乃谋除周氏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "扬州",
+          "toPlace": "荆州",
+          "label": "徙王舒监荆沔南"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "荆州",
+          "toPlace": "扬州",
+          "label": "允之归白舒启帝"
+        },
+        {
+          "faction": "王敦",
+          "tint": "#7a4938",
+          "fromPlace": "扬州",
+          "toPlace": "会稽",
+          "label": "敦凤谋先除周氏"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        [
+          "张茂说：“亡兄张忽然死于非命",
+          "张茂说：“亡兄张寔忽然死于非命"
+        ],
+        [
+          "羯族贼寇竞然这样蛮横无道吗",
+          "羯族贼寇竟然这样蛮横无道吗"
+        ],
+        [
+          "这年，赵人斯叟进攻成汉的将领任回",
+          "这年，越巂斯叟进攻成汉的将领任回"
+        ],
+        [
+          "周嵩因为兄长周被王敦所杀",
+          "周嵩因为兄长周顗被王敦所杀"
+        ],
+        [
+          "周嵩和周札兄长的儿子周都任王敦的从事中郎",
+          "周嵩和周札兄长的儿子周莚都任王敦的从事中郎"
+        ],
+        [
+          "利用妖术盅惑民众",
+          "利用妖术蛊惑民众"
+        ]
+      ]
+    }
+  }
+}

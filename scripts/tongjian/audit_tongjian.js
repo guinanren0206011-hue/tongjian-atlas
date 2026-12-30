@@ -3163,6 +3163,18 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('前凉', 305), 'qianliang', '前凉 must resolve to qianliang');
     assert.strictEqual(Faction.normalizeFactionId('段部鲜卑', 312), 'duan_xianbei', '段部鲜卑 must resolve to duan_xianbei');
     assert.strictEqual(Faction.normalizeFactionId('仇池', 313), 'qiuchi', '仇池 must resolve to qiuchi');
+    assert.strictEqual(Faction.normalizeFactionId('晋', 316), 'xijin', 'AD 316 晋 must stay xijin');
+    assert.strictEqual(Faction.normalizeFactionId('晋', 317), 'dongjin', 'AD 317 晋 must resolve to dongjin');
+    assert.strictEqual(Faction.normalizeFactionId('东晋', 322), 'dongjin', '东晋 must resolve to dongjin');
+    assert.strictEqual(Faction.normalizeFactionId('西域长史府', 316), 'xijin', 'AD 316 西域长史府 must stay xijin');
+    assert.strictEqual(Faction.normalizeFactionId('西域长史府', 317), 'qianliang', 'AD 317 西域长史府 must resolve to qianliang');
+    assert.strictEqual(Faction.normalizeFactionId('后赵', 320), 'houzhao', '后赵 must resolve to houzhao');
+    assert.strictEqual(Faction.normalizeFactionId('赵', 325), 'hanzhao', 'AD 325 赵 must resolve to hanzhao (Former Zhao)');
+    assert.strictEqual(Faction.normalizeFactionId('赵', 330), 'houzhao', 'AD 330 赵 must resolve to houzhao (Later Zhao)');
+    assert.strictEqual(Faction.normalizeFactionId('赵', -260), 'zhao', '260 BC 赵 must stay Warring States zhao');
+    assert.strictEqual(Faction.normalizeFactionId('前燕', 317), 'murong_xianbei', '前燕 must resolve to murong_xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('吐谷浑', 317), 'tuyuhun', '吐谷浑 must resolve to tuyuhun');
+    assert.strictEqual(Faction.normalizeFactionId('宇文鲜卑', 319), 'yuwen_xianbei', '宇文鲜卑 must resolve to yuwen_xianbei');
     assert.strictEqual(Faction.normalizeFactionId('马腾、韩遂', 208), 'mateng_hansui', '马腾、韩遂 must resolve to mateng_hansui');
     assert.strictEqual(Faction.normalizeFactionId('士燮', 208), 'shixie', '士燮 must resolve to shixie');
     assert.strictEqual(Faction.normalizeFactionId('吴', 229), 'sunwu', 'AD 229 吴 must resolve to sunwu');
@@ -3513,7 +3525,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 6-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 88-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 6-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 94-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

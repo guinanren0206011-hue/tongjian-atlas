@@ -96,6 +96,10 @@
     daiguo: '#5e7180',
     duan_xianbei: '#736858',
     qiuchi: '#806a52',
+    dongjin: '#4c7491',
+    houzhao: '#8c4743',
+    tuyuhun: '#6a7d8a',
+    yuwen_xianbei: '#7a705a',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -150,6 +154,10 @@
     chenghan: 'chenghan',
     qianliang: 'qianliang',
     daiguo: 'daiguo',
+    dongjin: 'dongjin',
+    houzhao: 'houzhao',
+    tuyuhun: 'tuyuhun',
+    murong_xianbei: 'qianyan',
   });
 
   const CANONICAL_MAP_TITLES = Object.freeze({
@@ -211,6 +219,10 @@
     daiguo: '代',
     duan_xianbei: '段部鲜卑',
     qiuchi: '仇池',
+    dongjin: '东晋',
+    houzhao: '后赵',
+    tuyuhun: '吐谷浑',
+    yuwen_xianbei: '宇文鲜卑',
   });
 
   const FACTION_ALIAS_TABLE = Object.freeze({
@@ -416,6 +428,21 @@
     仇池氐: 'qiuchi',
     杨茂搜: 'qiuchi',
     qiuchi: 'qiuchi',
+    东晋: 'dongjin',
+    江左: 'dongjin',
+    dongjin: 'dongjin',
+    后赵: 'houzhao',
+    石赵: 'houzhao',
+    houzhao: 'houzhao',
+    吐谷浑: 'tuyuhun',
+    tuyuhun: 'tuyuhun',
+    宇文鲜卑: 'yuwen_xianbei',
+    宇文部: 'yuwen_xianbei',
+    宇文氏: 'yuwen_xianbei',
+    yuwen_xianbei: 'yuwen_xianbei',
+    前燕: 'murong_xianbei',
+    '慕容鲜卑（前燕）': 'murong_xianbei',
+    qianyan: 'murong_xianbei',
     三齐: 'qi',
     qin: 'qin',
     qin_state: 'qin',
@@ -809,9 +836,13 @@
     const trimmed = rawTitle.trim();
     if (!trimmed) return null;
 
-    // Year-aware Three Kingdoms, Western Jin & Early Sixteen Kingdoms disambiguation before falling back to static aliases
+    // Year-aware Three Kingdoms, Western/Eastern Jin & Sixteen Kingdoms disambiguation before falling back to static aliases
     const bare = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim();
     if (Number.isInteger(year) && year !== 0) {
+      if (year >= 317 && year <= 420 && (trimmed === '晋' || trimmed === '晋国' || bare === '晋')) return 'dongjin';
+      if (year >= 317 && year <= 376 && (trimmed === '西域长史府' || bare === '西域长史府')) return 'qianliang';
+      if (year >= 319 && year <= 329 && (trimmed === '赵' || trimmed === '赵国' || bare === '赵')) return 'hanzhao';
+      if (year >= 330 && year <= 351 && (trimmed === '赵' || trimmed === '赵国' || bare === '赵')) return 'houzhao';
       if (year >= 304 && year <= 329 && (trimmed === '汉' || trimmed === '汉国' || bare === '汉')) return 'hanzhao';
       if (year >= 304 && year <= 347 && (trimmed === '成' || trimmed === '成国' || bare === '成')) return 'chenghan';
       if (
@@ -821,8 +852,8 @@
       ) {
         return 'daiguo';
       }
-      if (year >= 265 && (trimmed === '晋' || trimmed === '晋国' || bare === '晋')) return 'xijin';
-      if (year >= 265 && (trimmed === '西域长史府' || bare === '西域长史府')) return 'xijin';
+      if (year >= 265 && year <= 316 && (trimmed === '晋' || trimmed === '晋国' || bare === '晋')) return 'xijin';
+      if (year >= 265 && year <= 316 && (trimmed === '西域长史府' || bare === '西域长史府')) return 'xijin';
       if (year >= 200 && (trimmed === '魏' || trimmed === '魏国' || bare === '魏')) return 'caowei';
       if (year >= 200 && (trimmed === '吴' || trimmed === '吴国' || bare === '吴')) return 'sunwu';
       if (year >= 200 && (trimmed === '蜀' || trimmed === '蜀国' || bare === '蜀')) return 'shuhan';

@@ -110,6 +110,10 @@
     daiguo: '#5e7180',
     duan_xianbei: '#736858',
     qiuchi: '#806a52',
+    dongjin: '#4c7491',
+    houzhao: '#8c4743',
+    tuyuhun: '#6a7d8a',
+    yuwen_xianbei: '#7a705a',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -178,6 +182,10 @@
             'daiguo',
             'duan_xianbei',
             'qiuchi',
+            'dongjin',
+            'houzhao',
+            'tuyuhun',
+            'yuwen_xianbei',
           ]
     )
   );
@@ -225,6 +233,7 @@
     'jinhuidi',
     'simarui',
     'shile',
+    'wangxizhi',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({

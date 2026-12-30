@@ -122,6 +122,10 @@
       daiguo: '#5e7180',
       duan_xianbei: '#736858',
       qiuchi: '#806a52',
+      dongjin: '#4c7491',
+      houzhao: '#8c4743',
+      tuyuhun: '#6a7d8a',
+      yuwen_xianbei: '#7a705a',
     },
     CATALOG_TINTS
   );
@@ -191,6 +195,12 @@
       拓跋鲜卑: LOCAL_FACTION_TINTS.daiguo,
       段部鲜卑: LOCAL_FACTION_TINTS.duan_xianbei,
       仇池: LOCAL_FACTION_TINTS.qiuchi,
+      东晋: LOCAL_FACTION_TINTS.dongjin,
+      后赵: LOCAL_FACTION_TINTS.houzhao,
+      前燕: LOCAL_FACTION_TINTS.murong_xianbei,
+      吐谷浑: LOCAL_FACTION_TINTS.tuyuhun,
+      宇文鲜卑: LOCAL_FACTION_TINTS.yuwen_xianbei,
+      宇文部: LOCAL_FACTION_TINTS.yuwen_xianbei,
       山越: '#5a7856',
       刘焉: LOCAL_FACTION_TINTS.liuzhang,
       刘璋: LOCAL_FACTION_TINTS.liuzhang,
