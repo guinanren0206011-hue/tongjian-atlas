@@ -847,7 +847,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         },
@@ -1654,7 +1654,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         },
@@ -2257,7 +2257,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         }
@@ -2326,6 +2326,14 @@
           "fromPlace": "成都",
           "toPlace": "夏口",
           "label": "策议巴蜀水陆下"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_jun_jin",
+          "surfaceForms": [
+            "王浚"
+          ]
         }
       ]
     },
@@ -4560,6 +4568,14 @@
           "fromPlace": "洛阳",
           "toPlace": "襄阳",
           "label": "贾充南出总诸军"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_jun_jin",
+          "surfaceForms": [
+            "王浚"
+          ]
         }
       ]
     }

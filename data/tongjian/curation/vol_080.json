@@ -379,7 +379,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         },
@@ -756,7 +756,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         },
@@ -932,7 +932,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         }
@@ -1120,6 +1120,14 @@
           "不可能造成伟么好处或害处",
           "不可能造成什么好处或害处"
         ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_jun_jin",
+          "surfaceForms": [
+            "王浚"
+          ]
+        }
       ]
     },
     "tj_v080_b06": {
@@ -2291,6 +2299,14 @@
           "这也不能不加以重视。",
           "这也不能不加以重视。”"
         ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_jun_jin",
+          "surfaceForms": [
+            "王浚"
+          ]
+        }
       ]
     }
   }

@@ -1102,10 +1102,24 @@ def _extract_dynasty_prefix(volume_title: str) -> str:
     return m.group(1) if m else ""
 
 
-def _build_era_label(dynasty_prefix: str, king_name: str, year_text: str) -> str:
+def _extract_era_name(year_text: str) -> str:
+    m = re.match(r"^([\u4e00-\u9fff]{2,4})(?:[元一二三四五六七八九十廿卅]+年)$", (year_text or "").strip())
+    if not m:
+        return ""
+    prefix = m.group(1)
+    if prefix.endswith(("王", "帝", "公", "侯", "后", "主")):
+        return ""
+    return prefix
+
+
+def _build_era_label(
+    dynasty_prefix: str, king_name: str, year_text: str, active_era: str = ""
+) -> str:
     base = year_text.strip()
     if re.fullmatch(r"[元一二三四五六七八九十廿卅]+年", base):
-        if king_name:
+        if active_era:
+            base = f"{active_era}{base}"
+        elif king_name:
             base = f"{king_name}{base}"
     if dynasty_prefix and not base.startswith(dynasty_prefix):
         base = f"{dynasty_prefix}{base}"
@@ -1261,6 +1275,7 @@ def group_passages_by_year(
 
         dynasty_prefix = _extract_dynasty_prefix(volume_title)
         current_king = ""
+        current_era_name = ""
         grouped_h: List[Dict[str, Any]] = []
         cur_bucket_h: Optional[Dict[str, Any]] = None
         cur_yr_h: Optional[int] = None
@@ -1269,11 +1284,15 @@ def group_passages_by_year(
             is_king, king_name = _is_king_reign_para(para)
             if is_king:
                 current_king = king_name
+                current_era_name = ""
                 continue
 
             if is_hy and yr is not None:
+                found_era = _extract_era_name(yr_text)
+                if found_era:
+                    current_era_name = found_era
                 if cur_bucket_h is None or cur_yr_h != yr:
-                    era_label = _build_era_label(dynasty_prefix, current_king, yr_text)
+                    era_label = _build_era_label(dynasty_prefix, current_king, yr_text, current_era_name)
                     yr_disp = f"前{-yr}年" if yr < 0 else f"公元{yr}年"
                     cur_bucket_h = {
                         "heading": f"{era_label}（{yr_disp}）",
@@ -1291,6 +1310,7 @@ def group_passages_by_year(
 
     dynasty_prefix = _extract_dynasty_prefix(volume_title)
     current_king = ""
+    current_era_name = ""
     grouped: List[Dict[str, Any]] = []
     cur_bucket: Optional[Dict[str, Any]] = None
     prev_ordinal: Optional[int] = None
@@ -1299,6 +1319,7 @@ def group_passages_by_year(
         is_king, king_name = _is_king_reign_para(para)
         if is_king:
             current_king = king_name
+            current_era_name = ""
             continue
 
         is_yr, yr, yr_text, yr_note = _is_annalistic_year_para(para)
@@ -1310,7 +1331,10 @@ def group_passages_by_year(
                 is_yr, yr, yr_text, yr_note = True, seq_yr, seq_text, None
 
         if is_yr and yr is not None:
-            era_label = _build_era_label(dynasty_prefix, current_king, yr_text)
+            found_era = _extract_era_name(yr_text)
+            if found_era:
+                current_era_name = found_era
+            era_label = _build_era_label(dynasty_prefix, current_king, yr_text, current_era_name)
             yr_disp = f"前{-yr}年" if yr < 0 else f"公元{yr}年"
             cur_bucket = {
                 "heading": f"{era_label}（{yr_disp}）",

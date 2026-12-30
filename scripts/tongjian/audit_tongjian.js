@@ -3151,6 +3151,18 @@ function main() {
     assert.strictEqual(Faction.normalizeFactionId('西晋', 280), 'xijin', '西晋 must resolve to xijin');
     assert.strictEqual(Faction.normalizeFactionId('慕容鲜卑', 285), 'murong_xianbei', '慕容鲜卑 must resolve to murong_xianbei');
     assert.strictEqual(Faction.normalizeFactionId('秃发鲜卑', 279), 'xianbei', '秃发鲜卑 must resolve to xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('汉', 304), 'hanzhao', 'AD 304 汉 must resolve to hanzhao');
+    assert.strictEqual(Faction.normalizeFactionId('汉', -202), 'han_empire', '202 BC 汉 must stay han_empire');
+    assert.strictEqual(Faction.normalizeFactionId('汉赵', 311), 'hanzhao', '汉赵 must resolve to hanzhao');
+    assert.strictEqual(Faction.normalizeFactionId('成汉', 306), 'chenghan', '成汉 must resolve to chenghan');
+    assert.strictEqual(Faction.normalizeFactionId('成', 306), 'chenghan', 'AD 306 成 must resolve to chenghan');
+    assert.strictEqual(Faction.normalizeFactionId('代', 315), 'daiguo', 'AD 315 代 must resolve to daiguo');
+    assert.strictEqual(Faction.normalizeFactionId('代', -205), 'dai', '205 BC 代 must stay Qin-Han dai');
+    assert.strictEqual(Faction.normalizeFactionId('拓跋鲜卑', 312), 'daiguo', 'AD 312 拓跋鲜卑 must resolve to daiguo');
+    assert.strictEqual(Faction.normalizeFactionId('拓跋鲜卑', 295), 'xianbei', 'AD 295 拓跋鲜卑 must stay xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('前凉', 305), 'qianliang', '前凉 must resolve to qianliang');
+    assert.strictEqual(Faction.normalizeFactionId('段部鲜卑', 312), 'duan_xianbei', '段部鲜卑 must resolve to duan_xianbei');
+    assert.strictEqual(Faction.normalizeFactionId('仇池', 313), 'qiuchi', '仇池 must resolve to qiuchi');
     assert.strictEqual(Faction.normalizeFactionId('马腾、韩遂', 208), 'mateng_hansui', '马腾、韩遂 must resolve to mateng_hansui');
     assert.strictEqual(Faction.normalizeFactionId('士燮', 208), 'shixie', '士燮 must resolve to shixie');
     assert.strictEqual(Faction.normalizeFactionId('吴', 229), 'sunwu', 'AD 229 吴 must resolve to sunwu');
@@ -3501,7 +3513,7 @@ function main() {
     }
     assert(offMapBeatsVerified >= 6, `Expected >= 6 off-map beats verified across Vols 1-52, got ${offMapBeatsVerified}`);
 
-    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 6-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 82-Vol regressions`;
+    return `XSS + Pure-Chinese About + Chinese Search + Zero-Config Stamping + 6-Shard Routing + Off-Map Portals (${offMapBeatsVerified} beats) & 88-Vol regressions`;
   });
 
   check(`8. Cross-volume place coordinate consistency (<= ${MAX_PLACE_COORD_SPREAD_DEG} deg tolerance)`, () => {

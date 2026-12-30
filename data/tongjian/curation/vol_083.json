@@ -1,0 +1,692 @@
+{
+  "volume": 83,
+  "title": "晋纪五",
+  "beatSplits": [
+    {
+      "id": "tj_v083_b01",
+      "year": 299,
+      "eraLabel": "晋惠帝元康九年",
+      "paraRange": [0, 9],
+      "trRange": [0, 9]
+    },
+    {
+      "id": "tj_v083_b02",
+      "year": 299,
+      "eraLabel": "晋惠帝元康九年",
+      "paraRange": [9, 18],
+      "trRange": [9, 18]
+    },
+    {
+      "id": "tj_v083_b03",
+      "year": 299,
+      "eraLabel": "晋惠帝元康九年",
+      "paraRange": [18, 25],
+      "trRange": [18, 25]
+    },
+    {
+      "id": "tj_v083_b04",
+      "year": 300,
+      "eraLabel": "晋惠帝永康元年",
+      "paraRange": [0, 8],
+      "trRange": [0, 8]
+    },
+    {
+      "id": "tj_v083_b05",
+      "year": 300,
+      "eraLabel": "晋惠帝永康元年",
+      "paraRange": [8, 17],
+      "trRange": [8, 17]
+    },
+    {
+      "id": "tj_v083_b06",
+      "year": 300,
+      "eraLabel": "晋惠帝永康元年",
+      "paraRange": [17, 24],
+      "trRange": [17, 24]
+    },
+    {
+      "id": "tj_v083_b07",
+      "year": 300,
+      "eraLabel": "晋惠帝永康元年",
+      "paraRange": [24, 30],
+      "trRange": [24, 30]
+    },
+    {
+      "id": "tj_v083_b08",
+      "year": 300,
+      "eraLabel": "晋惠帝永康元年",
+      "paraRange": [30, 34],
+      "trRange": [30, 34]
+    }
+  ],
+  "annals": {
+    "tj_v083_b01": {
+      "eraLabel": "晋惠帝元康九年",
+      "title": "孟观破氐擒齐万年、江统作《徙戎论》谏徙内附戎狄未用",
+      "shortTitle": "孟观擒万年·徙戎论",
+      "places": [
+        { "name": "好畤", "resolvedCoord": [108.28, 34.53], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "冯翊", "resolvedCoord": [109.94, 34.8], "status": "verified" },
+        { "name": "河东", "resolvedCoord": [110.88, 35.02], "status": "verified" },
+        { "name": "北地", "resolvedCoord": [107.64, 35.71], "status": "verified" },
+        { "name": "安定", "resolvedCoord": [106.67, 35.54], "status": "verified" },
+        { "name": "武都", "resolvedCoord": [104.92, 33.4], "status": "verified" },
+        { "name": "阴平", "resolvedCoord": [104.68, 32.94], "status": "verified" },
+        { "name": "并州", "resolvedCoord": [112.551, 37.871], "status": "verified" },
+        { "name": "上党", "resolvedCoord": [113.111, 36.191], "status": "verified" },
+        { "name": "荥阳", "resolvedCoord": [113.38, 34.79], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "陈留", "resolvedCoord": [114.55, 34.72], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b01_haozhi",
+          "label": "孟观中亭破氐",
+          "fromFaction": "氐羌",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "好畤",
+          "radiusKm": 44,
+          "note": "春正月孟观大破氐众于中亭（扶风美阳西），擒齐万年，关中氐羌叛乱平。"
+        },
+        {
+          "id": "patch_v083_b01_changan",
+          "label": "江统议徙关中戎",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 46,
+          "note": "太子洗马陈留江统作《徙戎论》，请趁兵威方盛徙冯翊、北地、安定诸羌及关中氐还归旧土，朝廷不能用。"
+        },
+        {
+          "id": "patch_v083_b01_bingzhou",
+          "label": "并州匈奴五部盛",
+          "fromFaction": "西晋",
+          "toFaction": "匈奴",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "并州",
+          "radiusKm": 44,
+          "note": "江统指出并州匈奴五部户至数万、郝散发于谷远，弓马便利倍于氐羌，若生变则并州可为寒心。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "好畤",
+          "label": "孟观西讨获万年"
+        },
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "长安",
+          "toPlace": "武都",
+          "label": "江统议徙氐还陇"
+        },
+        {
+          "faction": "氐羌",
+          "tint": "#8c6239",
+          "fromPlace": "冯翊",
+          "toPlace": "安定",
+          "label": "议徙关中羌西还"
+        },
+        {
+          "faction": "匈奴",
+          "tint": "#8c6239",
+          "fromPlace": "上党",
+          "toPlace": "并州",
+          "label": "五部散居并州域"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["3“东汉建武年间", "“东汉建武年间"],
+        ["安置在先零、罕、析支等地", "安置在先零、罕幵、析支等地"],
+        ["土地服沃", "土地肥沃"],
+        ["权宜之际", "权宜之计"],
+        ["迁徒冯翊", "迁徙冯翊"],
+        ["迁徒扶风", "迁徙扶风"],
+        ["现在我们将他们迁徒", "现在我们将他们迁徙"],
+        ["供给迁徒者", "供给迁徙者"],
+        ["刚迁徒时", "刚迁徙时"],
+        ["沿着翻车的轨道， 这是为什么呢？", "沿着翻车的轨道，这是为什么呢？"]
+      ]
+    },
+    "tj_v083_b02": {
+      "eraLabel": "晋惠帝元康九年",
+      "title": "贾谧出成都王颖镇邺、贾后荒虐与惠帝何不食肉糜、韦忠索靖叹乱",
+      "shortTitle": "贾后专政·惠帝肉糜",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "高密", "resolvedCoord": [119.53, 36.32], "status": "verified" },
+        { "name": "河内", "resolvedCoord": [113.24, 35.22], "status": "verified" },
+        { "name": "平阳", "resolvedCoord": [111.521, 36.081], "status": "verified" },
+        { "name": "敦煌", "resolvedCoord": [94.66, 40.14], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b02_luoyang",
+          "label": "贾后荒虐政出多门",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "贾后淫虐日甚，贾模忧愤而卒；惠帝问蛙鸣官私、饥民何不食肉糜，贾郭专权货赂公行，索靖叹铜驼荆棘。"
+        },
+        {
+          "id": "patch_v083_b02_ye",
+          "label": "成都王颖出镇邺",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 42,
+          "note": "成都王司马颖叱责贾谧，谧怒诉于贾后，遂出颖为平北将军镇守邺城。"
+        },
+        {
+          "id": "patch_v083_b02_changan",
+          "label": "河间王颙出镇关中",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 42,
+          "note": "朝廷以河间王司马颙为镇西将军镇守关中，由是颖、颙各据方镇。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "邺",
+          "label": "贾后出颖镇守邺"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "河间王颙出镇关"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "平阳",
+          "toPlace": "洛阳",
+          "label": "韦忠辞辟不附贼"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["河间王司马为镇西将军", "河间王司马颙为镇西将军"],
+        ["司马看轻财物", "司马颙看轻财物"],
+        ["皇后贾氏yínnn乱暴虐", "皇后贾氏淫乱暴虐"],
+        ["裴与贾模", "裴頠与贾模"],
+        ["裴说：“确实如你们所说", "裴頠说：“确实如你们所说"],
+        ["裴从早到晚地劝说", "裴頠从早到晚地劝说"],
+        ["任命裴为尚书仆射。裴虽然是皇后贾氏的亲属", "任命裴頠为尚书仆射。裴頠虽然是皇后贾氏的亲属"],
+        ["让裴独掌门下事要职。裴上书惠帝", "让裴頠独掌门下事要职。裴頠上书惠帝"],
+        ["有人对裴说", "有人对裴頠说"],
+        ["裴感慨了好久", "裴頠感慨了好久"],
+        ["就问左右随从说：“ 这叫的东西", "就问左右随从说：“这叫的东西"],
+        ["裴上奏表说", "裴頠上奏表说"],
+        ["就罢免了太常荀，", "就罢免了太常荀㝢，"],
+        ["裴向张华推荐", "裴頠向张华推荐"],
+        ["裴贪得无厌", "裴頠贪得无厌"],
+        ["裴几次都有心推举我", "裴頠几次都有心推举我"]
+      ]
+    },
+    "tj_v083_b03": {
+      "eraLabel": "晋惠帝元康九年",
+      "title": "郭槐临终嘱贾后善待太子、刘卞谋泄饮药死与贾后构陷废太子遹幽金墉",
+      "shortTitle": "构陷废太子遹",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "陈留", "resolvedCoord": [114.55, 34.72], "status": "verified" },
+        { "name": "东平", "resolvedCoord": [116.57, 35.93], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b03_luoyang",
+          "label": "式乾殿构陷废遹",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "十二月贾后诱饮太子司马遹大醉，令潘岳草逆书迫遹抄录，壬戌大会式乾殿废为庶人，幽于金墉城，杀谢淑媛、蒋俊。"
+        },
+        {
+          "id": "patch_v083_b03_changan",
+          "label": "刘卞外迁雍州死",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 38,
+          "note": "东宫左卫率刘卞尝密询张华图废贾后，语泄被迁雍州刺史，遂饮药而死。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "东平",
+          "toPlace": "洛阳",
+          "label": "刘卞入洛领卫率"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "外迁刘卞为雍州"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "陈留",
+          "toPlace": "洛阳",
+          "label": "江统五事谏东宫"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["因为皇后贾氏没有孩子， 经常劝皇后", "因为皇后贾氏没有孩子，经常劝皇后"],
+        ["把针放在杜锡经常坐 的毡子中", "把针放在杜锡经常坐的毡子中"],
+        ["太子的大儿子司马生病", "太子的大儿子司马虨生病"],
+        ["司马病重", "司马虨病重"],
+        ["惠帝说：“司马的信这样大逆不道", "惠帝说：“司马遹的信这样大逆不道"],
+        ["裴认为应当先检验检查", "裴頠认为应当先检验检查"],
+        ["也没有敢说不一样的 。", "也没有敢说不一样的。"],
+        ["还有司马、司马臧、司马尚", "还有司马虨、司马臧、司马尚"],
+        ["以及具有保林身分的司马之母蒋俊", "以及具有保林身分的司马虨之母蒋俊"]
+      ]
+    },
+    "tj_v083_b04": {
+      "eraLabel": "晋惠帝永康元年",
+      "title": "永康改元、阎缵舆棺谏、幽太子遹于许昌与孙秀反间贾后杀遹",
+      "shortTitle": "幽杀故太子遹",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "尉氏", "resolvedCoord": [114.19, 34.41], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "广陵", "resolvedCoord": [119.41, 32.41], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b04_luoyang",
+          "label": "孙秀行反间缓期",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "司马雅、许超欲藉赵王伦废后复太子，孙秀反劝伦缓期行反间，激贾后先害太子以图得志。"
+        },
+        {
+          "id": "patch_v083_b04_xuchang",
+          "label": "故太子遹遇害许",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "许昌",
+          "radiusKm": 42,
+          "note": "贾后遣东武公澹幽遹于许昌宫；三月癸未使黄门孙虑逼药不从，以药杵椎杀之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "许昌",
+          "label": "澹押遹幽许昌宫"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "阎缵舆棺诣阙谏"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "尉氏",
+          "label": "尉氏雨血洛中惊"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["现在司马接受惩罚时", "现在司马遹接受惩罚时"],
+        ["命令持书御史张振", "命令持书御史刘振"],
+        ["皇孙司马死去。", "皇孙司马虨死去。"],
+        ["因为张华、裴只图安稳", "因为张华、裴頠只图安稳"],
+        ["性情贪楚冒失", "性情贪婪冒失"],
+        ["太 子的废黜", "太子的废黜"],
+        ["一定不能真正感激您 ，如果出现一点小事", "一定不能真正感激您，如果出现一点小事"]
+      ]
+    },
+    "tj_v083_b05": {
+      "eraLabel": "晋惠帝永康元年",
+      "title": "司马伦孙秀矫诏废贾后诛贾谧、杀张华裴頠专政与迎丧追复太子",
+      "shortTitle": "伦秀政变·诛华頠",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "平阳", "resolvedCoord": [111.521, 36.081], "status": "verified" },
+        { "name": "荥阳", "resolvedCoord": [113.38, 34.79], "status": "verified" },
+        { "name": "东平", "resolvedCoord": [116.57, 35.93], "status": "verified" },
+        { "name": "汝阴", "resolvedCoord": [115.81, 32.89], "status": "verified" },
+        { "name": "济阳", "resolvedCoord": [115.1, 34.92], "status": "verified" },
+        { "name": "临淮", "resolvedCoord": [118.42, 33.15], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b05_luoyang",
+          "label": "伦秀矫诏专相府",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 46,
+          "note": "四月癸巳司马伦、孙秀矫诏入宫斩贾谧，废贾后送金墉，杀张华、裴頠、解系等并夷三族，伦自为相国专政。"
+        },
+        {
+          "id": "patch_v083_b05_xuchang",
+          "label": "和郁迎太子丧还",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "许昌",
+          "radiusKm": 38,
+          "note": "诏追复故太子遹位号，使尚书和郁帅东宫官属迎太子丧于许昌。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "许昌",
+          "toPlace": "洛阳",
+          "label": "迎愍怀太子灵柩"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "平阳",
+          "toPlace": "洛阳",
+          "label": "伦逼李重任长史"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "荥阳",
+          "toPlace": "洛阳",
+          "label": "荀组入相府任官"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["告诉了右卫飞督闾和", "告诉了右卫佽飞督闾和"],
+        ["派翊军校尉齐王司马带领一百兵士", "派翊军校尉齐王司马冏带领一百兵士"],
+        ["贾皇后看到齐王司马，吃惊地问", "贾皇后看到齐王司马冏，吃惊地问"],
+        ["司马说：“有诏令要逮捕您。”", "司马冏说：“有诏令要逮捕您。”"],
+        ["贾皇后问司马说：“图谋起事的是谁？”司马说：“梁王和赵王。”", "贾皇后问司马冏说：“图谋起事的是谁？”司马冏说：“梁王和赵王。”"],
+        ["就把张华、裴、解系、解结等人", "就把张华、裴頠、解系、解结等人"],
+        ["因是张华、裴等人的亲戚党羽", "因是张华、裴頠等人的亲戚党羽"],
+        ["让他的长子散骑常侍司马任冗从仆射", "让他的长子散骑常侍司马荂任冗从仆射"],
+        ["诏令恢复已故太子司马的爵位封号", "诏令恢复已故太子司马遹的爵位封号"],
+        ["追封司马的儿子司马为南阳王，封司马的弟弟司马臧为临淮王", "追封司马遹的儿子司马虨为南阳王，封司马虨的弟弟司马臧为临淮王"],
+        ["荀崧是荀的五世孙", "荀崧是荀彧的五世孙"],
+        ["[8]丁酉（初七），任命梁王司马肜为太宰，左光禄大夫何劭为司徒，右光禄大夫刘为司空。", "[8]丁酉日（初七），朝廷改任梁王司马肜担任太宰，左光禄大夫何劭出任司徒，右光禄大夫刘寔出任司空。"]
+      ]
+    },
+    "tj_v083_b06": {
+      "eraLabel": "晋惠帝永康元年",
+      "title": "伦赐贾后死、立皇太孙臧、淮南王允围相府败死与潘岳石崇族诛",
+      "shortTitle": "赐贾后死·淮南败",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "淮南", "resolvedCoord": [117.0, 32.63], "status": "verified" },
+        { "name": "临海", "resolvedCoord": [121.13, 28.85], "status": "verified" },
+        { "name": "清河", "resolvedCoord": [115.67, 37.07], "status": "verified" },
+        { "name": "汝阴", "resolvedCoord": [115.81, 32.89], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b06_luoyang",
+          "label": "承华门讨伦败死",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 46,
+          "note": "四月己亥伦赐贾后死于金墉；五月立太孙臧；八月夺淮南王允兵权，允率七百人围相府，遭伏胤持空版白虎幡诈杀，潘岳、石崇、欧阳建皆族诛。"
+        },
+        {
+          "id": "patch_v083_b06_huainan",
+          "label": "淮南国兵夷灭殆",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "淮南",
+          "radiusKm": 38,
+          "note": "淮南王允战死，二子郁、迪遇害，坐允夷灭者数千人，弟吴王晏贬宾徒县王。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "淮南",
+          "toPlace": "洛阳",
+          "label": "淮南王率国兵讨伦"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "临海",
+          "label": "立临海王臧为太孙"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "汝阴",
+          "label": "汝阴王虔诈斩允"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["废黜太子司马时", "废黜太子司马遹时"],
+        ["五月，已巳（初九），惠帝诏令临海王司马臧为皇太孙，让太子司马妃王氏回宫", "五月己巳（初九），惠帝诏立临海王司马臧为皇太孙，召还故太子司马遹妃王氏回宫"],
+        ["定谧号，称愍怀", "定谥号，称愍怀"],
+        ["[14]中护军淮 南王司马允", "[14]中护军淮南王司马允"],
+        ["大声呼喊：赵王司马伦造反", "大声呼喊：“赵王司马伦造反"],
+        ["于是包围了司马允的相府。", "于是包围了司马伦的相府。"]
+      ]
+    },
+    "tj_v083_b07": {
+      "eraLabel": "晋惠帝永康元年",
+      "title": "齐王冏出镇许昌、司马伦加九锡增府兵与孙秀立羊皇后",
+      "shortTitle": "齐王镇许·伦加九锡",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "泰山", "resolvedCoord": [117.101, 36.256], "status": "verified" },
+        { "name": "乐安", "resolvedCoord": [118.18, 37.06], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b07_luoyang",
+          "label": "司马伦加九锡僭",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "孙秀排斥刘颂而加司马伦九锡，增相府兵至三万余人，十一月又因孙旂之故立羊玄之女为皇后，逼近篡位。"
+        },
+        {
+          "id": "patch_v083_b07_xuchang",
+          "label": "齐王冏出镇许昌",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "许昌",
+          "radiusKm": 42,
+          "note": "齐王司马冏因功仅迁游击将军而怀怨，孙秀惮其在内，出为平东将军镇许昌，伏日后起兵讨伦之机。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "许昌",
+          "label": "孙秀出齐王冏镇许"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "泰山",
+          "toPlace": "洛阳",
+          "label": "泰山羊氏入主中宫"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "乐安",
+          "toPlace": "洛阳",
+          "label": "孙旂援孙秀立外孙"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["齐王司马因功升任游击将军，司马内心不满，有怨恨的表情，孙秀察觉到这种情况，又对司马在都城内感到惧怕，就让司马出任平东将军", "齐王司马冏因功升任游击将军，司马冏内心不满，有怨恨的表情，孙秀察觉到这种情况，又对司马冏在都城内感到惧怕，就让司马冏出任平东将军"],
+        ["杀张华、裴已经造成不良影响", "杀张华、裴頠已经造成不良影响"],
+        ["司马伦的儿子司马为抚军将军", "司马伦的儿子司马荂为抚军将军"],
+        ["司马翊为侍中", "司马诩为侍中"],
+        ["外祖父平南将军乐安人孙，与孙秀要好", "外祖父平南将军乐安人孙旂，与孙秀要好"]
+      ]
+    },
+    "tj_v083_b08": {
+      "eraLabel": "晋惠帝永康元年",
+      "title": "赵廞惧征据蜀杀耿滕陈总、自称益州牧与李庠率四千骑归廞",
+      "shortTitle": "赵廞据蜀·李庠归附",
+      "places": [
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "南安", "resolvedCoord": [103.75, 29.55], "status": "verified" },
+        { "name": "江阳", "resolvedCoord": [105.44, 28.89], "status": "verified" },
+        { "name": "犍为", "resolvedCoord": [104.64, 28.77], "status": "verified" },
+        { "name": "巴西", "resolvedCoord": [105.96, 31.58], "status": "verified" },
+        { "name": "天水", "resolvedCoord": [105.72, 34.58], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v083_b08_chengdu",
+          "label": "赵廞据蜀杀耿滕",
+          "fromFaction": "西晋",
+          "toFaction": "赵廞",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 46,
+          "note": "赵廞本贾后姻亲，闻征大长秋而惧，乃赈流民、厚结李特兄弟，杀新任益州刺史耿滕于西门，自称益州牧据蜀。"
+        },
+        {
+          "id": "patch_v083_b08_nanan",
+          "label": "鱼涪津杀陈总军",
+          "fromFaction": "西晋",
+          "toFaction": "赵廞",
+          "tint": "#8c6239",
+          "mode": "halo",
+          "centerPlace": "南安",
+          "radiusKm": 40,
+          "note": "赵廞遣兵逆西夷校尉陈总，总至江阳不从赵模急进之谏，于南安鱼涪津兵溃被杀。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "江阳",
+          "toPlace": "南安",
+          "label": "陈总赴援鱼涪津"
+        },
+        {
+          "faction": "赵廞",
+          "tint": "#8c6239",
+          "fromPlace": "成都",
+          "toPlace": "南安",
+          "label": "廞军逆击杀陈总"
+        },
+        {
+          "faction": "巴氐",
+          "tint": "#8c6239",
+          "fromPlace": "天水",
+          "toPlace": "成都",
+          "label": "李庠率六郡流民"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "成都",
+          "label": "征赵廞任耿滕"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["益州刺史赵为大长秋", "益州刺史赵廞为大长秋"],
+        ["赵是贾皇后的姻亲", "赵廞是贾皇后的姻亲"],
+        ["与赵同郡，赵对待他们", "与赵廞同郡，赵廞对待他们"],
+        ["凭仗着赵的权势", "凭仗着赵廞的权势"],
+        ["赵听说后非常憎恨耿滕", "赵廞听说后非常憎恨耿滕"],
+        ["赵仍留在太城", "赵廞仍留在太城"],
+        ["赵派兵阻挡他", "赵廞派兵阻挡他"],
+        ["去面见赵，请求索要耿滕的遗体。赵赞赏他的义气", "去面见赵廞，请求索要耿滕的遗体。赵廞赞赏他的义气"],
+        ["赵又派兵阻拦西夷校尉陈总", "赵廞又派兵阻拦西夷校尉陈总"],
+        ["听到赵怀有谋反的心思", "听到赵廞怀有谋反的心思"],
+        ["已经碰到了赵的兵马", "已经碰到了赵廞的兵马"],
+        ["如果打败赵的州军", "如果打败赵廞的州军"],
+        ["益州刺史赵痛恨耿滕，所以才杀他，赵与我又没有仇怨", "益州刺史赵廞痛恨耿滕，所以才杀他，赵廞与我又没有仇怨"],
+        ["与赵的州兵格杀交战，赵的兵杀死赵模", "与赵廞的州兵格杀交战，赵廞的兵杀死赵模"],
+        ["赵自封为大都督", "赵廞自封为大都督"],
+        ["没有敢不听从赵的。", "没有敢不听从赵廞的。"],
+        ["归服赵。赵任命李庠", "归服赵廞。赵廞任命李庠"],
+        ["氐人符成", "氐人苻成"]
+      ]
+    }
+  }
+}

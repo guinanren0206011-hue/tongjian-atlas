@@ -1,0 +1,957 @@
+{
+  "volume": 85,
+  "title": "晋纪七",
+  "beatSplits": [
+    {
+      "id": "tj_v085_b01",
+      "year": 303,
+      "eraLabel": "晋惠帝太安二年",
+      "paraRange": [0, 5],
+      "trRange": [0, 5]
+    },
+    {
+      "id": "tj_v085_b02",
+      "year": 303,
+      "eraLabel": "晋惠帝太安二年",
+      "paraRange": [5, 11],
+      "trRange": [5, 11]
+    },
+    {
+      "id": "tj_v085_b03",
+      "year": 303,
+      "eraLabel": "晋惠帝太安二年",
+      "paraRange": [11, 17],
+      "trRange": [11, 17]
+    },
+    {
+      "id": "tj_v085_b04",
+      "year": 303,
+      "eraLabel": "晋惠帝太安二年",
+      "paraRange": [17, 26],
+      "trRange": [17, 26]
+    },
+    {
+      "id": "tj_v085_b05",
+      "year": 303,
+      "eraLabel": "晋惠帝太安二年",
+      "paraRange": [26, 32],
+      "trRange": [26, 32]
+    },
+    {
+      "id": "tj_v085_b06",
+      "year": 304,
+      "eraLabel": "晋惠帝永兴元年",
+      "paraRange": [0, 8],
+      "trRange": [0, 8]
+    },
+    {
+      "id": "tj_v085_b07",
+      "year": 304,
+      "eraLabel": "晋惠帝永兴元年",
+      "paraRange": [8, 17],
+      "trRange": [8, 17]
+    },
+    {
+      "id": "tj_v085_b08",
+      "year": 304,
+      "eraLabel": "晋惠帝永兴元年",
+      "paraRange": [17, 26],
+      "trRange": [17, 26]
+    },
+    {
+      "id": "tj_v085_b09",
+      "year": 304,
+      "eraLabel": "晋惠帝永兴元年",
+      "paraRange": [26, 37],
+      "trRange": [26, 37]
+    }
+  ],
+  "annals": {
+    "tj_v085_b01": {
+      "eraLabel": "晋惠帝太安二年",
+      "title": "李特入少城建元旋败死、李流保赤祖欲降与李雄袭破孙阜",
+      "shortTitle": "李特败死·雄袭孙阜",
+      "places": [
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "绵竹", "resolvedCoord": [104.22, 31.34], "status": "verified" },
+        { "name": "梓潼", "resolvedCoord": [105.16, 31.64], "status": "verified" },
+        { "name": "垫江", "resolvedCoord": [106.27, 29.99], "status": "verified" },
+        { "name": "涪陵", "resolvedCoord": [107.39, 29.7], "status": "verified" },
+        { "name": "建平", "resolvedCoord": [109.88, 31.08], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b01_chengdu",
+          "label": "李特据少城败死",
+          "fromFaction": "西晋",
+          "toFaction": "成汉",
+          "tint": "#4d7a64",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 44,
+          "note": "正月李特破少城改元建初，分流民就食诸坞；二月罗尚与诸坞内外夹击，斩特焚尸传首洛阳。"
+        },
+        {
+          "id": "patch_v085_b01_mianzhu",
+          "label": "李流李雄保赤祖",
+          "fromFaction": "西晋",
+          "toFaction": "成汉",
+          "tint": "#4d7a64",
+          "mode": "halo",
+          "centerPlace": "绵竹",
+          "radiusKm": 40,
+          "note": "李特死后，李流、李荡、李雄收余众还保绵竹东之赤祖，击退罗尚军；流惧欲降，雄与李离力谋再起。"
+        },
+        {
+          "id": "patch_v085_b01_dianjiang",
+          "label": "宗岱卒于垫江军退",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "垫江",
+          "radiusKm": 40,
+          "note": "五月李雄与李离袭破孙阜前锋军，适荆州刺史宗岱卒于垫江，晋荆州水军遂退。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "荆州",
+          "toPlace": "建平",
+          "label": "宗岱孙阜水军西援"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建平",
+          "toPlace": "垫江",
+          "label": "晋水军溯江逼蜀"
+        },
+        {
+          "faction": "成汉",
+          "tint": "#4d7a64",
+          "fromPlace": "梓潼",
+          "toPlace": "绵竹",
+          "label": "李离驰还合雄袭敌"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "刘沈赴蜀为颙所留"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["司马上官去信说", "司马上官惇去信说"],
+        ["抓获硕、任臧撤退到涪陵驻扎。", "抓获寋硕，任臧撤退到涪陵驻扎。"],
+        ["河间王司马把刘沈留下来作军师，派席代替他。", "河间王司马颙把刘沈留下来作军师，派席𨘏代替他。"]
+      ]
+    },
+    "tj_v085_b02": {
+      "eraLabel": "晋惠帝太安二年",
+      "title": "义阳蛮张昌据江夏反杀新野王歆、刘弘督荆州与李雄取郫城",
+      "shortTitle": "张昌反荆·李雄取郫",
+      "places": [
+        { "name": "江夏", "resolvedCoord": [114.27, 30.58], "status": "verified" },
+        { "name": "武昌", "resolvedCoord": [114.891, 30.391], "status": "verified" },
+        { "name": "樊城", "resolvedCoord": [112.14, 32.06], "status": "verified" },
+        { "name": "新野", "resolvedCoord": [112.36, 32.52], "status": "verified" },
+        { "name": "宛", "resolvedCoord": [112.531, 33.001], "status": "verified" },
+        { "name": "汝南", "resolvedCoord": [114.63, 32.96], "status": "verified" },
+        { "name": "梁", "resolvedCoord": [115.65, 34.42], "status": "verified" },
+        { "name": "蓝田", "resolvedCoord": [109.32, 34.15], "status": "verified" },
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "汶山", "resolvedCoord": [103.85, 31.68], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b02_jiangxia",
+          "label": "张昌据江夏建神凤",
+          "fromFaction": "西晋",
+          "toFaction": "张昌",
+          "tint": "#9a3b3b",
+          "mode": "halo",
+          "centerPlace": "江夏",
+          "radiusKm": 46,
+          "note": "义阳蛮张昌因壬午兵之扰聚流民于安陆石岩山，遂据江夏，立刘尼为天子，建元神凤。"
+        },
+        {
+          "id": "patch_v085_b02_fancheng",
+          "label": "樊城杀歆并围宛城",
+          "fromFaction": "西晋",
+          "toFaction": "张昌",
+          "tint": "#9a3b3b",
+          "mode": "halo",
+          "centerPlace": "樊城",
+          "radiusKm": 42,
+          "note": "张昌军破新野庄王司马歆于樊城，继而合军围宛，败赵骧、杀羊伊，迫刘弘退屯梁县。"
+        },
+        {
+          "id": "patch_v085_b02_chengdu",
+          "label": "雄破汶山进取郫城",
+          "fromFaction": "西晋",
+          "toFaction": "成汉",
+          "tint": "#4d7a64",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 44,
+          "note": "李雄杀汶山太守陈图取郫城，李流徙屯郫，得青城山范长生资粮而复振。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "江夏",
+          "toPlace": "武昌",
+          "label": "太守弓钦败奔武昌"
+        },
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "江夏",
+          "toPlace": "樊城",
+          "label": "昌军北上破杀晋歆"
+        },
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "樊城",
+          "toPlace": "宛",
+          "label": "并军围宛杀羊伊"
+        },
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "江夏",
+          "toPlace": "汝南",
+          "label": "黄林趋豫州为乔却"
+        },
+        {
+          "faction": "成汉",
+          "tint": "#4d7a64",
+          "fromPlace": "汶山",
+          "toPlace": "成都",
+          "label": "雄流南略郫城资粮"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["河间王司马派雍州刺史刘沈", "河间王司马颙派雍州刺史刘沈"],
+        ["司马不听从诏令，刘沈带领州兵到蓝田，司马又强行剥夺了他的部众。", "司马颙不听从诏令，刘沈带领州兵到蓝田，司马颙又强行剥夺了他的部众。"],
+        ["司马歆与齐王司马要好，司马失败了", "司马歆与齐王司马冏要好，司马冏失败了"],
+        ["这时长沙王司马已经和司马颖产生了怨隙", "这时长沙王司马乂已经和司马颖产生了怨隙"],
+        ["平西参军涪陵人徐对罗尚说：“我请求担任汶山太守，邀请联合范长生，相与共同讨伐李流。罗尚不允许。徐一生气，出去投降了李流，李流让徐担任安西将军。徐劝说范长生", "平西参军涪陵人徐轝对罗尚说：“我请求担任汶山太守，邀请联合范长生，相与共同讨伐李流。”罗尚不允许。徐轝一生气，出去投降了李流，李流让徐轝担任安西将军。徐轝劝说范长生"]
+      ]
+    },
+    "tj_v085_b03": {
+      "eraLabel": "晋惠帝太安二年",
+      "title": "石冰连陷扬江二州、陶侃破张昌与刘弘定荆、河间成都起兵讨乂",
+      "shortTitle": "石冰陷江扬·颙颖讨乂",
+      "places": [
+        { "name": "扬州", "resolvedCoord": [117.28, 31.25], "status": "verified" },
+        { "name": "豫章", "resolvedCoord": [115.891, 28.681], "status": "verified" },
+        { "name": "临淮", "resolvedCoord": [118.42, 33.15], "status": "verified" },
+        { "name": "江夏", "resolvedCoord": [114.27, 30.58], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" },
+        { "name": "长沙", "resolvedCoord": [112.941, 28.231], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "秦州", "resolvedCoord": [105.721, 34.581], "status": "verified" },
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b03_yangzhou",
+          "label": "石冰席卷扬江徐",
+          "fromFaction": "西晋",
+          "toFaction": "张昌",
+          "tint": "#9a3b3b",
+          "mode": "halo",
+          "centerPlace": "扬州",
+          "radiusKm": 48,
+          "note": "张昌党石冰破扬州及江州，别将陈贞陷武陵、零陵、豫章、武昌、长沙，封云起临淮寇徐州应之。"
+        },
+        {
+          "id": "patch_v085_b03_jingzhou",
+          "label": "陶侃破昌弘定荆",
+          "fromFaction": "张昌",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "荆州",
+          "radiusKm": 46,
+          "note": "刘弘遣陶侃等破张昌于竟陵，复讨斩擅代之张奕，表皮初守襄阳、劝农桑，荆部遂安。"
+        },
+        {
+          "id": "patch_v085_b03_luoyang",
+          "label": "乂诛李含御二王",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "长沙王乂收杀李含、冯荪、卞粹；八月河间王颙、成都王颖共表请诛羊玄之、皇甫商，起兵讨乂。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "江夏",
+          "toPlace": "扬州",
+          "label": "石冰东破扬州诸郡"
+        },
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "扬州",
+          "toPlace": "豫章",
+          "label": "陈贞等连陷江州地"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "荆州",
+          "toPlace": "江夏",
+          "label": "陶侃追破昌于竟陵"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "颙闻含死起兵东向"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "邺",
+          "toPlace": "洛阳",
+          "label": "颖违谏合颙攻京师"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["[4]当初，李含以为长沙王司马力量微弱，一定会被齐王司马杀掉，所以想借讨伐司马罪行为名，废黜惠帝，拥立大将军司马颖，让河间王司马任宰相，这样自己便得以执掌大权。但不久司马却被司马杀掉，司马颖、司马仍然镇守藩地，不像自己所谋划的那样。此后，司马颖居功自傲，朝政各方面荒废松弛，比司马时还要严重，司马颖尤其不能忍受司马在禁城之内，使自己不能随心所欲，打算除掉司马。当时皇甫商又重新任司马的参军，皇甫商的哥哥皇甫重担任秦州刺史。李含对司马说：“皇甫商被司马任用，皇甫重终究不会被别人所用，应该尽快除掉。可以表奏建议把皇甫重提升到朝廷中任职，趁他经过长安时把他抓住。”皇甫重知道了李含的阴谋，向尚书公布檄文，纠集陇上军队讨伐李含。司马因军队刚刚稍事休息，就派使者带诏书命令皇甫重取消这次军事行动，并征调李含去担任河南尹。李含接受征调而皇甫重却不服从诏令，司马派金城太守游楷、陇西太守韩稚等人联合四个郡的军队去攻打皇甫重。司马又秘密派遣李含与侍中冯荪、中书令卞粹谋杀司马，皇甫商得知后告诉司马，拘捕并杀掉了李含、冯荪、卞粹。", "[4]当初，李含以为长沙王司马乂力量微弱，一定会被齐王司马冏杀掉，所以想借讨伐司马冏罪行为名，废黜惠帝，拥立大将军司马颖，让河间王司马颙任宰相，这样自己便得以执掌大权。但不久司马冏却被司马乂杀掉，司马颖、司马颙仍然镇守藩地，不像自己所谋划的那样。此后，司马颖居功自傲，朝政各方面荒废松弛，比司马冏时还要严重，司马颖尤其不能忍受司马乂在禁城之内，使自己不能随心所欲，打算除掉司马乂。当时皇甫商又重新任司马乂的参军，皇甫商的哥哥皇甫重担任秦州刺史。李含对司马颙说：“皇甫商被司马乂任用，皇甫重终究不会被别人所用，应该尽快除掉。可以表奏建议把皇甫重提升到朝廷中任职，趁他经过长安时把他抓住。”皇甫重知道了李含的阴谋，向尚书公布檄文，纠集陇上军队讨伐李含。司马乂因军队刚刚稍事休息，就派使者带诏书命令皇甫重取消这次军事行动，并征调李含去担任河南尹。李含接受征调而皇甫重却不服从诏令，司马颙派金城太守游楷、陇西太守韩稚等人联合四个郡的军队去攻打皇甫重。司马颙又秘密派遣李含与侍中冯荪、中书令卞粹谋杀司马乂，皇甫商得知后告诉司马乂，拘捕并杀掉了李含、冯荪、卞粹。"],
+        ["张昌逃窜到下山", "张昌逃窜到下儁山"],
+        ["豫章国郎中令杨把陶侃推荐给顾荣", "豫章国郎中令杨晫把陶侃推荐给顾荣"],
+        ["征南将军范阳王司马派前长水校尉张奕统领荆州", "征南将军范阳王司马虓派前长水校尉张奕统领荆州"],
+        ["[6]河间王司马听说李含等人已被杀死，当即起兵征讨长沙王司马。", "[6]河间王司马颙听说李含等人已被杀死，当即起兵征讨长沙王司马乂。"],
+        ["因而想与司马共同攻打司马。", "因而想与司马颙共同攻打司马乂。"],
+        ["八月，司马、司马颖共同上奏表：“司马论评功劳不公平，与右仆射羊玄之、左将军皇甫商独揽朝政大权，杀害忠良之人。请诛杀羊玄之、皇甫商，遣送司马回他的封国。”惠帝下诏说：“司马如果敢于兴兵，矛头指向京都帝辇，我将亲自率领六军诛讨为奸叛乱的人。任用司马为太尉、都督中外诸军事以抵御他们。”", "八月，司马颙、司马颖共同上奏表：“司马乂论评功劳不公平，与右仆射羊玄之、左将军皇甫商独揽朝政大权，杀害忠良之人。请诛杀羊玄之、皇甫商，遣送司马乂回他的封国。”惠帝下诏说：“司马颙如果敢于兴兵，矛头指向京都帝辇，我将亲自率领六军诛讨为奸叛乱的人。任用司马乂为太尉、都督中外诸军事以抵御他们。”"]
+      ]
+    },
+    "tj_v085_b04": {
+      "eraLabel": "晋惠帝太安二年",
+      "title": "张方陆机兵逼洛阳、陆机建春门败死于孟玖谗与祖逖策召刘沈袭长安",
+      "shortTitle": "陆机败死·洛阳苦战",
+      "places": [
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "函谷关", "resolvedCoord": [110.92, 34.64], "status": "verified" },
+        { "name": "宜阳", "resolvedCoord": [112.1, 34.52], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "朝歌", "resolvedCoord": [114.2, 35.61], "status": "verified" },
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "河内", "resolvedCoord": [113.24, 35.22], "status": "verified" },
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "犍为", "resolvedCoord": [104.64, 28.77], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b04_luoyang",
+          "label": "洛阳血战米石万钱",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 48,
+          "note": "十月太尉乂奉帝大破陆机于建春门、七里涧；十一月张方筑垒决千金堨，京师穷踧，米石万钱，乂纳祖逖策诏刘沈袭长安。"
+        },
+        {
+          "id": "patch_v085_b04_ye",
+          "label": "孟玖谗杀二陆孙拯",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 42,
+          "note": "陆机既败，宦人孟玖弟超轻进败没，玖与牵秀共谮机反，司马颖杀机及弟云、耽并夷孙拯三族。"
+        },
+        {
+          "id": "patch_v085_b04_chengdu",
+          "label": "李流卒雄袭入少城",
+          "fromFaction": "西晋",
+          "toFaction": "成汉",
+          "tint": "#4d7a64",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 44,
+          "note": "李流临终托军于李雄；雄诱杀罗尚偏师于郫，乘胜夜入少城，李骧攻犍为断尚运道。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "函谷关",
+          "toPlace": "宜阳",
+          "label": "张方七万破皇甫商"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "宜阳",
+          "toPlace": "洛阳",
+          "label": "方逼七里决千金堨"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "朝歌",
+          "toPlace": "洛阳",
+          "label": "陆机廿万南向建春"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "祖逖建策诏沈西袭"
+        },
+        {
+          "faction": "成汉",
+          "tint": "#4d7a64",
+          "fromPlace": "成都",
+          "toPlace": "犍为",
+          "label": "李骧断尚运道杀恢"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["司马让张方任都督", "司马颙让张方任都督"],
+        ["太尉司马派皇甫商", "太尉司马乂派皇甫商"],
+        ["宣布大敕。", "宣布大赦。"],
+        ["太尉司马尊奉帝命与陆机在建春门战斗。司马的司马王瑚", "太尉司马乂尊奉帝命与陆机在建春门战斗。司马乂的司马王瑚"],
+        ["太尉司马侍奉惠帝攻打张方", "太尉司马乂侍奉惠帝攻打张方"],
+        ["司马取胜后", "司马乂取胜后"],
+        ["朝廷讨论认为司马、司马颖是兄弟", "朝廷讨论认为司马乂、司马颖是兄弟"],
+        ["让司马颖与司马平分秋色", "让司马颖与司马乂平分秋色"],
+        ["司马又给司马颖去信", "司马乂又给司马颖去信"],
+        ["司马不同意。", "司马乂不同意。"],
+        ["对司马说：“刘沈忠诚正义果断坚毅，雍州的兵力足以对付河间王司马，应当启奏皇上给刘沈下诏书，派他出兵袭击司马。司马一旦窘迫紧急，一定要召回张方去救援自己，这是很好的计策。”司马采纳了。", "对司马乂说：“刘沈忠诚正义果断坚毅，雍州的兵力足以对付河间王司马颙，应当启奏皇上给刘沈下诏书，派他出兵袭击司马颙。司马颙一旦窘迫紧急，一定要召回张方去救援自己，这是很好的计策。”司马乂采纳了。"],
+        ["司马又派皇甫商秘密出行，拿着惠帝亲笔诏书，命令游楷等人放弃军事行动，命令皇甫重出兵讨伐司马。皇甫商秘密走到新平，遇到他的堂外甥，堂外甥一直憎恶皇甫商，就向司马告发，司马逮捕了皇甫商，并把他杀了。", "司马乂又派皇甫商秘密出行，拿着惠帝亲笔诏书，命令游楷等人放弃军事行动，命令皇甫重出兵讨伐司马颙。皇甫商秘密走到新平，遇到他的堂外甥，堂外甥一直憎恶皇甫商，就向司马颙告发，司马颙逮捕了皇甫商，并把他杀了。"]
+      ]
+    },
+    "tj_v085_b05": {
+      "eraLabel": "晋惠帝太安二年",
+      "title": "周玘陈敏起兵讨石冰、李雄入成都、王浚结鲜卑段氏与乐广对乂",
+      "shortTitle": "江东讨冰·李雄入蓉",
+      "places": [
+        { "name": "吴郡", "resolvedCoord": [120.621, 31.301], "status": "verified" },
+        { "name": "会稽", "resolvedCoord": [120.58, 30], "status": "verified" },
+        { "name": "寿春", "resolvedCoord": [116.781, 32.581], "status": "verified" },
+        { "name": "临淮", "resolvedCoord": [118.42, 33.15], "status": "verified" },
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "广汉", "resolvedCoord": [105.16, 31.64], "status": "verified" },
+        { "name": "宁州", "resolvedCoord": [103.79, 25.5], "status": "verified" },
+        { "name": "幽州", "resolvedCoord": [116.401, 39.901], "status": "verified" },
+        { "name": "辽西", "resolvedCoord": [119.55, 40.25], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b05_shouchun",
+          "label": "周玘陈敏起兵讨冰",
+          "fromFaction": "张昌",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 46,
+          "note": "十二月周玘、顾秘、贺循等起兵江东斩石冰将羌毒；冰趋寿春，广陵度支陈敏请督运兵击之。"
+        },
+        {
+          "id": "patch_v085_b05_chengdu",
+          "label": "李雄克成都就谷郪",
+          "fromFaction": "西晋",
+          "toFaction": "成汉",
+          "tint": "#4d7a64",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 46,
+          "note": "闰月罗尚粮尽夜走，牙门张罗降，李雄遂入成都，寻因军饥帅众就谷于郪，掘野芋食之。"
+        },
+        {
+          "id": "patch_v085_b05_liaoxi",
+          "label": "王浚结援鲜卑段氏",
+          "fromFaction": "段部鲜卑",
+          "toFaction": "段部鲜卑",
+          "tint": "#736858",
+          "mode": "halo",
+          "centerPlace": "辽西",
+          "radiusKm": 44,
+          "note": "幽州都督王浚以女分妻段务勿尘、素怒延，表封务勿尘为辽西公，为日后联兵讨颖张本。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "张昌",
+          "tint": "#9a3b3b",
+          "fromPlace": "临淮",
+          "toPlace": "寿春",
+          "label": "石冰自临淮趋寿春"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "会稽",
+          "toPlace": "吴郡",
+          "label": "江东强宗联兵讨冰"
+        },
+        {
+          "faction": "成汉",
+          "tint": "#4d7a64",
+          "fromPlace": "成都",
+          "toPlace": "广汉",
+          "label": "雄入成都就谷郪县"
+        },
+        {
+          "faction": "段部鲜卑",
+          "tint": "#736858",
+          "fromPlace": "幽州",
+          "toPlace": "辽西",
+          "label": "王浚表封段务勿尘"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["[9]十二月，议郎周、前南平内史长沙人王矩，在江东起兵讨伐石冰，推举前吴兴太守吴郡人顾秘任都督扬州九郡诸军事，向各州郡传布檄文，杀掉石冰所署的部将官吏。于是前侍御史贺循在会稽起兵，庐江内史广陵人华谭和丹阳人葛洪、甘卓都起兵响应顾秘。周是周处的儿子。贺循是贺的儿子。甘卓是甘宁的曾孙。", "[9]十二月，议郎周玘与原南平内史、长沙人王矩在江东起兵讨伐石冰，推举原吴兴太守、吴郡人顾秘担任都督扬州九郡诸军事，向各州郡发送讨伐檄文，处决了石冰任命的将领官吏。于是原侍御史贺循在会稽起兵，庐江内史、广陵人华谭以及丹阳人葛洪、甘卓也纷纷响应顾秘。周玘是周处的儿子，贺循是贺卲的儿子，甘卓是甘宁的曾孙。"],
+        ["抵抗周，周猛攻并杀了羌毒。", "抵抗周玘，周玘猛攻并杀了羌毒。"],
+        ["从牛水向东逃跑", "从牛鞞水向东逃跑"],
+        ["就率部众到县寻求给养", "就率部众到郪县寻求给养"],
+        ["李雄被判定犯了讨伐盗贼时裹足不前的罪过", "许雄被判定犯了讨伐盗贼时裹足不前的罪过"],
+        ["密报太尉司马。司马问乐广，乐广神色不动，慢条斯理地说：“乐广我难道用五个男子去换一个女儿吗？”司马对他仍然心存疑忌。", "密报太尉司马乂。司马乂问乐广，乐广神色不动，慢条斯理地说：“乐广我难道用五个男子去换一个女儿吗？”司马乂对他仍然心存疑忌。"]
+      ]
+    },
+    "tj_v085_b06": {
+      "eraLabel": "晋惠帝永兴元年",
+      "title": "越执长沙王乂而张方炙杀之、刘沈袭长安败死、陈敏周玘平石冰",
+      "shortTitle": "张方杀乂·刘沈死节",
+      "places": [
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "好畤", "resolvedCoord": [108.28, 34.53], "status": "verified" },
+        { "name": "郑", "resolvedCoord": [109.76, 34.51], "status": "verified" },
+        { "name": "江阳", "resolvedCoord": [105.44, 28.89], "status": "verified" },
+        { "name": "巴东", "resolvedCoord": [109.461, 31.021], "status": "verified" },
+        { "name": "建业", "resolvedCoord": [118.801, 32.061], "status": "verified" },
+        { "name": "徐州", "resolvedCoord": [117.24, 34.98], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b06_luoyang",
+          "label": "越废乂而方炙杀之",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 46,
+          "note": "正月东海王越夜收长沙王乂置金墉城，张方取乂炙杀之；颖为丞相还邺，留石超兵五万屯洛阳十二门。"
+        },
+        {
+          "id": "patch_v085_b06_changan",
+          "label": "刘沈袭长安孤军死",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 44,
+          "note": "雍州刺史刘沈渡渭连败河间王颙，先锋入长安门至颙帐下，因无后继败溃，南走被执死节。"
+        },
+        {
+          "id": "patch_v085_b06_jianye",
+          "label": "陈敏周玘平定扬徐",
+          "fromFaction": "张昌",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "建业",
+          "radiusKm": 46,
+          "note": "三月陈敏、周玘合攻石冰于建康，冰北走徐州投封云，张统斩冰及云以降，扬徐二州悉平。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "张方掠奴婢急驰西救"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "好畤",
+          "toPlace": "长安",
+          "label": "刘沈破夔精甲袭长安"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "建业",
+          "toPlace": "徐州",
+          "label": "石冰北走徐州投封云"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "巴东",
+          "toPlace": "江阳",
+          "label": "刘弘运米三万斛济尚"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "邺",
+          "toPlace": "洛阳",
+          "label": "颖拜丞相屯兵十二门"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["[2]长沙厉王司马多次", "[2]长沙厉王司马乂多次"],
+        ["战事紧张而司马对侍奉皇上的礼节", "战事紧张而司马乂对侍奉皇上的礼节"],
+        ["趁夜把司马拘捕送到另外的官署", "趁夜把司马乂拘捕送到另外的官署"],
+        ["下诏书罢免司马的官职", "下诏书罢免司马乂的官职"],
+        ["又谋划劫出司马来抗拒司马颖", "又谋划劫出司马乂来抗拒司马颖"],
+        ["想杀掉司马使大家断绝这个想法", "想杀掉司马乂使大家断绝这个想法"],
+        ["张方在金墉城带走司马，到军营后，把司马用火烧烤后杀了，连张方军中的兵士也为司马流泪。", "张方在金墉城带走司马乂，到军营后，把司马乂用火烧烤后杀了，连张方军中的兵士也为司马乂流泪。"],
+        ["河间王司马在郑县停兵驻扎", "河间王司马颙在郑县停兵驻扎"],
+        ["在好县迎战刘沈", "在好畤县迎战刘沈"],
+        ["虞夔的军队失败，司马恐惧不安", "虞夔的军队失败，司马颙恐惧不安"],
+        ["与司马交战，司马连连失败。", "与司马颙交战，司马颙连连失败。"],
+        ["直至司马的军帐前。", "直至司马颙的军帐前。"],
+        ["刘沈对司马说：", "刘沈对司马颙说："],
+        ["听后司马发怒", "听后司马颙发怒"],
+        ["司马抓住他而诘问", "司马颙抓住他而诘问"],
+        ["司马认为他壮烈", "司马颙认为他壮烈"],
+        ["于是与周在建康联合进攻石冰。", "于是与周玘在建康联合进攻石冰。"],
+        ["周、贺循都遣散部众回家", "周玘、贺循都遣散部众回家"]
+      ]
+    },
+    "tj_v085_b07": {
+      "eraLabel": "晋惠帝永兴元年",
+      "title": "颖为皇太弟、荡阴之战嵇绍殉节、王浚腾讨颖与王导佐司马睿逃归",
+      "shortTitle": "荡阴战败·嵇绍殉节",
+      "places": [
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "河内", "resolvedCoord": [113.24, 35.22], "status": "verified" },
+        { "name": "许昌", "resolvedCoord": [113.85, 34.04], "status": "verified" },
+        { "name": "下邳", "resolvedCoord": [117.95, 34.08], "status": "verified" },
+        { "name": "东海", "resolvedCoord": [118.35, 34.62], "status": "verified" },
+        { "name": "琅邪", "resolvedCoord": [119.92, 35.65], "status": "verified" },
+        { "name": "幽州", "resolvedCoord": [116.401, 39.901], "status": "verified" },
+        { "name": "并州", "resolvedCoord": [112.551, 37.871], "status": "verified" },
+        { "name": "鲜卑", "resolvedCoord": [119.8, 42.8], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b07_ye",
+          "label": "荡阴败绩帝入邺宫",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 48,
+          "note": "司马颖为皇太弟而僭侈；七月越奉帝北伐至安阳，己未石超掩至荡阴，嵇绍以身卫帝殉节，血溅御衣，帝入邺改元建武。"
+        },
+        {
+          "id": "patch_v085_b07_youzhou",
+          "label": "王浚杀演联兵讨颖",
+          "fromFaction": "段部鲜卑",
+          "toFaction": "西晋",
+          "tint": "#736858",
+          "mode": "halo",
+          "centerPlace": "幽州",
+          "radiusKm": 44,
+          "note": "颖密使幽州刺史和演图王浚，事泄，浚与审登约东嬴公腾围杀演，遂联鲜卑段务勿尘、乌桓羯朱讨颖。"
+        },
+        {
+          "id": "patch_v085_b07_luoyang",
+          "label": "张方入洛复废覃羊",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "上官巳纵横洛阳，张方奉颙命入洛逐巳及苗愿，复废太子覃与羊后；琅邪王睿亦听王导劝乘间逃归封国。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "邺",
+          "label": "越奉帝北伐败于荡阴"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "东海",
+          "label": "越败经下邳还东海"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "邺",
+          "toPlace": "琅邪",
+          "label": "司马睿脱险南归封国"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "张方东进遂镇洛阳"
+        },
+        {
+          "faction": "段部鲜卑",
+          "tint": "#736858",
+          "fromPlace": "鲜卑",
+          "toPlace": "幽州",
+          "label": "段氏乌桓会浚南征"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["河间大司马表奏请朝廷", "河间王司马颙表奏请朝廷"],
+        ["让司马担任太宰", "让司马颙担任太宰"],
+        ["前太傅刘担任太尉，刘声称年纪已老", "前太傅刘寔担任太尉，刘寔声称年纪已老"],
+        ["与右卫将军陈以及长沙王司马过去的部将", "与右卫将军陈眕以及长沙王司马乂过去的部将"],
+        ["陈率兵攻入云龙门", "陈眕率兵攻入云龙门"],
+        ["你有好马吗？“嵇绍神色严肃地说", "你有好马吗？”嵇绍神色严肃地说"],
+        ["陈的两个弟弟陈匡、陈规", "陈眕的两个弟弟陈匡、陈规"],
+        ["[7]陈、上官巳等人", "[7]陈眕、上官巳等人"],
+        ["徐州都督东平王司马不接纳", "徐州都督东平王司马楙不接纳"],
+        ["北军中候苟投奔范阳王司马，司马按照朝廷旨意让苟担任兖州刺史。", "北军中候苟晞投奔范阳王司马虓，司马虓按照朝廷旨意让苟晞担任兖州刺史。"],
+        ["伺 机杀他。", "伺机杀他。"],
+        ["当初，司民繇的哥哥", "当初，司马繇的哥哥"],
+        ["太宰司马派右将军", "太宰司马颙派右将军"]
+      ]
+    },
+    "tj_v085_b08": {
+      "eraLabel": "晋惠帝永兴元年",
+      "title": "刘渊归左国城称大单于、王浚司马腾破邺迎帝还洛与拓跋败渊",
+      "shortTitle": "刘渊起兵·浚腾破邺",
+      "places": [
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" },
+        { "name": "离石", "resolvedCoord": [111.15, 37.52], "status": "verified" },
+        { "name": "并州", "resolvedCoord": [112.551, 37.871], "status": "verified" },
+        { "name": "盛乐", "resolvedCoord": [111.77, 40.4], "status": "verified" },
+        { "name": "幽州", "resolvedCoord": [116.401, 39.901], "status": "verified" },
+        { "name": "常山", "resolvedCoord": [114.501, 37.071], "status": "verified" },
+        { "name": "朝歌", "resolvedCoord": [114.2, 35.61], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "温", "resolvedCoord": [113.02, 34.92], "status": "verified" },
+        { "name": "荆州", "resolvedCoord": [112.241, 30.331], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b08_lishi",
+          "label": "刘渊归离石称大单于",
+          "fromFaction": "西晋",
+          "toFaction": "汉赵",
+          "tint": "#9a3b3b",
+          "mode": "halo",
+          "centerPlace": "离石",
+          "radiusKm": 46,
+          "note": "刘渊辞邺还左国城，刘宣等奉为大单于，二旬有众五万，都离石，复为拓跋猗㐌兄弟破于西河。"
+        },
+        {
+          "id": "patch_v085_b08_ye",
+          "label": "浚腾破邺颖挟帝南奔",
+          "fromFaction": "西晋",
+          "toFaction": "段部鲜卑",
+          "tint": "#736858",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 46,
+          "note": "王浚、司马腾破王斌、败石超于平棘，兵逼邺城，颖众溃，与卢志奉帝御犊车狼狈南奔洛阳，浚入邺暴掠。"
+        },
+        {
+          "id": "patch_v085_b08_shengle",
+          "label": "拓跋猗㐌败渊盟汾东",
+          "fromFaction": "代国",
+          "toFaction": "代国",
+          "tint": "#5e7180",
+          "mode": "halo",
+          "centerPlace": "盛乐",
+          "radiusKm": 42,
+          "note": "东嬴公腾乞师于拓跋猗㐌，猗㐌合弟猗卢大破刘渊于西河，与腾盟于汾东而还。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "邺",
+          "toPlace": "离石",
+          "label": "渊归左国聚众五万"
+        },
+        {
+          "faction": "段部鲜卑",
+          "tint": "#736858",
+          "fromPlace": "幽州",
+          "toPlace": "常山",
+          "label": "祁弘破石超于平棘"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "邺",
+          "toPlace": "洛阳",
+          "label": "颖与帝乘犊车南奔"
+        },
+        {
+          "faction": "代国",
+          "tint": "#5e7180",
+          "fromPlace": "盛乐",
+          "toPlace": "并州",
+          "label": "猗㐌南下破渊盟汾东"
+        },
+        {
+          "faction": "段部鲜卑",
+          "tint": "#736858",
+          "fromPlace": "常山",
+          "toPlace": "朝歌",
+          "label": "羯朱追颖不及旋蓟"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["惠帝把鞋走丢子，", "惠帝把鞋走丢了，"],
+        ["东赢公向拓跋猗求兵攻打刘渊，拓跋猗与弟拓跋猗卢", "东嬴公司马腾向拓跋猗㐌求兵攻打刘渊，拓跋猗㐌与弟拓跋猗卢"]
+      ]
+    },
+    "tj_v085_b09": {
+      "eraLabel": "晋惠帝永兴元年",
+      "title": "李雄称成都王、刘渊建汉称王、张方劫帝迁长安与更立太弟炽",
+      "shortTitle": "成汉建国·劫帝入关",
+      "places": [
+        { "name": "成都", "resolvedCoord": [104.071, 30.571], "status": "verified" },
+        { "name": "巴郡", "resolvedCoord": [106.551, 29.561], "status": "verified" },
+        { "name": "离石", "resolvedCoord": [111.15, 37.52], "status": "verified" },
+        { "name": "太原", "resolvedCoord": [112.551, 37.871], "status": "verified" },
+        { "name": "上党", "resolvedCoord": [113.111, 36.191], "status": "verified" },
+        { "name": "中都", "resolvedCoord": [112.12, 37.14], "status": "verified" },
+        { "name": "洛阳", "resolvedCoord": [112.451, 34.621], "status": "verified" },
+        { "name": "长安", "resolvedCoord": [108.941, 34.341], "status": "verified" },
+        { "name": "襄城", "resolvedCoord": [113.48, 33.85], "status": "verified" },
+        { "name": "邺", "resolvedCoord": [114.351, 36.321], "status": "verified" }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v085_b09_chengdu",
+          "label": "李雄即成都王建兴",
+          "fromFaction": "西晋",
+          "toFaction": "成汉",
+          "tint": "#4d7a64",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 48,
+          "note": "冬十月范长生辞君位，诸将拥李雄即成都王位，大赦改元建兴，约法七章，成汉政权正式建立。"
+        },
+        {
+          "id": "patch_v085_b09_lishi",
+          "label": "刘渊建汉改元元熙",
+          "fromFaction": "西晋",
+          "toFaction": "汉赵",
+          "tint": "#9a3b3b",
+          "mode": "halo",
+          "centerPlace": "离石",
+          "radiusKm": 48,
+          "note": "十月刘渊迁都左国城，以汉氏甥建国号曰汉，即汉王位改元元熙，陈元达、刘曜入仕，并遣军南略太原上党。"
+        },
+        {
+          "id": "patch_v085_b09_changan",
+          "label": "张方劫帝西迁长安",
+          "fromFaction": "西晋",
+          "toFaction": "西晋",
+          "tint": "#a0683f",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 48,
+          "note": "十一月张方掠洛阳扫地无遗，劫帝及颖、炽西趋长安，号东西台；十二月废颖，更立豫章王炽为皇太弟。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "长安",
+          "label": "张方劫惠帝西入关"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "洛阳",
+          "toPlace": "襄城",
+          "label": "司徒王戎出奔郏县"
+        },
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "离石",
+          "toPlace": "太原",
+          "label": "汉破聂玄略中都县"
+        },
+        {
+          "faction": "汉赵",
+          "tint": "#9a3b3b",
+          "fromPlace": "离石",
+          "toPlace": "上党",
+          "label": "刘曜南下连克三县"
+        },
+        {
+          "faction": "西晋",
+          "tint": "#a0683f",
+          "fromPlace": "巴郡",
+          "toPlace": "成都",
+          "label": "罗尚掠蜀获李寿归"
+        }
+      ],
+      "segmentReplacements": [],
+      "translationReplacements": [
+        ["豫州都督范阳王司马、徐州都督东平王司马等人", "豫州都督范阳王司马虓、徐州都督东平王司马楙等人"],
+        ["应当交给太宰司马统领关右的职任", "应当交给太宰司马颙统领关右的职任"],
+        ["太宰司马率领官员僚属和步兵、骑兵共三万人在霸上迎接，司马上前叩拜谒见，惠帝下车止住他。惠帝进入长安，以司马的征西将军府作为皇宫", "太宰司马颙率领官员僚属和步兵、骑兵共三万人在霸上迎接，司马颙上前叩拜谒见，惠帝下车止住他。惠帝进入长安，以司马颙的征西将军府作为皇宫"],
+        ["所以太宰司马拥立他。", "所以太宰司马颙拥立他。"],
+        ["与司马共同辅佐皇室", "与司马颙共同辅佐皇室"],
+        ["司马因为各地抵触分袭", "司马颙因为各地抵触分裂"],
+        ["又下诏让太宰司马任都督中外诸军事", "又下诏让太宰司马颙任都督中外诸军事"],
+        ["又派冠军将军乔进犯西河，攻克介休。介休县令贾浑不投降，乔就把他杀了，打算娶贾浑妻宗氏，宗氏痛哭怒骂乔，乔又把她杀了。刘渊听说这事，非常生气，说：“假如上天知道了，乔还能希望有后代吗？”将乔追回", "又派冠军将军乔晞进犯西河，攻克介休。介休县令贾浑不投降，乔晞就把他杀了，打算娶贾浑妻宗氏，宗氏痛哭怒骂乔晞，乔晞又把她杀了。刘渊听说这事，非常生气，说：“假如上天知道了，乔晞还能希望有后代吗？”将乔晞追回"]
+      ]
+    }
+  }
+}

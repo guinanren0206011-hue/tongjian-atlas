@@ -1193,7 +1193,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         },
@@ -1622,7 +1622,7 @@
         {
           "name": "淮南",
           "resolvedCoord": [
-            117.0,
+            117,
             32.63
           ],
           "status": "verified"
@@ -4142,6 +4142,14 @@
           "fromPlace": "洛阳",
           "toPlace": "并州",
           "label": "何桢诱降李恪诛猛"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_jun_jin",
+          "surfaceForms": [
+            "王浚"
+          ]
         }
       ]
     },

@@ -92,6 +92,12 @@ const FACTION_TINTS = Object.freeze({
   gaogouli: '#5b6e82',
   xijin: '#a0683f',
   murong_xianbei: '#6d7d5e',
+  hanzhao: '#9a3b3b',
+  chenghan: '#4d7a64',
+  qianliang: '#8a6f42',
+  daiguo: '#5e7180',
+  duan_xianbei: '#736858',
+  qiuchi: '#806a52',
 });
 
 const CN_DIGITS = Object.freeze(['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']);

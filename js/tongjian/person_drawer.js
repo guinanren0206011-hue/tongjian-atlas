@@ -104,6 +104,12 @@
     gaogouli: '#5b6e82',
     xijin: '#a0683f',
     murong_xianbei: '#6d7d5e',
+    hanzhao: '#9a3b3b',
+    chenghan: '#4d7a64',
+    qianliang: '#8a6f42',
+    daiguo: '#5e7180',
+    duan_xianbei: '#736858',
+    qiuchi: '#806a52',
   };
 
   const FACTION_TINTS = Object.freeze(
@@ -166,6 +172,12 @@
             'gaogouli',
             'xijin',
             'murong_xianbei',
+            'hanzhao',
+            'chenghan',
+            'qianliang',
+            'daiguo',
+            'duan_xianbei',
+            'qiuchi',
           ]
     )
   );
@@ -212,6 +224,7 @@
     'liuyao',
     'jinhuidi',
     'simarui',
+    'shile',
   ]));
 
   const ALIAS_KIND_LABELS = Object.freeze({

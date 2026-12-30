@@ -631,7 +631,7 @@
           "name": "会稽",
           "resolvedCoord": [
             120.58,
-            30.0
+            30
           ],
           "status": "verified"
         },
@@ -821,7 +821,7 @@
         {
           "name": "淮南",
           "resolvedCoord": [
-            117.0,
+            117,
             32.63
           ],
           "status": "verified"
@@ -2315,6 +2315,14 @@
           "[9]冬季，十月，辛未朔（初一），出现日食。",
           "[9]冬季十月初一辛未日，天空再次出现日食。"
         ]
+      ],
+      "persons": [
+        {
+          "personId": "wang_jun_jin",
+          "surfaceForms": [
+            "王浚"
+          ]
+        }
       ]
     },
     "tj_v079_b11": {
