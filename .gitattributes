@@ -9,3 +9,25 @@ js/event_pinyin.js linguist-generated=true
 
 # Auto-resolve ?v= / data-v-* cache-busting hash conflicts in index.html
 index.html merge=sync-version
+
+# Mark binary media, font, and archive assets explicitly as non-text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.webp -text
+*.gif -text
+*.ico -text
+*.svgz -text
+*.pdf -text
+*.zip -text
+*.gz -text
+*.woff -text
+*.woff2 -text
+*.ttf -text
+*.otf -text
+*.mp3 -text
+*.ogg -text
+*.wav -text
+*.m4a -text
+*.mp4 -text
+*.webm -text

@@ -1,0 +1,1679 @@
+{
+  "volume": 103,
+  "title": "晋纪二十五",
+  "beatSplits": [
+    {
+      "id": "tj_v103_b01",
+      "year": 371,
+      "eraLabel": "晋废帝咸安元年",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v103_b02",
+      "year": 371,
+      "eraLabel": "晋废帝咸安元年",
+      "paraRange": [
+        12,
+        20
+      ],
+      "trRange": [
+        12,
+        20
+      ]
+    },
+    {
+      "id": "tj_v103_b03",
+      "year": 371,
+      "eraLabel": "晋简文帝咸安元年",
+      "paraRange": [
+        20,
+        30
+      ],
+      "trRange": [
+        20,
+        30
+      ]
+    },
+    {
+      "id": "tj_v103_b04",
+      "year": 371,
+      "eraLabel": "晋简文帝咸安元年",
+      "paraRange": [
+        30,
+        36
+      ],
+      "trRange": [
+        30,
+        36
+      ]
+    },
+    {
+      "id": "tj_v103_b05",
+      "year": 372,
+      "eraLabel": "晋简文帝咸安二年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v103_b06",
+      "year": 372,
+      "eraLabel": "晋简文帝咸安二年",
+      "paraRange": [
+        11,
+        20
+      ],
+      "trRange": [
+        11,
+        20
+      ]
+    },
+    {
+      "id": "tj_v103_b07",
+      "year": 373,
+      "eraLabel": "晋孝武帝宁康元年",
+      "baseMapYear": 372,
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v103_b08",
+      "year": 373,
+      "eraLabel": "晋孝武帝宁康元年",
+      "paraRange": [
+        11,
+        21
+      ],
+      "trRange": [
+        11,
+        21
+      ]
+    },
+    {
+      "id": "tj_v103_b09",
+      "year": 374,
+      "eraLabel": "晋孝武帝宁康二年",
+      "paraRange": [
+        0,
+        6
+      ],
+      "trRange": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tj_v103_b10",
+      "year": 375,
+      "eraLabel": "晋孝武帝宁康三年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        0
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v103_b01": {
+      "eraLabel": "晋废帝咸安元年",
+      "title": "桓温拔寿春斩袁瑾、秦迁关东十五万户、苻雅灭仇池与吐谷浑辟奚忧卒视连立",
+      "shortTitle": "温克寿春·秦灭仇池",
+      "places": [
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "石桥（寿春）",
+          "resolvedCoord": [
+            116.35,
+            32.55
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "桃山",
+          "resolvedCoord": [
+            117.32,
+            34.88
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鹫峡",
+          "resolvedCoord": [
+            105.98,
+            33.78
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "白兰",
+          "resolvedCoord": [
+            98.5,
+            36.2
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盛乐",
+          "resolvedCoord": [
+            111.77,
+            40.4
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b01_shouchun",
+          "label": "桓伊破石桥桓温拔寿春",
+          "fromFaction": "叛军",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 42,
+          "note": "正月桓伊、桓石虔破前秦援军于石桥，桓温拔寿春擒斩袁瑾、朱辅，淮南叛乱平定。"
+        },
+        {
+          "id": "patch_v103_b01_qiuchi",
+          "label": "前秦苻雅杨安攻灭仇池",
+          "fromFaction": "仇池",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "仇池",
+          "radiusKm": 44,
+          "note": "四月苻雅、杨安、王统七万众大破杨纂于鹫峡，杨统举武都降，杨纂面缚出降，前仇池亡；吐谷浑辟奚通贡忧卒，视连立。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "石桥（寿春）",
+          "toPlace": "寿春",
+          "label": "桓伊破秦援军温克寿春"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "仇池",
+          "label": "苻雅杨安七万伐灭仇池"
+        },
+        {
+          "faction": "吐谷浑",
+          "tint": "#6a7d8a",
+          "fromPlace": "白兰",
+          "toPlace": "长安",
+          "label": "吐谷浑辟奚遣使贡秦受封"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yuan_jin_jin",
+          "surfaceForms": [
+            "袁瑾",
+            "瑾"
+          ]
+        },
+        {
+          "personId": "huan_yi_zishu",
+          "surfaceForms": [
+            "桓伊",
+            "伊"
+          ]
+        },
+        {
+          "personId": "huan_shiqian",
+          "surfaceForms": [
+            "桓石虔"
+          ]
+        },
+        {
+          "personId": "wang_jian_qin",
+          "surfaceForms": [
+            "王鉴"
+          ]
+        },
+        {
+          "personId": "zhang_hao_qin",
+          "surfaceForms": [
+            "张蚝"
+          ]
+        },
+        {
+          "personId": "zhai_bin",
+          "surfaceForms": [
+            "翟斌"
+          ]
+        },
+        {
+          "personId": "ju_nan",
+          "surfaceForms": [
+            "俱难"
+          ]
+        },
+        {
+          "personId": "yang_an_qin",
+          "surfaceForms": [
+            "杨安"
+          ]
+        },
+        {
+          "personId": "wang_tong_qin",
+          "surfaceForms": [
+            "王统"
+          ]
+        },
+        {
+          "personId": "xu_cheng_qin",
+          "surfaceForms": [
+            "徐成"
+          ]
+        },
+        {
+          "personId": "zhu_rong_qin",
+          "surfaceForms": [
+            "朱肜"
+          ]
+        },
+        {
+          "personId": "yang_zuan_qiuchi",
+          "surfaceForms": [
+            "杨纂",
+            "纂"
+          ]
+        },
+        {
+          "personId": "yang_liang_jin",
+          "surfaceForms": [
+            "杨亮"
+          ]
+        },
+        {
+          "personId": "zhang_tianxi",
+          "surfaceForms": [
+            "张天锡",
+            "天锡"
+          ]
+        },
+        {
+          "personId": "tuyuhun_pixi",
+          "surfaceForms": [
+            "辟奚"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shilian",
+          "surfaceForms": [
+            "视连"
+          ]
+        },
+        {
+          "personId": "zhou_chu_yi",
+          "surfaceForms": [
+            "周楚"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[6]前秦西县侯苻雅、杨安、王统、徐成以及羽林左监朱肜、扬武将军姚苌率领步、骑兵七万人讨伐仇池公杨纂。",
+          "[6]前秦朝廷派遣西县侯苻雅、杨安、王统、徐成同羽林左监朱肜、扬武将军姚苌一起，统率步骑大军七万人马出征仇池公杨纂。"
+        ]
+      ]
+    },
+    "tj_v103_b02": {
+      "eraLabel": "晋废帝咸安元年",
+      "title": "代世子寔卒遗腹子拓跋珪生、秦优礼邓羌进镇军与王洛叩马谏苻坚罢猎",
+      "shortTitle": "拓跋珪生·王洛谏猎",
+      "places": [
+        {
+          "name": "盛乐",
+          "resolvedCoord": [
+            111.77,
+            40.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b02_shengle",
+          "label": "代世子寔卒遗腹子涉圭生",
+          "fromFaction": "代国",
+          "toFaction": "代国",
+          "tint": "#5e7180",
+          "mode": "halo",
+          "centerPlace": "盛乐",
+          "radiusKm": 42,
+          "note": "代世子拓跋寔因救父伤胁卒，七月遗腹子涉圭（拓跋珪）生，什翼犍大赦境内。"
+        },
+        {
+          "id": "patch_v103_b02_ye",
+          "label": "王洛叩马谏猎坚罢西山畋",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 40,
+          "note": "十月苻坚猎于邺西山旬余忘返，伶人王洛叩马直谏，坚纳之并听王猛言自是不复猎。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "邺",
+          "label": "苻坚巡幸洛阳邺城优礼功臣"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_gui",
+          "surfaceForms": [
+            "涉圭"
+          ]
+        },
+        {
+          "personId": "he_taihou_wei",
+          "surfaceForms": [
+            "贺野干之女"
+          ]
+        },
+        {
+          "personId": "li_yan_longxi",
+          "surfaceForms": [
+            "李俨"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "代世子娶东部大人",
+          "代国世子拓跋寔娶东部大人"
+        ]
+      ]
+    },
+    "tj_v103_b03": {
+      "eraLabel": "晋简文帝咸安元年",
+      "title": "桓温废海西公奕立简文帝司马昱、王彪之仓猝定仪与温诬诛武陵王晞殷庾",
+      "shortTitle": "桓温废立·简文即位",
+      "places": [
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b03_jiankang",
+          "label": "桓温废海西公拥立简文帝",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 48,
+          "note": "十一月桓温自广陵诣建康，讽褚太后废司马奕为东海王、立会稽王司马昱为简文帝；王彪之援《霍光传》定仪，温旋诬诛殷涓、庾倩、废武陵王晞。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "广陵",
+          "toPlace": "建康",
+          "label": "桓温屯白石入建康行废立"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "建康",
+          "toPlace": "姑孰",
+          "label": "桓温诛殷庾后固辞还镇姑孰"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "sima_yi_haixi",
+          "surfaceForms": [
+            "海西",
+            "废帝"
+          ]
+        },
+        {
+          "personId": "sima_yu_jianwen",
+          "surfaceForms": [
+            "丞相会稽王昱",
+            "会稽王昱"
+          ]
+        },
+        {
+          "personId": "xi_chao",
+          "surfaceForms": [
+            "郗超"
+          ]
+        },
+        {
+          "personId": "yu_xi_jin",
+          "surfaceForms": [
+            "希"
+          ]
+        },
+        {
+          "personId": "liu_qiang_donghai",
+          "excludeForms": [
+            "刘彊"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "太宰武陵王，喜好研习武事",
+          "太宰武陵王司马晞喜好研习武事"
+        ],
+        [
+          "与及儿子司马综",
+          "与司马晞及儿子司马综"
+        ],
+        [
+          "免去官职",
+          "免去司马晞官职"
+        ],
+        [
+          "固请诛杀，言辞十分酷烈",
+          "固请诛杀司马晞，言辞十分酷烈"
+        ],
+        [
+          "温杀殷、庾",
+          "桓温诛杀殷涓、庾倩"
+        ]
+      ]
+    },
+    "tj_v103_b04": {
+      "eraLabel": "晋简文帝咸安元年",
+      "title": "苻坚以管乐孔明喻王猛、海西公降封、张天锡遥盟东晋与王统降乞伏司繁",
+      "shortTitle": "张天锡盟晋·司繁降秦",
+      "places": [
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "枹罕",
+          "resolvedCoord": [
+            103.211,
+            35.601
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "度坚山",
+          "resolvedCoord": [
+            104.65,
+            36.18
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "苑川",
+          "resolvedCoord": [
+            104.22,
+            35.8
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b04_dujian",
+          "label": "王统潜袭度坚山降乞伏司繁",
+          "fromFaction": "陇西鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "度坚山",
+          "radiusKm": 42,
+          "note": "前秦益州刺史王统潜袭度坚山，陇西鲜卑乞伏司繁部落五万余降秦，坚拜司繁南单于留长安。"
+        },
+        {
+          "id": "patch_v103_b04_guzang",
+          "label": "张天锡立坛遥盟东晋三公",
+          "fromFaction": "前凉",
+          "toFaction": "前凉",
+          "tint": "#8a6f42",
+          "mode": "halo",
+          "centerPlace": "姑臧",
+          "radiusKm": 42,
+          "note": "张天锡闻秦徙凉州治金城，大惧，立坛姑臧西遥盟东晋，期桓温明年会师上邽。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "度坚山",
+          "label": "王统西袭度坚山迫降乞伏司繁"
+        },
+        {
+          "faction": "前凉",
+          "tint": "#8a6f42",
+          "fromPlace": "姑臧",
+          "toPlace": "建康",
+          "label": "张天锡遣韩博奉盟文致书桓温"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "sima_yi_haixi",
+          "surfaceForms": [
+            "海西县公",
+            "海西县侯",
+            "海西"
+          ]
+        },
+        {
+          "personId": "xi_chao",
+          "surfaceForms": [
+            "郗超",
+            "超"
+          ]
+        },
+        {
+          "personId": "wang_tanzhi",
+          "surfaceForms": [
+            "王坦之",
+            "坦之"
+          ]
+        },
+        {
+          "personId": "zhang_tianxi",
+          "surfaceForms": [
+            "张天锡"
+          ]
+        },
+        {
+          "personId": "wang_tong_qin",
+          "surfaceForms": [
+            "王统",
+            "统"
+          ]
+        },
+        {
+          "personId": "qifu_sifan",
+          "surfaceForms": [
+            "乞伏司繁",
+            "司繁"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "还镇守罕",
+          "还镇守枹罕"
+        ]
+      ]
+    },
+    "tj_v103_b05": {
+      "eraLabel": "晋简文帝咸安二年",
+      "title": "秦录关东士望王猛拜相、庾希京口败亡、简文帝崩孝武帝立与王彪之正色定嗣",
+      "shortTitle": "简文帝崩·孝武即位",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "京口",
+          "resolvedCoord": [
+            119.451,
+            32.201
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西柴里（吴）",
+          "resolvedCoord": [
+            120.62,
+            31.3
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b05_jiankang",
+          "label": "简文帝崩王彪之定议立孝武帝",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "七月简文帝崩，群臣惧温未敢立嗣，王彪之正色立太子司马曜（孝武帝）并追毁温居摄诏，温愤怨。"
+        },
+        {
+          "id": "patch_v103_b05_jingkou",
+          "label": "庾希夜袭京口遭卞眈周少孙破斩",
+          "fromFaction": "叛军",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "京口",
+          "radiusKm": 38,
+          "note": "六月庾希、庾邈夜入京口矫称海西公密旨讨桓温，七月为卞眈与周少孙攻破擒斩。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "姑孰",
+          "toPlace": "京口",
+          "label": "桓温遣周少孙攻拔京口斩庾希"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "建康",
+          "toPlace": "姑孰",
+          "label": "诏谢安征桓温入辅而温固辞"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yu_xi_jin",
+          "surfaceForms": [
+            "庾希",
+            "希"
+          ]
+        },
+        {
+          "personId": "sima_yi_haixi",
+          "surfaceForms": [
+            "海西公"
+          ]
+        },
+        {
+          "personId": "sima_yao_xiaowu",
+          "surfaceForms": [
+            "太子"
+          ]
+        },
+        {
+          "personId": "wang_tanzhi",
+          "surfaceForms": [
+            "王坦之"
+          ]
+        },
+        {
+          "personId": "fu_rong",
+          "surfaceForms": [
+            "阳平公融"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "卞眈，是卞的儿子。",
+          "卞眈是卞壸的儿子。"
+        ],
+        [
+          "[5]六月，癸酉（十二日），前秦任命王猛为丞相、中书监、尚书令、太子太傅、司隶校尉，其特进、常侍、持节、将军、侯爵则仍旧保留。任命阳平公苻融为使持节、都督六州诸军事、镇东大将军、冀州牧。",
+          "[5]六月癸酉日，前秦升任王猛为丞相兼中书监、尚书令、太子太傅及司隶校尉，原有特进、常侍、持节、将军与侯爵一并保留；同时派阳平公苻融持节总督关东六州军务，出任镇东大将军兼冀州牧。"
+        ]
+      ]
+    },
+    "tj_v103_b06": {
+      "eraLabel": "晋简文帝咸安二年",
+      "title": "王猛入相前秦大治、申绍高泰辅苻融、卢悚矫诏袭建康宫与梁平老卒",
+      "shortTitle": "王猛拜相·卢悚袭宫",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "朔方",
+          "resolvedCoord": [
+            107.45,
+            40.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西柴里（吴）",
+          "resolvedCoord": [
+            120.62,
+            31.3
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b06_changan",
+          "label": "王猛拜相总中外前秦大治",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 46,
+          "note": "八月王猛至长安复加都督中外诸军事，刚明清肃、官当其才、刑当其罪，前秦国富兵强；高泰清辩救苻融折服王猛。"
+        },
+        {
+          "id": "patch_v103_b06_jiankang",
+          "label": "彭城妖人卢悚夜袭建康宫",
+          "fromFaction": "叛军",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 40,
+          "note": "十一月妖人卢悚先诱海西公不成，遂率三百人突入建康云龙门，旋为毛安之、桓秘讨平。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "邺",
+          "toPlace": "长安",
+          "label": "王猛还长安拜相高泰赴京辩融"
+        },
+        {
+          "faction": "叛军",
+          "tint": "#a64d3d",
+          "fromPlace": "彭城",
+          "toPlace": "建康",
+          "label": "卢悚遣党诱海西并夜袭建康宫"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "fu_pi",
+          "surfaceForms": [
+            "长乐公丕"
+          ]
+        },
+        {
+          "personId": "shen_shao",
+          "surfaceForms": [
+            "申绍",
+            "绍"
+          ]
+        },
+        {
+          "personId": "gao_tai_yan",
+          "surfaceForms": [
+            "高泰",
+            "高子伯",
+            "泰"
+          ]
+        },
+        {
+          "personId": "sima_yi_haixi",
+          "surfaceForms": [
+            "海西公"
+          ]
+        }
+      ],
+      "translationReplacements": []
+    },
+    "tj_v103_b07": {
+      "eraLabel": "晋孝武帝宁康元年",
+      "baseMapYear": 372,
+      "title": "桓温入朝新亭之会谢安从容折冲、缓九锡锡命、桓温薨逝与桓冲尽忠承镇",
+      "shortTitle": "新亭之会·桓温病逝",
+      "places": [
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寻阳",
+          "resolvedCoord": [
+            115.991,
+            29.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盛乐",
+          "resolvedCoord": [
+            111.77,
+            40.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b07_jiankang",
+          "label": "新亭之会谢安从容安晋祚",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "二月桓温大陈兵卫入朝，王坦之流汗倒执手版，谢安从容咏诗以「明公何须壁后置人」折之。"
+        },
+        {
+          "id": "patch_v103_b07_gushu",
+          "label": "桓温薨于姑孰桓冲承镇忠室",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "姑孰",
+          "radiusKm": 44,
+          "note": "谢安、王彪之、袁宏故缓九锡文草，七月桓温薨；桓冲拘录谋叛之桓熙、桓济，立五岁桓玄嗣封，尽忠王室。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "姑孰",
+          "toPlace": "建康",
+          "label": "桓温入朝新亭十四日病还姑孰"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "寻阳",
+          "toPlace": "姑孰",
+          "label": "桓冲代镇姑孰桓石秀镇寻阳"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_tanzhi",
+          "surfaceForms": [
+            "王坦之",
+            "坦之"
+          ]
+        },
+        {
+          "personId": "huan_huo",
+          "surfaceForms": [
+            "桓豁"
+          ]
+        },
+        {
+          "personId": "huan_shixiu",
+          "surfaceForms": [
+            "桓石秀",
+            "石秀"
+          ]
+        },
+        {
+          "personId": "huan_xuan",
+          "surfaceForms": [
+            "玄"
+          ]
+        },
+        {
+          "personId": "yan_feng_dai",
+          "surfaceForms": [
+            "燕凤"
+          ]
+        }
+      ],
+      "translationReplacements": []
+    },
+    "tj_v103_b08": {
+      "eraLabel": "晋孝武帝宁康元年",
+      "title": "王彪之谢安共掌朝政、秦王统朱肜杨安攻克梁益与彗星扫东井苻融谏鲜卑",
+      "shortTitle": "秦克梁益·彗扫东井",
+      "places": [
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "青谷",
+          "resolvedCoord": [
+            106.58,
+            33.12
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "剑阁",
+          "resolvedCoord": [
+            105.53,
+            32.21
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪城",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巴东",
+          "resolvedCoord": [
+            109.461,
+            31.021
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "勇士川",
+          "resolvedCoord": [
+            104.45,
+            35.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b08_chengdu",
+          "label": "前秦王统朱肜杨安攻克梁益",
+          "fromFaction": "东晋",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 50,
+          "note": "冬，秦王统、朱肜出汉川破杨亮拔汉中，毛当、徐成克剑阁，杨安降周虓取梓潼，十一月梁益皆入前秦。"
+        },
+        {
+          "id": "patch_v103_b08_changan",
+          "label": "彗扫东井张孟苻融谏防鲜卑",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 44,
+          "note": "彗星出尾箕扫东井，张孟、苻融切谏鲜卑满朝终为大患，苻坚以「视夷狄为赤子」拒之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "仇池",
+          "toPlace": "汉中",
+          "label": "王统朱肜破青谷攻拔汉中"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "汉中",
+          "toPlace": "成都",
+          "label": "杨安徐成破剑阁取涪城成都"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "巴东",
+          "toPlace": "涪城",
+          "label": "毛虎生出巴西乏粮退屯巴东"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yang_liang_jin",
+          "surfaceForms": [
+            "杨亮",
+            "亮"
+          ]
+        },
+        {
+          "personId": "yang_an_qin",
+          "surfaceForms": [
+            "杨安"
+          ]
+        },
+        {
+          "personId": "wang_tong_qin",
+          "surfaceForms": [
+            "王统"
+          ]
+        },
+        {
+          "personId": "zhu_rong_qin",
+          "surfaceForms": [
+            "朱肜",
+            "肜"
+          ]
+        },
+        {
+          "personId": "mao_dang",
+          "surfaceForms": [
+            "毛当"
+          ]
+        },
+        {
+          "personId": "xu_cheng_qin",
+          "surfaceForms": [
+            "徐成"
+          ]
+        },
+        {
+          "personId": "zhou_xiao_jin",
+          "surfaceForms": [
+            "周虓",
+            "虓"
+          ]
+        },
+        {
+          "personId": "mao_husheng",
+          "surfaceForms": [
+            "毛虎生",
+            "虎生"
+          ]
+        },
+        {
+          "personId": "wang_tanzhi",
+          "surfaceForms": [
+            "王坦之"
+          ]
+        },
+        {
+          "personId": "qifu_sifan",
+          "surfaceForms": [
+            "乞伏司繁",
+            "司繁"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "周仲孙因益州失守 坐罪而被免官。桓冲任命冠军将军毛虎生为 益州刺史，兼建平太守，任命毛 虎生的儿子",
+          "周仲孙因益州失守坐罪而被免官。桓冲任命冠军将军毛虎生为益州刺史，兼建平太守，任命毛虎生的儿子"
+        ],
+        [
+          "周遂降于杨安",
+          "周虓遂降于杨安"
+        ],
+        [
+          "以周为尚书郎",
+          "以周虓为尚书郎"
+        ],
+        [
+          "慕容的父子兄弟，是我们的仇敌",
+          "慕容暐的父子兄弟，是我们的仇敌"
+        ]
+      ]
+    },
+    "tj_v103_b09": {
+      "eraLabel": "晋孝武帝宁康二年",
+      "title": "王坦之镇广陵谏谢安、秦李威卒、蜀人张育起兵围成都复平与明光殿鱼羊谶",
+      "shortTitle": "张育起蜀·鱼羊之谶",
+      "places": [
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巴东",
+          "resolvedCoord": [
+            109.461,
+            31.021
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "垫江",
+          "resolvedCoord": [
+            106.27,
+            30.0
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "绵竹",
+          "resolvedCoord": [
+            104.22,
+            31.34
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盛乐",
+          "resolvedCoord": [
+            111.77,
+            40.4
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b09_chengdu",
+          "label": "张育起兵围成都邓羌杨安平蜀",
+          "fromFaction": "叛军",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 46,
+          "note": "五月蜀人张育、杨光起兵自号蜀王围成都，晋竺瑶、桓石虔攻垫江助之；九月秦邓羌、杨安破斩张育与张重，益州复入秦。"
+        },
+        {
+          "id": "patch_v103_b09_changan",
+          "label": "明光殿鱼羊谶与赵整讽谏",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 42,
+          "note": "十二月有人入明光殿呼「甲申乙酉，鱼羊食人」，朱肜、赵整请诛鲜卑不听；整歌谏坚与垂夫人同辇，坚谢而止。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "巴东",
+          "toPlace": "垫江",
+          "label": "竺瑶桓石虔攻垫江败姚苌"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "绵竹",
+          "label": "邓羌五万入蜀斩张育平益州"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_tanzhi",
+          "surfaceForms": [
+            "王坦之"
+          ]
+        },
+        {
+          "personId": "huan_shiqian",
+          "surfaceForms": [
+            "桓石虔"
+          ]
+        },
+        {
+          "personId": "yang_an_qin",
+          "surfaceForms": [
+            "杨安"
+          ]
+        },
+        {
+          "personId": "zhu_rong_qin",
+          "surfaceForms": [
+            "朱肜"
+          ]
+        },
+        {
+          "personId": "zhao_zheng_qin",
+          "surfaceForms": [
+            "赵整",
+            "整"
+          ]
+        },
+        {
+          "personId": "liu_weichen",
+          "surfaceForms": [
+            "刘卫辰"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "退到五城驻城",
+          "退到五城驻守"
+        ],
+        [
+          "攻打刘卫辰，向南逃走。",
+          "攻打刘卫辰，刘卫辰向南逃走。"
+        ]
+      ]
+    },
+    "tj_v103_b10": {
+      "eraLabel": "晋孝武帝宁康三年",
+      "title": "王坦之卒、桓冲让扬州于谢安、王猛临终遗谏勿图晋而卒与苻坚崇儒禁谶",
+      "shortTitle": "冲让扬州·王猛病逝",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "京口",
+          "resolvedCoord": [
+            119.451,
+            32.201
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v103_b10_changan",
+          "label": "王猛遗谏勿图晋病逝长安",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 48,
+          "note": "七月前秦丞相王猛卒，临终力戒苻坚勿以正朔相承之晋为图，当渐除鲜卑、西羌；坚痛哭三临，旋崇儒学禁老庄图谶。"
+        },
+        {
+          "id": "patch_v103_b10_jiankang",
+          "label": "桓冲让扬州谢安总东晋朝政",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 44,
+          "note": "五月王坦之卒，桓冲力排族党与郗超之阻，让扬州刺史于谢安而自求外镇京口，江左将相和睦。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "建康",
+          "toPlace": "京口",
+          "label": "桓冲让扬州自请外镇京口"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_tanzhi",
+          "surfaceForms": [
+            "王坦之"
+          ]
+        },
+        {
+          "personId": "xi_chao",
+          "surfaceForms": [
+            "郗超"
+          ]
+        },
+        {
+          "personId": "fu_hong_qin",
+          "surfaceForms": [
+            "太子宏"
+          ]
+        },
+        {
+          "personId": "wang_yun_jin",
+          "surfaceForms": [
+            "蕴"
+          ]
+        },
+        {
+          "personId": "wang_huanghou_jing",
+          "excludeForms": [
+            "皇后王氏"
+          ]
+        },
+        {
+          "personId": "xu_miao",
+          "excludeForms": [
+            "徐邈"
+          ]
+        }
+      ],
+      "translation": "[1]春季，正月，辛亥（初五），东晋实行大赦。\n\n[2]夏季，五月，丙午（初二），蓝田献侯王坦之去世。临终前给谢安、桓冲写信，只是对国家的事情表示忧虑，没有谈及个人的事情。\n\n[3]桓冲考虑到谢安历来深孚重望，想把扬州让给他，自己则请求到外地任职。桓氏家族的人都认为这不是好办法，全都扼腕痛惜，苦苦劝谏，郗超也竭力劝阻他，桓冲全都不予听从，恬静地对待此事。甲寅（初十），朝廷下达诏令，任命桓冲为都督徐、豫、兖、青、扬五州诸军事及徐州刺史，镇守京口；任命谢安兼扬州刺史，全都加任侍中。\n\n[4]六月，前秦清河武侯王猛患病卧床不起，前秦王苻坚亲自为他到南、北郊以及宗庙、社稷坛祈求神灵，并分派侍卫大臣前往黄河、华岳遍祈诸神。王猛的病情稍有好转，苻坚又为此而对判死刑以下的罪犯实行赦免。王猛上疏说：“没想到陛下因为臣的性命而损害了天地之德，这是开天辟地以来没有过的事情。臣听说回报恩德没有什么能比得上尽情直言，谨以我行将完结的生命，私下里向陛下进献剩下的一点忠诚。臣想到陛下威德功业震动八方以外，声望教化照耀天地之中，九州百郡，十有其七，平定燕、蜀，有如俯拾小草。善于开创的人不一定善于完成，善于起始的人不一定善于结束，所以古代的圣哲帝王，知道建功立业的不易，都是战战兢兢，如临深渊。臣盼望陛下能够追随前代的圣哲帝王，这是天下的大幸。”苻坚看了王猛的上疏，十分悲痛。秋季，七月，苻坚亲自到王猛的宅第察看他的病情，并向他询问后事。王猛说：“晋朝虽然偏居长江以南，但他们是正宗相沿，上下安定和睦，臣死了以后，愿不要把晋朝作为图谋的对象。鲜卑、西羌，是我们的仇敌，最终也要成为我们的祸患，应该逐渐消灭他们，以使江山安定。”说完这话，王猛就死了。苻坚亲自参与装殓王猛，三次前往痛哭，并对太子苻宏说：“上天不想让我统一天下吗？为什么这么快就夺走了我的王猛呢？”依照汉代霍光的旧例安葬了王猛。\n\n[5]八月，癸巳（二十日），东晋立王氏为皇后，实行大赦。王皇后是王濛的孙女。任命王皇后的父亲晋陵太守王蕴为光禄大夫，兼五兵尚书，封为建昌侯。王蕴坚决辞让，不接受任命。\n\n[6]九月，东晋孝武帝讲习《孝经》，开始阅览典籍，邀请儒士。谢安荐举东莞人徐邈补中书舍人，他经常接受孝武帝的询问，匡正补益颇多。孝武帝有时宴集群臣，酣饮歌乐之后，喜欢随手写些诗章赐给侍臣，有的诗章文词草率，内容污杂，徐邈按时把这些诗章搜集起来带回中书省加以修改，使它们全都适宜观览，经过孝武帝重新审阅，然后再传播出去。当时的人们都因此而称赞徐邈。\n\n[7]冬季，十月，癸酉朔（初一），出现日食。\n\n[8]前秦王苻坚下达诏令说：“刚刚丧失了贤明的辅佐，百官当中有的不称朕的心愿，可以在未央宫以南设置听理诉讼的台观，朕五天亲临一次，以访求隐没在民间的人才。如今天下虽然还没有完全平定，但暂且可以停息武备，修明文教，以实现王猛高雅的旨趣。应该进一步尊崇儒家学说，禁止老子、庄子及宣扬符命占验的学说，有犯者斩首示众。”于是精心选拔生员，太子以及公侯百官的子弟全都就学受业，朝廷内外的四禁、二卫、四军中长期宿卫的将士，全都命令他们参加学习。每二十人配备一名经生，负责教授诵读音句，在后宫设置学官，用来教授妃嫔，选择宦官以及女仆中的聪慧敏捷者到博士那里去学习经书。尚书郎王佩阅读宣扬谶纬符命的书籍，苻坚把他杀掉了，从此学习谶纬的人也就绝迹了。",
+      "translationReplacements": []
+    }
+  }
+}

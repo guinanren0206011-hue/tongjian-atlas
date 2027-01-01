@@ -1,0 +1,1516 @@
+{
+  "volume": 102,
+  "title": "晋纪二十四",
+  "beatSplits": [
+    {
+      "id": "tj_v102_b01",
+      "year": 369,
+      "eraLabel": "晋废帝太和四年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v102_b02",
+      "year": 369,
+      "eraLabel": "晋废帝太和四年",
+      "paraRange": [
+        8,
+        13
+      ],
+      "trRange": [
+        8,
+        13
+      ]
+    },
+    {
+      "id": "tj_v102_b03",
+      "year": 369,
+      "eraLabel": "晋废帝太和四年",
+      "paraRange": [
+        13,
+        20
+      ],
+      "trRange": [
+        13,
+        20
+      ]
+    },
+    {
+      "id": "tj_v102_b04",
+      "year": 369,
+      "eraLabel": "晋废帝太和四年",
+      "paraRange": [
+        20,
+        26
+      ],
+      "trRange": [
+        20,
+        26
+      ]
+    },
+    {
+      "id": "tj_v102_b05",
+      "year": 369,
+      "eraLabel": "晋废帝太和四年",
+      "paraRange": [
+        26,
+        32
+      ],
+      "trRange": [
+        26,
+        32
+      ]
+    },
+    {
+      "id": "tj_v102_b06",
+      "year": 370,
+      "eraLabel": "晋废帝太和五年",
+      "baseMapYear": 369,
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v102_b07",
+      "year": 370,
+      "eraLabel": "晋废帝太和五年",
+      "baseMapYear": 369,
+      "paraRange": [
+        9,
+        17
+      ],
+      "trRange": [
+        9,
+        17
+      ]
+    },
+    {
+      "id": "tj_v102_b08",
+      "year": 370,
+      "eraLabel": "晋废帝太和五年",
+      "baseMapYear": 369,
+      "paraRange": [
+        17,
+        26
+      ],
+      "trRange": [
+        17,
+        26
+      ]
+    },
+    {
+      "id": "tj_v102_b09",
+      "year": 370,
+      "eraLabel": "晋废帝太和五年",
+      "paraRange": [
+        26,
+        42
+      ],
+      "trRange": [
+        26,
+        42
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v102_b01": {
+      "eraLabel": "晋废帝太和四年",
+      "title": "桓温凿巨野引汶入清水三伐前燕抵枋头、慕容垂请战与燕割虎牢乞师前秦",
+      "shortTitle": "桓温三伐燕抵枋头",
+      "places": [
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "金乡",
+          "resolvedCoord": [
+            116.31,
+            35.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "湖陆",
+          "resolvedCoord": [
+            116.65,
+            34.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武阳（魏郡）",
+          "resolvedCoord": [
+            115.66,
+            36.23
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "枋头",
+          "resolvedCoord": [
+            114.53,
+            35.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b01_fangtou",
+          "label": "桓温舟师入河进逼枋头",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "枋头",
+          "radiusKm": 46,
+          "note": "六月桓温使毛虎生凿巨野引汶入清水，连克湖陆、破黄墟与林渚，七月抵枋头，燕廷震恐几欲奔和龙。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "姑孰",
+          "toPlace": "金乡",
+          "label": "桓温率五万众北伐凿巨野"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "金乡",
+          "toPlace": "枋头",
+          "label": "晋舟师入河破黄墟抵枋头"
+        },
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "邺",
+          "toPlace": "枋头",
+          "label": "慕容垂率五万精兵南拒桓温"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "枋头",
+          "label": "前秦纳王猛策发二万救燕"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "xi_chao",
+          "surfaceForms": [
+            "郗超",
+            "超"
+          ]
+        },
+        {
+          "personId": "xi_yin",
+          "surfaceForms": [
+            "郗愔",
+            "愔"
+          ]
+        },
+        {
+          "personId": "mao_husheng",
+          "surfaceForms": [
+            "毛虎生",
+            "虎生"
+          ]
+        },
+        {
+          "personId": "deng_xia",
+          "surfaceForms": [
+            "邓遐"
+          ]
+        },
+        {
+          "personId": "zhu_xu_jin",
+          "surfaceForms": [
+            "朱序"
+          ]
+        },
+        {
+          "personId": "murong_de",
+          "surfaceForms": [
+            "范阳王德"
+          ]
+        },
+        {
+          "personId": "feng_fu",
+          "surfaceForms": [
+            "封孚"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "徐兖二州刺史郗、江州刺史",
+          "徐兖二州刺史郗愔、江州刺史"
+        ],
+        [
+          "渡越黄可北上",
+          "渡越黄河北上"
+        ],
+        [
+          "郗的儿子郗超",
+          "郗愔的儿子郗超"
+        ],
+        [
+          "太后的堂 弟尚书令",
+          "太后的堂弟尚书令"
+        ]
+      ]
+    },
+    "tj_v102_b02": {
+      "eraLabel": "晋废帝太和四年",
+      "title": "袁真石门阻运、慕容垂襄邑大破桓温三万与袁真据寿春叛降前燕",
+      "shortTitle": "枋头败绩·袁真叛晋",
+      "places": [
+        {
+          "name": "枋头",
+          "resolvedCoord": [
+            114.53,
+            35.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "石门（荥阳）",
+          "resolvedCoord": [
+            113.52,
+            34.86
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "谯",
+          "resolvedCoord": [
+            115.78,
+            33.86
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄邑",
+          "resolvedCoord": [
+            115.07,
+            34.43
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "山阳（淮阴）",
+          "resolvedCoord": [
+            119.14,
+            33.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "历阳",
+          "resolvedCoord": [
+            118.36,
+            31.73
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b02_xiangyi",
+          "label": "慕容垂襄邑大破桓温",
+          "fromFaction": "东晋",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "襄邑",
+          "radiusKm": 46,
+          "note": "九月石门粮断，桓温焚舟陆走，慕容垂率八千骑蹑后大破之于襄邑，会秦将苟池邀击谯城，晋军死者三万。"
+        },
+        {
+          "id": "patch_v102_b02_shouchun",
+          "label": "袁真据寿春叛降前燕",
+          "fromFaction": "东晋",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 42,
+          "note": "十月桓温耻败归罪免袁真为庶人，真表温罪状不报，遂据寿春叛降燕、秦。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "枋头",
+          "toPlace": "襄邑",
+          "label": "慕容垂轻骑追击大破桓温"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "襄邑",
+          "toPlace": "山阳（淮阴）",
+          "label": "桓温收散卒狼狈退屯山阳"
+        },
+        {
+          "faction": "叛军",
+          "tint": "#a64d3d",
+          "fromPlace": "谯",
+          "toPlace": "寿春",
+          "label": "袁真据寿春叛晋求援燕秦"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yuan_zhen_jin",
+          "surfaceForms": [
+            "袁真",
+            "真"
+          ]
+        },
+        {
+          "personId": "murong_de",
+          "surfaceForms": [
+            "范阳王德"
+          ]
+        },
+        {
+          "personId": "mao_husheng",
+          "surfaceForms": [
+            "毛虎生"
+          ]
+        },
+        {
+          "personId": "deng_xia",
+          "surfaceForms": [
+            "邓遐"
+          ]
+        }
+      ],
+      "translationReplacements": []
+    },
+    "tj_v102_b03": {
+      "eraLabel": "晋废帝太和四年",
+      "title": "燕梁琛使秦拒野见守使节、郝晷密泄燕虚实与温统册袁真道卒",
+      "shortTitle": "梁琛使秦·守礼不屈",
+      "places": [
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b03_changan",
+          "label": "梁琛使秦不辱使节风骨",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 44,
+          "note": "梁琛奉使长安，拒苻坚万年野见、辞馆从兄私舍、不拜太子，忠直守礼；惟郝晷密向王猛泄燕政之弊。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "邺",
+          "toPlace": "长安",
+          "label": "梁琛郝晷先后聘秦探虚实"
+        },
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "邺",
+          "toPlace": "寿春",
+          "label": "燕遣温统册袁真未逾淮卒"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "liang_chen_yan",
+          "surfaceForms": [
+            "梁琛",
+            "琛"
+          ]
+        },
+        {
+          "personId": "yuan_zhen_jin",
+          "surfaceForms": [
+            "袁真"
+          ]
+        }
+      ],
+      "translationReplacements": []
+    },
+    "tj_v102_b04": {
+      "eraLabel": "晋废帝太和四年",
+      "title": "慕容评可足浑氏忌功谋害慕容垂、垂率世子令出奔前秦与苻坚郊迎",
+      "shortTitle": "慕容垂出奔前秦",
+      "places": [
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "范阳",
+          "resolvedCoord": [
+            115.77,
+            39.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "和龙",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b04_changan",
+          "label": "苻坚郊迎慕容垂礼为上宾",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 46,
+          "note": "十一月慕容垂遭太傅评忌害，原欲奔龙城因少子麟告变乃改奔长安；苻坚大喜郊迎，王猛独劝早除之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "邺",
+          "toPlace": "范阳",
+          "label": "垂出奔为慕容强追至范阳"
+        },
+        {
+          "faction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "fromPlace": "范阳",
+          "toPlace": "长安",
+          "label": "慕容垂率世子令西奔前秦"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "murong_ling",
+          "surfaceForms": [
+            "世子令",
+            "令"
+          ]
+        },
+        {
+          "personId": "murong_lin",
+          "surfaceForms": [
+            "少子麟",
+            "麟"
+          ]
+        },
+        {
+          "personId": "murong_kai",
+          "surfaceForms": [
+            "楷"
+          ]
+        },
+        {
+          "personId": "murong_de",
+          "surfaceForms": [
+            "范阳王德"
+          ]
+        },
+        {
+          "personId": "gao_tai_yan",
+          "surfaceForms": [
+            "高泰",
+            "泰"
+          ]
+        },
+        {
+          "personId": "shen_shao",
+          "surfaceForms": [
+            "申绍",
+            "绍"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "把此事告诉了前燕国主慕容，并派西平公",
+          "把此事告诉了前燕国主慕容暐，并派西平公"
+        ]
+      ]
+    },
+    "tj_v102_b05": {
+      "eraLabel": "晋废帝太和四年",
+      "title": "燕悔虎牢约王猛初伐攻洛阳、石越聘燕观衅、桓温筑广陵与孙盛直书《晋春秋》",
+      "shortTitle": "猛伐洛阳·孙盛直书",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涂中",
+          "resolvedCoord": [
+            118.31,
+            32.3
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b05_luoyang",
+          "label": "前秦王猛三万伐燕围洛阳",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "前燕悔割虎牢以西之约，十二月苻坚遣王猛、梁成、邓羌帅步骑三万伐燕，进攻洛阳。"
+        },
+        {
+          "id": "patch_v102_b05_guangling",
+          "label": "桓温筑广陵与孙盛直书枋头",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "广陵",
+          "radiusKm": 40,
+          "note": "桓温发民筑广陵城徙镇；秘书监孙盛作《晋春秋》直书枋头之败，誓不畏温胁改史。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "洛阳",
+          "label": "王猛梁成邓羌三万进攻洛阳"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "邺",
+          "label": "石越聘燕观衅轻视慕容评"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "liang_chen_yan",
+          "surfaceForms": [
+            "梁琛",
+            "琛"
+          ]
+        },
+        {
+          "personId": "shi_yue_qin",
+          "surfaceForms": [
+            "石越",
+            "越"
+          ]
+        },
+        {
+          "personId": "shen_shao",
+          "surfaceForms": [
+            "申绍"
+          ]
+        },
+        {
+          "personId": "gao_tai_yan",
+          "surfaceForms": [
+            "高泰",
+            "泰"
+          ]
+        },
+        {
+          "personId": "liang_cheng_qin",
+          "surfaceForms": [
+            "梁成"
+          ]
+        },
+        {
+          "personId": "sun_sheng_jin",
+          "surfaceForms": [
+            "孙盛",
+            "盛"
+          ]
+        },
+        {
+          "personId": "wu_chen",
+          "excludeForms": [
+            "武臣"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "又把这些告诉了前燕国主慕容，慕容也不以为然。",
+          "又把这些告诉了前燕国主慕容暐，慕容暐也不以为然。"
+        ]
+      ]
+    },
+    "tj_v102_b06": {
+      "eraLabel": "晋废帝太和五年",
+      "baseMapYear": 369,
+      "title": "王猛克洛阳并施金刀反间计逐慕容令、梁成破荥阳与袁真卒子瑾保寿春",
+      "shortTitle": "猛克洛阳·反间慕容令",
+      "places": [
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "荥阳",
+          "resolvedCoord": [
+            113.38,
+            34.79
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武丘",
+          "resolvedCoord": [
+            116.12,
+            33.42
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b06_luoyang",
+          "label": "王猛降慕容筑克洛阳",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "洛阳",
+          "radiusKm": 44,
+          "note": "正月王猛移书慑降武威王慕容筑，收复洛阳，并借慕容垂佩刀行反间计逼走慕容令；留邓羌镇金墉。"
+        },
+        {
+          "id": "patch_v102_b06_shouchun",
+          "label": "袁真卒子瑾据寿春乞援",
+          "fromFaction": "叛军",
+          "toFaction": "叛军",
+          "tint": "#a64d3d",
+          "mode": "halo",
+          "centerPlace": "寿春",
+          "radiusKm": 40,
+          "note": "二月袁真卒，朱辅立其子袁瑾保寿春，燕秦遣兵往救，晋督护竺瑶、桓石虔破燕兵于武丘。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "洛阳",
+          "toPlace": "荥阳",
+          "label": "梁成邓羌击走乐安王慕容臧"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "武丘",
+          "toPlace": "寿春",
+          "label": "竺瑶桓石虔武丘破燕援军"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "murong_ling",
+          "surfaceForms": [
+            "慕容令",
+            "令"
+          ]
+        },
+        {
+          "personId": "murong_zang",
+          "surfaceForms": [
+            "乐安王臧"
+          ]
+        },
+        {
+          "personId": "liang_cheng_qin",
+          "surfaceForms": [
+            "梁成"
+          ]
+        },
+        {
+          "personId": "yuan_zhen_jin",
+          "surfaceForms": [
+            "袁真"
+          ]
+        },
+        {
+          "personId": "yuan_jin_jin",
+          "surfaceForms": [
+            "袁瑾",
+            "瑾"
+          ]
+        },
+        {
+          "personId": "huan_shiqian",
+          "surfaceForms": [
+            "桓石虔",
+            "石虔"
+          ]
+        }
+      ],
+      "translationReplacements": []
+    },
+    "tj_v102_b07": {
+      "eraLabel": "晋废帝太和五年",
+      "baseMapYear": 369,
+      "title": "王猛杨安六万大举伐燕克壶关、慕容令沙城遇害、桓温围寿春与周楚平蜀贼",
+      "shortTitle": "猛伐上党·慕容令死",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "壶关",
+          "resolvedCoord": [
+            113.21,
+            36.11
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "沙城（辽西）",
+          "resolvedCoord": [
+            120.92,
+            40.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "和龙",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪城",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b07_huguan",
+          "label": "王猛克壶关杨安围晋阳",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "壶关",
+          "radiusKm": 44,
+          "note": "六月苻坚送王猛于灞上，七月王猛克壶关、杨安攻晋阳，燕主暐命太傅慕容评率三十万众拒秦。"
+        },
+        {
+          "id": "patch_v102_b07_shacheng",
+          "label": "慕容令沙城起兵遇害",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "慕容鲜卑",
+          "tint": "#6d7d5e",
+          "mode": "halo",
+          "centerPlace": "沙城（辽西）",
+          "radiusKm": 38,
+          "note": "五月慕容令率谪戍士袭威德城图龙城，遭弟慕容麟告密，为涉圭击杀。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "壶关",
+          "label": "王猛六万伐燕疾破壶关"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "壶关",
+          "toPlace": "晋阳",
+          "label": "杨安进兵围攻并州晋阳"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "广陵",
+          "toPlace": "寿春",
+          "label": "桓温率二万众围讨袁瑾"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "成都",
+          "toPlace": "涪城",
+          "label": "周楚遣子琼孙虓平李弘李高"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "yang_an_qin",
+          "surfaceForms": [
+            "杨安"
+          ]
+        },
+        {
+          "personId": "murong_ling",
+          "surfaceForms": [
+            "慕容令",
+            "令"
+          ]
+        },
+        {
+          "personId": "murong_lin",
+          "surfaceForms": [
+            "麟"
+          ]
+        },
+        {
+          "personId": "liang_chen_yan",
+          "surfaceForms": [
+            "梁琛"
+          ]
+        },
+        {
+          "personId": "feng_fu",
+          "surfaceForms": [
+            "封孚"
+          ]
+        },
+        {
+          "personId": "liu_bo_jin",
+          "surfaceForms": [
+            "刘波"
+          ]
+        },
+        {
+          "personId": "meng_gao",
+          "surfaceForms": [
+            "孟高"
+          ]
+        },
+        {
+          "personId": "zhou_chu_yi",
+          "surfaceForms": [
+            "周楚"
+          ]
+        },
+        {
+          "personId": "zhou_xiao_jin",
+          "surfaceForms": [
+            "虓"
+          ]
+        },
+        {
+          "personId": "yang_liang_jin",
+          "surfaceForms": [
+            "杨亮"
+          ]
+        },
+        {
+          "personId": "li_feng_cheng",
+          "excludeForms": [
+            "李凤"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "召来散骑侍郎 李凤",
+          "召来散骑侍郎李凤"
+        ]
+      ]
+    },
+    "tj_v102_b08": {
+      "eraLabel": "晋废帝太和五年",
+      "baseMapYear": 369,
+      "title": "张蚝地道克晋阳、王猛邓羌潞川大捷破慕容评三十万与苻坚亲赴安阳围邺",
+      "shortTitle": "潞川大捷·秦军围邺",
+      "places": [
+        {
+          "name": "晋阳",
+          "resolvedCoord": [
+            112.551,
+            37.871
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "壶关",
+          "resolvedCoord": [
+            113.21,
+            36.11
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "潞川",
+          "resolvedCoord": [
+            113.12,
+            36.45
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b08_luchuan",
+          "label": "王猛邓羌潞川大破燕军",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "潞川",
+          "radiusKm": 48,
+          "note": "九月张蚝掘地道斩关克晋阳；十月慕容评卖水鬻薪失军心，郭庆夜烧其辎重，王猛邓羌破釜誓师大破燕军三十万。"
+        },
+        {
+          "id": "patch_v102_b08_ye",
+          "label": "秦军长驱围邺苻坚赴安阳",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 46,
+          "note": "王猛长驱围邺、号令严明祭慕容恪，十一月苻坚自率精锐十万七日至安阳会猛攻邺。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "晋阳",
+          "toPlace": "潞川",
+          "label": "王猛张蚝克晋阳东进潞川"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "潞川",
+          "toPlace": "邺",
+          "label": "秦军破燕主力长驱直围邺城"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "邺",
+          "label": "苻坚亲率精锐十万星驰赴邺"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "zhang_hao_qin",
+          "surfaceForms": [
+            "张蚝"
+          ]
+        },
+        {
+          "personId": "mao_dang",
+          "surfaceForms": [
+            "毛当"
+          ]
+        },
+        {
+          "personId": "xu_cheng_qin",
+          "surfaceForms": [
+            "徐成"
+          ]
+        },
+        {
+          "personId": "guo_qing_qin",
+          "surfaceForms": [
+            "郭庆"
+          ]
+        },
+        {
+          "personId": "yang_an_qin",
+          "surfaceForms": [
+            "杨安"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "你是高祖慕容的儿子",
+          "你是高祖慕容皝的儿子"
+        ]
+      ]
+    },
+    "tj_v102_b09": {
+      "eraLabel": "晋废帝太和五年",
+      "title": "余蔚开邺门秦灭前燕、郭庆追擒慕容暐斩慕容桓、王猛镇邺与迁鲜卑四万户长安",
+      "shortTitle": "秦克邺城灭前燕",
+      "places": [
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "信都",
+          "resolvedCoord": [
+            114.5,
+            37.07
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "福禄（辽西）",
+          "resolvedCoord": [
+            119.55,
+            40.38
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "和龙",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽东",
+          "resolvedCoord": [
+            123.171,
+            41.271
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高句丽",
+          "resolvedCoord": [
+            126.19,
+            41.12
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "枋头",
+          "resolvedCoord": [
+            114.53,
+            35.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v102_b09_ye",
+          "label": "秦克邺城灭前燕得百五十七郡",
+          "fromFaction": "慕容鲜卑",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "邺",
+          "radiusKm": 52,
+          "note": "十一月戊寅余蔚开邺北门纳秦师，燕主慕容暐出奔被擒、孟高力战殉节，前燕灭亡；王猛拜冀州牧镇邺。"
+        },
+        {
+          "id": "patch_v102_b09_changan",
+          "label": "迁燕王公鲜卑四万户于长安",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 46,
+          "note": "十二月苻坚迁慕容暐及鲜卑四万余户于长安，封暐新兴侯、仍宠用燕旧臣，惟十一岁慕容凤阴怀复仇之志。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "邺",
+          "toPlace": "信都",
+          "label": "邓羌攻信都追击燕残军"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "邺",
+          "toPlace": "和龙",
+          "label": "郭庆穷追擒暐定龙城斩慕容桓"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "邺",
+          "toPlace": "长安",
+          "label": "苻坚迁鲜卑四万户西归长安"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "murong_huan",
+          "surfaceForms": [
+            "宜都王桓",
+            "桓"
+          ]
+        },
+        {
+          "personId": "murong_zang",
+          "surfaceForms": [
+            "乐安王臧"
+          ]
+        },
+        {
+          "personId": "meng_gao",
+          "surfaceForms": [
+            "孟高"
+          ]
+        },
+        {
+          "personId": "guo_qing_qin",
+          "surfaceForms": [
+            "郭庆"
+          ]
+        },
+        {
+          "personId": "liang_chen_yan",
+          "surfaceForms": [
+            "梁琛",
+            "琛"
+          ]
+        },
+        {
+          "personId": "wei_zhong_qin",
+          "surfaceForms": [
+            "韦钟"
+          ]
+        },
+        {
+          "personId": "shen_shao",
+          "surfaceForms": [
+            "申绍"
+          ]
+        },
+        {
+          "personId": "murong_de",
+          "surfaceForms": [
+            "慕容德"
+          ]
+        },
+        {
+          "personId": "murong_feng",
+          "surfaceForms": [
+            "慕容凤",
+            "凤"
+          ]
+        },
+        {
+          "personId": "yang_zuan_qiuchi",
+          "surfaceForms": [
+            "杨纂",
+            "纂"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "前燕国主慕容与上庸王",
+          "前燕国主慕容暐与上庸王"
+        ],
+        [
+          "孟高搀扶侍奉慕容，",
+          "孟高搀扶侍奉慕容暐，"
+        ],
+        [
+          "巨武正要把他捆绑起来，慕容说：",
+          "巨武正要把他捆绑起来，慕容暐说："
+        ],
+        [
+          "苻坚责问慕容为什么不投降而逃跑，慕容回答说：",
+          "苻坚责问慕容暐为什么不投降而逃跑，慕容暐回答说："
+        ],
+        [
+          "回来后告诉前燕国主慕容说：",
+          "回来后告诉前燕国主慕容暐说："
+        ],
+        [
+          "苻坚抵达长安，封慕容为新兴侯",
+          "苻坚抵达长安，封慕容暐为新兴侯"
+        ],
+        [
+          "李为尚书",
+          "李邽为尚书"
+        ],
+        [
+          "慕容因此怀疑梁琛",
+          "慕容暐因此怀疑梁琛"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,2164 @@
+{
+  "volume": 104,
+  "title": "晋纪二十六",
+  "beatSplits": [
+    {
+      "id": "tj_v104_b01",
+      "year": 376,
+      "eraLabel": "晋孝武帝太元元年",
+      "baseMapYear": 375,
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v104_b02",
+      "year": 376,
+      "eraLabel": "晋孝武帝太元元年",
+      "baseMapYear": 375,
+      "paraRange": [
+        11,
+        25
+      ],
+      "trRange": [
+        11,
+        25
+      ]
+    },
+    {
+      "id": "tj_v104_b03",
+      "year": 377,
+      "eraLabel": "晋孝武帝太元二年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v104_b04",
+      "year": 378,
+      "eraLabel": "晋孝武帝太元三年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v104_b05",
+      "year": 379,
+      "eraLabel": "晋孝武帝太元四年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v104_b06",
+      "year": 379,
+      "eraLabel": "晋孝武帝太元四年",
+      "paraRange": [
+        9,
+        16
+      ],
+      "trRange": [
+        9,
+        16
+      ]
+    },
+    {
+      "id": "tj_v104_b07",
+      "year": 380,
+      "eraLabel": "晋孝武帝太元五年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v104_b08",
+      "year": 380,
+      "eraLabel": "晋孝武帝太元五年",
+      "paraRange": [
+        8,
+        18
+      ],
+      "trRange": [
+        8,
+        18
+      ]
+    },
+    {
+      "id": "tj_v104_b09",
+      "year": 381,
+      "eraLabel": "晋孝武帝太元六年",
+      "paraRange": [
+        0,
+        9
+      ],
+      "trRange": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "tj_v104_b10",
+      "year": 382,
+      "eraLabel": "晋孝武帝太元七年",
+      "paraRange": [
+        0,
+        8
+      ],
+      "trRange": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": "tj_v104_b11",
+      "year": 382,
+      "eraLabel": "晋孝武帝太元七年",
+      "paraRange": [
+        8,
+        20
+      ],
+      "trRange": [
+        8,
+        20
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v104_b01": {
+      "eraLabel": "晋孝武帝太元元年",
+      "baseMapYear": 375,
+      "title": "孝武帝亲政谢安录尚书与前秦苟苌梁熙姚苌十三万西伐灭前凉张天锡",
+      "shortTitle": "孝武亲政·秦灭前凉",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "金城",
+          "resolvedCoord": [
+            103.821,
+            36.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洪池",
+          "resolvedCoord": [
+            102.98,
+            37.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "西平",
+          "resolvedCoord": [
+            101.78,
+            36.62
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高昌",
+          "resolvedCoord": [
+            89.53,
+            42.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南乡",
+          "resolvedCoord": [
+            111.49,
+            33.14
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b01_guzang",
+          "label": "前秦克洪池降张天锡灭前凉",
+          "fromFaction": "前凉",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "姑臧",
+          "radiusKm": 50,
+          "note": "八月前秦苟苌、梁熙、姚苌十三万众济河大破凉军于洪池，张天锡面缚出降，立国七十六载之前凉灭亡，梁熙留镇姑臧。"
+        },
+        {
+          "id": "patch_v104_b01_jiankang",
+          "label": "孝武帝加元服亲政谢安录尚书",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 44,
+          "note": "正月晋孝武帝加元服亲政、崇德太后归政，加谢安中书监录尚书事，桓冲自京口徙镇姑孰。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "姑臧",
+          "label": "苟苌梁熙十三万西渡灭前凉"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "建康",
+          "toPlace": "寿春",
+          "label": "桓冲遣桓伊刘波北出声援凉州"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "sima_yao_xiaowu",
+          "surfaceForms": [
+            "帝"
+          ]
+        },
+        {
+          "personId": "xi_yin",
+          "surfaceForms": [
+            "郗愔"
+          ]
+        },
+        {
+          "personId": "wang_yun_jin",
+          "surfaceForms": [
+            "王蕴"
+          ]
+        },
+        {
+          "personId": "zhang_tianxi",
+          "surfaceForms": [
+            "张天锡",
+            "天锡"
+          ]
+        },
+        {
+          "personId": "zhang_dayu",
+          "surfaceForms": [
+            "大豫"
+          ]
+        },
+        {
+          "personId": "gou_chang",
+          "surfaceForms": [
+            "苟苌"
+          ]
+        },
+        {
+          "personId": "liang_xi_qin",
+          "surfaceForms": [
+            "梁熙",
+            "熙"
+          ]
+        },
+        {
+          "personId": "wang_tong_qin",
+          "surfaceForms": [
+            "王统"
+          ]
+        },
+        {
+          "personId": "zhou_xiao_jin",
+          "surfaceForms": [
+            "周虓",
+            "虓"
+          ]
+        },
+        {
+          "personId": "suo_pan",
+          "surfaceForms": [
+            "索泮"
+          ]
+        },
+        {
+          "personId": "zhu_xu_jin",
+          "surfaceForms": [
+            "朱序"
+          ]
+        },
+        {
+          "personId": "huan_shixiu",
+          "surfaceForms": [
+            "桓石秀"
+          ]
+        },
+        {
+          "personId": "huan_yi_zishu",
+          "surfaceForms": [
+            "桓伊"
+          ]
+        },
+        {
+          "personId": "liu_bo_jin",
+          "surfaceForms": [
+            "刘波"
+          ]
+        },
+        {
+          "personId": "gao_chang_zhao",
+          "excludeForms": [
+            "高昌"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "任命会稽内史郗为镇军大将军",
+          "任命会稽内史郗愔为镇军大将军"
+        ],
+        [
+          "高昌人杨为高昌太守",
+          "高昌人杨干为高昌太守"
+        ],
+        [
+          "军司段铿对周说",
+          "军司段铿对周虓说"
+        ],
+        [
+          "周说：“戎狄以来",
+          "周虓说：“戎狄以来"
+        ]
+      ]
+    },
+    "tj_v104_b02": {
+      "eraLabel": "晋孝武帝太元元年",
+      "baseMapYear": 375,
+      "title": "前秦苻洛邓羌灭代国统一北方、燕凤请留拓跋珪与刘库仁刘卫辰分统代部",
+      "shortTitle": "秦灭代国统一北方",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "和龙",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "石子岭",
+          "resolvedCoord": [
+            111.75,
+            39.65
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阴山",
+          "resolvedCoord": [
+            110.2,
+            40.95
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "代来城",
+          "resolvedCoord": [
+            109.1,
+            39.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "勇士城",
+          "resolvedCoord": [
+            104.45,
+            35.85
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b02_yunzhong",
+          "label": "前秦灭代国苻坚统一北方",
+          "fromFaction": "代国",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "云中",
+          "radiusKm": 52,
+          "note": "冬苻洛、邓羌、俱难三十万众以刘卫辰为乡导大破代军于石子岭，代王什翼犍遇庶子寔君弑害，代亡，前秦尽兼北方。"
+        },
+        {
+          "id": "patch_v104_b02_dailai",
+          "label": "燕凤请分代部库仁卫辰相制",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "代来城",
+          "radiusKm": 44,
+          "note": "苻坚纳燕凤策留幼孙拓跋珪于塞北，分代部令刘库仁统河东、刘卫辰统河西，为十年后北魏复国留种。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "和龙",
+          "toPlace": "云中",
+          "label": "苻洛十万西出和龙会击代国"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "石子岭",
+          "label": "俱难邓羌二十万北破刘库仁"
+        },
+        {
+          "faction": "独孤部",
+          "tint": "#5e7180",
+          "fromPlace": "云中",
+          "toPlace": "代来城",
+          "label": "刘库仁破刘卫辰奉事拓跋珪"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "fu_luo",
+          "surfaceForms": [
+            "行唐公洛",
+            "洛"
+          ]
+        },
+        {
+          "personId": "ju_nan",
+          "surfaceForms": [
+            "俱难"
+          ]
+        },
+        {
+          "personId": "zhu_rong_qin",
+          "surfaceForms": [
+            "朱肜"
+          ]
+        },
+        {
+          "personId": "zhang_hao_qin",
+          "surfaceForms": [
+            "张蚝"
+          ]
+        },
+        {
+          "personId": "guo_qing_qin",
+          "surfaceForms": [
+            "郭庆"
+          ]
+        },
+        {
+          "personId": "liu_weichen",
+          "surfaceForms": [
+            "刘卫辰",
+            "卫辰"
+          ]
+        },
+        {
+          "personId": "liu_kuren",
+          "surfaceForms": [
+            "刘库仁",
+            "库仁"
+          ]
+        },
+        {
+          "personId": "tuoba_gui",
+          "surfaceForms": [
+            "拓跋珪",
+            "珪"
+          ]
+        },
+        {
+          "personId": "tuoba_kuduo",
+          "surfaceForms": [
+            "窟咄"
+          ]
+        },
+        {
+          "personId": "he_taihou_wei",
+          "surfaceForms": [
+            "贺氏"
+          ]
+        },
+        {
+          "personId": "he_na",
+          "surfaceForms": [
+            "贺讷"
+          ]
+        },
+        {
+          "personId": "yan_feng_dai",
+          "surfaceForms": [
+            "燕凤",
+            "凤"
+          ]
+        },
+        {
+          "personId": "murong_shao",
+          "surfaceForms": [
+            "慕容绍"
+          ]
+        },
+        {
+          "personId": "murong_kai",
+          "surfaceForms": [
+            "楷"
+          ]
+        },
+        {
+          "personId": "qifu_sifan",
+          "surfaceForms": [
+            "乞伏司繁"
+          ]
+        },
+        {
+          "personId": "qifu_guoren",
+          "surfaceForms": [
+            "国仁"
+          ]
+        },
+        {
+          "personId": "liu_xin_ai",
+          "excludeForms": [
+            "哀帝"
+          ]
+        },
+        {
+          "personId": "zhao_youmiaowang",
+          "excludeForms": [
+            "赵迁"
+          ]
+        },
+        {
+          "personId": "du_zhou",
+          "excludeForms": [
+            "杜周"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "世子拓跋及弟弟拓跋翰早年死亡，拓跋的儿子拓跋年龄尚幼",
+          "世子拓跋寔及弟弟拓跋翰早年死亡，拓跋寔的儿子拓跋珪年龄尚幼"
+        ],
+        [
+          "拓跋的母亲贺氏带着拓跋投奔了贺讷。",
+          "拓跋珪的母亲贺氏带着拓跋珪投奔了贺讷。"
+        ],
+        [
+          "驻 扎在代来城。",
+          "驻扎在代来城。"
+        ],
+        [
+          "把拓跋迁到长安",
+          "把拓跋珪迁到长安"
+        ],
+        [
+          "奉事拓跋恩勤周备",
+          "奉事拓跋珪恩勤周备"
+        ]
+      ]
+    },
+    "tj_v104_b03": {
+      "eraLabel": "晋孝武帝太元二年",
+      "title": "桓豁卒桓冲徙镇上明、谢安举侄谢玄募建北府兵刘牢之与王彪之郗超卒",
+      "shortTitle": "谢玄建北府兵",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上明",
+          "resolvedCoord": [
+            111.78,
+            30.28
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b03_guangling",
+          "label": "谢安举谢玄募建北府兵",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "广陵",
+          "radiusKm": 48,
+          "note": "十月谢安违众举兄子谢玄为兖州刺史监江北诸军事，玄募彭城刘牢之等精锐号「北府兵」，成江左御秦支柱。"
+        },
+        {
+          "id": "patch_v104_b03_shangming",
+          "label": "桓豁卒桓冲自江陵徙镇上明",
+          "fromFaction": "东晋",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "上明",
+          "radiusKm": 42,
+          "note": "桓豁卒后桓冲督七州领荆州刺史，以秦势强盛移阻江南徙镇上明，命刘波守江陵、朱序镇襄阳。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "建康",
+          "toPlace": "广陵",
+          "label": "谢玄出镇广陵募建北府精锐"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "江陵",
+          "toPlace": "上明",
+          "label": "桓冲自江陵移阻江南镇上明"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "huan_huo",
+          "surfaceForms": [
+            "桓豁"
+          ]
+        },
+        {
+          "personId": "xie_xuan",
+          "surfaceForms": [
+            "谢玄",
+            "玄"
+          ]
+        },
+        {
+          "personId": "liu_laozhi",
+          "surfaceForms": [
+            "刘牢之",
+            "牢之"
+          ]
+        },
+        {
+          "personId": "zhu_xu_jin",
+          "surfaceForms": [
+            "朱序"
+          ]
+        },
+        {
+          "personId": "wang_yun_jin",
+          "surfaceForms": [
+            "王蕴",
+            "蕴"
+          ]
+        },
+        {
+          "personId": "xi_chao",
+          "surfaceForms": [
+            "郗超",
+            "超"
+          ]
+        },
+        {
+          "personId": "xi_yin",
+          "surfaceForms": [
+            "郗愔",
+            "愔"
+          ]
+        },
+        {
+          "personId": "liu_bo_jin",
+          "surfaceForms": [
+            "刘波"
+          ]
+        },
+        {
+          "personId": "yang_liang_jin",
+          "surfaceForms": [
+            "杨亮"
+          ]
+        },
+        {
+          "personId": "murong_nong",
+          "surfaceForms": [
+            "慕容农"
+          ]
+        },
+        {
+          "personId": "liu_ao_cheng",
+          "excludeForms": [
+            "成帝"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "他的父亲郗的职位待遇应该在谢安之上",
+          "他的父亲郗愔的职位待遇应该在谢安之上"
+        ],
+        [
+          "郗非常愤怒地说",
+          "郗愔非常愤怒地说"
+        ]
+      ]
+    },
+    "tj_v104_b04": {
+      "eraLabel": "晋孝武帝太元三年",
+      "title": "秦苻丕慕容垂姚苌十余万围襄阳、朱序母筑夫人城、彭超攻彭城与韦钟围魏兴",
+      "shortTitle": "秦围襄阳·筑夫人城",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鲁阳",
+          "resolvedCoord": [
+            112.9,
+            33.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南乡",
+          "resolvedCoord": [
+            111.49,
+            33.14
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "武当",
+          "resolvedCoord": [
+            111.18,
+            32.55
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上明",
+          "resolvedCoord": [
+            111.78,
+            30.28
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盱眙",
+          "resolvedCoord": [
+            118.5,
+            33.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "魏兴",
+          "resolvedCoord": [
+            109.03,
+            32.68
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑孰",
+          "resolvedCoord": [
+            118.5,
+            31.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b04_xiangyang",
+          "label": "秦军四路围襄阳筑夫人城",
+          "fromFaction": "东晋",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "襄阳",
+          "radiusKm": 50,
+          "note": "四月苻丕、苟苌、慕容垂、姚苌、石越四路并进围襄阳；朱序母韩氏率婢女筑「夫人城」退敌，桓冲在上明不敢救。"
+        },
+        {
+          "id": "patch_v104_b04_pengcheng",
+          "label": "彭超俱难七万东攻彭城淮南",
+          "fromFaction": "东晋",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "彭城",
+          "radiusKm": 44,
+          "note": "八月彭超攻戴𨔵于彭城，俱难、毛盛七万寇淮阳盱眙，韦钟围吉挹于魏兴，前秦东西并逼江左。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "襄阳",
+          "label": "苻丕苟苌慕容垂四路合围襄阳"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "洛阳",
+          "toPlace": "彭城",
+          "label": "彭超俱难七万东攻彭城盱眙"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "魏兴",
+          "label": "韦钟南围魏兴西城吉挹"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "fu_pi",
+          "surfaceForms": [
+            "长乐公丕",
+            "丕"
+          ]
+        },
+        {
+          "personId": "gou_chang",
+          "surfaceForms": [
+            "苟苌"
+          ]
+        },
+        {
+          "personId": "yang_an_qin",
+          "surfaceForms": [
+            "杨安"
+          ]
+        },
+        {
+          "personId": "shi_yue_qin",
+          "surfaceForms": [
+            "石越"
+          ]
+        },
+        {
+          "personId": "gou_chi",
+          "surfaceForms": [
+            "苟池"
+          ]
+        },
+        {
+          "personId": "mao_dang",
+          "surfaceForms": [
+            "毛当"
+          ]
+        },
+        {
+          "personId": "zhu_xu_jin",
+          "surfaceForms": [
+            "序"
+          ]
+        },
+        {
+          "personId": "peng_chao_qin",
+          "surfaceForms": [
+            "彭超"
+          ]
+        },
+        {
+          "personId": "ju_nan",
+          "surfaceForms": [
+            "俱难"
+          ]
+        },
+        {
+          "personId": "mao_husheng",
+          "surfaceForms": [
+            "毛虎生"
+          ]
+        },
+        {
+          "personId": "wei_zhong_qin",
+          "surfaceForms": [
+            "韦钟"
+          ]
+        },
+        {
+          "personId": "ji_yi_jin",
+          "surfaceForms": [
+            "吉挹"
+          ]
+        },
+        {
+          "personId": "zhao_zheng_qin",
+          "surfaceForms": [
+            "赵整",
+            "整"
+          ]
+        },
+        {
+          "personId": "liang_xi_qin",
+          "surfaceForms": [
+            "梁熙"
+          ]
+        },
+        {
+          "personId": "lv_guang",
+          "surfaceForms": [
+            "吕光",
+            "光"
+          ]
+        },
+        {
+          "personId": "zhou_xiao_jin",
+          "surfaceForms": [
+            "周虓"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "沛郡太守戴",
+          "沛郡太守戴𨔵"
+        ],
+        [
+          "周在秦国",
+          "周虓在秦国"
+        ]
+      ]
+    },
+    "tj_v104_b05": {
+      "eraLabel": "晋孝武帝太元四年",
+      "title": "襄阳陷落朱序被执、韦钟拔魏兴吉挹绝食殉节与谢玄留城声东击西解彭城围",
+      "shortTitle": "襄阳陷落·吉挹殉节",
+      "places": [
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "顺阳",
+          "resolvedCoord": [
+            111.65,
+            32.83
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "魏兴",
+          "resolvedCoord": [
+            109.03,
+            32.68
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "巴东",
+          "resolvedCoord": [
+            109.461,
+            31.021
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "留城",
+          "resolvedCoord": [
+            116.82,
+            34.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b05_xiangyang",
+          "label": "李伯护内应襄阳陷落",
+          "fromFaction": "东晋",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "襄阳",
+          "radiusKm": 48,
+          "note": "二月襄阳督护李伯护通秦内应，城陷执朱序，坚拜序度支尚书而斩伯护，以梁成镇襄阳。"
+        },
+        {
+          "id": "patch_v104_b05_weixing",
+          "label": "魏兴陷落吉挹不言不食殉节",
+          "fromFaction": "东晋",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "魏兴",
+          "radiusKm": 42,
+          "note": "四月毛虎生救巴中败退，韦钟拔魏兴，吉挹不言不食而死，坚叹「何晋氏之多忠臣也」。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "广陵",
+          "toPlace": "留城",
+          "label": "谢玄扬声攻留城智解彭城之围"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "巴东",
+          "toPlace": "魏兴",
+          "label": "毛虎生击巴中救魏兴失利"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "fu_pi",
+          "surfaceForms": [
+            "长乐公丕"
+          ]
+        },
+        {
+          "personId": "liang_xi_qin",
+          "surfaceForms": [
+            "梁熙"
+          ]
+        },
+        {
+          "personId": "liu_bo_jin",
+          "surfaceForms": [
+            "刘波",
+            "波"
+          ]
+        },
+        {
+          "personId": "zhu_xu_jin",
+          "surfaceForms": [
+            "朱序",
+            "序"
+          ]
+        },
+        {
+          "personId": "liang_cheng_qin",
+          "surfaceForms": [
+            "梁成"
+          ]
+        },
+        {
+          "personId": "zhang_hao_qin",
+          "surfaceForms": [
+            "张蚝"
+          ]
+        },
+        {
+          "personId": "xie_xuan",
+          "surfaceForms": [
+            "谢玄",
+            "玄"
+          ]
+        },
+        {
+          "personId": "peng_chao_qin",
+          "surfaceForms": [
+            "彭超",
+            "超"
+          ]
+        },
+        {
+          "personId": "mao_husheng",
+          "surfaceForms": [
+            "毛虎生",
+            "虎生"
+          ]
+        },
+        {
+          "personId": "lv_guang",
+          "surfaceForms": [
+            "吕光"
+          ]
+        },
+        {
+          "personId": "wei_zhong_qin",
+          "surfaceForms": [
+            "韦钟"
+          ]
+        },
+        {
+          "personId": "ji_yi_jin",
+          "surfaceForms": [
+            "吉挹",
+            "挹"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "报戴",
+          "报告戴𨔵"
+        ]
+      ]
+    },
+    "tj_v104_b06": {
+      "eraLabel": "晋孝武帝太元四年",
+      "title": "秦俱难彭超围三阿逼广陵、谢玄连破盱眙焚淮桥君川大捷与谢安镇以和静",
+      "shortTitle": "谢玄三阿君川大捷",
+      "places": [
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "盱眙",
+          "resolvedCoord": [
+            118.5,
+            33.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "三阿",
+          "resolvedCoord": [
+            119.32,
+            33.12
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "广陵",
+          "resolvedCoord": [
+            119.41,
+            32.41
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "淮阴",
+          "resolvedCoord": [
+            119.14,
+            33.5
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "君川",
+          "resolvedCoord": [
+            118.42,
+            33.42
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涂中",
+          "resolvedCoord": [
+            118.31,
+            32.3
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "下邳",
+          "resolvedCoord": [
+            117.95,
+            34.08
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b06_sana",
+          "label": "谢玄三阿盱眙君川连捷退秦",
+          "fromFaction": "前秦",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "三阿",
+          "radiusKm": 48,
+          "note": "五月秦军六万围三阿距广陵百里、京师震恐；谢玄自广陵出击连破三阿、盱眙，夜焚淮桥大破俱难彭超于君川。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "襄阳",
+          "toPlace": "盱眙",
+          "label": "毛当王显东会俱难彭超拔盱眙"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "广陵",
+          "toPlace": "三阿",
+          "label": "谢玄北府兵疾援大破三阿"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "三阿",
+          "toPlace": "君川",
+          "label": "谢玄何谦焚淮桥追破君川"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "mao_dang",
+          "surfaceForms": [
+            "毛当"
+          ]
+        },
+        {
+          "personId": "ju_nan",
+          "surfaceForms": [
+            "俱难",
+            "难"
+          ]
+        },
+        {
+          "personId": "peng_chao_qin",
+          "surfaceForms": [
+            "彭超",
+            "超"
+          ]
+        },
+        {
+          "personId": "xie_shi_jin",
+          "surfaceForms": [
+            "谢石",
+            "石"
+          ]
+        },
+        {
+          "personId": "xie_xuan",
+          "surfaceForms": [
+            "谢玄",
+            "玄"
+          ]
+        },
+        {
+          "personId": "wang_yun_jin",
+          "surfaceForms": [
+            "王蕴",
+            "蕴"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "苻坚任命毛当为徐州刺史，镇守彭城；毛盛为兖州刺史，镇守湖陆；王显为扬州刺史，戍守下。",
+          "前秦朝廷于是改派毛当出任徐州刺史镇守彭城，毛盛出任兖州刺史镇守湖陆，王显出任扬州刺史驻防下邳。"
+        ],
+        [
+          "与何谦、戴、田洛",
+          "与何谦、戴𨔵、田洛"
+        ],
+        [
+          "高密内史毛之",
+          "高密内史毛璪之"
+        ]
+      ]
+    },
+    "tj_v104_b07": {
+      "eraLabel": "晋孝武帝太元五年",
+      "title": "秦行唐公苻洛联北海公重叛屯中山十万、窦冲吕光破擒洛斩重与石越浮海袭和龙",
+      "shortTitle": "苻洛谋反·中山败擒",
+      "places": [
+        {
+          "name": "和龙",
+          "resolvedCoord": [
+            120.45,
+            41.57
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "中山",
+          "resolvedCoord": [
+            114.197,
+            38.328
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东莱",
+          "resolvedCoord": [
+            120.76,
+            37.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b07_zhongshan",
+          "label": "窦冲吕光中山大破生擒苻洛",
+          "fromFaction": "叛军",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "中山",
+          "radiusKm": 48,
+          "note": "三月苻洛以灭代求开府不得叛于和龙，联兄重屯中山十万；五月窦冲破擒苻洛、吕光追斩苻重于蓟，石越浮海克和龙。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "叛军",
+          "tint": "#a64d3d",
+          "fromPlace": "和龙",
+          "toPlace": "中山",
+          "label": "苻洛苻重联兵十万南屯中山"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "中山",
+          "label": "窦冲吕光北讨破擒苻洛斩重"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "东莱",
+          "toPlace": "和龙",
+          "label": "石越率万骑浮海奇袭克和龙"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "zhu_rong_qin",
+          "surfaceForms": [
+            "朱肜"
+          ]
+        },
+        {
+          "personId": "fu_luo",
+          "surfaceForms": [
+            "行唐公洛",
+            "洛"
+          ]
+        },
+        {
+          "personId": "lv_guang",
+          "surfaceForms": [
+            "吕光",
+            "光"
+          ]
+        },
+        {
+          "personId": "dou_chong",
+          "surfaceForms": [
+            "窦冲"
+          ]
+        },
+        {
+          "personId": "shi_yue_qin",
+          "surfaceForms": [
+            "石越"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "王、王琳",
+          "王緼、王琳"
+        ],
+        [
+          "太守王为右司马",
+          "太守王緼为右司马"
+        ]
+      ]
+    },
+    "tj_v104_b08": {
+      "eraLabel": "晋孝武帝太元五年",
+      "title": "苻融入相、苻丕镇邺、苻坚分氐十五万户散居方镇与赵整援琴歌谏",
+      "shortTitle": "秦分氐户·赵整琴谏",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "洛阳",
+          "resolvedCoord": [
+            112.451,
+            34.621
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "枹罕",
+          "resolvedCoord": [
+            103.211,
+            35.601
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "彭城",
+          "resolvedCoord": [
+            117.181,
+            34.261
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "许昌",
+          "resolvedCoord": [
+            113.85,
+            34.04
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b08_changan",
+          "label": "苻坚分氐十五万户镇方镇",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 48,
+          "note": "七月苻坚召苻融入相、遣苻丕镇邺，并分关中氐人十五万户散居各州镇；赵整援琴歌「远徙种人留鲜卑」，坚笑不纳。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "邺",
+          "label": "长乐公苻丕领氐三千户镇邺"
+        },
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "枹罕",
+          "label": "毛兴镇枹罕王腾镇晋阳"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "sima_daozi",
+          "surfaceForms": [
+            "会稽王道子"
+          ]
+        },
+        {
+          "personId": "fu_pi",
+          "surfaceForms": [
+            "长乐公丕",
+            "丕"
+          ]
+        },
+        {
+          "personId": "fu_hui_qin",
+          "surfaceForms": [
+            "平原公晖"
+          ]
+        },
+        {
+          "personId": "mao_xing_qin",
+          "surfaceForms": [
+            "毛兴"
+          ]
+        },
+        {
+          "personId": "mao_dang",
+          "surfaceForms": [
+            "毛当"
+          ]
+        },
+        {
+          "personId": "zhao_zheng_qin",
+          "surfaceForms": [
+            "赵整"
+          ]
+        },
+        {
+          "personId": "wang_huanghou_jing",
+          "excludeForms": [
+            "皇后王氏"
+          ]
+        },
+        {
+          "personId": "zhao_youmiaowang",
+          "excludeForms": [
+            "赵迁"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[9]前秦王苻坚任命左禁将军杨壁为秦州刺史，尚书赵迁为洛州刺史，南巴校尉姜宇为宁州刺史。",
+          "[9]前秦王苻坚调任左禁将军杨壁掌管秦州任刺史，尚书赵迁掌管洛州任刺史，南巴校尉姜宇掌管宁州任刺史。"
+        ],
+        [
+          "三原、九、武都",
+          "三原、九嵕、武都"
+        ],
+        [
+          "九氐酋",
+          "九嵕氐酋"
+        ],
+        [
+          "镇守罕",
+          "镇守枹罕"
+        ]
+      ]
+    },
+    "tj_v104_b09": {
+      "eraLabel": "晋孝武帝太元六年",
+      "title": "孝武帝初奉佛法、杜瑗斩李逊平交州与桓石虔桓石民管城大捷破都贵",
+      "shortTitle": "桓石虔管城大捷",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "交州",
+          "resolvedCoord": [
+            105.851,
+            21.031
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "竟陵",
+          "resolvedCoord": [
+            113.16,
+            30.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "管城（竟陵）",
+          "resolvedCoord": [
+            112.9,
+            31.18
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b09_guancheng",
+          "label": "桓石虔拔管城俘斩秦兵万七千",
+          "fromFaction": "前秦",
+          "toFaction": "东晋",
+          "tint": "#4c7491",
+          "mode": "halo",
+          "centerPlace": "管城（竟陵）",
+          "radiusKm": 44,
+          "note": "十二月秦都贵遣阎振、吴仲二万寇竟陵，桓石虔、桓石民袭击破之，拔管城俘斩万七千人。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "襄阳",
+          "toPlace": "竟陵",
+          "label": "都贵遣阎振吴仲二万南寇竟陵"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "竟陵",
+          "toPlace": "管城（竟陵）",
+          "label": "桓石虔桓石民大破拔管城"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "xie_shi_jin",
+          "surfaceForms": [
+            "谢石"
+          ]
+        },
+        {
+          "personId": "xi_yin",
+          "surfaceForms": [
+            "郗愔",
+            "愔"
+          ]
+        },
+        {
+          "personId": "huan_shiqian",
+          "surfaceForms": [
+            "桓石虔",
+            "石虔"
+          ]
+        },
+        {
+          "personId": "huan_shimin",
+          "surfaceForms": [
+            "桓石民",
+            "石民"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "故武陵王在新安去世",
+          "原武陵王司马晞在新安去世"
+        ],
+        [
+          "任命前会稽内史郗为司空。郗固执地辞让",
+          "任命前会稽内史郗愔为司空。郗愔固执地辞让"
+        ]
+      ]
+    },
+    "tj_v104_b10": {
+      "eraLabel": "晋孝武帝太元七年",
+      "title": "苻阳王皮周虓谋反获宥、王永镇幽州与吕光受命率步骑十万西征西域",
+      "shortTitle": "吕光受命西征西域",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蓟",
+          "resolvedCoord": [
+            116.401,
+            39.901
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "玉门",
+          "resolvedCoord": [
+            93.86,
+            40.35
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "高昌",
+          "resolvedCoord": [
+            89.53,
+            42.85
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "焉耆",
+          "resolvedCoord": [
+            86.57,
+            42.06
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龟兹",
+          "resolvedCoord": [
+            82.96,
+            41.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b10_changan",
+          "label": "苻坚遣吕光十万大军西征西域",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 46,
+          "note": "九月车师王弥窴、鄯善王休密驮请为乡导，苻坚违苻融谏，命吕光总步骑十万、铁骑五千西伐西域。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "龟兹",
+          "label": "吕光率步骑十万受命西征西域"
+        },
+        {
+          "faction": "东晋",
+          "tint": "#4c7491",
+          "fromPlace": "襄阳",
+          "toPlace": "长安",
+          "label": "朱绰袭襄阳焚沔北屯田而还"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "zhou_xiao_jin",
+          "surfaceForms": [
+            "周虓"
+          ]
+        },
+        {
+          "personId": "wang_yong_qin",
+          "surfaceForms": [
+            "王永",
+            "永"
+          ]
+        },
+        {
+          "personId": "lv_guang",
+          "surfaceForms": [
+            "吕光"
+          ]
+        },
+        {
+          "personId": "du_jin_liang",
+          "surfaceForms": [
+            "杜进"
+          ]
+        },
+        {
+          "personId": "gao_chang_zhao",
+          "excludeForms": [
+            "高昌"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "车师前部王弥",
+          "车师前部王弥窴"
+        ],
+        [
+          "尚书郎周谋反",
+          "尚书郎周虓谋反"
+        ]
+      ]
+    },
+    "tj_v104_b11": {
+      "eraLabel": "晋孝武帝太元七年",
+      "title": "苻坚太极殿大议南伐东晋、夸言投鞭断流与苻融权翼石越道安张夫人极谏不纳",
+      "shortTitle": "太极殿议·坚决伐晋",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寿春",
+          "resolvedCoord": [
+            116.781,
+            32.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v104_b11_changan",
+          "label": "太极殿大议苻坚独断决意伐晋",
+          "fromFaction": "前秦",
+          "toFaction": "前秦",
+          "tint": "#5d506b",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 52,
+          "note": "十月苻坚集百官议伐晋，夸言「投鞭于江足断其流」；苻融、权翼、石越、太子宏、沙门道安、张夫人、苻诜齐谏皆不纳，惟朱肜、慕容垂赞之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "前秦",
+          "tint": "#5d506b",
+          "fromPlace": "长安",
+          "toPlace": "建康",
+          "label": "苻坚独断决策大举南伐东晋"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "zhu_rong_qin",
+          "surfaceForms": [
+            "朱肜"
+          ]
+        },
+        {
+          "personId": "shi_yue_qin",
+          "surfaceForms": [
+            "石越"
+          ]
+        },
+        {
+          "personId": "fu_hong_qin",
+          "surfaceForms": [
+            "太子宏"
+          ]
+        },
+        {
+          "personId": "shi_daoan",
+          "surfaceForms": [
+            "沙门道安",
+            "道安"
+          ]
+        },
+        {
+          "personId": "zhang_furen_qin",
+          "surfaceForms": [
+            "张夫人"
+          ]
+        },
+        {
+          "personId": "wang_mi",
+          "excludeForms": [
+            "王弥"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "中　山公苻诜",
+          "中山公苻诜"
+        ]
+      ]
+    }
+  }
+}
