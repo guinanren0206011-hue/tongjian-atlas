@@ -1,0 +1,5857 @@
+{
+  "version": 1,
+  "era": "dongjin_r2_17_delta",
+  "title": "Unit R2-17 新增人物增量补丁（卷113至卷118 · 桓玄篡晋、刘裕建义北伐灭燕秦、胡夏北燕立国与东晋终局核心人物）",
+  "description": "《资治通鉴》卷一百十三至卷一百十八（元兴二年至元熙元年 · 公元403—419年）新增核心人物增量补丁，结构与 persons_jinchao.json / persons_dongjin.json 完全一致，可直接并入 persons_dongjin.json。",
+  "persons": [
+    {
+      "id": "liu_yi_xile",
+      "canonicalName": "刘毅（东晋）",
+      "surname": "刘",
+      "givenName": "毅",
+      "courtesyName": "希乐",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 卫将军 / 荆州刺史（南平郡公・建义元勋）",
+      "activeSpan": "？—公元412（小字盘龙，404京口举义破桓玄于峥嵘洲、405克江陵，410桑落洲败于卢循，412镇荆自伐为刘裕所灭）",
+      "roles": [
+        "京口举义与峥嵘洲大捷头号功臣，号「一掷百万」的寒门豪杰",
+        "刚愎自矜、居荆州与刘裕争衡而终败死牛牧寺的悲剧枭雄"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "刘希乐",
+        "刘盘龙",
+        "南平郡公刘毅"
+      ],
+      "aliases": [
+        {
+          "name": "刘毅",
+          "kind": "alternate_record",
+          "note": "与西晋司隶校尉刘毅同名，按节定向标注"
+        },
+        {
+          "name": "刘希乐",
+          "kind": "courtesy",
+          "note": "字希乐，小字盘龙"
+        }
+      ],
+      "summary": "彭城沛人，刘迈之弟，家贫而有大志，桓玄叹其「家无檐石之储，樗蒲一掷百万」。元兴三年（404）与刘裕、何无忌合谋起义，广陵斩桓弘、覆舟破桓谦，五月于峥嵘洲以不满万人火攻大破桓玄，翌年克江陵迎安帝返正，封南平郡公。然毅性刚愎自伐，素不服刘裕，恨不遇刘邦项羽争中原；义熙六年（410）轻战桑落洲大败于卢循，又记子鹅炙私怨夺庾悦江州。八年（412）出镇荆州结谢混、郗僧施图自固，刘裕先诛刘藩、谢混，遣王镇恶百舸奇袭江陵，毅夜奔牛牧寺遭拒自缢而死。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城沛刘氏 · 刘迈弟",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "始合终裂：共举义旗，412为裕奇袭平灭"
+        },
+        {
+          "targetId": "he_wuji",
+          "kind": "ally",
+          "label": "建义同袍：共议讨玄、同破桓楚"
+        },
+        {
+          "targetId": "liu_fan_xile",
+          "kind": "kin",
+          "label": "从弟：请藩自副为裕诱诛"
+        },
+        {
+          "targetId": "xie_hun_jin",
+          "kind": "ally",
+          "label": "清望同党：朝士多归，412同诛"
+        },
+        {
+          "targetId": "wang_zhen_e",
+          "kind": "rival",
+          "label": "奇袭灭亡：镇恶百舸诈袭江陵破毅"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b05",
+        "tj_v113_b06",
+        "tj_v113_b07",
+        "tj_v113_b08",
+        "tj_v113_b10",
+        "tj_v114_b01",
+        "tj_v114_b02",
+        "tj_v114_b06",
+        "tj_v115_b01",
+        "tj_v115_b07",
+        "tj_v116_b02",
+        "tj_v116_b03",
+        "tj_v116_b04"
+      ]
+    },
+    {
+      "id": "he_wuji",
+      "canonicalName": "何无忌",
+      "surname": "何",
+      "givenName": "无忌",
+      "courtesyName": "",
+      "posthumousTitle": "忠肃",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 镇南将军 / 江州刺史（安成忠肃公・刘牢之外甥）",
+      "activeSpan": "？—公元410（404京口举义手斩桓脩、桑落洲智破何澹之，410豫章轻战卢循握节战死）",
+      "roles": [
+        "刘牢之外甥，与刘裕并称京口建义三杰、握节殉国的镇南将军"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "何无忌"
+      ],
+      "aliases": [
+        {
+          "name": "安成忠肃公",
+          "kind": "posthumous",
+          "note": "封安成郡公，战殁谥忠肃"
+        }
+      ],
+      "summary": "东海郯人，刘牢之之甥，桓玄惮其「酷似其舅」。元兴二年（403）潜赴山阴劝刘裕讨玄；三年（404）夜草檄文得母激赏，丙辰著传诏服混入京口斩桓脩，荐刘穆之入裕幕，旋于桑落洲智夺大舫大破何澹之、同破桓玄于峥嵘洲，封安成郡公，出督江州。义熙六年（410）三月卢循、徐道覆乘刘裕北伐南燕北上，无忌不纳邓潜之固守之谏，舟师进战豫章遇大风船溃，终握节不屈战死。",
+      "clan": {
+        "surname": "东海何氏",
+        "lineage": "东海何氏 · 刘牢之外甥",
+        "father": "何准",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_laozhi",
+          "kind": "kin",
+          "label": "舅甥：酷似其舅，誓为舅复仇讨桓玄"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "ally",
+          "label": "建义首倡：同舟密谋举义并荐刘穆之"
+        },
+        {
+          "targetId": "liu_daogui",
+          "kind": "ally",
+          "label": "西征搭档：同破桑落洲、峥嵘洲"
+        },
+        {
+          "targetId": "lu_xun_jin",
+          "kind": "rival",
+          "label": "战死：义熙六年豫章迎战卢循握节殉国"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b02",
+        "tj_v113_b04",
+        "tj_v113_b05",
+        "tj_v113_b07",
+        "tj_v113_b08",
+        "tj_v113_b09",
+        "tj_v114_b01",
+        "tj_v114_b02",
+        "tj_v114_b06",
+        "tj_v114_b07",
+        "tj_v115_b06"
+      ]
+    },
+    {
+      "id": "liu_daogui",
+      "canonicalName": "刘道规",
+      "surname": "刘",
+      "givenName": "道规",
+      "courtesyName": "道则",
+      "posthumousTitle": "烈武",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 荆州刺史（南郡烈武公・刘裕少弟）",
+      "activeSpan": "公元370—412（404广陵斩桓弘、峥嵘洲力主血战破桓玄，405—412镇荆州破桓谦徐道覆，秋毫无犯）",
+      "roles": [
+        "刘裕诸弟中最具将略仁望的南郡公，江陵焚书破桓谦、游军败徐道覆的荆楚柱石"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "刘道规"
+      ],
+      "aliases": [
+        {
+          "name": "南郡烈武公",
+          "kind": "posthumous",
+          "note": "谥烈武，南朝宋追封临川烈武王"
+        }
+      ],
+      "summary": "彭城人，刘裕少弟，字道则，沉毅有大略。元兴三年（404）任桓弘参军，与孟昶、刘毅共斩弘据广陵；五月峥嵘洲力排众议主战大破桓玄。义熙元年（405）镇荆州，为政宽仁严明；六年（410）桓谦、苟林并逼江陵，道规夜开城门示信、单马迎鲁宗之，斩谦焚交通之书，秋又设刘遵游军于豫章口大破徐道覆三万众，保全上游。八年（412）以疾归，在荆累年府库如旧、秋毫无犯，旋卒。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城刘氏 · 刘翘幼子 · 刘裕弟",
+        "father": "刘翘",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "kin",
+          "label": "亲兄：替兄固守荆州上游七载"
+        },
+        {
+          "targetId": "huan_qian_jin",
+          "kind": "rival",
+          "label": "击斩：义熙六年大破桓谦于枝江"
+        },
+        {
+          "targetId": "xu_daofu",
+          "kind": "rival",
+          "label": "大捷：豫章口奇设游军溃徐道覆三万众"
+        },
+        {
+          "targetId": "lu_zongzhi",
+          "kind": "ally",
+          "label": "推诚相结：单马出迎委守江陵"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b05",
+        "tj_v113_b07",
+        "tj_v113_b08",
+        "tj_v113_b09",
+        "tj_v113_b10",
+        "tj_v114_b01",
+        "tj_v114_b04",
+        "tj_v115_b09",
+        "tj_v115_b10",
+        "tj_v116_b03"
+      ]
+    },
+    {
+      "id": "liu_daolian",
+      "canonicalName": "刘道怜",
+      "surname": "刘",
+      "givenName": "道怜",
+      "courtesyName": "",
+      "posthumousTitle": "长沙景王",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 司空 / 荆州刺史（刘裕仲弟）",
+      "activeSpan": "公元368—422（405彭城破魏军，415镇荆州咨决于谢方明，419拜司空镇京口）",
+      "roles": [
+        "刘裕同母仲弟，虽才干不及兄及少弟而常任藩镇重职"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "刘道怜"
+      ],
+      "aliases": [],
+      "summary": "彭城人，刘裕仲弟。义熙元年（405）与孟龙符救彭城斩叛将刘该、击退北魏；十一年（415）监建康留府，旋以骠骑将军镇荆州，以其贪鄙无能，刘裕特配谢方明为长史专决府事；元熙元年（419）拜司空出镇京口，萧太妃尝请以为扬州刺史，裕固以「扬州根本非道怜所了」辞之。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城刘氏 · 刘翘次子 · 刘裕仲弟",
+        "father": "刘翘",
+        "children": [
+          "刘义庆"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "kin",
+          "label": "亲兄：随兄征伐并历镇荆州京口"
+        },
+        {
+          "targetId": "liu_daogui",
+          "kind": "kin",
+          "label": "亲弟：兄弟同仕义熙朝"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b03",
+        "tj_v115_b07",
+        "tj_v116_b02",
+        "tj_v116_b04",
+        "tj_v117_b01",
+        "tj_v117_b03",
+        "tj_v118_b07",
+        "tj_v118_b10",
+        "tj_v118_b12"
+      ]
+    },
+    {
+      "id": "liu_muzhi",
+      "canonicalName": "刘穆之",
+      "surname": "刘",
+      "givenName": "穆之",
+      "courtesyName": "道和",
+      "posthumousTitle": "文宣",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 尚书左仆射（刘裕首席谋主与内政大管家）",
+      "activeSpan": "公元360—417（小字道民，404京口坏裳赴裕，408密策促裕入辅扬州，416内总朝政外供北伐，417病卒致裕急还）",
+      "roles": [
+        "目览辞讼、手答笺书、耳听口酬五官并用的刘裕第一谋主",
+        "总摄建康留府、其卒直接导致刘裕弃长安东还的霸业柱石"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "刘穆之",
+        "刘道民"
+      ],
+      "aliases": [
+        {
+          "name": "刘道民",
+          "kind": "courtesy",
+          "note": "小字道民，字道和"
+        }
+      ],
+      "summary": "东莞莒人，世居京口。元兴三年（404）刘裕初起京口，采何无忌荐驰召穆之，穆之坏布裳为袴应召，立定军政大纲；克建康后随方矫正法度，旬日风俗顿改。义熙四年（408）刘毅等图排挤刘裕，穆之密疏力促裕入朝领扬州；八年（412）助防诸葛长民；十二年（416）裕北伐后秦，穆之入居东府内总朝政、外供军旅，决断如流、食必方丈。冬，裕遣王弘北来讽求九锡，穆之以久掌留任愧惧发病，十三年（417）十一月卒，裕痛悼失根本，遂决意离长安东归。",
+      "clan": {
+        "surname": "东莞刘氏",
+        "lineage": "东莞刘氏（京口侨姓）",
+        "father": "",
+        "children": [
+          "刘虑之"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "第一腹心：总摄内政十四载，卒致裕急还建康"
+        },
+        {
+          "targetId": "he_wuji",
+          "kind": "recommended",
+          "label": "举荐：京口起义当日荐穆之为主簿"
+        },
+        {
+          "targetId": "xie_hui_jin",
+          "kind": "recommended",
+          "label": "识拔：向刘裕举荐谢晦入太尉府"
+        },
+        {
+          "targetId": "xu_xianzhi",
+          "kind": "colleague",
+          "label": "副手继任：穆之卒后徐羡之代管留任"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b05",
+        "tj_v113_b06",
+        "tj_v114_b10",
+        "tj_v115_b03",
+        "tj_v116_b01",
+        "tj_v116_b04",
+        "tj_v116_b05",
+        "tj_v117_b01",
+        "tj_v117_b03",
+        "tj_v117_b06",
+        "tj_v117_b08",
+        "tj_v118_b05"
+      ]
+    },
+    {
+      "id": "meng_chang_jin",
+      "canonicalName": "孟昶",
+      "surname": "孟",
+      "givenName": "昶",
+      "courtesyName": "彦远",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 尚书左仆射 / 丹杨尹（京口建义元勋）",
+      "activeSpan": "？—公元410（404广陵斩桓弘任长史，409力赞伐南燕监留府，410桑落败后惧卢循逼京师仰药自裁）",
+      "roles": [
+        "散家资举义广陵、力主北伐南燕却于卢循逼京时惧而自裁的左仆射"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "孟昶",
+        "孟彦远"
+      ],
+      "aliases": [
+        {
+          "name": "孟彦远",
+          "kind": "courtesy",
+          "note": "字彦远"
+        }
+      ],
+      "summary": "平昌安丘人，初为青州主簿。因刘迈向桓玄毁之而愤然与刘裕定谋起义，妻周氏慷慨散财助军；元兴三年（404）与刘毅、刘道规潜入广陵斩桓弘，克建康后任丹杨尹、尚书左仆射。义熙五年（409）独与谢裕、臧熹力赞刘裕伐南燕并监中军留府；六年（410）刘毅败于桑落洲，卢循十万兵逼京师，昶主张奉帝过江遭刘裕驳斥，自觉必败遂上表引咎仰药自杀。",
+      "clan": {
+        "surname": "平昌孟氏",
+        "lineage": "平昌孟氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "ally",
+          "label": "建义元勋：斩桓弘、赞伐南燕，410惧卢循自裁"
+        },
+        {
+          "targetId": "liu_yi_xile",
+          "kind": "ally",
+          "label": "广陵起兵：同斩桓弘"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b05",
+        "tj_v113_b06",
+        "tj_v114_b10",
+        "tj_v115_b01",
+        "tj_v115_b07",
+        "tj_v115_b08"
+      ]
+    },
+    {
+      "id": "zhuge_changmin",
+      "canonicalName": "诸葛长民",
+      "surname": "诸葛",
+      "givenName": "长民",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 豫州刺史 / 监太尉留府（建义元勋）",
+      "activeSpan": "？—公元413（404历阳失期脱槛复归，412监留府闻刘毅诛而自疑叹「欲为丹徒布衣岂可得」，413为刘裕伏壮士拉杀）",
+      "roles": [
+        "京口建义功臣，因贪纵自疑而叹「贫贱思富贵，富贵履危机」终遭拉杀的豫州刺史"
+      ],
+      "activeVolumes": [
+        113,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "诸葛长民"
+      ],
+      "aliases": [],
+      "summary": "琅邪阳都人，有文武干用而骄纵贪侈。元兴三年（404）参与京口举义，拟于历阳杀刁逵而失期被槛车送玄，途中遇玄败获释，旋破桓歆杨秋、镇山阳与青州。义熙八年（412）刘裕西讨刘毅，使长民监留府；毅既诛，长民大惧叹「昔年醢彭越，今年杀韩信」「今日欲为丹徒布衣岂可得邪」，又密结刘敬宣遭拒。九年（413）三月裕轻舟潜归东府，伏壮士丁旿于幔后拉杀长民并诛其弟黎民。",
+      "clan": {
+        "surname": "琅邪诸葛氏",
+        "lineage": "琅邪诸葛氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "猜疑伏诛：412监留府自疑，413遭丁旿拉杀"
+        },
+        {
+          "targetId": "liu_jingxuan",
+          "kind": "colleague",
+          "label": "密结遭拒：致书结敬宣而敬宣密呈刘裕"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b06",
+        "tj_v113_b07",
+        "tj_v115_b07",
+        "tj_v115_b08",
+        "tj_v116_b04",
+        "tj_v116_b05",
+        "tj_v116_b07"
+      ]
+    },
+    {
+      "id": "wei_yongzhi",
+      "canonicalName": "魏咏之",
+      "surname": "魏",
+      "givenName": "咏之",
+      "courtesyName": "长道",
+      "posthumousTitle": "桓",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 荆州刺史 / 豫州刺史（建义功臣）",
+      "activeSpan": "？—公元405（生而兔缺得殷仲堪医治，404京口举义破桓歆杨秋，405出镇荆州旋卒）",
+      "roles": [
+        "寒微出身、参与京口举义并斩杨秋于练固的东晋名将"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "魏咏之"
+      ],
+      "aliases": [],
+      "summary": "任城人，家贫好学，参与元兴三年（404）京口起义，随刘裕平桓玄后任豫州刺史镇历阳，率诸葛长民、刘敬宣等击破桓歆，斩氐帅杨秋于练固；义熙元年（405）转吴国内史、荆州刺史，未几病卒。",
+      "clan": {
+        "surname": "任城魏氏",
+        "lineage": "任城魏氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "ally",
+          "label": "建义功臣：参与京口举义，破桓歆斩杨秋"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b06",
+        "tj_v113_b07",
+        "tj_v114_b02",
+        "tj_v114_b04"
+      ]
+    },
+    {
+      "id": "tan_pingzhi",
+      "canonicalName": "檀凭之",
+      "surname": "檀",
+      "givenName": "凭之",
+      "courtesyName": "庆子",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 建武司马（高平檀氏・罗落桥殉难功臣）",
+      "activeSpan": "？—公元404（404京口举义任司马，三月罗落桥战皇甫敷力战阵亡）",
+      "roles": [
+        "高平檀氏宗兄，京口举义首任司马、血战罗落桥阵亡的烈将"
+      ],
+      "activeVolumes": [
+        113
+      ],
+      "autoMatchForms": [
+        "檀凭之"
+      ],
+      "aliases": [],
+      "summary": "高平金乡人，檀韶、檀祗、檀道济之从叔，少有勇略。元兴三年（404）参与京口起义，推刘裕为盟主而凭之为司马；三月进军罗落桥与桓玄猛将皇甫敷激战，凭之阵亡，激起刘裕奋进斩敷并决胜覆舟山。",
+      "clan": {
+        "surname": "高平檀氏",
+        "lineage": "高平檀氏（京口北府将门）",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "ally",
+          "label": "建义司马：血战罗落桥阵亡"
+        },
+        {
+          "targetId": "tan_daoji",
+          "kind": "kin",
+          "label": "叔侄：高平檀氏将门先驱"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b05",
+        "tj_v113_b06"
+      ]
+    },
+    {
+      "id": "tan_daoji",
+      "canonicalName": "檀道济",
+      "surname": "檀",
+      "givenName": "道济",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 冠军将军（高平檀氏・北伐后秦头号猛将）",
+      "activeSpan": "？—公元436（410随王镇之入援建康，416伐秦克项城许昌洛阳，417破秦鲁公姚绍于潼关）",
+      "roles": [
+        "高平檀氏最杰出的战将，义熙北伐攻克许昌、洛阳与激战潼关的先锋主帅"
+      ],
+      "activeVolumes": [
+        115,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "檀道济"
+      ],
+      "aliases": [],
+      "summary": "高平金乡人，檀韶、檀祗之弟，随刘裕建义而起。义熙六年（410）以天门太守入援建康；十一年（415）随伐司马休之；十二年（416）刘裕大举伐后秦，道济以冠军将军与王镇恶自淮淝进兵，所向克捷，连下项城、新蔡、许昌、成皋，十月攻克洛阳，复于十三年（417）三月与沈林子在潼关大破后秦太宰姚绍，军威震于关中。",
+      "clan": {
+        "surname": "高平檀氏",
+        "lineage": "高平檀氏 · 檀韶檀祗弟",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "北伐大将：克许昌洛阳、潼关破姚绍"
+        },
+        {
+          "targetId": "tan_zhi_jin",
+          "kind": "kin",
+          "label": "兄长：高平檀氏三兄弟"
+        },
+        {
+          "targetId": "shen_linzi",
+          "kind": "ally",
+          "label": "潼关搭档：合击大破秦将姚绍"
+        },
+        {
+          "targetId": "wang_zhen_e",
+          "kind": "colleague",
+          "label": "北伐双锋：共克中原直抵潼关"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b09",
+        "tj_v117_b01",
+        "tj_v117_b06",
+        "tj_v117_b07",
+        "tj_v117_b08",
+        "tj_v118_b01"
+      ]
+    },
+    {
+      "id": "tan_zhi_jin",
+      "canonicalName": "檀祗",
+      "surname": "檀",
+      "givenName": "祗",
+      "courtesyName": "恭叔",
+      "posthumousTitle": "威侯",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 青州刺史（广陵相・击五鼓退敌名将）",
+      "activeSpan": "公元368—419（405平桓玄余党，414司马国璠夜袭广陵，祗伤中令击五鼓惊退之，416险遭穆之见疑）",
+      "roles": [
+        "广陵夜袭中负伤击五鼓智退司马国璠的高平檀氏中兄"
+      ],
+      "activeVolumes": [
+        114,
+        116,
+        117
+      ],
+      "autoMatchForms": [
+        "檀祗"
+      ],
+      "aliases": [],
+      "summary": "高平金乡人，檀韶弟、檀道济兄。随刘裕建义，义熙元年（405）平桓亮、苻宏余党，出任青州刺史兼广陵相。十年（414）司马国璠兄弟夜潜广陵直上听事，祗负箭伤入内，沉着命击五鼓诈天明，果惊退国璠；十二年（416）裕北伐时祗自广陵赴涂中讨亡命，几遭刘穆之疑，赖张邵解之。",
+      "clan": {
+        "surname": "高平檀氏",
+        "lineage": "高平檀氏 · 檀韶弟 · 檀道济兄",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tan_daoji",
+          "kind": "kin",
+          "label": "亲弟：檀氏三将之一"
+        },
+        {
+          "targetId": "tan_shao_jin",
+          "kind": "kin",
+          "label": "亲兄：檀韶镇江州"
+        },
+        {
+          "targetId": "sima_guofan",
+          "kind": "rival",
+          "label": "智退：414广陵击五鼓惊退国璠夜袭"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b03",
+        "tj_v116_b11",
+        "tj_v117_b06"
+      ]
+    },
+    {
+      "id": "tan_shao_jin",
+      "canonicalName": "檀韶",
+      "surname": "檀",
+      "givenName": "韶",
+      "courtesyName": "令孙",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 江州刺史（高平檀氏长兄）",
+      "activeSpan": "公元366—421（410随刘裕南讨卢循，416镇江州据中流）",
+      "roles": [
+        "高平檀氏长兄，义熙间历任宁朔将军、江州刺史的北府宿将"
+      ],
+      "activeVolumes": [
+        115,
+        117
+      ],
+      "autoMatchForms": [
+        "檀韶"
+      ],
+      "aliases": [],
+      "summary": "高平金乡人，檀祗、檀道济之兄，建义元勋。义熙六年（410）随刘裕南征卢循于大雷；十二年（416）刘裕北伐时出任江州刺史坐镇中流，与兄第道济、祗并掌重兵。",
+      "clan": {
+        "surname": "高平檀氏",
+        "lineage": "高平檀氏长兄",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tan_zhi_jin",
+          "kind": "kin",
+          "label": "亲弟：檀祗镇广陵"
+        },
+        {
+          "targetId": "tan_daoji",
+          "kind": "kin",
+          "label": "亲弟：檀道济领北伐先锋"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b10",
+        "tj_v117_b06"
+      ]
+    },
+    {
+      "id": "wang_zhen_e",
+      "canonicalName": "王镇恶",
+      "surname": "王",
+      "givenName": "镇恶",
+      "courtesyName": "",
+      "posthumousTitle": "壮侯",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 安西司马 / 龙骧将军（王猛之孙・灭后秦首功）",
+      "activeSpan": "公元373—418（409入刘裕幕被叹「将门有将」，412百舸奇袭平刘毅，417蒙冲溯渭决战渭桥灭后秦，418为沈田子猜害）",
+      "roles": [
+        "前秦名相王猛之孙，百舸平刘毅、渭桥灭后秦的义熙第一奇才名将",
+        "因关中豪望遭南人猜忌、竟死于同僚沈田子之手而致关中覆没的悲剧战神"
+      ],
+      "activeVolumes": [
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "王镇恶"
+      ],
+      "aliases": [],
+      "summary": "北海剧人，家于魏兴，前秦丞相王猛之孙，不长骑射而深通兵略果断。义熙五年（409）初见刘裕即叹「将门有将」，署中军参军；八年（412）请百舸昼夜兼行诈称刘兖州，一战奇袭江陵平灭刘毅。十二至十三年（416—417）北伐后秦，连克漆丘、许昌、洛阳，八月自请率蒙冲水军溯渭水直捣长安北门，弃舟登岸破斧沉舟血战渭桥，迫后秦主姚泓出降，裕劳曰「成吾霸业者卿也」。旋留辅刘义真镇长安，因功高见忌于南人，十四年（418）正月拒夏军之际为沈田子矫诏杀害，关中自此瓦解。",
+      "clan": {
+        "surname": "北海王氏",
+        "lineage": "北海王氏 · 王猛孙 · 王休子",
+        "father": "王休",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_meng_qin",
+          "kind": "kin",
+          "label": "祖孙：前秦名相王猛之孙"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "灭秦首功：裕劳「成吾霸业者卿也」却密嘱沈田子猜防"
+        },
+        {
+          "targetId": "liu_yi_xile",
+          "kind": "rival",
+          "label": "奇袭：412百舸诈袭江陵灭毅"
+        },
+        {
+          "targetId": "shen_tianzi",
+          "kind": "rival",
+          "label": "遭害：418北地拒夏时为田子猜杀"
+        },
+        {
+          "targetId": "wang_xiu_guanzhong",
+          "kind": "ally",
+          "label": "同僚复仇：镇恶遇害后王脩斩田子"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b01",
+        "tj_v116_b04",
+        "tj_v116_b05",
+        "tj_v117_b02",
+        "tj_v117_b06",
+        "tj_v117_b07",
+        "tj_v118_b01",
+        "tj_v118_b03",
+        "tj_v118_b05",
+        "tj_v118_b07",
+        "tj_v118_b11"
+      ]
+    },
+    {
+      "id": "wang_zhongde",
+      "canonicalName": "王仲德",
+      "surname": "王",
+      "givenName": "仲德",
+      "courtesyName": "",
+      "posthumousTitle": "桓侯",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 冀州刺史（开巨野入河水军前锋统帅）",
+      "activeSpan": "公元360—438（名懿字仲德，404抱侄方回候刘裕，410南陵破范崇民，416开巨野入河逼滑台，417劝止迁洛阳）",
+      "roles": [
+        "与刘裕患难相知、开巨野入黄河充当义熙北伐水军前锋的老将"
+      ],
+      "activeVolumes": [
+        113,
+        115,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "王仲德"
+      ],
+      "aliases": [
+        {
+          "name": "王懿（仲德）",
+          "kind": "alternate_record",
+          "note": "本名王懿，字仲德，以字行，勿与降魏之齐郡太守王懿混淆"
+        }
+      ],
+      "summary": "太原祁人，王元德之弟，初为前秦起兵抗慕容垂不克奔晋。元兴三年（404）兄元德以建康内应遇害，刘裕入城时仲德抱侄方回迎候，裕马上抱儿对哭，拜中兵参军。义熙六年（410）追破卢循党范崇民于南陵；十二年（416）督前锋水军开巨野泽入黄河，魏守将尉建弃滑台北走，仲德从容应对北魏叔孙建质问；十三年（417）克长安后力谏刘裕不可遽议迁都洛阳，深获信重。",
+      "clan": {
+        "surname": "太原王氏",
+        "lineage": "太原王氏 · 王元德弟",
+        "father": "王苗",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "宿将谋臣：开巨野入河并谏止迁都洛阳"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b06",
+        "tj_v115_b08",
+        "tj_v115_b10",
+        "tj_v117_b06",
+        "tj_v117_b07",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "zhu_lingshi",
+      "canonicalName": "朱龄石",
+      "surname": "朱",
+      "givenName": "龄石",
+      "courtesyName": "伯儿",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 益州刺史 / 雍州刺史（平谯蜀主帅・代镇长安死节）",
+      "activeSpan": "公元379—418（朱绰之子，404江乘辞不刃桓氏见义于裕，413受密函出外水灭谯蜀，418代义真镇长安于曹公垒殉难）",
+      "roles": [
+        "奉刘裕「至白帝乃开」密函奇袭外水、一战平灭谯蜀的儒雅名将",
+        "代刘义真撤守长安、与弟超石于曹公垒同赴国难的忠烈主帅"
+      ],
+      "activeVolumes": [
+        113,
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "朱龄石"
+      ],
+      "aliases": [],
+      "summary": "沛郡沛人，朱绰之子。元兴三年（404）京口起义江乘之战前，龄石以世受桓冲恩请居军后，刘裕义而许之；义熙六年（410）救查浦退卢循。八至九年（412—413）裕力排众议授龄石二万军伐谯蜀，密付函书至白帝始开，龄石果出外水急拔平模北城，七月克成都平巴蜀。十四年（418）关中危急，奉命代刘义真镇长安，遭城民逐奔曹公垒，为赫连昌断水攻陷，与弟朱超石誓死不离，同被执送长安遇害。",
+      "clan": {
+        "surname": "沛郡朱氏",
+        "lineage": "沛郡朱氏 · 朱绰长子",
+        "father": "朱绰",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "知遇大将：受密函灭谯蜀，418代镇长安死节"
+        },
+        {
+          "targetId": "zhu_chaoshi",
+          "kind": "kin",
+          "label": "亲弟：曹公垒兄弟同殉不忍独生"
+        },
+        {
+          "targetId": "qiao_zong",
+          "kind": "rival",
+          "label": "灭蜀：413奇袭平模克成都平谯蜀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b06",
+        "tj_v115_b08",
+        "tj_v116_b06",
+        "tj_v116_b08",
+        "tj_v117_b03",
+        "tj_v117_b06",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "zhu_chaoshi",
+      "canonicalName": "朱超石",
+      "surname": "朱",
+      "givenName": "超石",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 宁朔将军 / 河东太守（朱龄石弟・却月阵大破魏骑名将）",
+      "activeSpan": "？—公元418（417黄河却月阵以大弩槌破北魏三万铁骑，418奔曹公垒与兄龄石同死节）",
+      "roles": [
+        "黄河「却月阵」指挥步车大弩击溃北魏三万精骑的铁血悍将"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "朱超石"
+      ],
+      "aliases": [],
+      "summary": "沛郡沛人，朱龄石之弟，骁果善战。义熙十二年（416）随刘裕北伐趋阳城；十三年（417）四月晋水军溯河遭北魏铁骑阻扰，丁旿设「却月阵」于北岸，超石率二千人携大弩百张、车辕大槌驰赴增援，先以百箭齐射复以大槌断槊，大破北魏长孙嵩、阿薄干三万骑，斩获千计，声震朔漠。十四年（418）赴曹公垒救兄龄石，宁死不肯独逃，与兄同被害于长安。",
+      "clan": {
+        "surname": "沛郡朱氏",
+        "lineage": "沛郡朱氏 · 朱龄石弟",
+        "father": "朱绰",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhu_lingshi",
+          "kind": "kin",
+          "label": "亲兄：曹公垒与兄同殉国难"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "猛将：417黄河却月阵大破北魏铁骑"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b01",
+        "tj_v117_b06",
+        "tj_v118_b02",
+        "tj_v118_b03",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "shen_tianzi",
+      "canonicalName": "沈田子",
+      "surname": "沈",
+      "givenName": "田子",
+      "courtesyName": "敬光",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 龙骧将军（吴兴沈氏・青泥大捷却擅杀王镇恶）",
+      "activeSpan": "公元383—418（沈林子兄，410随孙处海道拔番禺，417武关青泥以千人破姚泓数万，418猜杀王镇恶旋为王脩斩）",
+      "roles": [
+        "奇袭番禺、青泥以千人破后秦数万的绝世骁将",
+        "因争功猜妒擅杀王镇恶、亲手葬送东晋关中基业的悲剧悍将"
+      ],
+      "activeVolumes": [
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "沈田子"
+      ],
+      "aliases": [],
+      "summary": "吴兴武康人，沈穆夫之子、沈林子之兄。义熙六年（410）随孙处海道奇袭拔番禺、七年（411）破卢循解广州围。十二至十三年（416—417）与傅弘之奇出武关屯青泥，以千余疑兵出奇突击大破后秦主姚泓数万大军，斩首万余，声威震关中。然田子自负青泥之功，素忌王镇恶且闻刘裕「猛兽不如群狐」私语，十四年（418）正月与镇恶出北地拒夏兵时，于傅弘之营矫称太尉教擅杀镇恶及其兄弟七人，旋为长史王脩所斩，酿成关中大乱。",
+      "clan": {
+        "surname": "吴兴沈氏",
+        "lineage": "吴兴沈氏 · 沈穆夫子 · 沈林子兄",
+        "father": "沈穆夫",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shen_linzi",
+          "kind": "kin",
+          "label": "亲弟：兄弟并称义熙北伐名将"
+        },
+        {
+          "targetId": "wang_zhen_e",
+          "kind": "rival",
+          "label": "争功擅杀：418矫教杀镇恶致关中瓦解"
+        },
+        {
+          "targetId": "wang_xiu_guanzhong",
+          "kind": "rival",
+          "label": "伏诛：杀镇恶后旋为长史王脩斩杀"
+        },
+        {
+          "targetId": "fu_hongzhi",
+          "kind": "ally",
+          "label": "武关搭档：同出武关共成青泥大捷"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b09",
+        "tj_v115_b10",
+        "tj_v116_b01",
+        "tj_v117_b06",
+        "tj_v118_b03",
+        "tj_v118_b05",
+        "tj_v118_b07"
+      ]
+    },
+    {
+      "id": "shen_linzi",
+      "canonicalName": "沈林子",
+      "surname": "沈",
+      "givenName": "林子",
+      "courtesyName": "敬士",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 建武将军（吴兴沈氏・潼关九原百战名将）",
+      "activeSpan": "公元387—422（沈田子弟，410查浦拒卢循，415破鲁轨石城，417潼关夜斩姚鸾破九原致姚绍呕血卒）",
+      "roles": [
+        "屡以孤勇果断决胜查浦、仓垣、潼关与九原的北伐常胜将军"
+      ],
+      "activeVolumes": [
+        115,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "沈林子"
+      ],
+      "aliases": [],
+      "summary": "吴兴武康人，沈田子之弟，年少沉毅善决。义熙六年（410）卢循焚查浦，林子与刘钟死守拒退贼众；十一年（415）与赵伦之破鲁轨于石城。十二至十三年（416—417）北伐后秦，拔仓垣、劝檀道济合攻潼关，三月夜袭斩姚鸾、破姚赞，复按剑激励乏食前锋，于河北九原邀歼姚洽、唐小方，气死秦统帅姚绍；克长安后追击西奔羌众至槐里俘虏万计，十四年随刘义隆镇荆州。",
+      "clan": {
+        "surname": "吴兴沈氏",
+        "lineage": "吴兴沈氏 · 沈穆夫子 · 沈田子弟",
+        "father": "沈穆夫",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shen_tianzi",
+          "kind": "kin",
+          "label": "亲兄：共赴义熙北伐"
+        },
+        {
+          "targetId": "tan_daoji",
+          "kind": "ally",
+          "label": "潼关搭档：合击破姚绍斩姚鸾"
+        },
+        {
+          "targetId": "yao_shao_qin",
+          "kind": "rival",
+          "label": "死敌：连破姚鸾姚洽气死姚绍"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b08",
+        "tj_v117_b02",
+        "tj_v117_b06",
+        "tj_v117_b07",
+        "tj_v118_b01",
+        "tj_v118_b02",
+        "tj_v118_b03",
+        "tj_v118_b04",
+        "tj_v118_b07"
+      ]
+    },
+    {
+      "id": "fu_hongzhi",
+      "canonicalName": "傅弘之",
+      "surname": "傅",
+      "givenName": "弘之",
+      "courtesyName": "仲度",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 建威将军 / 雍州治中（青泥断后骂夏殉国名将）",
+      "activeSpan": "公元377—418（傅韶之子，410斩桓石绥，417随沈田子出武关破青泥，418青泥断后被执裸身叫骂赫连勃勃而死）",
+      "roles": [
+        "灭桓氏余孽、出武关破青泥、终以断后骂贼殉节的烈将"
+      ],
+      "activeVolumes": [
+        115,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "傅弘之"
+      ],
+      "aliases": [],
+      "summary": "北地泥阳人，傅韶之子，素有武干。义熙六年（410）奉父命斩桓石绥于洛口，桓氏遂绝。十二至十三年（416—417）与沈田子奇出武关，成青泥大捷，旋任雍州治中辅刘义真守关中。十四年（418）十一月护义真东撤，屡谏弃辎重轻行不听，夏兵大至乃与蒯恩断后血战连日，于青泥被执。赫连勃勃欲降之，弘之大骂不屈，虽遭寒冬裸缚仍叫骂至死。",
+      "clan": {
+        "surname": "北地傅氏",
+        "lineage": "北地傅氏 · 傅韶子",
+        "father": "傅韶",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shen_tianzi",
+          "kind": "ally",
+          "label": "武关同袍：共破青泥"
+        },
+        {
+          "targetId": "kuai_en",
+          "kind": "ally",
+          "label": "断后同殉：418青泥力战护刘义真"
+        },
+        {
+          "targetId": "helian_bobo",
+          "kind": "rival",
+          "label": "骂贼殉国：青泥被执裸身大骂而死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b09",
+        "tj_v117_b06",
+        "tj_v118_b03",
+        "tj_v118_b05",
+        "tj_v118_b07",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "kuai_en",
+      "canonicalName": "蒯恩",
+      "surname": "蒯",
+      "givenName": "恩",
+      "courtesyName": "道恩",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 辅国将军（兰陵猛将・百战忠臣）",
+      "activeSpan": "？—公元418（410追卢循，412随王镇恶百舸奇袭江陵，413随朱龄石伐蜀，415破冢独勒兵不动，418青泥断后被执死）",
+      "roles": [
+        "出身微寒而百战忠勇、从克江陵平巴蜀至青泥断后殉难的北府悍将"
+      ],
+      "activeVolumes": [
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "蒯恩"
+      ],
+      "aliases": [],
+      "summary": "兰陵承人，少以伐刍采薪为业，从刘裕征孙恩屡先登。义熙六年（410）追卢循；八年（412）随王镇恶百舸奇袭江陵居前锋首功；九年（413）随朱龄石平谯蜀；十一年（415）破冢之战诸将皆没，独恩勒兵不动击退鲁轨。十四年（418）奉命入关迎刘义真东归，与傅弘之青泥断后血战力竭被执，死于胡夏。",
+      "clan": {
+        "surname": "兰陵蒯氏",
+        "lineage": "兰陵寒门猛将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "忠勇亲将：随征南北百战无辞"
+        },
+        {
+          "targetId": "fu_hongzhi",
+          "kind": "ally",
+          "label": "断后同袍：418青泥力战护义真"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b08",
+        "tj_v116_b04",
+        "tj_v116_b06",
+        "tj_v117_b01",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "liu_zhong_jin",
+      "canonicalName": "刘钟",
+      "surname": "刘",
+      "givenName": "钟",
+      "courtesyName": "世之",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 右卫将军（彭城猛将・平模定策功臣）",
+      "activeSpan": "公元377—419（404统彭城募众据东府，408却司马叔璠，410查浦南陵破卢循，413劝朱龄石急拔平模，415平冶亭盗）",
+      "roles": [
+        "京口举义统率彭城子弟、平模力主急攻破谯蜀的刘裕铁杆亲将"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "autoMatchForms": [
+        "刘钟"
+      ],
+      "aliases": [],
+      "summary": "彭城人，字世之，少有勇略。元兴三年（404）刘裕起义京口，彭城应募者悉付钟统领，克建康即遣钟据东府；义熙四年（408）邹山击退司马叔璠；六年（410）力战查浦、天雾独觇南陵破范崇民；九年（413）随朱龄石伐蜀至平模，力劝急攻破胆之敌，遂克成都；十一年（415）守石头平冶亭夜袭群盗，为刘裕最信赖的宿卫大将。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城刘氏将门",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "铁杆亲将：统彭城子弟守东府石头"
+        },
+        {
+          "targetId": "zhu_lingshi",
+          "kind": "ally",
+          "label": "伐蜀赞画：平模力劝急攻克蜀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b05",
+        "tj_v113_b06",
+        "tj_v113_b07",
+        "tj_v114_b11",
+        "tj_v115_b08",
+        "tj_v115_b10",
+        "tj_v116_b06",
+        "tj_v116_b08",
+        "tj_v117_b01"
+      ]
+    },
+    {
+      "id": "meng_huaiyu",
+      "canonicalName": "孟怀玉",
+      "surname": "孟",
+      "givenName": "怀玉",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 江州刺史（平昌猛将・始兴斩徐道覆）",
+      "activeSpan": "公元385—415（孟龙符兄，404峥嵘洲破桓玄，411岭表克始兴斩徐道覆，414镇江州备司马休之）",
+      "roles": [
+        "屡建讨玄平循奇功、克始兴亲斩徐道覆的义熙名将"
+      ],
+      "activeVolumes": [
+        113,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "孟怀玉"
+      ],
+      "aliases": [],
+      "summary": "平昌安丘人，世居京口，孟龙符之兄。元兴三年（404）随刘裕举义，五月于峥嵘洲大破桓玄；义熙六年（410）南追卢循，七年（411）二月攻克始兴、斩卢循谋主徐道覆；十年（414）以江州刺史兼督豫州六郡以备司马休之。",
+      "clan": {
+        "surname": "平昌孟氏",
+        "lineage": "平昌孟氏 · 孟龙符兄",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "meng_longfu",
+          "kind": "kin",
+          "label": "亲弟：龙符409临朐战死"
+        },
+        {
+          "targetId": "xu_daofu",
+          "kind": "rival",
+          "label": "斩首：411攻克始兴斩徐道覆"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b08",
+        "tj_v115_b08",
+        "tj_v116_b01",
+        "tj_v116_b10"
+      ]
+    },
+    {
+      "id": "meng_longfu",
+      "canonicalName": "孟龙符",
+      "surname": "孟",
+      "givenName": "龙符",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 东海太守（孟怀玉弟・临朐先登殉难猛将）",
+      "activeSpan": "公元377—409（405彭城破魏军，409伐南燕巨蔑水破公孙五楼、临朐孤军深入战死）",
+      "roles": [
+        "伐南燕前锋骁将，巨蔑水破敌后于临朐孤军奋战殉国"
+      ],
+      "activeVolumes": [
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "孟龙符"
+      ],
+      "aliases": [],
+      "summary": "平昌安丘人，孟怀玉之弟，骁果有胆气。义熙元年（405）与刘道怜救彭城破北魏兵；五年（409）从刘裕北伐南燕为前锋，六月于巨蔑水大破公孙五楼，乘胜驰突临朐遭围力战阵亡。",
+      "clan": {
+        "surname": "平昌孟氏",
+        "lineage": "平昌孟氏 · 孟怀玉弟",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "meng_huaiyu",
+          "kind": "kin",
+          "label": "亲兄：兄弟并称北府骁将"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "前锋烈将：伐南燕临朐力战阵亡"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b03",
+        "tj_v115_b02"
+      ]
+    },
+    {
+      "id": "hu_fan_jin",
+      "canonicalName": "胡藩",
+      "surname": "胡",
+      "givenName": "藩",
+      "courtesyName": "道序",
+      "posthumousTitle": "壮侯",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 建武将军 / 宁朔将军（豫章名将・刀穿峭壁破休之）",
+      "activeSpan": "公元372—433（罗企生姐夫，404谏桓玄一战未果、桑落全铠潜泳脱险归刘裕，415马头刀穿峭岸破司马休之）",
+      "roles": [
+        "初事桓玄直言敢谏、归刘裕后于江津以刀穿峭岸率先登破司马休之的虎将"
+      ],
+      "activeVolumes": [
+        113,
+        117
+      ],
+      "autoMatchForms": [
+        "胡藩"
+      ],
+      "aliases": [],
+      "summary": "豫章南昌人，字道序，罗企生姐夫。元兴三年（404）覆舟山败时执桓玄马鞚力谏背水一战，桑落洲战舰被焚全铠潜泳三十余步脱险，归降后刘裕重其忠直引参军事。义熙十一年（415）伐司马休之，休之兵四万临江津峭岸，裕怒命藩登岸，藩奋曰「宁前死耳」，以刀头穿岸壁才容脚指直上破敌，一举决胜；十二年随北伐趋阳城。",
+      "clan": {
+        "surname": "豫章胡氏",
+        "lineage": "豫章胡氏 · 罗企生姐夫",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "忠勇猛将：415刀穿峭壁登岸破休之"
+        },
+        {
+          "targetId": "huan_xuan",
+          "kind": "monarch_minister",
+          "label": "旧主：404执鞚谏玄一战不从"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b06",
+        "tj_v113_b07",
+        "tj_v117_b01",
+        "tj_v117_b06"
+      ]
+    },
+    {
+      "id": "sun_chu_jiga",
+      "canonicalName": "孙处",
+      "surname": "孙",
+      "givenName": "处",
+      "courtesyName": "季高",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 建威将军（字季高・海道奇袭拔番禺名将）",
+      "activeSpan": "公元359—411（410奉刘裕命率三千众涉海奇袭番禺倾卢循巢穴，411固守番禺二十余日击走循旋病卒）",
+      "roles": [
+        "孤军三千涉海奇袭番禺、一举捣毁卢循根本巢穴的奇兵统帅"
+      ],
+      "activeVolumes": [
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "孙处",
+        "孙季高"
+      ],
+      "aliases": [
+        {
+          "name": "孙季高",
+          "kind": "courtesy",
+          "note": "字季高，史多称孙季高"
+        }
+      ],
+      "summary": "会稽永兴人，字季高。义熙六年（410）七月卢循犹踞寻阳，刘裕独排众议遣孙处与沈田子率三千水军自海道南袭广州；十一月乘大雾猝抵番禺即日拔城，倾循根本。七年（411）卢循回围番禺，处以寡兵苦守二十余日，会沈田子赴援大破循众万余，追至郁林病卒。",
+      "clan": {
+        "surname": "会稽孙氏",
+        "lineage": "会稽孙氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "海道奇兵：奉命三千涉海拔番禺"
+        },
+        {
+          "targetId": "lu_xun_jin",
+          "kind": "rival",
+          "label": "捣巢：410克番禺断卢循归路"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b09",
+        "tj_v115_b10",
+        "tj_v116_b01"
+      ]
+    },
+    {
+      "id": "du_huidu",
+      "canonicalName": "杜慧度",
+      "surname": "杜",
+      "givenName": "慧度",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 交州刺史（杜瑗之子・龙编火焚平卢循）",
+      "activeSpan": "公元374—423（411龙编南津散家财掷雉尾炬火焚卢循舟师，413斩林邑范胡达）",
+      "roles": [
+        "散尽家财激励士卒、于龙编南津掷雉尾炬彻底终结卢循之乱的交州名臣"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "杜慧度"
+      ],
+      "aliases": [],
+      "summary": "交趾朱䳒人，交州刺史杜瑗第五子。义熙七年（411）袭领交州，卢循败奔合浦并结俚獠五千余人直逼龙编南津；慧度悉散家财赏士，先破循于石碕，复于南津掷雉尾炬尽焚贼舰、步兵夹岸齐射，卢循穷蹙赴水死，十二年东南海患悉平。九年（413）又击斩入寇之林邑王范胡达。",
+      "clan": {
+        "surname": "交趾杜氏",
+        "lineage": "交趾杜氏 · 杜瑗子",
+        "father": "杜瑗",
+        "children": [
+          "杜弘文"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_xun_jin",
+          "kind": "rival",
+          "label": "终结者：411龙编火攻迫卢循赴水死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b01",
+        "tj_v116_b07"
+      ]
+    },
+    {
+      "id": "mao_qu",
+      "canonicalName": "毛璩",
+      "surname": "毛",
+      "givenName": "璩",
+      "courtesyName": "叔琏",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 益州刺史（毛宝之孙・讨桓玄传檄却遇蜀兵之变殉难）",
+      "activeSpan": "？—公元405（404拒桓玄命传檄讨逆，兄孙毛祐之等枚回洲斩玄、攻斩桓希，405东讨桓振遇谯纵兵变全家殉难）",
+      "roles": [
+        "据巴蜀举义拒桓玄、遣部斩玄于枚回洲却终死于谯纵兵变的忠烈方伯"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "毛璩"
+      ],
+      "aliases": [],
+      "summary": "荥阳阳武人，毛宝之孙，镇益州。元兴三年（404）桓玄篡晋，璩执留玄使传檄远近，遣兵屯白帝；五月其兄孙毛祐之与参军费恬、冯迁遇玄于枚回洲斩之，六月璩克汉中斩桓希。义熙元年（405）璩发蜀兵三万东讨桓振，蜀兵不乐远征拥谯纵哗变，杀璩弟毛瑾、毛瑗，旋攻陷成都杀璩及其子孙，巴蜀沦陷八载。",
+      "clan": {
+        "surname": "荥阳毛氏",
+        "lineage": "荥阳毛氏将门 · 毛宝孙",
+        "father": "毛穆之",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "mao_husheng",
+          "kind": "kin",
+          "label": "父子：毛穆之之子"
+        },
+        {
+          "targetId": "huan_xuan",
+          "kind": "rival",
+          "label": "首拒篡逆：部属冯迁于枚回洲斩桓玄"
+        },
+        {
+          "targetId": "qiao_zong",
+          "kind": "rival",
+          "label": "遇害：405蜀兵拥谯纵反杀璩满门"
+        },
+        {
+          "targetId": "mao_xiuzhi",
+          "kind": "kin",
+          "label": "叔侄：脩之诱玄入蜀并誓讨谯纵复仇"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b08",
+        "tj_v113_b09",
+        "tj_v114_b01",
+        "tj_v114_b02"
+      ]
+    },
+    {
+      "id": "mao_xiuzhi",
+      "canonicalName": "毛脩之",
+      "surname": "毛",
+      "givenName": "脩之",
+      "courtesyName": "敬文",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 河南太守 / 龙骧将军（毛璩侄・诱桓玄入蜀并镇洛阳）",
+      "activeSpan": "公元375—446（404智诱桓玄入蜀致玄枚回洲被斩，406—407斩杨承祖誓讨谯纵，416完葺洛阳获裕重赏）",
+      "roles": [
+        "智诱桓玄入蜀伏诛、完葺洛阳城防的荥阳毛氏忠勇将领"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "毛脩之",
+        "毛修之"
+      ],
+      "aliases": [
+        {
+          "name": "毛修之",
+          "kind": "taboo_or_variant",
+          "note": "或作毛修之"
+        }
+      ],
+      "summary": "荥阳阳武人，毛璩之侄。元兴三年（404）桓玄败奔江陵欲赴汉中，脩之巧言诱其入蜀，遂使玄于枚回洲遇毛氏部属被斩。及谯纵杀毛璩全家，脩之切齿誓复仇，斩叛将杨承祖并上表促发伐蜀大军；刘毅败后刘裕以其素结己特宥之；义熙十二年（416）克洛阳后出戍洛阳，完葺城堑深得刘裕嘉赏。",
+      "clan": {
+        "surname": "荥阳毛氏",
+        "lineage": "荥阳毛氏 · 毛璩侄",
+        "father": "毛瑾",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "mao_qu",
+          "kind": "kin",
+          "label": "叔侄：诱玄入蜀并誓讨谯纵为叔复仇"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "守洛名将：416戍洛阳完葺城防受赏"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b08",
+        "tj_v114_b06",
+        "tj_v114_b09",
+        "tj_v116_b05",
+        "tj_v116_b06",
+        "tj_v117_b08",
+        "tj_v118_b02"
+      ]
+    },
+    {
+      "id": "mao_dezu",
+      "canonicalName": "毛德祖",
+      "surname": "毛",
+      "givenName": "德祖",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 荥阳太守 / 秦州刺史（守蒲阪戍虎牢北伐悍将）",
+      "activeSpan": "公元365—429（417袭擒尹雅、破姚强于泾上，留镇秦州，419撤蒲阪全军归彭城戍虎牢）",
+      "roles": [
+        "义熙北伐克泾上、全军撤蒲阪移戍虎牢的东晋北疆悍将"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "毛德祖"
+      ],
+      "aliases": [],
+      "summary": "荥阳阳武人，毛氏宗族骁将。义熙十三年（417）随王镇恶进抵潼关，先袭禽尹雅于蠡吾，复于泾上大破杀秦将姚强，克长安后以中兵参军领秦州刺史；关中失守后退保蒲阪，元熙元年（419）拒胡夏二万步骑不敌，全师退归彭城，刘裕委以荥阳太守镇守虎牢重镇。",
+      "clan": {
+        "surname": "荥阳毛氏",
+        "lineage": "荥阳毛氏将门",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_zhen_e",
+          "kind": "colleague",
+          "label": "前锋干将：417破姚强助克长安"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "北疆柱石：419全师还归授戍虎牢"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b01",
+        "tj_v118_b03",
+        "tj_v118_b05",
+        "tj_v118_b10"
+      ]
+    },
+    {
+      "id": "lu_zongzhi",
+      "canonicalName": "鲁宗之",
+      "surname": "鲁",
+      "givenName": "宗之",
+      "courtesyName": "彦仁",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 雍州刺史（南阳起义克江陵・415应司马休之奔秦）",
+      "activeSpan": "？—公元416（405袭襄阳破温楷助克江陵，410单骑应刘道规退桓谦，415自疑应司马休之败奔后秦，416病卒）",
+      "roles": [
+        "襄阳起义助复江陵、深得江汉人心却因自疑应司马休之而亡秦的雍州方伯"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116,
+        117
+      ],
+      "autoMatchForms": [
+        "鲁宗之"
+      ],
+      "aliases": [],
+      "summary": "扶风郿人，字彦仁，初为南阳太守。义熙元年（405）正月袭克襄阳、柞溪破温楷，配合刘毅攻克江陵迎安帝，拜雍州刺史；六年（410）驰援江陵助刘道规破桓谦；八年（412）斩送刘毅兄模。然素惧不容于刘裕，十一年（415）与子鲁轨举兵应司马休之，败奔长安，江汉士民争为卫送出境；十二年（416）奉秦命寇襄阳未至病卒。",
+      "clan": {
+        "surname": "扶风鲁氏",
+        "lineage": "扶风鲁氏",
+        "father": "",
+        "children": [
+          "鲁轨"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_gui_jin",
+          "kind": "kin",
+          "label": "父子：共应司马休之败奔后秦"
+        },
+        {
+          "targetId": "sima_xiuzhi",
+          "kind": "ally",
+          "label": "联兵拒裕：415同抗刘裕并共奔长安"
+        },
+        {
+          "targetId": "liu_daogui",
+          "kind": "ally",
+          "label": "旧盟：410驰援江陵受委居守"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b01",
+        "tj_v115_b09",
+        "tj_v116_b04",
+        "tj_v117_b01",
+        "tj_v117_b02",
+        "tj_v117_b05"
+      ]
+    },
+    {
+      "id": "lu_gui_jin",
+      "canonicalName": "鲁轨",
+      "surname": "鲁",
+      "givenName": "轨",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 / 北魏 · 竟陵太守 / 襄阳公（鲁宗之子・破冢斩徐逵之猛将）",
+      "activeSpan": "？—公元449（415杀刘虔之与刘裕婿徐逵之，旋败于江津石城奔后秦，417降北魏封襄阳公）",
+      "roles": [
+        "破冢斩杀刘裕女婿徐逵之、终随司马休之降北魏的扶风悍将"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "鲁轨"
+      ],
+      "aliases": [],
+      "summary": "扶风郿人，鲁宗之子，一名象齿，勇猛善战。义熙十一年（415）随父应司马休之抗刘裕，先后袭杀刘虔之，并于破冢大破杀刘裕女婿徐逵之、王允之、沈渊子，激怒刘裕亲督强登江津峭岸；轨败于石城，随父及休之奔后秦，十三年（417）后秦亡，遂诣长孙嵩降北魏，受封襄阳公。",
+      "clan": {
+        "surname": "扶风鲁氏",
+        "lineage": "扶风鲁氏 · 鲁宗之子",
+        "father": "鲁宗之",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_zongzhi",
+          "kind": "kin",
+          "label": "父子：共举兵抗刘裕"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "杀婿之仇：415破冢斩裕婿徐逵之"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b01",
+        "tj_v117_b02",
+        "tj_v117_b05",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "xie_hui_jin",
+      "canonicalName": "谢晦",
+      "surname": "谢",
+      "givenName": "晦",
+      "courtesyName": "宣明",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 侍中 / 右卫将军（陈郡谢氏・江津抱止刘裕）",
+      "activeSpan": "公元390—426（谢安兄谢据曾孙，411由刘穆之荐入太尉府，415江津抱持刘裕言「天下可无晦不可无公」，418谏止北伐）",
+      "roles": [
+        "才思敏悟、江津抱止刘裕而深获心腹之任的陈郡谢氏后起之秀"
+      ],
+      "activeVolumes": [
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "谢晦",
+        "谢宣明"
+      ],
+      "aliases": [
+        {
+          "name": "谢宣明",
+          "kind": "courtesy",
+          "note": "字宣明"
+        }
+      ],
+      "summary": "陈郡阳夏人，谢据曾孙。义熙七年（411）刘穆之荐入太尉府，车中一览讯牒随问酬辨无谬，大为刘裕所奇。十一年（415）伐司马休之，裕怒欲亲登江津峭岸，晦冒剑抱持曰「天下可无晦，不可无公」，忠勇见重；十三年（417）穆之卒，晦荐徐羡之代掌留任；十四年（418）拜宋国右卫将军、侍中，与郑鲜之谏止刘裕轻动北伐，为日后托孤顾命重臣。",
+      "clan": {
+        "surname": "陈郡谢氏",
+        "lineage": "陈郡谢氏 · 谢据曾孙",
+        "father": "谢重",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "心腹谋臣：415江津冒剑抱止刘裕"
+        },
+        {
+          "targetId": "liu_muzhi",
+          "kind": "recommended",
+          "label": "举荐：411由穆之荐入裕府"
+        },
+        {
+          "targetId": "xu_xianzhi",
+          "kind": "ally",
+          "label": "举代留任：417力荐羡之代刘穆之"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b01",
+        "tj_v117_b01",
+        "tj_v118_b05",
+        "tj_v118_b08",
+        "tj_v118_b09"
+      ]
+    },
+    {
+      "id": "xie_hun_jin",
+      "canonicalName": "谢混",
+      "surname": "谢",
+      "givenName": "混",
+      "courtesyName": "叔源",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 尚书仆射（谢安孙・风流名士・坐刘毅案赐死）",
+      "activeSpan": "公元381—412（小字益寿，谢琰子，408刘毅议以为扬州刺史，412坐党刘毅赐死）",
+      "roles": [
+        "江左风流清望之冠，却因亲结刘毅于义熙八年获罪赐死的陈郡谢氏贵胄"
+      ],
+      "activeVolumes": [
+        114,
+        116
+      ],
+      "autoMatchForms": [
+        "谢混",
+        "谢益寿"
+      ],
+      "aliases": [
+        {
+          "name": "谢益寿",
+          "kind": "courtesy",
+          "note": "小字益寿，字叔源"
+        }
+      ],
+      "summary": "陈郡阳夏人，谢安之孙、谢琰少子，风华名望冠绝一时。义熙四年（408）刘毅等欲阻刘裕入朝，议以混领扬州刺史；混复与刘毅、郗僧施深相凭结，从兄谢澹早忧其「终当破家」。义熙八年（412）九月刘裕将讨刘毅，先以共谋不轨罪收混与刘藩赐死。",
+      "clan": {
+        "surname": "陈郡谢氏",
+        "lineage": "陈郡谢氏 · 谢安孙 · 谢琰子",
+        "father": "谢琰",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xie_yan_jin",
+          "kind": "kin",
+          "label": "父子：望蔡公谢琰少子"
+        },
+        {
+          "targetId": "liu_yi_xile",
+          "kind": "ally",
+          "label": "深相凭结：412坐党刘毅为刘裕赐死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b10",
+        "tj_v116_b03",
+        "tj_v116_b04"
+      ]
+    },
+    {
+      "id": "xie_yu_jingren",
+      "canonicalName": "谢裕",
+      "surname": "谢",
+      "givenName": "裕",
+      "courtesyName": "景仁",
+      "posthumousTitle": "文靖",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 尚书左仆射（字景仁・谢安兄孙）",
+      "activeSpan": "公元370—415（409与孟昶力赞刘裕伐南燕，415拜尚书左仆射旋卒）",
+      "roles": [
+        "力主北伐南燕、佐刘裕参赞中枢的陈郡谢氏重臣"
+      ],
+      "activeVolumes": [
+        115,
+        117
+      ],
+      "autoMatchForms": [
+        "谢裕",
+        "谢景仁"
+      ],
+      "aliases": [
+        {
+          "name": "谢景仁",
+          "kind": "courtesy",
+          "note": "避刘裕讳多以字景仁行"
+        }
+      ],
+      "summary": "陈郡阳夏人，谢安兄谢据之孙，字景仁。义熙五年（409）朝议皆阻刘裕伐南燕，惟景仁与孟昶、臧熹力言必克，赞成北伐；十一年（415）由吏部尚书迁尚书左仆射，秋病卒，刘穆之代之。",
+      "clan": {
+        "surname": "陈郡谢氏",
+        "lineage": "陈郡谢氏 · 谢据孙",
+        "father": "谢允",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "赞伐南燕：409力主北伐，415拜左仆射"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b01",
+        "tj_v117_b01",
+        "tj_v117_b03"
+      ]
+    },
+    {
+      "id": "xu_xianzhi",
+      "canonicalName": "徐羡之",
+      "surname": "徐",
+      "givenName": "羡之",
+      "courtesyName": "宗文",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 吏部尚书 / 丹杨尹（代刘穆之掌建康留任）",
+      "activeSpan": "公元364—426（416任刘穆之副手，417穆之卒后得谢晦荐代管建康留任）",
+      "roles": [
+        "深沉持重、接替刘穆之掌管东府留任的宋初顾命首辅"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "徐羡之"
+      ],
+      "aliases": [],
+      "summary": "东海郯人，字宗文，沉密寡言。义熙十二年（416）刘裕北伐后秦，以羡之为太尉左司马副刘穆之守建康；十三年（417）十一月穆之病卒，朝廷恟惧，张邵、谢晦咸言非羡之不可，遂拜吏部尚书、丹杨尹代管留任，由是位居权枢。",
+      "clan": {
+        "surname": "东海徐氏",
+        "lineage": "东海徐氏",
+        "father": "徐祚之",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_muzhi",
+          "kind": "successor",
+          "label": "继任留府：417穆之卒后接管建康留任"
+        },
+        {
+          "targetId": "xie_hui_jin",
+          "kind": "recommended",
+          "label": "举荐：谢晦谏裕以羡之代王弘"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b06",
+        "tj_v118_b05"
+      ]
+    },
+    {
+      "id": "wang_hong_xiuyuan",
+      "canonicalName": "王弘",
+      "surname": "王",
+      "givenName": "弘",
+      "courtesyName": "休元",
+      "posthumousTitle": "文昭",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 宋国尚书仆射（王珣之子・奉命讽求九锡）",
+      "activeSpan": "公元379—432（416奉刘裕命自彭城还建康讽求九锡致穆之发病，418拜宋国仆射领选）",
+      "roles": [
+        "琅邪王氏中坚，奉刘裕命回京促成九锡、出任宋国尚书仆射的名臣"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "王弘",
+        "王休元"
+      ],
+      "aliases": [
+        {
+          "name": "王休元",
+          "kind": "courtesy",
+          "note": "字休元"
+        }
+      ],
+      "summary": "琅邪临沂人，王珣长子，字休元，明敏有干局。义熙十二年（416）以左长史奉刘裕命自彭城还建康讽朝廷加九锡，致留守刘穆之愧惧发病；十四年（418）裕受宋公建百官，拜弘为宋国尚书仆射、领选，深为门阀与刘裕所倚重。",
+      "clan": {
+        "surname": "琅邪王氏",
+        "lineage": "琅邪王氏 · 王珣长子",
+        "father": "王珣",
+        "children": [
+          "王锡"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_xun_jin",
+          "kind": "kin",
+          "label": "父子：尚书令王珣长子"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "宋国重臣：416讽求九锡，418任宋国仆射"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b08",
+        "tj_v118_b05",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "fu_liang_jixian",
+      "canonicalName": "傅亮",
+      "surname": "傅",
+      "givenName": "亮",
+      "courtesyName": "季友",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 宋国侍中（北地傅氏・禅代文笔首臣）",
+      "activeSpan": "公元374—426（傅咸之孙，418与蔡廓同拜宋国侍中，典司文诏）",
+      "roles": [
+        "博涉文史、典司刘裕宋国文诏与禅代礼仪的名臣"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "傅亮",
+        "傅季友"
+      ],
+      "aliases": [
+        {
+          "name": "傅季友",
+          "kind": "courtesy",
+          "note": "字季友"
+        }
+      ],
+      "summary": "北地灵州人，西晋司隶校尉傅咸之孙，字季友，博学善文。义熙十四年（418）刘裕受相国、宋公九锡建百官，亮自从事中郎擢为宋国侍中，专掌朝廷机密文诏，为禅晋建宋核心文臣。",
+      "clan": {
+        "surname": "北地傅氏",
+        "lineage": "北地傅氏 · 傅咸孙 · 傅瑗子",
+        "father": "傅瑗",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "文诏核心：418拜宋国侍中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "wang_dan_maoshi",
+      "canonicalName": "王诞",
+      "surname": "王",
+      "givenName": "诞",
+      "courtesyName": "茂世",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 辅国将军 / 太尉长史（王导曾孙・说卢循归吴隐之、密劝裕不任刘毅）",
+      "activeSpan": "公元375—413（402流岭南，405说卢循遣归吴隐之与己，410密劝裕勿使刘毅追循，412轻身先下安诸葛长民）",
+      "roles": [
+        "智说卢循归还吴隐之、单身东下稳住诸葛长民而被刘裕赞为「勇过贲育」的智臣"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "王诞",
+        "王茂世"
+      ],
+      "aliases": [
+        {
+          "name": "王茂世",
+          "kind": "courtesy",
+          "note": "字茂世"
+        }
+      ],
+      "summary": "琅邪临沂人，王导曾孙，初坐司马元显案长流岭南，为卢循平南长史。义熙元年（405）巧引孙策华歆故事说循放还吴隐之并纵己北归，为刘裕长史；六年（410）密劝裕勿令败军之刘毅追卢循再立功；八年（412）自江陵轻身先还建康以安自疑之诸葛长民，裕笑赞「卿勇过贲、育矣」。",
+      "clan": {
+        "surname": "琅邪王氏",
+        "lineage": "琅邪王氏 · 王导曾孙",
+        "father": "王混",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_dao",
+          "kind": "kin",
+          "label": "曾祖孙：丞相王导曾孙"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "智囊长史：412轻身先下稳诸葛长民"
+        },
+        {
+          "targetId": "wu_yinzhi",
+          "kind": "ally",
+          "label": "智救：405说服卢循放还吴隐之"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b02",
+        "tj_v115_b10",
+        "tj_v116_b05"
+      ]
+    },
+    {
+      "id": "kong_jing_jin",
+      "canonicalName": "孔靖",
+      "surname": "孔",
+      "givenName": "靖",
+      "courtesyName": "季恭",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 尚书右仆射 / 宋国尚书令（字季恭・劝裕待玄篡于京口举义）",
+      "activeSpan": "公元347—422（403劝刘裕勿于山阴早发而待玄篡于京口图之，412拜右仆射，418辞宋国尚书令）",
+      "roles": [
+        "料定京口举义时机、高洁辞让宋国尚书令的会稽名士"
+      ],
+      "activeVolumes": [
+        113,
+        116,
+        118
+      ],
+      "autoMatchForms": [
+        "孔靖",
+        "孔季恭"
+      ],
+      "aliases": [
+        {
+          "name": "孔季恭",
+          "kind": "courtesy",
+          "note": "字季恭"
+        }
+      ],
+      "summary": "会稽山阴人，孔愉之孙，字季恭。元兴二年（403）何无忌劝刘裕起兵山阴，靖深谋劝曰「山阴去都道远且玄未篡位，不如待其已篡于京口图之」，裕深从其计遂成大业。义熙八年（412）拜尚书右仆射；十四年（418）裕建宋国拜靖为尚书令，靖恬退固辞不受。",
+      "clan": {
+        "surname": "会稽孔氏",
+        "lineage": "会稽孔氏 · 孔愉孙",
+        "father": "孔汪",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "guest_advisor",
+          "label": "定策高士：403定京口举义方略，418辞宋尚书令"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b02",
+        "tj_v116_b03",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "zhang_shao_maodu",
+      "canonicalName": "张邵",
+      "surname": "张",
+      "givenName": "邵",
+      "courtesyName": "茂宗",
+      "posthumousTitle": "简伯",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 扬州主簿 / 荆州司马（吴郡张氏・独不趋附刘毅）",
+      "activeSpan": "？—公元449（通鉴多作张卲，409独称刘裕命世人杰不诣刘毅，416解檀祗之疑，418谏勿以储贰出镇并辅刘义隆镇荆）",
+      "roles": [
+        "独识刘裕为「命世人杰」、屡进正言安大局的吴郡忠直谋臣"
+      ],
+      "activeVolumes": [
+        115,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "张邵",
+        "张卲"
+      ],
+      "aliases": [
+        {
+          "name": "张卲",
+          "kind": "taboo_or_variant",
+          "note": "通鉴常作张卲"
+        }
+      ],
+      "summary": "吴郡吴人，字茂宗（《通鉴》作张卲）。义熙五年（409）刘毅礼贤名流辐凑，独邵不往，对曰「主公命世人杰，何烦多问」。十二年（416）刘穆之疑檀祗将变，邵劝以慰劳息疑；十三年（417）穆之卒，邵力言「世子无专命宜北咨」；十四年（418）复谏世子义符不宜出镇，遂受命为司马辅刘义隆镇荆州。",
+      "clan": {
+        "surname": "吴郡张氏",
+        "lineage": "吴郡张氏 · 张裕弟",
+        "father": "张敞",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "忠直幕僚：屡陈大局之谏"
+        },
+        {
+          "targetId": "liu_yilong",
+          "kind": "monarch_minister",
+          "label": "辅藩：418任司马辅义隆镇荆州"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b01",
+        "tj_v117_b06",
+        "tj_v118_b05",
+        "tj_v118_b07"
+      ]
+    },
+    {
+      "id": "wang_xiu_guanzhong",
+      "canonicalName": "王脩（东晋）",
+      "surname": "王",
+      "givenName": "脩",
+      "courtesyName": "叔治",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 安西长史（京兆人・辅刘义真镇关中死节）",
+      "activeSpan": "？—公元418（417任关中长史，418斩擅杀王镇恶之沈田子安人心，旋因裁抑左右遭谗为刘义真所杀）",
+      "roles": [
+        "斩沈田子稳关中大局、反因忠直裁抑左右而遭幼主冤杀的关中长史"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "王脩（东晋）",
+        "京兆人王脩"
+      ],
+      "aliases": [
+        {
+          "name": "王脩",
+          "kind": "alternate_record",
+          "note": "与曹魏大司农王脩同名，按节定向标注"
+        }
+      ],
+      "summary": "京兆人，官太尉咨议参军。义熙十三年（417）刘裕东还，以脩为长史辅次子刘义真镇守长安。十四年（418）正月沈田子擅杀王镇恶，脩闻讯即率兵执斩田子，以安关中军民之心；然刘义真年少赏赐无节，脩每加裁抑，左右深怨，遂诬脩「杀田子亦欲反」，义真轻信谗言使刘乞杀脩，关中由此瞬间瓦解。",
+      "clan": {
+        "surname": "京兆王氏",
+        "lineage": "关中士族 · 安西府长史",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yizhen",
+          "kind": "monarch_minister",
+          "label": "忠而被杀：418裁抑左右反遭义真轻信谗杀"
+        },
+        {
+          "targetId": "shen_tianzi",
+          "kind": "rival",
+          "label": "执法斩之：田子害镇恶后脩立斩田子"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b05",
+        "tj_v118_b07",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "liu_yifu",
+      "canonicalName": "刘义符",
+      "surname": "刘",
+      "givenName": "义符",
+      "courtesyName": "车兵",
+      "posthumousTitle": "少帝",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 宋王世子（刘裕长子・后南朝宋少帝）",
+      "activeSpan": "公元406—424（415领兖州刺史，416监太尉留府，419进宋王太子）",
+      "roles": [
+        "刘裕长子，义熙北伐间监太尉留府、元熙元年立为宋王太子"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "刘义符",
+        "世子义符"
+      ],
+      "aliases": [
+        {
+          "name": "宋少帝",
+          "kind": "posthumous",
+          "note": "后继位旋被废"
+        }
+      ],
+      "summary": "彭城人，刘裕长子，小字车兵。义熙十一年（415）授兖州刺史；十二年（416）裕大举北伐，以中军将军监太尉留府事，赖刘穆之、徐羡之总摄内外；十四年张邵谏其储贰不宜处外，遂留京师，元熙元年（419）十二月进为宋王太子。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城刘氏 · 刘裕长子",
+        "father": "刘裕",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "kin",
+          "label": "父子：长子，419进宋王太子"
+        },
+        {
+          "targetId": "liu_yizhen",
+          "kind": "kin",
+          "label": "亲弟：次子义真镇关中"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b03",
+        "tj_v117_b05",
+        "tj_v117_b06",
+        "tj_v118_b07",
+        "tj_v118_b12"
+      ]
+    },
+    {
+      "id": "liu_yizhen",
+      "canonicalName": "刘义真",
+      "surname": "刘",
+      "givenName": "义真",
+      "courtesyName": "车士",
+      "posthumousTitle": "庐陵孝献王",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 安西将军 / 雍州刺史（刘裕次子・失守关中）",
+      "activeSpan": "公元407—424（417年十二留镇长安，418听谗杀王脩、贪掠缓行致青泥惨败仅身免，419领扬州刺史）",
+      "roles": [
+        "十二岁受父命留镇长安、因误杀王脩与纵军掠财致青泥惨败失关中的刘裕次子"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "刘义真",
+        "桂阳公义真"
+      ],
+      "aliases": [
+        {
+          "name": "桂阳公义真",
+          "kind": "title_name",
+          "note": "受封桂阳县公"
+        }
+      ],
+      "summary": "彭城人，刘裕次子。义熙十三年（417）年仅十二，刘裕急还建康，命义真都督雍梁秦三州镇长安，配王脩、王镇恶、沈田子辅之。十四年（418）镇恶与田子火并，义真复听左右谗言杀忠臣王脩，致关中尽降胡夏；十一月东撤时纵士卒大掠宝货子女、日行不过十里，致青泥全军覆没、傅弘之蒯恩死节，义真伏草中仅赖段宏背负逃还。元熙元年（419）裕徙其为扬州刺史镇石头。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城刘氏 · 刘裕次子",
+        "father": "刘裕",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "kin",
+          "label": "父子：十二岁留镇长安失关中"
+        },
+        {
+          "targetId": "wang_xiu_guanzhong",
+          "kind": "rival",
+          "label": "误杀忠臣：听谗杀长史王脩致军心瓦解"
+        },
+        {
+          "targetId": "helian_gui",
+          "kind": "rival",
+          "label": "惨败：418青泥为赫连璝三万军追溃"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b05",
+        "tj_v118_b07",
+        "tj_v118_b08",
+        "tj_v118_b09",
+        "tj_v118_b12"
+      ]
+    },
+    {
+      "id": "liu_yilong",
+      "canonicalName": "刘义隆",
+      "surname": "刘",
+      "givenName": "义隆",
+      "courtesyName": "车儿",
+      "posthumousTitle": "文皇帝",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 彭城公 / 荆州刺史（刘裕第三子・后宋文帝）",
+      "activeSpan": "公元407—453（410四岁镇京口，417留镇彭城，418出镇荆州配到彦之张邵王昙首王华）",
+      "roles": [
+        "年少即受父托镇彭城、荆州并获王昙首王华辅佐的日后元嘉名君"
+      ],
+      "activeVolumes": [
+        115,
+        118
+      ],
+      "autoMatchForms": [
+        "刘义隆",
+        "彭城公义隆"
+      ],
+      "aliases": [
+        {
+          "name": "宋文帝",
+          "kind": "posthumous",
+          "note": "日后即位开元嘉之治"
+        }
+      ],
+      "summary": "彭城人，刘裕第三子，小字车儿。义熙六年（410）年四岁，卢循逼京师时刘裕使刘粹辅之镇京口；十三年（417）裕发彭城伐秦，留义隆监徐兖青冀四州镇彭城；十四年（418）改任西中郎将、荆州刺史，裕特选到彦之、张邵、王昙首、王华、沈林子为僚佐，悉心栽培。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城刘氏 · 刘裕第三子",
+        "father": "刘裕",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "kin",
+          "label": "父子：刘裕第三子，精配荆州贤佐"
+        },
+        {
+          "targetId": "zhang_shao_maodu",
+          "kind": "monarch_minister",
+          "label": "佐藩：418任司马辅镇荆州"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b08",
+        "tj_v118_b01",
+        "tj_v118_b07"
+      ]
+    },
+    {
+      "id": "liu_fan_xile",
+      "canonicalName": "刘藩（东晋）",
+      "surname": "刘",
+      "givenName": "藩",
+      "courtesyName": "道阶",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 兖州刺史（刘毅从弟・平岭表功臣）",
+      "activeSpan": "？—公元412（410入卫建康随裕南讨，411督孟怀玉沈田子平岭表卢循徐道覆，412入朝为刘裕赐死）",
+      "roles": [
+        "督军平定岭表徐道覆、旋因从兄刘毅猜忌而被刘裕诱诛的兖州刺史"
+      ],
+      "activeVolumes": [
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "刘藩（东晋）",
+        "兖州刺史刘藩"
+      ],
+      "aliases": [
+        {
+          "name": "刘藩",
+          "kind": "alternate_record",
+          "note": "与西晋刘琨兄刘藩同名，按节定向标注"
+        }
+      ],
+      "summary": "彭城沛人，刘毅从弟，有将略。义熙六年（410）入卫建康并随刘裕南讨卢循；七年（411）统帅孟怀玉、沈田子追讨岭表，斩徐道覆、解番禺围。八年（412）刘毅在荆州疾笃，请藩自副，刘裕伪许而诱藩入朝，九月己卯收藩与谢混同赐死，遂发兵袭灭刘毅。",
+      "clan": {
+        "surname": "彭城刘氏",
+        "lineage": "彭城沛刘氏 · 刘毅从弟",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yi_xile",
+          "kind": "kin",
+          "label": "从兄：毅请藩自副反致藩入朝遇诛"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "诱诛：412入朝遭裕赐死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b07",
+        "tj_v115_b10",
+        "tj_v116_b01",
+        "tj_v116_b04"
+      ]
+    },
+    {
+      "id": "wu_yinzhi",
+      "canonicalName": "吴隐之",
+      "surname": "吴",
+      "givenName": "隐之",
+      "courtesyName": "处默",
+      "posthumousTitle": "康",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 广州刺史（清廉名臣・饮贪泉赋诗）",
+      "activeSpan": "？—公元413（404固守番禺百余日城陷被执，405卢循听王诞言放还）",
+      "roles": [
+        "饮贪泉而清节不改、孤城死守番禺百余日抗击卢循的东晋廉吏"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "吴隐之"
+      ],
+      "aliases": [],
+      "summary": "濮阳鄄城人，字处默，以至孝清廉闻名，任广州刺史时尝饮贪泉赋诗明志。元兴三年（404）卢循攻番禺，隐之婴城固守百余日，十月城陷被执。义熙元年（405）刘裕致书求还，王诞以「一境不容二君」说动卢循，隐之乃得生还建康。",
+      "clan": {
+        "surname": "濮阳吴氏",
+        "lineage": "濮阳吴氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_xun_jin",
+          "kind": "rival",
+          "label": "被执放还：守番禺百余日城陷被执，405放归"
+        },
+        {
+          "targetId": "wang_dan_maoshi",
+          "kind": "ally",
+          "label": "救归：王诞说服卢循放还隐之"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b10",
+        "tj_v114_b02"
+      ]
+    },
+    {
+      "id": "yu_yue_jin",
+      "canonicalName": "庾悦",
+      "surname": "庾",
+      "givenName": "悦",
+      "courtesyName": "仲豫",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 江州刺史（庾亮曾孙・因鹅炙旧怨为刘毅逼死）",
+      "activeSpan": "公元374—411（410遣虞丘进据豫章绝卢循粮道，411因昔日京口鹅炙之怨遭刘毅奏夺兵权忧死）",
+      "roles": [
+        "扼守豫章绝卢循粮道、却因早年「子鹅炙」细怨遭刘毅排挤忧死的江州刺史"
+      ],
+      "activeVolumes": [
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "庾悦"
+      ],
+      "aliases": [],
+      "summary": "颍川鄢陵人，庾准之子、庾亮曾孙。义熙六年（410）任江州刺史，遣虞丘进破卢循据豫章绝其粮道。早年刘毅贫困时于京口东堂射箭，悦后至夺堂且吝不与子鹅炙，毅深衔之；七年（411）毅求兼督江州，奏罢江州军府解悦都督，悦愤懑疽发背而卒。",
+      "clan": {
+        "surname": "颍川庾氏",
+        "lineage": "颍川庾氏 · 庾准子",
+        "father": "庾准",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yi_xile",
+          "kind": "rival",
+          "label": "鹅炙之仇：411遭毅奏夺江州军权忧死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b08",
+        "tj_v115_b09",
+        "tj_v116_b02"
+      ]
+    },
+    {
+      "id": "han_yanzhi",
+      "canonicalName": "韩延之",
+      "surname": "韩",
+      "givenName": "延之",
+      "courtesyName": "显宗",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 / 北魏 · 平西录事参军（复书正斥刘裕忠臣）",
+      "activeSpan": "？—约公元435（415以表字「显宗」复书义斥刘裕讨司马休之，旋随休之奔秦降魏）",
+      "roles": [
+        "以一纸复书义正辞严痛斥刘裕、自改字「显宗」效忠晋室的南阳忠臣"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "韩延之"
+      ],
+      "aliases": [],
+      "summary": "南阳堵阳人，司马休之平西府录事参军。义熙十一年（415）刘裕发兵讨休之，密书招降延之；延之复书极陈司马休之忠贞、斥刘裕「伐国而以私怨加罪」，并取刘裕父名翘、字显宗，自改字显宗以明不臣刘氏之志，裕读之叹息「事人当如此」。休之败，延之随奔后秦，十三年（417）归降北魏。",
+      "clan": {
+        "surname": "南阳韩氏",
+        "lineage": "南阳韩氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "sima_xiuzhi",
+          "kind": "monarch_minister",
+          "label": "忠贞幕僚：拒刘裕密招，誓随休之流亡秦魏"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "直斥：复书拒降，裕反叹其忠节"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b01",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "zheng_xianzhi",
+      "canonicalName": "郑鲜之",
+      "surname": "郑",
+      "givenName": "鲜之",
+      "courtesyName": "道子",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 宋国奉常（418上表力谏止刘裕轻动北伐）",
+      "activeSpan": "公元364—427（郑浑玄孙，418拜宋国奉常，青泥败后上表切谏刘裕勿急亲征）",
+      "roles": [
+        "青泥败后上表切析利害、成功劝止刘裕仓促亲征关中的刚直名臣"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "郑鲜之"
+      ],
+      "aliases": [],
+      "summary": "荥阳开封人，曹魏郑浑玄孙，素以刚直著称。义熙十四年（418）拜宋国奉常；冬，关中青泥大败，刘裕刻日欲亲征胡夏，鲜之上表痛陈士卒疲弊、夏据潼关未易猝克且远出后患无穷，终使刘裕打消仓促北伐之念。",
+      "clan": {
+        "surname": "荥阳郑氏",
+        "lineage": "荥阳郑氏 · 郑浑玄孙",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "直谏名臣：418上表谏止仓促亲征"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b08",
+        "tj_v118_b09"
+      ]
+    },
+    {
+      "id": "wang_shaozhi",
+      "canonicalName": "王韶之",
+      "surname": "王",
+      "givenName": "韶之",
+      "courtesyName": "休泰",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 中书侍郎（418承刘裕密旨缢弑晋安帝）",
+      "activeSpan": "公元380—435（王廙曾孙，418乘司马德文病出，以散衣缢弑安帝于东堂）",
+      "roles": [
+        "奉刘裕密令伺间缢杀晋安帝、推进禅代进程的琅邪王氏文臣"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "王韶之"
+      ],
+      "aliases": [],
+      "summary": "琅邪临沂人，王廙曾孙，博学善史。义熙十四年（418）刘裕信「昌明之后尚有二帝」谶言，密令中书侍郎王韶之谋弑晋安帝；因琅邪王德文昼夜侍护久不得间，十二月会德文病出，戊寅韶之遂以散衣缢杀安帝于东堂，立德文为晋恭帝。",
+      "clan": {
+        "surname": "琅邪王氏",
+        "lineage": "琅邪王氏 · 王廙曾孙",
+        "father": "王伟之",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "密旨弑帝：418承裕旨缢杀安帝"
+        },
+        {
+          "targetId": "sima_dezong_andi",
+          "kind": "rival",
+          "label": "弑君：戊寅以散衣缢安帝于东堂"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b09"
+      ]
+    },
+    {
+      "id": "sima_zun_wuling",
+      "canonicalName": "司马遵",
+      "surname": "司马",
+      "givenName": "遵",
+      "courtesyName": "茂远",
+      "posthumousTitle": "忠敬王",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 武陵王 / 太保（404承制总百官・408薨）",
+      "activeSpan": "公元374—408（武陵威王晞之子，404刘裕奉以承制入居东宫，405拜太保，408薨）",
+      "roles": [
+        "桓玄西走期间受刘裕推奉承制摄政的东晋宗室重望"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "司马遵",
+        "武陵王遵",
+        "武陵忠敬王遵"
+      ],
+      "aliases": [
+        {
+          "name": "武陵王遵",
+          "kind": "title_name",
+          "note": "袭封武陵王"
+        }
+      ],
+      "summary": "晋元帝之孙、武陵威王司马晞之子。元兴三年（404）三月桓玄挟安帝西走，刘裕称受密诏推遵为大将军、承制总百官行事，入居东宫以安人心；义熙元年（405）安帝还建康，进拜太保，四年（408）正月薨。",
+      "clan": {
+        "surname": "司马氏（河内温）",
+        "lineage": "东晋皇室 · 武陵王支",
+        "father": "司马晞",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "colleague",
+          "label": "推奉承制：404裕推遵总百官以正名分"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b07",
+        "tj_v114_b02",
+        "tj_v114_b10"
+      ]
+    },
+    {
+      "id": "sima_chuzhi",
+      "canonicalName": "司马楚之",
+      "surname": "司马",
+      "givenName": "楚之",
+      "courtesyName": "德秀",
+      "posthumousTitle": "贞王",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 / 北魏 · 司马氏宗室复仇领袖（419长社诚感刺客沐谦）",
+      "activeSpan": "公元390—464（司马荣期子，419聚众万余据长社抗刘裕，诚待刺客沐谦使其归心）",
+      "roles": [
+        "长社聚众图复晋室、以至诚感化刘裕刺客沐谦的宗室英杰"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "司马楚之"
+      ],
+      "aliases": [],
+      "summary": "晋宗室宣帝弟太常馗之后，益州刺史司马荣期之子。刘裕诛翦有才望之宗室，楚之叔兄皆死，乃亡匿竟陵，继于元熙元年（419）在汝颍间聚众万余据长社谋复仇。刘裕遣刺客沐谦行刺，楚之亲视谦疾、手调汤药，谦感其至诚泣而归附，遂为楚之腹心，后归北魏为名将。",
+      "clan": {
+        "surname": "司马氏（河内温）",
+        "lineage": "晋宗室 · 司马荣期子",
+        "father": "司马荣期",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "复仇抗裕：据长社感化裕所遣刺客沐谦"
+        },
+        {
+          "targetId": "sima_xiuzhi",
+          "kind": "kin",
+          "label": "从祖孙：闻休之奔秦遂起兵汝颍"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b11"
+      ]
+    },
+    {
+      "id": "sima_wensi",
+      "canonicalName": "司马文思",
+      "surname": "司马",
+      "givenName": "文思",
+      "courtesyName": "",
+      "posthumousTitle": "郁林公",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 / 北魏 · 谯王（司马休之长子・414引发刘裕讨休之导火索）",
+      "activeSpan": "？—约公元460（414在建康擅杀国吏遭裕执送休之，415临峭岸拒裕败奔后秦，417降北魏）",
+      "roles": [
+        "因凶暴通轻侠成为刘裕兴师征讨司马休之导火索的谯王"
+      ],
+      "activeVolumes": [
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "司马文思",
+        "谯王文思"
+      ],
+      "aliases": [
+        {
+          "name": "谯王文思",
+          "kind": "title_name",
+          "note": "袭封谯王"
+        }
+      ],
+      "summary": "司马休之长子，袭封谯王。在建康性凶暴、好通轻侠，义熙十年（414）擅捶杀国吏，刘裕执送江陵意欲休之自杀之，休之仅表废文思谢罪，裕遂决意西讨。十一年（415）与鲁轨率四万兵临江津拒裕败走，随父奔后秦，十三年（417）归降北魏。",
+      "clan": {
+        "surname": "司马氏（河内温）",
+        "lineage": "东晋宗室 · 司马休之长子",
+        "father": "司马休之",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "sima_xiuzhi",
+          "kind": "kin",
+          "label": "父子：因文思获罪触发415荆州之战"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b10",
+        "tj_v117_b01",
+        "tj_v117_b02",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "sima_guofan",
+      "canonicalName": "司马国璠",
+      "surname": "司马",
+      "givenName": "国璠",
+      "courtesyName": "",
+      "posthumousTitle": "淮南公",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 / 后秦 / 北魏 · 河间王支宗室（屡袭江淮、417降魏）",
+      "activeSpan": "？—约公元430（406陷弋阳，410奔后秦斥裕，414夜袭广陵为檀祗五鼓惊退，417降北魏封淮南公）",
+      "roles": [
+        "流亡南燕、后秦与北魏，屡袭江淮抗击刘裕的晋室遗孤"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "司马国璠"
+      ],
+      "aliases": [],
+      "summary": "晋河间王司马昙之子，桓玄之乱奔南燕，义熙二年（406）攻陷弋阳；六年（410）奔后秦，对姚兴直斥「刘裕削弱王室甚于桓玄」，拜扬州刺史；十年（414）夜袭广陵为檀祗击五鼓惊退；十三年（417）潼关引魏兵蹑裕后，后秦亡遂降北魏封淮南公。",
+      "clan": {
+        "surname": "司马氏（河内温）",
+        "lineage": "东晋宗室 · 司马昙之子",
+        "father": "司马昙之",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "流亡抗裕：历奔南燕后秦北魏屡袭江淮"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b05",
+        "tj_v114_b06",
+        "tj_v115_b08",
+        "tj_v116_b11",
+        "tj_v117_b02",
+        "tj_v117_b09",
+        "tj_v118_b03",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "xi_sengshi",
+      "canonicalName": "郗僧施",
+      "surname": "郗",
+      "givenName": "僧施",
+      "courtesyName": "惠脱",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 丹杨尹 / 荆州南蛮校尉（郗超从子・刘毅首席谋主）",
+      "activeSpan": "？—公元412（袭南昌公，412劝刘毅请刘藩自副，十一月于江陵为刘裕所杀）",
+      "roles": [
+        "高平郗氏贵胄，深结刘毅为其荆州谋主而同败伏诛"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "郗僧施"
+      ],
+      "aliases": [],
+      "summary": "高平金乡人，郗超从子，袭封南昌公，素与谢混、刘毅深相凭结。义熙八年（412）随刘毅镇江陵为南蛮校尉；毅疾笃，僧施恐党羽失势，劝毅请刘藩自副，反触发刘裕先发制人，十一月裕入江陵收杀僧施。",
+      "clan": {
+        "surname": "高平郗氏",
+        "lineage": "高平郗氏 · 郗超从子",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "xi_chao",
+          "kind": "kin",
+          "label": "叔侄：袭郗超南昌公爵"
+        },
+        {
+          "targetId": "liu_yi_xile",
+          "kind": "guest_advisor",
+          "label": "谋主：劝请刘藩自副，412江陵被杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b03",
+        "tj_v116_b04",
+        "tj_v116_b05"
+      ]
+    },
+    {
+      "id": "diao_kui_jin",
+      "canonicalName": "刁逵",
+      "surname": "刁",
+      "givenName": "逵",
+      "courtesyName": "伯道",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东晋 · 豫州刺史（渤海刁氏豪族・曾缚刘裕马枊而招灭族）",
+      "activeSpan": "？—公元404（刁彝之子，昔因樗蒲缚刘裕马枊，404党桓玄镇历阳、执诸葛长民，玄败被斩石头而刁氏灭族）",
+      "roles": [
+        "昔因赌债羞辱寒微刘裕、元兴三年党桓玄败亡致全族被诛的京口豪族"
+      ],
+      "activeVolumes": [
+        113
+      ],
+      "autoMatchForms": [
+        "刁逵"
+      ],
+      "aliases": [],
+      "summary": "渤海饶安人，侨居京口，刁彝之子，豪富专固山泽。早年刘裕贫困，尝与逵樗蒲输直不时还，逵缚裕于马枊辱之，赖王谧代还乃免。元兴三年（404）桓玄拜逵豫州刺史镇历阳，逵执诸葛长民槛送建康；及玄败，逵弃城走为部下所执斩于石头，子侄无少长皆诛，唯侄刁雍逃奔后秦、北魏。",
+      "clan": {
+        "surname": "渤海刁氏",
+        "lineage": "渤海刁氏 · 刁协孙 · 刁彝子",
+        "father": "刁彝",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "宿怨灭族：昔缚裕马枊，404败亡全族被诛"
+        },
+        {
+          "targetId": "diao_yong",
+          "kind": "kin",
+          "label": "叔侄：雍得故吏匿送洛阳归秦魏"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b04",
+        "tj_v113_b06"
+      ]
+    },
+    {
+      "id": "diao_yong",
+      "canonicalName": "刁雍",
+      "surname": "刁",
+      "givenName": "雍",
+      "courtesyName": "淑和",
+      "posthumousTitle": "简",
+      "factionId": "beiwei",
+      "factionLabel": "东晋 / 后秦 / 北魏 · 东安公（刁逵之侄・避祸归秦降魏）",
+      "activeSpan": "公元390—484（404刁氏灭族得故吏匿送洛阳仕后秦，417降北魏为名臣）",
+      "roles": [
+        "京口刁氏灭族之余生者，流亡后秦转归北魏成为历仕数朝的北朝名臣"
+      ],
+      "activeVolumes": [
+        113,
+        118
+      ],
+      "autoMatchForms": [
+        "刁雍"
+      ],
+      "aliases": [],
+      "summary": "渤海饶安人，刁逵之侄。元兴三年（404）刁逵为刘裕灭族，故吏潜匿年少之雍送往洛阳，后秦王姚兴拜为太子中庶子；义熙十三年（417）后秦覆亡，雍与司马休之、王慧龙等同诣长孙嵩降北魏，后成北魏重臣。",
+      "clan": {
+        "surname": "渤海刁氏",
+        "lineage": "渤海刁氏 · 刁逵侄",
+        "father": "刁畅",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "diao_kui_jin",
+          "kind": "kin",
+          "label": "叔侄：404刁氏灭族唯一南奔脱身重支"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b06",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "wang_huilong",
+      "canonicalName": "王慧龙",
+      "surname": "王",
+      "givenName": "慧龙",
+      "courtesyName": "",
+      "posthumousTitle": "桓侯",
+      "factionId": "beiwei",
+      "factionLabel": "东晋 / 后秦 / 北魏 · 荥阳太守（太原王氏遗孤・王愉之孙）",
+      "activeSpan": "？—公元440（404王愉族诛得僧彬匿免，405江陵罗脩奉奔后秦，417归降北魏）",
+      "roles": [
+        "太原王氏覆族遗孤，经僧彬庇护、辗转后秦终仕北魏的名士"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        118
+      ],
+      "autoMatchForms": [
+        "王慧龙"
+      ],
+      "aliases": [],
+      "summary": "太原晋阳人，王愉之孙、王缉之子。元兴三年（404）刘裕诛王愉父子，年十四之慧龙赖沙门僧彬匿护幸免；义熙元年（405）江陵令罗脩谋奉之起兵不果，乃护送奔后秦；十三年（417）秦亡归降北魏，崔浩深重其太原王氏门望。",
+      "clan": {
+        "surname": "太原王氏",
+        "lineage": "太原王氏 · 王愉孙",
+        "father": "王缉",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "wang_yu_maohe",
+          "kind": "kin",
+          "label": "祖孙：404祖父族诛而慧龙脱险北奔"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b06",
+        "tj_v114_b04",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "huan_zhen_chu",
+      "canonicalName": "桓振",
+      "surname": "桓",
+      "givenName": "振",
+      "courtesyName": "道全",
+      "posthumousTitle": "",
+      "factionId": "huanchu",
+      "factionLabel": "桓楚 · 荆州刺史（桓石虔之子・桓氏最后猛将）",
+      "activeSpan": "？—公元405（404玄死后袭陷江陵挟安帝、灵溪大破何无忌，405复袭江陵于沙桥为刘怀肃斩杀）",
+      "roles": [
+        "勇冠三军却傲虐薄行、在桓玄死后独撑桓楚残局一年的悍将"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "桓振"
+      ],
+      "aliases": [],
+      "summary": "谯国龙亢人，桓石虔之子，少以勇猛闻而薄行，不为桓玄所重。元兴三年（404）闰五月闻玄死，振自华容浦聚二百人袭陷江陵挟持晋安帝，自领荆州刺史，旋与冯该于灵溪大破何无忌；义熙元年（405）正月江陵为刘毅攻克，振奔郧城，三月复袭据江陵逐司马休之，旋与刘怀肃、唐兴血战沙桥阵亡。",
+      "clan": {
+        "surname": "谯国桓氏",
+        "lineage": "谯国桓氏 · 桓石虔子",
+        "father": "桓石虔",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huan_shiqian",
+          "kind": "kin",
+          "label": "父子：骁将桓石虔之子"
+        },
+        {
+          "targetId": "huan_xuan",
+          "kind": "kin",
+          "label": "从兄弟：玄死后袭江陵独撑残局"
+        },
+        {
+          "targetId": "he_wuji",
+          "kind": "rival",
+          "label": "交战：404灵溪大破何无忌"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b09",
+        "tj_v113_b10",
+        "tj_v113_b11",
+        "tj_v114_b01",
+        "tj_v114_b02"
+      ]
+    },
+    {
+      "id": "huan_shisui",
+      "canonicalName": "桓石绥",
+      "surname": "桓",
+      "givenName": "石绥",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huanchu",
+      "factionLabel": "桓楚 · 宗室余党（桓石生之弟・410起兵洛口被斩而桓氏遂灭）",
+      "activeSpan": "？—公元410（406胡桃山寇乱败于刘怀肃，410乘卢循之乱起兵洛口为傅弘之斩杀）",
+      "roles": [
+        "桓氏最后一名起兵余党，身死洛口标志谯国桓氏叛乱彻底终结"
+      ],
+      "activeVolumes": [
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "桓石绥"
+      ],
+      "aliases": [],
+      "summary": "谯国龙亢人，桓豁之子、桓石生之弟。义熙二年（406）与司马国璠聚众胡桃山作乱，为刘怀肃击破；六年（410）乘卢循逼建康之际于洛口自号荆州刺史，为梁州刺史傅韶之子傅弘之讨斩，桓氏之乱至此尽灭。",
+      "clan": {
+        "surname": "谯国桓氏",
+        "lineage": "谯国桓氏 · 桓豁子",
+        "father": "桓豁",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "fu_hongzhi",
+          "kind": "rival",
+          "label": "败亡：410于洛口为傅弘之讨斩"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b06",
+        "tj_v115_b09"
+      ]
+    },
+    {
+      "id": "huan_shikang",
+      "canonicalName": "桓石康",
+      "surname": "桓",
+      "givenName": "石康",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huanchu",
+      "factionLabel": "桓楚 · 荆州刺史（桓豁之子・403代桓伟镇江陵）",
+      "activeSpan": "？—公元404（403代兄伟镇荆州破庾仄，404纳奔败之桓玄于江陵）",
+      "roles": [
+        "桓玄称帝前后坐镇荆州江陵大本营的桓氏宗兄"
+      ],
+      "activeVolumes": [
+        113
+      ],
+      "autoMatchForms": [
+        "桓石康"
+      ],
+      "aliases": [],
+      "summary": "谯国龙亢人，桓豁之子。元兴二年（403）桓伟卒，桓玄听曹靖之谏恐桓谦、桓脩过重，改以石康为荆州刺史；康至州即破走襄阳起义之庾仄，翌年纳西走之桓玄于江陵，与玄共亡。",
+      "clan": {
+        "surname": "谯国桓氏",
+        "lineage": "谯国桓氏 · 桓豁子",
+        "father": "桓豁",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huan_huo",
+          "kind": "kin",
+          "label": "父子：征西大将军桓豁之子"
+        },
+        {
+          "targetId": "huan_xuan",
+          "kind": "kin",
+          "label": "从兄弟：镇江陵破庾仄并纳奔败之玄"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b02",
+        "tj_v113_b03",
+        "tj_v113_b07"
+      ]
+    },
+    {
+      "id": "feng_gai_chu",
+      "canonicalName": "冯该",
+      "surname": "冯",
+      "givenName": "该",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huanchu",
+      "factionLabel": "桓楚 · 镇东将军 / 雍州刺史（桓氏死党骁将）",
+      "activeSpan": "？—公元405（403为庾仄逐出襄阳，404助桓振灵溪破何无忌，405豫章口败走石城为刘怀肃追斩）",
+      "roles": [
+        "桓玄、桓振最悍勇的嫡系死党将领，终死石城"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "冯该"
+      ],
+      "aliases": [],
+      "summary": "桓氏嫡系大将，元兴二年（403）镇襄阳为庾仄所走；三年（404）峥嵘洲败后劝桓玄死战不从，旋佐桓振灵溪破何无忌、守夏口东岸；义熙元年（405）正月于豫章口败于刘毅，走石城为刘怀肃追斩。",
+      "clan": {
+        "surname": "冯氏",
+        "lineage": "桓氏嫡系悍将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "huan_xuan",
+          "kind": "monarch_minister",
+          "label": "死党将领：峥嵘洲后力劝再战"
+        },
+        {
+          "targetId": "huan_zhen_chu",
+          "kind": "ally",
+          "label": "共守江陵：404灵溪合破何无忌"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b03",
+        "tj_v113_b08",
+        "tj_v113_b09",
+        "tj_v113_b10",
+        "tj_v114_b01"
+      ]
+    },
+    {
+      "id": "xu_daofu",
+      "canonicalName": "徐道覆",
+      "surname": "徐",
+      "givenName": "道覆",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "dongjin",
+      "factionLabel": "东南义军 · 始兴相（卢循姐夫・首席军事谋主）",
+      "activeSpan": "？—公元411（403寇东阳败于刘裕，410南康暗蓄船材劝循北袭建康、连破何无忌刘毅，因循多疑失机，411败死始兴）",
+      "roles": [
+        "胸怀雄略、南康暗蓄船材并一手策划义熙六年北伐建康的卢循首席谋主"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "徐道覆",
+        "徐道复"
+      ],
+      "aliases": [
+        {
+          "name": "徐道复",
+          "kind": "taboo_or_variant",
+          "note": "简体常作徐道复"
+        }
+      ],
+      "summary": "卢循姐夫，有智略勇断。元兴二年（403）寇东阳败于刘裕，三年攻克始兴；义熙六年（410）闻刘裕北伐南燕，早于南康山贱卖船材暗积战具，力劝卢循乘虚北上，连破何无忌、刘毅直抵淮口。及逼建康，请于新亭至白石焚舟决战，循多疑不听，道覆长叹「我终为卢公所误」。旋袭江陵大败于刘道规，大雷再溃于刘裕，七年（411）二月守始兴为孟怀玉攻斩。",
+      "clan": {
+        "surname": "徐氏",
+        "lineage": "五斗米道义军核心谋主 · 卢循姐夫",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "lu_xun_jin",
+          "kind": "kin",
+          "label": "郎舅谋主：力主北袭建康而叹为循所误"
+        },
+        {
+          "targetId": "liu_daogui",
+          "kind": "rival",
+          "label": "败绩：410豫章口三万众为道规击溃"
+        },
+        {
+          "targetId": "meng_huaiyu",
+          "kind": "rival",
+          "label": "战死：411始兴城破为孟怀玉所斩"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b01",
+        "tj_v113_b10",
+        "tj_v114_b02",
+        "tj_v115_b06",
+        "tj_v115_b07",
+        "tj_v115_b08",
+        "tj_v115_b10",
+        "tj_v116_b01"
+      ]
+    },
+    {
+      "id": "qiao_zong",
+      "canonicalName": "谯纵",
+      "surname": "谯",
+      "givenName": "纵",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qiaoshu",
+      "factionLabel": "谯蜀 · 成都王 / 蜀王（405—413在位・谯蜀之主）",
+      "activeSpan": "？—公元413（405为哗变蜀兵强逼为主杀毛璩据成都，称藩后秦，413朱龄石克成都纵弃城自缢）",
+      "roles": [
+        "被哗变蜀兵强缚登舆推立为王、割据巴蜀八载的谯蜀之主"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "谯纵",
+        "成都王谯纵"
+      ],
+      "aliases": [],
+      "summary": "巴西南充人，性和谨得蜀人爱，初为安西府参军。义熙元年（405）毛璩发蜀兵东下讨桓振，侯晖、阳昩于五城水口哗变，纵投水投地固辞不得，被缚舆上拥为主，遂杀毛瑾、毛璩据成都称成都王。旋称藩于后秦姚兴，受封蜀王加九锡，屡以弟谯道福拒晋军于黄虎；九年（413）朱龄石奇出外水克平模，纵弃成都投道福遭怒掷剑，穷蹙自缢而死。",
+      "clan": {
+        "surname": "巴西谯氏",
+        "lineage": "巴西谯氏（谯周后裔）",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qiao_daofu",
+          "kind": "kin",
+          "label": "从弟：道福为谯蜀唯一能战柱石"
+        },
+        {
+          "targetId": "mao_qu",
+          "kind": "rival",
+          "label": "夺蜀：405兵变杀毛璩满门据成都"
+        },
+        {
+          "targetId": "zhu_lingshi",
+          "kind": "rival",
+          "label": "覆亡：413龄石克成都纵自缢"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b02",
+        "tj_v114_b06",
+        "tj_v114_b09",
+        "tj_v114_b10",
+        "tj_v114_b11",
+        "tj_v115_b01",
+        "tj_v115_b09",
+        "tj_v116_b08"
+      ]
+    },
+    {
+      "id": "qiao_daofu",
+      "canonicalName": "谯道福",
+      "surname": "谯",
+      "givenName": "道福",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "qiaoshu",
+      "factionLabel": "谯蜀 · 辅国将军 / 梁州刺史（谯纵从弟・巴蜀悍将）",
+      "activeSpan": "？—公元413（408黄虎拒退刘敬宣，410陷巴东，413被疑兵误导守涪城，怒掷谯纵后力竭败斩）",
+      "roles": [
+        "独扛谯蜀军事半壁、黄虎拒退刘敬宣而终中刘裕密函疑兵之计的悍将"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "谯道福"
+      ],
+      "aliases": [],
+      "summary": "巴西南充人，谯纵从弟，有果决胆力。义熙四年（408）扼守黄虎险要与晋将刘敬宣相持六十余日，迫其饥疫而退；六年（410）攻陷巴东杀温祚、时延祖。九年（413）朱龄石依刘裕密函扬声攻内水，道福果悉精兵守涪城，闻平模失守引兵回援，怒掷弃城之谯纵，旋众溃为巴民执送晋军斩于军门。",
+      "clan": {
+        "surname": "巴西谯氏",
+        "lineage": "巴西谯氏 · 谯纵从弟",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qiao_zong",
+          "kind": "kin",
+          "label": "从兄：怒责纵怯弱弃成都"
+        },
+        {
+          "targetId": "liu_jingxuan",
+          "kind": "rival",
+          "label": "拒退：408黄虎相持六十日迫敬宣退师"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b11",
+        "tj_v115_b09",
+        "tj_v115_b10",
+        "tj_v116_b08"
+      ]
+    },
+    {
+      "id": "cui_hao",
+      "canonicalName": "崔浩",
+      "surname": "崔",
+      "givenName": "浩",
+      "courtesyName": "伯渊",
+      "posthumousTitle": "",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 博士祭酒（清河崔氏・崔宏长子・北魏首席谋臣）",
+      "activeSpan": "公元381—450（414讲《易》参密谋，415力阻迁邺并准推荧惑入秦，417赞刘裕才胜慕容垂，418因彗星断晋室危亡）",
+      "roles": [
+        "通晓经史天文术数、明元朝起即参与一切军国密谋的清河奇才"
+      ],
+      "activeVolumes": [
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "崔浩",
+        "崔伯渊"
+      ],
+      "aliases": [
+        {
+          "name": "崔伯渊",
+          "kind": "courtesy",
+          "note": "字伯渊"
+        }
+      ],
+      "summary": "清河东武城人，吏部尚书崔宏长子，博闻强识、精天文术数。义熙十年（414）为魏明元帝拓跋嗣讲《易》及《洪范》，占决多验，始预军国密谋。十一年（415）云代大饥，浩与周澹痛陈不可轻迁邺都，复据《左传》准确推断荧惑必入后秦；十三年（417）预言刘裕必克姚泓且论裕才略胜过慕容垂；十四年（418）因彗星出太微精准断定晋室危亡不远，由此开创北魏文治霸业规划。",
+      "clan": {
+        "surname": "清河崔氏",
+        "lineage": "清河崔氏 · 崔宏长子",
+        "father": "崔宏",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "cui_hong_wei",
+          "kind": "kin",
+          "label": "父子：吏部尚书崔宏长子"
+        },
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "第一智囊：阻迁邺、推荧惑、评刘裕"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b11",
+        "tj_v117_b04",
+        "tj_v118_b02",
+        "tj_v118_b09"
+      ]
+    },
+    {
+      "id": "tuoba_shao_qinghe",
+      "canonicalName": "拓跋绍",
+      "surname": "拓跋",
+      "givenName": "绍",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 清河王（拓跋珪次子・409天安殿弑父）",
+      "activeSpan": "公元394—409（母贺夫人，凶狠无赖，409年十六为救母夜踰垣弑道武帝，旋为明元帝拓跋嗣赐死）",
+      "roles": [
+        "年仅十六夜入天安殿弑杀北魏道武帝拓跋珪的逆子"
+      ],
+      "activeVolumes": [
+        113,
+        115
+      ],
+      "autoMatchForms": [
+        "拓跋绍",
+        "清河王绍"
+      ],
+      "aliases": [
+        {
+          "name": "清河王绍",
+          "kind": "title_name",
+          "note": "403封清河王"
+        }
+      ],
+      "summary": "北魏道武帝拓跋珪次子，生母贺夫人为献明太后之妹，元兴二年（403）封清河王。绍凶狠无赖、好劫剥行人，尝遭珪倒悬井中。义熙五年（409）十月珪囚贺夫人将杀之，夫人密告绍求救，绍年十六夜通宦者宫人踰垣入天安殿弑珪，假诏召百官人心不附；齐王嗣还平城即位，收绍母子赐死。",
+      "clan": {
+        "surname": "拓跋氏（代北鲜卑）",
+        "lineage": "北魏皇室 · 拓跋珪次子",
+        "father": "拓跋珪",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuoba_gui",
+          "kind": "rival",
+          "label": "弑父：409为救母夜入天安殿弑道武帝"
+        },
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "rival",
+          "label": "兄长平乱：嗣入平城收绍赐死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b03",
+        "tj_v115_b05"
+      ]
+    },
+    {
+      "id": "shusun_jian",
+      "canonicalName": "叔孙建",
+      "surname": "叔孙",
+      "givenName": "建",
+      "courtesyName": "",
+      "posthumousTitle": "丹杨王",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 相州刺史（平叛与戍河宿将・叔孙俊父）",
+      "activeSpan": "公元365—437（416平白亚栗斯刘虎并督军河上斩尉建，417平西山丁零翟蜀洛支）",
+      "roles": [
+        "为胡魏所畏服、平定上党饥胡并扼守黄河防线的北魏开国名将"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "叔孙建"
+      ],
+      "aliases": [],
+      "summary": "代人（乙旃氏），拓跋珪族子，沉毅有威望。义熙十二年（416）公孙表讨白亚栗斯刘虎败绩，崔宏独荐建往摄诸军，果一举平叛；旋奉命赴枋头斩弃守滑台之尉建，与王仲德隔河对峙；十三年（417）又平西山丁零翟蜀洛支，为明元朝军中砥柱。",
+      "clan": {
+        "surname": "代北叔孙氏（乙旃氏）",
+        "lineage": "北魏宗室将门",
+        "father": "",
+        "children": [
+          "叔孙俊"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shusun_jun",
+          "kind": "kin",
+          "label": "父子：爱子叔孙俊护立明元帝"
+        },
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "宿将：平刘虎、斩尉建、平丁零"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b07",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "shusun_jun",
+      "canonicalName": "叔孙俊",
+      "surname": "叔孙",
+      "givenName": "俊",
+      "courtesyName": "丑归",
+      "posthumousTitle": "安城孝元王",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 卫将军 / 安城王（叔孙建子・护立明元帝首功）",
+      "activeSpan": "公元389—416（409斩清河王绍使迎立拓跋嗣，复擒怀匕首之朱提王悦，416卒而妻桓氏殉葬）",
+      "roles": [
+        "迎立魏明元帝拓跋嗣、又徒手夺匕首护驾的代北忠臣"
+      ],
+      "activeVolumes": [
+        115,
+        117
+      ],
+      "autoMatchForms": [
+        "叔孙俊"
+      ],
+      "aliases": [],
+      "summary": "代人，叔孙建之子，少以忠谨勇健为猎郎。义熙五年（409）拓跋绍弑父后悬赏索齐王嗣，俊与拓跋磨浑诈领绍帐下出城，即执杀之迎嗣入平城登基；闰十一月朱提王悦怀匕首入侍将刺嗣，俊察其异动掣手夺刃杀之，遂拜卫将军封安城王。义熙十二年（416）卒，明元帝痛惜之。",
+      "clan": {
+        "surname": "代北叔孙氏（乙旃氏）",
+        "lineage": "北魏勋贵 · 叔孙建子",
+        "father": "叔孙建",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shusun_jian",
+          "kind": "kin",
+          "label": "父子：名将叔孙建之子"
+        },
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "定策护驾：迎立嗣并夺朱提王悦匕首"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b05",
+        "tj_v117_b09"
+      ]
+    },
+    {
+      "id": "xi_jin",
+      "canonicalName": "奚斤",
+      "surname": "奚",
+      "givenName": "斤",
+      "courtesyName": "",
+      "posthumousTitle": "宜城王",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 山阳侯 / 左丞相（明元八公之一・开国宿将）",
+      "activeSpan": "公元369—448（409入八公听政，411诛慕容伯儿，412行左丞相，413破越勤部，414追柔然大檀）",
+      "roles": [
+        "北魏明元朝八公重臣，内平反叛外征漠北的常胜老将"
+      ],
+      "activeVolumes": [
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "奚斤",
+        "山阳侯奚斤"
+      ],
+      "aliases": [
+        {
+          "name": "山阳侯奚斤",
+          "kind": "title_name",
+          "note": "封山阳侯"
+        }
+      ],
+      "summary": "代人（达奚氏），勇健善兵。义熙五年（409）与长孙嵩、崔宏等同坐止车门右为「八公」共听朝政；七年（411）居守平城速斩谋反之昌黎王慕容伯儿；八年（412）行左丞相；九年（413）破越勤部于跋那山徙二万余家；十年（414）追击柔然可汗大檀。",
+      "clan": {
+        "surname": "代北奚氏（达奚氏）",
+        "lineage": "北魏勋贵世家",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "八公重臣：居守平叛并征越勤柔然"
+        },
+        {
+          "targetId": "zhangsun_song",
+          "kind": "colleague",
+          "label": "八公同僚：共听北魏朝政"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b05",
+        "tj_v116_b02",
+        "tj_v116_b03",
+        "tj_v116_b07",
+        "tj_v116_b09",
+        "tj_v116_b11"
+      ]
+    },
+    {
+      "id": "an_tong",
+      "canonicalName": "安同",
+      "surname": "安",
+      "givenName": "同",
+      "courtesyName": "",
+      "posthumousTitle": "高阳恭惠王",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 北新侯（八公重臣・迎立拓跋嗣元老）",
+      "activeSpan": "？—公元429（409通问大臣迎拓跋嗣即位，入八公听朝政）",
+      "roles": [
+        "历仕道武、明元两朝，于天安殿之变中协调群臣拥立拓跋嗣的西域胡裔元老"
+      ],
+      "activeVolumes": [
+        115
+      ],
+      "autoMatchForms": [
+        "安同",
+        "北新侯安同"
+      ],
+      "aliases": [
+        {
+          "name": "北新侯安同",
+          "kind": "title_name",
+          "note": "封北新侯"
+        }
+      ],
+      "summary": "辽东胡人（安息后裔），善谋多计，早年即奉拓跋珪命乞师后燕。义熙五年（409）清河王绍弑珪，王洛儿夜告安同，同密连朝臣拥立齐王拓跋嗣平乱即位，拜北新侯与长孙嵩、崔宏等同为「八公」共听朝政。",
+      "clan": {
+        "surname": "辽东安氏",
+        "lineage": "北魏勋贵重臣",
+        "father": "",
+        "children": [
+          "安颉"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "拥立元老：409密连群臣迎立嗣并入八公"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b05"
+      ]
+    },
+    {
+      "id": "zhangsun_daosheng",
+      "canonicalName": "长孙道生",
+      "surname": "长孙",
+      "givenName": "道生",
+      "courtesyName": "",
+      "posthumousTitle": "上党靖王",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 冀州刺史 / 征东将军（长孙嵩从子・418袭和龙）",
+      "activeSpan": "公元370—451（416与张蒲招抚平丁零翟猛雀，418帅二万精骑东袭北燕和龙）",
+      "roles": [
+        "宽严相济平定丁零、率二万铁骑东袭北燕的代北名将"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "长孙道生"
+      ],
+      "aliases": [],
+      "summary": "代人，太尉长孙嵩从子，以廉慎善将称。义熙十二年（416）任冀州刺史，纳张蒲招抚之策和平瓦解白涧山丁零翟猛雀乱众；十四年（418）五月与李先帅精骑二万东袭北燕，围攻和龙，虽克乙连未能拔城，俘万余家而还。",
+      "clan": {
+        "surname": "代北长孙氏（拔拔氏）",
+        "lineage": "北魏勋贵 · 长孙嵩从子",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "zhangsun_song",
+          "kind": "kin",
+          "label": "叔侄：南平公长孙嵩从子"
+        },
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "名将：平丁零、袭北燕"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b09",
+        "tj_v118_b07"
+      ]
+    },
+    {
+      "id": "gongsun_biao",
+      "canonicalName": "公孙表",
+      "surname": "公孙",
+      "givenName": "表",
+      "courtesyName": "玄元",
+      "posthumousTitle": "",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 吴兵将军（上党讨胡与河上拒晋将领）",
+      "activeSpan": "公元360—423（415讨白亚栗斯，416违诏不告秦将败于刘虎，旋随叔孙建赴枋头）",
+      "roles": [
+        "曾献《韩非书》于道武帝、义熙间领兵讨上党胡并戍河上的北魏将领"
+      ],
+      "activeVolumes": [
+        117
+      ],
+      "autoMatchForms": [
+        "公孙表"
+      ],
+      "aliases": [],
+      "summary": "燕郡广阳人，字玄元，初为博士献《韩非书》。义熙十一年（415）受命讨上党叛胡白亚栗斯；翌年违拓跋嗣先告秦洛阳戍将之命轻进，大败于刘虎，旋佐叔孙建平乱并赴枋头斩尉建。",
+      "clan": {
+        "surname": "燕郡公孙氏",
+        "lineage": "燕郡公孙氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "shusun_jian",
+          "kind": "colleague",
+          "label": "同役：416受建节度共平刘虎并赴枋头"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b02",
+        "tj_v117_b07"
+      ]
+    },
+    {
+      "id": "mo_ti_wei",
+      "canonicalName": "莫题",
+      "surname": "莫",
+      "givenName": "题",
+      "courtesyName": "",
+      "posthumousTitle": "高邑公",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 济阳太守 / 高邑公（因「三岁犊」旧怨被珪所杀）",
+      "activeSpan": "？—公元408（397谏止南安公顺轻动，406巧思商宫室、408以昔日遗窟咄箭语遭拓跋珪秋后算账斩杀）",
+      "roles": [
+        "北魏勋臣，以一句「三岁犊岂胜重载」旧怨终被猜忌晚年的拓跋珪诛杀"
+      ],
+      "activeVolumes": [
+        114
+      ],
+      "autoMatchForms": [
+        "莫题",
+        "高邑公莫题"
+      ],
+      "aliases": [
+        {
+          "name": "高邑公莫题",
+          "kind": "title_name",
+          "note": "封高邑公"
+        }
+      ],
+      "summary": "代人，莫含之孙，多巧思，柏肆谣言之际尝力止南安公顺轻举。义熙二年（406）参议广筑平城宫室；四年（408）因昔年拓跋窟咄攻珪时题曾潜赠箭言「三岁犊岂能胜重载」，晚年多疑之拓跋珪终以示箭质问，收斩题父子（《通鉴》两载其死因）。",
+      "clan": {
+        "surname": "代北莫氏",
+        "lineage": "北魏勋贵 · 莫含孙",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuoba_gui",
+          "kind": "rival",
+          "label": "旧怨被杀：408珪示昔日遗窟咄箭收斩之"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b05",
+        "tj_v114_b11"
+      ]
+    },
+    {
+      "id": "yu_shimen",
+      "canonicalName": "于什门",
+      "surname": "于",
+      "givenName": "什门",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 谒者（使北燕不屈二十四年的当代苏武）",
+      "activeSpan": "？—公元436后（414奉命使和龙拒拜冯跋，屡众辱跋而不屈，跋敬其忠义留而不杀）",
+      "roles": [
+        "出使北燕誓不屈膝、被留和龙二十余载而不辱魏命的「北魏苏武」"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "于什门"
+      ],
+      "aliases": [],
+      "summary": "代人，任北魏谒者。义熙十年（414）八月奉拓跋嗣命出使北燕和龙，坚持「大魏皇帝有诏须冯王出受」，入见冯跋挺立不拜，虽遭按项折辱仍慷慨斥之；冯跋赞其为苏武之流，留而不杀，什门守节二十余年终归北魏。",
+      "clan": {
+        "surname": "代北于氏",
+        "lineage": "北魏使臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "feng_ba",
+          "kind": "rival",
+          "label": "守节不屈：414使和龙拒拜，跋敬其忠义不杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b11"
+      ]
+    },
+    {
+      "id": "kou_zan",
+      "canonicalName": "寇赞",
+      "surname": "寇",
+      "givenName": "赞",
+      "courtesyName": "奉国",
+      "posthumousTitle": "河南宣穆公",
+      "factionId": "beiwei",
+      "factionLabel": "北魏 · 南雍州刺史（上谷寇氏・寇谦之兄）",
+      "activeSpan": "公元363—448（417秦雍流民千余家推为主降魏，拓跋嗣置南雍州治洛阳以赞抚民，归者三倍）",
+      "roles": [
+        "率秦雍流民归魏、治洛阳南雍州而善抚流亡增户三倍的良吏"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "寇赞"
+      ],
+      "aliases": [],
+      "summary": "上谷昌平人，天师道名士寇谦之兄，初为襄邑令。义熙十三年（417）后秦亡，秦雍流民千余家推赞为主归降北魏；及流入河南、荥阳者以万数，明元帝拓跋嗣特置南雍州治洛阳，以赞为刺史封河南公，赞善于招怀安辑，流民归附三倍其初。",
+      "clan": {
+        "surname": "上谷寇氏",
+        "lineage": "上谷寇氏 · 寇谦之兄",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "monarch_minister",
+          "label": "良吏：417受命治洛阳南雍州善抚秦雍流民"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b06"
+      ]
+    },
+    {
+      "id": "murong_chao",
+      "canonicalName": "慕容超",
+      "surname": "慕容",
+      "givenName": "超",
+      "courtesyName": "祖明",
+      "posthumousTitle": "",
+      "factionId": "nanyan",
+      "factionLabel": "南燕 · 末主（405—410在位・慕容德兄子）",
+      "activeSpan": "公元385—410（405携金刀阳狂脱秦归广固嗣位，宠公孙五楼致宗室叛离，409掠宿豫招刘裕北伐，410广固城陷斩于建康）",
+      "roles": [
+        "凭金刀自长安逃归嗣位的南燕末帝，宠佞失险、拒守大岘终致亡国"
+      ],
+      "activeVolumes": [
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "慕容超",
+        "北海王超",
+        "南燕主超"
+      ],
+      "aliases": [
+        {
+          "name": "北海王超",
+          "kind": "title_name",
+          "note": "即位前封北海王"
+        }
+      ],
+      "summary": "慕容德兄慕容纳遗腹子，早年流落凉州与长安，阳狂行乞避秦祸；义熙元年（405）携祖母所授金刀逃归广固，德大喜立为嗣，九月即帝位改元太上。超即位后专宠公孙五楼、猜忌北地王钟与慕容法致宗室叛奔秦魏；三年（407）屈节称藩送太乐伎自秦迎归母妻；五年（409）因缺太乐伎贪掠东晋宿豫，招致刘裕大举北伐，又不纳公孙五楼塞大岘之策，临朐惨败、广固久围，六年（410）二月城陷被执，送建康斩于市，南燕亡。",
+      "clan": {
+        "surname": "棘城慕容氏",
+        "lineage": "南燕皇室 · 慕容纳遗腹子",
+        "father": "慕容纳",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "murong_de",
+          "kind": "kin",
+          "label": "叔侄：携金刀认亲，405承德嗣位"
+        },
+        {
+          "targetId": "gongsun_wulou",
+          "kind": "monarch_minister",
+          "label": "宠臣：专宠五楼排挤旧臣，却拒其塞大岘之策"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "灭国：410广固城破被执斩于建康"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b03",
+        "tj_v114_b04",
+        "tj_v114_b05",
+        "tj_v114_b06",
+        "tj_v114_b09",
+        "tj_v114_b10",
+        "tj_v114_b11",
+        "tj_v115_b01",
+        "tj_v115_b02",
+        "tj_v115_b03",
+        "tj_v115_b04",
+        "tj_v115_b06"
+      ]
+    },
+    {
+      "id": "gongsun_wulou",
+      "canonicalName": "公孙五楼",
+      "surname": "公孙",
+      "givenName": "五楼",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "nanyan",
+      "factionLabel": "南燕 · 尚书 / 征虏将军（慕容超心腹权臣）",
+      "activeSpan": "？—公元410（405受超宠信，406谮逐慕容钟慕容法专总朝政，409献塞大岘坚壁清野上策而超不从，410城陷死）",
+      "roles": [
+        "排挤南燕宗室元老独揽朝纲、却在大敌压境时献出唯一救国良策的复杂权臣"
+      ],
+      "activeVolumes": [
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "公孙五楼"
+      ],
+      "aliases": [],
+      "summary": "南燕权臣，初为慕容超北海王府心腹；超即位后引参政事，义熙二年（406）构陷北地王慕容钟、慕容法等宗室元老致其外叛，五楼宗亲并居显要。然义熙五年（409）刘裕北伐时，五楼深察兵机，献「据大岘、断粮道、坚壁清野」上策，超惜禾苗不从，遂败于临朐；六年（410）广固陷落被斩。",
+      "clan": {
+        "surname": "公孙氏",
+        "lineage": "南燕权臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "murong_chao",
+          "kind": "monarch_minister",
+          "label": "权幸：专政乱朝而塞大岘良策反不见用"
+        },
+        {
+          "targetId": "murong_zhong_nanyan",
+          "kind": "rival",
+          "label": "构陷：406谮逼北地王钟出奔后秦"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b04",
+        "tj_v114_b06",
+        "tj_v114_b10",
+        "tj_v115_b01",
+        "tj_v115_b02",
+        "tj_v115_b06"
+      ]
+    },
+    {
+      "id": "murong_zhen_nanyan",
+      "canonicalName": "慕容镇",
+      "surname": "慕容",
+      "givenName": "镇",
+      "courtesyName": "",
+      "posthumousTitle": "桂林王",
+      "factionId": "nanyan",
+      "factionLabel": "南燕 · 桂林王 / 录尚书事（南燕第一忠勇宗室）",
+      "activeSpan": "？—公元410（403禽泰山王始，406平青州，409直谏斥宿豫之役并痛陈「战死犹胜闭门待尽」）",
+      "roles": [
+        "屡建军功、直谏反对掠晋并主张决死出战的南燕桂林王"
+      ],
+      "activeVolumes": [
+        113,
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "慕容镇",
+        "桂林王镇"
+      ],
+      "aliases": [
+        {
+          "name": "桂林王镇",
+          "kind": "title_name",
+          "note": "封桂林王"
+        }
+      ],
+      "summary": "慕容氏宗室宿将，封桂林王。元兴二年（403）讨禽自称太平皇帝之泰山王始；义熙二年（406）助慕容超平青州叛乱；五年（409）切谏超封赏掠宿豫诸将，复劝守险拒晋遭囚；及临朐败归，超赦镇录尚书事，镇慷慨请散金帛决一死战，超犹不听，终与广固同亡。",
+      "clan": {
+        "surname": "棘城慕容氏",
+        "lineage": "南燕宗室柱石",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "murong_chao",
+          "kind": "monarch_minister",
+          "label": "忠谏宗老：谏掠宿豫并请决战死守"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b01",
+        "tj_v114_b04",
+        "tj_v114_b06",
+        "tj_v115_b01",
+        "tj_v115_b02",
+        "tj_v115_b03"
+      ]
+    },
+    {
+      "id": "murong_fa_nanyan",
+      "canonicalName": "慕容法",
+      "surname": "慕容",
+      "givenName": "法",
+      "courtesyName": "",
+      "posthumousTitle": "南海王",
+      "factionId": "nanyan",
+      "factionLabel": "南燕 · 征南大将军 / 兖州刺史（南海王）",
+      "activeSpan": "？—约公元410（405初轻慕容超埋隙，406与慕容钟段宏谋反兵败奔北魏）",
+      "roles": [
+        "昔破东晋邓启方、因与慕容超生隙而举兵外叛的南燕宗室大将"
+      ],
+      "activeVolumes": [
+        114
+      ],
+      "autoMatchForms": [
+        "慕容法"
+      ],
+      "aliases": [
+        {
+          "name": "南海王法",
+          "kind": "title_name",
+          "note": "封南海王"
+        }
+      ],
+      "summary": "南燕宗室宿将，封南海王、镇梁父。义熙元年（405）慕容超自秦逃归途经梁父，法疑为诈冒不礼之，遂结怨；及超即位，法不奔备德丧，旋与北地王钟、段宏举兵反，二年（406）为韩范克梁父所破，出奔北魏。",
+      "clan": {
+        "surname": "棘城慕容氏",
+        "lineage": "南燕宗室将领",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "murong_chao",
+          "kind": "rival",
+          "label": "反叛：初轻超致隙，406叛败奔魏"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b03",
+        "tj_v114_b04",
+        "tj_v114_b06"
+      ]
+    },
+    {
+      "id": "zhang_gang_nanyan",
+      "canonicalName": "张纲（南燕）",
+      "surname": "张",
+      "givenName": "纲",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "nanyan",
+      "factionLabel": "南燕 / 东晋 · 尚书郎（巧思攻城器匠）",
+      "activeSpan": "？—约公元420（409使秦乞师还途为晋所执，为刘裕造攻城奇具，母为慕容超支解于城上）",
+      "roles": [
+        "深通机巧攻具、倒戈助刘裕攻破广固而母遭支解的南燕工巧谋士"
+      ],
+      "activeVolumes": [
+        115
+      ],
+      "autoMatchForms": [
+        "张纲（南燕）",
+        "尚书郎张纲"
+      ],
+      "aliases": [
+        {
+          "name": "张纲",
+          "kind": "alternate_record",
+          "note": "与东汉埋轮御史张纲同名，按节定向标注"
+        }
+      ],
+      "summary": "南燕尚书郎，素以巧思善造攻具闻名。义熙五年（409）六月奉慕容超命乞师后秦，还途为泰山太守申宣执送刘裕；裕升纲楼车周城大呼秦败无救以瓦解燕军士气，复委纲精造飞楼、悬梯诸奇巧攻具，超怒而悬纲母于城上支解之，纲卒助裕克广固。",
+      "clan": {
+        "surname": "张氏",
+        "lineage": "南燕工巧文臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "monarch_minister",
+          "label": "归附造具：为裕精造攻具克广固"
+        },
+        {
+          "targetId": "murong_chao",
+          "kind": "rival",
+          "label": "仇怨：超怒支解纲母于广固城上"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b03",
+        "tj_v115_b04"
+      ]
+    },
+    {
+      "id": "feng_sufu",
+      "canonicalName": "冯素弗",
+      "surname": "冯",
+      "givenName": "素弗",
+      "courtesyName": "",
+      "posthumousTitle": "辽西公",
+      "factionId": "beiyan",
+      "factionLabel": "北燕 · 丞相 / 辽西公（冯跋亲弟・北燕开国第一股肱）",
+      "activeSpan": "？—公元414（407与兄跋潜入龙城灭慕容熙，409固辞王位奉跋即位，总政宽明，414卒跋七临其丧）",
+      "roles": [
+        "慷慨多谋、佐兄冯跋开国并创制治政的北燕辽西公"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "冯素弗",
+        "辽西公素弗"
+      ],
+      "aliases": [
+        {
+          "name": "辽西公素弗",
+          "kind": "title_name",
+          "note": "封范阳公，进辽西公"
+        }
+      ],
+      "summary": "长乐信都人，冯跋亲弟，慷慨有大志。义熙三年（407）与跋、从弟万泥潜入龙城举义灭慕容熙；五年（409）高云遇弑，跋欲让位于素弗，素弗固辞奉跋为北燕天王，自任大司马、录尚书事，修明政刑、礼贤纳士，国人赖之。十年（414）病卒，冯跋比葬七临其丧，哀痛不已。",
+      "clan": {
+        "surname": "长乐冯氏",
+        "lineage": "长乐冯氏 · 冯和次子 · 冯跋弟",
+        "father": "冯和",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "feng_ba",
+          "kind": "kin",
+          "label": "亲兄：共创北燕、固辞王位而辅政终生"
+        },
+        {
+          "targetId": "feng_hong_beiyan",
+          "kind": "kin",
+          "label": "亲弟：兄弟共兴北燕"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b08",
+        "tj_v114_b09",
+        "tj_v114_b10",
+        "tj_v115_b04",
+        "tj_v116_b02",
+        "tj_v116_b11"
+      ]
+    },
+    {
+      "id": "feng_hong_beiyan",
+      "canonicalName": "冯弘",
+      "surname": "冯",
+      "givenName": "弘",
+      "courtesyName": "文通",
+      "posthumousTitle": "昭成皇帝",
+      "factionId": "beiyan",
+      "factionLabel": "北燕 · 汲郡公 / 征东大将军（冯跋弟・后北燕昭成帝）",
+      "activeSpan": "？—公元438（407任征东大将军，410与张兴率二万军平定冯万泥冯乳陈叛乱）",
+      "roles": [
+        "勇悍善战、替兄平定宗室白狼叛乱的日后北燕末主"
+      ],
+      "activeVolumes": [
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "冯弘",
+        "汲郡公弘"
+      ],
+      "aliases": [
+        {
+          "name": "汲郡公弘",
+          "kind": "title_name",
+          "note": "初封汲郡公，后称中山公"
+        }
+      ],
+      "summary": "长乐信都人，冯跋少弟，字文通。义熙三年（407）北燕立国拜征东大将军、封汲郡公；六年（410）宗室冯万泥、冯乳陈据白狼作乱，弘与张兴率步骑二万往讨，先谕祸福、复严备夜袭，一举擒斩二叛，威重朝野。",
+      "clan": {
+        "surname": "长乐冯氏",
+        "lineage": "长乐冯氏 · 冯和幼子 · 冯跋弟",
+        "father": "冯和",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "feng_ba",
+          "kind": "kin",
+          "label": "亲兄：平定宗室叛乱"
+        },
+        {
+          "targetId": "feng_wanni",
+          "kind": "rival",
+          "label": "平叛：410率军平灭万泥乳陈于白狼"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b09",
+        "tj_v115_b10"
+      ]
+    },
+    {
+      "id": "feng_wanni",
+      "canonicalName": "冯万泥",
+      "surname": "冯",
+      "givenName": "万泥",
+      "courtesyName": "",
+      "posthumousTitle": "广川公",
+      "factionId": "beiyan",
+      "factionLabel": "北燕 · 广川公 / 幽冀二州牧（冯跋从弟・410叛伏诛）",
+      "activeSpan": "？—公元410（407同举义灭慕容熙拜尚书令，408出镇肥如，410怨弗征入辅与冯乳陈据白狼叛败死）",
+      "roles": [
+        "北燕开国宗室勋臣，因久镇外藩心怀怨望而叛亡于白狼"
+      ],
+      "activeVolumes": [
+        114,
+        115
+      ],
+      "autoMatchForms": [
+        "冯万泥",
+        "广川公万泥"
+      ],
+      "aliases": [
+        {
+          "name": "广川公万泥",
+          "kind": "title_name",
+          "note": "封广川公"
+        }
+      ],
+      "summary": "长乐冯氏宗室，冯跋从弟。义熙三年（407）与跋、素弗共谋入龙城灭慕容熙，拜尚书令，翌年出任幽冀二州牧镇肥如；六年（410）自恃大功怨跋不征入公辅，应从侄冯乳陈之邀奔白狼举兵，为冯弘、张兴击破擒斩。",
+      "clan": {
+        "surname": "长乐冯氏",
+        "lineage": "长乐冯氏 · 冯跋从弟",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "feng_ba",
+          "kind": "rival",
+          "label": "宗室叛乱：怨弗入辅遂叛于白狼"
+        },
+        {
+          "targetId": "feng_hong_beiyan",
+          "kind": "rival",
+          "label": "败亡：410为冯弘张兴擒斩"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b08",
+        "tj_v114_b09",
+        "tj_v114_b10",
+        "tj_v115_b10"
+      ]
+    },
+    {
+      "id": "sun_hu_beiyan",
+      "canonicalName": "孙护",
+      "surname": "孙",
+      "givenName": "护",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "beiyan",
+      "factionLabel": "北燕 · 尚书令 / 录尚书事（407藏匿冯跋首功・415遭鸩杀）",
+      "activeSpan": "？—公元415（407匿冯跋于家起义拜尚书左仆射，415诸弟获罪怨望遭跋鸩杀）",
+      "roles": [
+        "冒死藏匿冯跋促成北燕立国、终因兔死狗烹怨望遇鸩的开国勋旧"
+      ],
+      "activeVolumes": [
+        114,
+        117
+      ],
+      "autoMatchForms": [
+        "孙护"
+      ],
+      "aliases": [],
+      "summary": "初为后燕北部司马。义熙三年（407）冯跋兄弟潜入龙城，匿于孙护家举大事灭慕容熙，高云拜护尚书左仆射，冯跋立进尚书令。十一年（415）护弟伯仁等以求开府怨言皆为跋所杀，跋进护录尚书事以慰之，护怏怏不悦，终为冯跋鸩杀。",
+      "clan": {
+        "surname": "孙氏",
+        "lineage": "北燕开国勋旧",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "feng_ba",
+          "kind": "rival",
+          "label": "由恩转怨：407舍命匿跋，415遭跋鸩杀"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b08",
+        "tj_v114_b09",
+        "tj_v117_b04"
+      ]
+    },
+    {
+      "id": "fu_xunying",
+      "canonicalName": "苻训英",
+      "surname": "苻",
+      "givenName": "训英",
+      "courtesyName": "",
+      "posthumousTitle": "昭文皇后",
+      "factionId": "houyan",
+      "factionLabel": "后燕 · 昭文皇后（苻谟幼女・慕容熙专宠之后）",
+      "activeSpan": "？—公元407（403立后，喜游畋奢华致熙大兴土木冻毙士卒，407卒熙哭绝丧葬激变亡国）",
+      "roles": [
+        "深得慕容熙专宠、因奢游厚葬直接触发冯跋政变亡后燕的皇后"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "苻训英",
+        "苻后",
+        "苻皇后"
+      ],
+      "aliases": [
+        {
+          "name": "昭文皇后",
+          "kind": "posthumous",
+          "note": "后燕慕容熙皇后"
+        }
+      ],
+      "summary": "原中山尹苻谟幼女，元兴二年（403）为慕容熙立为皇后。训英极喜游畋奢靡，熙为之起龙腾苑、逍遥宫、承华殿，季夏索冻鱼、仲冬索生地黄，严冬涉海远征高句丽，民怨沸腾。义熙三年（407）四月卒，熙哭之懑绝、逼百官含辛堕泪并赐死嫂张氏以殉；七月送葬毁北门而出，冯跋遂乘虚入龙城立高云，后燕覆亡。",
+      "clan": {
+        "surname": "略阳苻氏",
+        "lineage": "中山尹苻谟幼女",
+        "father": "苻谟",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "murong_xi_yan",
+          "kind": "kin",
+          "label": "夫妻：熙溺爱奢葬致冯跋乘虚覆国"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b03",
+        "tj_v113_b11",
+        "tj_v114_b05",
+        "tj_v114_b07",
+        "tj_v114_b08",
+        "tj_v114_b10"
+      ]
+    },
+    {
+      "id": "yao_shao_qin",
+      "canonicalName": "姚绍",
+      "surname": "姚",
+      "givenName": "绍",
+      "courtesyName": "",
+      "posthumousTitle": "鲁公",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 太宰 / 鲁公（姚兴弟・后秦最后柱石名将）",
+      "activeSpan": "？—公元417（初封东平公，405独识慕容超非真狂，416平姚懿叛乱，417平姚恢并率五万守潼关拒晋师，闻九原败呕血卒）",
+      "roles": [
+        "识慕容超、平内乱、独擎后秦潼关危局直至呕血殉国的宗室第一名将"
+      ],
+      "activeVolumes": [
+        114,
+        115,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "姚绍",
+        "东平公绍",
+        "鲁公绍"
+      ],
+      "aliases": [
+        {
+          "name": "东平公绍",
+          "kind": "title_name",
+          "note": "早期封东平公"
+        },
+        {
+          "name": "鲁公绍",
+          "kind": "title_name",
+          "note": "417拜太宰改封鲁公"
+        }
+      ],
+      "summary": "后秦武昭帝姚苌之子、姚兴之弟，沉毅有将略。义熙元年（405）独识阳狂行乞之慕容超非庸人；十二年（416）兴崩泓立，绍先典禁兵防姚弼，复平毛雍、谏迁安定实京畿，冬速平姚懿蒲阪称帝之叛；十三年（417）正月又斩反叛之姚恢于灵台。拜太宰、封鲁公，率五万精锐固守潼关、定城抗檀道济、沈林子，沈林子亦叹其「气盖关中」；四月闻姚洽等败没九原，愤恚呕血而卒，后秦最后支柱倾塌。",
+      "clan": {
+        "surname": "南安姚氏",
+        "lineage": "后秦皇室 · 姚苌子 · 姚兴弟",
+        "father": "姚苌",
+        "children": [
+          "姚赞"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_xing",
+          "kind": "kin",
+          "label": "兄长：兴临终托以典禁卫防姚弼"
+        },
+        {
+          "targetId": "yao_hong_qin",
+          "kind": "kin",
+          "label": "叔侄：平姚懿姚恢、死守潼关直至呕血"
+        },
+        {
+          "targetId": "yao_zan_qin",
+          "kind": "kin",
+          "label": "父子：临终以潼关兵属子姚赞"
+        },
+        {
+          "targetId": "shen_linzi",
+          "kind": "rival",
+          "label": "劲敌：连遭林子夜袭破九原致呕血而卒"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b03",
+        "tj_v115_b04",
+        "tj_v117_b05",
+        "tj_v117_b07",
+        "tj_v117_b09",
+        "tj_v118_b01",
+        "tj_v118_b02"
+      ]
+    },
+    {
+      "id": "yao_bi_qin",
+      "canonicalName": "姚弼",
+      "surname": "姚",
+      "givenName": "弼",
+      "courtesyName": "",
+      "posthumousTitle": "广平公",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 广平公 / 尚书令（姚兴宠子・倾覆东宫祸首）",
+      "activeSpan": "？—公元416（408伐南凉败漠口，411入朝结姜纪倾东宫，414诬杀姚文宗致诸兄治兵，416兴病笃谋乱赐死）",
+      "roles": [
+        "恃宠结党倾轧太子姚泓、反复构乱而彻底耗尽后秦国力的广平公"
+      ],
+      "activeVolumes": [
+        114,
+        116,
+        117
+      ],
+      "autoMatchForms": [
+        "姚弼",
+        "广平公弼"
+      ],
+      "aliases": [
+        {
+          "name": "广平公弼",
+          "kind": "title_name",
+          "note": "封广平公"
+        }
+      ],
+      "summary": "后秦主姚兴宠子，险诈好权。义熙四年（408）伐南凉不听姜纪奇袭策，大败于漠口；七年（411）征入尚书令，倾身结党窥伺储位；十年（414）诬杀太子亲信姚文宗并潜聚众谋乱，致姚懿、姚洸、姚谌诸兄治兵欲讨；十一年（415）虽于龙尾堡擒夏将赫连建，旋复称疾聚兵谋乱，赖姚泓泣请获免；十二年（416）二月兴疾笃，其党姚愔、尹冲攻端门，兴力疾临前殿赐弼死。",
+      "clan": {
+        "surname": "南安姚氏",
+        "lineage": "后秦皇室 · 姚兴宠子",
+        "father": "姚兴",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_xing",
+          "kind": "kin",
+          "label": "父子：屡遭溺爱姑息，416终为兴临终赐死"
+        },
+        {
+          "targetId": "yao_hong_qin",
+          "kind": "rival",
+          "label": "兄弟争储：屡谋倾覆太子泓"
+        },
+        {
+          "targetId": "liang_xi_houqin",
+          "kind": "rival",
+          "label": "忠谏指斥：梁喜尹昭屡请兴诛弼"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b11",
+        "tj_v116_b01",
+        "tj_v116_b10",
+        "tj_v117_b02",
+        "tj_v117_b04",
+        "tj_v117_b05"
+      ]
+    },
+    {
+      "id": "yao_yi_qin",
+      "canonicalName": "姚懿",
+      "surname": "姚",
+      "givenName": "懿",
+      "courtesyName": "",
+      "posthumousTitle": "太原公",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 并州牧 / 太原公（姚兴子・416蒲阪称帝叛败）",
+      "activeSpan": "？—公元416（414治兵讨姚弼，416平曹弘旋听孙畅说据蒲阪称帝叛泓，为姚绍擒赐死）",
+      "roles": [
+        "在刘裕大军克洛阳危急之际竟于蒲阪称帝叛兄、加速后秦覆灭的太原公"
+      ],
+      "activeVolumes": [
+        115,
+        116,
+        117
+      ],
+      "autoMatchForms": [
+        "姚懿",
+        "太原公懿"
+      ],
+      "aliases": [
+        {
+          "name": "太原公懿",
+          "kind": "title_name",
+          "note": "封太原公"
+        }
+      ],
+      "summary": "后秦主姚兴子、姚泓弟，镇守蒲阪。义熙十年（414）倡诸兄治兵讨姚弼；十二年（416）平并州胡曹弘，然冬日东晋大军已克洛阳，懿反听司马孙畅说散谷市恩、笞杀谏臣张敞左雅，据蒲阪举兵称帝，为姚成都拒之、姚绍速讨擒赐死。",
+      "clan": {
+        "surname": "南安姚氏",
+        "lineage": "后秦皇室 · 姚兴子",
+        "father": "姚兴",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_hong_qin",
+          "kind": "rival",
+          "label": "叛兄：416蒲阪称帝加速后秦灭亡"
+        },
+        {
+          "targetId": "yao_shao_qin",
+          "kind": "rival",
+          "label": "平灭：为叔父姚绍速平赐死"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b01",
+        "tj_v116_b10",
+        "tj_v117_b06",
+        "tj_v117_b08",
+        "tj_v117_b09"
+      ]
+    },
+    {
+      "id": "yao_hui_qin",
+      "canonicalName": "姚恢",
+      "surname": "姚",
+      "givenName": "恢",
+      "courtesyName": "",
+      "posthumousTitle": "齐公",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 征北将军 / 齐公（417弃安定率三万八千众叛趋长安被斩）",
+      "activeSpan": "？—公元417（416弃安定奔长安，417焚安定镇户三万八千趋长安讨君侧，不听姜纪速袭策为姚绍斩于灵台）",
+      "roles": [
+        "焚掠安定三万八千户反攻长安、内耗后秦最后精锐的齐公"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "姚恢",
+        "齐公恢"
+      ],
+      "aliases": [
+        {
+          "name": "齐公恢",
+          "kind": "title_name",
+          "note": "袭封齐公"
+        }
+      ],
+      "summary": "后秦宗室齐公，镇守安定。义熙十二年（416）赫连勃勃拔上邽阴密，恢弃安定奔还长安；十三年（417）正月晋军逼近之际，恢反率安定镇户三万八千焚舍东趋长安，称建义大将军，不听姜纪轻兵直袭长安之策而滞攻郿城，遂为姚绍、姚赞夹击败斩于灵台。",
+      "clan": {
+        "surname": "南安姚氏",
+        "lineage": "后秦皇室 · 齐公支",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_shao_qin",
+          "kind": "rival",
+          "label": "败亡：417灵台为姚绍斩杀"
+        },
+        {
+          "targetId": "yao_hong_qin",
+          "kind": "rival",
+          "label": "叛乱：大敌当前反攻长安"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b06",
+        "tj_v117_b07",
+        "tj_v118_b01"
+      ]
+    },
+    {
+      "id": "yao_zan_qin",
+      "canonicalName": "姚赞",
+      "surname": "姚",
+      "givenName": "赞",
+      "courtesyName": "",
+      "posthumousTitle": "东平公",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 东平公 / 抚军将军（姚绍之子・接统潼关军）",
+      "activeSpan": "？—公元417（416平党容、屯陕津，417继父绍统潼关军拒晋师，九月率宗族降刘裕被杀）",
+      "roles": [
+        "继父姚绍力撑后秦潼关与灞东防线、城破降晋遇害的东平公"
+      ],
+      "activeVolumes": [
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "姚赞",
+        "东平公赞"
+      ],
+      "aliases": [
+        {
+          "name": "东平公赞",
+          "kind": "title_name",
+          "note": "袭父姚绍东平公爵"
+        }
+      ],
+      "summary": "后秦太宰姚绍之子。义熙十二年（416）平李闰叛羌党容，复屯陕津防姚懿；十三年（417）四月父绍呕血卒，赞代领潼关诸军拒沈林子、引魏兵蹑刘裕后，旋退守郑城、灞东；八月长安陷落，九月率宗族百余人诣刘裕降，皆被杀。",
+      "clan": {
+        "surname": "南安姚氏",
+        "lineage": "后秦皇室 · 姚绍子",
+        "father": "姚绍",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_shao_qin",
+          "kind": "kin",
+          "label": "父子：父卒后代领潼关残军"
+        },
+        {
+          "targetId": "liu_yu_songwu",
+          "kind": "rival",
+          "label": "降而被杀：417率宗族百余人降裕遇害"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v117_b04",
+        "tj_v117_b05",
+        "tj_v117_b09",
+        "tj_v118_b01",
+        "tj_v118_b02",
+        "tj_v118_b03",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "qi_nan_qin",
+      "canonicalName": "齐难",
+      "surname": "齐",
+      "givenName": "难",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 尚书左仆射（403迎降后凉吕隆・408木城为赫连勃勃擒）",
+      "activeSpan": "？—公元408（403帅四万步骑西迎吕隆灭后凉，408伐胡夏纵掠轻敌于木城为勃勃生擒）",
+      "roles": [
+        "领兵西定姑臧接收后凉、却于木城纵掠中伏被胡夏生擒的后秦猛将"
+      ],
+      "activeVolumes": [
+        113,
+        114
+      ],
+      "autoMatchForms": [
+        "齐难"
+      ],
+      "aliases": [],
+      "summary": "后秦猛将，官至尚书左仆射。元兴二年（403）率步骑四万西迎后凉吕隆，击败秃发傉檀阻击而入据姑臧，置王尚为凉州刺史，灭亡后凉；义熙四年（408）统军北伐夏王刘勃勃，因轻敌纵兵野掠，为勃勃潜师回袭，追至木城生擒并俘万三千众，岭北尽入胡夏。",
+      "clan": {
+        "surname": "关中齐氏",
+        "lineage": "后秦开国猛将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_xing",
+          "kind": "monarch_minister",
+          "label": "大将：403收姑臧，408木城败擒"
+        },
+        {
+          "targetId": "helian_bobo",
+          "kind": "rival",
+          "label": "被擒：408木城中伏全军覆没"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b02",
+        "tj_v114_b11"
+      ]
+    },
+    {
+      "id": "liang_xi_houqin",
+      "canonicalName": "梁喜",
+      "surname": "梁",
+      "givenName": "喜",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 尚书左仆射（忠直谏臣・416误阻迁安定）",
+      "activeSpan": "？—公元417（411论搜才，414与尹昭极谏姚兴诛姚弼，416主守安定阻姚绍内实京畿之议）",
+      "roles": [
+        "直言敢谏指斥姚弼夺嫡、却于危局中误阻迁安定实京畿的后秦左仆射"
+      ],
+      "activeVolumes": [
+        116,
+        117
+      ],
+      "autoMatchForms": [
+        "梁喜"
+      ],
+      "aliases": [],
+      "summary": "后秦大臣，历右仆射、左仆射。义熙十年（414）与京兆尹尹昭冒死直谏姚兴，痛斥广平公姚弼构乱倾东宫，请夺其权；然十二年（416）东晋兵过许昌时，姚绍请徙安定镇户十万实京畿，梁喜误信姚恢能死守岭北而力阻之，致后秦腹背受敌。",
+      "clan": {
+        "surname": "安定梁氏",
+        "lineage": "后秦宰辅重臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yao_xing",
+          "kind": "monarch_minister",
+          "label": "诤臣：屡谏除姚弼"
+        },
+        {
+          "targetId": "yin_zhao_qin",
+          "kind": "ally",
+          "label": "同志忠臣：共谏姚弼之乱"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b01",
+        "tj_v116_b10",
+        "tj_v117_b04",
+        "tj_v117_b07"
+      ]
+    },
+    {
+      "id": "yin_zhao_qin",
+      "canonicalName": "尹昭",
+      "surname": "尹",
+      "givenName": "昭",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "houqin",
+      "factionLabel": "后秦 · 京兆尹 / 并州刺史（忠直名臣・死守蒲阪）",
+      "activeSpan": "？—公元417（414—415极谏姚兴勿令姚弼握强兵于外，417守蒲阪拒檀道济，长安陷后降裕被杀）",
+      "roles": [
+        "引「小不忍乱大谋」切谏姚兴、死守蒲阪抗击晋师的后秦忠臣"
+      ],
+      "activeVolumes": [
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "尹昭"
+      ],
+      "aliases": [],
+      "summary": "天水人，后秦忠臣，历京兆尹、并州刺史。义熙十至十一年（414—415）屡谏姚兴勿纵姚弼握重兵倾东宫，直言「小不忍乱大谋，陛下之谓也」。十三年（417）镇蒲阪成功拒退檀道济、沈林子攻城，及长安失守，以蒲阪降刘裕遇害。",
+      "clan": {
+        "surname": "天水尹氏",
+        "lineage": "天水尹氏",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "liang_xi_houqin",
+          "kind": "ally",
+          "label": "忠臣同僚：共谏姚弼"
+        },
+        {
+          "targetId": "yao_xing",
+          "kind": "monarch_minister",
+          "label": "直谏：引「小不忍乱大谋」谏兴"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b10",
+        "tj_v117_b02",
+        "tj_v117_b04",
+        "tj_v118_b01",
+        "tj_v118_b04"
+      ]
+    },
+    {
+      "id": "helian_gui",
+      "canonicalName": "赫连璝",
+      "surname": "赫连",
+      "givenName": "璝",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "huxia",
+      "factionLabel": "胡夏 · 皇太子 / 雍州牧（赫连勃勃长子・青泥克关中主帅）",
+      "activeSpan": "？—公元424（414立太子，417—418统三万军南下青泥大破刘义真克长安，419录长安南台尚书事）",
+      "roles": [
+        "统帅三万夏军于青泥全歼东撤晋师、替父攻取长安并坐镇南台的胡夏太子"
+      ],
+      "activeVolumes": [
+        116,
+        118
+      ],
+      "autoMatchForms": [
+        "赫连璝",
+        "太子璝"
+      ],
+      "aliases": [],
+      "summary": "胡夏武烈帝赫连勃勃长子，义熙十年（414）立为皇太子。十三年（417）冬受命帅二万骑南袭长安，至渭阳关中民降者属路；十四年（418）十一月率三万军追击东撤之刘义真，于青泥全歼晋军、俘斩傅弘之蒯恩，一举克复长安。元熙元年（419）勃勃还都统万，拜璝大将军、雍州牧、录南台尚书事镇守长安。",
+      "clan": {
+        "surname": "匈奴铁弗赫连氏",
+        "lineage": "胡夏皇室 · 赫连勃勃长子",
+        "father": "赫连勃勃",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "helian_bobo",
+          "kind": "kin",
+          "label": "父子：克长安后受命镇守南台"
+        },
+        {
+          "targetId": "liu_yizhen",
+          "kind": "rival",
+          "label": "大捷：418青泥全歼刘义真东撤晋军"
+        },
+        {
+          "targetId": "helian_chang",
+          "kind": "kin",
+          "label": "亲弟：共征关中，后兄弟争储"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b11",
+        "tj_v118_b06",
+        "tj_v118_b07",
+        "tj_v118_b08",
+        "tj_v118_b10"
+      ]
+    },
+    {
+      "id": "helian_chang",
+      "canonicalName": "赫连昌",
+      "surname": "赫连",
+      "givenName": "昌",
+      "courtesyName": "还国",
+      "posthumousTitle": "",
+      "factionId": "huxia",
+      "factionLabel": "胡夏 · 太原公（赫连勃勃第三子・攻克曹公垒执杀朱氏兄弟）",
+      "activeSpan": "？—公元434（414封太原公，416镇阴密，418断水攻克曹公垒执朱龄石朱超石）",
+      "roles": [
+        "赫连勃勃第三子，418年断水攻克曹公垒的胡夏猛将（日后第二主）"
+      ],
+      "activeVolumes": [
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "赫连昌"
+      ],
+      "aliases": [],
+      "summary": "胡夏武烈帝赫连勃勃第三子，义熙十年（414）封太原公；十二年（416）夏克阴密，拜雍州刺史镇守；十三年（417）随兄璝屯潼关断晋东归之路；十四年（418）十一月围攻曹公垒，断其水道生擒朱龄石、朱超石、王敬先送长安，勇略著称。",
+      "clan": {
+        "surname": "匈奴铁弗赫连氏",
+        "lineage": "胡夏皇室 · 赫连勃勃第三子",
+        "father": "赫连勃勃",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "helian_bobo",
+          "kind": "kin",
+          "label": "父子：受命镇阴密并克曹公垒"
+        },
+        {
+          "targetId": "zhu_lingshi",
+          "kind": "rival",
+          "label": "攻陷：418曹公垒断水生擒朱氏兄弟"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b11",
+        "tj_v117_b06",
+        "tj_v118_b06",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "chigan_ali",
+      "canonicalName": "叱干阿利",
+      "surname": "叱干",
+      "givenName": "阿利",
+      "courtesyName": "",
+      "posthumousTitle": "梁公",
+      "factionId": "huxia",
+      "factionLabel": "胡夏 · 御史大夫 / 将作大匠（蒸土筑统万城酷吏）",
+      "activeSpan": "？—约公元424（407拜御史大夫封梁公，413发十万人蒸土筑统万城，锥入一寸即杀工匠并筑之）",
+      "roles": [
+        "巧而残忍、蒸土筑就塞北千年白城统万的胡夏将作大匠"
+      ],
+      "activeVolumes": [
+        114,
+        116
+      ],
+      "autoMatchForms": [
+        "叱干阿利",
+        "叱于阿利"
+      ],
+      "aliases": [
+        {
+          "name": "叱于阿利",
+          "kind": "taboo_or_variant",
+          "note": "通鉴卷114或刻作叱于阿利"
+        }
+      ],
+      "summary": "胡夏开国重臣，义熙三年（407）勃勃建夏，拜御史大夫封梁公。九年（413）领将作大匠，发岭北夷夏十万人筑都城统万于黑水之南；阿利巧而残忍，蒸土筑城、以锥验之，锥入一寸即杀工匠并筑城中，凡造甲弓必杀工匠，勃勃反以为忠，遂铸千年不毁之白城。",
+      "clan": {
+        "surname": "叱干氏（朔方胡）",
+        "lineage": "胡夏开国大臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "helian_bobo",
+          "kind": "monarch_minister",
+          "label": "筑城酷吏：413蒸土筑统万城深获勃勃信重"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b08",
+        "tj_v116_b07"
+      ]
+    },
+    {
+      "id": "wang_maide",
+      "canonicalName": "王买德",
+      "surname": "王",
+      "givenName": "买德",
+      "courtesyName": "",
+      "posthumousTitle": "河阳侯",
+      "factionId": "huxia",
+      "factionLabel": "胡夏 · 军师中郎将 / 都官尚书（定策取关中第一谋主）",
+      "activeSpan": "？—约公元427（411奔夏劝蓄力待秦，412谏勿伐西秦之丧，417献断青泥潼关围取关中奇策，418大飨首功封河阳侯）",
+      "roles": [
+        "精准筹划断青泥、塞潼关围取关中、为赫连勃勃举觞称「算无遗策」的首席谋主"
+      ],
+      "activeVolumes": [
+        116,
+        118
+      ],
+      "autoMatchForms": [
+        "王买德"
+      ],
+      "aliases": [],
+      "summary": "本仕后秦为镇北参军，义熙七年（411）奔胡夏，劝赫连勃勃蓄力待秦衰，拜军师中郎将；八年（412）以礼义谏止勃勃乘乞伏乾归之丧攻西秦。十三年（417）冬闻刘裕东还，买德献「游军断青泥上洛、东塞潼关、传檄三辅」方略，期年果验而克长安；十四年（418）勃勃长安大飨举觞首敬买德「可谓算无遗策」，拜都官尚书封河阳侯。",
+      "clan": {
+        "surname": "关中王氏",
+        "lineage": "胡夏首席汉人谋主",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "helian_bobo",
+          "kind": "monarch_minister",
+          "label": "第一谋主：献取关中奇策，勃勃举觞称算无遗策"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b01",
+        "tj_v116_b03",
+        "tj_v118_b06",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "qifu_tanda",
+      "canonicalName": "乞伏昙达",
+      "surname": "乞伏",
+      "givenName": "昙达",
+      "courtesyName": "",
+      "posthumousTitle": "襄武侯",
+      "factionId": "xiqin",
+      "factionLabel": "西秦 · 左丞相 / 秦州牧（乞伏炽磐弟・西秦第一大将）",
+      "activeSpan": "？—公元427（412镇谭郊，413定陇右休官，416破姚艾上邽，417拜左丞相，418镇南安）",
+      "roles": [
+        "东平休官、破上邽、佐兄乞伏炽磐极盛陇右的西秦左丞相"
+      ],
+      "activeVolumes": [
+        116,
+        117,
+        118
+      ],
+      "autoMatchForms": [
+        "乞伏昙达",
+        "襄武侯昙达"
+      ],
+      "aliases": [
+        {
+          "name": "襄武侯昙达",
+          "kind": "title_name",
+          "note": "封襄武侯，史常省称昙达"
+        }
+      ],
+      "summary": "西秦王乞伏乾归之子、乞伏炽磐之弟。义熙八年（412）炽磐平乱嗣位，以昙达镇谭郊；九年（413）大破休官权小郎、权小成于白石川、白坑，尽定陇右休官并降秦太尉索稜；十一年（415）拜尚书令，十二年（416）击破后秦姚艾于上邽；十三年（417）进左丞相，十四年（418）镇南安，为西秦文武首辅。",
+      "clan": {
+        "surname": "陇西乞伏氏（鲜卑）",
+        "lineage": "西秦皇室 · 乞伏乾归子",
+        "father": "乞伏乾归",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qifu_chipan",
+          "kind": "kin",
+          "label": "亲兄：东讨休官与后秦，417拜左丞相"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b03",
+        "tj_v116_b07",
+        "tj_v117_b03",
+        "tj_v117_b04",
+        "tj_v117_b05",
+        "tj_v117_b06",
+        "tj_v118_b03",
+        "tj_v118_b04",
+        "tj_v118_b08"
+      ]
+    },
+    {
+      "id": "qifu_muyigan",
+      "canonicalName": "乞伏木弈干",
+      "surname": "乞伏",
+      "givenName": "木弈干",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "xiqin",
+      "factionLabel": "西秦 · 沙州刺史 / 安东将军（乞伏乾归子・破吐谷浑树洛干）",
+      "activeSpan": "？—约公元427（412讨平乞伏公府，417尧杆川破吐谷浑阿柴逼树洛干惭愤卒，418镇乐都）",
+      "roles": [
+        "讨平弑父叛逆乞伏公府、尧杆川大破吐谷浑的西秦宗室大将"
+      ],
+      "activeVolumes": [
+        116,
+        118
+      ],
+      "autoMatchForms": [
+        "乞伏木弈干",
+        "木弈干"
+      ],
+      "aliases": [],
+      "summary": "西秦王乞伏乾归之子、乞伏炽磐之弟。义熙七年（411）镇嵻㟍城；八年（412）与乞伏智达率三千骑击破并轘杀弑父叛逆乞伏公府；十三年（417）击吐谷浑树洛干，于尧杆川大破其弟阿柴俘五千余口，致树洛干惭愤病卒；十四年（418）以沙州刺史镇守乐都。",
+      "clan": {
+        "surname": "陇西乞伏氏（鲜卑）",
+        "lineage": "西秦皇室 · 乞伏乾归子",
+        "father": "乞伏乾归",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qifu_chipan",
+          "kind": "kin",
+          "label": "亲兄：平公府、破吐谷浑、镇乐都"
+        },
+        {
+          "targetId": "tuyuhun_shuluogan",
+          "kind": "rival",
+          "label": "大破：417尧杆川破吐谷浑致树洛干惭愤卒"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b02",
+        "tj_v116_b03",
+        "tj_v118_b01",
+        "tj_v118_b07"
+      ]
+    },
+    {
+      "id": "qifu_gongfu",
+      "canonicalName": "乞伏公府",
+      "surname": "乞伏",
+      "givenName": "公府",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "xiqin",
+      "factionLabel": "西秦 · 振威将军（乞伏国仁之子・412弑叔父乾归败被轘）",
+      "activeSpan": "？—公元412（412正月追斩彭利发，六月弑叔父乞伏乾归及诸子十余人，旋为智达木弈干追获轘杀）",
+      "roles": [
+        "因父国仁昔日未传己位而积怨、六月弑叔父乞伏乾归旋遭车裂的宗室逆子"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "乞伏公府"
+      ],
+      "aliases": [],
+      "summary": "西秦烈祖乞伏国仁之子，父卒时年幼，叔父乾归嗣立。义熙八年（412）正月公府犹追斩彭利发于清水；六月竟乘隙弑杀叔父乾归并杀其诸子十余人，走保大夏、叠兰城，旋为乞伏炽磐遣弟智达、木弈干击破，追获于嵻㟍南山，与其四子同轘于谭郊。",
+      "clan": {
+        "surname": "陇西乞伏氏（鲜卑）",
+        "lineage": "西秦皇室 · 乞伏国仁子",
+        "father": "乞伏国仁",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "qifu_guoren",
+          "kind": "kin",
+          "label": "父子：西秦开国之主国仁之子"
+        },
+        {
+          "targetId": "qifu_qiangui",
+          "kind": "rival",
+          "label": "弑叔：412六月弑乾归及诸子十余人"
+        },
+        {
+          "targetId": "qifu_chipan",
+          "kind": "rival",
+          "label": "伏诛：为炽磐遣弟追获轘杀于谭郊"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b03"
+      ]
+    },
+    {
+      "id": "tufa_hutai",
+      "canonicalName": "秃发虎台",
+      "surname": "秃发",
+      "givenName": "虎台",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "nanliang",
+      "factionLabel": "南凉 · 皇太子（秃发傉檀嫡子・414疑晋人致乐都城溃）",
+      "activeSpan": "？—公元423（408立太子录尚书事，411败于吐谷浑树洛干，414留守乐都猜忌晋人闭孟恺致城陷被俘）",
+      "roles": [
+        "南凉末代太子，因留守乐都猜忌晋人闭禁豪望而一夕失城亡国"
+      ],
+      "activeVolumes": [
+        114,
+        116
+      ],
+      "autoMatchForms": [
+        "秃发虎台",
+        "太子虎台",
+        "秃发武台"
+      ],
+      "aliases": [
+        {
+          "name": "秃发武台",
+          "kind": "taboo_or_variant",
+          "note": "唐人避讳通鉴卷114一度作武台"
+        }
+      ],
+      "summary": "南凉景王秃发傉檀嫡长子，义熙四年（408）立为太子、录尚书事；七年（411）先后败于吐谷浑树洛干与西秦乞伏炽磐。十年（414）傉檀远征乙弗，虎台留守乐都；西秦炽磐二万军袭城，虎台不纳尉肃、孟恺协守之谏，反疑晋人而悉闭豪望于内，一夕城溃被俘徙枹罕，南凉覆亡，后为炽磐所杀。",
+      "clan": {
+        "surname": "河西秃发氏（鲜卑）",
+        "lineage": "南凉皇室 · 秃发傉檀长子",
+        "father": "秃发傉檀",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tufa_rutan",
+          "kind": "kin",
+          "label": "父子：414守乐都失城致父子俱降西秦"
+        },
+        {
+          "targetId": "meng_kai_nanliang",
+          "kind": "rival",
+          "label": "猜闭忠臣：疑晋人而闭禁孟恺致城溃"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b11",
+        "tj_v116_b01",
+        "tj_v116_b02",
+        "tj_v116_b10",
+        "tj_v116_b11"
+      ]
+    },
+    {
+      "id": "meng_kai_nanliang",
+      "canonicalName": "孟恺",
+      "surname": "孟",
+      "givenName": "恺",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "nanliang",
+      "factionLabel": "南凉 · 邯川护军（屡谏傉檀勿轻征的忠直名臣）",
+      "activeSpan": "？—约公元420（411谏勿伐蒙逊、414谏勿远征乙弗皆不听，乐都危城遭虎台猜闭犹泣陈报恩）",
+      "roles": [
+        "洞见河西危机、连番苦谏秃发傉檀父子皆不听而亲睹南凉倾覆的忠臣"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "孟恺"
+      ],
+      "aliases": [],
+      "summary": "南凉邯川护军，深明大势。义熙七年（411）谏止秃发傉檀勿伐新得姑臧之沮渠蒙逊，不从果大败；十年（414）又苦谏饥馑交迫不可远征乙弗，宜与炽磐结盟通籴，傉檀仍不听；及炽磐袭乐都，太子虎台反闭禁晋人豪望，孟恺泣陈「人思效死而殿下疑之」，乐都旋溃。",
+      "clan": {
+        "surname": "河西孟氏",
+        "lineage": "南凉汉人忠臣",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tufa_rutan",
+          "kind": "monarch_minister",
+          "label": "苦谏不听：连谏勿伐北凉与乙弗"
+        },
+        {
+          "targetId": "tufa_hutai",
+          "kind": "monarch_minister",
+          "label": "忠而被疑：乐都危急反遭虎台闭禁"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b01",
+        "tj_v116_b10"
+      ]
+    },
+    {
+      "id": "wei_xianzheng",
+      "canonicalName": "尉贤政",
+      "surname": "尉",
+      "givenName": "贤政",
+      "courtesyName": "",
+      "posthumousTitle": "",
+      "factionId": "nanliang",
+      "factionLabel": "南凉 · 浩亹守将（乐都陷后独守孤城待主命的忠烈守将）",
+      "activeSpan": "？—约公元420（414乐都溃后拒炽磐诱降，言「妻子小事，不知主上存亡未敢归命」，得傉檀令始降）",
+      "roles": [
+        "乐都既陷、妻子在敌手仍誓死固守浩亹以明大义的南凉忠臣"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "尉贤政"
+      ],
+      "aliases": [],
+      "summary": "南凉浩亹守将。义熙十年（414）西秦乞伏炽磐袭克乐都，南凉诸城望风皆降，唯贤政孤城固守；炽磐以贤政妻子在握诱降，贤政慷慨对曰「不知主上存亡，妻子小事岂足动心，若贪利忘委付大王安用之」，直至秃发傉檀归降后遣使手谕始开门出降，深得时人敬重。",
+      "clan": {
+        "surname": "河西尉氏",
+        "lineage": "南凉忠烈守将",
+        "father": "",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tufa_rutan",
+          "kind": "monarch_minister",
+          "label": "孤忠守城：闻主上安然遣谕始降西秦"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b11"
+      ]
+    },
+    {
+      "id": "li_xin_xiliang",
+      "canonicalName": "李歆",
+      "surname": "李",
+      "givenName": "歆",
+      "courtesyName": "士业",
+      "posthumousTitle": "",
+      "factionId": "xiliang_li",
+      "factionLabel": "西凉 · 后主（417—420在位・李暠世子）",
+      "activeSpan": "？—公元420（404立世子，411邀破蒙逊，417嗣凉公于解支涧大破蒙逊，419严刑兴宫拒张显泛称直谏）",
+      "roles": [
+        "两度大破沮渠蒙逊却因严刑营宫、拒纳忠谏而埋下亡国祸根的西凉后主"
+      ],
+      "activeVolumes": [
+        113,
+        115,
+        116,
+        118
+      ],
+      "autoMatchForms": [
+        "李歆",
+        "凉公歆",
+        "西凉世子歆"
+      ],
+      "aliases": [
+        {
+          "name": "西凉后主",
+          "kind": "title_name",
+          "note": "417嗣凉公改元嘉兴"
+        }
+      ],
+      "summary": "西凉武昭王李暠次子，字士业，元兴三年（404）兄谭卒后立为世子。义熙七年（411）率七千骑邀击大破沮渠蒙逊；十三年（417）二月暠卒，歆嗣位称凉公改元嘉兴，以宋繇录三府事，五月识破蒙逊蓼泉诈降伏兵，于解支涧大破北凉斩首七千余级。十四年受东晋封酒泉公；然元熙元年（419）用刑过严、好治宫室，从事中郎张显、主簿泛称极陈灾异切谏皆不纳，翌年果轻出伐北凉败亡。",
+      "clan": {
+        "surname": "陇西李氏",
+        "lineage": "西凉皇室 · 李暠次子",
+        "father": "李暠",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "li_gao_xiliang",
+          "kind": "kin",
+          "label": "父子：417嗣位称凉公"
+        },
+        {
+          "targetId": "song_yao_xiliang",
+          "kind": "kin",
+          "label": "叔侄：暠遗命宋繇训导世子歆"
+        },
+        {
+          "targetId": "juqu_mengxun",
+          "kind": "rival",
+          "label": "交锋：411、417两度大破蒙逊"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v113_b10",
+        "tj_v115_b09",
+        "tj_v116_b02",
+        "tj_v118_b01",
+        "tj_v118_b02",
+        "tj_v118_b08",
+        "tj_v118_b11"
+      ]
+    },
+    {
+      "id": "tuyuhun_shuluogan",
+      "canonicalName": "吐谷浑树洛干",
+      "surname": "慕容",
+      "givenName": "树洛干",
+      "courtesyName": "",
+      "posthumousTitle": "武王",
+      "factionId": "tuyuhun",
+      "factionLabel": "吐谷浑 · 戊寅可汗 / 武王（405—417在位・中兴之主）",
+      "activeSpan": "公元392—417（视罴世子，405奔莫何川称吐谷浑王轻徭薄赋复兴，411败南凉虎台，417尧杆川败于西秦惭愤卒传弟阿柴）",
+      "roles": [
+        "年少奔莫何川轻徭薄赋、信赏必罚而中兴吐谷浑的英明武王"
+      ],
+      "activeVolumes": [
+        114,
+        116,
+        118
+      ],
+      "autoMatchForms": [
+        "吐谷浑树洛干",
+        "树洛干"
+      ],
+      "aliases": [],
+      "summary": "吐谷浑王视罴长子，年九岁父卒，叔父乌纥堤（大孩）嗣立败死；义熙元年（405）树洛干帅余众数千家奔莫何川，自称大单于、吐谷浑王，轻徭薄赋、信赏必罚，沙漒诸戎咸附，吐谷浑由此中兴，七年（411）败南凉太子虎台。十三年（417）为西秦乞伏木弈干破弟阿柴于尧杆川，树洛干保白兰山惭愤发疾，临终舍幼子拾虔而传弟阿柴，谥武王。",
+      "clan": {
+        "surname": "吐谷浑慕容氏",
+        "lineage": "吐谷浑王室 · 视罴长子",
+        "father": "吐谷浑视罴",
+        "children": [
+          "拾虔"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuyuhun_shipi",
+          "kind": "kin",
+          "label": "父子：中兴父业称吐谷浑王"
+        },
+        {
+          "targetId": "tuyuhun_achai",
+          "kind": "kin",
+          "label": "亲弟：417遗命以大事付弟阿柴"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v114_b01",
+        "tj_v116_b01",
+        "tj_v118_b01"
+      ]
+    },
+    {
+      "id": "tuyuhun_achai",
+      "canonicalName": "吐谷浑阿柴",
+      "surname": "慕容",
+      "givenName": "阿柴",
+      "courtesyName": "",
+      "posthumousTitle": "威王",
+      "factionId": "tuyuhun",
+      "factionLabel": "吐谷浑 · 国主（417—424在位・树洛干弟）",
+      "activeSpan": "？—公元424（417尧杆川败后受兄树洛干遗命嗣立，兼并傍侧小种地方数千里遂成强国）",
+      "roles": [
+        "承兄树洛干遗命嗣立、拓境数千里使吐谷浑臻于强盛的草原英主"
+      ],
+      "activeVolumes": [
+        118
+      ],
+      "autoMatchForms": [
+        "吐谷浑阿柴",
+        "阿柴"
+      ],
+      "aliases": [],
+      "summary": "吐谷浑王视罴次子、树洛干同母弟。义熙十三年（417）尧杆川败于西秦木弈干，兄树洛干临终遗命以国事付之；阿柴嗣立，自称骠骑将军、沙州刺史，稍用兵兼并旁侧氐羌小种，地方数千里，吐谷浑遂成河湟强国。",
+      "clan": {
+        "surname": "吐谷浑慕容氏",
+        "lineage": "吐谷浑王室 · 视罴次子",
+        "father": "吐谷浑视罴",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "tuyuhun_shuluogan",
+          "kind": "kin",
+          "label": "亲兄：417承兄遗命嗣立拓境"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v118_b01"
+      ]
+    },
+    {
+      "id": "yujiulv_hulv",
+      "canonicalName": "郁久闾斛律",
+      "surname": "郁久闾",
+      "givenName": "斛律",
+      "courtesyName": "",
+      "posthumousTitle": "蔼豆盖可汗",
+      "factionId": "rouran",
+      "factionLabel": "柔然 · 蔼豆盖可汗（410—414在位・社仑之弟）",
+      "activeSpan": "？—公元414（410社仑死后嗣立，411献马三千娶北燕乐浪公主，414为侄步鹿真劫送和龙旋遇害黑山）",
+      "roles": [
+        "与北燕冯跋互通婚姻、旋因侄步鹿真政变而被押送和龙客死黑山的柔然第二任可汗"
+      ],
+      "activeVolumes": [
+        115,
+        116
+      ],
+      "autoMatchForms": [
+        "郁久闾斛律",
+        "柔然可汗斛律",
+        "蔼豆盖可汗"
+      ],
+      "aliases": [
+        {
+          "name": "蔼豆盖可汗",
+          "kind": "title_name",
+          "note": "410嗣立可汗号"
+        }
+      ],
+      "summary": "柔然开国可汗社仑之弟。义熙六年（410）五月社仑败遁道死，子度拔尚幼，部众立斛律，号蔼豆盖可汗；七年（411）献马三千匹于北燕冯跋，娶乐浪公主。十年（414）将嫁女于北燕，侄步鹿真构煽大臣树黎夜执斛律父女送和龙；冯跋厚待之，旋遣三百骑送还，行至黑山为万陵所杀。",
+      "clan": {
+        "surname": "郁久闾氏（柔然）",
+        "lineage": "柔然可汗 · 社仑弟",
+        "father": "郁久闾緼纥提",
+        "children": [],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yujiulv_shelun",
+          "kind": "kin",
+          "label": "亲兄：410兄死嗣立蔼豆盖可汗"
+        },
+        {
+          "targetId": "feng_ba",
+          "kind": "ally",
+          "label": "姻亲：411娶跋女乐浪公主，414被劫送和龙"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v115_b08",
+        "tj_v116_b02",
+        "tj_v116_b10"
+      ]
+    },
+    {
+      "id": "yujiulv_datan",
+      "canonicalName": "郁久闾大檀",
+      "surname": "郁久闾",
+      "givenName": "大檀",
+      "courtesyName": "",
+      "posthumousTitle": "牟汗纥升盖可汗",
+      "factionId": "rouran",
+      "factionLabel": "柔然 · 牟汗纥升盖可汗（414—429在位・社仑从弟）",
+      "activeSpan": "？—公元429（414击杀步鹿真自立为可汗，结好北燕并屡次南侵北魏边塞）",
+      "roles": [
+        "击杀篡逆步鹿真自立、统领柔然强盛抗衡北魏明元太武二帝的牟汗纥升盖可汗"
+      ],
+      "activeVolumes": [
+        116
+      ],
+      "autoMatchForms": [
+        "郁久闾大檀",
+        "柔然可汗大檀",
+        "牟汗纥升盖可汗"
+      ],
+      "aliases": [
+        {
+          "name": "牟汗纥升盖可汗",
+          "kind": "title_name",
+          "note": "414自立可汗号"
+        }
+      ],
+      "summary": "柔然可汗社仑季父仆浑之子，镇西境素得众心。义熙十年（414）步鹿真废斛律后复引兵袭大檀，大檀逆击大破之，执杀步鹿真及社拔，自立为牟汗纥升盖可汗；旋献马三千匹、羊万口修好北燕，冬率军南侵北魏，迫使拓跋嗣严冬北击致士卒多冻伤。",
+      "clan": {
+        "surname": "郁久闾氏（柔然）",
+        "lineage": "柔然可汗 · 仆浑子",
+        "father": "郁久闾仆浑",
+        "children": [
+          "郁久闾吴提"
+        ],
+        "teachers": [],
+        "disciples": []
+      },
+      "relations": [
+        {
+          "targetId": "yujiulv_hulv",
+          "kind": "kin",
+          "label": "从兄：击杀篡废斛律之步鹿真自立"
+        },
+        {
+          "targetId": "tuoba_si_mingyuan",
+          "kind": "rival",
+          "label": "漠北劲敌：414冬侵魏致魏追兵冻伤"
+        }
+      ],
+      "relatedBeatIds": [
+        "tj_v116_b10",
+        "tj_v116_b11"
+      ]
+    }
+  ]
+}
