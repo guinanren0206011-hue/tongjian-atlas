@@ -1,0 +1,1419 @@
+{
+  "volume": 123,
+  "title": "宋纪五",
+  "beatSplits": [
+    {
+      "id": "tj_v123_b01",
+      "year": 436,
+      "eraLabel": "宋文帝元嘉十三年",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v123_b02",
+      "year": 436,
+      "eraLabel": "宋文帝元嘉十三年",
+      "paraRange": [
+        12,
+        26
+      ],
+      "trRange": [
+        12,
+        26
+      ]
+    },
+    {
+      "id": "tj_v123_b03",
+      "year": 437,
+      "eraLabel": "宋文帝元嘉十四年",
+      "paraRange": [
+        0,
+        16
+      ],
+      "trRange": [
+        0,
+        16
+      ]
+    },
+    {
+      "id": "tj_v123_b04",
+      "year": 438,
+      "eraLabel": "宋文帝元嘉十五年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v123_b05",
+      "year": 439,
+      "eraLabel": "宋文帝元嘉十六年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v123_b06",
+      "year": 439,
+      "eraLabel": "宋文帝元嘉十六年",
+      "paraRange": [
+        14,
+        29
+      ],
+      "trRange": [
+        14,
+        29
+      ]
+    },
+    {
+      "id": "tj_v123_b07",
+      "year": 439,
+      "eraLabel": "宋文帝元嘉十六年",
+      "paraRange": [
+        29,
+        39
+      ],
+      "trRange": [
+        29,
+        39
+      ]
+    },
+    {
+      "id": "tj_v123_b08",
+      "year": 440,
+      "eraLabel": "宋文帝元嘉十七年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    },
+    {
+      "id": "tj_v123_b09",
+      "year": 440,
+      "eraLabel": "宋文帝元嘉十七年",
+      "paraRange": [
+        14,
+        25
+      ],
+      "trRange": [
+        14,
+        25
+      ]
+    },
+    {
+      "id": "tj_v123_b10",
+      "year": 440,
+      "eraLabel": "宋文帝元嘉十七年",
+      "paraRange": [
+        25,
+        39
+      ],
+      "trRange": [
+        25,
+        39
+      ]
+    },
+    {
+      "id": "tj_v123_b11",
+      "year": 441,
+      "eraLabel": "宋文帝元嘉十八年",
+      "paraRange": [
+        0,
+        14
+      ],
+      "trRange": [
+        0,
+        14
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v123_b01": {
+      "eraLabel": "宋文帝元嘉十三年",
+      "title": "宋文帝诛司空檀道济（自坏万里长城），魏克白狼，冯弘焚宫奔高丽（北燕亡）",
+      "shortTitle": "诛檀道济与冯弘奔高丽",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寻阳",
+          "resolvedCoord": [
+            115.991,
+            29.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "白狼",
+          "resolvedCoord": [
+            119.7,
+            41.15
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b01_1",
+          "label": "宋文帝收诛檀道济自坏长城",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "刘湛说义康构害，道济脱帻投地叹「乃坏汝万里长城」，魏人闻之大喜。"
+        },
+        {
+          "id": "patch_v123_b01_2",
+          "label": "北燕冯弘焚和龙奔高丽（北燕亡）",
+          "fromFaction": "北燕",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "龙城",
+          "radiusKm": 46,
+          "note": "高丽将葛卢孟光迎弘东徙，古弼醉纵追击坐贬，辽西尽归北魏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "龙城",
+          "label": "娥清古弼克白狼进定和龙"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "liu_yu_songwu",
+          "surfaceForms": [
+            "刘裕"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "tan_daoji",
+          "surfaceForms": [
+            "檀道济"
+          ]
+        },
+        {
+          "personId": "meng_guang",
+          "excludeForms": [
+            "孟光"
+          ]
+        }
+      ],
+      "baseMapYear": 435
+    },
+    "tj_v123_b02": {
+      "eraLabel": "宋文帝元嘉十三年",
+      "title": "魏乐平王丕收上邽（高允谏止屠掠），钱乐之铸水转浑仪，吐谷浑慕利延立",
+      "shortTitle": "收上邽与钱乐之铸浑仪",
+      "places": [
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b02_1",
+          "label": "魏收上邽纳高允谏秋毫不犯",
+          "fromFaction": "仇池",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "上邽",
+          "radiusKm": 46,
+          "note": "杨难当摄兵还仇池，高允力谏止屠掠，秦陇遂安。"
+        },
+        {
+          "id": "patch_v123_b02_2",
+          "label": "宋太史令钱乐之重铸水转浑仪",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "以水转铜浑仪缀七曜，昏明中星与天相应。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "上邽",
+          "label": "乐平王丕收上邽安秦陇"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "liu_yu_songwu",
+          "surfaceForms": [
+            "刘裕"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "kong_bin",
+          "excludeForms": [
+            "子顺"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[15]九月，庚戌（初二），北魏乐平王拓跋丕的大军抵达洛阳。杨难当这才感到恐慌，言请接受诏令，把驻守在上的军队撤回仇池。北魏军各将领讨论，一致认为：“不杀掉这个凶悍的首领，等我们班师以后，他们一定会重新集结作乱。另外，我们大军离家远征，如果不掠夺些财物，无法补充军饷，也无法犒赏将士。”拓跋丕打算听从众将的意见。中书侍郎高允正在军中担任拓跋丕的军事参谋，他劝阻拓跋丕说：“如果听从诸位将领的意见，就会伤害他们归化朝廷的心意；大军班师后，叛乱必将来得更快。”拓跋丕才打消进攻的念头，妥善地安抚新近归附的部落，军纪严明，秋毫无犯，秦陇地区于是民心安定。杨难当任命他的儿子杨顺为雍州刺史，驻守下辨。",
+          "[15]九月，庚戌（初二），北魏乐平王拓跋丕的大军抵达洛阳。杨难当这才感到恐慌，言请接受诏令，把驻守在上邽的军队撤回仇池。北魏军各将领讨论，一致认为：“不杀掉这个凶悍的首领，等我们班师以后，他们一定会重新集结作乱。另外，我们大军离家远征，如果不掠夺些财物，无法补充军饷，也无法犒赏将士。”拓跋丕打算听从众将的意见。中书侍郎高允正在军中担任拓跋丕的军事参谋，他劝阻拓跋丕说：“如果听从诸位将领的意见，就会伤害他们归化朝廷的心意；大军班师后，叛乱必将来得更快。”拓跋丕才打消进攻的念头，妥善地安抚新近归附的部落，军纪严明，秋毫无犯，秦陇地区于是民心安定。杨难当任命他的儿子杨顺为雍州刺史，驻守下辨。"
+        ],
+        [
+          "[21]吐谷浑汗国可汗慕容慕去世，他的弟弟慕容慕利延继承汗位。",
+          "[21]吐谷浑汗国可汗慕容慕璝去世，他的弟弟慕容慕利延继承汗位。"
+        ]
+      ]
+    },
+    "tj_v123_b03": {
+      "eraLabel": "宋文帝元嘉十四年",
+      "title": "益州平程道养，董琬高明使西域通十六国，魏嫁武威公主于牧犍与尹太后奔伊吾",
+      "shortTitle": "通西域十六国与平蜀乱",
+      "places": [
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "伊吾",
+          "resolvedCoord": [
+            93.51,
+            42.82
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b03_1",
+          "label": "宋斩程道养彻底平定益州",
+          "fromFaction": "巴蜀义军",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 46,
+          "note": "赵广等降、王道恩斩程道养，周籍之拜益州刺史。"
+        },
+        {
+          "id": "patch_v123_b03_2",
+          "label": "董琬通西域十六国与尹太后奔伊吾",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "西域十六国自此岁岁朝贡北魏；西凉尹太后叱退沮渠无讳奔伊吾。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "姑臧",
+          "label": "魏嫁武威公主于沮渠牧犍"
+        },
+        {
+          "faction": "西凉",
+          "tint": "#8b7450",
+          "fromPlace": "酒泉",
+          "toPlace": "伊吾",
+          "label": "尹太后潜奔伊吾不屈追骑"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "wei_shang",
+          "excludeForms": [
+            "魏尚"
+          ]
+        },
+        {
+          "personId": "liu_xi_zhao",
+          "excludeForms": [
+            "刘熙"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "沮渠牧犍派将军沮渠旁周向北魏进贡。北魏国主拓跋焘派侍中古弼、尚书李顺赐赏北凉侍从臣僚衣服，并征召北凉世子沮渠封坛到京师平城充当人质。这一年，北凉王沮渠牧犍派遣沮渠封坛到平城。同时也遣使前往刘宋都城建康，呈献各种书籍以及敦煌人赵撰写的《甲寅元历》，并索取杂书数十种，文帝都满足了他们。",
+          "沮渠牧犍派将军沮渠旁周向北魏进贡。北魏国主拓跋焘派侍中古弼、尚书李顺赐赏北凉侍从臣僚衣服，并征召北凉世子沮渠封坛到京师平城充当人质。这一年，北凉王沮渠牧犍派遣沮渠封坛到平城。同时也遣使前往刘宋都城建康，呈献各种书籍以及敦煌人赵𢾺撰写的《甲寅元历》，并索取杂书数十种，文帝都满足了他们。"
+        ]
+      ]
+    },
+    "tj_v123_b04": {
+      "eraLabel": "宋文帝元嘉十五年",
+      "title": "高丽杀北燕冯弘于北丰，魏北伐柔然遇旱，宋立四学馆与元嘉之治盛象",
+      "shortTitle": "宋立四学与元嘉盛治",
+      "places": [
+        {
+          "name": "北丰",
+          "resolvedCoord": [
+            123.42,
+            41.8
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涿邪山",
+          "resolvedCoord": [
+            104.2,
+            43.4
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "庐山",
+          "resolvedCoord": [
+            115.99,
+            29.56
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b04_1",
+          "label": "宋文帝立四学馆开元嘉极盛",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "征雷次宗立儒学并玄史文为四学，守宰六期，江左风俗于斯为美。"
+        },
+        {
+          "id": "patch_v123_b04_2",
+          "label": "高句丽杀冯弘于北丰",
+          "fromFaction": "北燕",
+          "toFaction": "高句丽",
+          "tint": "#5b6959",
+          "mode": "halo",
+          "centerPlace": "北丰",
+          "radiusKm": 46,
+          "note": "高丽王琏忌冯弘骄侮且防其归宋，遣将杀弘于北丰。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "五原",
+          "toPlace": "涿邪山",
+          "label": "太武帝三道伐柔然遇旱还"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "ma_guang",
+          "excludeForms": [
+            "马光"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "liu_xie_xiandi",
+          "excludeForms": [
+            "陈留王"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[9]刘宋豫章人雷次宗勤奋好学，隐居在庐山。刘宋朝廷曾经征召他为散骑侍郎，他拒绝入仕。这一年，雷次宗以隐士的身份，被征召到首都建康。朝廷在鸡笼山为他开设学馆，让他招聚学生，讲授学业。刘宋文帝素来喜欢文学艺术，特命丹杨尹、庐江人何尚之专设玄学，命太子率更令何承天设立史学，命司徒参军谢元开设文学，加上雷次宗的儒学并称为“四学”。谢元是谢灵运的族弟。文帝多次临幸雷次宗的学馆，命令雷次宗不必穿朝服为皇上讲授儒学。赏赐的财物特别丰厚。文帝又任命雷次宗为给事中，雷次宗拒绝。过了很久，雷次宗回到庐山。",
+          "[9]刘宋豫章人雷次宗勤奋好学，隐居在庐山。刘宋朝廷曾经征召他为散骑侍郎，他拒绝入仕。这一年，雷次宗以隐士的身份，被征召到首都建康。朝廷在鸡笼山为他开设学馆，让他招聚学生，讲授学业。刘宋文帝素来喜欢文学艺术，特命丹杨尹、庐江人何尚之专设玄学，命太子率更令何承天设立史学，命司徒参军谢元开设文学，加上雷次宗的儒学并称为“四学”。谢元是谢灵运的族弟。文帝多次临幸雷次宗的学馆，命令雷次宗不必穿朝服为皇上讲授儒学。赏赐的财物特别丰厚。文帝又任命雷次宗慤为给事中，雷次宗拒绝。过了很久，雷次宗回到庐山。"
+        ]
+      ]
+    },
+    "tj_v123_b05": {
+      "eraLabel": "宋文帝元嘉十六年",
+      "title": "衡阳王义季镇荆州重农，杨保宗奔魏，崔浩伊馛力主伐北凉驳李顺",
+      "shortTitle": "崔浩伊馛主伐北凉",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b05_1",
+          "label": "魏太武帝纳崔浩伊馛议决伐北凉",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "牧犍嫂毒魏公主且通柔然，伊馛驳李顺无水草说，六月太武帝亲发平城。"
+        },
+        {
+          "id": "patch_v123_b05_2",
+          "label": "衡阳王义季镇荆州闻老农谏止畋",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "江陵",
+          "radiusKm": 46,
+          "note": "义季洁己节用重农时，西土士庶安之。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "姑臧",
+          "label": "太武帝数十二罪亲征北凉"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "cui_hao",
+          "surfaceForms": [
+            "崔浩"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "wang_ji",
+          "excludeForms": [
+            "王稽"
+          ]
+        },
+        {
+          "personId": "liu_bian_shaodi",
+          "excludeForms": [
+            "弘农王"
+          ]
+        }
+      ],
+      "baseMapYear": 438,
+      "translationReplacements": [
+        [
+          "[6]氐王杨难当的侄儿杨保宗与他的哥哥杨保显从驻地童亭投奔北魏。庚寅（二十六日），北魏国主拓跋焘任命杨保宗为都督陇西诸军事、征西大将军、开府仪同三司、秦州牧、武都王，镇守上。并把皇室公主嫁给他为妻。又任命杨保显为镇西将军，封晋寿公。",
+          "[6]氐王杨难当的侄儿杨保宗与他的哥哥杨保显从驻地童亭投奔北魏。庚寅（二十六日），北魏国主拓跋焘任命杨保宗慤为都督陇西诸军事、征西大将军、开府仪同三司、秦州牧、武都王，镇守上邽。并把皇室公主嫁给他为妻。又任命杨保显为镇西将军，封晋寿公。"
+        ],
+        [
+          "文武群臣走出太极殿后，振威将军、代郡人伊对拓跋焘说：“凉州如果真的没有水草，他们怎么建立王国？大多数人说的都不可采用，您应该听崔浩的话。”拓跋焘同意他的说法。",
+          "文武群臣走出太极殿后，振威将军、代郡人伊馛对拓跋焘说：“凉州如果真的没有水草，他们怎么建立王国？大多数人说的都不可采用，您应该听崔浩的话。”拓跋焘同意他的说法。"
+        ]
+      ]
+    },
+    "tj_v123_b06": {
+      "eraLabel": "宋文帝元嘉十六年",
+      "title": "魏太武帝亲克姑臧（源贺乡导、牧犍面缚降，北凉亡统一北方），却柔然袭平城",
+      "shortTitle": "克姑臧灭北凉统一北方",
+      "places": [
+        {
+          "name": "云中",
+          "resolvedCoord": [
+            111.201,
+            40.251
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "善无",
+          "resolvedCoord": [
+            112.42,
+            39.72
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b06_1",
+          "label": "北魏克姑臧灭北凉一统北方",
+          "fromFaction": "北凉",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "姑臧",
+          "radiusKm": 46,
+          "note": "源贺招降鲜卑三万落，九月牧犍面缚降，十六国终结，南北朝正式对峙。"
+        },
+        {
+          "id": "patch_v123_b06_2",
+          "label": "魏嵇敬拓跋崇阴山破柔然救平城",
+          "fromFaction": "柔然",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "善无",
+          "radiusKm": 46,
+          "note": "柔然乘虚逼七介山，窦太后止南逃，嵇敬擒乞列归逐退吴提。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "云中",
+          "toPlace": "姑臧",
+          "label": "太武帝两道并进一举拔姑臧"
+        },
+        {
+          "faction": "北凉",
+          "tint": "#5b6d82",
+          "fromPlace": "酒泉",
+          "toPlace": "敦煌",
+          "label": "沮渠无讳退保敦煌图再举"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "cui_hao",
+          "surfaceForms": [
+            "崔浩"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "tian_ji_qi",
+          "excludeForms": [
+            "田既"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "拓跋焘在姑臧城大宴群臣，他对文武百官们说：“崔公足智多谋，我已经不再感到新奇。伊是一个擅长骑马射箭的武夫，他的见识竟能与崔公相同，实在是令人惊奇。”伊善长射箭，力气也很大，能拖着牛倒着走，跑起来，能够赶上奔腾的马。同时伊又十分忠诚谨慎，拓跋焘特别喜爱他。",
+          "拓跋焘在姑臧城大宴群臣，他对文武百官们说：“崔公足智多谋，我已经不再感到新奇。伊是一个擅长骑马射箭的武夫，他的见识竟能与崔公相同，实在是令人惊奇。”伊馛善长射箭，力气也很大，能拖着牛倒着走，跑起来，能够赶上奔腾的马。同时伊又十分忠诚谨慎，拓跋焘特别喜爱他。"
+        ]
+      ]
+    },
+    "tj_v123_b07": {
+      "eraLabel": "宋文帝元嘉十六年",
+      "title": "凉州名士阚骃索敞常爽入魏振儒风，崔浩高允辩《魏历》，杨难当退仇池",
+      "shortTitle": "凉士振魏儒与浩允辩历",
+      "places": [
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b07_1",
+          "label": "河西名士东迁平城振北魏儒风",
+          "fromFaction": "北凉",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "索敞、常爽授徒数千人，高允指正崔浩《魏历》五星聚东井之谬。"
+        },
+        {
+          "id": "patch_v123_b07_2",
+          "label": "吕罗汉精骑冲阵退杨难当",
+          "fromFaction": "仇池",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "上邽",
+          "radiusKm": 46,
+          "note": "吕罗汉精骑破难当阵，难当闻魏玺书责让退还仇池。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "姑臧",
+          "toPlace": "平城",
+          "label": "徙凉州三万户暨河西名士东归"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "cui_hao",
+          "surfaceForms": [
+            "崔浩"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "wang_ru",
+          "excludeForms": [
+            "王如"
+          ]
+        },
+        {
+          "personId": "ren_shang",
+          "excludeForms": [
+            "任尚"
+          ]
+        },
+        {
+          "personId": "yin_xing",
+          "excludeForms": [
+            "阴兴"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "凉州自从前凉国建立以来，一直号称人才济济。沮渠牧犍尤其喜欢文学，任命敦煌人阚为姑臧太守，张湛为兵部尚书，刘、索敞、阴兴为国师助教，金城人宋钦为世子洗马，赵柔为金部郎，广平人程骏，以及程骏的堂弟程弘为世子侍讲。拓跋焘攻克凉州以后，对这些士大夫都以礼相待，因才而用。于是，拓跋焘任命阚、刘为乐平王拓跋丕的从事中郎。安定人胡叟自幼便才华横溢，前往姑臧为沮渠牧犍效力，沮渠牧犍却不十分重视他。胡叟对程弘说：“贵国的主人身居穷乡僻壤的小国，却敢滥用名分，超越礼制；以小国事奉大国却又不诚心敬服；表面上仰慕仁义，实际上却不讲道德，他的灭亡就在眼前了。我将象鸟儿一样，择木而栖，先到魏国去。与你暂且辞别，不会久别的。”于是，胡叟来到北魏。一年之后，北凉灭亡。拓跋焘因为胡叟有先见之明，任命他为虎威将军，赐封爵位为始复男爵。河内人常爽世世代代寓居凉州，从不接受北凉的礼遇和任官，拓跋焘任命他为宣威将军。河西人、北凉国右丞相宋繇随从拓跋焘到平城，不久去世。",
+          "凉州自从前凉国建立以来，一直号称人才济济。沮渠牧犍尤其喜欢文学，任命敦煌人阚为姑臧太守，张湛为兵部尚书，刘昞、索敞、阴兴为国师助教，金城人宋钦为世子洗马，赵柔为金部郎，广平人程骏，以及程骏的堂弟程弘为世子侍讲。拓跋焘攻克凉州以后，对这些士大夫都以礼相待，因才而用。于是，拓跋焘任命阚骃、刘为乐平王拓跋丕的从事中郎。安定人胡叟自幼便才华横溢，前往姑臧为沮渠牧犍效力，沮渠牧犍却不十分重视他。胡叟对程弘说：“贵国的主人身居穷乡僻壤的小国，却敢滥用名分，超越礼制；以小国事奉大国却又不诚心敬服；表面上仰慕仁义，实际上却不讲道德，他的灭亡就在眼前了。我将象鸟儿一样，择木而栖，先到魏国去。与你暂且辞别，不会久别的。”于是，胡叟来到北魏。一年之后，北凉灭亡。拓跋焘因为胡叟有先见之明，任命他为虎威将军，赐封爵位为始复男爵。河内人常爽世世代代寓居凉州，从不接受北凉的礼遇和任官，拓跋焘任命他为宣威将军。河西人、北凉国右丞相宋繇随从拓跋焘到平城，不久去世。"
+        ],
+        [
+          "[15]吐谷浑可汗慕容慕利延，听说北魏已经攻克凉州，大为惊恐，率领他的部众向西逃去，越过了沙漠。北魏国主拓跋焘因为谷浑可汗的哥哥慕容慕有生擒并呈献赫连定的功劳，因此派使臣招抚逃走的吐谷浑可汗慕容慕利延，慕容慕利延才率部众返回故地。",
+          "[15]吐谷浑可汗慕容慕利延，听说北魏已经攻克凉州，大为惊恐，率领他的部众向西逃去，越过了沙漠。北魏国主拓跋焘因为吐谷浑可汗的哥哥慕容慕璝有生擒并呈献赫连定的功劳，因此派使臣招抚逃走的吐谷浑可汗慕容慕利延，慕容慕利延才率部众返回故地。"
+        ],
+        [
+          "[16]氐王杨难当率兵几万人进犯北魏的上，秦州百姓响应他的很多。东平人吕罗汉劝说北魏的守将拓跋意头说：“杨难当势力正强盛，现在不出城迎战，向敌人示弱，我军士气将受挫折，军民就会离散，那时城池就守不住了。”拓跋意头就派吕罗汉率领精锐骑兵一千多人，出城冲击杨难当的战阵，北魏骑兵所向披靡，斩杀杨难当左右亲兵共八人，杨难当大为惊慌。这时，拓跋焘斥责杨难当的诏书也到了，杨难当于是率众退回了仇池。",
+          "[16]氐王杨难当率兵几万人进犯北魏的上邽，秦州百姓响应他的很多。东平人吕罗汉劝说北魏的守将拓跋意头说：“杨难当势力正强盛，现在不出城迎战，向敌人示弱，我军士气将受挫折，军民就会离散，那时城池就守不住了。”拓跋意头就派吕罗汉率领精锐骑兵一千多人，出城冲击杨难当的战阵，北魏骑兵所向披靡，斩杀杨难当左右亲兵共八人，杨难当大为惊慌。这时，拓跋焘斥责杨难当的诏书也到了，杨难当于是率众退回了仇池。"
+        ]
+      ]
+    },
+    "tj_v123_b08": {
+      "eraLabel": "宋文帝元嘉十七年",
+      "title": "沮渠无讳拔酒泉，彭城王义康专权与刘湛倾轧日剧，北魏改元太平真君",
+      "shortTitle": "义康专权与改太平真君",
+      "places": [
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "张掖",
+          "resolvedCoord": [
+            100.45,
+            38.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "删丹",
+          "resolvedCoord": [
+            101.09,
+            38.78
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "京口",
+          "resolvedCoord": [
+            119.451,
+            32.201
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b08_1",
+          "label": "彭城王义康刘湛君臣嫌隙深结",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "义康专总朝权、刘湛党索晋立康帝旧事，帝自秋不复往东府。"
+        },
+        {
+          "id": "patch_v123_b08_2",
+          "label": "北魏因寇谦之神书改元太平真君",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "皇孙拓跋浚生，大赦改元太平真君；沮渠无讳复拔酒泉。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "高昌北凉",
+          "tint": "#696e84",
+          "fromPlace": "酒泉",
+          "toPlace": "张掖",
+          "label": "沮渠无讳攻张掖呼应秃发保周"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "lou_jing",
+          "excludeForms": [
+            "刘敬"
+          ]
+        },
+        {
+          "personId": "liu_ao_cheng",
+          "excludeForms": [
+            "成帝"
+          ]
+        },
+        {
+          "personId": "wei_wangjia",
+          "excludeForms": [
+            "魏假"
+          ]
+        }
+      ]
+    },
+    "tj_v123_b09": {
+      "eraLabel": "宋文帝元嘉十七年",
+      "title": "秃发保周败死与无讳暂降，宋文帝骤诛刘湛党（沈庆之急装、公主掷纳衣）",
+      "shortTitle": "骤诛刘湛与公主掷纳衣",
+      "places": [
+        {
+          "name": "番禾",
+          "resolvedCoord": [
+            101.97,
+            38.24
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b09_1",
+          "label": "宋文帝夜起延贤堂骤诛刘湛党",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "殷景仁卧疾五年夜出定局，沈庆之急装收刘斌，会稽公主掷纳衣救徐湛之。"
+        },
+        {
+          "id": "patch_v123_b09_2",
+          "label": "魏永昌王健破秃发保周受无讳降",
+          "fromFaction": "北凉",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "番禾",
+          "radiusKm": 46,
+          "note": "保周穷迫自杀，无讳归酒泉请降，尉眷留镇凉州。"
+        }
+      ],
+      "arrows": [],
+      "persons": [
+        {
+          "personId": "liu_yu_songwu",
+          "surfaceForms": [
+            "刘裕"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "tan_daoji",
+          "surfaceForms": [
+            "檀道济"
+          ]
+        },
+        {
+          "personId": "liu_yilong",
+          "surfaceForms": [
+            "刘义隆"
+          ]
+        },
+        {
+          "personId": "lou_jing",
+          "excludeForms": [
+            "刘敬"
+          ]
+        },
+        {
+          "personId": "song_huanghou_ling",
+          "excludeForms": [
+            "宋皇后"
+          ]
+        },
+        {
+          "personId": "yang_yan",
+          "excludeForms": [
+            "元皇后"
+          ]
+        }
+      ]
+    },
+    "tj_v123_b10": {
+      "eraLabel": "宋文帝元嘉十七年",
+      "title": "彭城王义康出镇江州（慧琳叹不读书），殷景仁卒，范晔入参机密与王慧龙卒",
+      "shortTitle": "义康出藩与殷景仁卒",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "豫章",
+          "resolvedCoord": [
+            115.891,
+            28.681
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "虎牢",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b10_1",
+          "label": "义康出镇豫章江夏王义恭总录",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "豫章",
+          "radiusKm": 46,
+          "note": "慧琳叹「恨公不读数百卷书」，会稽公主请命保义康，何尚之早察范晔异志。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "刘宋",
+          "tint": "#3f6e8c",
+          "fromPlace": "建康",
+          "toPlace": "豫章",
+          "label": "彭城王义康辞帝恸哭出镇江州"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "tan_daoji",
+          "surfaceForms": [
+            "檀道济"
+          ]
+        },
+        {
+          "personId": "ma_guang",
+          "excludeForms": [
+            "马光"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[20]北魏国主拓跋焘打算任命伊为尚书，封郡公。伊辞让说：“尚书职务繁忙重要，公爵地位崇高，不是象我这样的年少愚鲁的臣属所能胜任的。”拓跋焘问他想担任什么职位？伊回答说：“中书省、秘书省中的官员大多是文士，如果承蒙赏赐的话，请允许我参加他们的行列。”拓跋焘欣然同意，就任命他为中护军将军、秘书监。",
+          "[20]北魏国主拓跋焘打算任命伊馛为尚书，封郡公。伊馛辞让说：“尚书职务繁忙重要，公爵地位崇高，不是象我这样的年少愚鲁的臣属所能胜任的。”拓跋焘问他想担任什么职位？伊回答说：“中书省、秘书省中的官员大多是文士，如果承蒙赏赐的话，请允许我参加他们的行列。”拓跋焘欣然同意，就任命他为中护军将军、秘书监。"
+        ]
+      ]
+    },
+    "tj_v123_b11": {
+      "eraLabel": "宋文帝元嘉十八年",
+      "title": "扶令育上表救义康赐死，魏拔酒泉（无讳西图鄯善），杨难当倾国寇蜀",
+      "shortTitle": "魏拔酒泉与杨难当寇蜀",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "酒泉",
+          "resolvedCoord": [
+            98.51,
+            39.74
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "鄯善",
+          "resolvedCoord": [
+            89.84,
+            40.52
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "葭萌",
+          "resolvedCoord": [
+            105.84,
+            32.44
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪城",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v123_b11_1",
+          "label": "魏奚眷拔酒泉沮渠西击鄯善",
+          "fromFaction": "高昌北凉",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "酒泉",
+          "radiusKm": 46,
+          "note": "酒泉食尽城陷，无讳遣弟安周西击鄯善谋度流沙。"
+        },
+        {
+          "id": "patch_v123_b11_2",
+          "label": "杨难当倾国寇蜀围涪城",
+          "fromFaction": "仇池",
+          "toFaction": "仇池",
+          "tint": "#7d7258",
+          "mode": "halo",
+          "centerPlace": "涪城",
+          "radiusKm": 46,
+          "note": "难当拔葭萌围涪城不克，宋诏裴方明、刘真道发荆雍兵大讨仇池。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "高昌北凉",
+          "tint": "#696e84",
+          "fromPlace": "酒泉",
+          "toPlace": "鄯善",
+          "label": "沮渠安周先驱西击鄯善"
+        },
+        {
+          "faction": "仇池",
+          "tint": "#7d7258",
+          "fromPlace": "仇池",
+          "toPlace": "涪城",
+          "label": "杨难当倾国南寇谋据巴蜀"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "liu_yilong",
+          "surfaceForms": [
+            "刘义隆"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[8]冬季，十一月，戊子（初十），刘宋仆射球去世。己亥（二十一日），刘宋朝廷任命丹杨尹孟为尚书仆射。",
+          "[8]冬季，十一月，戊子（初十），刘宋仆射球去世。己亥（二十一日），刘宋朝廷任命丹杨尹孟顗为尚书仆射。"
+        ]
+      ]
+    }
+  }
+}

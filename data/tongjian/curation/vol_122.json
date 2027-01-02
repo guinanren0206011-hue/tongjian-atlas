@@ -1,0 +1,1404 @@
+{
+  "volume": 122,
+  "title": "宋纪四",
+  "beatSplits": [
+    {
+      "id": "tj_v122_b01",
+      "year": 431,
+      "eraLabel": "宋文帝元嘉八年",
+      "paraRange": [
+        0,
+        11
+      ],
+      "trRange": [
+        0,
+        11
+      ]
+    },
+    {
+      "id": "tj_v122_b02",
+      "year": 431,
+      "eraLabel": "宋文帝元嘉八年",
+      "paraRange": [
+        11,
+        22
+      ],
+      "trRange": [
+        11,
+        22
+      ]
+    },
+    {
+      "id": "tj_v122_b03",
+      "year": 431,
+      "eraLabel": "宋文帝元嘉八年",
+      "paraRange": [
+        22,
+        34
+      ],
+      "trRange": [
+        22,
+        34
+      ]
+    },
+    {
+      "id": "tj_v122_b04",
+      "year": 432,
+      "eraLabel": "宋文帝元嘉九年",
+      "paraRange": [
+        0,
+        16
+      ],
+      "trRange": [
+        0,
+        16
+      ]
+    },
+    {
+      "id": "tj_v122_b05",
+      "year": 432,
+      "eraLabel": "宋文帝元嘉九年",
+      "paraRange": [
+        16,
+        27
+      ],
+      "trRange": [
+        16,
+        27
+      ]
+    },
+    {
+      "id": "tj_v122_b06",
+      "year": 432,
+      "eraLabel": "宋文帝元嘉九年",
+      "paraRange": [
+        27,
+        42
+      ],
+      "trRange": [
+        27,
+        42
+      ]
+    },
+    {
+      "id": "tj_v122_b07",
+      "year": 433,
+      "eraLabel": "宋文帝元嘉十年",
+      "paraRange": [
+        0,
+        18
+      ],
+      "trRange": [
+        0,
+        18
+      ]
+    },
+    {
+      "id": "tj_v122_b08",
+      "year": 433,
+      "eraLabel": "宋文帝元嘉十年",
+      "paraRange": [
+        18,
+        36
+      ],
+      "trRange": [
+        18,
+        36
+      ]
+    },
+    {
+      "id": "tj_v122_b09",
+      "year": 434,
+      "eraLabel": "宋文帝元嘉十一年",
+      "paraRange": [
+        0,
+        12
+      ],
+      "trRange": [
+        0,
+        12
+      ]
+    },
+    {
+      "id": "tj_v122_b10",
+      "year": 434,
+      "eraLabel": "宋文帝元嘉十一年",
+      "paraRange": [
+        12,
+        21
+      ],
+      "trRange": [
+        12,
+        21
+      ]
+    },
+    {
+      "id": "tj_v122_b11",
+      "year": 435,
+      "eraLabel": "宋文帝元嘉十二年",
+      "paraRange": [
+        0,
+        29
+      ],
+      "trRange": [
+        0,
+        29
+      ]
+    }
+  ],
+  "annals": {
+    "tj_v122_b01": {
+      "eraLabel": "宋文帝元嘉八年",
+      "title": "檀道济救滑台三十余战，朱脩之熏鼠守滑台城陷，道济唱筹量沙，夏灭西秦",
+      "shortTitle": "唱筹量沙与胡夏灭西秦",
+      "places": [
+        {
+          "name": "寿张",
+          "resolvedCoord": [
+            115.93,
+            35.98
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "历城",
+          "resolvedCoord": [
+            117.001,
+            36.651
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "滑台",
+          "resolvedCoord": [
+            114.52,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "东阳（青州）",
+          "resolvedCoord": [
+            118.48,
+            36.7
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "南安（陇西）",
+          "resolvedCoord": [
+            104.63,
+            35.0
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b01_1",
+          "label": "檀道济历城唱筹量沙全军南返",
+          "fromFaction": "北魏",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "历城",
+          "radiusKm": 46,
+          "note": "道济三十余战多捷而乏食，夜唱筹量沙、白服乘舆惊退魏骑全军返；滑台城陷。"
+        },
+        {
+          "id": "patch_v122_b01_2",
+          "label": "胡夏赫连定攻降乞伏暮末灭西秦",
+          "fromFaction": "西秦",
+          "toFaction": "胡夏",
+          "tint": "#8d4e42",
+          "mode": "halo",
+          "centerPlace": "南安（陇西）",
+          "radiusKm": 46,
+          "note": "南安大饥人相食，乞伏暮末舆榇出降送于上邽，西秦亡。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "刘宋",
+          "tint": "#3f6e8c",
+          "fromPlace": "寿张",
+          "toPlace": "历城",
+          "label": "檀道济转战济上救滑台"
+        },
+        {
+          "faction": "胡夏",
+          "tint": "#8d4e42",
+          "fromPlace": "上邽",
+          "toPlace": "南安（陇西）",
+          "label": "夏将韦伐攻降西秦灭之"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "wang_zhongde",
+          "surfaceForms": [
+            "仲德"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "tan_daoji",
+          "surfaceForms": [
+            "檀道济"
+          ]
+        },
+        {
+          "personId": "cheng_yu",
+          "excludeForms": [
+            "仲德"
+          ]
+        },
+        {
+          "personId": "sun_jian_xin",
+          "excludeForms": [
+            "孙建"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[3]夏王赫连定突袭西秦大将姚献，大败姚献军。随即又派遣他的叔父，北平公赫连韦伐率领一万人攻打西秦国王乞伏暮末据守的南安城。当时，南安城中正发生饥馑，人与人相食。西秦侍中、征虏将军出连辅政，侍中、右卫将军乞伏延祚，吏部尚书乞伏跋跋等，逃出城去，投降了夏国。西秦王乞伏暮末穷途末路，用车辆载着空棺材出城投降。赫连韦伐把乞伏暮末连同沮渠兴国，一并押送到上。西秦国太子司直焦楷，逃奔广宁，哭泣着对他的父亲焦遗说：“您一向承蒙朝廷的重用，身居藩镇大员，统领一方。如今国家颠复，您怎能不率领大家，首倡大义，消灭寇仇！”焦遗说：“现在主上已经陷入敌手，我不是那种惜命忘义的人，如果派大兵追击，只能加速主上的死亡。不如选择王族中贤能之人，拥护他继承王位，然后再去出兵讨伐，或许还有希望。”焦楷于是修筑高台，召集部众盟誓，二十天的时间里，竟有一万余人赶来归附。不巧的是，焦遗病逝，焦楷没有力量独立承担这项大事，于是，率领部下逃往北凉。",
+          "[3]夏王赫连定突袭西秦大将姚献，大败姚献军。随即又派遣他的叔父，北平公赫连韦伐率领一万人攻打西秦国王乞伏暮末据守的南安城。当时，南安城中正发生饥馑，人与人相食。西秦侍中、征虏将军出连辅政，侍中、右卫将军乞伏延祚，吏部尚书乞伏跋跋等，逃出城去，投降了夏国。西秦王乞伏暮末穷途末路，用车辆载着空棺材出城投降。赫连韦伐把乞伏暮末连同沮渠兴国，一并押送到上邽。西秦国太子司直焦楷，逃奔广宁，哭泣着对他的父亲焦遗说：“您一向承蒙朝廷的重用，身居藩镇大员，统领一方。如今国家颠复，您怎能不率领大家，首倡大义，消灭寇仇！”焦遗说：“现在主上已经陷入敌手，我不是那种惜命忘义的人，如果派大兵追击，只能加速主上的死亡。不如选择王族中贤能之人，拥护他继承王位，然后再去出兵讨伐，或许还有希望。”焦楷于是修筑高台，召集部众盟誓，二十天的时间里，竟有一万余人赶来归附。不巧的是，焦遗病逝，焦楷没有力量独立承担这项大事，于是，率领部下逃往北凉。"
+        ],
+        [
+          "[5]刘宋檀道济的军队开进济水，二十多天的时间里，先后与魏军交战三十多次，而檀道济多半取胜。宋军开到历城，北魏叔孙建等派遣轻骑兵往来截击，出没在大军的前前后后，还纵火焚烧了刘宋军的粮草，檀道济因为军中缺粮，不能前进。所以北魏冠军将军安颉、安南大将军司马楚之等能够以全部力量进攻滑台。拓跋焘又派楚兵将军王慧龙增援。刘宋滑台守将朱之坚守滑台已有几个月之久，城中粮食吃光了，士卒们用烟熏出老鼠，烤熟吃掉。辛酉（初十），北魏军攻破滑台，朱之和东郡太守申谟以及一万余名士卒被俘。申谟是申钟的曾孙。",
+          "[5]刘宋檀道济的军队开进济水，二十多天的时间里，先后与魏军交战三十多次，而檀道济多半取胜。宋军开到历城，北魏叔孙建等派遣轻骑兵往来截击，出没在大军的前前后后，还纵火焚烧了刘宋军的粮草，檀道济因为军中缺粮，不能前进。所以北魏冠军将军安颉、安南大将军司马楚之等能够以全部力量进攻滑台。拓跋焘又派楚兵将军王慧龙增援。刘宋滑台守将朱脩之坚守滑台已有几个月之久，城中粮食吃光了，士卒们用烟熏出老鼠，烤熟吃掉。辛酉（初十），北魏军攻破滑台，朱脩之和东郡太守申谟以及一万余名士卒被俘。申谟是申钟的曾孙。"
+        ],
+        [
+          "[9]庚戌（疑误），北魏安颉等人返回平城。北魏国主拓跋焘非常赞赏刘宋滑台守将朱之的气节，把皇族宗室的女儿嫁给他。",
+          "[9]庚戌（疑误），北魏安颉等人返回平城。北魏国主拓跋焘非常赞赏刘宋滑台守将朱脩之的气节，把皇族宗室的女儿嫁给他。"
+        ]
+      ]
+    },
+    "tj_v122_b02": {
+      "eraLabel": "宋文帝元嘉八年",
+      "title": "王慧龙治荥阳义释刺客，吐谷浑半济擒赫连定（胡夏亡），殷景仁引刘湛",
+      "shortTitle": "吐谷浑擒赫连定灭胡夏",
+      "places": [
+        {
+          "name": "虎牢",
+          "resolvedCoord": [
+            113.21,
+            34.84
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "治城",
+          "resolvedCoord": [
+            103.1,
+            35.58
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b02_1",
+          "label": "吐谷浑慕利延半济擒赫连定灭夏",
+          "fromFaction": "胡夏",
+          "toFaction": "吐谷浑",
+          "tint": "#7f724d",
+          "mode": "halo",
+          "centerPlace": "治城",
+          "radiusKm": 46,
+          "note": "赫连定杀乞伏暮末宗族五百人，济河袭北凉，为吐谷浑半渡邀擒，胡夏亡。"
+        },
+        {
+          "id": "patch_v122_b02_2",
+          "label": "王慧龙治荥阳十年义释宋刺客",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "虎牢",
+          "radiusKm": 46,
+          "note": "慧龙农战并修、释吕玄伯，殷景仁荐刘湛入朝埋日后政争伏笔。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "胡夏",
+          "tint": "#8d4e42",
+          "fromPlace": "治城",
+          "toPlace": "姑臧",
+          "label": "赫连定济河欲夺北凉被擒"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "zhang_shao_maodu",
+          "surfaceForms": [
+            "张卲"
+          ]
+        },
+        {
+          "personId": "liu_yu_songwu",
+          "surfaceForms": [
+            "刘裕"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "cui_hao",
+          "surfaceForms": [
+            "崔浩"
+          ]
+        },
+        {
+          "personId": "liu_yilong",
+          "surfaceForms": [
+            "刘义隆"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "zhang_shizhi",
+          "excludeForms": [
+            "释之"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[13]夏王赫连定惧怕北魏的逼迫，劫持西秦国的老百姓十余万人，从治城渡过黄河，打算袭击北凉河西王沮渠蒙逊，夺取北凉的国土。吐谷浑可汗慕容慕派遣益州刺史慕容慕利延、宁州刺史慕容拾虔统率三万骑兵，乘夏军渡河过了一半，截击敌人，生擒了夏王赫连定，乘胜班师，沮渠兴国受重伤而死。慕容拾虔是慕容树洛干的儿子。",
+          "[13]夏王赫连定惧怕北魏的逼迫，劫持西秦国的老百姓十余万人，从治城渡过黄河，打算袭击北凉河西王沮渠蒙逊，夺取北凉的国土。吐谷浑可汗慕容慕璝派遣益州刺史慕容慕利延、宁州刺史慕容拾虔统率三万骑兵，乘夏军渡河过了一半，截击敌人，生擒了夏王赫连定，乘胜班师，沮渠兴国受重伤而死。慕容拾虔是慕容树洛干的儿子。"
+        ]
+      ]
+    },
+    "tj_v122_b03": {
+      "eraLabel": "宋文帝元嘉八年",
+      "title": "魏以崔浩为司徒长孙道生为司空，拜蒙逊凉王，征卢玄高允，更定律令",
+      "shortTitle": "魏拜崔浩司徒与征名士",
+      "places": [
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "枹罕",
+          "resolvedCoord": [
+            103.211,
+            35.601
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙编",
+          "resolvedCoord": [
+            105.98,
+            21.12
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b03_1",
+          "label": "北魏偃武修文征卢玄高允更定律",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "魏主颂「智如崔浩，廉若道生」，礼征范阳卢玄、高允等数百士并更定律令。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "姑臧",
+          "label": "李顺持节拜沮渠蒙逊凉王"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "cui_hao",
+          "surfaceForms": [
+            "崔浩"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "liu_ao_cheng",
+          "excludeForms": [
+            "成帝"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[19]吐谷浑可汗慕容慕，派侍郎谢太宁，出使北魏，呈上奏章，表示愿意献出所俘虏的夏王赫连定。己丑（十一日），北魏任命吐谷浑可汗慕容慕为大将军，封为西秦王。",
+          "[19]吐谷浑可汗慕容慕璝，派侍郎谢太宁，出使北魏，呈上奏章，表示愿意献出所俘虏的夏王赫连定。己丑（十一日），北魏任命吐谷浑可汗慕容慕璝为大将军，封为西秦王。"
+        ]
+      ]
+    },
+    "tj_v122_b04": {
+      "eraLabel": "宋文帝元嘉九年",
+      "title": "魏立太子晃并杀赫连定，王弘卒，义康领扬州，临川王义庆镇荆州",
+      "shortTitle": "王弘卒与义康领扬州",
+      "places": [
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "寻阳",
+          "resolvedCoord": [
+            115.991,
+            29.701
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "江陵",
+          "resolvedCoord": [
+            112.241,
+            30.331
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "上邽",
+          "resolvedCoord": [
+            105.721,
+            34.581
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b04_1",
+          "label": "王弘卒彭城王义康改领扬州",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "华容公王弘清贫而卒，义康领扬州，临川王义庆出镇荆州。"
+        },
+        {
+          "id": "patch_v122_b04_2",
+          "label": "北魏立五岁太子晃并诛赫连定",
+          "fromFaction": "胡夏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "吐谷浑献赫连定于魏被诛，魏主治兵南郊谋伐北燕。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "刘宋",
+          "tint": "#3f6e8c",
+          "fromPlace": "建康",
+          "toPlace": "江陵",
+          "label": "临川王义庆出镇荆州"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "liu_yu_songwu",
+          "surfaceForms": [
+            "刘裕"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "cui_hao",
+          "surfaceForms": [
+            "崔浩"
+          ]
+        },
+        {
+          "personId": "tan_daoji",
+          "surfaceForms": [
+            "檀道济"
+          ]
+        },
+        {
+          "personId": "liu_yilong",
+          "surfaceForms": [
+            "刘义隆"
+          ]
+        },
+        {
+          "personId": "tuyuhun_shizu",
+          "excludeForms": [
+            "吐谷浑"
+          ]
+        },
+        {
+          "personId": "kong_bin",
+          "excludeForms": [
+            "子顺"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[4]壬申（二十八日），吐谷浑汗国可汗慕容慕将夏王赫连定献给北魏，北魏斩杀赫连定。慕容慕上疏说：“我生擒了叛逆赫连定，呈献给皇上。陛下赏赐的官爵是虽然尊崇，但土地却没有增加；车辆旗帜虽然已经得到装饰，但是却没有财物赏赐部下，希望您能俯察下情。”拓跋焘把他的奏章交给朝廷文武官员们讨论。大臣们认为：“慕容慕的功劳，不过是俘虏了赫连定而已，塞外的百姓都已归吐谷浑汗国所有。但慕容慕却贪得无厌，不能答应他的要求。”拓跋焘于是下诏说：“西秦王慕容慕所攻下的金城、罕、陇西等地，我同意归你，这已经是分封给你的采邑了，还有什么必要再增加土地？西秦对我们具有诚意，我们赏赐的绵绢，根据来使次数是否频繁，临时增加，并不是只赏赐一次，以后不再有。”从此，慕容慕所派的出使北魏的贡使稍加减少。",
+          "[4]壬申（二十八日），吐谷浑汗国可汗慕容慕将夏王赫连定献给北魏，北魏斩杀赫连定。慕容慕上疏说：“我生擒了叛逆赫连定，呈献给皇上。陛下赏赐的官爵是虽然尊崇，但土地却没有增加；车辆旗帜虽然已经得到装饰，但是却没有财物赏赐部下，希望您能俯察下情。”拓跋焘把他的奏章交给朝廷文武官员们讨论。大臣们认为：“慕容慕璝的功劳，不过是俘虏了赫连定而已，塞外的百姓都已归吐谷浑汗国所有。但慕容慕却贪得无厌，不能答应他的要求。”拓跋焘于是下诏说：“西秦王慕容慕所攻下的金城、枹罕、陇西等地，我同意归你，这已经是分封给你的采邑了，还有什么必要再增加土地？西秦对我们具有诚意，我们赏赐的绵绢，根据来使次数是否频繁，临时增加，并不是只赏赐一次，以后不再有。”从此，慕容慕所派的出使北魏的贡使稍加减少。"
+        ],
+        [
+          "[11]吐谷浑汗国可汗慕容慕派司马赵叙到刘宋进贡，并奏报军事上的大捷。",
+          "[11]吐谷浑汗国可汗慕容慕璝派司马赵叙到刘宋进贡，并奏报军事上的大捷。"
+        ],
+        [
+          "[14]乙未（二十二日），刘宋任命吐谷浑可汗慕容慕为都督西秦、河、沙三州诸军事，征西大将军，西秦、河二州刺史，封爵为陇西王。又命令慕容慕全部归还被夏国俘获的南方将士，共一百五十余人。",
+          "[14]乙未（二十二日），刘宋任命吐谷浑可汗慕容慕璝为都督西秦、河、沙三州诸军事，征西大将军，西秦、河二州刺史，封爵为陇西王。又命令慕容慕全部归还被夏国俘获的南方将士，共一百五十余人。"
+        ],
+        [
+          "刘宋朝廷又加授北秦州刺史杨难当为征西将军；杨难当任命侄子杨保宗为镇南将军，镇守宕昌；杨难当任命儿子杨顺为秦州刺史，驻守上。杨保宗谋划袭击他的叔父杨难当，事情泄漏，杨难当囚禁了杨保宗。",
+          "刘宋朝廷又加授北秦州刺史杨难当为征西将军；杨难当任命侄子杨保宗慤为镇南将军，镇守宕昌；杨难当任命儿子杨顺为秦州刺史，驻守上邽。杨保宗谋划袭击他的叔父杨难当，事情泄漏，杨难当囚禁了杨保宗。"
+        ]
+      ]
+    },
+    "tj_v122_b05": {
+      "eraLabel": "宋文帝元嘉九年",
+      "title": "魏围北燕和龙（朱脩之浮海归宋），益州刘道济激变，赵广推程道养称王",
+      "shortTitle": "魏围和龙与程道养蜀乱",
+      "places": [
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "涪城",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b05_1",
+          "label": "北魏太武帝围攻和龙徙六郡民",
+          "fromFaction": "北燕",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "龙城",
+          "radiusKm": 46,
+          "note": "魏拔带方建德冀阳、徙三万家于幽州，朱脩之自和龙浮海归宋。"
+        },
+        {
+          "id": "patch_v122_b05_2",
+          "label": "赵广推程道养称蜀王围成都",
+          "fromFaction": "刘宋",
+          "toFaction": "巴蜀义军",
+          "tint": "#87634d",
+          "mode": "halo",
+          "centerPlace": "成都",
+          "radiusKm": 46,
+          "note": "益州刺史刘道济信费谦聚敛激变，赵广陷涪城推道养称王改元泰始。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "龙城",
+          "label": "太武帝率大军东围和龙"
+        },
+        {
+          "faction": "巴蜀义军",
+          "tint": "#87634d",
+          "fromPlace": "涪城",
+          "toPlace": "成都",
+          "label": "赵广程道养围攻成都"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "huo_qubing",
+          "excludeForms": [
+            "骠骑将军"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "拓跋焘包围和龙城时，他身边护驾的卫士都在沙场冲锋陷阵，留在行宫的很少。北魏云中镇将朱之阴谋策划并联络南方降附之人，突袭并杀掉拓跋焘，然后投奔北燕和龙，再乘海船回到刘宋。朱之把这个阴谋告诉了刘宋降将、冠军将军毛之，毛之拒绝参与，朱之只好作罢。不久，阴谋泄漏，朱之逃奔北燕。北魏军多次猛攻北燕，北燕王冯弘派朱之南归，向刘宋求救。朱之经海道到东莱，既而回到建康，刘宋朝廷任命他为黄门侍郎。",
+          "拓跋焘包围和龙城时，他身边护驾的卫士都在沙场冲锋陷阵，留在行宫的很少。北魏云中镇将朱脩之阴谋策划并联络南方降附之人，突袭并杀掉拓跋焘，然后投奔北燕和龙，再乘海船回到刘宋。朱脩之把这个阴谋告诉了刘宋降将、冠军将军毛脩之，毛脩之拒绝参与，朱脩之只好作罢。不久，阴谋泄漏，朱脩之逃奔北燕。北魏军多次猛攻北燕，北燕王冯弘派朱脩之南归，向刘宋求救。朱脩之经海道到东莱，既而回到建康，刘宋朝廷任命他为黄门侍郎。"
+        ],
+        [
+          "[20]刘宋益州叛民赵广等率众进攻成都，益州太守刘道济只好绕城防御。叛军集结已经很长时间，却看不到首领司马飞龙，就打算各自散去。赵广大为惶恐，率领三千人和迎驾的仪仗队前往阳泉寺，声称迎接司马飞龙。到阳泉寺后，他对那里的道士罕人程道养说：“你只要自称是司马飞龙，就可以稳享荣华富贵，否则你的人头就保不往了。”程道养听罢惊慌失措，只好应允。于是，赵广就推举程道养为蜀王、车骑大将军、益梁二州州牧，改年号为泰始，设置文武百官。又任命程道养的弟弟程道助为骠骑将军、长沙王，负责镇守涪城。此外，赵广、帛氐奴、梁显及其党羽张寻、严遐等，也都任将军，拥奉着程道养返回成都。很快，四面八方前来投奔的百姓多至十余万人，把成都围得水泄不通。赵广等派人告刘道济说：“只要你交出费谦、张熙二人，我们一定自动解围。”刘道济派城里的中兵参军裴方明、任浪之等二人，分别率领士卒一千余人出城迎战，都大败而回。",
+          "[20]刘宋益州叛民赵广等率众进攻成都，益州太守刘道济只好绕城防御。叛军集结已经很长时间，却看不到首领司马飞龙，就打算各自散去。赵广大为惶恐，率领三千人和迎驾的仪仗队前往阳泉寺，声称迎接司马飞龙。到阳泉寺后，他对那里的道士枹罕人程道养说：“你只要自称是司马飞龙，就可以稳享荣华富贵，否则你的人头就保不往了。”程道养听罢惊慌失措，只好应允。于是，赵广就推举程道养为蜀王、车骑大将军、益梁二州州牧，改年号为泰始，设置文武百官。又任命程道养的弟弟程道助为骠骑将军、长沙王，负责镇守涪城。此外，赵广、帛氐奴、梁显及其党羽张寻、严遐等，也都任将军，拥奉着程道养返回成都。很快，四面八方前来投奔的百姓多至十余万人，把成都围得水泄不通。赵广等派人告刘道济说：“只要你交出费谦、张熙二人，我们一定自动解围。”刘道济派城里的中兵参军裴方明、任浪之等二人，分别率领士卒一千余人出城迎战，都大败而回。"
+        ]
+      ]
+    },
+    "tj_v122_b06": {
+      "eraLabel": "宋文帝元嘉九年",
+      "title": "北燕冯崇以辽西降魏，裴方明力保成都，谢弘微让产，李顺使凉预蒙逊亡",
+      "shortTitle": "冯崇降魏与李顺使北凉",
+      "places": [
+        {
+          "name": "肥如",
+          "resolvedCoord": [
+            118.88,
+            39.96
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b06_1",
+          "label": "北燕长乐公冯崇以辽西降北魏",
+          "fromFaction": "北燕",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "肥如",
+          "radiusKm": 46,
+          "note": "冯崇畏慕容后谮，举辽西肥如降魏，燕遣封羽围之。"
+        },
+        {
+          "id": "patch_v122_b06_2",
+          "label": "李顺斥蒙逊无礼预断北凉将亡",
+          "fromFaction": "北凉",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "姑臧",
+          "radiusKm": 46,
+          "note": "蒙逊箕坐傲使且杀昙无谶，李顺归言蒙逊不复年、牧犍必立。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "姑臧",
+          "label": "李顺出使北凉折节蒙逊"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "liu_yu_songwu",
+          "surfaceForms": [
+            "刘裕"
+          ]
+        },
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "liu_hu_andi",
+          "excludeForms": [
+            "安帝"
+          ]
+        },
+        {
+          "personId": "meng_ke",
+          "excludeForms": [
+            "孟子"
+          ]
+        },
+        {
+          "personId": "tian_chou",
+          "excludeForms": [
+            "田畴"
+          ]
+        }
+      ]
+    },
+    "tj_v122_b07": {
+      "eraLabel": "宋文帝元嘉十年",
+      "title": "魏乐安王范安关中，陆俟预断高车叛，沮渠蒙逊卒牧犍立，起萧思话镇梁秦",
+      "shortTitle": "乐安安关中与牧犍嗣凉",
+      "places": [
+        {
+          "name": "长安",
+          "resolvedCoord": [
+            108.941,
+            34.341
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "辽西",
+          "resolvedCoord": [
+            119.55,
+            40.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "成都",
+          "resolvedCoord": [
+            104.071,
+            30.571
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b07_1",
+          "label": "魏乐安王范配崔徽张黎大安关中",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "长安",
+          "radiusKm": 46,
+          "note": "政刑简易、轻徭薄赋，关中始得休养；裴方明秘丧连破蜀贼。"
+        },
+        {
+          "id": "patch_v122_b07_2",
+          "label": "沮渠蒙逊卒子牧犍嗣河西王",
+          "fromFaction": "北凉",
+          "toFaction": "北凉",
+          "tint": "#5b6d82",
+          "mode": "halo",
+          "centerPlace": "姑臧",
+          "radiusKm": 46,
+          "note": "牧犍改元永和，尊敦煌刘昞为国师，送妹兴平公主适北魏。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "辽西",
+          "label": "永昌王健驰救冯崇封辽西王"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "沮渠牧犍尊奉敦煌人刘为国师，亲自拜授，命朝中官属以下，都北面向他叩拜，接受他的训导。",
+          "沮渠牧犍尊奉敦煌人刘昞为国师，亲自拜授，命朝中官属以下，都北面向他叩拜，接受他的训导。"
+        ]
+      ]
+    },
+    "tj_v122_b08": {
+      "eraLabel": "宋文帝元嘉十年",
+      "title": "裴方明破涪城，杨难当乘虚袭据汉中，魏降凡城，谢灵运弃市广州",
+      "shortTitle": "杨难当据汉中与灵运死",
+      "places": [
+        {
+          "name": "涪城",
+          "resolvedCoord": [
+            104.74,
+            31.47
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "仇池",
+          "resolvedCoord": [
+            105.6,
+            33.75
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "凡城",
+          "resolvedCoord": [
+            118.9,
+            41.1
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "会稽",
+          "resolvedCoord": [
+            120.58,
+            30
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "番禺",
+          "resolvedCoord": [
+            113.261,
+            23.131
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b08_1",
+          "label": "仇池杨难当乘虚袭据汉中",
+          "fromFaction": "刘宋",
+          "toFaction": "仇池",
+          "tint": "#7d7258",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 46,
+          "note": "甄法护弃城奔西城，难当克汉中置赵温守梁秦。"
+        },
+        {
+          "id": "patch_v122_b08_2",
+          "label": "康乐公谢灵运抗捕徙广州弃市",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "番禺",
+          "radiusKm": 46,
+          "note": "灵运临川拒收作诗逃逸，义康坚执不恕，终弃市广州。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "仇池",
+          "tint": "#7d7258",
+          "fromPlace": "仇池",
+          "toPlace": "汉中",
+          "label": "杨难当袭破白马葭萌据汉中"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "liu_yilong",
+          "surfaceForms": [
+            "刘义隆"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[16]六月，北魏永昌王拓跋健、左仆射安原等督率各路军队进攻和龙，将军楼勃另外率五千骑兵围攻凡城。北燕凡城守将封羽，举献城池投降，北魏军裹胁凡城三千多家百姓班师。",
+          "[16]六月，北魏永昌王拓跋健、左仆射安原等督率各路军队进攻和龙，将军楼㪍勃另外率五千骑兵围攻凡城。北燕凡城守将封羽，举献城池投降，北魏军裹胁凡城三千多家百姓班师。"
+        ],
+        [
+          "[26]刘宋前秘书监谢灵运喜欢游历山川，探险搜奇。跟从他游玩的有几百人，往往在山林中伐木开路，当地百姓不胜惊恐，以为是山贼前来抢劫。会稽太守孟与谢灵运有矛盾，上疏朝廷，指控谢灵运心怀不轨，阴谋叛乱，并且发动军队防备。谢灵运亲自赴皇宫门前，为自己申辩，文帝刘义隆任命他为临川内史。",
+          "[26]刘宋前秘书监谢灵运喜欢游历山川，探险搜奇。跟从他游玩的有几百人，往往在山林中伐木开路，当地百姓不胜惊恐，以为是山贼前来抢劫。会稽太守孟顗与谢灵运有矛盾，上疏朝廷，指控谢灵运心怀不轨，阴谋叛乱，并且发动军队防备。谢灵运亲自赴皇宫门前，为自己申辩，文帝刘义隆任命他为临川内史。"
+        ]
+      ]
+    },
+    "tj_v122_b09": {
+      "eraLabel": "宋文帝元嘉十一年",
+      "title": "萧思话萧承之裴方明克复汉中，魏柔然和亲，赫连昌被杀，于什门还魏",
+      "shortTitle": "克复汉中与于什门还魏",
+      "places": [
+        {
+          "name": "襄阳",
+          "resolvedCoord": [
+            112.14,
+            32.01
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "汉中",
+          "resolvedCoord": [
+            107.021,
+            33.071
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "黄金山",
+          "resolvedCoord": [
+            107.56,
+            33.24
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "阴密",
+          "resolvedCoord": [
+            107.3,
+            35.02
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b09_1",
+          "label": "萧承之断矟大斧破氐尽复汉中",
+          "fromFaction": "仇池",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "汉中",
+          "radiusKm": 46,
+          "note": "思话、承之、方明连破赵温杨和，尽复汉中故地徙镇南郑。"
+        },
+        {
+          "id": "patch_v122_b09_2",
+          "label": "于什门留燕廿一年不屈归魏",
+          "fromFaction": "北燕",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "平城",
+          "radiusKm": 46,
+          "note": "魏主褒比苏武，又与柔然敕连可汗和亲、格杀叛逃之赫连昌。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "刘宋",
+          "tint": "#3f6e8c",
+          "fromPlace": "襄阳",
+          "toPlace": "汉中",
+          "label": "萧思话萧承之西讨复汉中"
+        },
+        {
+          "faction": "北燕",
+          "tint": "#4f6d61",
+          "fromPlace": "龙城",
+          "toPlace": "平城",
+          "label": "燕王送于什门还魏请罪"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        }
+      ]
+    },
+    "tj_v122_b10": {
+      "eraLabel": "宋文帝元嘉十一年",
+      "title": "北燕冯弘杀谏臣刘滋拒质魏，魏讨西河山胡白龙太武帝坠马得陈建救",
+      "shortTitle": "冯弘杀谏臣与魏平白龙",
+      "places": [
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "蒲子",
+          "resolvedCoord": [
+            110.94,
+            36.69
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "五原",
+          "resolvedCoord": [
+            109.84,
+            40.66
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "姑臧",
+          "resolvedCoord": [
+            102.64,
+            37.93
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b10_1",
+          "label": "太武帝讨西河山胡白龙险遭擒",
+          "fromFaction": "北魏",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "蒲子",
+          "radiusKm": 46,
+          "note": "魏主轻骑坠马，陈建身被十余创奋死救免，九月斩白龙。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "龙城",
+          "label": "永昌王健伐燕收禾徙民"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        }
+      ]
+    },
+    "tj_v122_b11": {
+      "eraLabel": "宋文帝元嘉十二年",
+      "title": "刘湛结义康排挤殷景仁，西域九国与高句丽贡魏，魏攻和龙燕请迎高丽",
+      "shortTitle": "刘湛倾景仁与九国贡魏",
+      "places": [
+        {
+          "name": "建康",
+          "resolvedCoord": [
+            118.801,
+            32.061
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "敦煌",
+          "resolvedCoord": [
+            94.66,
+            40.14
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "平城",
+          "resolvedCoord": [
+            113.301,
+            40.081
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "龙城",
+          "resolvedCoord": [
+            102.85,
+            47.25
+          ],
+          "status": "verified"
+        },
+        {
+          "name": "邺",
+          "resolvedCoord": [
+            114.351,
+            36.321
+          ],
+          "status": "verified"
+        }
+      ],
+      "territoryPatches": [
+        {
+          "id": "patch_v122_b11_1",
+          "label": "刘湛结义康倾轧殷景仁卧疾",
+          "fromFaction": "刘宋",
+          "toFaction": "刘宋",
+          "tint": "#3f6e8c",
+          "mode": "halo",
+          "centerPlace": "建康",
+          "radiusKm": 46,
+          "note": "景仁叹「引之令入，入便噬人」，庾炳之暗通帝命；萧摹之请限造佛寺。"
+        },
+        {
+          "id": "patch_v122_b11_2",
+          "label": "西域九国入贡与北燕密求高丽",
+          "fromFaction": "北燕",
+          "toFaction": "北魏",
+          "tint": "#4b5e77",
+          "mode": "halo",
+          "centerPlace": "龙城",
+          "radiusKm": 46,
+          "note": "龟兹乌孙等九国及高句丽王琏入贡魏；乐平王丕攻和龙，冯弘遣阳伊求迎高丽。"
+        }
+      ],
+      "arrows": [
+        {
+          "faction": "北魏",
+          "tint": "#4b5e77",
+          "fromPlace": "平城",
+          "toPlace": "龙城",
+          "label": "乐平王丕屈垣四万骑伐北燕"
+        }
+      ],
+      "persons": [
+        {
+          "personId": "tuoba_tao_taiwu",
+          "surfaceForms": [
+            "拓跋焘"
+          ]
+        },
+        {
+          "personId": "liu_yilong",
+          "surfaceForms": [
+            "刘义隆"
+          ]
+        },
+        {
+          "personId": "lou_jing",
+          "excludeForms": [
+            "刘敬"
+          ]
+        }
+      ],
+      "translationReplacements": [
+        [
+          "[23]北魏多次派兵讨伐北燕，北燕国势危急，全国上下都笼罩在恐惧的氛围中。太常杨再次劝说北燕王冯弘，迅速派太子冯王仁到魏国充作人质。冯弘说：“我实在不忍心这样做。如果国家危急，我打算暂且去东方投靠高句丽，等待时机，再重新振兴国家。”杨说：“北魏发动全国的军队来攻打一个小国，没有不攻克的道理。高句丽王室一向不讲信用， 开始时虽然表示亲近，最后恐怕还是会发生变化。”冯弘不听，秘密派遣尚书阳伊去高句丽，请求派军迎接。",
+          "[23]北魏多次派兵讨伐北燕，北燕国势危急，全国上下都笼罩在恐惧的氛围中。太常杨㟭再次劝说北燕王冯弘，迅速派太子冯王仁到魏国充作人质。冯弘说：“我实在不忍心这样做。如果国家危急，我打算暂且去东方投靠高句丽，等待时机，再重新振兴国家。”杨说：“北魏发动全国的军队来攻打一个小国，没有不攻克的道理。高句丽王室一向不讲信用， 开始时虽然表示亲近，最后恐怕还是会发生变化。”冯弘不听，秘密派遣尚书阳伊去高句丽，请求派军迎接。"
+        ]
+      ]
+    }
+  }
+}
